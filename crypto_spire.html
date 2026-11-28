@@ -2336,7 +2336,7 @@ const GAME_DATA = {
     "tdes_u_sacrifice":{"id":"tdes_u_sacrifice","name":"獻祭鍛甲","hero":"3DES","type":"skill","rarity":"uncommon","art":"tdes_u_sacrifice","cost":1,"damage":0,"hits":0,"block":12,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"tdes_burn_shield","desc":"隨機消耗 1 張手牌，獲得 12 點格擋。推進 E-D-E。"},
     "tdes_u_ghost_flame":{"id":"tdes_u_ghost_flame","name":"冥火震盪","hero":"3DES","type":"attack","rarity":"uncommon","art":"tdes_u_ghost_flame","cost":2,"damage":12,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":1,"aoe":true,"exhaust":false,"ethereal":true,"eternal":false,"special":"tdes_e","desc":"對所有敵人造成 12 點傷害並給予 1 層虛弱。虛無。"},
     "tdes_u_fortify":{"id":"tdes_u_fortify","name":"護甲倍增","hero":"3DES","type":"skill","rarity":"uncommon","art":"tdes_u_fortify","cost":1,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":true,"ethereal":false,"eternal":false,"special":"tdes_fortify","desc":"使目前格擋值增加 50%（至少 +5 格擋）。消耗。"},
-    "tdes_r_3key":{"id":"tdes_r_3key","name":"鋼鐵要塞","hero":"3DES","type":"skill","rarity":"rare","art":"tdes_r_3key","cost":2,"damage":0,"hits":0,"block":18,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":true,"eternal":false,"special":"reduce_crack","desc":"獲得 18 點格擋，降低敵人破解進度。虛無。"},
+    "tdes_r_3key":{"id":"tdes_r_3key","name":"鋼鐵要塞","hero":"3DES","type":"skill","rarity":"rare","art":"tdes_r_3key","cost":2,"damage":0,"hits":0,"block":18,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":true,"eternal":false,"special":"tdes_fortress_art","desc":"獲得 18 點格擋與 1 層人工製品，推進 E-D-E。虛無。"},
     "tdes_r_triple":{"id":"tdes_r_triple","name":"三重連斬","hero":"3DES","type":"attack","rarity":"rare","art":"tdes_r_triple","cost":2,"damage":5,"hits":3,"block":0,"draw":0,"energyGain":0,"vuln":2,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"tdes_e","desc":"造成 5 點傷害 3 次，給予 2 層易傷。"},
     "tdes_r_eternal":{"id":"tdes_r_eternal","name":"不滅核心","hero":"3DES","type":"power","rarity":"rare","art":"tdes_r_eternal","cost":2,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"power_tdes_eternal","desc":"每回合額外 +1 能量，且 E-D-E 循環改為回 4 生命與 7 格擋。"},
     "tdes_r_ash_burst":{"id":"tdes_r_ash_burst","name":"灰燼審判","hero":"3DES","type":"attack","rarity":"rare","art":"tdes_r_ash_burst","cost":1,"damage":6,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"scale_exhaust","desc":"造成 6 點傷害，本場消耗牌堆每有 1 張牌額外 +4 傷害。"},
@@ -7554,7 +7554,11 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
       G.hp = Math.min(G.maxHp, G.hp + 6);
       popUnitText(document.getElementById('hero-unit'), '+6 HP', '#4ade80');
       break;
-    case 'reduce_crack': C.enemies.forEach(e => e.crack = Math.max(0, e.crack - 25)); break;
+    case 'tdes_fortress_art':
+      C.artifact += 1;
+      advance3Des();
+      popUnitText(document.getElementById('hero-unit'), '⚙️ 人工製品 +1!', '#fde047');
+      break;
     case 'power_retain': C.powerRetain = true; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-gold'); break;
     case 'power_tdes_eternal':
       C.powerTdesEternal = true;

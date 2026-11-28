@@ -287,8 +287,8 @@ std::vector<Card> buildCards() {
         {"tdes_u_fortify","護甲倍增","3DES","skill","uncommon","tdes_u_fortify",1, 0,0,0, 0,0,0,0, false,true,"tdes_fortify",
          "使目前格擋值增加 50%（至少 +5 格擋）。消耗。"},
         // 金卡 Rare (6 張)
-        {"tdes_r_3key","鋼鐵要塞","3DES","skill","rare","tdes_r_3key",2, 0,0,18, 0,0,0,0, false,false,"reduce_crack",
-         "獲得 18 點格擋，降低敵人破解進度。虛無。", true},
+        {"tdes_r_3key","鋼鐵要塞","3DES","skill","rare","tdes_r_3key",2, 0,0,18, 0,0,0,0, false,false,"tdes_fortress_art",
+         "獲得 18 點格擋與 1 層人工製品，推進 E-D-E。虛無。", true},
         {"tdes_r_triple","三重連斬","3DES","attack","rare","tdes_r_triple",2, 5,3,0, 0,0,2,0, false,false,"tdes_e",
          "造成 5 點傷害 3 次，給予 2 層易傷。"},
         {"tdes_r_eternal","不滅核心","3DES","power","rare","tdes_r_eternal",2, 0,0,0, 0,0,0,0, false,false,"power_tdes_eternal",
@@ -8016,7 +8016,11 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
       G.hp = Math.min(G.maxHp, G.hp + 6);
       popUnitText(document.getElementById('hero-unit'), '+6 HP', '#4ade80');
       break;
-    case 'reduce_crack': C.enemies.forEach(e => e.crack = Math.max(0, e.crack - 25)); break;
+    case 'tdes_fortress_art':
+      C.artifact += 1;
+      advance3Des();
+      popUnitText(document.getElementById('hero-unit'), '⚙️ 人工製品 +1!', '#fde047');
+      break;
     case 'power_retain': C.powerRetain = true; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-gold'); break;
     case 'power_tdes_eternal':
       C.powerTdesEternal = true;
