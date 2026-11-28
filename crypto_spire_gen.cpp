@@ -152,7 +152,8 @@ std::vector<Hero> buildHeroes() {
 
 std::vector<Card> buildCards() {
     return {
-        // ==================== DES 卡牌（4 初始 + 4 白 + 4 藍 + 3 金） ====================
+        // ==================== DES 衛士（4 初始 + 10 白 + 10 藍 + 6 金 = 30 張） ====================
+        // 初始卡牌（保持不變）
         {"des_strike","S-Box 打擊","DES","attack","starter","slash",1, 6,1,0, 0,0,0,0, false,false,"des_r",
          "造成 6 點傷害。切換至 R 態。"},
         {"des_defend","P-Box 防禦","DES","skill","starter","shield",1, 0,0,5, 0,0,0,0, false,false,"des_l",
@@ -161,33 +162,64 @@ std::vector<Card> buildCards() {
          "造成 4 點傷害，給予 1 層易傷，抽 1 張牌。"},
         {"des_swap","32-bit 換位","DES","skill","starter","swap",0, 0,0,2, 1,0,0,0, false,false,"des_swap",
          "獲得 2 點格擋，抽 1 張牌，反轉 L / R 姿態。"},
-        // 白卡 (Common)
-        {"des_c_jab","位元快斬","DES","attack","common","slash",1, 7,1,0, 0,0,0,0, false,false,"des_r",
+        // 白卡 Common (10 張)
+        {"des_c_jab","快斬","DES","attack","common","slash",1, 7,1,0, 0,0,0,0, false,false,"des_r",
          "造成 7 點傷害。切換至 R 態。"},
-        {"des_c_wall","置換壁壘","DES","skill","common","shield",1, 0,0,6, 0,0,0,0, false,false,"des_l",
+        {"des_c_wall","鐵壁","DES","skill","common","iron_wall",1, 0,0,6, 0,0,0,0, false,false,"des_l",
          "獲得 6 點格擋。切換至 L 態。"},
-        {"des_c_sweep","橫掃置換","DES","attack","common","wave",1, 6,1,0, 0,0,1,0, true,false,"des_r",
+        {"des_c_sweep","橫掃","DES","attack","common","wave",1, 6,1,0, 0,0,1,0, true,false,"des_r",
          "對所有敵人造成 6 點傷害並給予 1 層易傷。"},
-        {"des_c_shift","左旋濾牌","DES","skill","common","bolt",0, 0,0,0, 2,0,0,0, false,true,"none",
+        {"des_c_shift","急濾","DES","skill","common","bolt",0, 0,0,0, 2,0,0,0, false,true,"none",
          "抽 2 張牌。消耗。"},
-        // 藍卡 (Uncommon)
-        {"des_u_pc1","PC-1 淨化","DES","skill","uncommon","key",1, 0,0,7, 1,0,0,0, false,false,"cleanse_status",
+        {"des_c_feint","虛晃一招","DES","attack","common","swap",1, 5,1,4, 0,0,0,0, false,false,"des_swap",
+         "造成 5 點傷害，獲得 4 點格擋，反轉 L / R 姿態。"},
+        {"des_c_pommel","劍柄重擊","DES","attack","common","pommel",1, 6,1,0, 1,0,0,0, false,false,"des_l",
+         "造成 6 點傷害，抽 1 張牌。切換至 L 態。"},
+        {"des_c_brace","架勢防禦","DES","skill","common","shield",1, 0,0,5, 0,0,0,1, false,false,"des_l",
+         "獲得 5 點格擋，給予目標 1 層虛弱。切換至 L 態。"},
+        {"des_c_twin","雙連刺","DES","attack","common","twin_slash",1, 3,2,0, 0,0,0,0, false,false,"des_r",
+         "造成 3 點傷害 2 次。切換至 R 態。"},
+        {"des_c_rush","突襲","DES","attack","common","bolt",0, 4,1,0, 0,0,0,0, false,false,"des_rush",
+         "造成 4 點傷害。若處於 L 態，抽 1 張牌。"},
+        {"des_c_guardstep","踏步格擋","DES","skill","common","whetstone",1, 0,0,5, 0,0,0,0, false,false,"des_guardstep",
+         "獲得 5 點格擋，下張攻擊傷害 +3。切換至 L 態。"},
+        // 藍卡 Uncommon (10 張)
+        {"des_u_pc1","淨化盾","DES","skill","uncommon","cleanse",1, 0,0,7, 1,0,0,0, false,false,"cleanse_status",
          "消除手牌所有狀態牌，獲得 7 點格擋，抽 1 張牌。"},
-        {"des_u_pc2","PC-2 子金鑰","DES","skill","uncommon","key",1, 0,0,0, 1,0,0,0, false,false,"next_atk_6",
+        {"des_u_pc2","磨刃","DES","skill","uncommon","whetstone",1, 0,0,0, 1,0,0,0, false,false,"next_atk_6",
          "抽 1 張牌，下張攻擊傷害 +6。"},
-        {"des_u_feistel","Feistel 雙斬","DES","attack","uncommon","slash",2, 6,2,0, 0,0,0,0, false,false,"des_feistel",
+        {"des_u_feistel","雙影連斬","DES","attack","uncommon","twin_slash",2, 6,2,0, 0,0,0,0, false,false,"des_feistel",
          "造成 6 點傷害 2 次。若在 R 態額外獲得 5 點格擋。"},
-        {"des_u_parity","同位護壁","DES","power","uncommon","aura",1, 0,0,0, 0,0,0,0, false,false,"power_blk_4",
+        {"des_u_parity","護身結界","DES","power","uncommon","aura",1, 0,0,0, 0,0,0,0, false,false,"power_blk_4",
          "每回合開始時自動獲得 3 點格擋。"},
-        // 金卡 (Rare)
-        {"des_r_sbox8","八重 S-Box","DES","attack","rare","multi",2, 3,4,0, 0,0,0,2, false,false,"des_r",
+        {"des_u_ambush","破綻打擊","DES","attack","uncommon","cripple",1, 7,1,0, 0,0,0,0, false,false,"des_ambush",
+         "造成 7 點傷害。若目標處於易傷，額外 +5 傷害並獲 1 能量。"},
+        {"des_u_whirl","旋風亂斬","DES","attack","uncommon","whirlwind",2, 5,2,0, 0,0,0,0, true,false,"des_swap",
+         "對所有敵人造成 5 點傷害 2 次，反轉 L / R 姿態。"},
+        {"des_u_flip_guard","反手格擋","DES","skill","uncommon","iron_wall",1, 0,0,8, 0,0,0,0, false,false,"des_flip_guard",
+         "獲得 8 點格擋。若在 R 態，抽 1 張牌。切換至 L 態。"},
+        {"des_u_bloodrush","燃血蓄能","DES","skill","uncommon","blood",0, 0,0,0, 1,2,0,0, false,true,"des_bloodrush",
+         "失去 3 點生命，獲得 2 點能量並抽 1 張牌。消耗。"},
+        {"des_u_stance_flow","流轉架勢","DES","power","uncommon","swap",1, 0,0,0, 0,0,0,0, false,false,"power_des_flow",
+         "每次切換 L / R 姿態時，下張攻擊傷害額外 +2。"},
+        {"des_u_cripple","斷筋斬","DES","attack","uncommon","cripple",2, 11,1,0, 0,0,2,2, false,true,"des_r",
+         "造成 11 點傷害，給予 2 層易傷與 2 層虛弱。消耗。"},
+        // 金卡 Rare (6 張)
+        {"des_r_sbox8","八連重擊","DES","attack","rare","multi",2, 3,4,0, 0,0,0,2, false,false,"des_r",
          "造成 3 點傷害 4 次，給予 2 層虛弱。"},
-        {"des_r_fp","終結排列","DES","attack","rare","burst",2, 11,1,0, 0,0,0,0, false,false,"scale_played",
+        {"des_r_fp","終結連斬","DES","attack","rare","burst",2, 11,1,0, 0,0,0,0, false,false,"scale_played",
          "造成 11 點傷害，本回合每打過 1 張牌額外 +2 傷害。"},
-        {"des_r_mirror","雙半過載","DES","power","rare","aura",1, 0,0,0, 0,0,0,0, false,false,"power_des_mirror",
-         "每次切換 L / R 姿態時，獲得 2 格擋並對隨機敵人造成 2 傷害。"},
+        {"des_r_mirror","雙態過載","DES","power","rare","aura",1, 0,0,0, 0,0,0,0, false,false,"power_des_mirror",
+         "每次切換 L / R 姿態時，獲 2 格擋並對隨機敵人造成 2 傷害。"},
+        {"des_r_overdrive","極速狂襲","DES","skill","rare","bolt",1, 0,0,0, 3,1,0,0, false,true,"none",
+         "抽 3 張牌，獲得 1 點能量。消耗。"},
+        {"des_r_execute","處決一擊","DES","attack","rare","execute_blade",2, 14,1,0, 0,0,0,0, false,false,"des_execute",
+         "造成 14 點傷害。若目標生命低於一半，傷害加倍！"},
+        {"des_r_blade_form","劍聖架勢","DES","power","rare","execute_blade",2, 0,0,0, 0,0,0,0, false,false,"power_des_blade",
+         "所有攻擊牌基礎傷害 +3，每回合開始切換至 L 態。"},
 
-        // ==================== 3DES 卡牌（4 初始 + 4 白 + 6 藍 + 4 金，含虛無與消耗連動） ====================
+        // ==================== 3DES 堡壘（4 初始 + 10 白 + 10 藍 + 6 金 = 30 張） ====================
+        // 初始卡牌（保持不變）
         {"tdes_enc","加密打擊 (E)","3DES","attack","starter","slash",1, 6,1,0, 0,0,0,0, false,false,"tdes_e",
          "造成 6 點傷害（E 態額外 +2）。推進 E-D-E。"},
         {"tdes_dec","解密防禦 (D)","3DES","skill","starter","shield",1, 0,0,5, 0,0,0,0, false,false,"tdes_d",
@@ -196,87 +228,142 @@ std::vector<Card> buildCards() {
          "造成 7 點傷害，獲得 7 點格擋，立刻切換姿態。"},
         {"tdes_k2","雙金鑰同步","3DES","skill","starter","key",0, 0,0,0, 1,1,0,0, false,true,"none",
          "獲得 1 點能量，抽 1 張牌。虛無。消耗。", true},
-        // 白卡 (Common)
-        {"tdes_c_bash","重鎧壓擊","3DES","attack","common","slash",1, 7,1,0, 0,0,0,1, false,false,"tdes_e",
+        // 白卡 Common (10 張)
+        {"tdes_c_bash","重鎧壓擊","3DES","attack","common","heavy_hammer",1, 7,1,0, 0,0,0,1, false,false,"tdes_e",
          "造成 7 點傷害，給予 1 層虛弱。推進 E-D-E。"},
-        {"tdes_c_guard","雙層虛壁","3DES","skill","common","shield",1, 0,0,10, 0,0,0,0, false,false,"tdes_d",
+        {"tdes_c_guard","雙層虛壁","3DES","skill","common","phantom_shield",1, 0,0,10, 0,0,0,0, false,false,"tdes_d",
          "獲得 10 點格擋。推進 E-D-E。虛無。", true},
-        {"tdes_c_sweep","重甲震盪","3DES","attack","common","wave",1, 6,1,4, 0,0,0,0, true,false,"tdes_e",
+        {"tdes_c_sweep","震地猛擊","3DES","attack","common","wave",1, 6,1,4, 0,0,0,0, true,false,"tdes_e",
          "獲得 4 點格擋，對所有敵人造成 6 點傷害。"},
-        {"tdes_c_compat","幽影密鑰斬","3DES","attack","common","slash",1, 10,1,0, 1,0,0,0, false,false,"none",
+        {"tdes_c_compat","幽影快斬","3DES","attack","common","twin_slash",1, 10,1,0, 1,0,0,0, false,false,"none",
          "造成 10 點傷害，抽 1 張牌。虛無。", true},
-        // 藍卡 (Uncommon)
-        {"tdes_u_mitm","中途反擊","3DES","skill","uncommon","shield",1, 0,0,8, 0,0,0,0, false,false,"counter_8",
+        {"tdes_c_iron_wave","鐵盾斬","3DES","attack","common","shield",1, 5,1,5, 0,0,0,0, false,false,"tdes_e",
+         "造成 5 點傷害，獲得 5 點格擋。推進 E-D-E。"},
+        {"tdes_c_burn_shield","焚甲盾","3DES","skill","common","soul_pyre",1, 0,0,7, 0,0,0,0, false,false,"tdes_burn_shield",
+         "獲得 7 點格擋，隨機消耗 1 張手牌。推進 E-D-E。"},
+        {"tdes_c_ember_strike","餘燼打擊","3DES","attack","common","ash_burst",1, 8,1,0, 0,0,0,0, false,false,"tdes_ember",
+         "造成 8 點傷害。若本場已有牌進消耗堆，抽 1 張牌。"},
+        {"tdes_c_phantom_wall","幻盾","3DES","skill","common","phantom_shield",0, 0,0,6, 0,0,0,0, false,false,"none",
+         "獲得 6 點格擋。虛無。", true},
+        {"tdes_c_taunt","威嚇怒吼","3DES","skill","common","roar",1, 0,0,5, 0,0,0,2, true,false,"tdes_d",
+         "獲得 5 點格擋，給予所有敵人 2 層虛弱。"},
+        {"tdes_c_cycle_step","三重踏步","3DES","skill","common","swap",0, 0,0,3, 0,0,0,0, false,false,"tdes_cycle",
+         "獲得 3 點格擋，立刻切換至下一 E-D-E 姿態。"},
+        // 藍卡 Uncommon (10 張)
+        {"tdes_u_mitm","反擊姿態","3DES","skill","uncommon","iron_wall",1, 0,0,8, 0,0,0,0, false,false,"counter_8",
          "獲得 8 點格擋。若有敵人準備攻擊，對其反擊 7 傷害。"},
-        {"tdes_u_rev","反向淨化","3DES","skill","uncommon","shield",1, 0,0,7, 0,0,0,2, true,false,"tdes_d_cleanse",
+        {"tdes_u_rev","淨化怒濤","3DES","skill","uncommon","cleanse",1, 0,0,7, 0,0,0,2, true,false,"tdes_d_cleanse",
          "消除狀態牌，獲得 7 格擋，全體敵人 2 層虛弱。"},
-        {"tdes_u_pgp","PGP 護甲","3DES","power","uncommon","aura",1, 0,0,0, 0,0,0,0, false,false,"power_retain",
+        {"tdes_u_pgp","固守壁壘","3DES","power","uncommon","fortress",1, 0,0,0, 0,0,0,0, false,false,"power_retain",
          "回合結束時最多保留 10 點格擋至下回合。"},
-        {"tdes_u_cbc","裝甲衝撞","3DES","attack","uncommon","burst",2, 0,1,0, 0,0,0,0, false,false,"dmg_eq_blk",
+        {"tdes_u_cbc","重盾衝撞","3DES","attack","uncommon","fortress",2, 0,1,0, 0,0,0,0, false,false,"dmg_eq_blk",
          "造成等同你目前格擋值的傷害！"},
-        {"tdes_u_void_armor","虛無共鳴","3DES","power","uncommon","aura",1, 0,0,0, 0,0,0,0, false,false,"power_tdes_void",
+        {"tdes_u_void_armor","虛無共鳴","3DES","power","uncommon","void_aura",1, 0,0,0, 0,0,0,0, false,false,"power_tdes_void",
          "每當有牌進消耗堆（含虛無），獲 4 格擋並對隨機敵人造成 4 傷害。虛無。", true},
-        {"tdes_u_phantom_blow","幻影重錘","3DES","attack","uncommon","burst",2, 17,1,0, 0,0,0,0, false,false,"tdes_e",
+        {"tdes_u_phantom_blow","幻影重錘","3DES","attack","uncommon","heavy_hammer",2, 17,1,0, 0,0,0,0, false,false,"tdes_e",
          "造成 17 點傷害。推進 E-D-E。虛無。", true},
-        // 金卡 (Rare)
-        {"tdes_r_3key","168-bit 堡壘","3DES","skill","rare","shield",2, 0,0,18, 0,0,0,0, false,false,"reduce_crack",
+        {"tdes_u_dark_draw","灰燼汲取","3DES","power","uncommon","void_aura",1, 0,0,0, 0,0,0,0, false,false,"power_tdes_draw",
+         "每當有牌進入消耗堆（含虛無），抽 1 張牌。虛無。", true},
+        {"tdes_u_sacrifice","獻祭鍛甲","3DES","skill","uncommon","soul_pyre",1, 0,0,12, 0,0,0,0, false,false,"tdes_burn_shield",
+         "隨機消耗 1 張手牌，獲得 12 點格擋。推進 E-D-E。"},
+        {"tdes_u_ghost_flame","冥火震盪","3DES","attack","uncommon","ash_burst",2, 12,1,0, 0,0,0,1, true,false,"tdes_e",
+         "對所有敵人造成 12 點傷害並給予 1 層虛弱。虛無。", true},
+        {"tdes_u_fortify","護甲倍增","3DES","skill","uncommon","iron_wall",1, 0,0,0, 0,0,0,0, false,true,"tdes_fortify",
+         "使目前格擋值增加 50%（至少 +5 格擋）。消耗。"},
+        // 金卡 Rare (6 張)
+        {"tdes_r_3key","鋼鐵要塞","3DES","skill","rare","fortress",2, 0,0,18, 0,0,0,0, false,false,"reduce_crack",
          "獲得 18 點格擋，降低敵人破解進度。虛無。", true},
         {"tdes_r_triple","三重連斬","3DES","attack","rare","multi",2, 5,3,0, 0,0,2,0, false,false,"tdes_e",
          "造成 5 點傷害 3 次，給予 2 層易傷。"},
-        {"tdes_r_eternal","三重金鑰核心","3DES","power","rare","aura",2, 0,0,0, 0,0,0,0, false,false,"power_tdes_eternal",
+        {"tdes_r_eternal","不滅核心","3DES","power","rare","aura",2, 0,0,0, 0,0,0,0, false,false,"power_tdes_eternal",
          "每回合額外 +1 能量，且 E-D-E 循環改為回 4 生命與 7 格擋。"},
-        {"tdes_r_ash_burst","灰燼審判","3DES","attack","rare","burst",1, 6,1,0, 0,0,0,0, false,false,"scale_exhaust",
+        {"tdes_r_ash_burst","灰燼審判","3DES","attack","rare","ash_burst",1, 6,1,0, 0,0,0,0, false,false,"scale_exhaust",
          "造成 6 點傷害，本場消耗牌堆每有 1 張牌額外 +4 傷害。"},
+        {"tdes_r_soul_pyre","焚魂烈焰","3DES","attack","rare","soul_pyre",2, 7,0,0, 0,0,0,0, false,true,"tdes_soul_pyre",
+         "消耗手牌中所有其他牌，每消耗 1 張造成 7 點傷害並獲 5 格擋。消耗。"},
+        {"tdes_r_void_bastion","虛界聖殿","3DES","skill","rare","sanctuary",2, 0,0,14, 0,0,0,0, false,true,"tdes_void_bastion",
+         "獲得 14 點格擋，回復 6 點生命。虛無。消耗。", true},
 
-        // ==================== AES 卡牌（4 初始 + 4 白 + 4 藍 + 3 金） ====================
+        // ==================== AES 矩陣師（4 初始 + 10 白 + 10 藍 + 6 金 = 30 張） ====================
+        // 初始卡牌（保持不變）
         {"aes_sub","SubBytes","AES","attack","starter","matrix",1, 5,1,0, 0,0,0,0, false,false,"aes_1",
          "造成 5 點傷害。點亮 ① SubBytes。"},
-        {"aes_shift","ShiftRows","AES","skill","starter","shield",1, 0,0,5, 0,0,0,1, true,false,"aes_2",
+        {"aes_shift","ShiftRows","AES","skill","starter","prism",1, 0,0,5, 0,0,0,1, true,false,"aes_2",
          "獲得 5 點格擋，給予全體 1 層虛弱。點亮 ② ShiftRows。"},
         {"aes_mix","MixColumns","AES","attack","starter","wave",1, 4,1,0, 0,0,1,0, true,false,"aes_3",
          "對所有敵人造成 4 點傷害與 1 層易傷。點亮 ③ MixColumns。"},
         {"aes_ark","AddRoundKey","AES","attack","starter","key",1, 5,1,4, 0,0,0,0, false,false,"aes_4",
          "造成 5 點傷害，獲得 4 點格擋。點亮 ④ AddRoundKey。"},
-        // 白卡 (Common)
-        {"aes_c_byte","位元替換","AES","attack","common","matrix",1, 7,1,0, 0,0,0,0, false,false,"aes_1",
+        // 白卡 Common (10 張)
+        {"aes_c_byte","光刃替換","AES","attack","common","slash",1, 7,1,0, 0,0,0,0, false,false,"aes_1",
          "造成 7 點傷害。點亮 ① SubBytes。"},
-        {"aes_c_row","列向位移","AES","skill","common","shield",1, 0,0,6, 1,0,0,0, false,false,"aes_2",
+        {"aes_c_row","星陣位移","AES","skill","common","prism",1, 0,0,6, 1,0,0,0, false,false,"aes_2",
          "獲得 6 點格擋，抽 1 張牌。點亮 ② ShiftRows。"},
-        {"aes_c_col","矩陣衝擊","AES","attack","common","wave",1, 6,1,0, 0,0,1,0, true,false,"aes_3",
+        {"aes_c_col","秘能衝擊","AES","attack","common","wave",1, 6,1,0, 0,0,1,0, true,false,"aes_3",
          "對所有敵人造成 6 點傷害與 1 層易傷。點亮 ③。"},
-        {"aes_c_key","子金鑰注入","AES","attack","common","key",1, 6,1,4, 0,0,0,0, false,false,"aes_4",
+        {"aes_c_key","符文注能","AES","attack","common","key",1, 6,1,4, 0,0,0,0, false,false,"aes_4",
          "造成 6 點傷害，獲得 4 點格擋。點亮 ④。"},
-        // 藍卡 (Uncommon)
-        {"aes_u_gf","有限域擴散","AES","attack","uncommon","matrix",1, 7,1,0, 0,0,1,0, false,false,"aes_3_boost",
+        {"aes_c_spark","微光電弧","AES","attack","common","arc_spark",0, 4,1,0, 0,0,0,0, false,false,"aes_1",
+         "造成 4 點傷害。點亮 ① SubBytes。"},
+        {"aes_c_prism","稜鏡護盾","AES","skill","common","prism",1, 0,0,7, 0,0,0,0, false,false,"aes_2",
+         "獲得 7 點格擋。點亮 ② ShiftRows。"},
+        {"aes_c_pulse","矩陣脈衝","AES","attack","common","matrix",1, 5,1,0, 1,0,0,0, false,false,"aes_3",
+         "造成 5 點傷害，抽 1 張牌。點亮 ③。"},
+        {"aes_c_lock","金鑰鎖定","AES","skill","common","key",1, 0,0,5, 0,0,2,0, false,false,"aes_4",
+         "獲得 5 點格擋，給予目標 2 層易傷。點亮 ④。"},
+        {"aes_c_scan","全盤掃描","AES","skill","common","matrix",0, 0,0,0, 1,0,0,0, false,false,"aes_scan",
+         "抽 1 張牌，目前每點亮 1 步獲得 2 點格擋。"},
+        {"aes_c_lance","光束穿刺","AES","attack","common","arc_spark",1, 4,2,0, 0,0,0,0, false,false,"aes_1",
+         "造成 4 點傷害 2 次。點亮 ① SubBytes。"},
+        // 藍卡 Uncommon (10 張)
+        {"aes_u_gf","秘法擴散","AES","attack","uncommon","matrix",1, 7,1,0, 0,0,1,0, false,false,"aes_3_boost",
          "造成 7 點傷害，點亮 ③，下張攻擊傷害 +4。"},
-        {"aes_u_xor","XOR 爆發","AES","attack","uncommon","bolt",0, 3,1,0, 0,0,0,0, false,false,"aes_4_scale",
+        {"aes_u_xor","靈光爆發","AES","attack","uncommon","arc_spark",0, 3,1,0, 0,0,0,0, false,false,"aes_4_scale",
          "點亮 ④。造成 3 傷害，目前每點亮 1 步額外 +3 傷害。"},
-        {"aes_u_fast","Rijndael 律動","AES","skill","uncommon","bolt",1, 0,0,5, 2,0,0,0, false,false,"none",
+        {"aes_u_fast","疾速律動","AES","skill","uncommon","bolt",1, 0,0,5, 2,0,0,0, false,false,"none",
          "獲得 5 點格擋，抽 2 張牌。"},
-        {"aes_u_128","128-bit 洪流","AES","attack","uncommon","burst",2, 11,1,0, 0,0,0,0, false,false,"aes_12",
+        {"aes_u_128","矩陣洪流","AES","attack","uncommon","burst",2, 11,1,0, 0,0,0,0, false,false,"aes_12",
          "造成 11 點傷害，同時點亮 ① 與 ②！"},
-        // 金卡 (Rare)
-        {"aes_r_expand","金鑰擴展","AES","power","rare","aura",1, 0,0,0, 0,0,0,0, false,false,"power_aes",
-         "每次觸發 AES Round 爆發時，額外造成 +5 全體傷害。"},
-        {"aes_r_256","256-bit 屏障","AES","skill","rare","shield",2, 0,0,14, 1,0,0,0, false,false,"reduce_crack",
+        {"aes_u_dual_34","星環共振","AES","skill","uncommon","prism",2, 0,0,11, 0,0,0,0, false,false,"aes_34",
+         "獲得 11 點格擋，同時點亮 ③ 與 ④！"},
+        {"aes_u_cascade","連鎖充能","AES","skill","uncommon","bolt",1, 0,0,0, 1,0,0,0, false,false,"aes_cascade",
+         "點亮下 1 個未點亮的矩陣步驟，抽 1 張牌。"},
+        {"aes_u_matrix_wall","四方晶壁","AES","skill","uncommon","fortress",1, 0,0,4, 0,0,0,0, false,false,"aes_matrix_wall",
+         "獲得 4 點格擋，目前每點亮 1 步額外 +3 格擋。"},
+        {"aes_u_overload","超載光線","AES","attack","uncommon","starfall",1, 7,1,0, 0,0,0,1, true,true,"aes_23",
+         "對全體造成 7 傷害與 1 虛弱，同時點亮 ② 與 ③。消耗。"},
+        {"aes_u_mana_flux","魔力回流","AES","power","uncommon","aura",1, 0,0,0, 0,0,0,0, false,false,"power_aes_mana",
+         "每次觸發 AES 爆發時，額外獲得 1 點能量。"},
+        {"aes_u_nova","雙重脈動","AES","attack","uncommon","arc_spark",1, 6,1,0, 0,0,0,0, false,false,"aes_nova",
+         "造成 6 點傷害。若目前已點亮至少 2 步，抽 2 張牌。"},
+        // 金卡 Rare (6 張)
+        {"aes_r_expand","爆裂擴展","AES","power","rare","burst",1, 0,0,0, 0,0,0,0, false,false,"power_aes",
+         "每次觸發 AES 爆發時，額外造成 +5 全體傷害。"},
+        {"aes_r_256","絕對屏障","AES","skill","rare","sanctuary",2, 0,0,14, 1,0,0,0, false,false,"reduce_crack",
          "獲得 14 點格擋，抽 1 張牌，降低敵人破解進度。"},
-        {"aes_r_final","最終回合突襲","AES","attack","rare","burst",2, 15,1,0, 1,0,0,0, false,false,"aes_14",
+        {"aes_r_final","終局突襲","AES","attack","rare","starfall",2, 15,1,0, 1,0,0,0, false,false,"aes_14",
          "造成 15 點傷害，抽 1 張牌，同時點亮 ① 與 ④！"},
+        {"aes_r_full_round","瞬發全陣","AES","skill","rare","matrix",2, 0,0,0, 0,0,0,0, false,true,"aes_full_round",
+         "立刻點亮全部矩陣步驟並觸發 AES 爆發！消耗。"},
+        {"aes_r_starfall","星隕陣雨","AES","attack","rare","starfall",2, 5,3,0, 0,0,0,0, true,false,"aes_3",
+         "對所有敵人造成 5 點傷害 3 次，點亮 ③。"},
+        {"aes_r_archmage","矩陣主宰","AES","power","rare","aura",2, 0,0,0, 0,0,0,0, false,false,"power_aes_arch",
+         "每回合開始自動點亮 1 個未點亮的矩陣步驟並獲 3 格擋。"},
 
         // ==================== 無色卡（不屬於任何職業，僅於商店或事件出現：2 白 + 3 藍 + 2 金） ====================
-        {"uni_c_sig","數位簽章","NEUTRAL","skill","common","shield",1, 0,0,6, 1,0,0,0, false,false,"none",
+        {"uni_c_sig","印記護盾","NEUTRAL","skill","common","shield",1, 0,0,6, 1,0,0,0, false,false,"none",
          "獲得 6 點格擋，抽 1 張牌。"},
-        {"uni_c_pad","隨機填充","NEUTRAL","skill","common","shield",0, 0,0,4, 1,0,0,0, false,true,"none",
+        {"uni_c_pad","輕甲填充","NEUTRAL","skill","common","iron_wall",0, 0,0,4, 1,0,0,0, false,true,"none",
          "獲得 4 點格擋，抽 1 張牌。消耗。"},
-        {"uni_u_sha","SHA-512 校驗","NEUTRAL","skill","uncommon","shield",1, 4,1,8, 0,0,0,0, true,false,"cleanse_status",
+        {"uni_u_sha","聖光淨化","NEUTRAL","skill","uncommon","cleanse",1, 4,1,8, 0,0,0,0, true,false,"cleanse_status",
          "消除狀態牌，獲得 8 點格擋，對全體造成 4 點傷害。"},
-        {"uni_u_dh","DH 密鑰協商","NEUTRAL","skill","uncommon","key",1, 0,0,6, 1,2,0,0, false,true,"none",
+        {"uni_u_dh","靈力湧現","NEUTRAL","skill","uncommon","key",1, 0,0,6, 1,2,0,0, false,true,"none",
          "獲得 6 點格擋與 2 點能量，抽 1 張牌。消耗。"},
-        {"uni_u_rc4","RC4 串流加速","NEUTRAL","skill","uncommon","bolt",0, 0,0,0, 2,1,0,0, false,true,"add_wep",
+        {"uni_u_rc4","疾速透支","NEUTRAL","skill","uncommon","bolt",0, 0,0,0, 2,1,0,0, false,true,"add_wep",
          "抽 2 張牌，獲得 1 點能量，將 1 張雜訊放入棄牌堆。消耗。"},
-        {"uni_r_rsa","RSA 重擊","NEUTRAL","attack","rare","burst",2, 15,1,0, 0,0,2,2, false,false,"none",
+        {"uni_r_rsa","破甲重錘","NEUTRAL","attack","rare","heavy_hammer",2, 15,1,0, 0,0,2,2, false,false,"none",
          "造成 15 點傷害，給予 2 層易傷與 2 層虛弱。"},
-        {"uni_r_otp","一次性密碼本","NEUTRAL","skill","rare","bolt",0, 0,0,0, 1,0,2,2, true,true,"none",
+        {"uni_r_otp","絕命密卷","NEUTRAL","skill","rare","scroll",0, 0,0,0, 1,0,2,2, true,true,"none",
          "對全體敵人給予 2 層易傷與 2 層虛弱，抽 1 張牌。消耗。"},
 
         // ==================== 狀態牌 ====================
@@ -379,13 +466,13 @@ std::vector<GameEvent> buildEvents() {
             "ev_merchant","迷路的暗巷商販",
             "提著幽綠提燈的斗篷商販從石柱陰影中走出，低聲問道：「想要點不屬於任何流派的秘術嗎？」",
             "花費 50 金幣交易", "獲得 1 件隨機遺物", "buy_relic_50",
-            "免費索取加速捲軸", "獲得無色卡【RC4 串流加速】+ 40 金幣", "get_rc4",
+            "免費索取加速捲軸", "獲得無色卡【疾速透支】+ 40 金幣", "get_rc4",
             "禮貌拒絕", "回復 12 點生命", "heal_12"
         },
         {
             "ev_oracle","靜默的密文神諭",
             "半空中懸浮著一顆散發蒼藍光暈的巨大晶眼，四周石碑低鳴著無法破解的隨機亂數。",
-            "接受神諭洗禮（失去 6 生命）", "獲得無色金卡【一次性密碼本】", "get_otp",
+            "接受神諭洗禮（失去 6 生命）", "獲得無色金卡【絕命密卷】", "get_otp",
             "聆聽鍛造低語（花費 45 金幣）", "自選 1 張卡牌進行鍛造升級", "forge_pick_45",
             "閉目靜思", "最大生命 +5", "maxhp_5"
         },
@@ -393,21 +480,21 @@ std::vector<GameEvent> buildEvents() {
             "ev_library","遺忘的密碼圖書館",
             "高聳入雲的陰暗書架間漂浮著無數古老法典，書頁翻動聲中透出一縷金光。",
             "翻閱禁書區", "從 3 張無色卡中挑選 1 張加入牌組", "pick_colorless_3",
-            "研讀防護秘典", "獲得無色卡【數位簽章】並回復 8 生命", "get_sig_heal",
+            "研讀防護秘典", "獲得無色卡【印記護盾】並回復 8 生命", "get_sig_heal",
             "靜心休憩", "回復 16 點生命", "heal_16"
         },
         {
             "ev_shrine","破損的金鑰神龕",
             "一座裂開的黑曜石神龕正不斷溢散著紫色虛無微塵，神龕石盆內映照出古老協商協議的徽記。",
-            "投入古幣（花費 35 金幣）", "獲得無色卡【DH 密鑰協商】", "get_dh_35",
+            "投入古幣（花費 35 金幣）", "獲得無色卡【靈力湧現】", "get_dh_35",
             "觸碰黑曜裂縫（最大生命 -5）", "獲得 1 件隨機罕見或稀有遺物", "maxhp_relic",
             "整理供品", "獲得 75 金幣", "gold_75"
         },
         {
             "ev_shadow_duel","鏡像幻影的試煉",
             "長廊盡頭的巨鏡浮現出與你一模一樣的紫色幻影，它舉起閃爍金光的無色巨劍向你致意。",
-            "硬接幻影一擊（失去 9 生命）", "獲得無色金卡【RSA 重擊】", "get_rsa_9",
-            "以舊換新", "從牌組移除 1 張牌，並獲得無色卡【隨機填充】", "swap_pad",
+            "硬接幻影一擊（失去 9 生命）", "獲得無色金卡【破甲重錘】", "get_rsa_9",
+            "以舊換新", "從牌組移除 1 張牌，並獲得無色卡【輕甲填充】", "swap_pad",
             "轉身離去", "不受任何影響", "leave"
         }
     };
@@ -485,13 +572,22 @@ std::string serializeGameData() {
 
 void writeCSS(std::ofstream& out) {
     out << R"CSS(
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body {
-  width: 100%; height: 100%; overflow: hidden;
-  font-family: 'Microsoft JhengHei', 'Segoe UI', system-ui, sans-serif;
-  background: #0a0d14; color: #f1f5f9; user-select: none;
-  touch-action: none;
+:root {
+  --card-w: 146px;
+  --card-h: 204px;
+  --art-h: 74px;
+  --stage-bottom: 236px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
 }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body {
+  width: 100%; height: 100%; height: 100dvh; overflow: hidden;
+  font-family: 'Microsoft JhengHei', 'Segoe UI', system-ui, sans-serif;
+  background: #0a0d14; color: #f1f5f9; user-select: none; -webkit-user-select: none;
+  touch-action: manipulation; overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%; -webkit-touch-callout: none;
+}
+button { touch-action: manipulation; }
 
 /* ==================== 頂部遊戲狀態列 ==================== */
 #sts-topbar {
@@ -576,7 +672,7 @@ html, body {
   border-radius: 26px 0 0 26px;
 }
 
-.screen { display: none; width: 100vw; height: 100vh; position: relative; overflow: hidden; }
+.screen { display: none; width: 100vw; height: 100vh; height: 100dvh; position: relative; overflow: hidden; }
 .screen.active { display: block; }
 
 /* ==================== 1. 角色選擇畫面 ==================== */
@@ -770,9 +866,17 @@ html, body {
 
 /* ==================== 4. 戰鬥畫面 & 動畫 ==================== */
 .battle-stage {
-  position: absolute; inset: 46px 0 215px 0;
+  position: absolute; inset: 48px 0 calc(var(--stage-bottom) + var(--safe-b)) 0;
   display: flex; align-items: flex-end; justify-content: space-between;
-  padding: 0 10% 34px 12%; z-index: 10;
+  padding: 0 9% 16px 11%; z-index: 10;
+}
+@keyframes unitBreathe {
+  0%,100% { transform: translateY(0) scaleY(1); }
+  50%     { transform: translateY(-3px) scaleY(1.016); }
+}
+#hero-sprite svg, .enemy-unit > svg {
+  animation: unitBreathe 3.1s ease-in-out infinite;
+  transform-origin: center bottom;
 }
 .hero-unit {
   display: flex; flex-direction: column; align-items: center; position: relative;
@@ -959,15 +1063,15 @@ html, body {
   color: #fde047;
 }
 
-/* ==================== 戰鬥底部操作列（深色鍛造暗黑奇幻質感） ==================== */
+/* ==================== 戰鬥底部操作列（全裝置無遮擋響應式排版） ==================== */
 .energy-orb {
-  position: fixed; left: 96px; bottom: 138px; z-index: 35;
-  width: 78px; height: 78px; border-radius: 50%;
+  position: fixed; left: 26px; bottom: calc(var(--card-h) + 18px + var(--safe-b)); z-index: 35;
+  width: 74px; height: 74px; border-radius: 50%;
   background: radial-gradient(circle at 38% 32%, #fef3c7 0%, #f59e0b 40%, #9a3412 78%, #2e1005 100%);
   border: 3px solid #ca8a04;
   box-shadow: 0 0 0 4px rgba(30, 18, 10, 0.9), 0 0 22px rgba(245, 158, 11, 0.55), inset 0 0 16px rgba(255,251,235,0.45);
   display: grid; place-items: center;
-  font-size: 1.5rem; font-weight: 900; color: #fffbeb;
+  font-size: 1.45rem; font-weight: 900; color: #fffbeb;
   text-shadow: 0 2px 5px #000, -1px -1px 0 #451a03, 1px 1px 0 #451a03;
 }
 .energy-orb::before {
@@ -977,8 +1081,8 @@ html, body {
 .energy-orb.no-energy { animation: hitRecoil 0.3s ease; }
 
 .pile-btn {
-  position: fixed; bottom: 20px; z-index: 35;
-  width: 66px; height: 74px; border-radius: 8px; cursor: pointer;
+  position: fixed; bottom: calc(14px + var(--safe-b)); z-index: 35;
+  width: 64px; height: 72px; border-radius: 8px; cursor: pointer;
   background: transparent; border: none; color: #f8fafc;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   filter: drop-shadow(0 6px 12px rgba(0,0,0,0.88));
@@ -988,13 +1092,13 @@ html, body {
 .pile-btn.pulse { animation: pilePop 0.25s ease; }
 @keyframes pilePop { 0%{transform:scale(1);} 50%{transform:scale(1.18);} 100%{transform:scale(1);} }
 .pile-lbl {
-  font-size: 0.66rem; font-weight: 800; color: #e2e8f0; letter-spacing: 0.5px;
+  font-size: 0.65rem; font-weight: 800; color: #e2e8f0; letter-spacing: 0.5px;
   text-shadow: 0 1px 4px #000, 0 0 6px #000; margin-top: -2px;
 }
-#btn-draw-pile { left: 22px; }
-#btn-discard-pile { right: 22px; }
+#btn-draw-pile { left: 18px; }
+#btn-discard-pile { right: 18px; }
 #btn-exhaust-pile {
-  right: 25px; bottom: 106px; width: 60px; height: 60px;
+  right: 21px; bottom: calc(96px + var(--safe-b)); width: 58px; height: 58px;
   opacity: 0.72;
 }
 #btn-exhaust-pile.has-cards {
@@ -1010,17 +1114,17 @@ html, body {
   box-shadow: 0 2px 6px rgba(0,0,0,0.85);
 }
 
-/* 原版鍛鐵六角「結束回合」按鈕（使用完整 SVG 邊框，絕不裁切破邊） */
+/* 原版鍛鐵六角「結束回合」按鈕（置於手牌右上角空域，平板/手機絕不遮擋手牌與敵人） */
 #btn-end-turn {
-  position: fixed; right: 112px; bottom: 138px; z-index: 35;
-  width: 158px; height: 50px; padding: 0; border: none; background: transparent;
+  position: fixed; right: 20px; bottom: calc(var(--card-h) + 20px + var(--safe-b)); z-index: 35;
+  width: 148px; height: 46px; padding: 0; border: none; background: transparent;
   cursor: pointer; display: grid; place-items: center;
   filter: drop-shadow(0 6px 14px rgba(0,0,0,0.85));
   transition: transform 0.15s, filter 0.15s;
 }
 #btn-end-turn .end-turn-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 #btn-end-turn .end-turn-txt {
-  position: relative; z-index: 2; font-size: 1.06rem; font-weight: 900; letter-spacing: 2px;
+  position: relative; z-index: 2; font-size: 1.04rem; font-weight: 900; letter-spacing: 2px;
   color: #fef3c7; text-shadow: 0 2px 5px #000;
   font-family: "Noto Serif TC", "Microsoft JhengHei", serif;
 }
@@ -1030,27 +1134,88 @@ html, body {
 }
 #btn-end-turn:hover:not(:disabled) .end-turn-rim { stroke: #fde047; }
 #btn-end-turn:disabled { opacity: 0.45; cursor: not-allowed; filter: grayscale(0.5); }
-@media (max-width: 1120px) {
-  .energy-orb { left: 20px; bottom: 112px; width: 64px; height: 64px; font-size: 1.25rem; }
-  #btn-end-turn { right: 98px; bottom: 118px; width: 136px; height: 44px; }
-  #btn-end-turn .end-turn-txt { font-size: 0.94rem; }
-}
 
-/* 扇形手牌（完整露出版面文字不被底部裁切） */
+/* 扇形手牌（動態計算寬度，確保在平板與手機上不遮擋血條、能量球、牌堆與結束回合） */
 .hand-fan {
-  position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+  position: fixed; bottom: calc(10px + var(--safe-b)); left: 50%; transform: translateX(-50%);
   display: flex; align-items: flex-end; justify-content: center;
-  z-index: 30; pointer-events: none; max-width: 70vw;
+  z-index: 30; pointer-events: none;
 }
 .sts-card {
-  width: 152px; height: 214px; margin: 0 -10px;
-  border-radius: 12px; padding: 8px;
+  width: var(--card-w); height: var(--card-h); margin: 0 -8px;
+  border-radius: 12px; padding: 7px;
   display: flex; flex-direction: column; justify-content: space-between;
-  position: relative; pointer-events: auto; cursor: grab;
+  position: relative; pointer-events: auto; cursor: grab; touch-action: none;
   border: 3px solid #64748b;
   box-shadow: 0 8px 22px rgba(0,0,0,0.85);
   transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.12s;
   transform-origin: bottom center;
+  flex-shrink: 0;
+}
+
+/* ==================== 平板 / 手機多裝置響應式斷點 ==================== */
+@media (max-width: 1200px), (max-height: 760px) {
+  :root { --card-w: 122px; --card-h: 172px; --art-h: 60px; --stage-bottom: 226px; }
+  .battle-stage { padding: 0 5% 12px 7%; }
+  .enemies-wrap { gap: 22px; }
+  #hero-sprite svg, .enemy-unit > svg { max-height: 118px; width: auto; }
+  .energy-orb { left: 14px; width: 62px; height: 62px; font-size: 1.24rem; }
+  #btn-end-turn { right: 14px; width: 126px; height: 40px; }
+  #btn-end-turn .end-turn-txt { font-size: 0.92rem; }
+  .pile-btn { width: 56px; height: 64px; }
+  .pile-btn svg { width: 46px; height: 48px; }
+  #btn-draw-pile { left: 10px; }
+  #btn-discard-pile { right: 10px; }
+  #btn-exhaust-pile { right: 13px; bottom: calc(82px + var(--safe-b)); width: 50px; height: 50px; }
+  #btn-exhaust-pile svg { width: 38px; height: 38px; }
+  .card-orb { width: 28px; height: 28px; font-size: 0.92rem; top: -8px; left: -8px; }
+  .card-banner { font-size: 0.74rem; padding: 2px 4px 2px 16px; }
+  .card-body-box { padding: 9px 5px 4px; }
+  .card-body-text { font-size: 0.68rem; line-height: 1.32; }
+  .card-type-pill { font-size: 0.58rem; padding: 1px 7px; }
+}
+@media (max-width: 760px) {
+  :root { --card-w: 104px; --card-h: 152px; --art-h: 50px; --stage-bottom: 204px; }
+  #sts-topbar { height: 40px; padding: 0 8px; }
+  .tb-left, .tb-center, .tb-right { gap: 8px; }
+  .tb-stat { font-size: 0.8rem; gap: 3px; }
+  #tb-timer { display: none; }
+  #sts-relic-bar { top: 44px; left: 8px; gap: 6px; }
+  .relic-icon { width: 28px; height: 28px; font-size: 1.25rem; }
+  .battle-stage { inset: 42px 0 calc(var(--stage-bottom) + var(--safe-b)) 0; padding: 0 3% 8px 4%; }
+  .enemies-wrap { gap: 10px; }
+  .enemy-unit { padding: 4px 6px; }
+  #hero-sprite svg, .enemy-unit > svg { max-height: 96px; width: auto; }
+  .unit-hp-wrap { width: 96px; height: 13px; }
+  .unit-hp-txt { font-size: 0.66rem; }
+  .unit-name { font-size: 0.74rem; }
+  .energy-orb { left: 10px; width: 52px; height: 52px; font-size: 1.05rem; }
+  #btn-end-turn { right: 10px; width: 106px; height: 36px; }
+  #btn-end-turn .end-turn-txt { font-size: 0.82rem; letter-spacing: 1px; }
+  .pile-btn { width: 48px; height: 56px; }
+  .pile-btn svg { width: 38px; height: 40px; }
+  .pile-lbl { font-size: 0.56rem; }
+  .pile-badge { min-width: 20px; height: 20px; font-size: 0.72rem; }
+  #btn-exhaust-pile { right: 10px; bottom: calc(72px + var(--safe-b)); width: 44px; height: 44px; }
+  .card-banner { font-size: 0.66rem; }
+  .card-body-text { font-size: 0.62rem; line-height: 1.26; }
+  #select-info { left: 5%; top: 12%; max-width: 90vw; }
+  #sel-name { font-size: 2rem; }
+  #select-portrait { opacity: 0.28 !important; }
+  .stone-row { bottom: 76px; gap: 12px; }
+  .stone-btn { width: 78px; height: 78px; }
+  .ribbon-btn { padding: 10px 26px; font-size: 0.98rem; bottom: calc(16px + var(--safe-b)); }
+  #neow-whale { width: 58vw; bottom: 26%; }
+  .speech-bubble { bottom: 48%; padding: 14px 22px; font-size: 1.05rem; }
+  .neow-choices { left: 4%; width: 92vw; }
+}
+@media (max-height: 520px) {
+  :root { --card-w: 102px; --card-h: 144px; --art-h: 44px; --stage-bottom: 184px; }
+  .battle-stage { inset: 40px 0 calc(var(--stage-bottom) + var(--safe-b)) 0; padding: 0 6% 4px 7%; }
+  #hero-sprite svg, .enemy-unit > svg { max-height: 82px; width: auto; }
+  .energy-orb { width: 48px; height: 48px; font-size: 0.98rem; bottom: calc(var(--card-h) + 12px + var(--safe-b)); }
+  #btn-end-turn { width: 104px; height: 34px; bottom: calc(var(--card-h) + 14px + var(--safe-b)); }
+  .card-body-text { font-size: 0.6rem; line-height: 1.22; }
 }
 .sts-card.card-entering {
   animation: drawFlyIn 0.34s cubic-bezier(0.16, 1, 0.3, 1);
@@ -1212,10 +1377,14 @@ html, body {
 }
 .card-upgraded .card-banner { color: #86efac; }
 .card-art-frame {
-  height: 76px; border-radius: 6px; background: radial-gradient(circle, rgba(255,255,255,0.14), rgba(0,0,0,0.55));
+  height: var(--art-h); border-radius: 6px; background: #0c1018;
   border: 1.5px solid rgba(255,255,255,0.22); display: grid; place-items: center;
-  position: relative; margin: 4px 0;
+  position: relative; margin: 4px 0; overflow: visible;
 }
+.card-art-clip {
+  width: 100%; height: 100%; border-radius: 4px; overflow: hidden; display: grid; place-items: center;
+}
+.card-art-clip svg { width: 100%; height: 100%; display: block; }
 .card-type-pill {
   position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%);
   background: #334155; border: 1px solid #cbd5e1; color: #e2e8f0;
@@ -1987,59 +2156,89 @@ function getHeroPortraitSVG(heroId) {
 
 function getHeroSpriteSVG(heroId) {
   if (heroId === 'DES') {
-    return `<svg width="146" height="158" viewBox="0 0 150 160">
+    return `<svg width="156" height="168" viewBox="0 0 160 172">
       <defs>
-        <linearGradient id="hsHelm" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="55%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/></linearGradient>
-        <linearGradient id="hsBlade" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#cbd5e1"/><stop offset="60%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#94a3b8"/></linearGradient>
-        <linearGradient id="hsCape" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#991b1b"/><stop offset="100%" stop-color="#3b0707"/></linearGradient>
+        <linearGradient id="hsHelm" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef3c7"/><stop offset="42%" stop-color="#d97706"/><stop offset="100%" stop-color="#5c2808"/></linearGradient>
+        <linearGradient id="hsArmor" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#78716c"/><stop offset="50%" stop-color="#44403c"/><stop offset="100%" stop-color="#1c1917"/></linearGradient>
+        <linearGradient id="hsBlade" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#94a3b8"/><stop offset="48%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#cbd5e1"/></linearGradient>
+        <linearGradient id="hsCape" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0%" stop-color="#b91c1c"/><stop offset="60%" stop-color="#6b1010"/><stop offset="100%" stop-color="#2b0606"/></linearGradient>
+        <radialGradient id="hsEyeG" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
       </defs>
-      <ellipse cx="66" cy="148" rx="46" ry="10" fill="rgba(0,0,0,0.62)"/>
-      <path d="M44 58 C24 76, 18 112, 16 140 L40 132 L48 140 L54 96 Z" fill="url(#hsCape)" stroke="#450a0a" stroke-width="2"/>
-      <path d="M50 96 L42 142 L56 142 L64 106 L74 142 L88 142 L79 96 Z" fill="#7f1d1d" stroke="#1c1917" stroke-width="2.2"/>
-      <path d="M42 136 H57 V144 H40 Z M73 136 H89 V144 H73 Z" fill="#292524" stroke="#78716c" stroke-width="1.5"/>
-      <path d="M44 56 L84 56 L80 98 L48 98 Z" fill="#3f3f46" stroke="#b45309" stroke-width="2.2"/>
-      <path d="M48 64 H80 M52 76 H76 M56 88 H72" stroke="#71717a" stroke-width="2"/>
-      <path d="M38 56 Q46 46 58 58 L48 70 Z" fill="#b45309" stroke="#fef08a" stroke-width="1.5"/>
-      <path d="M74 68 L142 46 L146 52 L80 76 Z" fill="url(#hsBlade)" stroke="#334155" stroke-width="1.8"/>
-      <line x1="80" y1="71" x2="136" y2="52" stroke="#fff" stroke-width="1.4" opacity="0.8"/>
-      <rect x="74" y="61" width="7" height="18" rx="2" fill="#d97706" stroke="#451a03" stroke-width="1.5"/>
-      <path d="M48 22 L66 32 L86 16 L88 48 L66 61 L46 47 Z" fill="url(#hsHelm)" stroke="#451a03" stroke-width="2.5"/>
-      <path d="M54 38 L64 42 L60 45 Z M68 41 L82 36 L80 42 Z" fill="#fef08a"/>
+      <ellipse cx="68" cy="158" rx="52" ry="11" fill="rgba(0,0,0,0.68)"/>
+      <!-- 破損戰士披風與銀髮 -->
+      <path d="M46 58 C24 72 14 114 12 148 L28 138 L38 148 L48 136 L58 100 Z" fill="url(#hsCape)" stroke="#1c0808" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M48 34 C30 40 24 62 32 76 L46 66 Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.8"/>
+      <!-- 護腿與戰靴 -->
+      <path d="M50 100 L40 148 L56 148 L66 112 L78 148 L94 148 L82 100 Z" fill="#7f1d1d" stroke="#160a0a" stroke-width="2.5"/>
+      <path d="M42 126 L56 124 L58 150 L38 150 Z M74 126 L88 124 L96 150 L76 150 Z" fill="#292524" stroke="#78716c" stroke-width="2"/>
+      <!-- 鍛鐵胸甲與金飾 -->
+      <path d="M44 58 L88 58 L83 104 L49 104 Z" fill="url(#hsArmor)" stroke="#0f0c0a" stroke-width="2.6"/>
+      <path d="M47 68 Q66 74 85 68 M49 82 Q66 88 83 82" stroke="#d97706" stroke-width="2.2" fill="none"/>
+      <path d="M48 94 H84 L81 105 H51 Z" fill="#78350f" stroke="#fbbf24" stroke-width="1.5"/>
+      <!-- 層疊肩甲 -->
+      <path d="M32 62 C36 46 54 46 60 58 L50 74 L34 70 Z" fill="url(#hsHelm)" stroke="#2b1203" stroke-width="2.2"/>
+      <path d="M40 56 L52 62" stroke="#fef3c7" stroke-width="1.6" opacity="0.7"/>
+      <!-- 巨劍 -->
+      <path d="M74 72 L148 44 L156 48 L150 56 L82 82 Z" fill="url(#hsBlade)" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+      <line x1="84" y1="75" x2="146" y2="51" stroke="#fff" stroke-width="1.8" opacity="0.88"/>
+      <path d="M70 62 L81 58 L86 84 L75 88 Z" fill="#d97706" stroke="#2b1203" stroke-width="2"/>
+      <circle cx="78" cy="73" r="4" fill="#ef4444" stroke="#fef08a" stroke-width="1.2"/>
+      <!-- 黃金狼面戰盔 -->
+      <path d="M46 20 L66 32 L89 14 L92 48 L70 64 L46 50 Z" fill="url(#hsHelm)" stroke="#2b1203" stroke-width="2.8" stroke-linejoin="round"/>
+      <path d="M66 32 L70 64" stroke="#78350f" stroke-width="2" opacity="0.65"/>
+      <path d="M51 30 L61 28 M76 26 L84 22" stroke="#fef3c7" stroke-width="2" opacity="0.65"/>
+      <ellipse cx="76" cy="41" rx="12" ry="7" fill="url(#hsEyeG)"/>
+      <path d="M53 40 L64 44 L60 47 Z M70 43 L85 37 L83 44 Z" fill="#fef08a"/>
     </svg>`;
   }
   if (heroId === '3DES') {
-    return `<svg width="146" height="158" viewBox="0 0 150 160">
+    return `<svg width="156" height="168" viewBox="0 0 160 172">
       <defs>
-        <linearGradient id="hs3Armor" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7e22ce"/><stop offset="60%" stop-color="#3b0764"/><stop offset="100%" stop-color="#1e1033"/></linearGradient>
-        <linearGradient id="hs3Shield" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#581c87"/><stop offset="100%" stop-color="#1e1b4b"/></linearGradient>
+        <linearGradient id="hs3Body" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#9333ea"/><stop offset="48%" stop-color="#4c1d95"/><stop offset="100%" stop-color="#170b2b"/></linearGradient>
+        <linearGradient id="hs3Steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c4b5fd"/><stop offset="35%" stop-color="#5b21b6"/><stop offset="100%" stop-color="#1e1b4b"/></linearGradient>
+        <radialGradient id="hs3Glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f0abfc" stop-opacity="0.9"/><stop offset="100%" stop-color="#a855f7" stop-opacity="0"/></radialGradient>
       </defs>
-      <ellipse cx="68" cy="148" rx="48" ry="10" fill="rgba(0,0,0,0.62)"/>
-      <path d="M40 58 C24 82, 22 118, 22 140 L48 134 L52 98 Z" fill="#2e1065" stroke="#581c87" stroke-width="2"/>
-      <rect x="44" y="96" width="16" height="46" rx="4" fill="#312e81" stroke="#c084fc" stroke-width="2"/>
-      <rect x="70" y="96" width="16" height="46" rx="4" fill="#312e81" stroke="#c084fc" stroke-width="2"/>
-      <path d="M36 52 L96 52 L88 102 L44 102 Z" fill="url(#hs3Armor)" stroke="#d8b4fe" stroke-width="2.2"/>
-      <path d="M28 52 Q42 40 56 56 L42 70 Z" fill="#6b21a8" stroke="#e9d5ff" stroke-width="2"/>
-      <path d="M84 50 L124 58 L119 112 L98 126 L78 108 Z" fill="url(#hs3Shield)" stroke="#e9d5ff" stroke-width="3"/>
-      <circle cx="101" cy="84" r="12" stroke="#f0abfc" stroke-width="2.2" fill="rgba(240,171,252,0.12)"/>
-      <circle cx="101" cy="84" r="5" fill="#e879f9"/>
-      <path d="M47 22 L66 12 L85 22 L83 50 L49 50 Z" fill="#4c1d95" stroke="#e9d5ff" stroke-width="2.4"/>
-      <path d="M55 33 H77 L74 39 H58 Z" fill="#f0abfc"/>
+      <ellipse cx="74" cy="158" rx="54" ry="11" fill="rgba(0,0,0,0.68)"/>
+      <path d="M38 60 C20 84 16 122 18 148 L46 138 L52 102 Z" fill="#2e1065" stroke="#140726" stroke-width="2.4"/>
+      <path d="M44 102 L40 150 H60 L62 106 Z M72 106 L74 150 H94 L90 102 Z" fill="#1e1b4b" stroke="#a855f7" stroke-width="2.2"/>
+      <!-- 三重重裝胸甲 -->
+      <path d="M34 52 L100 52 L92 106 L42 106 Z" fill="url(#hs3Body)" stroke="#140726" stroke-width="2.8"/>
+      <path d="M44 66 H90 M48 80 H86 M52 94 H82" stroke="#d8b4fe" stroke-width="2" opacity="0.6"/>
+      <path d="M24 54 C30 38 52 38 58 54 L44 74 L26 68 Z" fill="url(#hs3Steel)" stroke="#140726" stroke-width="2.4"/>
+      <!-- 聖騎士巨盾 -->
+      <path d="M88 46 L136 56 L130 118 L106 136 L82 114 Z" fill="url(#hs3Steel)" stroke="#140726" stroke-width="3"/>
+      <path d="M93 53 L129 61 L124 114 L106 128 L88 110 Z" fill="none" stroke="#e9d5ff" stroke-width="2" opacity="0.7"/>
+      <circle cx="107" cy="88" r="22" fill="url(#hs3Glow)"/>
+      <circle cx="107" cy="88" r="12" fill="none" stroke="#f0abfc" stroke-width="2.6"/>
+      <polygon points="107,78 115,88 107,98 99,88" fill="#fae8ff"/>
+      <!-- 重裝頭盔與虛無光縫 -->
+      <path d="M47 22 L68 10 L89 22 L87 52 L49 52 Z" fill="url(#hs3Steel)" stroke="#140726" stroke-width="2.6"/>
+      <path d="M68 10 V52" stroke="#e9d5ff" stroke-width="1.8" opacity="0.5"/>
+      <rect x="54" y="33" width="28" height="7" rx="3" fill="#140726"/>
+      <rect x="57" y="35" width="22" height="3.5" rx="1.5" fill="#f0abfc"/>
     </svg>`;
   }
-  return `<svg width="146" height="158" viewBox="0 0 150 160">
+  return `<svg width="156" height="168" viewBox="0 0 160 172">
     <defs>
-      <linearGradient id="hsAesRobe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="65%" stop-color="#0c4a6e"/><stop offset="100%" stop-color="#082f49"/></linearGradient>
+      <linearGradient id="hsAesRobe" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0ea5e9"/><stop offset="50%" stop-color="#0c4a6e"/><stop offset="100%" stop-color="#051c2e"/></linearGradient>
+      <radialGradient id="hsAesAura" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.8"/><stop offset="100%" stop-color="#0284c7" stop-opacity="0"/></radialGradient>
     </defs>
-    <ellipse cx="66" cy="148" rx="44" ry="10" fill="rgba(0,0,0,0.62)"/>
-    <path d="M36 144 L48 56 L84 56 L98 144 L76 138 L66 146 L54 138 Z" fill="url(#hsAesRobe)" stroke="#7dd3fc" stroke-width="2.2"/>
-    <path d="M56 58 L66 142 M76 58 L70 140" stroke="rgba(186,230,253,0.35)" stroke-width="1.8"/>
-    <polygon points="66,14 90,38 66,62 42,38" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
-    <polygon points="66,24 78,38 66,52 54,38" fill="#0284c7"/>
-    <circle cx="66" cy="38" r="6" fill="#e0f2fe"/>
-    <g transform="translate(100,48)" stroke="#38bdf8" stroke-width="2" fill="rgba(56,189,248,0.2)">
-      <rect x="0" y="0" width="32" height="32" rx="4"/>
-      <line x1="16" y1="0" x2="16" y2="32"/><line x1="0" y1="16" x2="32" y2="16"/>
-      <circle cx="16" cy="16" r="4" fill="#bae6fd"/>
+    <ellipse cx="70" cy="158" rx="48" ry="10" fill="rgba(0,0,0,0.65)"/>
+    <circle cx="118" cy="70" r="32" fill="url(#hsAesAura)"/>
+    <!-- 飄逸星陣長袍 -->
+    <path d="M32 152 L46 60 L90 60 L106 152 L84 144 L70 156 L54 144 Z" fill="url(#hsAesRobe)" stroke="#071926" stroke-width="2.6"/>
+    <path d="M46 60 L32 96 L48 92 Z M90 60 L104 94 L88 92 Z" fill="#0369a1" stroke="#38bdf8" stroke-width="1.6"/>
+    <path d="M58 64 L68 148 M78 64 L72 148" stroke="#7dd3fc" stroke-width="1.8" opacity="0.45"/>
+    <!-- 棱晶法冠與面具 -->
+    <polygon points="68,12 94,39 68,66 42,39" fill="#0b1524" stroke="#38bdf8" stroke-width="3"/>
+    <polygon points="68,22 83,39 68,56 53,39" fill="#0284c7" stroke="#bae6fd" stroke-width="1.5"/>
+    <circle cx="68" cy="39" r="7" fill="#e0f2fe"/>
+    <!-- 懸浮 4x4 秘法晶體矩陣 -->
+    <g transform="translate(100,48)">
+      <polygon points="18,-6 40,6 40,30 18,42 -4,30 -4,6" fill="rgba(14,165,233,0.22)" stroke="#7dd3fc" stroke-width="2"/>
+      <rect x="4" y="4" width="28" height="28" rx="3" fill="rgba(8,47,73,0.85)" stroke="#38bdf8" stroke-width="2"/>
+      <path d="M13 4V32 M23 4V32 M4 13H32 M4 23H32" stroke="#7dd3fc" stroke-width="1.5"/>
+      <rect x="14" y="14" width="8" height="8" fill="#e0f2fe"/>
     </g>
   </svg>`;
 }
@@ -2071,136 +2270,349 @@ function getChestSVG() {
 
 function getEnemySpriteSVG(art) {
   if (art === 'slime_blue') {
-    return `<svg width="104" height="88" viewBox="0 0 108 90">
-      <defs><radialGradient id="sgBlue" cx="38%" cy="32%" r="68%"><stop offset="0%" stop-color="#94a3b8"/><stop offset="60%" stop-color="#475569"/><stop offset="100%" stop-color="#1e293b"/></radialGradient></defs>
-      <ellipse cx="54" cy="79" rx="38" ry="8" fill="rgba(0,0,0,0.6)"/>
-      <path d="M16 71 C14 48, 28 32, 42 26 C49 14, 59 14, 65 26 C80 34, 94 50, 90 71 C76 80, 32 80, 16 71 Z" fill="url(#sgBlue)" stroke="#cbd5e1" stroke-width="2.2"/>
-      <path d="M32 38 Q40 28 50 32" stroke="rgba(255,255,255,0.45)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-      <circle cx="44" cy="54" r="5.5" fill="#090d16"/><circle cx="64" cy="54" r="5.5" fill="#090d16"/>
-      <circle cx="45" cy="52" r="2.2" fill="#38bdf8"/><circle cx="65" cy="52" r="2.2" fill="#38bdf8"/>
+    return `<svg width="114" height="94" viewBox="0 0 116 96">
+      <defs><radialGradient id="sgBlue" cx="36%" cy="28%" r="70%"><stop offset="0%" stop-color="#cbd5e1"/><stop offset="48%" stop-color="#526478"/><stop offset="100%" stop-color="#1a2430"/></radialGradient></defs>
+      <ellipse cx="58" cy="84" rx="44" ry="9" fill="rgba(0,0,0,0.65)"/>
+      <path d="M14 75 C10 54 24 38 38 30 C46 14 66 12 74 28 C92 34 104 54 100 75 C82 86 32 86 14 75 Z" fill="url(#sgBlue)" stroke="#0f172a" stroke-width="3"/>
+      <path d="M22 72 C36 80 78 80 94 72" stroke="rgba(148,163,184,0.4)" stroke-width="3" fill="none"/>
+      <path d="M30 40 Q42 26 56 31" stroke="rgba(255,255,255,0.52)" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+      <circle cx="72" cy="39" r="3.5" fill="rgba(255,255,255,0.4)"/>
+      <ellipse cx="45" cy="57" rx="6" ry="7" fill="#090d16"/><ellipse cx="69" cy="57" rx="6" ry="7" fill="#090d16"/>
+      <circle cx="46" cy="55" r="2.6" fill="#38bdf8"/><circle cx="70" cy="55" r="2.6" fill="#38bdf8"/>
+      <path d="M51 67 Q57 71 63 67" stroke="#0f172a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
     </svg>`;
   }
   if (art === 'slime_green') {
-    return `<svg width="118" height="96" viewBox="0 0 120 96">
-      <defs><radialGradient id="sgGreen" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#bef264"/><stop offset="55%" stop-color="#65a30d"/><stop offset="100%" stop-color="#1a2e05"/></radialGradient></defs>
-      <ellipse cx="60" cy="85" rx="44" ry="9" fill="rgba(0,0,0,0.62)"/>
-      <path d="M14 78 C10 52, 24 24, 48 20 C56 12, 68 12, 74 22 C96 28, 108 52, 104 78 C84 88, 36 88, 14 78 Z" fill="url(#sgGreen)" stroke="#365314" stroke-width="2.8"/>
-      <path d="M28 40 Q40 26 54 30" stroke="rgba(236,252,203,0.55)" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <ellipse cx="44" cy="48" rx="8" ry="4.5" fill="#991b1b"/><circle cx="44" cy="48" r="2.2" fill="#fef08a"/>
-      <ellipse cx="74" cy="44" rx="8" ry="4.5" fill="#991b1b"/><circle cx="74" cy="44" r="2.2" fill="#fef08a"/>
-      <ellipse cx="59" cy="63" rx="6.5" ry="3.8" fill="#7f1d1d"/><circle cx="59" cy="63" r="1.8" fill="#fca5a5"/>
+    return `<svg width="126" height="102" viewBox="0 0 128 104">
+      <defs><radialGradient id="sgGreen" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#d9f99d"/><stop offset="48%" stop-color="#65a30d"/><stop offset="100%" stop-color="#1a2e05"/></radialGradient></defs>
+      <ellipse cx="64" cy="91" rx="48" ry="10" fill="rgba(0,0,0,0.68)"/>
+      <path d="M12 82 C8 54 24 26 48 20 C58 10 74 12 80 24 C102 30 116 54 112 82 C90 94 36 94 12 82 Z" fill="url(#sgGreen)" stroke="#142205" stroke-width="3.2"/>
+      <path d="M28 42 Q42 26 58 31" stroke="rgba(236,252,203,0.62)" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+      <circle cx="92" cy="52" r="5" fill="#3f6212" opacity="0.65"/><circle cx="30" cy="68" r="4" fill="#3f6212" opacity="0.65"/>
+      <ellipse cx="46" cy="50" rx="9" ry="5.5" fill="#7f1d1d" stroke="#1a0505" stroke-width="1.5"/><circle cx="46" cy="50" r="2.6" fill="#fde047"/>
+      <ellipse cx="78" cy="46" rx="9" ry="5.5" fill="#7f1d1d" stroke="#1a0505" stroke-width="1.5"/><circle cx="78" cy="46" r="2.6" fill="#fde047"/>
+      <ellipse cx="62" cy="67" rx="7.5" ry="4.5" fill="#7f1d1d" stroke="#1a0505" stroke-width="1.4"/><circle cx="62" cy="67" r="2.2" fill="#fca5a5"/>
     </svg>`;
   }
   if (art === 'golem') {
-    return `<svg width="115" height="118" viewBox="0 0 120 120">
-      <ellipse cx="60" cy="110" rx="38" ry="8" fill="rgba(0,0,0,0.5)"/>
-      <polygon points="30,36 60,16 90,36 96,94 60,108 24,94" fill="#475569" stroke="#f97316" stroke-width="3"/>
-      <rect x="40" y="46" width="40" height="12" rx="4" fill="#1e293b"/>
-      <circle cx="60" cy="52" r="5" fill="#fb923c"/>
+    return `<svg width="130" height="134" viewBox="0 0 136 140">
+      <defs><linearGradient id="sgGol" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#78716c"/><stop offset="55%" stop-color="#44403c"/><stop offset="100%" stop-color="#1c1917"/></linearGradient></defs>
+      <ellipse cx="68" cy="128" rx="48" ry="10" fill="rgba(0,0,0,0.68)"/>
+      <!-- 粗壯石臂與裂岩身軀 -->
+      <path d="M18 54 L36 44 L36 104 L16 98 Z M118 54 L100 44 L100 104 L120 98 Z" fill="#292524" stroke="#0c0a09" stroke-width="3"/>
+      <polygon points="34,36 68,14 102,36 108,108 68,124 28,108" fill="url(#sgGol)" stroke="#0c0a09" stroke-width="3.2"/>
+      <path d="M44 28 L56 54 M92 72 L76 92 M40 88 L56 96" stroke="#f97316" stroke-width="2.4" stroke-linecap="round"/>
+      <rect x="44" y="48" width="48" height="16" rx="5" fill="#0c0a09" stroke="#f97316" stroke-width="2"/>
+      <circle cx="68" cy="56" r="6" fill="#fb923c"/><circle cx="68" cy="56" r="2.6" fill="#fef08a"/>
     </svg>`;
   }
   if (art === 'phantom') {
-    return `<svg width="110" height="120" viewBox="0 0 110 120">
-      <ellipse cx="55" cy="112" rx="32" ry="7" fill="rgba(0,0,0,0.45)"/>
-      <path d="M22 104 C20 50, 32 18, 55 14 C78 18, 90 50, 88 104 L74 92 L55 106 L36 92 Z" fill="#312e81" stroke="#a855f7" stroke-width="2.5"/>
-      <ellipse cx="55" cy="48" rx="18" ry="22" fill="#e2e8f0"/>
-      <circle cx="48" cy="46" r="4" fill="#0f172a"/><circle cx="62" cy="46" r="4" fill="#0f172a"/>
+    return `<svg width="122" height="134" viewBox="0 0 126 138">
+      <defs><linearGradient id="sgPhan" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4c1d95"/><stop offset="60%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#090716"/></linearGradient></defs>
+      <ellipse cx="63" cy="128" rx="38" ry="8" fill="rgba(0,0,0,0.58)"/>
+      <path d="M22 118 C16 62 32 16 63 12 C94 16 110 62 104 118 L86 102 L72 120 L63 106 L52 120 L38 102 Z" fill="url(#sgPhan)" stroke="#0c081c" stroke-width="3"/>
+      <path d="M26 70 Q63 86 100 70" stroke="#a855f7" stroke-width="2" fill="none" opacity="0.5"/>
+      <!-- 蒼白裂紋面具 -->
+      <ellipse cx="63" cy="52" rx="20" ry="25" fill="#e2e8f0" stroke="#1e1b4b" stroke-width="2.5"/>
+      <path d="M52 30 L58 44 M72 64 L78 72" stroke="#64748b" stroke-width="1.8"/>
+      <ellipse cx="55" cy="50" rx="4.5" ry="6" fill="#090d16"/><ellipse cx="71" cy="50" rx="4.5" ry="6" fill="#090d16"/>
+      <circle cx="55" cy="50" r="2" fill="#e879f9"/><circle cx="71" cy="50" r="2" fill="#e879f9"/>
     </svg>`;
   }
   if (art === 'worm') {
-    return `<svg width="112" height="86" viewBox="0 0 116 88">
-      <ellipse cx="58" cy="78" rx="44" ry="8" fill="rgba(0,0,0,0.5)"/>
-      <path d="M18 68 Q28 38 46 52 Q62 30 78 46 Q94 36 102 62 C98 74 22 76 18 68 Z" fill="#e11d48" stroke="#fda4af" stroke-width="2.5"/>
-      <path d="M32 54 L42 36 L52 50 L64 32 L76 48 L88 38 L94 56" fill="#fde047" stroke="#ca8a04" stroke-width="1.8"/>
-      <path d="M22 52 Q10 34 26 24 M30 48 Q22 30 36 22" stroke="#38bdf8" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      <circle cx="28" cy="58" r="3.5" fill="#0f172a"/>
+    return `<svg width="126" height="96" viewBox="0 0 130 98">
+      <defs><linearGradient id="sgWorm" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f43f5e"/><stop offset="55%" stop-color="#9f1239"/><stop offset="100%" stop-color="#4c0519"/></linearGradient></defs>
+      <ellipse cx="66" cy="86" rx="50" ry="9" fill="rgba(0,0,0,0.62)"/>
+      <!-- 尖塔毛蟲風格：分段甲殼 + 絨毛金棘 + 雙觸鬚 -->
+      <path d="M20 76 C16 54 32 42 46 46 C54 34 72 34 80 44 C94 38 112 48 114 70 C106 84 26 86 20 76 Z" fill="url(#sgWorm)" stroke="#2b0712" stroke-width="3"/>
+      <path d="M34 54 L44 30 L55 48 L67 24 L80 46 L94 32 L104 54 L92 60 L78 52 L65 60 L50 52 Z" fill="#facc15" stroke="#854d0e" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M24 54 C10 34 22 18 36 22 M32 50 C24 30 34 16 46 20" stroke="#38bdf8" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="30" cy="64" r="4.5" fill="#090d16"/><circle cx="31" cy="63" r="1.6" fill="#fef08a"/>
+      <path d="M36 78 V68 M54 80 V70 M72 80 V70 M90 78 V68" stroke="#2b0712" stroke-width="2.5" opacity="0.5"/>
     </svg>`;
   }
   if (art === 'leech') {
-    return `<svg width="108" height="100" viewBox="0 0 110 100">
-      <ellipse cx="55" cy="90" rx="34" ry="7" fill="rgba(0,0,0,0.5)"/>
-      <path d="M20 56 C10 36, 28 20, 44 38 L55 24 L66 38 C82 20, 100 36, 90 56 C76 52, 66 64, 55 78 C44 64, 34 52, 20 56 Z" fill="#4c1d95" stroke="#c084fc" stroke-width="2.5"/>
-      <circle cx="47" cy="48" r="4.5" fill="#f43f5e"/><circle cx="63" cy="48" r="4.5" fill="#f43f5e"/>
-      <path d="M47 62 L51 68 L55 62 L59 68 L63 62" stroke="#f8fafc" stroke-width="2" fill="none"/>
+    return `<svg width="124" height="112" viewBox="0 0 128 116">
+      <defs><radialGradient id="sgLeech" cx="50%" cy="42%" r="58%"><stop offset="0%" stop-color="#9333ea"/><stop offset="60%" stop-color="#4c1d95"/><stop offset="100%" stop-color="#1a0933"/></radialGradient></defs>
+      <ellipse cx="64" cy="104" rx="40" ry="8" fill="rgba(0,0,0,0.58)"/>
+      <!-- 鋸齒蝠翼與獠牙吸盤 -->
+      <path d="M10 46 C22 22 44 26 52 44 L64 26 L76 44 C84 26 106 22 118 46 L102 68 L88 58 L78 76 L64 92 L50 76 L40 58 L26 68 Z" fill="url(#sgLeech)" stroke="#140726" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M24 44 L44 52 M104 44 L84 52" stroke="#c084fc" stroke-width="2" opacity="0.55"/>
+      <circle cx="54" cy="54" r="5.5" fill="#be123c" stroke="#140726" stroke-width="1.5"/><circle cx="54" cy="54" r="2.2" fill="#fef08a"/>
+      <circle cx="74" cy="54" r="5.5" fill="#be123c" stroke="#140726" stroke-width="1.5"/><circle cx="74" cy="54" r="2.2" fill="#fef08a"/>
+      <path d="M52 70 L57 78 L64 70 L71 78 L76 70" stroke="#f8fafc" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
     </svg>`;
   }
   if (art === 'hound') {
-    return `<svg width="122" height="106" viewBox="0 0 124 108">
-      <ellipse cx="62" cy="98" rx="44" ry="8" fill="rgba(0,0,0,0.52)"/>
-      <path d="M24 88 L34 52 L60 44 L92 38 L106 54 L96 68 L84 64 L88 90 L74 90 L70 70 L46 72 L40 90 Z" fill="#7f1d1d" stroke="#f87171" stroke-width="2.8"/>
-      <polygon points="86,38 96,18 102,38" fill="#991b1b" stroke="#fca5a5" stroke-width="2"/>
-      <circle cx="90" cy="48" r="4" fill="#fde047"/>
-      <path d="M100 58 L112 54 L106 64" fill="#f8fafc"/>
+    return `<svg width="136" height="116" viewBox="0 0 140 120">
+      <defs><linearGradient id="sgHound" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#b91c1c"/><stop offset="55%" stop-color="#7f1d1d"/><stop offset="100%" stop-color="#2b0707"/></linearGradient></defs>
+      <ellipse cx="70" cy="108" rx="52" ry="9" fill="rgba(0,0,0,0.65)"/>
+      <path d="M22 98 L34 54 L68 46 L104 38 L122 56 L110 74 L94 68 L98 100 L82 100 L78 76 L50 78 L42 100 Z" fill="url(#sgHound)" stroke="#1a0505" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M46 48 L56 36 L66 46 L76 34 L86 42" stroke="#fca5a5" stroke-width="2.5" fill="none"/>
+      <polygon points="94,38 106,14 114,40" fill="#991b1b" stroke="#1a0505" stroke-width="2.4"/>
+      <circle cx="102" cy="50" r="4.5" fill="#fef08a"/>
+      <path d="M112 62 L126 57 L118 69 Z" fill="#f8fafc" stroke="#1a0505" stroke-width="1.4"/>
     </svg>`;
   }
   if (art === 'sentry') {
-    return `<svg width="122" height="128" viewBox="0 0 124 130">
-      <ellipse cx="62" cy="120" rx="42" ry="8" fill="rgba(0,0,0,0.55)"/>
-      <rect x="26" y="24" width="72" height="88" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="4"/>
-      <rect x="36" y="34" width="52" height="68" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
-      <rect x="44" y="48" width="36" height="14" rx="4" fill="#dc2626"/>
-      <circle cx="62" cy="55" r="5" fill="#fef08a"/>
-      <path d="M44 78 H80 M44 88 H80" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+    return `<svg width="132" height="142" viewBox="0 0 136 146">
+      <defs><linearGradient id="sgSent" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#475569"/><stop offset="50%" stop-color="#1e293b"/><stop offset="100%" stop-color="#090d16"/></linearGradient></defs>
+      <ellipse cx="68" cy="134" rx="46" ry="9" fill="rgba(0,0,0,0.68)"/>
+      <polygon points="68,10 106,36 102,118 68,132 34,118 30,36" fill="url(#sgSent)" stroke="#090d16" stroke-width="3.5"/>
+      <polygon points="68,24 94,42 90,110 68,120 46,110 42,42" fill="#0f172a" stroke="#d97706" stroke-width="2.5"/>
+      <rect x="48" y="54" width="40" height="16" rx="4" fill="#991b1b" stroke="#fca5a5" stroke-width="1.6"/>
+      <circle cx="68" cy="62" r="6" fill="#fde047"/>
+      <path d="M48 86 H88 M52 98 H84" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
     </svg>`;
   }
   if (art === 'wraith') {
-    return `<svg width="114" height="124" viewBox="0 0 116 126">
-      <ellipse cx="58" cy="116" rx="34" ry="7" fill="rgba(0,0,0,0.48)"/>
-      <path d="M24 108 C18 60, 30 16, 58 12 C86 16, 98 60, 92 108 L78 92 L58 110 L38 92 Z" fill="#0f172a" stroke="#2dd4bf" stroke-width="2.8"/>
-      <circle cx="58" cy="48" r="19" fill="#134e4a" stroke="#5eead4" stroke-width="2.2"/>
-      <path d="M58 34 V48 L68 54" stroke="#fde047" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <circle cx="50" cy="46" r="3" fill="#f43f5e"/><circle cx="66" cy="46" r="3" fill="#f43f5e"/>
+    return `<svg width="124" height="136" viewBox="0 0 128 140">
+      <defs><linearGradient id="sgWraith" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#115e59"/><stop offset="55%" stop-color="#0f172a"/><stop offset="100%" stop-color="#042f2e"/></linearGradient></defs>
+      <ellipse cx="64" cy="128" rx="38" ry="8" fill="rgba(0,0,0,0.58)"/>
+      <path d="M24 120 C18 64 32 16 64 12 C96 16 110 64 104 120 L86 102 L64 122 L42 102 Z" fill="url(#sgWraith)" stroke="#2dd4bf" stroke-width="2.6"/>
+      <circle cx="64" cy="52" r="22" fill="#090d16" stroke="#5eead4" stroke-width="2.6"/>
+      <path d="M64 36 V52 L76 58" stroke="#fde047" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="55" cy="50" r="3.5" fill="#f43f5e"/><circle cx="73" cy="50" r="3.5" fill="#f43f5e"/>
     </svg>`;
   }
   if (art === 'elite_hunter') {
-    return `<svg width="132" height="145" viewBox="0 0 130 145">
-      <ellipse cx="65" cy="134" rx="44" ry="9" fill="rgba(0,0,0,0.55)"/>
-      <polygon points="65,12 108,44 98,125 65,138 32,125 22,44" fill="#450a0a" stroke="#f43f5e" stroke-width="3.5"/>
-      <path d="M35 32 L14 8 M95 32 L116 8" stroke="#fb7185" stroke-width="5" stroke-linecap="round"/>
-      <polygon points="65,44 84,65 65,88 46,65" fill="#f43f5e"/>
-      <circle cx="65" cy="65" r="8" fill="#fef08a"/>
+    return `<svg width="144" height="158" viewBox="0 0 144 158">
+      <defs><linearGradient id="sgHunt" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#9f1239"/><stop offset="55%" stop-color="#450a0a"/><stop offset="100%" stop-color="#1a0404"/></linearGradient></defs>
+      <ellipse cx="72" cy="146" rx="50" ry="10" fill="rgba(0,0,0,0.68)"/>
+      <path d="M36 38 L10 8 L46 28 M108 38 L134 8 L98 28" fill="#be123c" stroke="#1a0404" stroke-width="3"/>
+      <polygon points="72,14 118,48 108,136 72,150 36,136 26,48" fill="url(#sgHunt)" stroke="#1a0404" stroke-width="3.5"/>
+      <polygon points="72,44 96,70 72,98 48,70" fill="#e11d48" stroke="#fda4af" stroke-width="2.2"/>
+      <circle cx="72" cy="70" r="10" fill="#fef08a"/><circle cx="72" cy="70" r="4" fill="#7f1d1d"/>
     </svg>`;
   }
   if (art === 'elite_obelisk') {
-    return `<svg width="132" height="145" viewBox="0 0 130 145">
-      <ellipse cx="65" cy="134" rx="44" ry="9" fill="rgba(0,0,0,0.55)"/>
-      <polygon points="65,6 100,48 92,130 38,130 30,48" fill="#1e1b4b" stroke="#38bdf8" stroke-width="3.5"/>
-      <circle cx="65" cy="58" r="18" fill="#0f172a" stroke="#c084fc" stroke-width="3"/>
-      <circle cx="65" cy="58" r="8" fill="#38bdf8"/>
-      <path d="M46 94 H84 M52 108 H78" stroke="#7dd3fc" stroke-width="3"/>
+    return `<svg width="144" height="158" viewBox="0 0 144 158">
+      <defs><linearGradient id="sgObe" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#312e81"/><stop offset="55%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#09071a"/></linearGradient></defs>
+      <ellipse cx="72" cy="146" rx="48" ry="10" fill="rgba(0,0,0,0.68)"/>
+      <polygon points="72,6 112,50 102,140 42,140 32,50" fill="url(#sgObe)" stroke="#38bdf8" stroke-width="3.2"/>
+      <circle cx="72" cy="64" r="22" fill="#090d16" stroke="#c084fc" stroke-width="3"/>
+      <circle cx="72" cy="64" r="10" fill="#38bdf8"/><circle cx="72" cy="64" r="4" fill="#fff"/>
+      <path d="M50 104 H94 M56 118 H88" stroke="#7dd3fc" stroke-width="3.2" stroke-linecap="round"/>
     </svg>`;
   }
   if (art === 'boss_colossus') {
-    return `<svg width="175" height="185" viewBox="0 0 180 185">
-      <ellipse cx="90" cy="172" rx="68" ry="12" fill="rgba(0,0,0,0.65)"/>
-      <polygon points="90,8 156,46 164,136 90,170 16,136 24,46" fill="#1e1b4b" stroke="#ef4444" stroke-width="4.5"/>
-      <polygon points="90,34 134,62 134,122 90,146 46,122 46,62" fill="#312e81" stroke="#f59e0b" stroke-width="3"/>
-      <circle cx="90" cy="88" r="24" fill="#0f172a" stroke="#ef4444" stroke-width="4"/>
-      <circle cx="90" cy="88" r="11" fill="#fde047"/>
-      <circle cx="58" cy="64" r="6" fill="#ef4444"/><circle cx="122" cy="64" r="6" fill="#ef4444"/>
+    return `<svg width="186" height="196" viewBox="0 0 190 198">
+      <defs>
+        <linearGradient id="sgBoss" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4c1d95"/><stop offset="45%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#090714"/></linearGradient>
+        <radialGradient id="sgBossCore" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#ef4444"/><stop offset="100%" stop-color="#7f1d1d" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="95" cy="184" rx="74" ry="13" fill="rgba(0,0,0,0.72)"/>
+      <polygon points="95,8 166,48 176,144 95,182 14,144 24,48" fill="url(#sgBoss)" stroke="#dc2626" stroke-width="4.5"/>
+      <polygon points="95,34 142,64 142,130 95,156 48,130 48,64" fill="#1e1b4b" stroke="#f59e0b" stroke-width="3"/>
+      <circle cx="95" cy="94" r="40" fill="url(#sgBossCore)"/>
+      <circle cx="95" cy="94" r="24" fill="#090d16" stroke="#ef4444" stroke-width="4"/>
+      <polygon points="95,78 106,94 95,110 84,94" fill="#fde047"/>
+      <circle cx="60" cy="68" r="7" fill="#ef4444"/><circle cx="130" cy="68" r="7" fill="#ef4444"/>
     </svg>`;
   }
-  return `<svg width="104" height="104" viewBox="0 0 100 100">
-    <ellipse cx="50" cy="92" rx="32" ry="7" fill="rgba(0,0,0,0.5)"/>
-    <circle cx="50" cy="48" r="32" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
-    <ellipse cx="50" cy="48" rx="22" ry="13" fill="#f8fafc"/>
-    <circle cx="50" cy="48" r="8" fill="#0284c7"/><circle cx="50" cy="48" r="3.5" fill="#000"/>
+  // eye (密文窺探者 / 逆向分析者)
+  return `<svg width="116" height="116" viewBox="0 0 116 116">
+    <defs><radialGradient id="sgEye" cx="42%" cy="38%" r="60%"><stop offset="0%" stop-color="#475569"/><stop offset="65%" stop-color="#1e293b"/><stop offset="100%" stop-color="#090d16"/></radialGradient></defs>
+    <ellipse cx="58" cy="104" rx="38" ry="8" fill="rgba(0,0,0,0.6)"/>
+    <circle cx="58" cy="54" r="36" fill="url(#sgEye)" stroke="#38bdf8" stroke-width="3"/>
+    <path d="M32 54 Q58 28 84 54 Q58 80 32 54 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+    <circle cx="58" cy="54" r="11" fill="#0284c7"/><circle cx="58" cy="54" r="5" fill="#090d16"/><circle cx="55" cy="51" r="2" fill="#fff"/>
   </svg>`;
 }
 
+// ==================== 32 款貼合卡牌名稱的全幅暗黑奇幻卡牌插畫 ====================
 function getCardArtSVG(art) {
   const m = {
-    slash: `<svg width="68" height="54" viewBox="0 0 70 56"><path d="M10 46 Q35 6 62 14 Q38 24 22 48 Z" fill="#fb923c" stroke="#fef3c7" stroke-width="2"/></svg>`,
-    shield: `<svg width="56" height="56" viewBox="0 0 60 60"><path d="M12 10 L30 4 L48 10 V30 C48 43 38 51 30 55 C22 51 12 43 12 30 Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2.5"/></svg>`,
-    burst: `<svg width="62" height="54" viewBox="0 0 64 56"><polygon points="32,3 39,20 58,18 43,31 50,49 32,38 14,49 21,31 6,18 25,20" fill="#f43f5e" stroke="#fde047" stroke-width="2"/></svg>`,
-    multi: `<svg width="64" height="52" viewBox="0 0 64 52"><path d="M8 40 L44 8 M16 44 L52 12 M24 48 L58 18" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round"/></svg>`,
-    wave: `<svg width="66" height="52" viewBox="0 0 66 52"><path d="M6 34 Q20 8 34 28 T62 20" stroke="#38bdf8" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M6 44 Q20 20 34 38 T62 32" stroke="#f97316" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`,
-    key: `<svg width="58" height="54" viewBox="0 0 60 54"><circle cx="20" cy="27" r="11" stroke="#fde047" stroke-width="4" fill="none"/><path d="M31 27 H54 M44 27 V36 M52 27 V34" stroke="#fde047" stroke-width="4" stroke-linecap="round"/></svg>`,
-    swap: `<svg width="58" height="52" viewBox="0 0 60 52"><path d="M10 18 H46 L38 10 M50 34 H14 L22 42" stroke="#c084fc" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-    matrix: `<svg width="54" height="54" viewBox="0 0 56 56"><rect x="8" y="8" width="40" height="40" rx="4" stroke="#38bdf8" stroke-width="2.5" fill="rgba(56,189,248,0.15)"/><path d="M21 8V48M35 8V48M8 21H48M8 35H48" stroke="#7dd3fc" stroke-width="2"/><rect x="22" y="22" width="12" height="12" fill="#38bdf8"/></svg>`,
-    bolt: `<svg width="54" height="54" viewBox="0 0 56 56"><polygon points="32,4 12,31 26,31 22,52 44,24 30,24" fill="#fde047" stroke="#f59e0b" stroke-width="2"/></svg>`,
-    aura: `<svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="20" stroke="#f59e0b" stroke-width="3" stroke-dasharray="6 4" fill="rgba(245,158,11,0.18)"/><circle cx="28" cy="28" r="9" fill="#fde047"/></svg>`,
-    glitch: `<svg width="56" height="52" viewBox="0 0 56 52"><path d="M8 14 H36 M20 26 H48 M12 38 H42" stroke="#94a3b8" stroke-width="4"/><circle cx="28" cy="26" r="6" fill="#ef4444"/></svg>`
+    slash: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#220b0c"/><radialGradient id="ca1" cx="55%" cy="45%" r="60%"><stop offset="0%" stop-color="#ea580c" stop-opacity="0.55"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient><rect width="130" height="76" fill="url(#ca1)"/>
+      <path d="M16 64 Q60 8 116 14 Q74 34 38 68 Z" fill="#fb923c" stroke="#fef3c7" stroke-width="2.2"/>
+      <path d="M26 60 Q64 20 108 18" stroke="#fff" stroke-width="2" fill="none" opacity="0.85"/>
+      <circle cx="96" cy="40" r="2.2" fill="#fde047"/><circle cx="42" cy="24" r="1.8" fill="#fdba74"/>
+    </svg>`,
+    twin_slash: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#1d0b18"/>
+      <path d="M14 60 Q58 18 112 10 Q72 32 32 66 Z" fill="#f97316" stroke="#fef3c7" stroke-width="1.8"/>
+      <path d="M20 12 Q66 36 116 64 Q64 46 14 26 Z" fill="#e879f9" stroke="#fae8ff" stroke-width="1.8" opacity="0.9"/>
+      <circle cx="65" cy="38" r="7" fill="#fef08a" opacity="0.7"/>
+    </svg>`,
+    multi: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#241008"/>
+      <path d="M14 56 L66 10 M32 62 L84 14 M50 66 L102 18 M68 68 L118 22" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>
+      <path d="M14 56 L66 10 M32 62 L84 14 M50 66 L102 18 M68 68 L118 22" stroke="#fef3c7" stroke-width="2" stroke-linecap="round"/>
+    </svg>`,
+    heavy_hammer: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#1a121b"/>
+      <ellipse cx="72" cy="64" rx="46" ry="8" fill="#f59e0b" opacity="0.35"/>
+      <path d="M24 58 L64 34" stroke="#78350f" stroke-width="7" stroke-linecap="round"/>
+      <polygon points="56,14 96,24 88,54 48,44" fill="#64748b" stroke="#e2e8f0" stroke-width="2.2"/>
+      <path d="M90 54 L108 62 M94 42 L114 42 M82 60 L90 70" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>`,
+    execute_blade: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#21060b"/>
+      <circle cx="65" cy="38" r="28" fill="#991b1b" opacity="0.45"/>
+      <path d="M22 64 L96 10 L110 14 L34 68 Z" fill="#f8fafc" stroke="#ef4444" stroke-width="2"/>
+      <path d="M24 52 L42 66" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
+      <path d="M84 10 Q114 26 96 64" stroke="#f43f5e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    </svg>`,
+    pommel: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#1c1410"/>
+      <path d="M24 20 L86 50" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="88" cy="52" r="14" fill="#d97706" stroke="#fef08a" stroke-width="2.5"/>
+      <path d="M98 34 L112 28 M104 52 L118 54 M96 64 L106 72" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>`,
+    shield: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#0d1b2a"/>
+      <circle cx="65" cy="38" r="30" fill="#0284c7" opacity="0.28"/>
+      <path d="M40 12 L65 5 L90 12 V38 C90 54 77 64 65 70 C53 64 40 54 40 38 Z" fill="#0369a1" stroke="#bae6fd" stroke-width="2.6"/>
+      <path d="M65 9 V65 M44 30 H86" stroke="#e0f2fe" stroke-width="2.2" opacity="0.7"/>
+    </svg>`,
+    iron_wall: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#141921"/>
+      <path d="M16 76 V20 H34 V30 H52 V20 H78 V30 H96 V20 H114 V76 Z" fill="#475569" stroke="#cbd5e1" stroke-width="2.2"/>
+      <path d="M16 44 H114 M16 60 H114 M44 30 V44 M86 30 V44 M65 44 V60" stroke="#0f172a" stroke-width="2.2"/>
+    </svg>`,
+    fortress: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#161024"/>
+      <path d="M22 76 V22 L38 12 L54 22 V76 M76 76 V22 L92 12 L108 22 V76" fill="#312e81" stroke="#a5b4fc" stroke-width="2"/>
+      <rect x="44" y="30" width="42" height="46" fill="#1e1b4b" stroke="#c084fc" stroke-width="2.2"/>
+      <path d="M56 76 V52 Q65 42 74 52 V76 Z" fill="#fde047" opacity="0.8"/>
+    </svg>`,
+    phantom_shield: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#140924"/>
+      <path d="M40 14 L65 7 L90 14 V38 C90 54 77 64 65 69 C53 64 40 54 40 38 Z" fill="rgba(168,85,247,0.35)" stroke="#f0abfc" stroke-width="2.5" stroke-dasharray="6 3"/>
+      <path d="M24 58 Q36 32 46 38 M106 58 Q94 32 84 38" stroke="#c084fc" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <circle cx="65" cy="36" r="8" fill="#fae8ff" opacity="0.7"/>
+    </svg>`,
+    cleanse: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#0d1724"/>
+      <polygon points="48,0 82,0 98,76 32,76" fill="#fef08a" opacity="0.32"/>
+      <polygon points="58,0 72,0 80,76 50,76" fill="#fef9c3" opacity="0.65"/>
+      <polygon points="65,16 71,32 87,38 71,44 65,60 59,44 43,38 59,32" fill="#fff"/>
+    </svg>`,
+    burst: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#210912"/>
+      <polygon points="65,4 75,26 102,20 82,38 96,64 65,50 34,64 48,38 28,20 55,26" fill="#f43f5e" stroke="#fde047" stroke-width="2.2"/>
+      <circle cx="65" cy="38" r="10" fill="#fef08a"/>
+    </svg>`,
+    wave: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#0b1a29"/>
+      <path d="M8 50 Q38 10 66 38 T122 24" stroke="#38bdf8" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M8 62 Q40 28 68 50 T122 42" stroke="#f97316" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    </svg>`,
+    whirlwind: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#18121f"/>
+      <ellipse cx="65" cy="24" rx="44" ry="10" fill="none" stroke="#e2e8f0" stroke-width="3.2"/>
+      <ellipse cx="65" cy="40" rx="34" ry="8" fill="none" stroke="#fb923c" stroke-width="3"/>
+      <ellipse cx="65" cy="56" rx="22" ry="6" fill="none" stroke="#f8fafc" stroke-width="2.6"/>
+      <path d="M22 22 L108 42 M106 20 L24 44" stroke="#fde047" stroke-width="2" opacity="0.8"/>
+    </svg>`,
+    swap: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#1c1124"/>
+      <path d="M24 24 H98 L84 12" stroke="#fbbf24" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M106 52 H32 L46 64" stroke="#c084fc" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="65" cy="38" r="6" fill="#fef08a"/>
+    </svg>`,
+    key: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#1e170a"/>
+      <circle cx="42" cy="38" r="16" stroke="#facc15" stroke-width="5" fill="rgba(250,204,21,0.14)"/>
+      <path d="M58 38 H108 M84 38 V52 M98 38 V49" stroke="#fde047" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="42" cy="38" r="5" fill="#fef9c3"/>
+    </svg>`,
+    whetstone: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#1e120c"/>
+      <polygon points="22,64 106,16 112,24 30,68" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+      <path d="M62 40 L54 22 M68 38 L78 18 M74 42 L94 34 M56 44 L40 34" stroke="#fde047" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="66" cy="40" r="6" fill="#fb923c"/>
+    </svg>`,
+    blood: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#210609"/>
+      <path d="M65 8 C84 30 92 48 82 62 C74 71 56 71 48 62 C38 48 46 30 65 8 Z" fill="#dc2626" stroke="#fca5a5" stroke-width="2.2"/>
+      <path d="M56 46 Q58 34 66 26" stroke="#fecaca" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </svg>`,
+    cripple: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#1e0b10"/>
+      <circle cx="65" cy="38" r="24" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="8 4"/>
+      <path d="M36 16 L94 60 M94 16 L36 60" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="65" cy="38" r="7" fill="#ef4444"/>
+    </svg>`,
+    aura: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#18120c"/>
+      <circle cx="65" cy="38" r="28" fill="none" stroke="#f59e0b" stroke-width="2.6" stroke-dasharray="7 4"/>
+      <polygon points="65,12 89,52 41,52" fill="none" stroke="#fde047" stroke-width="2"/>
+      <circle cx="65" cy="38" r="10" fill="#fef08a"/>
+    </svg>`,
+    void_aura: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#12071f"/>
+      <circle cx="65" cy="38" r="29" fill="#581c87" opacity="0.45"/>
+      <path d="M34 38 Q65 12 96 38 Q65 64 34 38 Z" fill="#1e1b4b" stroke="#e879f9" stroke-width="2.5"/>
+      <circle cx="65" cy="38" r="9" fill="#f0abfc"/><circle cx="65" cy="38" r="4" fill="#12071f"/>
+    </svg>`,
+    ash_burst: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#1a0b1d"/>
+      <path d="M40 76 Q52 38 65 8 Q78 38 90 76 Z" fill="#a855f7" opacity="0.85"/>
+      <path d="M52 76 Q60 44 65 22 Q70 44 78 76 Z" fill="#fde047"/>
+      <circle cx="38" cy="32" r="2.5" fill="#f0abfc"/><circle cx="94" cy="24" r="3" fill="#fde047"/><circle cx="88" cy="46" r="2" fill="#e879f9"/>
+    </svg>`,
+    soul_pyre: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#1c0916"/>
+      <path d="M32 72 C28 42 52 28 65 6 C78 28 102 42 98 72 Z" fill="#c026d3"/>
+      <path d="M46 72 C44 50 58 38 65 22 C72 38 86 50 84 72 Z" fill="#fb923c"/>
+      <path d="M56 72 C56 58 62 50 65 40 C68 50 74 58 74 72 Z" fill="#fef08a"/>
+    </svg>`,
+    sanctuary: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#0f1526"/>
+      <path d="M36 76 V34 Q65 4 94 34 V76 Z" fill="#1e293b" stroke="#fde047" stroke-width="2.6"/>
+      <path d="M46 76 V38 Q65 18 84 38 V76 Z" fill="#38bdf8" opacity="0.45"/>
+      <path d="M65 20 V76 M46 46 H84" stroke="#fef3c7" stroke-width="2"/>
+    </svg>`,
+    roar: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#1f0d14"/>
+      <circle cx="65" cy="38" r="14" fill="none" stroke="#fde047" stroke-width="2.5"/>
+      <circle cx="65" cy="38" r="26" fill="none" stroke="#f97316" stroke-width="2.5" stroke-dasharray="10 5"/>
+      <circle cx="65" cy="38" r="38" fill="none" stroke="#ef4444" stroke-width="2" opacity="0.6"/>
+      <polygon points="50,30 60,34 52,38" fill="#fef08a"/><polygon points="80,30 70,34 78,38" fill="#fef08a"/>
+    </svg>`,
+    matrix: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#071929"/>
+      <rect x="37" y="10" width="56" height="56" rx="5" fill="rgba(14,165,233,0.18)" stroke="#38bdf8" stroke-width="2.5"/>
+      <path d="M56 10V66 M74 10V66 M37 29H93 M37 47H93" stroke="#7dd3fc" stroke-width="1.8"/>
+      <rect x="57" y="30" width="16" height="16" fill="#38bdf8"/>
+      <circle cx="65" cy="38" r="4" fill="#e0f2fe"/>
+    </svg>`,
+    prism: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#081726"/>
+      <line x1="8" y1="44" x2="54" y2="38" stroke="#f8fafc" stroke-width="3.5"/>
+      <path d="M76 36 L124 22 M76 40 L124 40 M76 44 L124 58" stroke="#38bdf8" stroke-width="3" opacity="0.85"/>
+      <polygon points="65,10 92,62 38,62" fill="rgba(56,189,248,0.28)" stroke="#bae6fd" stroke-width="2.6"/>
+    </svg>`,
+    arc_spark: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#081524"/>
+      <path d="M16 52 L48 26 L58 42 L88 14 L94 30 L118 20" stroke="#38bdf8" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M16 52 L48 26 L58 42 L88 14 L94 30 L118 20" stroke="#e0f2fe" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+    starfall: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#091124"/>
+      <path d="M22 64 L54 14 M54 68 L86 10 M84 62 L114 18" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="24" cy="60" r="6" fill="#fef08a"/><circle cx="56" cy="64" r="7" fill="#fde047"/><circle cx="86" cy="58" r="5.5" fill="#bae6fd"/>
+    </svg>`,
+    scroll: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#1c150e"/>
+      <rect x="30" y="16" width="70" height="44" rx="4" fill="#e7d7b8" stroke="#92400e" stroke-width="2.4"/>
+      <rect x="24" y="12" width="12" height="52" rx="4" fill="#b45309" stroke="#fef3c7" stroke-width="1.5"/>
+      <rect x="94" y="12" width="12" height="52" rx="4" fill="#b45309" stroke="#fef3c7" stroke-width="1.5"/>
+      <path d="M44 28 H86 M44 38 H82 M44 48 H74" stroke="#78350f" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="82" cy="48" r="6" fill="#dc2626"/>
+    </svg>`,
+    bolt: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#1e170a"/>
+      <polygon points="74,6 44,40 62,40 54,70 88,32 68,32" fill="#fde047" stroke="#f59e0b" stroke-width="2.2" stroke-linejoin="round"/>
+    </svg>`,
+    glitch: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+      <rect width="130" height="76" fill="#141418"/>
+      <path d="M18 22 H74 M44 38 H112 M24 54 H88" stroke="#64748b" stroke-width="5"/>
+      <path d="M30 22 H54 M66 38 H96 M40 54 H64" stroke="#ef4444" stroke-width="3"/>
+      <circle cx="65" cy="38" r="9" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/>
+    </svg>`
   };
   return m[art] || m.slash;
 }
@@ -3745,7 +4157,10 @@ async function startCombatFromSnapshot(roomData) {
     tdesStage: stage3, tdesProg: 0,
     aesSteps: [false, false, false, false], isFinalAes,
     powerBlk: 0, powerRetain: false, powerAes: 0,
-    powerDesMirror: false, powerTdesEternal: false, powerTdesVoid: 0
+    powerDesMirror: false, powerTdesEternal: false, powerTdesVoid: 0,
+    powerDesFlow: 0, powerDesBlade: 0, powerTdesDraw: 0,
+    powerAesMana: 0, powerAesArch: 0,
+    pendingExhaustDraw: 0, nextTurnExtraDraw: 0, inTurnEnd: false
   };
 
   document.getElementById('hero-sprite').innerHTML = getHeroSpriteSVG(G.hero.id);
@@ -3871,6 +4286,11 @@ function exhaustCard(card, showFly = false, startX = 0, startY = 0) {
     const alive = C.enemies.filter(e => e.hp > 0);
     if (alive.length > 0) hitEnemy(alive[Math.floor(Math.random() * alive.length)], gain, true);
     popUnitText(document.getElementById('hero-unit'), '✨ 虛無共鳴!', '#e879f9');
+  }
+  // 3DES 能力【灰燼汲取】連動：每有牌消耗，抽牌（回合末虛無消耗則計入下回合多抽）
+  if (C.powerTdesDraw > 0) {
+    if (C.inTurnEnd) C.nextTurnExtraDraw += C.powerTdesDraw;
+    else C.pendingExhaustDraw += C.powerTdesDraw;
   }
 }
 
@@ -4066,19 +4486,24 @@ function drawTargetingArrow(x1, y1, x2, y2, locked) {
   `;
 }
 
+function getCardDropLineY() {
+  return window.innerHeight - (window.innerHeight < 540 ? 132 : window.innerHeight < 760 ? 176 : 210);
+}
+
 function updateCardDrag(e) {
   if (!activeDrag) return;
   activeDrag.curX = e.clientX;
   activeDrag.curY = e.clientY;
   const { ghost, needsTarget } = activeDrag;
+  const gw = ghost.offsetWidth || 136;
+  const gh = ghost.offsetHeight || 190;
 
   if (needsTarget) {
-    // 單體攻擊牌：卡牌懸浮在手牌上方中央，射出紅色/金色曲線箭頭指向目標
     const anchorX = window.innerWidth / 2;
-    const anchorY = window.innerHeight - 250;
-    ghost.style.left = (anchorX - 76) + 'px';
-    ghost.style.top = (anchorY - 30) + 'px';
-    ghost.style.transform = 'scale(1.08)';
+    const anchorY = window.innerHeight - Math.min(240, gh + 44);
+    ghost.style.left = (anchorX - gw / 2) + 'px';
+    ghost.style.top = (anchorY - 24) + 'px';
+    ghost.style.transform = 'scale(1.06)';
 
     const hitIdx = findEnemyAtPoint(e.clientX, e.clientY);
     if (hitIdx !== activeDrag.hoveredEnemyIdx) {
@@ -4094,13 +4519,13 @@ function updateCardDrag(e) {
       const el = document.getElementById('enemy-' + en.uid);
       if (el) el.classList.add('drop-hover');
     }
-    drawTargetingArrow(anchorX, anchorY - 25, e.clientX, e.clientY, hitIdx >= 0);
+    drawTargetingArrow(anchorX, anchorY - 18, e.clientX, e.clientY, hitIdx >= 0);
   } else {
-    // 技能 / 能力 / 全體牌：卡牌跟隨游標移動，拖入上方施放區發光
-    ghost.style.left = (e.clientX - 76) + 'px';
-    ghost.style.top = (e.clientY - 107) + 'px';
-    const inZone = (e.clientY < window.innerHeight - 215);
-    ghost.style.transform = inZone ? 'scale(1.12)' : 'scale(0.98)';
+    const touchLift = (e.pointerType === 'touch') ? 46 : 0;
+    ghost.style.left = (e.clientX - gw / 2) + 'px';
+    ghost.style.top = (e.clientY - gh / 2 - touchLift) + 'px';
+    const inZone = (e.clientY < getCardDropLineY());
+    ghost.style.transform = inZone ? 'scale(1.1)' : 'scale(0.96)';
     document.getElementById('drag-drop-zone').classList.toggle('hot', inZone);
   }
 }
@@ -4134,14 +4559,14 @@ function finishCardDrag(e) {
       playCard(handIdx, hoveredEnemyIdx, dropX, dropY);
     }
   } else {
-    if (dropY < window.innerHeight - 215) {
+    if (dropY < getCardDropLineY()) {
       playCard(handIdx, -1, dropX, dropY);
     }
   }
 }
 
 // ==================== 8. 即時動態數值計算 + 懸停/長按資訊卡 + 攻防動畫 ====================
-function calcCardRawDmg(card, playedBefore = null) {
+function calcCardRawDmg(card, playedBefore = null, target = null) {
   const C = G && G.combat;
   if (!C) return card.damage;
   const played = (playedBefore !== null) ? playedBefore : C.playedThisTurn;
@@ -4149,6 +4574,8 @@ function calcCardRawDmg(card, playedBefore = null) {
   if (card.special === 'scale_exhaust') return card.damage + (C.exhaustPile ? C.exhaustPile.length : 0) * 4;
   if (card.special === 'dmg_eq_blk') return C.block;
   if (card.special === 'aes_4_scale') return card.damage + C.aesSteps.filter(Boolean).length * 3;
+  if (card.special === 'des_ambush') return card.damage + ((target && target.vuln > 0) ? 5 : 0);
+  if (card.special === 'des_execute') return (target && target.maxHp && target.hp <= target.maxHp / 2) ? card.damage * 2 : card.damage;
   return card.damage;
 }
 
@@ -4158,6 +4585,7 @@ function calcDmg(raw, target) {
   if (G.relics.includes('rel_kerck')) d += 2;
   if (G.relics.includes('rel_bloodkey')) d += 3;
   if (G.relics.includes('rel_nonce') && !C.firstAtkDone) d += 5;
+  if (C.powerDesBlade) d += C.powerDesBlade;
   if (G.hero.id === 'DES' && C.desStance === 'L') d += 2;
   if (G.hero.id === '3DES' && (C.tdesStage === 0 || C.tdesStage === 2)) d += 2;
   d += C.nextAtkBonus;
@@ -4170,6 +4598,7 @@ function calcCardBlk(card) {
   const C = G && G.combat;
   if (!C) return card.block;
   let blk = card.block;
+  if (card.special === 'aes_matrix_wall') blk += C.aesSteps.filter(Boolean).length * 3;
   const hasChecksum = (card.type === 'skill' && G.relics.includes('rel_checksum') && !C.firstSkillDone);
   if (blk === 0 && !hasChecksum) return 0;
   if (blk > 0) {
@@ -4201,7 +4630,7 @@ function formatCardDescDynamic(card, target, liveMode) {
       const fin = calcDmg(C.block, effTarget);
       text += ` <span class="${fin > C.block ? 'num-up' : (fin < C.block ? 'num-down' : 'hl-b')}">（目前 ${fin} 傷害）</span>`;
     } else if (card.hits > 0 && card.damage > 0) {
-      const raw = calcCardRawDmg(card, C.playedThisTurn);
+      const raw = calcCardRawDmg(card, C.playedThisTurn, effTarget);
       const fin = calcDmg(raw, effTarget);
       text = text.replace(/(\d+)(\s*點?傷害)/, `${formatNumSpan(fin, card.damage)}$2`);
     }
@@ -4352,11 +4781,16 @@ function hitEnemy(e, dmg, ignoreBlock = false) {
 
 function setDesStance(nextStance) {
   const C = G.combat;
-  if (C.desStance !== nextStance && C.powerDesMirror) {
-    C.block += 2;
-    const alive = C.enemies.filter(e => e.hp > 0);
-    if (alive.length > 0) hitEnemy(alive[Math.floor(Math.random() * alive.length)], 2, true);
-    popUnitText(document.getElementById('hero-unit'), '雙半過載!', '#fbbf24');
+  if (C.desStance !== nextStance) {
+    if (C.powerDesMirror) {
+      C.block += 2;
+      const alive = C.enemies.filter(e => e.hp > 0);
+      if (alive.length > 0) hitEnemy(alive[Math.floor(Math.random() * alive.length)], 2, true);
+      popUnitText(document.getElementById('hero-unit'), '雙態過載!', '#fbbf24');
+    }
+    if (C.powerDesFlow > 0) {
+      C.nextAtkBonus += C.powerDesFlow;
+    }
   }
   C.desStance = nextStance;
 }
@@ -4386,6 +4820,10 @@ async function triggerAes(stepIdx, token) {
     const blk = 5 + (G.relics.includes('rel_fips') ? 3 : 0);
     C.enemies.forEach(e => { if (e.hp > 0) hitEnemy(e, dmg, true); });
     C.block += blk;
+    if (C.powerAesMana > 0) {
+      C.energy += C.powerAesMana;
+      popUnitText(document.getElementById('hero-unit'), `💠 +${C.powerAesMana}能`, '#38bdf8');
+    }
     C.aesSteps = [false, false, false, false];
     popUnitText(document.getElementById('hero-unit'), '⚡ AES 爆發!', '#38bdf8');
     pulseAura(document.getElementById('hero-unit'), 'aura-pulse-blue');
@@ -4428,7 +4866,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
     ? C.enemies[targetIdx]
     : C.enemies.find(e => e.hp > 0);
 
-  const baseDmg = calcCardRawDmg(card, C.playedThisTurn - 1);
+  const baseDmg = calcCardRawDmg(card, C.playedThisTurn - 1, target);
 
   // 攻擊動畫（多段傷害逐段打出！）
   if (card.hits > 0 && baseDmg > 0) {
@@ -4485,11 +4923,19 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
 
   let aesTriggered = [];
   let pendingInject = null;
+  let extraDrawAfter = 0;
   switch (card.special) {
     case 'des_r': setDesStance('R'); break;
     case 'des_l': setDesStance('L'); break;
     case 'des_swap': setDesStance(C.desStance === 'L' ? 'R' : 'L'); break;
     case 'des_feistel': if (C.desStance === 'R') C.block += 5; setDesStance('L'); break;
+    case 'des_rush': if (C.desStance === 'L') extraDrawAfter += 1; break;
+    case 'des_guardstep': C.nextAtkBonus += 3; setDesStance('L'); break;
+    case 'des_ambush': if (target && target.vuln > 0) { C.energy += 1; popUnitText(document.getElementById('hero-unit'), '+1 能量!', '#fde047'); } break;
+    case 'des_flip_guard': if (C.desStance === 'R') extraDrawAfter += 1; setDesStance('L'); break;
+    case 'des_bloodrush': G.hp = Math.max(1, G.hp - 3); popUnitText(document.getElementById('hero-unit'), '-3 HP', '#ef4444'); break;
+    case 'power_des_flow': C.powerDesFlow += 2; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-gold'); break;
+    case 'power_des_blade': C.powerDesBlade += 3; setDesStance('L'); pulseAura(document.getElementById('hero-unit'), 'aura-pulse-gold'); break;
     case 'next_atk_6': C.nextAtkBonus += 6; break;
     case 'cleanse_status': {
       const removedSt = C.hand.filter(x => x.type === 'status');
@@ -4515,6 +4961,41 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
       break;
     }
     case 'tdes_cycle': C.tdesProg = 1; advance3Des(); break;
+    case 'tdes_burn_shield': {
+      if (C.hand.length > 0) {
+        const rIdx = Math.floor(Math.random() * C.hand.length);
+        exhaustCard(C.hand.splice(rIdx, 1)[0], true);
+      }
+      advance3Des();
+      break;
+    }
+    case 'tdes_ember': if (C.exhaustPile.length > 0) extraDrawAfter += 1; break;
+    case 'power_tdes_draw': C.powerTdesDraw += 1; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-purple'); break;
+    case 'tdes_fortify': {
+      const addB = Math.max(5, Math.floor(C.block * 0.5));
+      C.block += addB;
+      popUnitText(document.getElementById('hero-unit'), `+${addB}盾`, '#38bdf8');
+      break;
+    }
+    case 'tdes_soul_pyre': {
+      const burned = C.hand.splice(0, C.hand.length);
+      burned.forEach(bc => exhaustCard(bc, true));
+      if (burned.length > 0) {
+        C.block += burned.length * 5;
+        popUnitText(document.getElementById('hero-unit'), `🔥 焚魂 ×${burned.length}`, '#e879f9');
+        const tgt = target || C.enemies.find(e => e.hp > 0);
+        if (tgt && tgt.hp > 0) {
+          const heroEl = document.getElementById('hero-unit');
+          heroEl.classList.remove('lunge'); void heroEl.offsetWidth; heroEl.classList.add('lunge');
+          hitEnemy(tgt, calcDmg(card.damage * burned.length, tgt));
+        }
+      }
+      break;
+    }
+    case 'tdes_void_bastion':
+      G.hp = Math.min(G.maxHp, G.hp + 6);
+      popUnitText(document.getElementById('hero-unit'), '+6 HP', '#4ade80');
+      break;
     case 'reduce_crack': C.enemies.forEach(e => e.crack = Math.max(0, e.crack - 25)); break;
     case 'power_retain': C.powerRetain = true; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-gold'); break;
     case 'power_tdes_eternal':
@@ -4538,6 +5019,23 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
     case 'aes_4': case 'aes_4_scale': aesTriggered = [3]; break;
     case 'aes_12': aesTriggered = [0, 1]; break;
     case 'aes_14': aesTriggered = [0, 3]; break;
+    case 'aes_23': aesTriggered = [1, 2]; break;
+    case 'aes_34': aesTriggered = [2, 3]; break;
+    case 'aes_scan': {
+      const lit = C.aesSteps.filter(Boolean).length;
+      if (lit > 0) { C.block += lit * 2; popUnitText(document.getElementById('hero-unit'), `+${lit * 2}盾`, '#38bdf8'); }
+      break;
+    }
+    case 'aes_cascade': {
+      const order = C.isFinalAes ? [0, 1, 3] : [0, 1, 2, 3];
+      const nextStep = order.find(i => !C.aesSteps[i]);
+      if (nextStep !== undefined) aesTriggered = [nextStep];
+      break;
+    }
+    case 'power_aes_mana': C.powerAesMana += 1; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-blue'); break;
+    case 'aes_nova': if (C.aesSteps.filter(Boolean).length >= 2) extraDrawAfter += 2; break;
+    case 'aes_full_round': aesTriggered = C.isFinalAes ? [0, 1, 3] : [0, 1, 2, 3]; break;
+    case 'power_aes_arch': C.powerAesArch += 1; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-blue'); break;
     case 'power_aes': C.powerAes += 5; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-gold'); break;
     case 'add_wep': pendingInject = { cardId: 'st_wep', dest: 'discard' }; break;
   }
@@ -4557,8 +5055,10 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
     await triggerAes(sIdx, token);
     if (token !== actionToken) return;
   }
-  if (card.draw > 0) {
-    await drawCardsAnimated(card.draw, token);
+  const totalDraw = (card.draw || 0) + extraDrawAfter + C.pendingExhaustDraw;
+  C.pendingExhaustDraw = 0;
+  if (totalDraw > 0) {
+    await drawCardsAnimated(totalDraw, token);
     if (token !== actionToken) return;
   }
 
@@ -4598,7 +5098,9 @@ async function endPlayerTurn() {
     normalHand.forEach(c => C.discardPile.push(c));
   }
   if (etherealHand.length > 0) {
+    C.inTurnEnd = true;
     etherealHand.forEach(ec => exhaustCard(ec, true, window.innerWidth / 2, window.innerHeight - 130));
+    C.inTurnEnd = false;
     popUnitText(document.getElementById('hero-unit'), `✨ 虛無消耗 ×${etherealHand.length}`, '#e879f9');
     renderCombat();
     await sleep(340);
@@ -4721,18 +5223,32 @@ async function endPlayerTurn() {
   C.turnNum++;
   C.playedThisTurn = 0;
   C.energy = C.maxEnergy;
-  let extraDraw = 0;
+  let extraDraw = C.nextTurnExtraDraw || 0;
+  C.nextTurnExtraDraw = 0;
   if (G.relics.includes('rel_quantum') && C.turnNum % 3 === 0) {
     C.energy += 1;
     extraDraw += 1;
     popUnitText(document.getElementById('hero-unit'), '⚛️ +1能 +1牌', '#38bdf8');
   }
-  C.block = (C.powerRetain ? Math.min(10, C.block) : 0) + C.powerBlk;
+  if (C.powerDesBlade > 0) C.desStance = 'L';
+  C.block = (C.powerRetain ? Math.min(10, C.block) : 0) + C.powerBlk + (C.powerAesArch * 3);
   renderCombat();
 
   // 橫幅：我方回合 + 第 X 回合
   await showTurnBanner('我方回合', `第 ${C.turnNum} 回合`, token);
   if (token !== actionToken) return;
+
+  if (C.powerAesArch > 0) {
+    for (let k = 0; k < C.powerAesArch; k++) {
+      const order = C.isFinalAes ? [0, 1, 3] : [0, 1, 2, 3];
+      const nextStep = order.find(i => !C.aesSteps[i]);
+      if (nextStep !== undefined) {
+        await triggerAes(nextStep, token);
+        if (token !== actionToken) return;
+      }
+    }
+    if (C.enemies.every(e => e.hp <= 0)) { isBusy = false; winCombat(); return; }
+  }
 
   await drawCardsAnimated(5 + extraDraw, token);
   if (token !== actionToken) return;
@@ -4763,7 +5279,7 @@ function buildCardElement(c, onClickFn, staticMode = false, handIdx = -1, liveMo
     ${c.ethereal ? '<span class="ethereal-pill">✨虛無</span>' : ''}
     <div class="card-banner">${c.name}</div>
     <div class="card-art-frame">
-      ${getCardArtSVG(c.art)}
+      <div class="card-art-clip">${getCardArtSVG(c.art)}</div>
       <span class="card-type-pill">${typeZh}${rarTag}</span>
     </div>
     <div class="card-body-box"><div class="card-body-text">${bodyHtml}</div></div>
@@ -4795,9 +5311,14 @@ function renderCombat() {
   if (C.powerBlk > 0) hb.appendChild(createStatusBadge('mb-blk', `+${C.powerBlk}盾/回`, '同位護壁', '🛡️', `每回合開始自動獲得 <span class="hl-b">${C.powerBlk}</span> 點格擋。`));
   if (C.powerRetain) hb.appendChild(createStatusBadge('mb-mech', '保留盾', 'PGP 護甲', '🔒', `回合結束時最多保留 <span class="hl-b">10</span> 點格擋至下回合。`));
   if (C.powerAes > 0) hb.appendChild(createStatusBadge('mb-mech', `爆發+${C.powerAes}`, '金鑰擴展', '💠', `每次 AES Round 爆發額外造成 <span class="hl-b">+${C.powerAes}</span> 全體傷害。`));
-  if (C.powerDesMirror) hb.appendChild(createStatusBadge('mb-mech', '雙半過載', '雙半過載', '🔥', `每次切換 L/R 姿態獲 <span class="hl-b">2</span> 格擋並對隨機敵人造成 <span class="hl-b">2</span> 傷害。`));
-  if (C.powerTdesEternal) hb.appendChild(createStatusBadge('mb-mech', '三重核心', '三重金鑰核心', '💜', `每回合能量 <span class="hl-b">+1</span>，E-D-E 循環回復強化為 <span class="hl-b">4</span> 生命與 <span class="hl-b">7</span> 格擋。`));
+  if (C.powerDesMirror) hb.appendChild(createStatusBadge('mb-mech', '雙態過載', '雙態過載', '🔥', `每次切換 L/R 姿態獲 <span class="hl-b">2</span> 格擋並對隨機敵人造成 <span class="hl-b">2</span> 傷害。`));
+  if (C.powerDesFlow > 0) hb.appendChild(createStatusBadge('mb-mech', `流轉+${C.powerDesFlow}`, '流轉架勢', '⚡', `每次切換 L/R 姿態時，下張攻擊傷害額外 <span class="hl-b">+${C.powerDesFlow}</span>。`));
+  if (C.powerDesBlade > 0) hb.appendChild(createStatusBadge('mb-mech', `劍聖+${C.powerDesBlade}`, '劍聖架勢', '⚔️', `所有攻擊牌基礎傷害 <span class="hl-b">+${C.powerDesBlade}</span>，每回合開始切換至 L 態。`));
+  if (C.powerTdesEternal) hb.appendChild(createStatusBadge('mb-mech', '不滅核心', '不滅核心', '💜', `每回合能量 <span class="hl-b">+1</span>，E-D-E 循環回復強化為 <span class="hl-b">4</span> 生命與 <span class="hl-b">7</span> 格擋。`));
   if (C.powerTdesVoid > 0) hb.appendChild(createStatusBadge('mb-weak', `虛無+${C.powerTdesVoid}`, '虛無共鳴', '✨', `每當有牌進入消耗堆（含虛無），獲得 <span class="hl-b">${C.powerTdesVoid}</span> 格擋並對隨機敵人造成 <span class="hl-b">${C.powerTdesVoid}</span> 傷害。`));
+  if (C.powerTdesDraw > 0) hb.appendChild(createStatusBadge('mb-weak', `汲取+${C.powerTdesDraw}`, '灰燼汲取', '🃏', `每當有牌進入消耗堆（含虛無），額外抽 <span class="hl-b">${C.powerTdesDraw}</span> 張牌。`));
+  if (C.powerAesMana > 0) hb.appendChild(createStatusBadge('mb-blk', `回流+${C.powerAesMana}`, '魔力回流', '💠', `每次觸發 AES 爆發時，額外獲得 <span class="hl-b">${C.powerAesMana}</span> 點能量。`));
+  if (C.powerAesArch > 0) hb.appendChild(createStatusBadge('mb-blk', `主宰+${C.powerAesArch}`, '矩陣主宰', '🌟', `每回合開始自動點亮 <span class="hl-b">${C.powerAesArch}</span> 個矩陣步驟並獲 <span class="hl-b">${C.powerAesArch * 3}</span> 格擋。`));
 
   const mb = document.getElementById('hero-mech-bar');
   if (G.hero.id === 'DES') {
@@ -4870,18 +5391,48 @@ function renderCombat() {
 
   const fan = document.getElementById('hand-fan');
   fan.innerHTML = '';
-  const n = C.hand.length;
   C.hand.forEach((card, i) => {
-    const el = buildCardElement(card, null, false, i);
-    const mid = (n - 1) / 2;
-    const offset = i - mid;
-    const angle = offset * 2.8;
-    const dropY = Math.abs(offset) * Math.abs(offset) * 2.0;
-    el.style.transform = `translateY(${dropY}px) rotate(${angle}deg)`;
-    el.style.zIndex = String(10 + i);
-    fan.appendChild(el);
+    fan.appendChild(buildCardElement(card, null, false, i));
   });
+  layoutHandFan();
   updateTopBar();
+}
+
+function layoutHandFan() {
+  const fan = document.getElementById('hand-fan');
+  if (!fan) return;
+  const cards = [...fan.children];
+  const n = cards.length;
+  if (n === 0) return;
+
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const sampleW = cards[0].offsetWidth || (vw < 760 ? 104 : vw < 1200 ? 122 : 146);
+  const sideReserve = vw < 760 ? 116 : (vw < 1200 ? 160 : 210);
+  const availW = Math.max(210, vw - sideReserve);
+
+  let overlap = vw < 760 ? -12 : -8;
+  if (n > 1) {
+    const neededStep = (availW - sampleW) / (n - 1);
+    if (neededStep < sampleW + overlap) {
+      overlap = Math.max(-(sampleW * 0.56), neededStep - sampleW);
+    }
+  }
+  const totalSpan = sampleW + Math.max(0, n - 1) * (sampleW + overlap);
+  const scale = totalSpan > availW ? Math.max(0.68, availW / totalSpan) : 1;
+  const maxTilt = vw < 760 ? 1.5 : (vh < 720 ? 1.8 : 2.5);
+  const dropK = vw < 760 ? 0.8 : (vh < 720 ? 1.0 : 1.7);
+  const mid = (n - 1) / 2;
+
+  cards.forEach((el, i) => {
+    el.style.marginLeft = (i === 0 ? '0px' : `${overlap.toFixed(1)}px`);
+    el.style.marginRight = '0px';
+    const offset = i - mid;
+    const angle = offset * maxTilt;
+    const dropY = Math.abs(offset) * Math.abs(offset) * dropK;
+    el.style.transform = `translateY(${dropY.toFixed(1)}px) rotate(${angle.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+    el.style.zIndex = String(10 + i);
+  });
 }
 
 // ==================== 9. 權重稀有度抽牌 +「好好搜刮！」捲軸 UI ====================
@@ -5449,7 +6000,7 @@ function runEventAction(act) {
       markCardsSeen(['uni_c_pad']);
       const card = cloneCard('uni_c_pad');
       G.deck.push(card);
-      showEventResult('移除 1 張舊牌，並獲得無色卡【隨機填充】！', [card]);
+      showEventResult(`移除 1 張舊牌，並獲得無色卡【${card.name}】！`, [card]);
     }, true);
     return;
   }
@@ -5727,6 +6278,25 @@ function showEnding(victory) {
   showScreen('scr-end');
 }
 
+// 防止平板 / 手機 Safari 雙擊放大或手勢縮放卡死
+function installTouchZoomGuard() {
+  document.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });
+  document.addEventListener('gesturechange', e => e.preventDefault(), { passive: false });
+  document.addEventListener('dblclick', e => e.preventDefault(), { passive: false });
+  let lastTouchEnd = 0;
+  document.addEventListener('touchend', e => {
+    const now = Date.now();
+    if (now - lastTouchEnd <= 320) {
+      if (!e.target.closest('input, textarea, select')) e.preventDefault();
+    }
+    lastTouchEnd = now;
+  }, { passive: false });
+  window.addEventListener('resize', () => {
+    if (G && G.combat) layoutHandFan();
+  });
+}
+
+installTouchZoomGuard();
 injectDungeonBackdrops();
 initHomeScreen();
 initSelectScreen();
@@ -5745,7 +6315,7 @@ int main() {
         << "<html lang=\"zh-Hant\">\n"
         << "<head>\n"
         << "<meta charset=\"UTF-8\">\n"
-        << "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n"
+        << "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover\">\n"
         << "<title>Crypto Spire · 密碼學尖塔</title>\n"
         << "<style>\n";
     writeCSS(out);
