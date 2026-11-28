@@ -445,7 +445,7 @@ std::vector<Relic> buildRelics() {
         {"rel_clockwork","淨化發條","rare","🕰️","每場戰鬥開始時獲得 1 層人工製品（抵禦 1 次負面狀態）。",225},
         {"rel_pen_nib","第八擊印記","rare","✒️","每累計打出 8 張攻擊牌，第 8 張攻擊牌傷害加倍！",235},
         {"rel_incense","幽影香爐","rare","🪔","每經過 6 個玩家回合，自動獲得 1 層無實體（受到所有傷害降為 1）。",235},
-        {"rel_panacea_core","純淨核心","rare","🧿","每場戰鬥開始時獲得 2 層人工製品；每戰首次抵禦負面狀態時獲得 4 點格擋。",230},
+        {"rel_panacea_core","純淨核心","rare","🧿","每場戰鬥開始時獲得 1 層人工製品與 8 點格擋。",230},
 
         // 事件遺物 (event — 4 件，僅限事件取得)
         {"rel_lament","守護者悲嘆","event","🐋","接下來 3 場戰鬥中的敵人只有 1 點生命！",0},
@@ -5432,6 +5432,10 @@ let pendingPotionSlot = null;
 let openPotionMenuSlot = null;
 let activePotionDrag = null;
 let suppressPotionClickUntil = 0;
+let potionAimActive = false;
+let potionAimOrigin = { x: 0, y: 0 };
+let potionAimPointerDown = false;
+let potionAimGhost = null;
 
 function getSeenCardSet() {
   try {
@@ -5684,9 +5688,36 @@ function beginPotionPointerDown(ev, slotIdx, btnEl) {
   const inCombat = (currentScreenId === 'scr-combat' && !!G.combat);
   if (!inCombat && !p.outOfCombat) return;
 
+  ev.preventDefault();
   const r = btnEl.getBoundingClientRect();
   activePotionDrag = {
-    slotIdx, p, btnEl, inCombat,
+    slotIdx, p, btnEl, inCombat, fromMenu: false,
+    startX: ev.clientX, startY: ev.clientY,
+    curX: ev.clientX, curY: ev.clientY,
+    originX: r.left + r.width / 2,
+    originY: r.top + r.height / 2,
+    started: false, ghost: null,
+    hoveredEnemyIdx: -1, inUseZone: false
+  };
+  window.addEventListener('pointermove', updatePotionDrag);
+  window.addEventListener('pointerup', finishPotionDrag);
+  window.addEventListener('pointercancel', cancelPotionDrag);
+  window.addEventListener('contextmenu', cancelPotionDragOnRightClick);
+}
+
+function beginPotionMenuDrag(ev, slotIdx) {
+  if (ev.button !== 0 || isBusy || activeDrag || !G || !Array.isArray(G.potions) || !G.potions[slotIdx]) return;
+  const p = GAME_DATA.potions[G.potions[slotIdx]];
+  const inCombat = (currentScreenId === 'scr-combat' && !!G.combat);
+  if (!p || p.target !== 'enemy' || !inCombat) return;
+
+  ev.preventDefault();
+  ev.stopPropagation();
+  const beltBtns = document.querySelectorAll('#tb-potions .pot-slot');
+  const slotBtn = beltBtns[slotIdx] || null;
+  const r = slotBtn ? slotBtn.getBoundingClientRect() : ev.currentTarget.getBoundingClientRect();
+  activePotionDrag = {
+    slotIdx, p, btnEl: slotBtn, inCombat: true, fromMenu: true,
     startX: ev.clientX, startY: ev.clientY,
     curX: ev.clientX, curY: ev.clientY,
     originX: r.left + r.width / 2,
@@ -5704,10 +5735,11 @@ function updatePotionDrag(e) {
   if (!activePotionDrag) return;
   activePotionDrag.curX = e.clientX;
   activePotionDrag.curY = e.clientY;
-  const { p, btnEl, inCombat, originX, originY } = activePotionDrag;
+  const { p, btnEl, inCombat, originX, originY, fromMenu } = activePotionDrag;
 
   if (!activePotionDrag.started) {
-    if (Math.hypot(e.clientX - activePotionDrag.startX, e.clientY - activePotionDrag.startY) < 8) return;
+    const thresh = fromMenu ? 6 : 8;
+    if (Math.hypot(e.clientX - activePotionDrag.startX, e.clientY - activePotionDrag.startY) < thresh) return;
     activePotionDrag.started = true;
     closePotionMenu();
     hideInfoPopup();
@@ -5777,10 +5809,20 @@ function updatePotionDrag(e) {
 
 function finishPotionDrag(e) {
   if (!activePotionDrag) return;
-  const { started, slotIdx, p, inCombat, hoveredEnemyIdx, inUseZone } = activePotionDrag;
+  const { started, slotIdx, p, btnEl, inCombat, fromMenu, hoveredEnemyIdx, inUseZone } = activePotionDrag;
   cancelPotionDrag();
-  if (!started) return;
-  suppressPotionClickUntil = Date.now() + 260;
+  suppressPotionClickUntil = Date.now() + 280;
+
+  if (!started) {
+    if (fromMenu) {
+      closePotionMenu();
+      startPotionAimMode(slotIdx, e.clientX, e.clientY);
+    } else if (btnEl) {
+      if (openPotionMenuSlot === slotIdx) closePotionMenu();
+      else openPotionMenu(slotIdx, btnEl);
+    }
+    return;
+  }
 
   if (p.target === 'enemy' && inCombat) {
     const finalIdx = (hoveredEnemyIdx >= 0) ? hoveredEnemyIdx : findEnemyAtPoint(e.clientX, e.clientY);
@@ -5790,8 +5832,104 @@ function finishPotionDrag(e) {
   }
 }
 
+function onPotionAimPointerMove(e) {
+  if (!potionAimActive || pendingPotionSlot === null || !G || !G.combat) return;
+  const p = GAME_DATA.potions[G.potions[pendingPotionSlot]];
+  if (!p) { cancelPotionTarget(); return; }
+  const touchLift = (e.pointerType === 'touch') ? 26 : 0;
+  if (!potionAimGhost) {
+    const ghost = document.createElement('div');
+    ghost.className = 'potion-drag-ghost';
+    ghost.innerHTML = `<div class="pdg-orb">${getPotionSVG(p)}</div><div class="pdg-name">${p.name}</div>`;
+    const gw = document.getElementById('drag-ghost-wrap');
+    if (gw) { gw.innerHTML = ''; gw.appendChild(ghost); }
+    potionAimGhost = ghost;
+  }
+  potionAimGhost.style.left = e.clientX + 'px';
+  potionAimGhost.style.top = (e.clientY - touchLift) + 'px';
+
+  const hitIdx = findEnemyAtPoint(e.clientX, e.clientY);
+  document.querySelectorAll('.enemy-unit').forEach(el => el.classList.remove('drop-hover'));
+  if (hitIdx >= 0) {
+    const en = G.combat.enemies[hitIdx];
+    const el = en ? document.getElementById('enemy-' + en.uid) : null;
+    if (el) el.classList.add('drop-hover');
+  }
+  potionAimGhost.classList.toggle('locked', hitIdx >= 0);
+  drawPotionThrowArrow(potionAimOrigin.x, potionAimOrigin.y, e.clientX, e.clientY, hitIdx >= 0);
+}
+
+function onPotionAimPointerDown(e) {
+  if (!potionAimActive || pendingPotionSlot === null) return;
+  if (e.button !== 0) { cancelPotionTarget(); return; }
+  if (e.target && e.target.closest('#potion-target-banner, .pot-slot')) return;
+  e.preventDefault();
+  potionAimPointerDown = true;
+  onPotionAimPointerMove(e);
+}
+
+function onPotionAimPointerUp(e) {
+  if (!potionAimActive || pendingPotionSlot === null || !potionAimPointerDown) return;
+  potionAimPointerDown = false;
+  const slotIdx = pendingPotionSlot;
+  const hitIdx = findEnemyAtPoint(e.clientX, e.clientY);
+  cancelPotionTarget();
+  if (hitIdx >= 0) {
+    executePotionEffect(slotIdx, hitIdx);
+  }
+}
+
+function startPotionAimMode(slotIdx, initX = null, initY = null) {
+  if (!G || !G.combat || !Array.isArray(G.potions) || !G.potions[slotIdx]) return;
+  const p = GAME_DATA.potions[G.potions[slotIdx]];
+  if (!p || p.target !== 'enemy') return;
+  const aliveIdx = G.combat.enemies.map((e, i) => e.hp > 0 ? i : -1).filter(i => i >= 0);
+  if (aliveIdx.length === 0) return;
+
+  cancelPotionTarget();
+  pendingPotionSlot = slotIdx;
+  potionAimActive = true;
+  potionAimPointerDown = false;
+  const beltBtns = document.querySelectorAll('#tb-potions .pot-slot');
+  const slotBtn = beltBtns[slotIdx] || null;
+  if (slotBtn) {
+    const r = slotBtn.getBoundingClientRect();
+    potionAimOrigin = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  } else {
+    potionAimOrigin = { x: window.innerWidth * 0.35, y: 24 };
+  }
+
+  const banner = document.getElementById('potion-target-banner');
+  if (banner) {
+    banner.textContent = `🎯 請拖曳瞄準 1 名敵人放開以投擲【${p.name}】（點此或右鍵取消）`;
+    banner.classList.add('show');
+  }
+  renderPotionBelt();
+  renderCombat();
+  window.addEventListener('pointerdown', onPotionAimPointerDown);
+  window.addEventListener('pointermove', onPotionAimPointerMove);
+  window.addEventListener('pointerup', onPotionAimPointerUp);
+  window.addEventListener('pointercancel', cancelPotionTarget);
+  if (typeof initX === 'number' && typeof initY === 'number') {
+    onPotionAimPointerMove({ clientX: initX, clientY: initY, pointerType: 'mouse' });
+  }
+}
+
 function cancelPotionTarget(keepDrag = false) {
   if (!keepDrag) cancelPotionDrag();
+  if (potionAimActive) {
+    potionAimActive = false;
+    potionAimPointerDown = false;
+    potionAimGhost = null;
+    window.removeEventListener('pointerdown', onPotionAimPointerDown);
+    window.removeEventListener('pointermove', onPotionAimPointerMove);
+    window.removeEventListener('pointerup', onPotionAimPointerUp);
+    window.removeEventListener('pointercancel', cancelPotionTarget);
+    const gw = document.getElementById('drag-ghost-wrap');
+    if (gw && !activeDrag && !activePotionDrag) gw.innerHTML = '';
+    const svg = document.getElementById('drag-arrow-svg');
+    if (svg && !activeDrag && !activePotionDrag) svg.innerHTML = '';
+  }
   pendingPotionSlot = null;
   const banner = document.getElementById('potion-target-banner');
   if (banner) banner.classList.remove('show');
@@ -5815,6 +5953,7 @@ function renderPotionBelt() {
     btn.className = 'pot-slot' + (p ? ` filled pr-${p.rarity}` : '') + (pendingPotionSlot === i ? ' active-target' : '');
     btn.innerHTML = p ? getPotionSVG(p) : getPotionSlotEmptySVG();
     if (p) {
+      btn.draggable = false;
       btn.title = `${p.name}（${POTION_RAR_ZH[p.rarity]}）：${p.desc}`;
       btn.addEventListener('pointerdown', ev => beginPotionPointerDown(ev, i, btn));
       btn.onclick = (ev) => {
@@ -5850,10 +5989,15 @@ function openPotionMenu(slotIdx, anchorEl) {
   const inCombat = (currentScreenId === 'scr-combat' && !!G.combat);
   const canUse = p.target !== 'passive' && (inCombat || p.outOfCombat);
   const actionTxt = p.target === 'passive' ? '被動觸發'
-    : (p.target === 'enemy' ? '🎯 投擲' : '🧪 飲用');
-  const hint = p.target === 'passive' ? '' : (!canUse ? '<div style="font-size:0.74rem;color:#94a3b8;margin-bottom:8px;">（僅限戰鬥中使用）</div>' : '');
+    : (p.target === 'enemy' ? '🎯 拖曳投擲' : '🧪 飲用');
+  const hint = p.target === 'passive' ? ''
+    : (!canUse ? '<div style="font-size:0.74rem;color:#94a3b8;margin-bottom:8px;">（僅限戰鬥中使用）</div>'
+    : (p.target === 'enemy' ? '<div style="font-size:0.74rem;color:#fde047;margin-bottom:8px;">按住「拖曳投擲」或直接從上方拖曳藥水至目標敵人放開</div>' : ''));
 
   const menu = document.getElementById('potion-menu');
+  const useAttr = (canUse && p.target === 'enemy')
+    ? `style="touch-action:none;" onpointerdown="beginPotionMenuDrag(event, ${slotIdx})"`
+    : `onclick="usePotionSlot(${slotIdx})"`;
   menu.innerHTML = `
     <div class="pm-head">
       <div class="pm-ico">${getPotionSVG(p)}</div>
@@ -5865,7 +6009,7 @@ function openPotionMenu(slotIdx, anchorEl) {
     <div class="pm-desc">${p.desc}</div>
     ${hint}
     <div class="pm-btns">
-      <button class="action-btn primary" ${canUse ? '' : 'disabled'} onclick="usePotionSlot(${slotIdx})">${actionTxt}</button>
+      <button class="action-btn primary" ${canUse ? '' : 'disabled'} ${useAttr}>${actionTxt}</button>
       <button class="action-btn danger" onclick="discardPotionSlot(${slotIdx})">🗑️ 丟棄</button>
     </div>
   `;
@@ -5897,18 +6041,7 @@ function usePotionSlot(slotIdx) {
   if (inCombat && isBusy) return;
 
   if (p.target === 'enemy') {
-    const aliveIdx = G.combat.enemies.map((e, i) => e.hp > 0 ? i : -1).filter(i => i >= 0);
-    if (aliveIdx.length === 0) return;
-    if (aliveIdx.length === 1) {
-      executePotionEffect(slotIdx, aliveIdx[0]);
-      return;
-    }
-    pendingPotionSlot = slotIdx;
-    const banner = document.getElementById('potion-target-banner');
-    banner.textContent = `🎯 請點擊 1 名敵人投擲【${p.name}】（點此取消）`;
-    banner.classList.add('show');
-    renderPotionBelt();
-    renderCombat();
+    startPotionAimMode(slotIdx);
     return;
   }
   executePotionEffect(slotIdx, -1);
@@ -7373,7 +7506,9 @@ async function startCombatFromSnapshot(roomData) {
   }
 
   const startArtifact = (G.relics.includes('rel_clockwork') ? 1 : 0)
-    + (G.relics.includes('rel_panacea_core') ? 2 : 0);
+    + (G.relics.includes('rel_panacea_core') ? 1 : 0);
+  const startBlock = (G.relics.includes('rel_ca') ? 6 : 0)
+    + (G.relics.includes('rel_panacea_core') ? 8 : 0);
 
   G.combat = {
     kind: roomData.kind,
@@ -7383,7 +7518,7 @@ async function startCombatFromSnapshot(roomData) {
     turnNum: 1,
     energy: startEnergy,
     maxEnergy: G.hero.energy,
-    block: G.relics.includes('rel_ca') ? 6 : 0,
+    block: startBlock,
     vuln: 0, weak: 0, frail: 0,
     drawPile: initDrawPile,
     hand: [], discardPile: [], exhaustPile: [],
@@ -8864,18 +8999,12 @@ async function endPlayerTurn() {
         ['frail', it.frail || 0, '脆弱']
       ].filter(x => x[1] > 0);
       let blockedCnt = 0;
-      let panaceaBonus = false;
       const appliedParts = [];
       let appliedVuln = false, appliedWeak = false, appliedFrail = false;
       for (const [k, amt, lbl] of debuffEntries) {
         if (C.artifact > 0) {
           C.artifact--;
           blockedCnt++;
-          if (G.relics.includes('rel_panacea_core') && !C.panaceaUsed) {
-            C.panaceaUsed = true;
-            C.block += 4;
-            panaceaBonus = true;
-          }
         } else {
           C[k] += amt;
           appliedParts.push(`${lbl} +${amt}`);
@@ -8886,10 +9015,10 @@ async function endPlayerTurn() {
       }
       if (blockedCnt > 0 && appliedParts.length === 0) {
         pulseAura(hEl, 'aura-pulse-gold');
-        showHeroEffectAnim(skillName, `人工製品抵禦${blockedCnt > 1 ? ` ×${blockedCnt}` : ''}${panaceaBonus ? ' · +4盾' : ''}！`, 'block');
+        showHeroEffectAnim(skillName, `人工製品抵禦${blockedCnt > 1 ? ` ×${blockedCnt}` : ''}！`, 'block');
       } else {
         pulseAura(hEl, 'aura-pulse-purple');
-        if (blockedCnt > 0) appliedParts.unshift(`抵禦×${blockedCnt}${panaceaBonus ? '(+4盾)' : ''}`);
+        if (blockedCnt > 0) appliedParts.unshift(`抵禦×${blockedCnt}`);
         if (statusCardName && appliedParts.length === 0) appliedParts.push(`塞入 ${statusCardName}`);
         const tone = (appliedVuln && !appliedWeak && !appliedFrail) ? 'vuln'
           : ((appliedFrail && !appliedWeak && !appliedVuln) ? 'frail' : 'debuff');
@@ -9204,12 +9333,6 @@ function renderCombat() {
     // 未拖曳卡牌時，單純移動滑鼠至敵人即顯示堆疊資訊卡 (仿圖1)
     u.addEventListener('mouseenter', () => showEnemyHoverInfo(e, u));
     u.addEventListener('mouseleave', () => hideInfoPopup());
-    if (pendingPotionSlot !== null) {
-      u.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        if (pendingPotionSlot !== null) executePotionEffect(pendingPotionSlot, eIdx);
-      });
-    }
 
     ew.appendChild(u);
   });
