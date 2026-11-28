@@ -168,224 +168,224 @@ std::vector<Card> buildCards() {
         // ==================== DES 衛士（4 初始 + 10 白 + 10 藍 + 6 金 = 30 張） ====================
         // 核心被動：打出攻擊牌自動切 R 態、技能牌自動切 L 態；控態牌與連動牌則具專屬型態效果
         // 初始卡牌
-        {"des_strike","S-Box 打擊","DES","attack","starter","slash",1, 6,1,0, 0,0,0,0, false,false,"none",
+        {"des_strike","S-Box 打擊","DES","attack","starter","des_strike",1, 6,1,0, 0,0,0,0, false,false,"none",
          "造成 6 點傷害。"},
-        {"des_defend","P-Box 防禦","DES","skill","starter","shield",1, 0,0,5, 0,0,0,0, false,false,"none",
+        {"des_defend","P-Box 防禦","DES","skill","starter","des_defend",1, 0,0,5, 0,0,0,0, false,false,"none",
          "獲得 5 點格擋。"},
-        {"des_ebox","E-Box 擴張","DES","attack","starter","burst",1, 4,1,0, 1,0,1,0, false,false,"none",
+        {"des_ebox","E-Box 擴張","DES","attack","starter","des_ebox",1, 4,1,0, 1,0,1,0, false,false,"none",
          "造成 4 點傷害，給予 1 層易傷，抽 1 張牌。"},
-        {"des_swap","32-bit 換位","DES","skill","starter","swap",0, 0,0,2, 1,0,0,0, false,false,"des_swap",
+        {"des_swap","32-bit 換位","DES","skill","starter","des_swap",0, 0,0,2, 1,0,0,0, false,false,"des_swap",
          "獲得 2 點格擋，抽 1 張牌，反轉 L / R 姿態。"},
         // 白卡 Common (10 張)
-        {"des_c_jab","快斬","DES","attack","common","slash",1, 7,1,0, 0,0,0,0, false,false,"none",
+        {"des_c_jab","快斬","DES","attack","common","des_c_jab",1, 7,1,0, 0,0,0,0, false,false,"none",
          "造成 7 點傷害。"},
-        {"des_c_wall","鐵壁","DES","skill","common","iron_wall",1, 0,0,6, 0,0,0,0, false,false,"none",
+        {"des_c_wall","鐵壁","DES","skill","common","des_c_wall",1, 0,0,6, 0,0,0,0, false,false,"none",
          "獲得 6 點格擋。"},
-        {"des_c_sweep","橫掃","DES","attack","common","wave",1, 6,1,0, 0,0,1,0, true,false,"none",
+        {"des_c_sweep","橫掃","DES","attack","common","des_c_sweep",1, 6,1,0, 0,0,1,0, true,false,"none",
          "對所有敵人造成 6 點傷害並給予 1 層易傷。"},
-        {"des_c_shift","急濾","DES","skill","common","bolt",0, 0,0,0, 2,0,0,0, false,true,"none",
+        {"des_c_shift","急濾","DES","skill","common","des_c_shift",0, 0,0,0, 2,0,0,0, false,true,"none",
          "抽 2 張牌。消耗。"},
-        {"des_c_feint","虛晃一招","DES","attack","common","swap",1, 5,1,4, 0,0,0,0, false,false,"des_swap",
+        {"des_c_feint","虛晃一招","DES","attack","common","des_c_feint",1, 5,1,4, 0,0,0,0, false,false,"des_swap",
          "造成 5 點傷害，獲得 4 點格擋，反轉 L / R 姿態。"},
-        {"des_c_pommel","劍柄重擊","DES","attack","common","pommel",1, 6,1,0, 1,0,0,0, false,false,"des_l",
+        {"des_c_pommel","劍柄重擊","DES","attack","common","des_c_pommel",1, 6,1,0, 1,0,0,0, false,false,"des_l",
          "造成 6 點傷害，抽 1 張牌。強制切至 L 態。"},
-        {"des_c_brace","架勢防禦","DES","skill","common","shield",1, 0,0,5, 0,0,0,1, false,false,"none",
+        {"des_c_brace","架勢防禦","DES","skill","common","des_c_brace",1, 0,0,5, 0,0,0,1, false,false,"none",
          "獲得 5 點格擋，給予目標 1 層虛弱。"},
-        {"des_c_twin","雙連刺","DES","attack","common","twin_slash",1, 3,2,0, 0,0,0,0, false,false,"none",
+        {"des_c_twin","雙連刺","DES","attack","common","des_c_twin",1, 3,2,0, 0,0,0,0, false,false,"none",
          "造成 3 點傷害 2 次。"},
-        {"des_c_rush","突襲","DES","attack","common","bolt",0, 4,1,0, 0,0,0,0, false,false,"des_rush",
+        {"des_c_rush","突襲","DES","attack","common","des_c_rush",0, 4,1,0, 0,0,0,0, false,false,"des_rush",
          "造成 4 點傷害。若處於 L 態，抽 1 張牌。"},
-        {"des_c_guardstep","踏步格擋","DES","skill","common","whetstone",1, 0,0,5, 0,0,0,0, false,false,"des_guardstep",
+        {"des_c_guardstep","踏步格擋","DES","skill","common","des_c_guardstep",1, 0,0,5, 0,0,0,0, false,false,"des_guardstep",
          "獲得 5 點格擋，下張攻擊傷害 +3。"},
         // 藍卡 Uncommon (10 張)
-        {"des_u_pc1","淨化盾","DES","skill","uncommon","cleanse",1, 0,0,7, 1,0,0,0, false,false,"cleanse_status",
+        {"des_u_pc1","淨化盾","DES","skill","uncommon","des_u_pc1",1, 0,0,7, 1,0,0,0, false,false,"cleanse_status",
          "消除手牌所有狀態牌，獲得 7 點格擋，抽 1 張牌。"},
-        {"des_u_pc2","磨刃","DES","skill","uncommon","whetstone",1, 0,0,0, 1,0,0,0, false,false,"next_atk_6",
+        {"des_u_pc2","磨刃","DES","skill","uncommon","des_u_pc2",1, 0,0,0, 1,0,0,0, false,false,"next_atk_6",
          "抽 1 張牌，下張攻擊傷害 +6。"},
-        {"des_u_feistel","雙影連斬","DES","attack","uncommon","twin_slash",2, 6,2,0, 0,0,0,0, false,false,"des_feistel",
+        {"des_u_feistel","雙影連斬","DES","attack","uncommon","des_u_feistel",2, 6,2,0, 0,0,0,0, false,false,"des_feistel",
          "造成 6 點傷害 2 次。若處於 R 態，額外獲 5 點格擋並切回 L 態。"},
-        {"des_u_parity","護身結界","DES","power","uncommon","aura",1, 0,0,0, 0,0,0,0, false,false,"power_blk_4",
+        {"des_u_parity","護身結界","DES","power","uncommon","des_u_parity",1, 0,0,0, 0,0,0,0, false,false,"power_blk_4",
          "每回合開始時自動獲得 3 點格擋。"},
-        {"des_u_ambush","破綻打擊","DES","attack","uncommon","cripple",1, 7,1,0, 0,0,0,0, false,false,"des_ambush",
+        {"des_u_ambush","破綻打擊","DES","attack","uncommon","des_u_ambush",1, 7,1,0, 0,0,0,0, false,false,"des_ambush",
          "造成 7 點傷害。若目標處於易傷，額外 +5 傷害並獲 1 能量。"},
-        {"des_u_whirl","旋風亂斬","DES","attack","uncommon","whirlwind",2, 5,2,0, 0,0,0,0, true,false,"des_swap",
+        {"des_u_whirl","旋風亂斬","DES","attack","uncommon","des_u_whirl",2, 5,2,0, 0,0,0,0, true,false,"des_swap",
          "對所有敵人造成 5 點傷害 2 次，反轉 L / R 姿態。"},
-        {"des_u_flip_guard","反手格擋","DES","skill","uncommon","iron_wall",1, 0,0,8, 0,0,0,0, false,false,"des_flip_guard",
+        {"des_u_flip_guard","反手格擋","DES","skill","uncommon","des_u_flip_guard",1, 0,0,8, 0,0,0,0, false,false,"des_flip_guard",
          "獲得 8 點格擋。若處於 R 態，抽 1 張牌。"},
-        {"des_u_bloodrush","燃血蓄能","DES","skill","uncommon","blood",0, 0,0,0, 1,2,0,0, false,true,"des_bloodrush",
+        {"des_u_bloodrush","燃血蓄能","DES","skill","uncommon","des_u_bloodrush",0, 0,0,0, 1,2,0,0, false,true,"des_bloodrush",
          "失去 3 點生命，獲得 2 點能量並抽 1 張牌。消耗。"},
-        {"des_u_stance_flow","流轉架勢","DES","power","uncommon","swap",1, 0,0,0, 0,0,0,0, false,false,"power_des_flow",
+        {"des_u_stance_flow","流轉架勢","DES","power","uncommon","des_u_stance_flow",1, 0,0,0, 0,0,0,0, false,false,"power_des_flow",
          "每次切換 L / R 姿態時，下張攻擊傷害額外 +2。"},
-        {"des_u_cripple","斷筋斬","DES","attack","uncommon","cripple",2, 11,1,0, 0,0,2,2, false,true,"none",
+        {"des_u_cripple","斷筋斬","DES","attack","uncommon","des_u_cripple",2, 11,1,0, 0,0,2,2, false,true,"none",
          "造成 11 點傷害，給予 2 層易傷與 2 層虛弱。消耗。"},
         // 金卡 Rare (6 張)
-        {"des_r_sbox8","八連重擊","DES","attack","rare","multi",2, 3,4,0, 0,0,0,2, false,false,"none",
+        {"des_r_sbox8","八連重擊","DES","attack","rare","des_r_sbox8",2, 3,4,0, 0,0,0,2, false,false,"none",
          "造成 3 點傷害 4 次，給予 2 層虛弱。"},
-        {"des_r_fp","終結連斬","DES","attack","rare","burst",2, 11,1,0, 0,0,0,0, false,false,"scale_played",
+        {"des_r_fp","終結連斬","DES","attack","rare","des_r_fp",2, 11,1,0, 0,0,0,0, false,false,"scale_played",
          "造成 11 點傷害，本回合每打過 1 張牌額外 +2 傷害。"},
-        {"des_r_mirror","雙態過載","DES","power","rare","aura",1, 0,0,0, 0,0,0,0, false,false,"power_des_mirror",
+        {"des_r_mirror","雙態過載","DES","power","rare","des_r_mirror",1, 0,0,0, 0,0,0,0, false,false,"power_des_mirror",
          "每次切換 L / R 姿態時，獲 2 格擋並對隨機敵人造成 2 傷害。"},
-        {"des_r_overdrive","極速狂襲","DES","skill","rare","bolt",1, 0,0,0, 3,1,0,0, false,true,"none",
+        {"des_r_overdrive","極速狂襲","DES","skill","rare","des_r_overdrive",1, 0,0,0, 3,1,0,0, false,true,"none",
          "抽 3 張牌，獲得 1 點能量。消耗。"},
-        {"des_r_execute","處決一擊","DES","attack","rare","execute_blade",2, 14,1,0, 0,0,0,0, false,false,"des_execute",
+        {"des_r_execute","處決一擊","DES","attack","rare","des_r_execute",2, 14,1,0, 0,0,0,0, false,false,"des_execute",
          "造成 14 點傷害。若目標生命低於一半，傷害加倍！"},
-        {"des_r_blade_form","劍聖架勢","DES","power","rare","execute_blade",2, 0,0,0, 0,0,0,0, false,false,"power_des_blade",
+        {"des_r_blade_form","劍聖架勢","DES","power","rare","des_r_blade_form",2, 0,0,0, 0,0,0,0, false,false,"power_des_blade",
          "所有攻擊牌基礎傷害 +3，每回合開始切換至 L 態。"},
 
         // ==================== 3DES 堡壘（4 初始 + 10 白 + 10 藍 + 6 金 = 30 張） ====================
         // 初始卡牌（保持不變）
-        {"tdes_enc","加密打擊 (E)","3DES","attack","starter","slash",1, 6,1,0, 0,0,0,0, false,false,"tdes_e",
+        {"tdes_enc","加密打擊 (E)","3DES","attack","starter","tdes_enc",1, 6,1,0, 0,0,0,0, false,false,"tdes_e",
          "造成 6 點傷害（E 態額外 +2）。推進 E-D-E。"},
-        {"tdes_dec","解密防禦 (D)","3DES","skill","starter","shield",1, 0,0,5, 0,0,0,0, false,false,"tdes_d",
+        {"tdes_dec","解密防禦 (D)","3DES","skill","starter","tdes_dec",1, 0,0,5, 0,0,0,0, false,false,"tdes_d",
          "獲得 5 點格擋（D 態額外 +2）。推進 E-D-E。"},
-        {"tdes_ede","E-D-E 轉換","3DES","attack","starter","swap",2, 7,1,7, 0,0,0,0, false,false,"tdes_cycle",
+        {"tdes_ede","E-D-E 轉換","3DES","attack","starter","tdes_ede",2, 7,1,7, 0,0,0,0, false,false,"tdes_cycle",
          "造成 7 點傷害，獲得 7 點格擋，立刻切換姿態。"},
-        {"tdes_k2","雙金鑰同步","3DES","skill","starter","key",0, 0,0,0, 1,1,0,0, false,true,"none",
+        {"tdes_k2","雙金鑰同步","3DES","skill","starter","tdes_k2",0, 0,0,0, 1,1,0,0, false,true,"none",
          "獲得 1 點能量，抽 1 張牌。虛無。消耗。", true},
         // 白卡 Common (10 張)
-        {"tdes_c_bash","重鎧壓擊","3DES","attack","common","heavy_hammer",1, 7,1,0, 0,0,0,1, false,false,"tdes_e",
+        {"tdes_c_bash","重鎧壓擊","3DES","attack","common","tdes_c_bash",1, 7,1,0, 0,0,0,1, false,false,"tdes_e",
          "造成 7 點傷害，給予 1 層虛弱。推進 E-D-E。"},
-        {"tdes_c_guard","雙層虛壁","3DES","skill","common","phantom_shield",1, 0,0,10, 0,0,0,0, false,false,"tdes_d",
+        {"tdes_c_guard","雙層虛壁","3DES","skill","common","tdes_c_guard",1, 0,0,10, 0,0,0,0, false,false,"tdes_d",
          "獲得 10 點格擋。推進 E-D-E。虛無。", true},
-        {"tdes_c_sweep","震地猛擊","3DES","attack","common","wave",1, 6,1,4, 0,0,0,0, true,false,"tdes_e",
+        {"tdes_c_sweep","震地猛擊","3DES","attack","common","tdes_c_sweep",1, 6,1,4, 0,0,0,0, true,false,"tdes_e",
          "獲得 4 點格擋，對所有敵人造成 6 點傷害。"},
-        {"tdes_c_compat","幽影快斬","3DES","attack","common","twin_slash",1, 10,1,0, 1,0,0,0, false,false,"none",
+        {"tdes_c_compat","幽影快斬","3DES","attack","common","tdes_c_compat",1, 10,1,0, 1,0,0,0, false,false,"none",
          "造成 10 點傷害，抽 1 張牌。虛無。", true},
-        {"tdes_c_iron_wave","鐵盾斬","3DES","attack","common","shield",1, 5,1,5, 0,0,0,0, false,false,"tdes_e",
+        {"tdes_c_iron_wave","鐵盾斬","3DES","attack","common","tdes_c_iron_wave",1, 5,1,5, 0,0,0,0, false,false,"tdes_e",
          "造成 5 點傷害，獲得 5 點格擋。推進 E-D-E。"},
-        {"tdes_c_burn_shield","焚甲盾","3DES","skill","common","soul_pyre",1, 0,0,7, 0,0,0,0, false,false,"tdes_burn_shield",
+        {"tdes_c_burn_shield","焚甲盾","3DES","skill","common","tdes_c_burn_shield",1, 0,0,7, 0,0,0,0, false,false,"tdes_burn_shield",
          "獲得 7 點格擋，隨機消耗 1 張手牌。推進 E-D-E。"},
-        {"tdes_c_ember_strike","餘燼打擊","3DES","attack","common","ash_burst",1, 8,1,0, 0,0,0,0, false,false,"tdes_ember",
+        {"tdes_c_ember_strike","餘燼打擊","3DES","attack","common","tdes_c_ember_strike",1, 8,1,0, 0,0,0,0, false,false,"tdes_ember",
          "造成 8 點傷害。若本場已有牌進消耗堆，抽 1 張牌。"},
-        {"tdes_c_phantom_wall","幻盾","3DES","skill","common","phantom_shield",0, 0,0,6, 0,0,0,0, false,false,"none",
+        {"tdes_c_phantom_wall","幻盾","3DES","skill","common","tdes_c_phantom_wall",0, 0,0,6, 0,0,0,0, false,false,"none",
          "獲得 6 點格擋。虛無。", true},
-        {"tdes_c_taunt","威嚇怒吼","3DES","skill","common","roar",1, 0,0,5, 0,0,0,2, true,false,"tdes_d",
+        {"tdes_c_taunt","威嚇怒吼","3DES","skill","common","tdes_c_taunt",1, 0,0,5, 0,0,0,2, true,false,"tdes_d",
          "獲得 5 點格擋，給予所有敵人 2 層虛弱。"},
-        {"tdes_c_cycle_step","三重踏步","3DES","skill","common","swap",0, 0,0,3, 0,0,0,0, false,false,"tdes_cycle",
+        {"tdes_c_cycle_step","三重踏步","3DES","skill","common","tdes_c_cycle_step",0, 0,0,3, 0,0,0,0, false,false,"tdes_cycle",
          "獲得 3 點格擋，立刻切換至下一 E-D-E 姿態。"},
         // 藍卡 Uncommon (10 張)
-        {"tdes_u_mitm","反擊姿態","3DES","skill","uncommon","iron_wall",1, 0,0,8, 0,0,0,0, false,false,"counter_8",
+        {"tdes_u_mitm","反擊姿態","3DES","skill","uncommon","tdes_u_mitm",1, 0,0,8, 0,0,0,0, false,false,"counter_8",
          "獲得 8 點格擋。若有敵人準備攻擊，對其反擊 7 傷害。"},
-        {"tdes_u_rev","淨化怒濤","3DES","skill","uncommon","cleanse",1, 0,0,7, 0,0,0,2, true,false,"tdes_d_cleanse",
+        {"tdes_u_rev","淨化怒濤","3DES","skill","uncommon","tdes_u_rev",1, 0,0,7, 0,0,0,2, true,false,"tdes_d_cleanse",
          "消除狀態牌，獲得 7 格擋，全體敵人 2 層虛弱。"},
-        {"tdes_u_pgp","固守壁壘","3DES","power","uncommon","fortress",1, 0,0,0, 0,0,0,0, false,false,"power_retain",
+        {"tdes_u_pgp","固守壁壘","3DES","power","uncommon","tdes_u_pgp",1, 0,0,0, 0,0,0,0, false,false,"power_retain",
          "回合結束時最多保留 10 點格擋至下回合。"},
-        {"tdes_u_cbc","重盾衝撞","3DES","attack","uncommon","fortress",2, 0,1,0, 0,0,0,0, false,false,"dmg_eq_blk",
+        {"tdes_u_cbc","重盾衝撞","3DES","attack","uncommon","tdes_u_cbc",2, 0,1,0, 0,0,0,0, false,false,"dmg_eq_blk",
          "造成等同你目前格擋值的傷害！"},
-        {"tdes_u_void_armor","虛無共鳴","3DES","power","uncommon","void_aura",1, 0,0,0, 0,0,0,0, false,false,"power_tdes_void",
+        {"tdes_u_void_armor","虛無共鳴","3DES","power","uncommon","tdes_u_void_armor",1, 0,0,0, 0,0,0,0, false,false,"power_tdes_void",
          "每當有牌進消耗堆（含虛無），獲 4 格擋並對隨機敵人造成 4 傷害。虛無。", true},
-        {"tdes_u_phantom_blow","幻影重錘","3DES","attack","uncommon","heavy_hammer",2, 17,1,0, 0,0,0,0, false,false,"tdes_e",
+        {"tdes_u_phantom_blow","幻影重錘","3DES","attack","uncommon","tdes_u_phantom_blow",2, 17,1,0, 0,0,0,0, false,false,"tdes_e",
          "造成 17 點傷害。推進 E-D-E。虛無。", true},
-        {"tdes_u_dark_draw","灰燼汲取","3DES","power","uncommon","void_aura",1, 0,0,0, 0,0,0,0, false,false,"power_tdes_draw",
+        {"tdes_u_dark_draw","灰燼汲取","3DES","power","uncommon","tdes_u_dark_draw",1, 0,0,0, 0,0,0,0, false,false,"power_tdes_draw",
          "每當有牌進入消耗堆（含虛無），抽 1 張牌。虛無。", true},
-        {"tdes_u_sacrifice","獻祭鍛甲","3DES","skill","uncommon","soul_pyre",1, 0,0,12, 0,0,0,0, false,false,"tdes_burn_shield",
+        {"tdes_u_sacrifice","獻祭鍛甲","3DES","skill","uncommon","tdes_u_sacrifice",1, 0,0,12, 0,0,0,0, false,false,"tdes_burn_shield",
          "隨機消耗 1 張手牌，獲得 12 點格擋。推進 E-D-E。"},
-        {"tdes_u_ghost_flame","冥火震盪","3DES","attack","uncommon","ash_burst",2, 12,1,0, 0,0,0,1, true,false,"tdes_e",
+        {"tdes_u_ghost_flame","冥火震盪","3DES","attack","uncommon","tdes_u_ghost_flame",2, 12,1,0, 0,0,0,1, true,false,"tdes_e",
          "對所有敵人造成 12 點傷害並給予 1 層虛弱。虛無。", true},
-        {"tdes_u_fortify","護甲倍增","3DES","skill","uncommon","iron_wall",1, 0,0,0, 0,0,0,0, false,true,"tdes_fortify",
+        {"tdes_u_fortify","護甲倍增","3DES","skill","uncommon","tdes_u_fortify",1, 0,0,0, 0,0,0,0, false,true,"tdes_fortify",
          "使目前格擋值增加 50%（至少 +5 格擋）。消耗。"},
         // 金卡 Rare (6 張)
-        {"tdes_r_3key","鋼鐵要塞","3DES","skill","rare","fortress",2, 0,0,18, 0,0,0,0, false,false,"reduce_crack",
+        {"tdes_r_3key","鋼鐵要塞","3DES","skill","rare","tdes_r_3key",2, 0,0,18, 0,0,0,0, false,false,"reduce_crack",
          "獲得 18 點格擋，降低敵人破解進度。虛無。", true},
-        {"tdes_r_triple","三重連斬","3DES","attack","rare","multi",2, 5,3,0, 0,0,2,0, false,false,"tdes_e",
+        {"tdes_r_triple","三重連斬","3DES","attack","rare","tdes_r_triple",2, 5,3,0, 0,0,2,0, false,false,"tdes_e",
          "造成 5 點傷害 3 次，給予 2 層易傷。"},
-        {"tdes_r_eternal","不滅核心","3DES","power","rare","aura",2, 0,0,0, 0,0,0,0, false,false,"power_tdes_eternal",
+        {"tdes_r_eternal","不滅核心","3DES","power","rare","tdes_r_eternal",2, 0,0,0, 0,0,0,0, false,false,"power_tdes_eternal",
          "每回合額外 +1 能量，且 E-D-E 循環改為回 4 生命與 7 格擋。"},
-        {"tdes_r_ash_burst","灰燼審判","3DES","attack","rare","ash_burst",1, 6,1,0, 0,0,0,0, false,false,"scale_exhaust",
+        {"tdes_r_ash_burst","灰燼審判","3DES","attack","rare","tdes_r_ash_burst",1, 6,1,0, 0,0,0,0, false,false,"scale_exhaust",
          "造成 6 點傷害，本場消耗牌堆每有 1 張牌額外 +4 傷害。"},
-        {"tdes_r_soul_pyre","焚魂烈焰","3DES","attack","rare","soul_pyre",2, 7,0,0, 0,0,0,0, false,true,"tdes_soul_pyre",
+        {"tdes_r_soul_pyre","焚魂烈焰","3DES","attack","rare","tdes_r_soul_pyre",2, 7,0,0, 0,0,0,0, false,true,"tdes_soul_pyre",
          "消耗手牌中所有其他牌，每消耗 1 張造成 7 點傷害並獲 5 格擋。消耗。"},
-        {"tdes_r_void_bastion","虛界聖殿","3DES","skill","rare","sanctuary",2, 0,0,14, 0,0,0,0, false,true,"tdes_void_bastion",
+        {"tdes_r_void_bastion","虛界聖殿","3DES","skill","rare","tdes_r_void_bastion",2, 0,0,14, 0,0,0,0, false,true,"tdes_void_bastion",
          "獲得 14 點格擋，回復 6 點生命。虛無。消耗。", true},
 
         // ==================== AES 矩陣師（4 初始 + 10 白 + 10 藍 + 6 金 = 30 張） ====================
         // 初始卡牌（保持不變）
-        {"aes_sub","SubBytes","AES","attack","starter","matrix",1, 5,1,0, 0,0,0,0, false,false,"aes_1",
+        {"aes_sub","SubBytes","AES","attack","starter","aes_sub",1, 5,1,0, 0,0,0,0, false,false,"aes_1",
          "造成 5 點傷害。點亮 ① SubBytes。"},
-        {"aes_shift","ShiftRows","AES","skill","starter","prism",1, 0,0,5, 0,0,0,1, true,false,"aes_2",
+        {"aes_shift","ShiftRows","AES","skill","starter","aes_shift",1, 0,0,5, 0,0,0,1, true,false,"aes_2",
          "獲得 5 點格擋，給予全體 1 層虛弱。點亮 ② ShiftRows。"},
-        {"aes_mix","MixColumns","AES","attack","starter","wave",1, 4,1,0, 0,0,1,0, true,false,"aes_3",
+        {"aes_mix","MixColumns","AES","attack","starter","aes_mix",1, 4,1,0, 0,0,1,0, true,false,"aes_3",
          "對所有敵人造成 4 點傷害與 1 層易傷。點亮 ③ MixColumns。"},
-        {"aes_ark","AddRoundKey","AES","attack","starter","key",1, 5,1,4, 0,0,0,0, false,false,"aes_4",
+        {"aes_ark","AddRoundKey","AES","attack","starter","aes_ark",1, 5,1,4, 0,0,0,0, false,false,"aes_4",
          "造成 5 點傷害，獲得 4 點格擋。點亮 ④ AddRoundKey。"},
         // 白卡 Common (10 張)
-        {"aes_c_byte","光刃替換","AES","attack","common","slash",1, 7,1,0, 0,0,0,0, false,false,"aes_1",
+        {"aes_c_byte","光刃替換","AES","attack","common","aes_c_byte",1, 7,1,0, 0,0,0,0, false,false,"aes_1",
          "造成 7 點傷害。點亮 ① SubBytes。"},
-        {"aes_c_row","星陣位移","AES","skill","common","prism",1, 0,0,6, 1,0,0,0, false,false,"aes_2",
+        {"aes_c_row","星陣位移","AES","skill","common","aes_c_row",1, 0,0,6, 1,0,0,0, false,false,"aes_2",
          "獲得 6 點格擋，抽 1 張牌。點亮 ② ShiftRows。"},
-        {"aes_c_col","秘能衝擊","AES","attack","common","wave",1, 6,1,0, 0,0,1,0, true,false,"aes_3",
+        {"aes_c_col","秘能衝擊","AES","attack","common","aes_c_col",1, 6,1,0, 0,0,1,0, true,false,"aes_3",
          "對所有敵人造成 6 點傷害與 1 層易傷。點亮 ③。"},
-        {"aes_c_key","符文注能","AES","attack","common","key",1, 6,1,4, 0,0,0,0, false,false,"aes_4",
+        {"aes_c_key","符文注能","AES","attack","common","aes_c_key",1, 6,1,4, 0,0,0,0, false,false,"aes_4",
          "造成 6 點傷害，獲得 4 點格擋。點亮 ④。"},
-        {"aes_c_spark","微光電弧","AES","attack","common","arc_spark",0, 4,1,0, 0,0,0,0, false,false,"aes_1",
+        {"aes_c_spark","微光電弧","AES","attack","common","aes_c_spark",0, 4,1,0, 0,0,0,0, false,false,"aes_1",
          "造成 4 點傷害。點亮 ① SubBytes。"},
-        {"aes_c_prism","稜鏡護盾","AES","skill","common","prism",1, 0,0,7, 0,0,0,0, false,false,"aes_2",
+        {"aes_c_prism","稜鏡護盾","AES","skill","common","aes_c_prism",1, 0,0,7, 0,0,0,0, false,false,"aes_2",
          "獲得 7 點格擋。點亮 ② ShiftRows。"},
-        {"aes_c_pulse","矩陣脈衝","AES","attack","common","matrix",1, 5,1,0, 1,0,0,0, false,false,"aes_3",
+        {"aes_c_pulse","矩陣脈衝","AES","attack","common","aes_c_pulse",1, 5,1,0, 1,0,0,0, false,false,"aes_3",
          "造成 5 點傷害，抽 1 張牌。點亮 ③。"},
-        {"aes_c_lock","金鑰鎖定","AES","skill","common","key",1, 0,0,5, 0,0,2,0, false,false,"aes_4",
+        {"aes_c_lock","金鑰鎖定","AES","skill","common","aes_c_lock",1, 0,0,5, 0,0,2,0, false,false,"aes_4",
          "獲得 5 點格擋，給予目標 2 層易傷。點亮 ④。"},
-        {"aes_c_scan","全盤掃描","AES","skill","common","matrix",0, 0,0,0, 1,0,0,0, false,false,"aes_scan",
+        {"aes_c_scan","全盤掃描","AES","skill","common","aes_c_scan",0, 0,0,0, 1,0,0,0, false,false,"aes_scan",
          "抽 1 張牌，目前每點亮 1 步獲得 2 點格擋。"},
-        {"aes_c_lance","光束穿刺","AES","attack","common","arc_spark",1, 4,2,0, 0,0,0,0, false,false,"aes_1",
+        {"aes_c_lance","光束穿刺","AES","attack","common","aes_c_lance",1, 4,2,0, 0,0,0,0, false,false,"aes_1",
          "造成 4 點傷害 2 次。點亮 ① SubBytes。"},
         // 藍卡 Uncommon (10 張)
-        {"aes_u_gf","秘法擴散","AES","attack","uncommon","matrix",1, 7,1,0, 0,0,1,0, false,false,"aes_3_boost",
+        {"aes_u_gf","秘法擴散","AES","attack","uncommon","aes_u_gf",1, 7,1,0, 0,0,1,0, false,false,"aes_3_boost",
          "造成 7 點傷害，點亮 ③，下張攻擊傷害 +4。"},
-        {"aes_u_xor","靈光爆發","AES","attack","uncommon","arc_spark",0, 3,1,0, 0,0,0,0, false,false,"aes_4_scale",
+        {"aes_u_xor","靈光爆發","AES","attack","uncommon","aes_u_xor",0, 3,1,0, 0,0,0,0, false,false,"aes_4_scale",
          "點亮 ④。造成 3 傷害，目前每點亮 1 步額外 +3 傷害。"},
-        {"aes_u_fast","疾速律動","AES","skill","uncommon","bolt",1, 0,0,5, 2,0,0,0, false,false,"none",
+        {"aes_u_fast","疾速律動","AES","skill","uncommon","aes_u_fast",1, 0,0,5, 2,0,0,0, false,false,"none",
          "獲得 5 點格擋，抽 2 張牌。"},
-        {"aes_u_128","矩陣洪流","AES","attack","uncommon","burst",2, 11,1,0, 0,0,0,0, false,false,"aes_12",
+        {"aes_u_128","矩陣洪流","AES","attack","uncommon","aes_u_128",2, 11,1,0, 0,0,0,0, false,false,"aes_12",
          "造成 11 點傷害，同時點亮 ① 與 ②！"},
-        {"aes_u_dual_34","星環共振","AES","skill","uncommon","prism",2, 0,0,11, 0,0,0,0, false,false,"aes_34",
+        {"aes_u_dual_34","星環共振","AES","skill","uncommon","aes_u_dual_34",2, 0,0,11, 0,0,0,0, false,false,"aes_34",
          "獲得 11 點格擋，同時點亮 ③ 與 ④！"},
-        {"aes_u_cascade","連鎖充能","AES","skill","uncommon","bolt",1, 0,0,0, 1,0,0,0, false,false,"aes_cascade",
+        {"aes_u_cascade","連鎖充能","AES","skill","uncommon","aes_u_cascade",1, 0,0,0, 1,0,0,0, false,false,"aes_cascade",
          "點亮下 1 個未點亮的矩陣步驟，抽 1 張牌。"},
-        {"aes_u_matrix_wall","四方晶壁","AES","skill","uncommon","fortress",1, 0,0,4, 0,0,0,0, false,false,"aes_matrix_wall",
+        {"aes_u_matrix_wall","四方晶壁","AES","skill","uncommon","aes_u_matrix_wall",1, 0,0,4, 0,0,0,0, false,false,"aes_matrix_wall",
          "獲得 4 點格擋，目前每點亮 1 步額外 +3 格擋。"},
-        {"aes_u_overload","超載光線","AES","attack","uncommon","starfall",1, 7,1,0, 0,0,0,1, true,true,"aes_23",
+        {"aes_u_overload","超載光線","AES","attack","uncommon","aes_u_overload",1, 7,1,0, 0,0,0,1, true,true,"aes_23",
          "對全體造成 7 傷害與 1 虛弱，同時點亮 ② 與 ③。消耗。"},
-        {"aes_u_mana_flux","魔力回流","AES","power","uncommon","aura",1, 0,0,0, 0,0,0,0, false,false,"power_aes_mana",
+        {"aes_u_mana_flux","魔力回流","AES","power","uncommon","aes_u_mana_flux",1, 0,0,0, 0,0,0,0, false,false,"power_aes_mana",
          "每次觸發 AES 爆發時，額外獲得 1 點能量。"},
-        {"aes_u_nova","雙重脈動","AES","attack","uncommon","arc_spark",1, 6,1,0, 0,0,0,0, false,false,"aes_nova",
+        {"aes_u_nova","雙重脈動","AES","attack","uncommon","aes_u_nova",1, 6,1,0, 0,0,0,0, false,false,"aes_nova",
          "造成 6 點傷害。若目前已點亮至少 2 步，抽 2 張牌。"},
         // 金卡 Rare (6 張)
-        {"aes_r_expand","爆裂擴展","AES","power","rare","burst",1, 0,0,0, 0,0,0,0, false,false,"power_aes",
+        {"aes_r_expand","爆裂擴展","AES","power","rare","aes_r_expand",1, 0,0,0, 0,0,0,0, false,false,"power_aes",
          "每次觸發 AES 爆發時，額外造成 +5 全體傷害。"},
-        {"aes_r_256","絕對屏障","AES","skill","rare","sanctuary",2, 0,0,14, 1,0,0,0, false,false,"reduce_crack",
+        {"aes_r_256","絕對屏障","AES","skill","rare","aes_r_256",2, 0,0,14, 1,0,0,0, false,false,"reduce_crack",
          "獲得 14 點格擋，抽 1 張牌，降低敵人破解進度。"},
-        {"aes_r_final","終局突襲","AES","attack","rare","starfall",2, 15,1,0, 1,0,0,0, false,false,"aes_14",
+        {"aes_r_final","終局突襲","AES","attack","rare","aes_r_final",2, 15,1,0, 1,0,0,0, false,false,"aes_14",
          "造成 15 點傷害，抽 1 張牌，同時點亮 ① 與 ④！"},
-        {"aes_r_full_round","瞬發全陣","AES","skill","rare","matrix",2, 0,0,0, 0,0,0,0, false,true,"aes_full_round",
+        {"aes_r_full_round","瞬發全陣","AES","skill","rare","aes_r_full_round",2, 0,0,0, 0,0,0,0, false,true,"aes_full_round",
          "立刻點亮全部矩陣步驟並觸發 AES 爆發！消耗。"},
-        {"aes_r_starfall","星隕陣雨","AES","attack","rare","starfall",2, 5,3,0, 0,0,0,0, true,false,"aes_3",
+        {"aes_r_starfall","星隕陣雨","AES","attack","rare","aes_r_starfall",2, 5,3,0, 0,0,0,0, true,false,"aes_3",
          "對所有敵人造成 5 點傷害 3 次，點亮 ③。"},
-        {"aes_r_archmage","矩陣主宰","AES","power","rare","aura",2, 0,0,0, 0,0,0,0, false,false,"power_aes_arch",
+        {"aes_r_archmage","矩陣主宰","AES","power","rare","aes_r_archmage",2, 0,0,0, 0,0,0,0, false,false,"power_aes_arch",
          "每回合開始自動點亮 1 個未點亮的矩陣步驟並獲 3 格擋。"},
 
         // ==================== 無色卡（不屬於任何職業，僅於商店或事件出現：2 白 + 3 藍 + 2 金） ====================
-        {"uni_c_sig","印記護盾","NEUTRAL","skill","common","shield",1, 0,0,6, 1,0,0,0, false,false,"none",
+        {"uni_c_sig","印記護盾","NEUTRAL","skill","common","uni_c_sig",1, 0,0,6, 1,0,0,0, false,false,"none",
          "獲得 6 點格擋，抽 1 張牌。"},
-        {"uni_c_pad","輕甲填充","NEUTRAL","skill","common","iron_wall",0, 0,0,4, 1,0,0,0, false,true,"none",
+        {"uni_c_pad","輕甲填充","NEUTRAL","skill","common","uni_c_pad",0, 0,0,4, 1,0,0,0, false,true,"none",
          "獲得 4 點格擋，抽 1 張牌。消耗。"},
-        {"uni_u_sha","聖光淨化","NEUTRAL","skill","uncommon","cleanse",1, 4,1,8, 0,0,0,0, true,false,"cleanse_status",
+        {"uni_u_sha","聖光淨化","NEUTRAL","skill","uncommon","uni_u_sha",1, 4,1,8, 0,0,0,0, true,false,"cleanse_status",
          "消除狀態牌，獲得 8 點格擋，對全體造成 4 點傷害。"},
-        {"uni_u_dh","靈力湧現","NEUTRAL","skill","uncommon","key",1, 0,0,6, 1,2,0,0, false,true,"none",
+        {"uni_u_dh","靈力湧現","NEUTRAL","skill","uncommon","uni_u_dh",1, 0,0,6, 1,2,0,0, false,true,"none",
          "獲得 6 點格擋與 2 點能量，抽 1 張牌。消耗。"},
-        {"uni_u_rc4","疾速透支","NEUTRAL","skill","uncommon","bolt",0, 0,0,0, 2,1,0,0, false,true,"add_wep",
+        {"uni_u_rc4","疾速透支","NEUTRAL","skill","uncommon","uni_u_rc4",0, 0,0,0, 2,1,0,0, false,true,"add_wep",
          "抽 2 張牌，獲得 1 點能量，將 1 張雜訊放入棄牌堆。消耗。"},
-        {"uni_r_rsa","破甲重錘","NEUTRAL","attack","rare","heavy_hammer",2, 15,1,0, 0,0,2,2, false,false,"none",
+        {"uni_r_rsa","破甲重錘","NEUTRAL","attack","rare","uni_r_rsa",2, 15,1,0, 0,0,2,2, false,false,"none",
          "造成 15 點傷害，給予 2 層易傷與 2 層虛弱。"},
-        {"uni_r_otp","絕命密卷","NEUTRAL","skill","rare","scroll",0, 0,0,0, 1,0,2,2, true,true,"none",
+        {"uni_r_otp","絕命密卷","NEUTRAL","skill","rare","uni_r_otp",0, 0,0,0, 1,0,2,2, true,true,"none",
          "對全體敵人給予 2 層易傷與 2 層虛弱，抽 1 張牌。消耗。"},
 
         // ==================== 狀態牌 ====================
-        {"st_corrupt","竄改封包","STATUS","status","status","glitch",1, 0,0,0, 0,0,0,0, false,true,"status_burn",
+        {"st_corrupt","竄改封包","STATUS","status","status","st_corrupt",1, 0,0,0, 0,0,0,0, false,true,"status_burn",
          "回合結束時，受到 3 點傷害。<br>消耗。"},
-        {"st_wep","WEP 雜訊","STATUS","status","status","glitch",1, 0,0,0, 0,0,0,0, false,true,"none",
+        {"st_wep","WEP 雜訊","STATUS","status","status","st_wep",1, 0,0,0, 0,0,0,0, false,true,"none",
          "消耗。"},
-        {"st_daze","干擾雜波","STATUS","status","status","glitch",0, 0,0,0, 0,0,0,0, false,false,"unplayable",
+        {"st_daze","干擾雜波","STATUS","status","status","st_daze",0, 0,0,0, 0,0,0,0, false,false,"unplayable",
          "無法打出。<br>虛無。", true}
     };
 }
@@ -2935,201 +2935,661 @@ function getEnemySpriteSVG(art) {
   </svg>`;
 }
 
-// ==================== 32 款貼合卡牌名稱的全幅暗黑奇幻卡牌插畫 ====================
+// ==================== 100 款絕不重複・融入角色特徵的全幅卡牌插畫 ====================
 function getCardArtSVG(art) {
+  // 角色特徵小元件：DES 黃金狼面戰盔、3DES 紫甲光縫盔與菱晶巨盾、AES 蒼藍菱面法冠與 4x4 矩陣
+  const desHelm = (x, y, s = 1, flip = 1) => `<g transform="translate(${x},${y}) scale(${s * flip},${s})">
+    <path d="M-16,-16 L-2,-6 L18,-20 L20,8 L2,20 L-16,10 Z" fill="#d97706" stroke="#2b1203" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M-12,-10 L-4,-11 M6,-10 L14,-14" stroke="#fef3c7" stroke-width="1.6" opacity="0.75"/>
+    <path d="M-11,1 L-1,4 L-4,7 Z M4,4 L16,-1 L14,5 Z" fill="#fef08a"/>
+  </g>`;
+  const tdesHelm = (x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})">
+    <path d="M-16,-8 L0,-20 L16,-8 L14,16 L-14,16 Z" fill="#5b21b6" stroke="#140726" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M0,-20 V16" stroke="#d8b4fe" stroke-width="1.3" opacity="0.55"/>
+    <rect x="-11" y="-1" width="22" height="5.5" rx="2.2" fill="#140726"/>
+    <rect x="-9" y="0.5" width="18" height="2.6" rx="1.2" fill="#f0abfc"/>
+  </g>`;
+  const tdesShield = (x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})">
+    <path d="M-16,-20 L16,-14 L13,14 L0,24 L-13,14 Z" fill="#4c1d95" stroke="#e9d5ff" stroke-width="2.2" stroke-linejoin="round"/>
+    <circle cx="0" cy="1" r="8" fill="none" stroke="#f0abfc" stroke-width="1.8"/>
+    <polygon points="0,-5 5,1 0,7 -5,1" fill="#fae8ff"/>
+  </g>`;
+  const aesMask = (x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})">
+    <polygon points="0,-20 18,0 0,20 -18,0" fill="#0b1524" stroke="#38bdf8" stroke-width="2.4"/>
+    <polygon points="0,-12 10,0 0,12 -10,0" fill="#0284c7" stroke="#bae6fd" stroke-width="1.3"/>
+    <circle cx="0" cy="0" r="4.5" fill="#e0f2fe"/>
+  </g>`;
+  const wrap = (id, c1, c2, glow, gx, gy, body) => `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="bg_${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient>
+      <radialGradient id="gl_${id}" cx="${gx}%" cy="${gy}%" r="58%"><stop offset="0%" stop-color="${glow}" stop-opacity="0.52"/><stop offset="100%" stop-color="${c2}" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="130" height="76" fill="url(#bg_${id})"/>
+    <rect width="130" height="76" fill="url(#gl_${id})"/>
+    ${body}
+  </svg>`;
+
   const m = {
-    slash: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#220b0c"/><radialGradient id="ca1" cx="55%" cy="45%" r="60%"><stop offset="0%" stop-color="#ea580c" stop-opacity="0.55"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient><rect width="130" height="76" fill="url(#ca1)"/>
-      <path d="M16 64 Q60 8 116 14 Q74 34 38 68 Z" fill="#fb923c" stroke="#fef3c7" stroke-width="2.2"/>
-      <path d="M26 60 Q64 20 108 18" stroke="#fff" stroke-width="2" fill="none" opacity="0.85"/>
-      <circle cx="96" cy="40" r="2.2" fill="#fde047"/><circle cx="42" cy="24" r="1.8" fill="#fdba74"/>
-    </svg>`,
-    twin_slash: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#1d0b18"/>
-      <path d="M14 60 Q58 18 112 10 Q72 32 32 66 Z" fill="#f97316" stroke="#fef3c7" stroke-width="1.8"/>
-      <path d="M20 12 Q66 36 116 64 Q64 46 14 26 Z" fill="#e879f9" stroke="#fae8ff" stroke-width="1.8" opacity="0.9"/>
-      <circle cx="65" cy="38" r="7" fill="#fef08a" opacity="0.7"/>
-    </svg>`,
-    multi: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#241008"/>
-      <path d="M14 56 L66 10 M32 62 L84 14 M50 66 L102 18 M68 68 L118 22" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>
-      <path d="M14 56 L66 10 M32 62 L84 14 M50 66 L102 18 M68 68 L118 22" stroke="#fef3c7" stroke-width="2" stroke-linecap="round"/>
-    </svg>`,
-    heavy_hammer: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#1a121b"/>
-      <ellipse cx="72" cy="64" rx="46" ry="8" fill="#f59e0b" opacity="0.35"/>
-      <path d="M24 58 L64 34" stroke="#78350f" stroke-width="7" stroke-linecap="round"/>
-      <polygon points="56,14 96,24 88,54 48,44" fill="#64748b" stroke="#e2e8f0" stroke-width="2.2"/>
-      <path d="M90 54 L108 62 M94 42 L114 42 M82 60 L90 70" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/>
-    </svg>`,
-    execute_blade: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#21060b"/>
-      <circle cx="65" cy="38" r="28" fill="#991b1b" opacity="0.45"/>
-      <path d="M22 64 L96 10 L110 14 L34 68 Z" fill="#f8fafc" stroke="#ef4444" stroke-width="2"/>
-      <path d="M24 52 L42 66" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
-      <path d="M84 10 Q114 26 96 64" stroke="#f43f5e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-    </svg>`,
-    pommel: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#1c1410"/>
-      <path d="M24 20 L86 50" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
-      <circle cx="88" cy="52" r="14" fill="#d97706" stroke="#fef08a" stroke-width="2.5"/>
-      <path d="M98 34 L112 28 M104 52 L118 54 M96 64 L106 72" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/>
-    </svg>`,
-    shield: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#0d1b2a"/>
-      <circle cx="65" cy="38" r="30" fill="#0284c7" opacity="0.28"/>
-      <path d="M40 12 L65 5 L90 12 V38 C90 54 77 64 65 70 C53 64 40 54 40 38 Z" fill="#0369a1" stroke="#bae6fd" stroke-width="2.6"/>
-      <path d="M65 9 V65 M44 30 H86" stroke="#e0f2fe" stroke-width="2.2" opacity="0.7"/>
-    </svg>`,
-    iron_wall: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#141921"/>
-      <path d="M16 76 V20 H34 V30 H52 V20 H78 V30 H96 V20 H114 V76 Z" fill="#475569" stroke="#cbd5e1" stroke-width="2.2"/>
-      <path d="M16 44 H114 M16 60 H114 M44 30 V44 M86 30 V44 M65 44 V60" stroke="#0f172a" stroke-width="2.2"/>
-    </svg>`,
-    fortress: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#161024"/>
-      <path d="M22 76 V22 L38 12 L54 22 V76 M76 76 V22 L92 12 L108 22 V76" fill="#312e81" stroke="#a5b4fc" stroke-width="2"/>
-      <rect x="44" y="30" width="42" height="46" fill="#1e1b4b" stroke="#c084fc" stroke-width="2.2"/>
-      <path d="M56 76 V52 Q65 42 74 52 V76 Z" fill="#fde047" opacity="0.8"/>
-    </svg>`,
-    phantom_shield: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#140924"/>
-      <path d="M40 14 L65 7 L90 14 V38 C90 54 77 64 65 69 C53 64 40 54 40 38 Z" fill="rgba(168,85,247,0.35)" stroke="#f0abfc" stroke-width="2.5" stroke-dasharray="6 3"/>
-      <path d="M24 58 Q36 32 46 38 M106 58 Q94 32 84 38" stroke="#c084fc" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      <circle cx="65" cy="36" r="8" fill="#fae8ff" opacity="0.7"/>
-    </svg>`,
-    cleanse: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#0d1724"/>
-      <polygon points="48,0 82,0 98,76 32,76" fill="#fef08a" opacity="0.32"/>
-      <polygon points="58,0 72,0 80,76 50,76" fill="#fef9c3" opacity="0.65"/>
-      <polygon points="65,16 71,32 87,38 71,44 65,60 59,44 43,38 59,32" fill="#fff"/>
-    </svg>`,
-    burst: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#210912"/>
-      <polygon points="65,4 75,26 102,20 82,38 96,64 65,50 34,64 48,38 28,20 55,26" fill="#f43f5e" stroke="#fde047" stroke-width="2.2"/>
-      <circle cx="65" cy="38" r="10" fill="#fef08a"/>
-    </svg>`,
-    wave: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#0b1a29"/>
-      <path d="M8 50 Q38 10 66 38 T122 24" stroke="#38bdf8" stroke-width="7" fill="none" stroke-linecap="round"/>
-      <path d="M8 62 Q40 28 68 50 T122 42" stroke="#f97316" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-    </svg>`,
-    whirlwind: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#18121f"/>
-      <ellipse cx="65" cy="24" rx="44" ry="10" fill="none" stroke="#e2e8f0" stroke-width="3.2"/>
-      <ellipse cx="65" cy="40" rx="34" ry="8" fill="none" stroke="#fb923c" stroke-width="3"/>
-      <ellipse cx="65" cy="56" rx="22" ry="6" fill="none" stroke="#f8fafc" stroke-width="2.6"/>
-      <path d="M22 22 L108 42 M106 20 L24 44" stroke="#fde047" stroke-width="2" opacity="0.8"/>
-    </svg>`,
-    swap: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#1c1124"/>
-      <path d="M24 24 H98 L84 12" stroke="#fbbf24" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M106 52 H32 L46 64" stroke="#c084fc" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    // ==================== DES 衛士（30 張獨立插畫：黃金狼面盔・紅披風・紅寶石巨劍） ====================
+    des_strike: wrap('des_strike','#2c0d0d','#110608','#f97316',62,40,`
+      <rect x="64" y="12" width="46" height="46" rx="4" fill="none" stroke="#b45309" stroke-width="1.6" opacity="0.55"/>
+      <path d="M79 12V58 M95 12V58 M64 27H110 M64 43H110" stroke="#92400e" stroke-width="1.2" opacity="0.5"/>
+      <path d="M10 68 C16 42 28 36 38 48 L32 76 H6 Z" fill="#991b1b" stroke="#2b0606" stroke-width="1.8"/>
+      ${desHelm(32,32,0.85)}
+      <path d="M40 62 Q76 14 122 10 Q88 32 54 68 Z" fill="#fb923c" stroke="#fef3c7" stroke-width="2"/>
+      <path d="M48 58 Q80 22 114 16" stroke="#fff" stroke-width="1.8" fill="none"/>
+    `),
+    des_defend: wrap('des_defend','#0c1e33','#070f1a','#38bdf8',55,44,`
+      <path d="M16 14 L52 62 M52 14 L16 62 M78 14 L114 62 M114 14 L78 62" stroke="#0284c7" stroke-width="1.6" opacity="0.35"/>
+      ${desHelm(34,34,0.82)}
+      <path d="M56 12 L84 6 L112 12 V38 C112 54 98 64 84 70 C70 64 56 54 56 38 Z" fill="#1e3a5f" stroke="#7dd3fc" stroke-width="2.4"/>
+      <path d="M64 24 L104 46 M104 24 L64 46" stroke="#e0f2fe" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="84" cy="35" r="5" fill="#fbbf24" stroke="#fff" stroke-width="1.2"/>
+    `),
+    des_ebox: wrap('des_ebox','#35100c','#140608','#fbbf24',65,38,`
+      <path d="M65 38 L14 10 M65 38 L116 10 M65 38 L12 40 M65 38 L118 40 M65 38 L22 68 M65 38 L108 68" stroke="#f97316" stroke-width="2.5" stroke-dasharray="5 3"/>
+      <polygon points="65,10 88,24 88,52 65,66 42,52 42,24" fill="rgba(234,88,12,0.28)" stroke="#fde047" stroke-width="2.2"/>
+      <path d="M22 60 L66 36 L74 42 L30 66 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>
+      <circle cx="65" cy="38" r="8" fill="#fef08a" stroke="#ef4444" stroke-width="2"/>
+    `),
+    des_swap: wrap('des_swap','#24122a','#0b1322','#fbbf24',50,38,`
+      <rect x="0" y="0" width="65" height="76" fill="#d97706" opacity="0.16"/>
+      <rect x="65" y="0" width="65" height="76" fill="#0284c7" opacity="0.18"/>
+      <path d="M18 22 H94 L80 10" stroke="#fbbf24" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M112 54 H36 L50 66" stroke="#38bdf8" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="20" y="54" fill="#fde047" font-size="22" font-weight="900">L</text>
+      <text x="94" y="34" fill="#7dd3fc" font-size="22" font-weight="900">R</text>
+      ${desHelm(65,38,0.62)}
+    `),
+    des_c_jab: wrap('des_c_jab','#2b1109','#110705','#fde047',78,38,`
+      <path d="M8 22 H72 M14 38 H98 M10 54 H78" stroke="#f97316" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+      <path d="M16 46 C22 24 38 22 46 38 L34 62 Z" fill="#b91c1c"/>
+      ${desHelm(32,28,0.72)}
+      <polygon points="44,35 122,38 44,43" fill="#f8fafc" stroke="#fbbf24" stroke-width="1.8"/>
+      <path d="M40 28 V48" stroke="#d97706" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="40" cy="38" r="3.5" fill="#ef4444"/>
+    `),
+    des_c_wall: wrap('des_c_wall','#1f252e','#0d1016','#94a3b8',50,40,`
+      <path d="M8 76 V18 H28 V28 H48 V18 H82 V28 H102 V18 H122 V76 Z" fill="#475569" stroke="#cbd5e1" stroke-width="2"/>
+      <path d="M8 44 H122 M8 60 H122 M38 28 V44 M92 28 V44 M65 44 V60" stroke="#0f172a" stroke-width="2.2"/>
+      <circle cx="24" cy="36" r="2.2" fill="#e2e8f0"/><circle cx="106" cy="36" r="2.2" fill="#e2e8f0"/>
+      <circle cx="24" cy="52" r="2.2" fill="#e2e8f0"/><circle cx="106" cy="52" r="2.2" fill="#e2e8f0"/>
+      ${desHelm(65,24,0.65)}
+    `),
+    des_c_sweep: wrap('des_c_sweep','#33100a','#130607','#fb923c',65,45,`
+      <path d="M6 56 C44 10 90 10 124 44 C88 26 48 34 12 68 Z" fill="#ea580c" stroke="#fef08a" stroke-width="2.2"/>
+      <path d="M16 54 C50 22 86 22 116 42" stroke="#fff" stroke-width="2.2" fill="none"/>
+      <path d="M24 76 L46 44 L76 48 L64 76 Z" fill="#991b1b"/>
+      ${desHelm(60,34,0.75)}
+      <circle cx="102" cy="24" r="3" fill="#fde047"/><circle cx="26" cy="26" r="2.2" fill="#fdba74"/>
+    `),
+    des_c_shift: wrap('des_c_shift','#261b0b','#100b06','#fde047',68,36,`
+      <path d="M8 44 Q42 18 122 20 M12 58 Q56 36 118 40" stroke="#fbbf24" stroke-width="2.6" fill="none" opacity="0.65"/>
+      ${desHelm(28,38,0.78)}
+      <rect x="64" y="14" width="24" height="34" rx="3" fill="#7c2d12" stroke="#fde047" stroke-width="2" transform="rotate(-12 76 31)"/>
+      <rect x="86" y="20" width="24" height="34" rx="3" fill="#b45309" stroke="#fef9c3" stroke-width="2" transform="rotate(10 98 37)"/>
+      <path d="M52 24 L62 18 M50 38 L64 36" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    `),
+    des_c_feint: wrap('des_c_feint','#1c1428','#0c0a14','#38bdf8',65,38,`
+      <g opacity="0.42">${desHelm(34,32,0.8)}</g>
+      <path d="M18 54 L64 20" stroke="#f97316" stroke-width="3.5" stroke-dasharray="5 3" stroke-linecap="round"/>
+      ${desHelm(82,34,0.85,-1)}
+      <path d="M58 18 Q44 38 60 62" stroke="#38bdf8" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M58 18 Q44 38 60 62" stroke="#e0f2fe" stroke-width="1.8" fill="none"/>
+    `),
+    des_c_pommel: wrap('des_c_pommel','#261409','#0f0805','#fbbf24',82,46,`
+      <path d="M12 14 L82 48" stroke="#94a3b8" stroke-width="9" stroke-linecap="round"/>
+      <path d="M12 14 L82 48" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
+      <path d="M52 22 L42 44" stroke="#b45309" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="84" cy="49" r="15" fill="#d97706" stroke="#fef08a" stroke-width="2.6"/>
+      <circle cx="84" cy="49" r="7" fill="#dc2626" stroke="#fef3c7" stroke-width="1.4"/>
+      <path d="M98 30 L114 20 M103 48 L120 48 M96 62 L110 72" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+    `),
+    des_c_brace: wrap('des_c_brace','#1c1914','#0b0d12','#d97706',65,42,`
+      <ellipse cx="65" cy="64" rx="50" ry="8" fill="#d97706" opacity="0.38"/>
+      <path d="M36 68 L44 34 L86 34 L94 68 Z" fill="#44403c" stroke="#1c1917" stroke-width="2"/>
+      ${desHelm(65,24,0.78)}
+      <path d="M16 48 L114 38" stroke="#e2e8f0" stroke-width="6.5" stroke-linecap="round"/>
+      <path d="M16 48 L114 38" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="48" cy="45" r="5" fill="#d97706" stroke="#fef08a" stroke-width="1.4"/>
+    `),
+    des_c_twin: wrap('des_c_twin','#2b0d15','#11060a','#fb923c',70,38,`
+      ${desHelm(26,38,0.75)}
+      <path d="M40 24 L118 16 L84 32 Z" fill="#f97316" stroke="#fef3c7" stroke-width="1.8"/>
+      <path d="M40 50 L118 42 L84 58 Z" fill="#fbbf24" stroke="#fff" stroke-width="1.8"/>
+      <path d="M52 25 L108 19 M52 51 L108 45" stroke="#fff" stroke-width="1.6"/>
+    `),
+    des_c_rush: wrap('des_c_rush','#381207','#140605','#f59e0b',62,38,`
+      <path d="M4 16 H56 M6 32 H44 M4 56 H64" stroke="#fde047" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+      <path d="M12 46 Q46 28 74 36 L44 62 Z" fill="#dc2626" stroke="#fb923c" stroke-width="1.8"/>
+      ${desHelm(82,34,0.88)}
+      <path d="M96 36 L124 28 L104 46 Z" fill="#fef08a"/>
+    `),
+    des_c_guardstep: wrap('des_c_guardstep','#102336','#160f0a','#38bdf8',55,52,`
+      <ellipse cx="52" cy="60" rx="40" ry="10" fill="none" stroke="#38bdf8" stroke-width="2.6"/>
+      <ellipse cx="52" cy="60" rx="24" ry="6" fill="none" stroke="#bae6fd" stroke-width="1.8"/>
+      <path d="M36 22 H58 L62 56 H32 Z" fill="#44403c" stroke="#cbd5e1" stroke-width="2"/>
+      <path d="M32 52 H68 L74 60 H30 Z" fill="#292524" stroke="#fbbf24" stroke-width="1.8"/>
+      <path d="M78 52 L114 14 L120 20 L86 58 Z" fill="#fef08a" stroke="#f59e0b" stroke-width="2"/>
+    `),
+    des_u_pc1: wrap('des_u_pc1','#112233','#0a0f18','#fef08a',65,32,`
+      <polygon points="44,0 86,0 102,76 28,76" fill="#fef08a" opacity="0.25"/>
+      <path d="M44 16 L65 10 L86 16 V42 C86 54 75 63 65 68 C55 63 44 54 44 42 Z" fill="#0369a1" stroke="#fef9c3" stroke-width="2.4"/>
+      <path d="M65 18 V58 M51 36 H79" stroke="#fef08a" stroke-width="3.5" stroke-linecap="round"/>
+      <rect x="16" y="28" width="12" height="5" fill="#ef4444" opacity="0.6" transform="rotate(-20 22 30)"/>
+      <rect x="102" y="42" width="12" height="5" fill="#ef4444" opacity="0.6" transform="rotate(24 108 44)"/>
+    `),
+    des_u_pc2: wrap('des_u_pc2','#29140a','#100806','#fbbf24',66,38,`
+      <rect x="16" y="52" width="46" height="14" rx="3" fill="#57534e" stroke="#a8a29e" stroke-width="2" transform="rotate(-8 39 59)"/>
+      <path d="M24 52 L112 14 L118 22 L34 62 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+      <path d="M56 38 L46 18 M64 36 L76 14 M70 40 L94 32 M50 42 L34 32" stroke="#fde047" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="62" cy="40" r="6" fill="#fb923c"/><circle cx="62" cy="40" r="3" fill="#fff"/>
+    `),
+    des_u_feistel: wrap('des_u_feistel','#24120c','#0a1929','#fbbf24',65,38,`
+      <path d="M12 64 Q44 26 78 10 Q56 36 28 68 Z" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.8"/>
+      <path d="M118 64 Q86 26 52 10 Q74 36 102 68 Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.8"/>
+      ${desHelm(32,36,0.72)}
+      <g opacity="0.88">${desHelm(98,36,0.72,-1)}</g>
+      <circle cx="65" cy="24" r="6" fill="#fef08a"/>
+    `),
+    des_u_parity: wrap('des_u_parity','#171d2e','#0b0e17','#fbbf24',65,38,`
+      <polygon points="65,6 98,22 98,54 65,70 32,54 32,22" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="2.4"/>
+      <circle cx="65" cy="38" r="24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 4"/>
+      ${desHelm(65,38,0.82)}
+    `),
+    des_u_ambush: wrap('des_u_ambush','#2b0a0e','#120507','#ef4444',72,38,`
+      <circle cx="78" cy="38" r="22" fill="none" stroke="#ef4444" stroke-width="2.8" stroke-dasharray="7 4"/>
+      <path d="M78 10 V66 M50 38 H106" stroke="#f87171" stroke-width="1.8"/>
+      <path d="M10 60 L82 36 L76 46 L16 68 Z" fill="#fef08a" stroke="#f97316" stroke-width="1.8"/>
+      <circle cx="78" cy="38" r="6" fill="#fff" stroke="#ef4444" stroke-width="2"/>
+    `),
+    des_u_whirl: wrap('des_u_whirl','#2a0f12','#0f0914','#fb923c',65,38,`
+      <ellipse cx="65" cy="22" rx="46" ry="9" fill="none" stroke="#fef3c7" stroke-width="3"/>
+      <ellipse cx="65" cy="38" rx="38" ry="8" fill="none" stroke="#f97316" stroke-width="3.2"/>
+      <ellipse cx="65" cy="54" rx="26" ry="6" fill="none" stroke="#ef4444" stroke-width="2.6"/>
+      <path d="M18 22 L112 44 M110 18 L20 44" stroke="#fde047" stroke-width="2.2"/>
+      ${desHelm(65,36,0.68)}
+    `),
+    des_u_flip_guard: wrap('des_u_flip_guard','#0d1f33','#170e10','#38bdf8',64,38,`
+      <path d="M10 22 L48 34 M8 40 L46 42 M14 58 L50 50" stroke="#fca5a5" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M52 12 Q74 38 52 66" stroke="#38bdf8" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M52 12 Q74 38 52 66" stroke="#e0f2fe" stroke-width="2" fill="none"/>
+      ${desHelm(90,38,0.85,-1)}
+      <path d="M54 24 L82 54" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+    `),
+    des_u_bloodrush: wrap('des_u_bloodrush','#33060a','#140305','#ef4444',65,40,`
+      <path d="M24 76 Q38 38 65 8 Q92 38 106 76 Z" fill="#991b1b" opacity="0.55"/>
+      <path d="M65 10 C82 30 88 46 79 59 C72 67 58 67 51 59 C42 46 48 30 65 10 Z" fill="#dc2626" stroke="#fca5a5" stroke-width="2.2"/>
+      <polygon points="68,24 56,42 66,42 61,58 76,38 66,38" fill="#fde047"/>
+    `),
+    des_u_stance_flow: wrap('des_u_stance_flow','#24160b','#0b1829','#fbbf24',65,38,`
+      <path d="M24 38 A41 26 0 0 1 106 38" fill="none" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"/>
+      <polygon points="106,38 96,29 98,42" fill="#fde047"/>
+      <path d="M106 38 A41 26 0 0 1 24 38" fill="none" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>
+      <polygon points="24,38 34,47 32,34" fill="#bae6fd"/>
+      ${desHelm(65,38,0.78)}
+    `),
+    des_u_cripple: wrap('des_u_cripple','#29080f','#120509','#dc2626',65,38,`
+      <ellipse cx="44" cy="48" rx="14" ry="8" fill="none" stroke="#94a3b8" stroke-width="4" transform="rotate(-25 44 48)"/>
+      <ellipse cx="86" cy="28" rx="14" ry="8" fill="none" stroke="#94a3b8" stroke-width="4" transform="rotate(-25 86 28)"/>
+      <path d="M22 14 L108 62" stroke="#ef4444" stroke-width="7" stroke-linecap="round"/>
+      <path d="M22 14 L108 62" stroke="#fef08a" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="65" cy="38" r="6" fill="#fca5a5"/>
+    `),
+    des_r_sbox8: wrap('des_r_sbox8','#2e1107','#120605','#f59e0b',65,38,`
+      <path d="M10 58 L54 8 M24 64 L68 10 M38 66 L82 12 M52 68 L96 14 M66 68 L110 16 M80 68 L122 20 M16 20 L114 58 M18 54 L112 18" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M10 58 L54 8 M38 66 L82 12 M66 68 L110 16" stroke="#fef9c3" stroke-width="1.3" stroke-linecap="round"/>
+      ${desHelm(65,38,0.72)}
+    `),
+    des_r_fp: wrap('des_r_fp','#350d0c','#140609','#fde047',65,34,`
+      <circle cx="65" cy="38" r="32" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="8 4"/>
+      <circle cx="65" cy="38" r="22" fill="none" stroke="#fb923c" stroke-width="2.4"/>
+      <path d="M60 4 L70 4 L74 52 L65 72 L56 52 Z" fill="#fef08a" stroke="#ef4444" stroke-width="2"/>
+      <path d="M46 18 H84" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="65" cy="18" r="4" fill="#dc2626"/>
+    `),
+    des_r_mirror: wrap('des_r_mirror','#331608','#082038','#fbbf24',65,38,`
+      <rect x="0" y="0" width="65" height="76" fill="#ea580c" opacity="0.24"/>
+      <rect x="65" y="0" width="65" height="76" fill="#0284c7" opacity="0.26"/>
+      <path d="M12 20 L38 34 L16 54 M118 20 L92 34 L114 54" stroke="#fef08a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M65 4 V72" stroke="#fff" stroke-width="2" stroke-dasharray="4 3" opacity="0.7"/>
+      ${desHelm(65,38,1.02)}
+    `),
+    des_r_overdrive: wrap('des_r_overdrive','#331906','#120904','#fde047',65,38,`
+      <g opacity="0.32">${desHelm(28,38,0.75)}</g>
+      <g opacity="0.58">${desHelm(56,38,0.82)}</g>
+      ${desHelm(88,38,0.9)}
+      <path d="M10 18 L52 24 L42 36 L86 20 M16 62 L66 52 L58 64 L114 48" stroke="#fde047" stroke-width="3" fill="none" stroke-linecap="round"/>
+    `),
+    des_r_execute: wrap('des_r_execute','#2b050a','#0d0205','#ef4444',65,34,`
+      <circle cx="65" cy="30" r="24" fill="#991b1b" stroke="#f87171" stroke-width="1.5" opacity="0.78"/>
+      <path d="M57 2 H73 L76 52 L65 73 L54 52 Z" fill="#f8fafc" stroke="#dc2626" stroke-width="2.2"/>
+      <path d="M65 10 V64" stroke="#ef4444" stroke-width="2.4"/>
+      <path d="M40 50 Q65 70 90 50" stroke="#f43f5e" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <circle cx="52" cy="64" r="3" fill="#dc2626"/><circle cx="78" cy="60" r="2.5" fill="#dc2626"/>
+    `),
+    des_r_blade_form: wrap('des_r_blade_form','#3a1f05','#170b04','#fde047',65,38,`
+      <circle cx="65" cy="38" r="31" fill="none" stroke="#fde047" stroke-width="2.6"/>
+      <path d="M22 68 L98 8 L106 14 L30 72 Z M108 68 L32 8 L24 14 L100 72 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+      <path d="M36 56 L46 66 M94 56 L84 66" stroke="#b45309" stroke-width="4.5" stroke-linecap="round"/>
+      ${desHelm(65,38,0.95)}
+    `),
+
+    // ==================== 3DES 堡壘（30 張獨立插畫：紫甲粉紫光縫盔・菱晶巨盾・虛無幽火） ====================
+    tdes_enc: wrap('tdes_enc','#2b1047','#11061f','#c084fc',70,38,`
+      ${tdesHelm(30,38,0.85)}
+      <path d="M44 58 Q82 14 120 12 Q88 36 58 66 Z" fill="#c084fc" stroke="#fae8ff" stroke-width="2"/>
+      <text x="86" y="54" fill="#fde047" font-size="22" font-weight="900" stroke="#3b0764" stroke-width="1">E</text>
+    `),
+    tdes_dec: wrap('tdes_dec','#1f1042','#0d0821','#a855f7',65,38,`
+      ${tdesHelm(32,36,0.78)}
+      ${tdesShield(80,38,1.15)}
+      <text x="104" y="28" fill="#7dd3fc" font-size="20" font-weight="900">D</text>
+    `),
+    tdes_ede: wrap('tdes_ede','#2c104a','#120721','#e879f9',65,38,`
+      <ellipse cx="65" cy="38" rx="48" ry="22" fill="none" stroke="#d8b4fe" stroke-width="2.4" stroke-dasharray="8 4"/>
+      <circle cx="24" cy="38" r="11" fill="#7e22ce" stroke="#fde047" stroke-width="2"/><text x="19" y="43" fill="#fef08a" font-size="14" font-weight="900">E</text>
+      <circle cx="65" cy="18" r="11" fill="#1d4ed8" stroke="#bae6fd" stroke-width="2"/><text x="60" y="23" fill="#e0f2fe" font-size="14" font-weight="900">D</text>
+      <circle cx="106" cy="38" r="11" fill="#7e22ce" stroke="#fde047" stroke-width="2"/><text x="101" y="43" fill="#fef08a" font-size="14" font-weight="900">E</text>
+      ${tdesHelm(65,52,0.68)}
+    `),
+    tdes_k2: wrap('tdes_k2','#23113b','#0d071a','#fde047',65,38,`
+      <circle cx="44" cy="28" r="11" fill="none" stroke="#fde047" stroke-width="4"/>
+      <path d="M52 35 L92 60 M76 50 L70 59 M85 55 L79 64" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="86" cy="28" r="11" fill="none" stroke="#e879f9" stroke-width="4"/>
+      <path d="M78 35 L38 60 M54 50 L60 59 M45 55 L51 64" stroke="#e879f9" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="65" cy="42" r="5" fill="#fff"/>
+    `),
+    tdes_c_bash: wrap('tdes_c_bash','#28123b','#12081c','#a855f7',70,40,`
+      <path d="M18 68 L30 28 L66 28 L76 68 Z" fill="#4c1d95" stroke="#c4b5fd" stroke-width="2"/>
+      ${tdesHelm(46,24,0.82)}
+      ${tdesShield(82,42,1.0)}
+      <path d="M100 22 L120 14 M104 40 L124 40 M100 58 L118 66" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+    `),
+    tdes_c_guard: wrap('tdes_c_guard','#1f0d38','#0b0518','#f0abfc',65,38,`
+      <path d="M28 12 L48 6 L68 12 V42 C68 54 58 62 48 66 C38 62 28 54 28 42 Z" fill="rgba(168,85,247,0.35)" stroke="#d8b4fe" stroke-width="2.2" stroke-dasharray="5 3"/>
+      <path d="M62 12 L82 6 L102 12 V42 C102 54 92 62 82 66 C72 62 62 54 62 42 Z" fill="rgba(232,121,249,0.35)" stroke="#fae8ff" stroke-width="2.2" stroke-dasharray="5 3"/>
+      <circle cx="65" cy="36" r="6" fill="#fae8ff" opacity="0.8"/>
+    `),
+    tdes_c_sweep: wrap('tdes_c_sweep','#261036','#100718','#f59e0b',65,56,`
+      <ellipse cx="65" cy="62" rx="54" ry="9" fill="#a855f7" opacity="0.45"/>
+      <path d="M12 64 L32 50 L44 62 L65 44 L86 62 L98 50 L118 64" stroke="#fde047" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+      <rect x="46" y="14" width="38" height="24" rx="4" fill="#5b21b6" stroke="#e9d5ff" stroke-width="2.2"/>
+      <path d="M65 38 V58" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+    `),
+    tdes_c_compat: wrap('tdes_c_compat','#1b0830','#090312','#e879f9',65,38,`
+      <g opacity="0.52">${tdesHelm(32,36,0.85)}</g>
+      <path d="M18 60 Q64 8 118 18 Q76 34 38 66 Z" fill="rgba(232,121,249,0.78)" stroke="#fae8ff" stroke-width="2" stroke-dasharray="6 3"/>
+      <circle cx="96" cy="46" r="3" fill="#f0abfc"/><circle cx="76" cy="54" r="2.2" fill="#d8b4fe"/>
+    `),
+    tdes_c_iron_wave: wrap('tdes_c_iron_wave','#1b1338','#090a1c','#38bdf8',70,38,`
+      ${tdesShield(36,40,1.0)}
+      <path d="M56 14 Q92 22 118 14 Q98 38 122 58 Q88 52 56 64 Q74 38 56 14 Z" fill="#7c3aed" stroke="#bae6fd" stroke-width="2.2"/>
+      <path d="M66 38 H112" stroke="#e0f2fe" stroke-width="2.5" stroke-linecap="round"/>
+    `),
+    tdes_c_burn_shield: wrap('tdes_c_burn_shield','#300e26','#140610','#fb923c',65,42,`
+      <path d="M30 72 C28 38 50 24 65 4 C80 24 102 38 100 72 Z" fill="#c026d3" opacity="0.65"/>
+      <path d="M44 72 C42 48 56 36 65 20 C74 36 88 48 86 72 Z" fill="#f97316"/>
+      ${tdesShield(65,42,1.0)}
+    `),
+    tdes_c_ember_strike: wrap('tdes_c_ember_strike','#2c0d24','#12050f','#fbbf24',65,38,`
+      <path d="M18 64 L106 10 L114 18 L30 68 Z" fill="#a855f7" stroke="#fde047" stroke-width="2"/>
+      <circle cx="38" cy="24" r="3" fill="#fde047"/><circle cx="56" cy="18" r="2.2" fill="#fb923c"/>
+      <circle cx="88" cy="52" r="3.4" fill="#f0abfc"/><circle cx="102" cy="36" r="2.6" fill="#fde047"/>
+      <circle cx="72" cy="60" r="2.5" fill="#fb923c"/><circle cx="28" cy="42" r="2.2" fill="#e879f9"/>
+    `),
+    tdes_c_phantom_wall: wrap('tdes_c_phantom_wall','#160929','#080312','#c084fc',65,38,`
+      <polygon points="65,8 104,24 96,62 65,70 34,62 26,24" fill="rgba(147,51,234,0.22)" stroke="#e879f9" stroke-width="2.4" stroke-dasharray="7 4"/>
+      <polygon points="65,18 90,30 84,54 65,60 46,54 40,30" fill="rgba(240,171,252,0.18)" stroke="#fae8ff" stroke-width="1.6"/>
+      <circle cx="65" cy="38" r="7" fill="#f0abfc" opacity="0.75"/>
+    `),
+    tdes_c_taunt: wrap('tdes_c_taunt','#310b26','#130410','#f43f5e',65,38,`
+      <circle cx="65" cy="38" r="34" fill="none" stroke="#f43f5e" stroke-width="2.2" stroke-dasharray="10 5"/>
+      <circle cx="65" cy="38" r="23" fill="none" stroke="#f0abfc" stroke-width="2.6"/>
+      ${tdesHelm(65,38,1.0)}
+    `),
+    tdes_c_cycle_step: wrap('tdes_c_cycle_step','#201038','#0c0618','#d8b4fe',65,42,`
+      <ellipse cx="28" cy="58" rx="18" ry="6" fill="#4c1d95" stroke="#c084fc" stroke-width="1.8"/>
+      <ellipse cx="65" cy="42" rx="18" ry="6" fill="#6b21a8" stroke="#e879f9" stroke-width="2"/>
+      <ellipse cx="102" cy="26" rx="18" ry="6" fill="#9333ea" stroke="#fde047" stroke-width="2.2"/>
+      <path d="M28 52 Q46 30 65 36 Q84 14 102 20" stroke="#fde047" stroke-width="2.5" fill="none" stroke-dasharray="4 3"/>
+    `),
+    tdes_u_mitm: wrap('tdes_u_mitm','#1a1238','#0a071a','#f0abfc',72,38,`
+      ${tdesShield(44,40,1.05)}
+      <polygon points="60,26 118,16 64,38" fill="#e0f2fe" stroke="#c084fc" stroke-width="1.6"/>
+      <polygon points="62,40 122,42 62,50" fill="#fde047" stroke="#a855f7" stroke-width="1.6"/>
+      <polygon points="60,52 114,64 56,60" fill="#f0abfc" stroke="#fff" stroke-width="1.4"/>
+    `),
+    tdes_u_rev: wrap('tdes_u_rev','#0f1c36','#160926','#7dd3fc',65,38,`
+      <path d="M6 52 Q36 10 68 38 T124 22 V76 H6 Z" fill="rgba(56,189,248,0.34)" stroke="#bae6fd" stroke-width="2.4"/>
+      <path d="M6 62 Q42 28 74 48 T124 38" stroke="#e879f9" stroke-width="3.5" fill="none"/>
+      ${tdesShield(36,36,0.8)}
+      <circle cx="96" cy="24" r="4" fill="#fef08a"/><circle cx="76" cy="18" r="2.5" fill="#fff"/>
+    `),
+    tdes_u_pgp: wrap('tdes_u_pgp','#1b1330','#0a0814','#eab308',65,42,`
+      <path d="M12 76 V26 H30 V36 H48 V26 H82 V36 H100 V26 H118 V76 Z" fill="#312e81" stroke="#a5b4fc" stroke-width="2"/>
+      <rect x="52" y="38" width="26" height="24" rx="4" fill="#eab308" stroke="#fef9c3" stroke-width="2"/>
+      <path d="M58 38 V30 A7 7 0 0 1 72 30 V38" fill="none" stroke="#fde047" stroke-width="3.2"/>
+      <circle cx="65" cy="50" r="3" fill="#451a03"/>
+      ${tdesHelm(65,18,0.62)}
+    `),
+    tdes_u_cbc: wrap('tdes_u_cbc','#1e1142','#0a061c','#38bdf8',70,38,`
+      <path d="M10 20 H54 M6 38 H46 M10 56 H54" stroke="#7dd3fc" stroke-width="3.5" stroke-linecap="round"/>
+      ${tdesShield(82,38,1.35)}
+      <path d="M106 16 Q124 38 106 60" stroke="#fef08a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    `),
+    tdes_u_void_armor: wrap('tdes_u_void_armor','#18062b','#080212','#e879f9',65,38,`
+      <path d="M20 38 Q65 4 110 38 Q65 72 20 38 Z" fill="#2e1065" stroke="#e879f9" stroke-width="2.5"/>
+      <circle cx="65" cy="38" r="14" fill="#581c87" stroke="#f0abfc" stroke-width="2"/>
+      ${tdesHelm(65,38,0.65)}
+      <circle cx="26" cy="18" r="2.5" fill="#fde047"/><circle cx="104" cy="58" r="2.5" fill="#f0abfc"/>
+    `),
+    tdes_u_phantom_blow: wrap('tdes_u_phantom_blow','#210a38','#0b0314','#d8b4fe',65,36,`
+      <path d="M24 64 L66 36" stroke="#c084fc" stroke-width="7" stroke-linecap="round" opacity="0.8"/>
+      <polygon points="52,8 102,22 92,56 42,42" fill="rgba(168,85,247,0.52)" stroke="#fae8ff" stroke-width="2.4" stroke-dasharray="6 3"/>
+      <path d="M90 54 L112 64 M98 38 L120 38" stroke="#f0abfc" stroke-width="2.8" stroke-linecap="round"/>
+    `),
+    tdes_u_dark_draw: wrap('tdes_u_dark_draw','#1c0c2b','#0a0412','#c084fc',65,42,`
+      <ellipse cx="65" cy="60" rx="46" ry="10" fill="none" stroke="#a855f7" stroke-width="2.2" stroke-dasharray="6 4"/>
+      <rect x="52" y="12" width="26" height="38" rx="3" fill="#581c87" stroke="#fae8ff" stroke-width="2.2"/>
+      <polygon points="65,20 70,31 65,42 60,31" fill="#fde047"/>
+      <path d="M28 60 Q46 42 52 30 M102 60 Q84 42 78 30" stroke="#e879f9" stroke-width="2.4" fill="none"/>
+    `),
+    tdes_u_sacrifice: wrap('tdes_u_sacrifice','#300b22','#14050e','#fb923c',65,42,`
+      <rect x="20" y="24" width="22" height="30" rx="3" fill="#7c2d12" stroke="#fb923c" stroke-width="2" transform="rotate(-14 31 39)"/>
+      <path d="M44 40 Q60 22 72 38" stroke="#fde047" stroke-width="3" fill="none" stroke-dasharray="4 2"/>
+      <path d="M72 48 C76 22 104 22 114 48 L96 64 L74 58 Z" fill="#6b21a8" stroke="#fef08a" stroke-width="2.4"/>
+      <path d="M84 34 L102 42" stroke="#f0abfc" stroke-width="2.2"/>
+    `),
+    tdes_u_ghost_flame: wrap('tdes_u_ghost_flame','#1c0730','#090212','#a855f7',65,44,`
+      <path d="M16 76 C14 48 28 36 32 16 C38 36 48 48 46 76 Z" fill="#7e22ce"/>
+      <path d="M46 76 C42 40 58 24 65 4 C72 24 88 40 84 76 Z" fill="#c026d3"/>
+      <path d="M84 76 C82 48 94 36 98 18 C104 36 116 48 114 76 Z" fill="#7e22ce"/>
+      <path d="M56 76 C56 54 62 42 65 28 C68 42 74 54 74 76 Z" fill="#fae8ff"/>
+    `),
+    tdes_u_fortify: wrap('tdes_u_fortify','#141e3b','#090d1c','#38bdf8',65,38,`
+      <g opacity="0.55">${tdesShield(46,42,0.95)}</g>
+      ${tdesShield(72,42,1.08)}
+      <path d="M98 54 V20 M88 30 L98 18 L108 30" stroke="#7dd3fc" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    `),
+    tdes_r_3key: wrap('tdes_r_3key','#1c1033','#090614','#fde047',65,38,`
+      <path d="M14 76 V22 L28 10 L42 22 V76 M50 76 V16 L65 4 L80 16 V76 M88 76 V22 L102 10 L116 22 V76" fill="#312e81" stroke="#c4b5fd" stroke-width="2"/>
+      <path d="M56 76 V52 Q65 42 74 52 V76 Z" fill="#fde047"/>
+      <circle cx="28" cy="34" r="3" fill="#f0abfc"/><circle cx="102" cy="34" r="3" fill="#f0abfc"/>
+    `),
+    tdes_r_triple: wrap('tdes_r_triple','#2b0a2c','#120414','#f0abfc',65,38,`
+      <path d="M14 60 L96 8" stroke="#f0abfc" stroke-width="7" stroke-linecap="round"/>
+      <path d="M24 66 L108 14" stroke="#fde047" stroke-width="7" stroke-linecap="round"/>
+      <path d="M36 70 L118 22" stroke="#c084fc" stroke-width="7" stroke-linecap="round"/>
+      <path d="M14 60 L96 8 M24 66 L108 14 M36 70 L118 22" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    `),
+    tdes_r_eternal: wrap('tdes_r_eternal','#2b0e47','#110520','#fde047',65,38,`
+      <circle cx="65" cy="38" r="30" fill="none" stroke="#f0abfc" stroke-width="2.4" stroke-dasharray="6 3"/>
+      <polygon points="65,8 92,38 65,68 38,38" fill="#7e22ce" stroke="#fde047" stroke-width="2.6"/>
+      <polygon points="65,18 81,38 65,58 49,38" fill="#e879f9"/>
+      <circle cx="65" cy="38" r="7" fill="#fef9c3"/>
+    `),
+    tdes_r_ash_burst: wrap('tdes_r_ash_burst','#290b24','#110410','#fbbf24',65,38,`
+      <polygon points="48,0 82,0 92,76 38,76" fill="#a855f7" opacity="0.35"/>
+      <path d="M60 4 H70 L73 50 L65 68 L57 50 Z" fill="#fef08a" stroke="#c026d3" stroke-width="2"/>
+      <path d="M46 18 H84" stroke="#e879f9" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="28" cy="24" r="3" fill="#fb923c"/><circle cx="102" cy="28" r="3.5" fill="#fde047"/><circle cx="34" cy="56" r="2.5" fill="#f0abfc"/><circle cx="96" cy="58" r="2.8" fill="#fb923c"/>
+    `),
+    tdes_r_soul_pyre: wrap('tdes_r_soul_pyre','#360926','#140410','#f97316',65,44,`
+      <path d="M24 76 C18 36 48 22 65 2 C82 22 112 36 106 76 Z" fill="#c026d3"/>
+      <path d="M40 76 C38 46 54 34 65 18 C76 34 92 46 90 76 Z" fill="#f97316"/>
+      <path d="M52 76 C52 58 60 48 65 36 C70 48 78 58 78 76 Z" fill="#fef08a"/>
+      <rect x="16" y="18" width="14" height="20" rx="2" fill="#581c87" stroke="#fde047" stroke-width="1.5" transform="rotate(-24 23 28)"/>
+      <rect x="100" y="20" width="14" height="20" rx="2" fill="#581c87" stroke="#fde047" stroke-width="1.5" transform="rotate(24 107 30)"/>
+      ${tdesHelm(65,56,0.68)}
+    `),
+    tdes_r_void_bastion: wrap('tdes_r_void_bastion','#1b0e36','#0a0618','#4ade80',65,36,`
+      <path d="M30 76 V34 Q65 2 100 34 V76 Z" fill="#1e1b4b" stroke="#fde047" stroke-width="2.6"/>
+      <path d="M44 76 V40 Q65 18 86 40 V76 Z" fill="rgba(74,222,128,0.28)" stroke="#86efac" stroke-width="1.8"/>
+      <path d="M65 28 V60 M53 44 H77" stroke="#bbf7d0" stroke-width="4" stroke-linecap="round"/>
+    `),
+
+    // ==================== AES 矩陣師（30 張獨立插畫：蒼藍菱形面具・4x4 矩陣・星藍光束） ====================
+    aes_sub: wrap('aes_sub','#08253d','#040f1c','#38bdf8',70,38,`
+      ${aesMask(28,38,0.82)}
+      <rect x="56" y="12" width="52" height="52" rx="4" fill="rgba(14,165,233,0.16)" stroke="#38bdf8" stroke-width="2"/>
+      <path d="M73 12V64 M91 12V64 M56 29H108 M56 47H108" stroke="#7dd3fc" stroke-width="1.4"/>
+      <rect x="74" y="30" width="16" height="16" fill="#38bdf8" stroke="#fff" stroke-width="1.5"/>
+    `),
+    aes_shift: wrap('aes_shift','#092038','#050d1a','#7dd3fc',65,38,`
+      <path d="M16 16 H94 L84 10 M28 32 H108 L98 26 M18 48 H98 L88 42 M32 64 H114 L104 58" stroke="#38bdf8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M16 16 H94 M28 32 H108" stroke="#e0f2fe" stroke-width="1.4" fill="none"/>
+      ${aesMask(24,38,0.68)}
+    `),
+    aes_mix: wrap('aes_mix','#07233b','#040d18','#0ea5e9',65,38,`
+      <rect x="24" y="6" width="12" height="64" rx="4" fill="#0284c7" opacity="0.75"/>
+      <rect x="48" y="6" width="12" height="64" rx="4" fill="#38bdf8" opacity="0.85"/>
+      <rect x="72" y="6" width="12" height="64" rx="4" fill="#7dd3fc" opacity="0.85"/>
+      <rect x="96" y="6" width="12" height="64" rx="4" fill="#0ea5e9" opacity="0.75"/>
+      <path d="M10 38 Q40 16 65 38 T120 38" stroke="#fef08a" stroke-width="3.6" fill="none"/>
+    `),
+    aes_ark: wrap('aes_ark','#0a2238','#10131e','#fde047',65,38,`
+      <rect x="42" y="14" width="46" height="46" rx="5" fill="rgba(14,165,233,0.22)" stroke="#38bdf8" stroke-width="2.2"/>
+      <circle cx="48" cy="38" r="12" fill="none" stroke="#fde047" stroke-width="4"/>
+      <path d="M60 38 H108 M86 38 V50 M98 38 V48" stroke="#fde047" stroke-width="4.2" stroke-linecap="round"/>
+      <circle cx="48" cy="38" r="4" fill="#e0f2fe"/>
+    `),
+    aes_c_byte: wrap('aes_c_byte','#062038','#030c17','#7dd3fc',72,38,`
+      ${aesMask(26,40,0.8)}
+      <path d="M40 62 Q78 12 122 14 Q86 34 52 68 Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2"/>
+      <path d="M48 56 Q80 22 114 20" stroke="#fff" stroke-width="2" fill="none"/>
+    `),
+    aes_c_row: wrap('aes_c_row','#081b33','#040b18','#38bdf8',65,38,`
+      <ellipse cx="65" cy="46" rx="46" ry="18" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="6 4"/>
+      <g opacity="0.38">${aesMask(34,36,0.75)}</g>
+      <path d="M46 36 H82" stroke="#bae6fd" stroke-width="3" stroke-dasharray="5 3"/>
+      ${aesMask(94,36,0.85)}
+    `),
+    aes_c_col: wrap('aes_c_col','#072642','#040d1a','#38bdf8',65,38,`
+      <circle cx="65" cy="38" r="28" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-dasharray="8 4"/>
+      <circle cx="65" cy="38" r="17" fill="#0284c7" stroke="#bae6fd" stroke-width="2.4"/>
+      <path d="M65 4 V18 M65 58 V72 M18 38 H44 M86 38 H112" stroke="#e0f2fe" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="65" cy="38" r="7" fill="#fff"/>
+    `),
+    aes_c_key: wrap('aes_c_key','#0b2436','#06101a','#fde047',65,38,`
+      <path d="M22 18 L44 12 L66 18 V44 C66 56 55 64 44 68 C33 64 22 56 22 44 Z" fill="#0369a1" stroke="#7dd3fc" stroke-width="2.2"/>
+      <path d="M74 62 L114 14 L120 20 L82 66 Z" fill="#bae6fd" stroke="#38bdf8" stroke-width="1.8"/>
+      <circle cx="44" cy="38" r="7" fill="none" stroke="#fde047" stroke-width="2.6"/>
+      <path d="M51 38 H62" stroke="#fde047" stroke-width="2.6"/>
+    `),
+    aes_c_spark: wrap('aes_c_spark','#07192e','#030914','#7dd3fc',65,38,`
+      <path d="M10 52 L40 24 L52 42 L80 14 L92 34 L122 18" stroke="#38bdf8" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M10 52 L40 24 L52 42 L80 14 L92 34 L122 18" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="80" cy="14" r="4" fill="#fde047"/>
+    `),
+    aes_c_prism: wrap('aes_c_prism','#081c33','#040c17','#bae6fd',65,38,`
+      <line x1="6" y1="42" x2="50" y2="38" stroke="#ffffff" stroke-width="3.5"/>
+      <path d="M78 34 L124 18 M78 38 L124 38 M78 42 L124 58" stroke="#38bdf8" stroke-width="3" opacity="0.9"/>
+      <polygon points="65,8 94,64 36,64" fill="rgba(56,189,248,0.32)" stroke="#e0f2fe" stroke-width="2.6"/>
+      ${aesMask(65,44,0.58)}
+    `),
+    aes_c_pulse: wrap('aes_c_pulse','#061d36','#030c18','#38bdf8',65,38,`
+      <circle cx="65" cy="38" r="32" fill="none" stroke="#0ea5e9" stroke-width="2"/>
+      <circle cx="65" cy="38" r="22" fill="none" stroke="#38bdf8" stroke-width="2.6"/>
+      <circle cx="65" cy="38" r="12" fill="none" stroke="#bae6fd" stroke-width="2.6"/>
+      <rect x="57" y="30" width="16" height="16" rx="2" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+    `),
+    aes_c_lock: wrap('aes_c_lock','#0a1e36','#060e1c','#fde047',65,38,`
+      <circle cx="65" cy="38" r="26" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-dasharray="10 4"/>
+      <path d="M65 6 V18 M65 58 V70 M32 38 H44 M86 38 H98" stroke="#7dd3fc" stroke-width="2.8" stroke-linecap="round"/>
+      <rect x="54" y="35" width="22" height="18" rx="3" fill="#0284c7" stroke="#fde047" stroke-width="2"/>
+      <path d="M59 35 V29 A6 6 0 0 1 71 29 V35" fill="none" stroke="#fde047" stroke-width="2.6"/>
+    `),
+    aes_c_scan: wrap('aes_c_scan','#062436','#030f18','#2dd4bf',65,38,`
+      <path d="M22 12 V64 M44 12 V64 M66 12 V64 M88 12 V64 M110 12 V64 M14 24 H116 M14 52 H116" stroke="#0ea5e9" stroke-width="1.3" opacity="0.45"/>
+      <rect x="10" y="32" width="110" height="12" fill="#2dd4bf" opacity="0.32"/>
+      <line x1="8" y1="38" x2="122" y2="38" stroke="#99f6e4" stroke-width="3.2"/>
+      <circle cx="44" cy="38" r="4" fill="#fef08a"/><circle cx="88" cy="38" r="4" fill="#fef08a"/>
+    `),
+    aes_c_lance: wrap('aes_c_lance','#061a33','#030a17','#bae6fd',75,38,`
+      <polygon points="10,22 118,26 10,32" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.6"/>
+      <polygon points="18,46 124,50 18,56" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.6"/>
+      <path d="M22 27 H106 M30 51 H112" stroke="#fff" stroke-width="2"/>
+    `),
+    aes_u_gf: wrap('aes_u_gf','#08233d','#040f1c','#38bdf8',65,38,`
+      <polygon points="65,8 92,23 92,53 65,68 38,53 38,23" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+      <polygon points="65,16 86,38 65,60 44,38" fill="rgba(56,189,248,0.3)" stroke="#fde047" stroke-width="2.2"/>
       <circle cx="65" cy="38" r="6" fill="#fef08a"/>
-    </svg>`,
-    key: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#1e170a"/>
-      <circle cx="42" cy="38" r="16" stroke="#facc15" stroke-width="5" fill="rgba(250,204,21,0.14)"/>
-      <path d="M58 38 H108 M84 38 V52 M98 38 V49" stroke="#fde047" stroke-width="5" stroke-linecap="round"/>
-      <circle cx="42" cy="38" r="5" fill="#fef9c3"/>
-    </svg>`,
-    whetstone: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#1e120c"/>
-      <polygon points="22,64 106,16 112,24 30,68" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
-      <path d="M62 40 L54 22 M68 38 L78 18 M74 42 L94 34 M56 44 L40 34" stroke="#fde047" stroke-width="2.8" stroke-linecap="round"/>
-      <circle cx="66" cy="40" r="6" fill="#fb923c"/>
-    </svg>`,
-    blood: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#210609"/>
-      <path d="M65 8 C84 30 92 48 82 62 C74 71 56 71 48 62 C38 48 46 30 65 8 Z" fill="#dc2626" stroke="#fca5a5" stroke-width="2.2"/>
-      <path d="M56 46 Q58 34 66 26" stroke="#fecaca" stroke-width="3" fill="none" stroke-linecap="round"/>
-    </svg>`,
-    cripple: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#1e0b10"/>
-      <circle cx="65" cy="38" r="24" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="8 4"/>
-      <path d="M36 16 L94 60 M94 16 L36 60" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round"/>
-      <circle cx="65" cy="38" r="7" fill="#ef4444"/>
-    </svg>`,
-    aura: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#18120c"/>
-      <circle cx="65" cy="38" r="28" fill="none" stroke="#f59e0b" stroke-width="2.6" stroke-dasharray="7 4"/>
-      <polygon points="65,12 89,52 41,52" fill="none" stroke="#fde047" stroke-width="2"/>
+      <circle cx="38" cy="23" r="3" fill="#7dd3fc"/><circle cx="92" cy="23" r="3" fill="#7dd3fc"/><circle cx="38" cy="53" r="3" fill="#7dd3fc"/><circle cx="92" cy="53" r="3" fill="#7dd3fc"/>
+    `),
+    aes_u_xor: wrap('aes_u_xor','#0a2240','#040c1a','#fef08a',65,38,`
+      <circle cx="65" cy="38" r="24" fill="rgba(14,165,233,0.3)" stroke="#7dd3fc" stroke-width="3.6"/>
+      <path d="M65 14 V62 M41 38 H89" stroke="#fef08a" stroke-width="4.2" stroke-linecap="round"/>
+      <path d="M26 14 L42 24 M104 14 L88 24 M26 62 L42 52 M104 62 L88 52" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
+    `),
+    aes_u_fast: wrap('aes_u_fast','#072638','#03101a','#2dd4bf',65,38,`
+      <path d="M8 52 Q36 16 65 38 T122 22" stroke="#2dd4bf" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+      <path d="M8 62 Q40 28 68 48 T122 36" stroke="#38bdf8" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="44" y="16" width="18" height="26" rx="3" fill="#0369a1" stroke="#bae6fd" stroke-width="1.8" transform="rotate(-14 53 29)"/>
+      <rect x="68" y="14" width="18" height="26" rx="3" fill="#0284c7" stroke="#fef08a" stroke-width="1.8" transform="rotate(12 77 27)"/>
+    `),
+    aes_u_128: wrap('aes_u_128','#072642','#040d1c','#38bdf8',65,38,`
+      <path d="M6 56 Q34 10 68 34 Q96 54 124 18 L124 76 L6 76 Z" fill="#0284c7" opacity="0.58"/>
+      <path d="M6 56 Q34 10 68 34 Q96 54 124 18" stroke="#bae6fd" stroke-width="3.6" fill="none"/>
+      <circle cx="42" cy="24" r="9" fill="#0ea5e9" stroke="#fef08a" stroke-width="2"/><text x="38" y="29" fill="#fff" font-size="12" font-weight="900">1</text>
+      <circle cx="88" cy="40" r="9" fill="#0ea5e9" stroke="#fef08a" stroke-width="2"/><text x="84" y="45" fill="#fff" font-size="12" font-weight="900">2</text>
+    `),
+    aes_u_dual_34: wrap('aes_u_dual_34','#081f3b','#040b18','#7dd3fc',65,38,`
+      <ellipse cx="65" cy="38" rx="46" ry="18" fill="none" stroke="#38bdf8" stroke-width="3" transform="rotate(-20 65 38)"/>
+      <ellipse cx="65" cy="38" rx="46" ry="18" fill="none" stroke="#bae6fd" stroke-width="3" transform="rotate(20 65 38)"/>
+      ${aesMask(65,38,0.8)}
+    `),
+    aes_u_cascade: wrap('aes_u_cascade','#07223a','#040d18','#fde047',65,38,`
+      <polygon points="24,26 36,38 24,50 12,38" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
+      <polygon points="65,22 79,38 65,54 51,38" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2.2"/>
+      <polygon points="106,18 122,38 106,58 90,38" fill="#fde047" stroke="#fff" stroke-width="2.4"/>
+      <path d="M36 38 H50 M79 38 H89" stroke="#fef08a" stroke-width="3.5" stroke-linecap="round"/>
+    `),
+    aes_u_matrix_wall: wrap('aes_u_matrix_wall','#081e36','#040b16','#38bdf8',65,42,`
+      <rect x="14" y="46" width="24" height="24" rx="2" fill="#0369a1" stroke="#bae6fd" stroke-width="2"/>
+      <rect x="40" y="46" width="24" height="24" rx="2" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
+      <rect x="66" y="46" width="24" height="24" rx="2" fill="#0369a1" stroke="#bae6fd" stroke-width="2"/>
+      <rect x="92" y="46" width="24" height="24" rx="2" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
+      <rect x="27" y="20" width="24" height="24" rx="2" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="2"/>
+      <rect x="53" y="20" width="24" height="24" rx="2" fill="#38bdf8" stroke="#ffffff" stroke-width="2.2"/>
+      <rect x="79" y="20" width="24" height="24" rx="2" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="2"/>
+    `),
+    aes_u_overload: wrap('aes_u_overload','#0b2442','#040b18','#ffffff',70,38,`
+      ${aesMask(24,38,0.82)}
+      <polygon points="40,28 128,16 128,60 40,48" fill="#0ea5e9" opacity="0.62"/>
+      <polygon points="40,34 128,28 128,48 40,42" fill="#e0f2fe"/>
+      <path d="M52 24 L66 12 M78 52 L92 66 M94 22 L110 10" stroke="#fde047" stroke-width="2.4" stroke-linecap="round"/>
+    `),
+    aes_u_mana_flux: wrap('aes_u_mana_flux','#07233b','#030e1c','#38bdf8',65,38,`
+      <path d="M36 22 A24 22 0 1 1 36 54" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+      <path d="M94 54 A24 22 0 1 1 94 22" fill="none" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/>
+      <path d="M65 18 C65 18 79 34 79 44 A14 14 0 0 1 51 44 C51 34 65 18 65 18 Z" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="2"/>
+      <circle cx="62" cy="44" r="4" fill="#fef08a"/>
+    `),
+    aes_u_nova: wrap('aes_u_nova','#081e3b','#030a18','#bae6fd',65,38,`
+      <circle cx="42" cy="38" r="20" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
+      <circle cx="88" cy="38" r="20" fill="none" stroke="#fde047" stroke-width="2.4"/>
+      <polygon points="42,22 46,34 58,38 46,42 42,54 38,42 26,38 38,34" fill="#e0f2fe"/>
+      <polygon points="88,22 92,34 104,38 92,42 88,54 84,42 72,38 84,34" fill="#fef08a"/>
+    `),
+    aes_r_expand: wrap('aes_r_expand','#0b2444','#050d1c','#fde047',65,38,`
+      <polygon points="65,4 94,14 106,38 94,62 65,72 36,62 24,38 36,14" fill="rgba(14,165,233,0.22)" stroke="#fde047" stroke-width="2.4"/>
+      <polygon points="65,14 84,22 92,38 84,54 65,62 46,54 38,38 46,22" fill="rgba(56,189,248,0.28)" stroke="#bae6fd" stroke-width="2"/>
       <circle cx="65" cy="38" r="10" fill="#fef08a"/>
-    </svg>`,
-    void_aura: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#12071f"/>
-      <circle cx="65" cy="38" r="29" fill="#581c87" opacity="0.45"/>
-      <path d="M34 38 Q65 12 96 38 Q65 64 34 38 Z" fill="#1e1b4b" stroke="#e879f9" stroke-width="2.5"/>
-      <circle cx="65" cy="38" r="9" fill="#f0abfc"/><circle cx="65" cy="38" r="4" fill="#12071f"/>
-    </svg>`,
-    ash_burst: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#1a0b1d"/>
-      <path d="M40 76 Q52 38 65 8 Q78 38 90 76 Z" fill="#a855f7" opacity="0.85"/>
-      <path d="M52 76 Q60 44 65 22 Q70 44 78 76 Z" fill="#fde047"/>
-      <circle cx="38" cy="32" r="2.5" fill="#f0abfc"/><circle cx="94" cy="24" r="3" fill="#fde047"/><circle cx="88" cy="46" r="2" fill="#e879f9"/>
-    </svg>`,
-    soul_pyre: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#1c0916"/>
-      <path d="M32 72 C28 42 52 28 65 6 C78 28 102 42 98 72 Z" fill="#c026d3"/>
-      <path d="M46 72 C44 50 58 38 65 22 C72 38 86 50 84 72 Z" fill="#fb923c"/>
-      <path d="M56 72 C56 58 62 50 65 40 C68 50 74 58 74 72 Z" fill="#fef08a"/>
-    </svg>`,
-    sanctuary: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#0f1526"/>
-      <path d="M36 76 V34 Q65 4 94 34 V76 Z" fill="#1e293b" stroke="#fde047" stroke-width="2.6"/>
-      <path d="M46 76 V38 Q65 18 84 38 V76 Z" fill="#38bdf8" opacity="0.45"/>
-      <path d="M65 20 V76 M46 46 H84" stroke="#fef3c7" stroke-width="2"/>
-    </svg>`,
-    roar: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#1f0d14"/>
-      <circle cx="65" cy="38" r="14" fill="none" stroke="#fde047" stroke-width="2.5"/>
-      <circle cx="65" cy="38" r="26" fill="none" stroke="#f97316" stroke-width="2.5" stroke-dasharray="10 5"/>
-      <circle cx="65" cy="38" r="38" fill="none" stroke="#ef4444" stroke-width="2" opacity="0.6"/>
-      <polygon points="50,30 60,34 52,38" fill="#fef08a"/><polygon points="80,30 70,34 78,38" fill="#fef08a"/>
-    </svg>`,
-    matrix: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#071929"/>
-      <rect x="37" y="10" width="56" height="56" rx="5" fill="rgba(14,165,233,0.18)" stroke="#38bdf8" stroke-width="2.5"/>
-      <path d="M56 10V66 M74 10V66 M37 29H93 M37 47H93" stroke="#7dd3fc" stroke-width="1.8"/>
-      <rect x="57" y="30" width="16" height="16" fill="#38bdf8"/>
-      <circle cx="65" cy="38" r="4" fill="#e0f2fe"/>
-    </svg>`,
-    prism: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#081726"/>
-      <line x1="8" y1="44" x2="54" y2="38" stroke="#f8fafc" stroke-width="3.5"/>
-      <path d="M76 36 L124 22 M76 40 L124 40 M76 44 L124 58" stroke="#38bdf8" stroke-width="3" opacity="0.85"/>
-      <polygon points="65,10 92,62 38,62" fill="rgba(56,189,248,0.28)" stroke="#bae6fd" stroke-width="2.6"/>
-    </svg>`,
-    arc_spark: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#081524"/>
-      <path d="M16 52 L48 26 L58 42 L88 14 L94 30 L118 20" stroke="#38bdf8" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M16 52 L48 26 L58 42 L88 14 L94 30 L118 20" stroke="#e0f2fe" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>`,
-    starfall: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#091124"/>
-      <path d="M22 64 L54 14 M54 68 L86 10 M84 62 L114 18" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>
-      <circle cx="24" cy="60" r="6" fill="#fef08a"/><circle cx="56" cy="64" r="7" fill="#fde047"/><circle cx="86" cy="58" r="5.5" fill="#bae6fd"/>
-    </svg>`,
-    scroll: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#1c150e"/>
-      <rect x="30" y="16" width="70" height="44" rx="4" fill="#e7d7b8" stroke="#92400e" stroke-width="2.4"/>
-      <rect x="24" y="12" width="12" height="52" rx="4" fill="#b45309" stroke="#fef3c7" stroke-width="1.5"/>
-      <rect x="94" y="12" width="12" height="52" rx="4" fill="#b45309" stroke="#fef3c7" stroke-width="1.5"/>
-      <path d="M44 28 H86 M44 38 H82 M44 48 H74" stroke="#78350f" stroke-width="2.4" stroke-linecap="round"/>
-      <circle cx="82" cy="48" r="6" fill="#dc2626"/>
-    </svg>`,
-    bolt: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#1e170a"/>
-      <polygon points="74,6 44,40 62,40 54,70 88,32 68,32" fill="#fde047" stroke="#f59e0b" stroke-width="2.2" stroke-linejoin="round"/>
-    </svg>`,
-    glitch: `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
-      <rect width="130" height="76" fill="#141418"/>
-      <path d="M18 22 H74 M44 38 H112 M24 54 H88" stroke="#64748b" stroke-width="5"/>
-      <path d="M30 22 H54 M66 38 H96 M40 54 H64" stroke="#ef4444" stroke-width="3"/>
-      <circle cx="65" cy="38" r="9" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/>
-    </svg>`
+    `),
+    aes_r_256: wrap('aes_r_256','#07233b','#030c18','#7dd3fc',65,42,`
+      <path d="M18 72 A48 48 0 0 1 112 72 Z" fill="rgba(14,165,233,0.26)" stroke="#bae6fd" stroke-width="2.8"/>
+      <path d="M36 72 A30 30 0 0 1 94 72" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="6 4"/>
+      <path d="M65 24 V72 M42 36 L65 50 L88 36" stroke="#7dd3fc" stroke-width="1.6" fill="none" opacity="0.65"/>
+      ${aesMask(65,52,0.75)}
+    `),
+    aes_r_final: wrap('aes_r_final','#091d3b','#040914','#fde047',72,34,`
+      <path d="M10 12 L94 56 L78 64 L6 26 Z" fill="#38bdf8" opacity="0.65"/>
+      <path d="M16 18 L96 54" stroke="#fef08a" stroke-width="4" stroke-linecap="round"/>
+      ${aesMask(92,50,0.85)}
+      <circle cx="34" cy="54" r="3" fill="#bae6fd"/><circle cx="106" cy="20" r="3" fill="#fde047"/>
+    `),
+    aes_r_full_round: wrap('aes_r_full_round','#092847','#040f1e','#fef08a',65,38,`
+      <rect x="37" y="10" width="56" height="56" rx="5" fill="rgba(56,189,248,0.22)" stroke="#fde047" stroke-width="2.6"/>
+      <path d="M65 10 V66 M37 38 H93" stroke="#bae6fd" stroke-width="2"/>
+      <circle cx="51" cy="24" r="6" fill="#38bdf8"/><circle cx="79" cy="24" r="6" fill="#7dd3fc"/>
+      <circle cx="51" cy="52" r="6" fill="#2dd4bf"/><circle cx="79" cy="52" r="6" fill="#fde047"/>
+      <polygon points="65,24 72,38 65,52 58,38" fill="#ffffff"/>
+    `),
+    aes_r_starfall: wrap('aes_r_starfall','#081533','#030814','#38bdf8',65,38,`
+      <path d="M22 64 L54 10 M52 68 L84 8 M84 62 L116 12 M10 42 L32 8" stroke="#38bdf8" stroke-width="4.2" stroke-linecap="round"/>
+      <circle cx="22" cy="60" r="6" fill="#fef08a"/><circle cx="52" cy="64" r="7" fill="#fde047"/>
+      <circle cx="84" cy="58" r="6" fill="#bae6fd"/><circle cx="10" cy="40" r="4" fill="#e0f2fe"/>
+    `),
+    aes_r_archmage: wrap('aes_r_archmage','#0a2647','#040d1c','#fde047',65,38,`
+      <circle cx="24" cy="22" r="11" fill="none" stroke="#38bdf8" stroke-width="2"/><circle cx="106" cy="22" r="11" fill="none" stroke="#38bdf8" stroke-width="2"/>
+      <circle cx="24" cy="56" r="11" fill="none" stroke="#7dd3fc" stroke-width="2"/><circle cx="106" cy="56" r="11" fill="none" stroke="#7dd3fc" stroke-width="2"/>
+      <circle cx="65" cy="38" r="28" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="5 3"/>
+      ${aesMask(65,38,1.02)}
+    `),
+
+    // ==================== 無色卡（7 張獨立中立奇幻插畫） ====================
+    uni_c_sig: wrap('uni_c_sig','#1f2937','#0b111b','#fde047',65,38,`
+      <circle cx="65" cy="38" r="28" fill="#334155" stroke="#e2e8f0" stroke-width="3"/>
+      <circle cx="65" cy="38" r="20" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 3"/>
+      <circle cx="65" cy="38" r="11" fill="#b45309" stroke="#fde047" stroke-width="2"/>
+      <polygon points="65,30 70,38 65,46 60,38" fill="#fef08a"/>
+    `),
+    uni_c_pad: wrap('uni_c_pad','#1e242c','#0c0f14','#cbd5e1',65,38,`
+      <path d="M24 22 Q44 12 65 22 Q86 12 106 22 V52 Q86 64 65 56 Q44 64 24 52 Z" fill="#475569" stroke="#e2e8f0" stroke-width="2.4"/>
+      <path d="M36 32 Q50 42 65 32 Q80 42 94 32 M36 46 Q50 54 65 46 Q80 54 94 46" stroke="#fde047" stroke-width="2" fill="none"/>
+    `),
+    uni_u_sha: wrap('uni_u_sha','#1e2230','#0c0e17','#fef08a',65,34,`
+      <polygon points="46,0 84,0 104,76 26,76" fill="#fef08a" opacity="0.28"/>
+      <polygon points="56,0 74,0 86,76 44,76" fill="#fef9c3" opacity="0.58"/>
+      <polygon points="65,12 72,30 92,38 72,46 65,64 58,46 38,38 58,30" fill="#ffffff" stroke="#fde047" stroke-width="1.6"/>
+    `),
+    uni_u_dh: wrap('uni_u_dh','#0f2636','#0a1220','#fde047',65,40,`
+      <path d="M26 70 Q44 36 65 18 Q86 36 104 70" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+      <path d="M40 70 Q54 44 65 28 Q76 44 90 70" fill="none" stroke="#fde047" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="65" cy="36" r="13" fill="#0ea5e9" stroke="#fef08a" stroke-width="2.4"/>
+      <circle cx="65" cy="36" r="5" fill="#ffffff"/>
+    `),
+    uni_u_rc4: wrap('uni_u_rc4','#241a0d','#110b09','#fde047',65,38,`
+      <path d="M44 12 H86 L68 38 L86 64 H44 L62 38 Z" fill="rgba(250,204,21,0.18)" stroke="#cbd5e1" stroke-width="2.2"/>
+      <polygon points="74,4 44,40 62,40 54,72 90,32 70,32" fill="#fde047" stroke="#f59e0b" stroke-width="2"/>
+      <rect x="94" y="20" width="16" height="4" fill="#ef4444"/><rect x="18" y="50" width="18" height="4" fill="#64748b"/>
+    `),
+    uni_r_rsa: wrap('uni_r_rsa','#26181c','#110a0d','#fbbf24',65,38,`
+      <path d="M20 62 L62 36" stroke="#92400e" stroke-width="7.5" stroke-linecap="round"/>
+      <polygon points="52,10 100,22 90,54 42,42" fill="#94a3b8" stroke="#fef08a" stroke-width="2.4"/>
+      <path d="M64 22 L78 26 M60 32 L76 36" stroke="#fbbf24" stroke-width="2.2"/>
+      <path d="M90 54 L112 64 M98 40 L120 38 M80 58 L92 70" stroke="#f97316" stroke-width="3" stroke-linecap="round"/>
+    `),
+    uni_r_otp: wrap('uni_r_otp','#2b170e','#120908','#ef4444',65,38,`
+      <rect x="28" y="16" width="74" height="44" rx="4" fill="#e7d7b8" stroke="#92400e" stroke-width="2.4"/>
+      <rect x="22" y="12" width="12" height="52" rx="4" fill="#b45309" stroke="#fef3c7" stroke-width="1.6"/>
+      <rect x="96" y="12" width="12" height="52" rx="4" fill="#b45309" stroke="#fef3c7" stroke-width="1.6"/>
+      <path d="M44 28 H86 M44 38 H82 M44 48 H70" stroke="#78350f" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="82" cy="48" r="7" fill="#dc2626" stroke="#fde047" stroke-width="1.6"/>
+      <path d="M46 14 Q65 2 84 14" stroke="#f97316" stroke-width="3" fill="none"/>
+    `),
+
+    // ==================== 狀態牌（3 張獨立異常插畫） ====================
+    st_corrupt: wrap('st_corrupt','#240a0d','#100507','#ef4444',65,38,`
+      <rect x="34" y="18" width="62" height="40" rx="4" fill="#1e293b" stroke="#f87171" stroke-width="2.2"/>
+      <path d="M34 18 L65 40 L96 18" fill="none" stroke="#fca5a5" stroke-width="2"/>
+      <path d="M58 14 L52 38 L70 36 L60 64" fill="none" stroke="#ef4444" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="65" cy="38" r="6" fill="#fde047" opacity="0.85"/>
+    `),
+    st_wep: wrap('st_wep','#1a1d24','#0c0e12','#94a3b8',65,38,`
+      <path d="M10 38 L26 24 L36 52 L50 18 L62 56 L78 22 L92 50 L104 30 L120 38" fill="none" stroke="#94a3b8" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M22 20 H54 M76 54 H108" stroke="#64748b" stroke-width="4" opacity="0.6"/>
+      <rect x="55" y="34" width="20" height="16" rx="2.5" fill="#334155" stroke="#cbd5e1" stroke-width="1.8"/>
+      <path d="M59 34 V28 A6 6 0 0 1 70 26" fill="none" stroke="#f87171" stroke-width="2.2"/>
+    `),
+    st_daze: wrap('st_daze','#1c1029','#0c0714','#c084fc',65,38,`
+      <path d="M65 38 C65 30 75 30 75 38 C75 49 53 49 53 38 C53 22 85 22 85 38 C85 58 43 58 43 38 C43 14 95 14 95 38" fill="none" stroke="#c084fc" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="65" cy="38" r="4.5" fill="#f0abfc"/>
+      <circle cx="24" cy="22" r="2.5" fill="#d8b4fe" opacity="0.7"/><circle cx="106" cy="54" r="2.5" fill="#d8b4fe" opacity="0.7"/>
+    `)
   };
-  return m[art] || m.slash;
+  return m[art] || m.des_strike;
 }
 
 // ==================== 手繪暗黑尖塔地城背景 SVG ====================
