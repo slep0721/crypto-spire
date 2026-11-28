@@ -2185,19 +2185,23 @@ button { touch-action: manipulation; }
 .action-btn.primary { background: linear-gradient(135deg, #0284c7, #0369a1); border-color: #7dd3fc; }
 .action-btn.danger { background: linear-gradient(135deg, #b91c1c, #7f1d1d); border-color: #f87171; }
 
-/* ==================== 原版尖塔地毯商店排版 ==================== */
+/* ==================== 原版尖塔地毯商店排版（全裝置一頁式等比縮放） ==================== */
 .shop-stage {
   position: absolute; inset: 46px 0 0 0; z-index: 20;
-  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-  padding: 12px 16px 68px; overflow-y: auto; touch-action: pan-y;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 8px 16px 14px; overflow: hidden;
 }
 .shop-top-controls {
-  width: min(960px, 95vw); display: flex; justify-content: space-between; align-items: center;
-  flex-wrap: wrap; gap: 8px; margin-bottom: 8px;
+  width: min(920px, 95vw); display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 8px; margin-bottom: 6px; flex-shrink: 0;
+}
+.shop-fit-shell {
+  position: relative; flex-shrink: 0; overflow: visible; margin: auto 0;
 }
 .shop-carpet {
-  position: relative; width: min(960px, 95vw); margin: auto 0;
-  padding: 22px 26px 24px;
+  position: relative; width: 920px; margin: 0;
+  padding: 16px 22px 18px;
+  transform-origin: top left;
   background-color: #5b6a55;
   background-image:
     radial-gradient(ellipse at 25% 20%, rgba(255,255,235,0.08), transparent 60%),
@@ -2215,20 +2219,20 @@ button { touch-action: manipulation; }
 }
 .shop-row-top {
   display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 14px; justify-items: center; align-items: end;
-  margin-bottom: 24px;
+  gap: 12px; justify-items: center; align-items: end;
+  margin-bottom: 16px;
 }
 .shop-row-bot {
   display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 2.2fr) minmax(0, 1.15fr);
-  gap: 18px; align-items: end;
+  gap: 16px; align-items: end;
 }
 .shop-colorless-wrap {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px; justify-items: center; align-items: end;
+  gap: 12px; justify-items: center; align-items: end;
 }
 .shop-mid-rack {
   display: flex; flex-direction: column; justify-content: space-between;
-  gap: 20px; align-items: center; height: 100%; padding: 10px 6px 4px;
+  gap: 14px; align-items: center; height: 100%; padding: 6px 4px 2px;
 }
 .shop-icon-row {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2296,14 +2300,21 @@ button { touch-action: manipulation; }
   box-shadow: 0 6px 20px rgba(0,0,0,0.8); transition: transform 0.14s, filter 0.14s;
 }
 .shop-leave-ribbon:hover { transform: translateX(4px); filter: brightness(1.15); }
-@media (max-width: 920px) {
-  .shop-carpet { padding: 14px 12px 18px; }
-  .shop-not-for-sale { display: none; }
-  .shop-row-top { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  .shop-row-bot { grid-template-columns: 1fr; gap: 16px; }
-  .shop-card-slot .sts-card, .shop-sold-placeholder, .shop-remove-placard { width: 116px; height: 166px; }
-  .shop-card-slot .card-art-frame { height: 54px; }
+/* 商店地毯內一律保留桌面標準卡牌比例，交由 fitShopCarpet() 整面等比縮放為單頁 */
+.shop-carpet .shop-card-slot .sts-card {
+  width: 138px; height: 194px; padding: 7px; border-radius: 12px; border-width: 3px;
 }
+.shop-carpet .shop-card-slot .card-orb {
+  width: 32px; height: 32px; font-size: 1rem; top: -9px; left: -9px; border-width: 2.5px;
+}
+.shop-carpet .shop-card-slot .card-banner {
+  font-size: 0.78rem; padding: 3px 4px 3px 17px; letter-spacing: 0;
+}
+.shop-carpet .shop-card-slot .card-art-frame { height: 66px; margin: 4px 0; }
+.shop-carpet .shop-card-slot .card-type-pill { font-size: 0.62rem; padding: 1px 8px; bottom: -8px; }
+.shop-carpet .shop-card-slot .card-body-box { padding: 10px 5px 4px; }
+.shop-carpet .shop-card-slot .card-body-text { font-size: 0.72rem; line-height: 1.32; }
+.shop-carpet .shop-card-slot .card-kw-line { margin-top: 3px; font-size: 0.68rem; }
 /* ==================== 事件雙欄 CG 面板 & 獎勵卡牌預覽 ==================== */
 .event-book-panel {
   width: min(920px, 95vw); margin: auto 0;
@@ -2495,6 +2506,130 @@ button { touch-action: manipulation; }
   font-size: 0.8rem; font-weight: 800; color: #4ade80; text-align: center;
   padding: 6px 10px; border-radius: 8px; background: rgba(34, 197, 94, 0.12);
   border: 1px solid rgba(74, 222, 128, 0.45);
+}
+
+/* ==================== 終極層疊保護：平板與手機橫屏完整覆蓋（置於所有桌面基準規則之後） ==================== */
+@media (max-width: 1200px), (max-height: 760px) {
+  .sts-card { padding: 5px; border-width: 2.4px; }
+  .card-orb { width: 25px; height: 25px; font-size: 0.84rem; top: -7px; left: -7px; border-width: 2px; }
+  .card-banner { font-size: 0.68rem; padding: 2px 3px 2px 13px; letter-spacing: -0.2px; }
+  .card-art-frame { margin: 3px 0; }
+  .card-type-pill { font-size: 0.56rem; padding: 1px 7px; bottom: -7px; }
+  .card-body-box { padding: 9px 4px 4px; }
+  .card-body-text { font-size: 0.63rem; line-height: 1.24; }
+  .card-kw-line { margin-top: 2px; font-size: 0.58rem; }
+}
+@media (max-width: 760px) {
+  .card-orb { width: 22px; height: 22px; font-size: 0.74rem; top: -6px; left: -6px; border-width: 1.8px; }
+  .card-banner { font-size: 0.62rem; padding: 1.5px 2px 1.5px 11px; letter-spacing: -0.3px; }
+  .card-type-pill { font-size: 0.52rem; padding: 1px 6px; bottom: -6px; }
+  .card-body-box { padding: 8px 3px 3px; }
+  .card-body-text { font-size: 0.56rem; line-height: 1.18; }
+  .card-kw-line { margin-top: 2px; font-size: 0.52rem; }
+}
+@media (max-height: 540px) {
+  /* 1. 手機橫屏手牌與一般卡牌字體（徹底解決說明字太大、被類型標籤遮住或底部裁切） */
+  .sts-card { padding: 4px; border-radius: 9px; border-width: 2.2px; }
+  .card-orb { width: 22px; height: 22px; font-size: 0.74rem; top: -6px; left: -6px; border-width: 1.8px; }
+  .card-banner { font-size: 0.61rem; padding: 1.5px 2px 1.5px 11px; letter-spacing: -0.3px; }
+  .card-art-frame { margin: 2px 0; }
+  .card-type-pill { font-size: 0.51rem; padding: 1px 6px; bottom: -6px; }
+  .card-body-box { padding: 8px 3px 3px; }
+  .card-body-text { font-size: 0.55rem; line-height: 1.16; }
+  .card-kw-line { margin-top: 2px; font-size: 0.51rem; }
+
+  /* 彈窗內卡牌（選牌獎勵／牌組檢視／百科） */
+  .modal-bg { padding: 6px max(10px, var(--safe-r)) 6px max(10px, var(--safe-l)); }
+  .modal-inner { max-height: calc(var(--app-h, 100dvh) - 12px); padding: 10px 14px; border-radius: 10px; }
+  .modal-inner .card-pick-row { gap: 10px; margin: 8px 0; }
+  .modal-inner .sts-card { width: 118px; height: 162px; padding: 5px; }
+  .modal-inner .card-art-frame { height: 46px; }
+  .modal-inner .card-banner { font-size: 0.65rem; padding: 2px 3px 2px 12px; }
+  .modal-inner .card-body-text { font-size: 0.58rem; line-height: 1.2; }
+  .modal-inner .card-kw-line { font-size: 0.54rem; }
+  .modal-footer-bar { margin-top: 8px; padding-top: 8px; gap: 10px; }
+  .upgrade-toggle-label { padding: 5px 11px; font-size: 0.78rem; gap: 7px; }
+  .upgrade-toggle-label input { width: 15px; height: 15px; }
+  .settings-box { max-height: calc(var(--app-h, 100dvh) - 16px); overflow-y: auto; padding: 12px 16px; gap: 8px; }
+  .action-btn { padding: 7px 15px; font-size: 0.82rem; }
+
+  /* 主頁橫屏左右分佈 */
+  .home-title-box { top: 10%; left: auto; right: max(6%, var(--safe-r)); transform: none; text-align: right; }
+  .home-logo { font-size: clamp(2rem, 6vw, 3rem); letter-spacing: 3px; }
+  .home-subtitle { font-size: 0.92rem; letter-spacing: 4px; margin-top: 4px; }
+  .home-menu { left: max(5%, var(--safe-l)); bottom: 8%; gap: 4px; min-width: 210px; }
+  .home-menu-btn { padding: 6px 14px; font-size: 0.98rem; letter-spacing: 1px; }
+
+  /* 2. 戰鬥結束戰利品面板精簡適配（絕不頂到頂部資訊列、四項獎勵也能輕鬆一屏收齊） */
+  .loot-backdrop {
+    inset: 34px 0 0 0; padding: 4px 12px 8px; justify-content: center;
+  }
+  .loot-ribbon {
+    min-width: 196px; padding: 4px 26px; margin-bottom: -10px;
+    font-size: 0.98rem; letter-spacing: 2px; border-radius: 14px / 8px;
+  }
+  .loot-ribbon::before, .loot-ribbon::after { top: 6px; width: 28px; height: 22px; }
+  .loot-ribbon::before { left: -20px; }
+  .loot-ribbon::after  { right: -20px; }
+  .loot-box {
+    width: min(312px, 56vw); min-height: 0;
+    max-height: calc(var(--app-h, 100dvh) - 80px); overflow-y: auto; touch-action: pan-y;
+    padding: 16px 12px 10px; gap: 6px;
+  }
+  .loot-item-btn { padding: 6px 10px; gap: 8px; font-size: 0.8rem; border-radius: 6px; }
+  .loot-item-ico { font-size: 1.12rem; width: 24px !important; height: 24px !important; display: inline-flex; align-items: center; justify-content: center; }
+  .loot-item-ico svg { width: 22px; height: 22px; }
+  .loot-item-desc { font-size: 0.66rem; line-height: 1.24; margin-top: 1px; }
+  .loot-skip-arrow {
+    right: max(14px, var(--safe-r)); bottom: calc(12px + var(--safe-b));
+    padding: 8px 20px 8px 16px; font-size: 0.86rem; letter-spacing: 1.5px;
+    border-width: 2px; border-radius: 24px 32px 32px 12px;
+  }
+  .loot-tip { display: none; }
+
+  /* 3. 商店一頁式橫屏精簡列與離開鈕（地毯由 fitShopCarpet 等比縮放免捲動） */
+  .shop-stage { inset: 34px 0 0 0; padding: 3px max(8px, var(--safe-r)) 4px max(8px, var(--safe-l)); }
+  .shop-top-controls { width: 100%; max-width: 920px; margin-bottom: 3px; gap: 6px; flex-wrap: nowrap; }
+  .shop-hint-txt { font-size: 0.7rem !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .shop-up-toggle { padding: 3px 9px !important; font-size: 0.72rem !important; gap: 5px; white-space: nowrap; flex-shrink: 0; }
+  .shop-up-toggle input { width: 13px; height: 13px; }
+  .shop-not-for-sale { display: none; }
+  .shop-leave-ribbon {
+    bottom: calc(8px + var(--safe-b)); padding: 6px 18px 6px 12px;
+    font-size: 0.84rem; letter-spacing: 1.5px; border-width: 2px;
+  }
+  /* 商店地毯內卡牌不受手牌縮小覆蓋，維持桌面原比例再整面等比縮放 */
+  .shop-carpet .shop-card-slot .sts-card,
+  .shop-carpet .shop-sold-placeholder,
+  .shop-carpet .shop-remove-placard {
+    width: 138px; height: 194px;
+  }
+  .shop-carpet .shop-card-slot .sts-card {
+    padding: 7px; border-radius: 12px; border-width: 3px;
+  }
+  .shop-carpet .shop-card-slot .card-orb {
+    width: 32px; height: 32px; font-size: 1rem; top: -9px; left: -9px; border-width: 2.5px;
+  }
+  .shop-carpet .shop-card-slot .card-banner { font-size: 0.78rem; padding: 3px 4px 3px 17px; letter-spacing: 0; }
+  .shop-carpet .shop-card-slot .card-art-frame { height: 66px; margin: 4px 0; }
+  .shop-carpet .shop-card-slot .card-type-pill { font-size: 0.62rem; padding: 1px 8px; bottom: -8px; }
+  .shop-carpet .shop-card-slot .card-body-box { padding: 10px 5px 4px; }
+  .shop-carpet .shop-card-slot .card-body-text { font-size: 0.72rem; line-height: 1.32; }
+  .shop-carpet .shop-card-slot .card-kw-line { margin-top: 3px; font-size: 0.68rem; }
+}
+@media (max-height: 360px) {
+  .card-orb { width: 19px; height: 19px; font-size: 0.68rem; top: -5px; left: -5px; }
+  .card-banner { font-size: 0.56rem; padding: 1px 2px 1px 10px; }
+  .card-type-pill { font-size: 0.47rem; padding: 1px 5px; bottom: -5px; }
+  .card-body-box { padding: 7px 2px 2px; }
+  .card-body-text { font-size: 0.5rem; line-height: 1.12; }
+  .card-kw-line { font-size: 0.47rem; }
+  .loot-backdrop { inset: 30px 0 0 0; }
+  .loot-ribbon { font-size: 0.86rem; padding: 3px 20px; }
+  .loot-box { padding: 14px 10px 8px; gap: 4px; }
+  .loot-item-btn { padding: 5px 8px; font-size: 0.74rem; }
+  .loot-skip-arrow { padding: 6px 15px 6px 12px; font-size: 0.78rem; }
+  .shop-stage { inset: 30px 0 0 0; }
 }
 )CSS";
 }
@@ -2780,22 +2915,24 @@ void writeHTMLBody(std::ofstream& out) {
     <div class="dungeon-pillars"></div><div class="dungeon-floor"></div>
     <div class="shop-stage">
       <div class="shop-top-controls">
-        <span style="color:#cbd5e1;font-size:0.84rem;font-weight:800;text-shadow:0 1px 4px #000;">💰 神秘商人｜點擊卡牌可預覽鍛造效果，點擊下方金幣價簽購買</span>
-        <label class="upgrade-toggle-label" style="padding:5px 13px;font-size:0.84rem;">
+        <span class="shop-hint-txt" style="color:#cbd5e1;font-size:0.84rem;font-weight:800;text-shadow:0 1px 4px #000;">💰 神秘商人｜點擊卡牌可預覽鍛造效果，點擊下方金幣價簽購買</span>
+        <label class="upgrade-toggle-label shop-up-toggle" style="padding:5px 13px;font-size:0.84rem;">
           <input type="checkbox" id="chk-shop-upgrade" onchange="renderShop()">
           <span>顯示鍛造後效果</span>
         </label>
       </div>
-      <div class="shop-carpet">
-        <div class="shop-not-for-sale">NOT FOR SALE</div>
-        <div class="shop-row-top" id="shop-class-cards"></div>
-        <div class="shop-row-bot">
-          <div class="shop-colorless-wrap" id="shop-colorless"></div>
-          <div class="shop-mid-rack">
-            <div class="shop-icon-row" id="shop-relics"></div>
-            <div class="shop-icon-row" id="shop-potions"></div>
+      <div class="shop-fit-shell" id="shop-fit-shell">
+        <div class="shop-carpet">
+          <div class="shop-not-for-sale">NOT FOR SALE</div>
+          <div class="shop-row-top" id="shop-class-cards"></div>
+          <div class="shop-row-bot">
+            <div class="shop-colorless-wrap" id="shop-colorless"></div>
+            <div class="shop-mid-rack">
+              <div class="shop-icon-row" id="shop-relics"></div>
+              <div class="shop-icon-row" id="shop-potions"></div>
+            </div>
+            <div class="shop-remove-slot" id="shop-remove-slot"></div>
           </div>
-          <div class="shop-remove-slot" id="shop-remove-slot"></div>
         </div>
       </div>
     </div>
@@ -4525,6 +4662,7 @@ function showScreen(id) {
   document.getElementById(id).classList.add('active');
   if (typeof updateFullscreenUI === 'function') updateFullscreenUI();
   if (typeof syncBgmForScreen === 'function') syncBgmForScreen(id);
+  if (id === 'scr-shop' && typeof fitShopCarpet === 'function') requestAnimationFrame(fitShopCarpet);
 }
 
 function flashSavedNotice() {
@@ -9376,6 +9514,50 @@ function generateShopData() {
   return { relicIds, potionIds, classIds, colorlessIds, cardIds, removed: false, boughtCards: [], boughtPotions: [] };
 }
 
+function fitShopCarpet() {
+  const scr = document.getElementById('scr-shop');
+  const stage = scr && scr.querySelector('.shop-stage');
+  const shell = document.getElementById('shop-fit-shell');
+  const carpet = shell && shell.querySelector('.shop-carpet');
+  if (!scr || !scr.classList.contains('active') || !stage || !shell || !carpet) return;
+
+  carpet.style.transform = 'none';
+  shell.style.width = '';
+  shell.style.height = '';
+  shell.style.marginLeft = '0px';
+
+  const topCtrl = stage.querySelector('.shop-top-controls');
+  const leaveBtn = scr.querySelector('.shop-leave-ribbon');
+  const stageRect = stage.getBoundingClientRect();
+  const topH = topCtrl ? (topCtrl.getBoundingClientRect().height + 6) : 34;
+  const natW = carpet.offsetWidth || 920;
+  const natH = carpet.offsetHeight || 490;
+
+  const isShort = window.innerHeight <= 560;
+  const padX = isShort ? 14 : 28;
+  const padY = isShort ? 8 : 18;
+  const availW = Math.max(240, stageRect.width - padX);
+  const availH = Math.max(160, stageRect.height - topH - padY);
+
+  const scale = Math.min(1, availW / natW, availH / natH);
+  const scaledW = Math.round(natW * scale);
+  const scaledH = Math.round(natH * scale);
+  shell.style.width = scaledW + 'px';
+  shell.style.height = scaledH + 'px';
+  carpet.style.transform = `scale(${scale.toFixed(4)})`;
+
+  // 若極窄視窗使左下「離開」按鈕與地毯重疊，自動往右微調空出安全距
+  if (leaveBtn) {
+    const lr = leaveBtn.getBoundingClientRect();
+    const freeLeft = (stageRect.width - scaledW) / 2;
+    const overlap = (lr.right + 6) - freeLeft;
+    if (overlap > 0) {
+      const maxShift = Math.max(0, stageRect.width - scaledW - 6);
+      shell.style.marginLeft = Math.min(overlap, maxShift) + 'px';
+    }
+  }
+}
+
 function openShopFromData(shopData, doSave = false, resetToggle = true) {
   G._shopData = shopData;
   if (!shopData.boughtCards) shopData.boughtCards = [];
@@ -9398,6 +9580,7 @@ function openShopFromData(shopData, doSave = false, resetToggle = true) {
   renderShop();
   if (doSave) saveFloorSnapshot('shop', shopData);
   showScreen('scr-shop');
+  requestAnimationFrame(fitShopCarpet);
 }
 
 function renderShopCardSlot(cid, globalIdx, shopData, showUp) {
@@ -9575,6 +9758,7 @@ function renderShop() {
       ${shopData.removed ? '已使用 ✓' : `🪙 ${remPrice}`}
     </button>
   `;
+  requestAnimationFrame(fitShopCarpet);
 }
 
 function openShopCardInspect(cid) {
@@ -10217,6 +10401,7 @@ function syncAppViewportHeight() {
   if (h > 120) document.documentElement.style.setProperty('--app-h', h + 'px');
   updateFullscreenUI();
   if (G && G.combat) layoutHandFan();
+  if (typeof fitShopCarpet === 'function') fitShopCarpet();
 }
 
 function installTouchZoomGuard() {
