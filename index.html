@@ -1411,7 +1411,7 @@ button { touch-action: manipulation; }
 }
 /* 卡牌底部詞條（消耗／虛無：低對比暗金色） */
 .card-kw-line {
-  margin-top: 4px; color: #c8a962; font-weight: 800; letter-spacing: 0.6px;
+  margin-top: 3px; color: #e7c674; font-size: 0.9em; font-weight: 800; letter-spacing: 0.02em;
 }
 
 .card-orb {
@@ -1444,13 +1444,15 @@ button { touch-action: manipulation; }
 }
 .card-body-box {
   flex: 1; background: rgba(15, 23, 42, 0.65); border-radius: 6px;
-  padding: 11px 6px 5px; display: flex; align-items: center; justify-content: center;
+  padding: 10px 6px 4px; display: flex; align-items: safe center; justify-content: center;
   overflow: hidden; min-height: 0;
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
 }
 .card-body-text {
   width: 100%; text-align: center; font-size: 0.75rem; line-height: 1.38;
   color: #f1f5f9; font-weight: 600; word-break: normal; overflow-wrap: break-word;
 }
+.card-body-box.card-text-scroll { align-items: flex-start; overflow-y: auto; scrollbar-width: thin; }
 
 /* ==================== 5. 原版「好好搜刮！」捲軸獎勵畫面 (仿新圖1) ==================== */
 .loot-backdrop {
@@ -1693,7 +1695,7 @@ button { touch-action: manipulation; }
 .shop-carpet .shop-card-slot .card-type-pill { font-size: 0.62rem; padding: 1px 8px; bottom: -8px; }
 .shop-carpet .shop-card-slot .card-body-box { padding: 10px 5px 4px; }
 .shop-carpet .shop-card-slot .card-body-text { font-size: 0.72rem; line-height: 1.32; }
-.shop-carpet .shop-card-slot .card-kw-line { margin-top: 3px; font-size: 0.68rem; }
+.shop-carpet .shop-card-slot .card-kw-line { margin-top: 3px; }
 /* ==================== 事件雙欄 CG 面板 & 獎勵卡牌預覽 ==================== */
 .event-book-panel {
   width: min(920px, 95vw); margin: auto 0;
@@ -1897,7 +1899,7 @@ button { touch-action: manipulation; }
   .card-type-pill { font-size: 0.56rem; padding: 1px 7px; bottom: -7px; }
   .card-body-box { padding: 9px 4px 4px; }
   .card-body-text { font-size: 0.63rem; line-height: 1.24; }
-  .card-kw-line { margin-top: 2px; font-size: 0.58rem; }
+  .card-kw-line { margin-top: 2px; }
 }
 @media (max-width: 760px) {
   .card-orb { width: 22px; height: 22px; font-size: 0.74rem; top: -6px; left: -6px; border-width: 1.8px; }
@@ -1905,7 +1907,7 @@ button { touch-action: manipulation; }
   .card-type-pill { font-size: 0.52rem; padding: 1px 6px; bottom: -6px; }
   .card-body-box { padding: 8px 3px 3px; }
   .card-body-text { font-size: 0.56rem; line-height: 1.18; }
-  .card-kw-line { margin-top: 2px; font-size: 0.52rem; }
+  .card-kw-line { margin-top: 2px; }
 }
 @media (max-height: 540px) {
   /* 1. 手機橫屏手牌與一般卡牌字體（徹底解決說明字太大、被類型標籤遮住或底部裁切） */
@@ -1916,7 +1918,7 @@ button { touch-action: manipulation; }
   .card-type-pill { font-size: 0.51rem; padding: 1px 6px; bottom: -6px; }
   .card-body-box { padding: 8px 3px 3px; }
   .card-body-text { font-size: 0.55rem; line-height: 1.16; }
-  .card-kw-line { margin-top: 2px; font-size: 0.51rem; }
+  .card-kw-line { margin-top: 2px; }
 
   /* 彈窗內卡牌（選牌獎勵／牌組檢視／百科） */
   .modal-bg { padding: 6px max(10px, var(--safe-r)) 6px max(10px, var(--safe-l)); }
@@ -1926,7 +1928,6 @@ button { touch-action: manipulation; }
   .modal-inner .card-art-frame { height: 46px; }
   .modal-inner .card-banner { font-size: 0.65rem; padding: 2px 3px 2px 12px; }
   .modal-inner .card-body-text { font-size: 0.58rem; line-height: 1.2; }
-  .modal-inner .card-kw-line { font-size: 0.54rem; }
   .modal-footer-bar { margin-top: 8px; padding-top: 8px; gap: 10px; }
   .upgrade-toggle-label { padding: 5px 11px; font-size: 0.78rem; gap: 7px; }
   .upgrade-toggle-label input { width: 15px; height: 15px; }
@@ -1995,7 +1996,7 @@ button { touch-action: manipulation; }
   .shop-carpet .shop-card-slot .card-type-pill { font-size: 0.62rem; padding: 1px 8px; bottom: -8px; }
   .shop-carpet .shop-card-slot .card-body-box { padding: 10px 5px 4px; }
   .shop-carpet .shop-card-slot .card-body-text { font-size: 0.72rem; line-height: 1.32; }
-  .shop-carpet .shop-card-slot .card-kw-line { margin-top: 3px; font-size: 0.68rem; }
+  .shop-carpet .shop-card-slot .card-kw-line { margin-top: 3px; }
 
   /* 4. 事件／營火／結局房間橫屏雙欄完整顯示（不直排擠出畫面） */
   .room-center {
@@ -2029,7 +2030,6 @@ button { touch-action: manipulation; }
   .card-type-pill { font-size: 0.47rem; padding: 1px 5px; bottom: -5px; }
   .card-body-box { padding: 7px 2px 2px; }
   .card-body-text { font-size: 0.5rem; line-height: 1.12; }
-  .card-kw-line { font-size: 0.47rem; }
   .loot-backdrop { inset: 30px 0 0 0; }
   .loot-ribbon { font-size: 0.86rem; padding: 3px 20px; }
   .loot-box { padding: 14px 10px 8px; gap: 4px; }
@@ -2519,15 +2519,15 @@ html.is-native-apk #fs-mobile-banner { display: none !important; }
 <script>
 const GAME_DATA = {
   heroes: {
-    "DES":{"id":"DES","name":"DES 衛士","title":"16 層 · 56-bit 金鑰","color":"#d97706","accent":"#fbbf24","bgGrad":"radial-gradient(circle at 72% 45%, #7c2d12 0%, #2a0a0a 48%, #090b10 100%)","maxHp":76,"gold":99,"energy":3,"totalRounds":16,"mapFloors":16,"roundsPerFloor":1,"descLine1":"經典 Feistel 雙半架構的先鋒戰士，共 16 層關卡。","descLine2":"攻擊切 R 態，技能切 L 態。交替換位先創造易傷，再用多段攻擊與終結技吃下破綻。","relicId":"rel_ip","starterDeck":["des_strike","des_strike","des_strike","des_strike","des_defend","des_defend","des_defend","des_defend","des_ebox","des_swap"]},
+    "DES":{"id":"DES","name":"DES 衛士","title":"16 層 · 56-bit 金鑰","color":"#d97706","accent":"#fbbf24","bgGrad":"radial-gradient(circle at 72% 45%, #7c2d12 0%, #2a0a0a 48%, #090b10 100%)","maxHp":80,"gold":99,"energy":3,"totalRounds":16,"mapFloors":16,"roundsPerFloor":1,"descLine1":"經典 Feistel 雙半架構的先鋒戰士，共 16 層關卡。","descLine2":"攻擊切 R 態，技能切 L 態。疊力量打多段連擊，累積格擋反擊，或用消耗接著過牌。","relicId":"rel_ip","starterDeck":["des_strike","des_strike","des_strike","des_strike","des_defend","des_defend","des_defend","des_defend","des_ebox","des_swap"]},
     "3DES":{"id":"3DES","name":"3DES 堡壘","title":"48 Rounds (12 層) · 168-bit 金鑰","color":"#9333ea","accent":"#c084fc","bgGrad":"radial-gradient(circle at 72% 45%, #4c1d95 0%, #1e1033 48%, #090b10 100%)","maxHp":78,"gold":99,"energy":3,"totalRounds":48,"mapFloors":12,"roundsPerFloor":4,"descLine1":"歷經加密、解密、再加密三重鍛造的重裝守衛。","descLine2":"以虛無和消耗推進 E-D-E，累積餘燼供盾甲與終結技使用。循環完成時獲盾、抽牌並回復。","relicId":"rel_ede","starterDeck":["tdes_enc","tdes_enc","tdes_enc","tdes_enc","tdes_dec","tdes_dec","tdes_dec","tdes_dec","tdes_ede","tdes_k2"]},
     "AES":{"id":"AES","name":"AES 矩陣師","title":"10 層 · 128-bit 現代標準","color":"#0284c7","accent":"#38bdf8","bgGrad":"radial-gradient(circle at 72% 45%, #0c4a6e 0%, #0a1f36 48%, #090b10 100%)","maxHp":72,"gold":99,"energy":3,"totalRounds":10,"mapFloors":10,"roundsPerFloor":1,"descLine1":"駕馭 4×4 矩陣變換的新世代高速魔導師。","descLine2":"以抽牌和保留組齊矩陣步驟。爆發後接續追擊，或讓侵蝕在敵方行動前生效。","relicId":"rel_fips","starterDeck":["aes_sub","aes_sub","aes_sub","aes_shift","aes_shift","aes_shift","aes_mix","aes_mix","aes_ark","aes_ark"]}
   },
   cards: {
-    "des_strike":{"id":"des_strike","name":"S-Box 打擊","hero":"DES","type":"attack","rarity":"starter","art":"des_strike","cost":1,"damage":6,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"none","desc":"造成 6 點傷害。"},
-    "des_defend":{"id":"des_defend","name":"P-Box 防禦","hero":"DES","type":"skill","rarity":"starter","art":"des_defend","cost":1,"damage":0,"hits":0,"block":7,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"none","desc":"獲得 7 點格擋。"},
-    "des_ebox":{"id":"des_ebox","name":"E-Box 擴張","hero":"DES","type":"attack","rarity":"starter","art":"des_ebox","cost":1,"damage":4,"hits":1,"block":0,"draw":1,"energyGain":0,"vuln":2,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"none","desc":"造成 4 點傷害，給予 2 層易傷，抽 1 張牌。"},
-    "des_swap":{"id":"des_swap","name":"32-bit 換位","hero":"DES","type":"skill","rarity":"starter","art":"des_swap","cost":0,"damage":0,"hits":0,"block":3,"draw":1,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"des_swap","desc":"獲得 3 點格擋，抽 1 張牌，反轉 L / R 姿態。"},
+    "des_strike":{"id":"des_strike","name":"S-Box 打擊","hero":"DES","type":"attack","rarity":"starter","art":"des_strike","cost":1,"damage":7,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"none","desc":"造成 7 點傷害。"},
+    "des_defend":{"id":"des_defend","name":"P-Box 防禦","hero":"DES","type":"skill","rarity":"starter","art":"des_defend","cost":1,"damage":0,"hits":0,"block":8,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"none","desc":"獲得 8 點格擋。"},
+    "des_ebox":{"id":"des_ebox","name":"E-Box 擴張","hero":"DES","type":"attack","rarity":"starter","art":"des_ebox","cost":1,"damage":6,"hits":1,"block":0,"draw":1,"energyGain":0,"vuln":2,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"none","desc":"造成 6 點傷害，施加 2 層易傷，抽 1 張牌。"},
+    "des_swap":{"id":"des_swap","name":"32-bit 換位","hero":"DES","type":"skill","rarity":"starter","art":"des_swap","cost":0,"damage":0,"hits":0,"block":4,"draw":1,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"des_swap","desc":"獲得 4 點格擋，抽 1 張牌，反轉 L / R 姿態。"},
     "des_c_jab":{"id":"des_c_jab","name":"快斬","hero":"DES","type":"attack","rarity":"common","art":"des_c_jab","cost":1,"damage":7,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"des_shift_draw","desc":"造成 7 點傷害。若本回合已換位，抽 1 張牌。"},
     "des_c_wall":{"id":"des_c_wall","name":"鐵壁","hero":"DES","type":"skill","rarity":"common","art":"des_c_wall","cost":1,"damage":0,"hits":0,"block":7,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"des_shift_guard","desc":"獲得 7 點格擋。若本回合已換位，額外獲得 3 點格擋。"},
     "des_c_sweep":{"id":"des_c_sweep","name":"橫掃","hero":"DES","type":"attack","rarity":"common","art":"des_c_sweep","cost":1,"damage":6,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":1,"weak":0,"aoe":true,"exhaust":false,"ethereal":false,"eternal":false,"special":"none","desc":"對所有敵人造成 6 點傷害並給予 1 層易傷。"},
@@ -2538,8 +2538,8 @@ const GAME_DATA = {
     "des_c_twin":{"id":"des_c_twin","name":"雙連刺","hero":"DES","type":"attack","rarity":"common","art":"des_c_twin","cost":1,"damage":4,"hits":2,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"des_marked_cut","desc":"造成 4 點傷害 2 次。若目標處於易傷，每擊追加 2 點傷害。"},
     "des_c_rush":{"id":"des_c_rush","name":"突襲","hero":"DES","type":"attack","rarity":"common","art":"des_c_rush","cost":0,"damage":4,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"des_rush","desc":"造成 4 點傷害。若處於 L 態，抽 1 張牌。"},
     "des_c_guardstep":{"id":"des_c_guardstep","name":"踏步格擋","hero":"DES","type":"skill","rarity":"common","art":"des_c_guardstep","cost":1,"damage":0,"hits":0,"block":5,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"des_guardstep","desc":"獲得 5 點格擋，下張攻擊傷害 +3。"},
-    "des_u_pc1":{"id":"des_u_pc1","name":"淨化盾","hero":"DES","type":"skill","rarity":"uncommon","art":"des_u_pc1","cost":1,"damage":0,"hits":0,"block":7,"draw":1,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"cleanse_status","desc":"消除手牌所有狀態牌，獲得 7 點格擋，抽 1 張牌。"},
-    "des_u_pc2":{"id":"des_u_pc2","name":"磨刃","hero":"DES","type":"skill","rarity":"uncommon","art":"des_u_pc2","cost":1,"damage":0,"hits":0,"block":0,"draw":1,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"next_atk_6","desc":"抽 1 張牌，下張攻擊傷害 +6。"},
+    "des_u_pc1":{"id":"des_u_pc1","name":"淨化盾","hero":"DES","type":"skill","rarity":"uncommon","art":"des_u_pc1","cost":1,"damage":0,"hits":0,"block":8,"draw":1,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"des_exhaust_fault","desc":"獲得 8 點格擋，消耗手牌中的狀態與詛咒牌，抽 1 張牌。"},
+    "des_u_pc2":{"id":"des_u_pc2","name":"磨刃","hero":"DES","type":"skill","rarity":"uncommon","art":"des_u_pc2","cost":1,"damage":0,"hits":0,"block":0,"draw":1,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":true,"ethereal":false,"eternal":false,"special":"des_strength","desc":"獲得 2 點力量，抽 1 張牌。"},
     "des_u_feistel":{"id":"des_u_feistel","name":"雙影連斬","hero":"DES","type":"attack","rarity":"uncommon","art":"des_u_feistel","cost":2,"damage":6,"hits":2,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"des_feistel","desc":"造成 6 點傷害 2 次。若處於 R 態，額外獲 5 點格擋並切回 L 態。"},
     "des_u_parity":{"id":"des_u_parity","name":"護身結界","hero":"DES","type":"power","rarity":"uncommon","art":"des_u_parity","cost":1,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"power_dexterity","desc":"獲得 1 層敏捷。每層使卡牌的格擋 +1。"},
     "des_u_ambush":{"id":"des_u_ambush","name":"破綻打擊","hero":"DES","type":"attack","rarity":"uncommon","art":"des_u_ambush","cost":1,"damage":7,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"des_ambush","desc":"造成 7 點傷害。若目標處於易傷，額外 +5 傷害並獲 1 能量。"},
@@ -2549,14 +2549,14 @@ const GAME_DATA = {
     "des_u_stance_flow":{"id":"des_u_stance_flow","name":"流轉架勢","hero":"DES","type":"power","rarity":"uncommon","art":"des_u_stance_flow","cost":1,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"power_des_flow","desc":"每回合第一次切換 L / R 姿態時，抽 1 張牌。"},
     "des_u_cripple":{"id":"des_u_cripple","name":"斷筋斬","hero":"DES","type":"attack","rarity":"uncommon","art":"des_u_cripple","cost":2,"damage":11,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":2,"weak":2,"aoe":false,"exhaust":true,"ethereal":false,"eternal":false,"special":"none","desc":"造成 11 點傷害，給予 2 層易傷與 2 層虛弱。消耗。"},
     "des_r_sbox8":{"id":"des_r_sbox8","name":"八連重擊","hero":"DES","type":"attack","rarity":"rare","art":"des_r_sbox8","cost":2,"damage":3,"hits":4,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":2,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"none","desc":"造成 3 點傷害 4 次，給予 2 層虛弱。"},
-    "des_r_fp":{"id":"des_r_fp","name":"終結連斬","hero":"DES","type":"attack","rarity":"rare","art":"des_r_fp","cost":2,"damage":12,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"des_shift_finisher","desc":"造成 12 點傷害。本回合每次換位追加 3 點傷害（最多 +9）。"},
+    "des_r_fp":{"id":"des_r_fp","name":"終結連斬","hero":"DES","type":"attack","rarity":"rare","art":"des_r_fp","cost":2,"damage":14,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"des_shift_finisher","desc":"造成 14 點傷害，本回合每次換位追加 3 點（最多 +9）。"},
     "des_r_mirror":{"id":"des_r_mirror","name":"雙態過載","hero":"DES","type":"power","rarity":"rare","art":"des_r_mirror","cost":1,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"power_des_mirror","desc":"每次切換 L / R 姿態時，獲 2 格擋並對隨機敵人造成 2 傷害。"},
     "des_r_overdrive":{"id":"des_r_overdrive","name":"極速狂襲","hero":"DES","type":"skill","rarity":"rare","art":"des_r_overdrive","cost":1,"damage":0,"hits":0,"block":0,"draw":3,"energyGain":1,"vuln":0,"weak":0,"aoe":false,"exhaust":true,"ethereal":false,"eternal":false,"special":"none","desc":"抽 3 張牌，獲得 1 點能量。消耗。"},
     "des_r_execute":{"id":"des_r_execute","name":"處決一擊","hero":"DES","type":"attack","rarity":"rare","art":"des_r_execute","cost":2,"damage":14,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"des_execute","desc":"造成 14 點傷害。若目標生命低於一半，傷害加倍！"},
-    "des_r_blade_form":{"id":"des_r_blade_form","name":"劍聖架勢","hero":"DES","type":"power","rarity":"rare","art":"des_r_blade_form","cost":2,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"power_des_blade","desc":"所有攻擊牌基礎傷害 +3，每回合開始切換至 L 態。"},
+    "des_r_blade_form":{"id":"des_r_blade_form","name":"劍聖架勢","hero":"DES","type":"power","rarity":"rare","art":"des_r_blade_form","cost":2,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"power_des_blade","desc":"立即獲得 2 點力量。每回合開始時，獲 1 點力量並切至 L 態。"},
     "des_c_probe":{"id":"des_c_probe","name":"試鋒","hero":"DES","type":"attack","rarity":"common","art":"des_c_probe","cost":1,"damage":6,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":1,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"none","desc":"造成 6 點傷害，給予 1 層易傷。"},
     "des_c_backhand":{"id":"des_c_backhand","name":"逆握短斬","hero":"DES","type":"attack","rarity":"common","art":"des_c_backhand","cost":1,"damage":6,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"des_left_cut","desc":"造成 6 點傷害。處於 L 態時追加 4 點傷害。"},
-    "des_c_recover":{"id":"des_c_recover","name":"出鞘整步","hero":"DES","type":"skill","rarity":"common","art":"des_c_recover","cost":1,"damage":0,"hits":0,"block":6,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"des_r","desc":"獲得 6 點格擋，切至 R 態。"},
+    "des_c_recover":{"id":"des_c_recover","name":"出鞘整步","hero":"DES","type":"skill","rarity":"common","art":"des_c_recover","cost":1,"damage":0,"hits":0,"block":8,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"des_r","desc":"獲得 8 點格擋，切至 R 態。"},
     "des_c_offhand":{"id":"des_c_offhand","name":"副手格架","hero":"DES","type":"skill","rarity":"common","art":"des_c_offhand","cost":1,"damage":0,"hits":0,"block":6,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"des_right_wall","desc":"獲得 6 點格擋。處於 R 態時額外獲得 4 點格擋。"},
     "des_c_split":{"id":"des_c_split","name":"短距分流","hero":"DES","type":"attack","rarity":"common","art":"des_c_split","cost":1,"damage":4,"hits":1,"block":3,"draw":1,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"none","desc":"造成 4 點傷害，獲得 3 點格擋，抽 1 張牌。"},
     "des_c_hook":{"id":"des_c_hook","name":"卸力鉤斬","hero":"DES","type":"attack","rarity":"common","art":"des_c_hook","cost":1,"damage":6,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":1,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"des_l","desc":"造成 6 點傷害、給予 1 層虛弱並切至 L 態。"},
@@ -2564,15 +2564,15 @@ const GAME_DATA = {
     "des_c_sentry":{"id":"des_c_sentry","name":"起手守望","hero":"DES","type":"skill","rarity":"common","art":"des_c_sentry","cost":1,"damage":0,"hits":0,"block":6,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"innate":true,"special":"none","desc":"獲得 6 點格擋。"},
     "des_u_pivot":{"id":"des_u_pivot","name":"折身格劍","hero":"DES","type":"skill","rarity":"uncommon","art":"des_u_pivot","cost":1,"damage":0,"hits":0,"block":7,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"retain":true,"special":"des_reversal","desc":"獲得 7 點格擋。處於 R 態時，下張攻擊傷害 +4 並切至 L 態；否則切至 R 態。"},
     "des_u_bitstorm":{"id":"des_u_bitstorm","name":"位元風暴","hero":"DES","type":"attack","rarity":"uncommon","art":"des_u_bitstorm","cost":2,"damage":7,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":1,"aoe":true,"exhaust":false,"ethereal":false,"eternal":false,"special":"des_swap","desc":"對全體造成 7 點傷害並給予 1 層虛弱。反轉 L / R 姿態。"},
-    "des_u_overhand":{"id":"des_u_overhand","name":"重刃試探","hero":"DES","type":"attack","rarity":"uncommon","art":"des_u_overhand","cost":2,"damage":10,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":1,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"des_shift_slash","desc":"造成 10 點傷害並給予 1 層易傷。本回合每次換位追加 3 點傷害（最多 +6）。"},
+    "des_u_overhand":{"id":"des_u_overhand","name":"架盾重斬","hero":"DES","type":"attack","rarity":"uncommon","art":"des_u_overhand","cost":1,"damage":5,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"des_block_strike","desc":"造成 5 點傷害，追加等同目前格擋的傷害（最多 +24）。"},
     "des_u_half_guard":{"id":"des_u_half_guard","name":"半域護甲","hero":"DES","type":"skill","rarity":"uncommon","art":"des_u_half_guard","cost":2,"damage":0,"hits":0,"block":12,"draw":1,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"des_right_wall","desc":"獲得 12 點格擋，抽 1 張牌。處於 R 態時額外獲得 4 點格擋。"},
-    "des_u_patrol":{"id":"des_u_patrol","name":"校驗巡防","hero":"DES","type":"skill","rarity":"uncommon","art":"des_u_patrol","cost":1,"damage":0,"hits":0,"block":6,"draw":1,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":true,"ethereal":false,"eternal":false,"special":"next_turn_draw","desc":"獲得 6 點格擋，抽 1 張牌。下回合多抽 1 張牌。"},
+    "des_u_patrol":{"id":"des_u_patrol","name":"校驗巡防","hero":"DES","type":"power","rarity":"uncommon","art":"des_u_patrol","cost":1,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"power_des_exhaust","desc":"每回合前 2 次消耗各獲 3 格擋並抽 1 張牌。回合末改在下回合抽牌。"},
     "des_u_crosscut":{"id":"des_u_crosscut","name":"交叉刻痕","hero":"DES","type":"attack","rarity":"uncommon","art":"des_u_crosscut","cost":1,"damage":5,"hits":2,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":true,"ethereal":false,"eternal":false,"special":"des_marked_cut","desc":"造成 5 點傷害 2 次。若目標處於易傷，每擊追加 2 點傷害。"},
     "des_u_register":{"id":"des_u_register","name":"換位預演","hero":"DES","type":"skill","rarity":"uncommon","art":"des_u_register","cost":1,"damage":0,"hits":0,"block":3,"draw":1,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"innate":true,"special":"des_swap","desc":"獲得 3 點格擋，抽 1 張牌，反轉 L / R 姿態。"},
     "des_u_flaring":{"id":"des_u_flaring","name":"燃刃蓄勢","hero":"DES","type":"skill","rarity":"uncommon","art":"des_u_flaring","cost":0,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":true,"ethereal":false,"eternal":false,"special":"next_atk_6","desc":"下張攻擊傷害 +6。"},
     "des_r_opening":{"id":"des_r_opening","name":"初輪穿刺","hero":"DES","type":"attack","rarity":"rare","art":"des_r_opening","cost":1,"damage":8,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":2,"weak":0,"aoe":false,"exhaust":true,"ethereal":false,"eternal":false,"innate":true,"special":"none","desc":"造成 8 點傷害，給予 2 層易傷。"},
     "des_r_final_flip":{"id":"des_r_final_flip","name":"逆位終式","hero":"DES","type":"attack","rarity":"rare","art":"des_r_final_flip","cost":2,"damage":10,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":true,"exhaust":false,"ethereal":false,"eternal":false,"special":"des_reversal","desc":"造成 10 點傷害。處於 R 態時，下張攻擊傷害 +4 並切至 L 態；否則切至 R 態。"},
-    "des_r_parity_guard":{"id":"des_r_parity_guard","name":"終輪護陣","hero":"DES","type":"power","rarity":"rare","art":"des_r_parity_guard","cost":2,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"power_des_parity","desc":"每回合第 2 次切換 L / R 姿態時，獲得 7 點格擋。"},
+    "des_r_parity_guard":{"id":"des_r_parity_guard","name":"終輪護陣","hero":"DES","type":"power","rarity":"rare","art":"des_r_parity_guard","cost":2,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"power_des_parity","desc":"每回合最多保留 16 點格擋。第二次換位時獲得 7 點格擋。"},
     "des_r_split_chain":{"id":"des_r_split_chain","name":"交錯八位","hero":"DES","type":"attack","rarity":"rare","art":"des_r_split_chain","cost":2,"damage":4,"hits":3,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":1,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"des_link_chain","desc":"造成 4 點傷害 3 次，給予 1 層虛弱並切至 L 態。本回合已換位至少兩次時，每擊追加 2 點傷害。"},
     "tdes_enc":{"id":"tdes_enc","name":"加密打擊 (E)","hero":"3DES","type":"attack","rarity":"starter","art":"tdes_enc","cost":1,"damage":6,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"advanceEde":true,"special":"tdes_e","desc":"造成 6 點傷害。推進 E-D-E。"},
     "tdes_dec":{"id":"tdes_dec","name":"解密防禦 (D)","hero":"3DES","type":"skill","rarity":"starter","art":"tdes_dec","cost":1,"damage":0,"hits":0,"block":5,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"advanceEde":true,"special":"tdes_d","desc":"獲得 5 點格擋。推進 E-D-E。"},
@@ -2618,7 +2618,7 @@ const GAME_DATA = {
     "tdes_u_forge_debris":{"id":"tdes_u_forge_debris","name":"鍛爐飛屑","hero":"3DES","type":"attack","rarity":"uncommon","art":"tdes_u_forge_debris","cost":2,"damage":9,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":1,"weak":0,"aoe":true,"exhaust":false,"ethereal":false,"eternal":false,"advanceEde":true,"special":"tdes_e","desc":"對全體造成 9 點傷害並給予 1 層易傷。推進 E-D-E。"},
     "tdes_u_crucible":{"id":"tdes_u_crucible","name":"迴火鐵砧","hero":"3DES","type":"attack","rarity":"uncommon","art":"tdes_u_crucible","cost":2,"damage":11,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"advanceEde":true,"special":"tdes_ash_cut","desc":"造成 11 點傷害。本回合每消耗 1 張牌追加 2 點傷害（最多 +6）。推進 E-D-E。"},
     "tdes_u_burnout":{"id":"tdes_u_burnout","name":"餘熱防層","hero":"3DES","type":"skill","rarity":"uncommon","art":"tdes_u_burnout","cost":1,"damage":0,"hits":0,"block":7,"draw":0,"energyGain":0,"vuln":0,"weak":1,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"advanceEde":true,"special":"tdes_fresh_guard","desc":"獲得 7 點格擋，給予目標 1 層虛弱。本回合每消耗 1 張牌多獲得 2 點格擋（最多 +6）。推進 E-D-E。"},
-    "tdes_u_counterseal":{"id":"tdes_u_counterseal","name":"反擊封釘","hero":"3DES","type":"skill","rarity":"uncommon","art":"tdes_u_counterseal","cost":1,"damage":0,"hits":0,"block":7,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"innate":true,"special":"counter_8","desc":"獲得 7 點格擋；若有敵人準備攻擊，對其反擊造成 7 點傷害。"},
+    "tdes_u_counterseal":{"id":"tdes_u_counterseal","name":"反擊封釘","hero":"3DES","type":"skill","rarity":"uncommon","art":"tdes_u_counterseal","cost":1,"damage":0,"hits":0,"block":7,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"innate":true,"special":"counter_8","desc":"獲得 7 點格擋。對首位準備攻擊的敵人反擊 7 點。"},
     "tdes_u_heat_sink":{"id":"tdes_u_heat_sink","name":"散熱鑄片","hero":"3DES","type":"skill","rarity":"uncommon","art":"tdes_u_heat_sink","cost":1,"damage":0,"hits":0,"block":4,"draw":1,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":true,"eternal":false,"advanceEde":true,"special":"next_turn_draw","desc":"獲得 4 點格擋，抽 1 張牌。下回合多抽 1 張牌。推進 E-D-E。"},
     "tdes_r_gatekeeper":{"id":"tdes_r_gatekeeper","name":"三重鑄門","hero":"3DES","type":"power","rarity":"rare","art":"tdes_r_gatekeeper","cost":2,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"power_tdes_gate","desc":"每回合開始時，若處於 D 態，獲得 5 點格擋並額外抽 1 張牌。"},
     "tdes_r_blackslag":{"id":"tdes_r_blackslag","name":"黑渣連鎚","hero":"3DES","type":"attack","rarity":"rare","art":"tdes_r_blackslag","cost":1,"damage":4,"hits":2,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"advanceEde":true,"special":"tdes_ash_follow","desc":"造成 4 點傷害 2 次。若本回合已有牌被消耗，每擊追加 2 點傷害。推進 E-D-E。"},
@@ -2712,6 +2712,8 @@ const GAME_DATA = {
     "rel_iron_core":{"id":"rel_iron_core","name":"鐵壁核心","rarity":"common","icon":"🪨","desc":"回合結束時若你沒有格擋，自動獲得 5 點格擋。","price":115},
     "rel_whet_charm":{"id":"rel_whet_charm","name":"淬火護符","rarity":"common","icon":"🗡️","desc":"每場戰鬥打出的第 1 張攻擊牌，額外給予目標 1 層易傷。","price":120},
     "rel_coin_pouch":{"id":"rel_coin_pouch","name":"加密錢袋","rarity":"common","icon":"👝","desc":"每次普通或精英戰鬥勝利時，額外獲得 12 金幣。","price":110},
+    "rel_load_balancer":{"id":"rel_load_balancer","name":"分流負載器","rarity":"common","icon":"🔀","desc":"開戰時，每多一名敵人（從第二名起）獲得 8 點格擋，最多 12 點。","price":115},
+    "rel_packet_buffer":{"id":"rel_packet_buffer","name":"封包緩衝器","rarity":"common","icon":"🧰","desc":"每回合首次抽到狀態牌時，獲得 4 點格擋並多抽 1 張牌。","price":120},
     "rel_sha":{"id":"rel_sha","name":"雜湊印章","rarity":"uncommon","icon":"🧾","desc":"回合結束時每剩 1 點能量，轉為 5 點格擋。","price":155},
     "rel_snow":{"id":"rel_snow","name":"雪崩效應","rarity":"uncommon","icon":"❄️","desc":"每給予敵人易傷時，額外造成 4 點傷害。","price":160},
     "rel_nonce":{"id":"rel_nonce","name":"一次性 Nonce","rarity":"uncommon","icon":"⏱️","desc":"每場戰鬥打出的第 1 張攻擊牌傷害 +5。","price":150},
@@ -2720,6 +2722,8 @@ const GAME_DATA = {
     "rel_shuriken":{"id":"rel_shuriken","name":"連擊齒輪","rarity":"uncommon","icon":"⚙️","desc":"單回合打出第 3 張攻擊牌時，本場所有攻擊傷害 +1。","price":165},
     "rel_kunai":{"id":"rel_kunai","name":"護身羅盤","rarity":"uncommon","icon":"🧭","desc":"單回合打出第 3 張技能牌時，獲得 5 點格擋。","price":165},
     "rel_ash_urn":{"id":"rel_ash_urn","name":"餘燼骨灰盒","rarity":"uncommon","icon":"⚱️","desc":"每當有牌進消耗堆（含虛無），回復 2 生命（每戰最多 8 點）。","price":160},
+    "rel_surge_limiter":{"id":"rel_surge_limiter","name":"突波限流器","rarity":"uncommon","icon":"🔌","desc":"敵方連擊的第二擊起，每擊的格擋前傷害降低 2 點（最低 1 點）。","price":170},
+    "rel_rollback_index":{"id":"rel_rollback_index","name":"還原索引","rarity":"uncommon","icon":"⏪","desc":"每戰首次受到敵人施加的易傷、虛弱、脆弱或侵蝕時，下回合多獲 1 點能量並多抽 1 張牌。","price":165},
     "rel_rsa":{"id":"rel_rsa","name":"RSA 金鑰對","rarity":"rare","icon":"🔑","desc":"每累計打出 4 張攻擊牌，對所有敵人造成 7 點傷害。","price":210},
     "rel_kerck":{"id":"rel_kerck","name":"公開原則","rarity":"rare","icon":"⚔️","desc":"所有攻擊牌基礎傷害 +2。","price":220},
     "rel_quantum":{"id":"rel_quantum","name":"量子運算核","rarity":"rare","icon":"⚛️","desc":"每逢第 3 的倍數回合開始時，獲得 1 能量並抽 1 張牌。","price":230},
@@ -2729,6 +2733,8 @@ const GAME_DATA = {
     "rel_pen_nib":{"id":"rel_pen_nib","name":"第八擊印記","rarity":"rare","icon":"✒️","desc":"每累計打出 8 張攻擊牌，第 8 張攻擊牌傷害加倍！","price":235},
     "rel_incense":{"id":"rel_incense","name":"幽影香爐","rarity":"rare","icon":"🪔","desc":"每經過 6 個玩家回合，自動獲得 1 層無實體（受到所有傷害降為 1）。","price":235},
     "rel_panacea_core":{"id":"rel_panacea_core","name":"純淨核心","rarity":"rare","icon":"🧿","desc":"每場戰鬥開始時獲得 1 層人工製品與 8 點格擋。","price":230},
+    "rel_cipher_wedge":{"id":"rel_cipher_wedge","name":"破陣楔","rarity":"rare","icon":"🧩","desc":"每回合首次用傷害打破敵人的格擋時，獲得 1 點能量並抽 1 張牌。","price":220},
+    "rel_stabilizer":{"id":"rel_stabilizer","name":"穩壓核心","rarity":"rare","icon":"🔋","desc":"每場戰鬥第 4 回合開始時，獲得 8 點格擋、1 點力量與 1 點敏捷。","price":230},
     "rel_lament":{"id":"rel_lament","name":"守護者悲嘆","rarity":"event","icon":"🐋","desc":"接下來 3 場戰鬥中的敵人只有 1 點生命！","price":0},
     "rel_bloodkey":{"id":"rel_bloodkey","name":"血契密鑰","rarity":"event","icon":"🩸","desc":"所有攻擊牌基礎傷害 +3，但每場戰鬥開始時失去 3 生命。","price":0},
     "rel_mirror":{"id":"rel_mirror","name":"魔鏡雜湊","rarity":"event","icon":"🪞","desc":"從寶箱或事件獲得金幣時，額外多獲得 35 金幣。","price":0},
@@ -7359,7 +7365,8 @@ async function startCombatFromSnapshot(roomData) {
   const startArtifact = (G.relics.includes('rel_clockwork') ? 1 : 0)
     + (G.relics.includes('rel_panacea_core') ? 1 : 0);
   const startBlock = (G.relics.includes('rel_ca') ? 6 : 0)
-    + (G.relics.includes('rel_panacea_core') ? 8 : 0);
+    + (G.relics.includes('rel_panacea_core') ? 8 : 0)
+    + (G.relics.includes('rel_load_balancer') ? Math.min(12, Math.max(0, enemies.length - 1) * 8) : 0);
 
   G.combat = {
     kind: roomData.kind,
@@ -7377,16 +7384,17 @@ async function startCombatFromSnapshot(roomData) {
     turnAtkCount: 0, turnSkillCount: 0, turnExhaustCount: 0, bonusStr: 0, dexterity: 0, urnHealed: 0,
     artifact: startArtifact, intangible: 0, panaceaUsed: false,
     firstAtkDone: false, firstSkillDone: false, phoenixUsed: false,
+    packetBufferUsed: false, cipherWedgeUsed: false, rollbackUsed: false,
     desStance: 'L',
     tdesStage: stage3, tdesProg: 0, tdesHealed: 0,
     aesSteps: [false, false, false, false], isFinalAes, aesBurstThisTurn: false,
     powerRetain: false, powerAes: 0,
     powerDesMirror: false, powerTdesEternal: 0, powerTdesVoid: 0,
-    powerDesFlow: 0, powerDesBlade: 0, powerTdesDraw: 0,
+    powerDesFlow: 0, powerDesBlade: 0, powerDesExhaust: 0, powerTdesDraw: 0,
     powerAesMana: 0, powerAesArch: 0,
     powerDesParity: 0, turnStanceChanges: 0,
     powerTdesGate: 0, powerAesInverse: 0, litNewStepThisTurn: false,
-    pendingCardDraw: 0, nextTurnExtraDraw: 0, inTurnEnd: false
+    pendingCardDraw: 0, nextTurnExtraDraw: 0, nextTurnExtraEnergy: 0, inTurnEnd: false
   };
 
   document.getElementById('hero-sprite').innerHTML = getHeroSpriteSVG(G.hero.id);
@@ -7452,6 +7460,12 @@ async function drawCardsAnimated(n, token, handLimit = HAND_LIMIT) {
     const card = C.drawPile.pop();
     card._justDrawn = true;
     C.hand.push(card);
+    if (card.type === 'status' && !C.packetBufferUsed && G.relics.includes('rel_packet_buffer')) {
+      C.packetBufferUsed = true;
+      C.block += 4;
+      n++;
+      popUnitText(document.getElementById('hero-unit'), '🧰 封包緩衝 +4盾 +1牌', '#38bdf8');
+    }
     if (drawBtn) {
       drawBtn.classList.remove('pulse'); void drawBtn.offsetWidth; drawBtn.classList.add('pulse');
     }
@@ -7598,10 +7612,12 @@ function exhaustCard(card, showVfx = true, startX = 0, startY = 0, delayMs = 0) 
     if (alive.length > 0) hitEnemy(alive[Math.floor(C.combatRng() * alive.length)], gain, true);
     popUnitText(document.getElementById('hero-unit'), '✨ 虛無共鳴!', '#e879f9');
   }
-  // 3DES 能力【灰燼汲取】連動：每有牌消耗，抽牌（回合末虛無消耗則計入下回合多抽）
-  if (C.powerTdesDraw > 0 && C.turnExhaustCount <= 2) {
-    if (C.inTurnEnd) C.nextTurnExtraDraw += C.powerTdesDraw;
-    else C.pendingCardDraw += C.powerTdesDraw;
+  // 回合末消耗觸發的抽牌延到下回合。
+  if (C.turnExhaustCount <= 2) {
+    const extraDraw = C.powerTdesDraw + C.powerDesExhaust;
+    C.block += C.powerDesExhaust * 3;
+    if (C.inTurnEnd) C.nextTurnExtraDraw += extraDraw;
+    else C.pendingCardDraw += extraDraw;
   }
   // 罕見遺物【餘燼骨灰盒】：每消耗 1 牌回 2 生命（每戰最多 8）
   if (G.relics.includes('rel_ash_urn') && C.urnHealed < 8) {
@@ -7868,7 +7884,10 @@ function updateCardDrag(e) {
       activeDrag.hoveredEnemyIdx = hitIdx;
       const targetEnemy = (hitIdx >= 0) ? G.combat.enemies[hitIdx] : null;
       const bodyEl = ghost.querySelector('.card-body-text') || ghost.querySelector('.card-body-box');
-      if (bodyEl) bodyEl.innerHTML = formatCardDescDynamic(activeDrag.card, targetEnemy, true);
+      if (bodyEl) {
+        bodyEl.innerHTML = formatCardDescDynamic(activeDrag.card, targetEnemy, true);
+        queueCardTextFit(ghost);
+      }
     }
 
     document.querySelectorAll('.enemy-unit').forEach(el => el.classList.remove('drop-hover'));
@@ -7952,7 +7971,7 @@ function calcCardRawDmg(card, target = null) {
   if (card.special === 'des_execute') return (target && target.maxHp && target.hp <= target.maxHp / 2) ? card.damage * 2 : card.damage;
   if (card.special === 'des_left_cut' && C.desStance === 'L') return card.damage + 4;
   if (card.special === 'des_marked_cut' && target?.vuln > 0) return card.damage + 2;
-  if (card.special === 'des_shift_slash') return card.damage + Math.min(2, C.turnStanceChanges) * 3;
+  if (card.special === 'des_block_strike') return card.damage + Math.min(24, C.block);
   if (card.special === 'des_shift_finisher') return card.damage + Math.min(3, C.turnStanceChanges) * 3;
   if (card.special === 'des_link_chain' && C.turnStanceChanges >= 2) return card.damage + 2;
   if (card.special === 'tdes_ash_cut') return card.damage + Math.min(3, C.turnExhaustCount) * 2;
@@ -7966,13 +7985,28 @@ function effectiveAttackDamage(raw, weak, vulnerable, intangible) {
   return intangible > 0 ? Math.min(1, damage) : damage;
 }
 
+function getEnemyAttackHits(enemy, combat) {
+  const { dmg, hits } = enemy.intent;
+  const opening = effectiveAttackDamage(dmg, enemy.weak, combat.vuln, combat.intangible);
+  const followup = G.relics.includes('rel_surge_limiter') && opening > 1
+    ? Math.max(1, opening - 2)
+    : opening;
+  return Array.from({ length: hits || 1 }, (_, index) => index === 0 ? opening : followup);
+}
+
+function formatEnemyAttackHits(hits) {
+  const [opening, followup] = hits;
+  if (hits.length === 1) return String(opening);
+  if (opening === followup) return `${opening}×${hits.length}`;
+  return hits.length === 2 ? `${opening}+${followup}` : `${opening}+${followup}×${hits.length - 1}`;
+}
+
 function calcDmg(raw, target) {
   const C = G.combat;
   let d = raw;
   if (G.relics.includes('rel_kerck')) d += 2;
   if (G.relics.includes('rel_bloodkey')) d += 3;
   if (G.relics.includes('rel_nonce') && !C.firstAtkDone) d += 5;
-  if (C.powerDesBlade) d += C.powerDesBlade;
   if (C.bonusStr) d += C.bonusStr;
   if (G.hero.id === 'DES' && C.desStance === 'L') d += 2;
   if (G.hero.id === '3DES' && (C.tdesStage === 0 || C.tdesStage === 2)) d += 2;
@@ -8028,7 +8062,7 @@ function formatCardDescDynamic(card, target, liveMode) {
     } else if (card.hits > 0 && card.damage > 0) {
       const raw = calcCardRawDmg(card, effTarget);
       const fin = calcDmg(raw, effTarget);
-      if (['des_left_cut', 'des_marked_cut', 'des_shift_slash', 'des_shift_finisher', 'des_link_chain',
+      if (['des_left_cut', 'des_marked_cut', 'des_block_strike', 'des_shift_finisher', 'des_link_chain',
         'tdes_ash_cut', 'tdes_ash_follow', 'scale_exhaust', 'aes_burst_strike', 'aes_4_scale'].includes(card.special)) {
         text += `（目前 ${formatNumSpan(fin, card.damage)} 傷害）`;
       } else {
@@ -8049,8 +8083,8 @@ function formatCardDescDynamic(card, target, liveMode) {
   if (card.eternal) kws.push('永恆。');
   if (card.ethereal) kws.push('虛無。');
   if (card.exhaust) kws.push('消耗。');
-  if (card.innate) kws.push('固有（必在起始手牌）。');
-  if (card.retain) kws.push('保留（回合末留在手牌）。');
+  if (card.innate) kws.push('<span title="每場戰鬥必定在起始手牌">固有（起始手牌）</span>');
+  if (card.retain) kws.push('<span title="回合結束時仍留在手牌">保留（留至下回合）</span>');
   if (kws.length > 0) {
     text = text.replace(/(?:<br>\s*|\s)*(?:永恆。|虛無。|消耗。|保留。)+$/g, '').trim();
     text = (text ? text : '') + `<div class="card-kw-line">${kws.join(' ')}</div>`;
@@ -8135,7 +8169,8 @@ function showHeroHoverInfo(heroEl, allowDuringDrag = false) {
   if (C.dexterity > 0) cards.push({ title: '敏捷', icon: '🛡️', body: `卡牌的格擋增加 <span class="hl-b">${C.dexterity}</span> 點。` });
   if (C.poison > 0) cards.push({ title: '侵蝕', icon: '🧪', body: `回合開始時受到 <span class="hl-b">${C.poison}</span> 點穿透傷害，隨後減少 1 層。` });
   if (C.powerRetain) cards.push({ title: '堅壁保留', icon: '🔒', body: `回合結束時最多保留 <span class="hl-b">12</span> 點格擋。` });
-  if (C.powerDesBlade > 0) cards.push({ title: '劍聖架勢', icon: '⚔️', body: `所有攻擊牌基礎傷害 <span class="hl-b">+${C.powerDesBlade}</span>。` });
+  if (C.powerDesBlade > 0) cards.push({ title: '劍聖架勢', icon: '⚔️', body: `每回合開始時獲得 ${C.powerDesBlade} 點力量，並切至 L 態。` });
+  if (C.powerDesExhaust > 0) cards.push({ title: '校驗巡防', icon: '🛡️', body: `每回合前兩次消耗各獲 ${C.powerDesExhaust * 3} 點格擋，並抽 ${C.powerDesExhaust} 張牌。` });
   if (C.powerDesFlow > 0) cards.push({ title: '流轉架勢', icon: '⚡', body: `每回合首次換位時，抽 <span class="hl-b">${C.powerDesFlow}</span> 張牌。` });
   if (C.powerDesMirror) cards.push({ title: '雙態過載', icon: '🔥', body: `每次切換姿態獲 <span class="hl-b">2</span> 盾並隨機打 <span class="hl-b">2</span> 傷。` });
   if (C.powerTdesEternal > 0) cards.push({ title: '不滅核心', icon: '💜', body: `E-D-E 循環額外獲 <span class="hl-b">${C.powerTdesEternal * 4}</span> 格擋，並對全體造成 <span class="hl-b">${C.powerTdesEternal * 5}</span> 點穿透傷害。` });
@@ -8162,8 +8197,7 @@ function showEnemyHoverInfo(e, unitEl) {
 
   // 卡片 1：意圖卡 (完全仿圖1 上方卡片)
   if (it.cat === 'attack') {
-    const d = effectiveAttackDamage(it.dmg, e.weak, C.vuln, C.intangible);
-    const dmgText = it.hits > 1 ? `<span class="hl-b">${d}×${it.hits}</span>` : `<span class="hl-b">${d}</span>`;
+    const dmgText = `<span class="hl-b">${formatEnemyAttackHits(getEnemyAttackHits(e, C))}</span>`;
     cards.push({
       title: it.nuke ? '毀滅攻勢' : '攻勢',
       icon: it.icon,
@@ -8301,6 +8335,13 @@ function hitEnemy(e, dmg, ignoreBlock = false) {
   if (!ignoreBlock && e.block > 0) {
     const abs = Math.min(e.block, rem);
     e.block -= abs; rem -= abs;
+    const C = G.combat;
+    if (e.block === 0 && C && !C.cipherWedgeUsed && G.relics.includes('rel_cipher_wedge')) {
+      C.cipherWedgeUsed = true;
+      C.energy += 1;
+      C.pendingCardDraw += 1;
+      popUnitText(document.getElementById('hero-unit'), '🧩 破陣 +1能 +1牌', '#fbbf24');
+    }
   }
   const el = document.getElementById('enemy-' + e.uid);
   spawnSlashVFX(el, ignoreBlock ? '#38bdf8' : '#fde047');
@@ -8546,12 +8587,20 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
     case 'power_des_flow': C.powerDesFlow += 1; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-gold'); break;
     case 'power_dexterity': C.dexterity += 1; break;
     case 'power_des_parity': C.powerDesParity += 7; break;
-    case 'power_des_blade': C.powerDesBlade += 3; setDesStance('L'); stanceHandled = true; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-gold'); break;
+    case 'power_des_exhaust': C.powerDesExhaust += 1; break;
+    case 'des_strength': C.bonusStr += 2; break;
+    case 'power_des_blade':
+      C.powerDesBlade++;
+      C.bonusStr += 2;
+      pulseAura(document.getElementById('hero-unit'), 'aura-pulse-gold');
+      break;
     case 'next_atk_6': C.nextAtkBonus += 6; break;
     case 'next_turn_draw': C.nextTurnExtraDraw += 1; break;
-    case 'cleanse_status': {
-      const removedSt = C.hand.filter(x => x.type === 'status');
-      C.hand = C.hand.filter(x => x.type !== 'status');
+    case 'cleanse_status':
+    case 'des_exhaust_fault': {
+      const isFault = x => x.type === 'status' || (card.special === 'des_exhaust_fault' && x.type === 'curse');
+      const removedSt = C.hand.filter(isFault);
+      C.hand = C.hand.filter(x => !isFault(x));
       removedSt.forEach((st, i) => exhaustCard(st, true, window.innerWidth * 0.5 + (i - (removedSt.length - 1) / 2) * 110, window.innerHeight * 0.66, i * 85));
       break;
     }
@@ -8928,8 +8977,8 @@ async function endPlayerTurn() {
     const hEl = document.getElementById('hero-unit');
 
     if (it.cat === 'attack') {
-      const raw = effectiveAttackDamage(it.dmg, e.weak, C.vuln, C.intangible);
-      for (let h = 0; h < (it.hits || 1) && e.hp > 0; h++) {
+      for (const raw of getEnemyAttackHits(e, C)) {
+        if (e.hp <= 0) break;
         if (token !== actionToken) return;
         if (eEl) { eEl.classList.remove('lunge-left'); void eEl.offsetWidth; eEl.classList.add('lunge-left'); }
         await sleep(160);
@@ -9006,6 +9055,12 @@ async function endPlayerTurn() {
           blockedCnt++;
         }
       }
+      if (appliedParts.length > 0 && !C.rollbackUsed && G.relics.includes('rel_rollback_index')) {
+        C.rollbackUsed = true;
+        C.nextTurnExtraEnergy += 1;
+        C.nextTurnExtraDraw += 1;
+        popUnitText(hEl, '⏪ 下回 +1能 +1牌', '#fbbf24');
+      }
       if (blockedCnt > 0 && appliedParts.length === 0) {
         pulseAura(hEl, 'aura-pulse-gold');
         showHeroEffectAnim(skillName, `人工製品抵禦${blockedCnt > 1 ? ` ×${blockedCnt}` : ''}！`, 'block');
@@ -9046,7 +9101,10 @@ async function endPlayerTurn() {
   C.turnStanceChanges = 0;
   C.litNewStepThisTurn = false;
   C.aesBurstThisTurn = false;
-  C.energy = C.maxEnergy;
+  C.packetBufferUsed = false;
+  C.cipherWedgeUsed = false;
+  C.energy = C.maxEnergy + C.nextTurnExtraEnergy;
+  C.nextTurnExtraEnergy = 0;
   let extraDraw = C.nextTurnExtraDraw || 0;
   C.nextTurnExtraDraw = 0;
   if (G.relics.includes('rel_quantum') && C.turnNum % 3 === 0) {
@@ -9065,8 +9123,18 @@ async function endPlayerTurn() {
     extraDraw += gateTriggers;
     popUnitText(document.getElementById('hero-unit'), `三重鑄門 +${gateTriggers * 5}盾 +${gateTriggers}牌`, '#c084fc');
   }
-  C.block = (C.powerRetain ? Math.min(12, C.block) : 0) + (C.powerAesArch * 3) + tomeBlk + (5 * gateTriggers);
-  if (C.powerDesBlade > 0) setDesStance('L');
+  const blockCarryLimit = C.powerDesParity > 0 ? 16 : C.powerRetain ? 12 : 0;
+  C.block = Math.min(blockCarryLimit, C.block) + (C.powerAesArch * 3) + tomeBlk + (5 * gateTriggers);
+  if (C.turnNum === 4 && G.relics.includes('rel_stabilizer')) {
+    C.block += 8;
+    C.bonusStr += 1;
+    C.dexterity += 1;
+    popUnitText(document.getElementById('hero-unit'), '🔋 +8盾 +1力 +1敏捷', '#86efac');
+  }
+  if (C.powerDesBlade > 0) {
+    C.bonusStr += C.powerDesBlade;
+    setDesStance('L');
+  }
   extraDraw += C.pendingCardDraw;
   C.pendingCardDraw = 0;
   if (C.poison > 0) {
@@ -9133,6 +9201,47 @@ function showLinkedCardPreview(cardId, label, anchorEl) {
   pop.style.top = top + 'px';
 }
 
+const cardsAwaitingTextFit = new Set();
+let cardTextFitQueued = false;
+
+function queueCardTextFit(card) {
+  cardsAwaitingTextFit.add(card);
+  if (cardTextFitQueued) return;
+  cardTextFitQueued = true;
+  requestAnimationFrame(() => {
+    cardTextFitQueued = false;
+    const cards = [...cardsAwaitingTextFit].filter(el => el.isConnected && el.offsetWidth > 0);
+    cardsAwaitingTextFit.clear();
+    for (const el of cards) {
+      el.querySelector('.card-body-text').style.removeProperty('font-size');
+      el.querySelector('.card-art-frame').style.removeProperty('height');
+      el.querySelector('.card-body-box').classList.remove('card-text-scroll');
+    }
+    cards.forEach(fitCardText);
+  });
+}
+
+function fitCardText(card) {
+  const art = card.querySelector('.card-art-frame');
+  const body = card.querySelector('.card-body-box');
+  const text = card.querySelector('.card-body-text');
+  const style = getComputedStyle(body);
+  const padding = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+  const overflow = () => text.offsetHeight + padding - body.clientHeight;
+  if (overflow() <= 0.5) return;
+
+  // 長文優先讓插畫挪出空間，僅在仍放不下時微調文字大小。
+  const artHeight = art.offsetHeight;
+  art.style.height = `${Math.max(Math.round(artHeight * 0.65), artHeight - Math.ceil(overflow()))}px`;
+  let size = parseFloat(getComputedStyle(text).fontSize);
+  const minSize = Math.max(7, size * 0.8);
+  while (overflow() > 0.5 && size > minSize) {
+    size = Math.max(minSize, size - 0.5);
+    text.style.fontSize = `${size}px`;
+  }
+  body.classList.toggle('card-text-scroll', overflow() > 0.5);
+}
+
 function buildCardElement(c, onClickFn, staticMode = false, handIdx = -1, liveMode = false, targetEnemy = null, suppressLinked = false) {
   const playable = staticMode || (G && G.combat && !cardPlayBlockReason(c, G.combat) && c.cost <= G.combat.energy);
   const colorCls = c.type === 'curse' ? 'c-curse'
@@ -9171,6 +9280,7 @@ function buildCardElement(c, onClickFn, staticMode = false, handIdx = -1, liveMo
   } else if (handIdx >= 0) {
     div.addEventListener('pointerdown', ev => beginCardDrag(ev, handIdx, div));
   }
+  queueCardTextFit(div);
   return div;
 }
 
@@ -9221,13 +9331,14 @@ function renderCombat() {
   if (C.powerAes > 0) hb.appendChild(createStatusBadge('mb-mech', 'power_aes', `+${C.powerAes}`, '矩陣增幅', '💠', `每次 AES Round 爆發額外造成 <span class="hl-b">+${C.powerAes}</span> 全體傷害。`));
   if (C.powerDesMirror) hb.appendChild(createStatusBadge('mb-mech', 'power_mirror', '', '雙態過載', '🔥', `每次切換 L/R 姿態獲 <span class="hl-b">2</span> 格擋並對隨機敵人造成 <span class="hl-b">2</span> 傷害。`));
   if (C.powerDesFlow > 0) hb.appendChild(createStatusBadge('mb-mech', 'power_flow', `+${C.powerDesFlow}`, '流轉架勢', '⚡', `每回合第一次換位時，抽 ${C.powerDesFlow} 張牌。`));
-  if (C.powerDesBlade > 0) hb.appendChild(createStatusBadge('mb-mech', 'power_blade', `+${C.powerDesBlade}`, '劍聖架勢', '⚔️', `所有攻擊牌基礎傷害 <span class="hl-b">+${C.powerDesBlade}</span>，每回合開始切換至 L 態。`));
+  if (C.powerDesBlade > 0) hb.appendChild(createStatusBadge('mb-mech', 'power_blade', `+${C.powerDesBlade}`, '劍聖架勢', '⚔️', `每回合開始時獲 ${C.powerDesBlade} 點力量，並切至 L 態。`));
+  if (C.powerDesExhaust > 0) hb.appendChild(createStatusBadge('mb-blk', 'power_blk', `${C.powerDesExhaust}`, '校驗巡防', '🛡️', `每回合前兩次消耗各獲 ${C.powerDesExhaust * 3} 點格擋並抽 ${C.powerDesExhaust} 張牌。`));
   if (C.powerTdesEternal > 0) hb.appendChild(createStatusBadge('mb-mech', 'power_eternal', C.powerTdesEternal > 1 ? `${C.powerTdesEternal}` : '', '不滅核心', '💜', `E-D-E 循環額外獲 ${C.powerTdesEternal * 4} 點格擋，並對全體造成 ${C.powerTdesEternal * 5} 點穿透傷害。`));
   if (C.powerTdesVoid > 0) hb.appendChild(createStatusBadge('mb-weak', 'power_void', `${C.powerTdesVoid}`, '虛無共鳴', '✨', `每當有牌進入消耗堆（含虛無），獲得 <span class="hl-b">${C.powerTdesVoid}</span> 格擋並對隨機敵人造成 <span class="hl-b">${C.powerTdesVoid}</span> 傷害。`));
   if (C.powerTdesDraw > 0) hb.appendChild(createStatusBadge('mb-weak', 'power_draw', `${C.powerTdesDraw}`, '灰燼汲取', '🃏', `每回合前兩張牌進入消耗堆時，各額外抽 ${C.powerTdesDraw} 張牌。`));
   if (C.powerAesMana > 0) hb.appendChild(createStatusBadge('mb-blk', 'power_mana', `+${C.powerAesMana}`, '魔力回流', '💠', `每次觸發 AES 爆發時，額外獲得 <span class="hl-b">${C.powerAesMana}</span> 點能量。`));
   if (C.powerAesArch > 0) hb.appendChild(createStatusBadge('mb-blk', 'power_arch', `${C.powerAesArch}`, '矩陣主宰', '🌟', `每回合開始自動點亮 <span class="hl-b">${C.powerAesArch}</span> 個矩陣步驟並獲 <span class="hl-b">${C.powerAesArch * 3}</span> 格擋。`));
-  if (C.powerDesParity > 0) hb.appendChild(createStatusBadge('mb-blk', 'power_blk', `${C.powerDesParity}`, '終輪護陣', '🛡️', `每回合第 2 次切換 L / R 姿態時獲得 ${C.powerDesParity} 點格擋。`));
+  if (C.powerDesParity > 0) hb.appendChild(createStatusBadge('mb-blk', 'power_retain', `${C.powerDesParity}`, '終輪護陣', '🛡️', `每回合保留最多 16 點格擋。第二次換位時獲得 ${C.powerDesParity} 點格擋。`));
   if (C.powerTdesGate > 0) hb.appendChild(createStatusBadge('mb-weak', 'power_retain', `${C.powerTdesGate}`, '三重鑄門', '🔒', `在 D 態開始回合時，獲得 ${C.powerTdesGate * 5} 點格擋並額外抽 ${C.powerTdesGate} 張牌。`));
   if (C.powerAesInverse > 0) hb.appendChild(createStatusBadge('mb-blk', 'power_aes', `${C.powerAesInverse}`, '逆矩陣封存', '💠', `每回合首次點亮新的矩陣步驟時，獲得 ${C.powerAesInverse} 點格擋。`));
 
@@ -9303,8 +9414,7 @@ function renderCombat() {
 
     let intentLabel = e.intent.label;
     if (e.intent.cat === 'attack') {
-      const d = effectiveAttackDamage(e.intent.dmg, e.weak, C.vuln, C.intangible);
-      intentLabel = e.intent.hits > 1 ? `${d}×${e.intent.hits}` : `${d}`;
+      intentLabel = formatEnemyAttackHits(getEnemyAttackHits(e, C));
     } else if (e.intent.cat === 'buff') {
       intentLabel = e.intent.buffIntangible > 0 ? '無實體'
         : (e.intent.crack > 0 ? `+${e.intent.crack}%` : `+${e.intent.buffStr}`);
@@ -10773,6 +10883,7 @@ function syncAppViewportHeight() {
   updateFullscreenUI();
   if (G && G.combat) layoutHandFan();
   if (typeof fitShopCarpet === 'function') fitShopCarpet();
+  document.querySelectorAll('.sts-card:not(.card-unseen)').forEach(queueCardTextFit);
 }
 
 function installTouchZoomGuard() {
@@ -10798,6 +10909,7 @@ function installTouchZoomGuard() {
 }
 
 installTouchZoomGuard();
+document.fonts?.ready.then(() => document.querySelectorAll('.sts-card:not(.card-unseen)').forEach(queueCardTextFit));
 injectDungeonBackdrops();
 initHomeScreen();
 initSelectScreen();
