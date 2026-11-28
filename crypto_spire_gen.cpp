@@ -143,7 +143,7 @@ std::vector<Hero> buildHeroes() {
             "radial-gradient(circle at 72% 45%, #4c1d95 0%, #1e1033 48%, #090b10 100%)",
             84, 99, 3, 48, 12, 4,
             "歷經加密、解密、再加密三重鍛造的重裝守衛。",
-            "推進 E → D → E 循環並駕馭【虛無／消耗】連動，化消逝為護盾與爆發。",
+            "打出含「推進 E-D-E」的牌或消耗手牌即可推進 1 步循環，完成 E→D→E 獲盾、抽牌並回復！",
             "rel_ede",
             {"tdes_enc","tdes_enc","tdes_enc","tdes_enc",
              "tdes_dec","tdes_dec","tdes_dec","tdes_dec",
@@ -235,70 +235,71 @@ std::vector<Card> buildCards() {
          "所有攻擊牌基礎傷害 +3，每回合開始切換至 L 態。"},
 
         // ==================== 3DES 堡壘（4 初始 + 10 白 + 10 藍 + 6 金 = 30 張） ====================
-        // 初始卡牌（保持不變）
+        // 核心節奏：凡含「推進 E-D-E」的牌皆立即推進 1 階段（E① → D → E② → 完成循環獲盾/抽牌/回血），並與虛無／消耗高速連動
+        // 初始卡牌
         {"tdes_enc","加密打擊 (E)","3DES","attack","starter","tdes_enc",1, 6,1,0, 0,0,0,0, false,false,"tdes_e",
-         "造成 6 點傷害（E 態額外 +2）。推進 E-D-E。"},
+         "造成 6 點傷害。推進 E-D-E。"},
         {"tdes_dec","解密防禦 (D)","3DES","skill","starter","tdes_dec",1, 0,0,5, 0,0,0,0, false,false,"tdes_d",
-         "獲得 5 點格擋（D 態額外 +2）。推進 E-D-E。"},
-        {"tdes_ede","E-D-E 轉換","3DES","attack","starter","tdes_ede",2, 7,1,7, 0,0,0,0, false,false,"tdes_cycle",
-         "造成 7 點傷害，獲得 7 點格擋，立刻切換姿態。"},
-        {"tdes_k2","雙金鑰同步","3DES","skill","starter","tdes_k2",0, 0,0,0, 1,1,0,0, false,true,"none",
-         "獲得 1 點能量，抽 1 張牌。虛無。消耗。", true},
+         "獲得 5 點格擋。推進 E-D-E。"},
+        {"tdes_ede","E-D-E 轉換","3DES","attack","starter","tdes_ede",1, 5,1,5, 1,0,0,0, false,false,"tdes_e",
+         "造成 5 點傷害，獲得 5 點格擋，抽 1 張牌。推進 E-D-E。"},
+        {"tdes_k2","雙金鑰同步","3DES","skill","starter","tdes_k2",0, 0,0,0, 2,1,0,0, false,true,"tdes_e",
+         "獲得 1 點能量，抽 2 張牌。推進 E-D-E。虛無。消耗。", true},
         // 白卡 Common (10 張)
         {"tdes_c_bash","重鎧壓擊","3DES","attack","common","tdes_c_bash",1, 7,1,0, 0,0,0,1, false,false,"tdes_e",
          "造成 7 點傷害，給予 1 層虛弱。推進 E-D-E。"},
-        {"tdes_c_guard","雙層虛壁","3DES","skill","common","tdes_c_guard",1, 0,0,10, 0,0,0,0, false,false,"tdes_d",
-         "獲得 10 點格擋。推進 E-D-E。虛無。", true},
+        {"tdes_c_guard","雙層虛壁","3DES","skill","common","tdes_c_guard",1, 0,0,9, 1,0,0,0, false,false,"tdes_d",
+         "獲得 9 點格擋，抽 1 張牌。推進 E-D-E。虛無。", true},
         {"tdes_c_sweep","震地猛擊","3DES","attack","common","tdes_c_sweep",1, 6,1,4, 0,0,0,0, true,false,"tdes_e",
-         "獲得 4 點格擋，對所有敵人造成 6 點傷害。"},
-        {"tdes_c_compat","幽影快斬","3DES","attack","common","tdes_c_compat",1, 10,1,0, 1,0,0,0, false,false,"none",
-         "造成 10 點傷害，抽 1 張牌。虛無。", true},
+         "獲得 4 點格擋，對所有敵人造成 6 點傷害。推進 E-D-E。"},
+        {"tdes_c_compat","幽影快斬","3DES","attack","common","tdes_c_compat",1, 9,1,0, 1,0,0,0, false,false,"tdes_e",
+         "造成 9 點傷害，抽 1 張牌。推進 E-D-E。虛無。", true},
         {"tdes_c_iron_wave","鐵盾斬","3DES","attack","common","tdes_c_iron_wave",1, 5,1,5, 0,0,0,0, false,false,"tdes_e",
          "造成 5 點傷害，獲得 5 點格擋。推進 E-D-E。"},
-        {"tdes_c_burn_shield","焚甲盾","3DES","skill","common","tdes_c_burn_shield",1, 0,0,7, 0,0,0,0, false,false,"tdes_burn_shield",
-         "獲得 7 點格擋，隨機消耗 1 張手牌。推進 E-D-E。"},
-        {"tdes_c_ember_strike","餘燼打擊","3DES","attack","common","tdes_c_ember_strike",1, 8,1,0, 0,0,0,0, false,false,"tdes_ember",
-         "造成 8 點傷害。若本場已有牌進消耗堆，抽 1 張牌。"},
-        {"tdes_c_phantom_wall","幻盾","3DES","skill","common","tdes_c_phantom_wall",0, 0,0,6, 0,0,0,0, false,false,"none",
-         "獲得 6 點格擋。虛無。", true},
+        {"tdes_c_burn_shield","焚甲盾","3DES","skill","common","tdes_c_burn_shield",1, 0,0,8, 1,0,0,0, false,false,"tdes_burn_shield",
+         "獲得 8 點格擋，隨機消耗 1 張手牌並抽 1 張牌。推進 E-D-E。"},
+        {"tdes_c_ember_strike","餘燼打擊","3DES","attack","common","tdes_c_ember_strike",1, 7,1,0, 1,0,0,0, false,false,"tdes_ember",
+         "造成 7 點傷害，抽 1 張牌；若本場已有牌進消耗堆，額外再抽 1 張。推進 E-D-E。"},
+        {"tdes_c_phantom_wall","幻盾","3DES","skill","common","tdes_c_phantom_wall",0, 0,0,6, 0,0,0,0, false,false,"tdes_d",
+         "獲得 6 點格擋。推進 E-D-E。虛無。", true},
         {"tdes_c_taunt","威嚇怒吼","3DES","skill","common","tdes_c_taunt",1, 0,0,5, 0,0,0,2, true,false,"tdes_d",
-         "獲得 5 點格擋，給予所有敵人 2 層虛弱。"},
-        {"tdes_c_cycle_step","三重踏步","3DES","skill","common","tdes_c_cycle_step",0, 0,0,3, 0,0,0,0, false,false,"tdes_cycle",
-         "獲得 3 點格擋，立刻切換至下一 E-D-E 姿態。"},
+         "獲得 5 點格擋，給予所有敵人 2 層虛弱。推進 E-D-E。"},
+        {"tdes_c_cycle_step","三重踏步","3DES","skill","common","tdes_c_cycle_step",0, 0,0,4, 0,0,0,0, false,false,"tdes_d_draw",
+         "獲得 4 點格擋，推進 E-D-E。若原處於 D 態，抽 1 張牌。"},
         // 藍卡 Uncommon (10 張)
-        {"tdes_u_mitm","反擊姿態","3DES","skill","uncommon","tdes_u_mitm",1, 0,0,8, 0,0,0,0, false,false,"counter_8",
-         "獲得 8 點格擋。若有敵人準備攻擊，對其反擊 7 傷害。"},
-        {"tdes_u_rev","淨化怒濤","3DES","skill","uncommon","tdes_u_rev",1, 0,0,7, 0,0,0,2, true,false,"tdes_d_cleanse",
-         "消除狀態牌，獲得 7 格擋，全體敵人 2 層虛弱。"},
+        {"tdes_u_mitm","反擊姿態","3DES","skill","uncommon","tdes_u_mitm",1, 0,0,8, 1,0,0,0, false,false,"counter_8",
+         "獲得 8 點格擋，抽 1 張牌；若有敵人準備攻擊，對其反擊 7 傷害。推進 E-D-E。"},
+        {"tdes_u_rev","淨化怒濤","3DES","skill","uncommon","tdes_u_rev",1, 0,0,7, 1,0,0,2, true,false,"tdes_d_cleanse",
+         "消除狀態牌，獲得 7 點格擋，全體 2 層虛弱並抽 1 張牌。推進 E-D-E。"},
         {"tdes_u_pgp","固守壁壘","3DES","power","uncommon","tdes_u_pgp",1, 0,0,0, 0,0,0,0, false,false,"power_retain",
-         "回合結束時最多保留 10 點格擋至下回合。"},
-        {"tdes_u_cbc","重盾衝撞","3DES","attack","uncommon","tdes_u_cbc",2, 0,1,0, 0,0,0,0, false,false,"dmg_eq_blk",
-         "造成等同你目前格擋值的傷害！"},
+         "回合結束時最多保留 12 點格擋至下回合。"},
+        {"tdes_u_cbc","重盾衝撞","3DES","attack","uncommon","tdes_u_cbc",1, 0,1,0, 0,0,0,0, false,false,"dmg_eq_blk",
+         "造成等同你目前格擋值的傷害！推進 E-D-E。"},
         {"tdes_u_void_armor","虛無共鳴","3DES","power","uncommon","tdes_u_void_armor",1, 0,0,0, 0,0,0,0, false,false,"power_tdes_void",
          "每當有牌進消耗堆（含虛無），獲 4 格擋並對隨機敵人造成 4 傷害。虛無。", true},
-        {"tdes_u_phantom_blow","幻影重錘","3DES","attack","uncommon","tdes_u_phantom_blow",2, 17,1,0, 0,0,0,0, false,false,"tdes_e",
-         "造成 17 點傷害。推進 E-D-E。虛無。", true},
+        {"tdes_u_phantom_blow","幻影重錘","3DES","attack","uncommon","tdes_u_phantom_blow",2, 17,1,0, 1,0,0,0, false,false,"tdes_e",
+         "造成 17 點傷害，抽 1 張牌。推進 E-D-E。虛無。", true},
         {"tdes_u_dark_draw","灰燼汲取","3DES","power","uncommon","tdes_u_dark_draw",1, 0,0,0, 0,0,0,0, false,false,"power_tdes_draw",
-         "每當有牌進入消耗堆（含虛無），抽 1 張牌。虛無。", true},
-        {"tdes_u_sacrifice","獻祭鍛甲","3DES","skill","uncommon","tdes_u_sacrifice",1, 0,0,12, 0,0,0,0, false,false,"tdes_burn_shield",
-         "隨機消耗 1 張手牌，獲得 12 點格擋。推進 E-D-E。"},
-        {"tdes_u_ghost_flame","冥火震盪","3DES","attack","uncommon","tdes_u_ghost_flame",2, 12,1,0, 0,0,0,1, true,false,"tdes_e",
-         "對所有敵人造成 12 點傷害並給予 1 層虛弱。虛無。", true},
-        {"tdes_u_fortify","護甲倍增","3DES","skill","uncommon","tdes_u_fortify",1, 0,0,0, 0,0,0,0, false,true,"tdes_fortify",
-         "使目前格擋值增加 50%（至少 +5 格擋）。消耗。"},
+         "每當有牌進入消耗堆（含虛無），抽 1 張牌。"},
+        {"tdes_u_sacrifice","獻祭鍛甲","3DES","skill","uncommon","tdes_u_sacrifice",1, 0,0,11, 2,0,0,0, false,false,"tdes_burn_shield",
+         "隨機消耗 1 張手牌，獲得 11 點格擋並抽 2 張牌。推進 E-D-E。"},
+        {"tdes_u_ghost_flame","冥火震盪","3DES","attack","uncommon","tdes_u_ghost_flame",1, 10,1,0, 0,0,0,1, true,false,"tdes_e",
+         "對所有敵人造成 10 點傷害並給予 1 層虛弱。推進 E-D-E。虛無。", true},
+        {"tdes_u_fortify","護甲倍增","3DES","skill","uncommon","tdes_u_fortify",1, 0,0,0, 1,0,0,0, false,true,"tdes_fortify",
+         "使目前格擋值增加 50%（至少 +6 格擋），抽 1 張牌。推進 E-D-E。消耗。"},
         // 金卡 Rare (6 張)
-        {"tdes_r_3key","鋼鐵要塞","3DES","skill","rare","tdes_r_3key",2, 0,0,18, 0,0,0,0, false,false,"tdes_fortress_art",
-         "獲得 18 點格擋與 1 層人工製品，推進 E-D-E。虛無。", true},
-        {"tdes_r_triple","三重連斬","3DES","attack","rare","tdes_r_triple",2, 5,3,0, 0,0,2,0, false,false,"tdes_e",
-         "造成 5 點傷害 3 次，給予 2 層易傷。"},
+        {"tdes_r_3key","鋼鐵要塞","3DES","skill","rare","tdes_r_3key",2, 0,0,18, 1,0,0,0, false,false,"tdes_fortress_art",
+         "獲得 18 點格擋與 1 層人工製品，抽 1 張牌。推進 E-D-E。虛無。", true},
+        {"tdes_r_triple","三重連斬","3DES","attack","rare","tdes_r_triple",2, 6,3,0, 0,0,2,0, false,false,"tdes_e",
+         "造成 6 點傷害 3 次，給予 2 層易傷。推進 E-D-E。"},
         {"tdes_r_eternal","不滅核心","3DES","power","rare","tdes_r_eternal",2, 0,0,0, 0,0,0,0, false,false,"power_tdes_eternal",
-         "每回合額外 +1 能量，且 E-D-E 循環改為回 4 生命與 7 格擋。"},
+         "每回合額外 +1 能量，且每次完成 E-D-E 循環額外獲 4 格擋並對全體造成 5 傷害。"},
         {"tdes_r_ash_burst","灰燼審判","3DES","attack","rare","tdes_r_ash_burst",1, 6,1,0, 0,0,0,0, false,false,"scale_exhaust",
-         "造成 6 點傷害，本場消耗牌堆每有 1 張牌額外 +4 傷害。"},
+         "造成 6 點傷害，本場消耗牌堆每有 1 張牌額外 +4 傷害。推進 E-D-E。"},
         {"tdes_r_soul_pyre","焚魂烈焰","3DES","attack","rare","tdes_r_soul_pyre",2, 7,0,0, 0,0,0,0, false,true,"tdes_soul_pyre",
-         "消耗手牌中所有其他牌，每消耗 1 張造成 7 點傷害並獲 5 格擋。消耗。"},
-        {"tdes_r_void_bastion","虛界聖殿","3DES","skill","rare","tdes_r_void_bastion",2, 0,0,14, 0,0,0,0, false,true,"tdes_void_bastion",
-         "獲得 14 點格擋，回復 6 點生命。虛無。消耗。", true},
+         "消耗手牌中所有其他牌，每消耗 1 張造成 7 點傷害並獲 5 格擋，下回合多抽 2 張牌。消耗。"},
+        {"tdes_r_void_bastion","虛界聖殿","3DES","skill","rare","tdes_r_void_bastion",2, 0,0,15, 2,0,0,0, false,true,"tdes_void_bastion",
+         "獲得 15 點格擋，回復 6 點生命，抽 2 張牌。推進 E-D-E。虛無。消耗。", true},
 
         // ==================== AES 矩陣師（4 初始 + 10 白 + 10 藍 + 6 金 = 30 張） ====================
         // 初始卡牌（保持不變）
@@ -400,7 +401,7 @@ std::vector<Relic> buildRelics() {
     return {
         // 初始遺物 (starter — 3 件)
         {"rel_ip","初始排列 (IP)","starter","🔥","每場戰鬥第 1 回合額外抽 1 張牌。",0},
-        {"rel_ede","E-D-E 裝甲","starter","🛡️","完成 E→D→E 循環時回 3 生命與 5 格擋；每當有牌進消耗堆（含虛無），獲 2 格擋並推進 1 步 E-D-E。",0},
+        {"rel_ede","E-D-E 裝甲","starter","🛡️","完成 E→D→E 循環時獲 5 格擋並抽 1 張牌（每戰前 3 次循環各回 2 生命）；每當有牌進消耗堆（含虛無），獲 2 格擋並推進 1 步 E-D-E。",0},
         {"rel_fips","Rijndael 核心","starter","💠","每戰首回合 +1 能量；AES 爆發額外 +3 格擋。",0},
 
         // 普通遺物 (common — 8 件)
@@ -733,13 +734,45 @@ button { touch-action: manipulation; }
   cursor: default; position: relative; transition: transform 0.14s, box-shadow 0.14s, border-color 0.14s;
   padding: 0;
 }
-.pot-slot.filled { border-style: solid; cursor: pointer; background: rgba(15, 23, 42, 0.88); }
+.pot-slot.filled { border-style: solid; cursor: grab; background: rgba(15, 23, 42, 0.88); touch-action: none; }
+.pot-slot.filled:active { cursor: grabbing; }
 .pot-slot.filled.pr-common { border-color: rgba(203, 213, 225, 0.65); }
 .pot-slot.filled.pr-uncommon { border-color: rgba(56, 189, 248, 0.82); box-shadow: 0 0 8px rgba(56,189,248,0.28); }
 .pot-slot.filled.pr-rare { border-color: rgba(250, 204, 21, 0.9); box-shadow: 0 0 10px rgba(250,204,21,0.38); }
 .pot-slot.filled:hover { transform: scale(1.14); z-index: 5; }
 .pot-slot.active-target { box-shadow: 0 0 0 2px #fde047, 0 0 14px rgba(250,204,21,0.75); }
+.pot-slot.dragging-source { opacity: 0.32; transform: scale(0.9); }
 .pot-slot svg { width: 22px; height: 22px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.85)); pointer-events: none; }
+.potion-drag-ghost {
+  position: fixed; pointer-events: none; z-index: 90;
+  transform: translate(-50%, -50%) scale(1.06);
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  transition: transform 0.1s ease;
+}
+.potion-drag-ghost .pdg-orb {
+  width: 54px; height: 54px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, rgba(30,41,59,0.96), rgba(9,13,22,0.96));
+  border: 2.5px solid #fde047;
+  box-shadow: 0 0 22px rgba(250,204,21,0.72), 0 10px 22px rgba(0,0,0,0.85);
+}
+.potion-drag-ghost .pdg-orb svg { width: 38px; height: 38px; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.9)); }
+.potion-drag-ghost .pdg-name {
+  padding: 2px 8px; border-radius: 999px;
+  background: rgba(15,23,42,0.92); border: 1px solid rgba(250,204,21,0.65);
+  color: #fef3c7; font-size: 0.74rem; font-weight: 800; white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.85);
+}
+.potion-drag-ghost.locked { transform: translate(-50%, -50%) scale(1.22) rotate(-10deg); }
+.potion-drag-ghost.locked .pdg-orb {
+  border-color: #f87171;
+  box-shadow: 0 0 28px rgba(239,68,68,0.88), 0 10px 24px rgba(0,0,0,0.9);
+}
+.potion-drag-ghost.ready { transform: translate(-50%, -50%) scale(1.18); }
+.potion-drag-ghost.ready .pdg-orb {
+  border-color: #4ade80;
+  box-shadow: 0 0 26px rgba(74,222,128,0.82), 0 10px 24px rgba(0,0,0,0.9);
+}
 
 /* 藥水操作彈出選單 */
 #potion-menu {
@@ -1301,55 +1334,55 @@ button { touch-action: manipulation; }
   white-space: nowrap;
 }
 .hero-fx-ring {
-  position: absolute; width: 118px; height: 118px; border-radius: 50%;
+  position: absolute; width: 124px; height: 124px; border-radius: 50%;
   border: 3px solid #c084fc;
   box-shadow: 0 0 22px rgba(192, 132, 252, 0.85), inset 0 0 16px rgba(168, 85, 247, 0.55);
-  animation: heroFxRing 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: heroFxRing 1.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 .hero-fx-overlay.tone-vuln .hero-fx-ring { border-color: #fb923c; box-shadow: 0 0 22px rgba(251,146,60,0.85), inset 0 0 16px rgba(234,88,12,0.55); }
 .hero-fx-overlay.tone-frail .hero-fx-ring { border-color: #38bdf8; box-shadow: 0 0 22px rgba(56,189,248,0.85), inset 0 0 16px rgba(14,165,233,0.55); }
 .hero-fx-overlay.tone-block .hero-fx-ring { border-color: #fbbf24; box-shadow: 0 0 24px rgba(251,191,36,0.9), inset 0 0 16px rgba(217,119,6,0.55); }
 @keyframes heroFxRing {
   0%   { opacity: 0.95; transform: scale(0.32); }
-  55%  { opacity: 0.82; transform: scale(1.12); }
-  100% { opacity: 0; transform: scale(1.42); }
+  52%  { opacity: 0.82; transform: scale(1.14); }
+  100% { opacity: 0; transform: scale(1.48); }
 }
 .hero-fx-plate {
   position: relative; z-index: 2;
   background: linear-gradient(180deg, #2b1844 0%, #150c24 100%);
-  border: 2px solid #d8b4fe; border-radius: 10px;
-  padding: 6px 15px; text-align: center;
-  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.96), 0 0 18px rgba(168, 85, 247, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.24);
-  animation: heroFxPlate 0.96s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  border: 2px solid #d8b4fe; border-radius: 12px;
+  padding: 9px 18px; text-align: center;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.96), 0 0 20px rgba(168, 85, 247, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  animation: heroFxPlate 1.88s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 .hero-fx-overlay.tone-vuln .hero-fx-plate {
   background: linear-gradient(180deg, #43180c 0%, #1f0a06 100%);
   border-color: #fb923c;
-  box-shadow: 0 8px 26px rgba(0,0,0,0.96), 0 0 18px rgba(249,115,22,0.68), inset 0 1px 0 rgba(255,255,255,0.22);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.96), 0 0 20px rgba(249,115,22,0.7), inset 0 1px 0 rgba(255,255,255,0.22);
 }
 .hero-fx-overlay.tone-frail .hero-fx-plate {
   background: linear-gradient(180deg, #0d2b40 0%, #071624 100%);
   border-color: #38bdf8;
-  box-shadow: 0 8px 26px rgba(0,0,0,0.96), 0 0 18px rgba(56,189,248,0.65), inset 0 1px 0 rgba(255,255,255,0.22);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.96), 0 0 20px rgba(56,189,248,0.68), inset 0 1px 0 rgba(255,255,255,0.22);
 }
 .hero-fx-overlay.tone-block .hero-fx-plate {
   background: linear-gradient(180deg, #3b2a0b 0%, #1b1305 100%);
   border-color: #fbbf24;
-  box-shadow: 0 8px 26px rgba(0,0,0,0.96), 0 0 20px rgba(251,191,36,0.72), inset 0 1px 0 rgba(255,255,255,0.28);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.96), 0 0 22px rgba(251,191,36,0.74), inset 0 1px 0 rgba(255,255,255,0.28);
 }
 @keyframes heroFxPlate {
-  0%   { opacity: 0; transform: scale(0.55) translateY(8px); }
-  14%  { opacity: 1; transform: scale(1.08) translateY(-2px); }
-  24%  { opacity: 1; transform: scale(1) translateY(0); }
-  78%  { opacity: 1; transform: scale(1) translateY(0); }
-  100% { opacity: 0; transform: scale(0.95) translateY(-14px); }
+  0%   { opacity: 0; transform: scale(0.58) translateY(10px); }
+  10%  { opacity: 1; transform: scale(1.06) translateY(-2px); }
+  17%  { opacity: 1; transform: scale(1) translateY(0); }
+  84%  { opacity: 1; transform: scale(1) translateY(0); }
+  100% { opacity: 0; transform: scale(0.96) translateY(-14px); }
 }
 .hero-fx-name {
-  font-size: 1.04rem; font-weight: 900; color: #ffffff; letter-spacing: 0.7px;
+  font-size: 1.12rem; font-weight: 900; color: #ffffff; letter-spacing: 0.8px;
   text-shadow: 0 2px 4px #000;
 }
 .hero-fx-sub {
-  font-size: 0.76rem; font-weight: 800; color: #e9d5ff; margin-top: 2px;
+  font-size: 0.86rem; font-weight: 800; color: #e9d5ff; margin-top: 4px;
   text-shadow: 0 1px 3px #000;
 }
 .hero-fx-overlay.tone-vuln .hero-fx-sub { color: #fdba74; }
@@ -4340,10 +4373,20 @@ let currentScreenId = 'scr-home';
 const sleep = ms => new Promise(res => setTimeout(res, ms));
 const deepClone = obj => JSON.parse(JSON.stringify(obj));
 
-function shuffle(arr) {
+function createSeededRng(seed) {
+  let a = (seed >>> 0) || 0x9e3779b9;
+  return function() {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function shuffle(arr, rngFn = Math.random) {
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(rngFn() * (i + 1));
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
@@ -4368,13 +4411,19 @@ function upgradeCardObj(c) {
     des_r_mirror:     { cost: -1 },
     des_r_overdrive:  { cost: -1 },
     des_r_blade_form: { cost: -1 },
-    tdes_ede:         { cost: -1 },
+    tdes_ede:         { dmg: 2, blk: 2 },
     tdes_u_pgp:       { cost: -1 },
     tdes_u_cbc:       { cost: -1 },
     tdes_u_void_armor:{ cost: -1 },
     tdes_u_dark_draw: { cost: -1 },
     tdes_u_fortify:   { cost: -1 },
     tdes_r_eternal:   { cost: -1 },
+    tdes_c_guard:     { blk: 3 },
+    tdes_c_burn_shield:{ blk: 3 },
+    tdes_c_cycle_step:{ blk: 3 },
+    tdes_u_mitm:      { blk: 3 },
+    tdes_u_sacrifice: { blk: 4 },
+    tdes_r_void_bastion:{ blk: 4, draw: 1 },
     aes_u_128:        { cost: -1 },
     aes_u_dual_34:    { cost: -1 },
     aes_u_cascade:    { cost: -1 },
@@ -5122,6 +5171,8 @@ let activeCompMode = 'cards';
 let activeCompTab = 'DES';
 let pendingPotionSlot = null;
 let openPotionMenuSlot = null;
+let activePotionDrag = null;
+let suppressPotionClickUntil = 0;
 
 function getSeenCardSet() {
   try {
@@ -5315,11 +5366,177 @@ function closePotionMenu() {
   if (menu) menu.classList.remove('show');
 }
 
-function cancelPotionTarget() {
+function drawPotionThrowArrow(x1, y1, x2, y2, locked) {
+  const svg = document.getElementById('drag-arrow-svg');
+  if (!svg) return;
+  const mx = (x1 + x2) / 2;
+  const my = Math.max(22, Math.min(y1, y2) + Math.abs(y2 - y1) * 0.14);
+  const col = locked ? '#ef4444' : '#fde047';
+  const ang = Math.atan2(y2 - my, x2 - mx);
+  const headLen = 22;
+  const ax1 = x2 - headLen * Math.cos(ang - 0.45);
+  const ay1 = y2 - headLen * Math.sin(ang - 0.45);
+  const ax2 = x2 - headLen * Math.cos(ang + 0.45);
+  const ay2 = y2 - headLen * Math.sin(ang + 0.45);
+  svg.innerHTML = `
+    <path d="M ${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}" fill="none" stroke="${col}"
+          stroke-width="${locked ? 7 : 5}" stroke-dasharray="12 9" stroke-linecap="round"
+          style="filter:drop-shadow(0 0 8px ${col});"/>
+    <polygon points="${x2},${y2} ${ax1},${ay1} ${ax2},${ay2}" fill="${col}"
+             style="filter:drop-shadow(0 0 8px ${col});"/>
+  `;
+}
+
+function cancelPotionDragOnRightClick(ev) {
+  if (activePotionDrag) {
+    ev.preventDefault();
+    cancelPotionDrag();
+  }
+}
+
+function cancelPotionDrag() {
+  if (!activePotionDrag) return;
+  if (activePotionDrag.btnEl) activePotionDrag.btnEl.classList.remove('dragging-source');
+  if (activePotionDrag.started) {
+    const gw = document.getElementById('drag-ghost-wrap');
+    if (gw) gw.innerHTML = '';
+    const svg = document.getElementById('drag-arrow-svg');
+    if (svg) svg.innerHTML = '';
+    const dz = document.getElementById('drag-drop-zone');
+    if (dz) dz.classList.remove('show', 'hot');
+    const banner = document.getElementById('potion-target-banner');
+    if (banner && pendingPotionSlot === null) banner.classList.remove('show');
+    document.querySelectorAll('.enemy-unit').forEach(el => {
+      el.classList.remove('drop-hover');
+      if (pendingPotionSlot === null) el.classList.remove('potion-targetable');
+    });
+  }
+  window.removeEventListener('pointermove', updatePotionDrag);
+  window.removeEventListener('pointerup', finishPotionDrag);
+  window.removeEventListener('pointercancel', cancelPotionDrag);
+  window.removeEventListener('contextmenu', cancelPotionDragOnRightClick);
+  activePotionDrag = null;
+}
+
+function beginPotionPointerDown(ev, slotIdx, btnEl) {
+  if (ev.button !== 0 || isBusy || activeDrag || !G || !Array.isArray(G.potions) || !G.potions[slotIdx]) return;
+  const p = GAME_DATA.potions[G.potions[slotIdx]];
+  if (!p || p.target === 'passive') return;
+  const inCombat = (currentScreenId === 'scr-combat' && !!G.combat);
+  if (!inCombat && !p.outOfCombat) return;
+
+  const r = btnEl.getBoundingClientRect();
+  activePotionDrag = {
+    slotIdx, p, btnEl, inCombat,
+    startX: ev.clientX, startY: ev.clientY,
+    curX: ev.clientX, curY: ev.clientY,
+    originX: r.left + r.width / 2,
+    originY: r.top + r.height / 2,
+    started: false, ghost: null,
+    hoveredEnemyIdx: -1, inUseZone: false
+  };
+  window.addEventListener('pointermove', updatePotionDrag);
+  window.addEventListener('pointerup', finishPotionDrag);
+  window.addEventListener('pointercancel', cancelPotionDrag);
+  window.addEventListener('contextmenu', cancelPotionDragOnRightClick);
+}
+
+function updatePotionDrag(e) {
+  if (!activePotionDrag) return;
+  activePotionDrag.curX = e.clientX;
+  activePotionDrag.curY = e.clientY;
+  const { p, btnEl, inCombat, originX, originY } = activePotionDrag;
+
+  if (!activePotionDrag.started) {
+    if (Math.hypot(e.clientX - activePotionDrag.startX, e.clientY - activePotionDrag.startY) < 8) return;
+    activePotionDrag.started = true;
+    closePotionMenu();
+    hideInfoPopup();
+    cancelPotionTarget(true);
+    if (btnEl) btnEl.classList.add('dragging-source');
+
+    const ghost = document.createElement('div');
+    ghost.className = 'potion-drag-ghost';
+    ghost.innerHTML = `<div class="pdg-orb">${getPotionSVG(p)}</div><div class="pdg-name">${p.name}</div>`;
+    const gw = document.getElementById('drag-ghost-wrap');
+    if (gw) { gw.innerHTML = ''; gw.appendChild(ghost); }
+    activePotionDrag.ghost = ghost;
+
+    const banner = document.getElementById('potion-target-banner');
+    if (p.target === 'enemy' && inCombat) {
+      G.combat.enemies.forEach(en => {
+        if (en.hp > 0) {
+          const u = document.getElementById('enemy-' + en.uid);
+          if (u) u.classList.add('potion-targetable');
+        }
+      });
+      if (banner) {
+        banner.textContent = `🎯 拖曳至目標敵人放開以投擲【${p.name}】（移開或右鍵取消）`;
+        banner.classList.add('show');
+      }
+    } else {
+      if (banner) {
+        banner.textContent = `🧪 拖曳至下方區域放開以使用【${p.name}】（移回頂部或右鍵取消）`;
+        banner.classList.add('show');
+      }
+      if (inCombat) {
+        const dz = document.getElementById('drag-drop-zone');
+        if (dz) dz.classList.add('show');
+      }
+    }
+  }
+
+  const touchLift = (e.pointerType === 'touch') ? 26 : 0;
+  const gx = e.clientX;
+  const gy = e.clientY - touchLift;
+  if (activePotionDrag.ghost) {
+    activePotionDrag.ghost.style.left = gx + 'px';
+    activePotionDrag.ghost.style.top = gy + 'px';
+  }
+
+  if (p.target === 'enemy' && inCombat) {
+    const hitIdx = findEnemyAtPoint(e.clientX, e.clientY);
+    activePotionDrag.hoveredEnemyIdx = hitIdx;
+    document.querySelectorAll('.enemy-unit').forEach(el => el.classList.remove('drop-hover'));
+    if (hitIdx >= 0) {
+      const en = G.combat.enemies[hitIdx];
+      const el = en ? document.getElementById('enemy-' + en.uid) : null;
+      if (el) el.classList.add('drop-hover');
+    }
+    if (activePotionDrag.ghost) activePotionDrag.ghost.classList.toggle('locked', hitIdx >= 0);
+    drawPotionThrowArrow(originX, originY, e.clientX, e.clientY, hitIdx >= 0);
+  } else {
+    const topEl = document.getElementById('sts-topbar');
+    const topH = topEl ? topEl.getBoundingClientRect().bottom : 46;
+    const inZone = (e.clientY > topH + 30);
+    activePotionDrag.inUseZone = inZone;
+    const dz = document.getElementById('drag-drop-zone');
+    if (dz) dz.classList.toggle('hot', inZone);
+    if (activePotionDrag.ghost) activePotionDrag.ghost.classList.toggle('ready', inZone);
+  }
+}
+
+function finishPotionDrag(e) {
+  if (!activePotionDrag) return;
+  const { started, slotIdx, p, inCombat, hoveredEnemyIdx, inUseZone } = activePotionDrag;
+  cancelPotionDrag();
+  if (!started) return;
+  suppressPotionClickUntil = Date.now() + 260;
+
+  if (p.target === 'enemy' && inCombat) {
+    const finalIdx = (hoveredEnemyIdx >= 0) ? hoveredEnemyIdx : findEnemyAtPoint(e.clientX, e.clientY);
+    if (finalIdx >= 0) executePotionEffect(slotIdx, finalIdx);
+  } else if (inUseZone) {
+    executePotionEffect(slotIdx, -1);
+  }
+}
+
+function cancelPotionTarget(keepDrag = false) {
+  if (!keepDrag) cancelPotionDrag();
   pendingPotionSlot = null;
   const banner = document.getElementById('potion-target-banner');
   if (banner) banner.classList.remove('show');
-  document.querySelectorAll('.enemy-unit').forEach(el => el.classList.remove('potion-targetable'));
+  document.querySelectorAll('.enemy-unit').forEach(el => el.classList.remove('potion-targetable', 'drop-hover'));
   document.querySelectorAll('.pot-slot').forEach(el => el.classList.remove('active-target'));
 }
 
@@ -5340,18 +5557,21 @@ function renderPotionBelt() {
     btn.innerHTML = p ? getPotionSVG(p) : getPotionSlotEmptySVG();
     if (p) {
       btn.title = `${p.name}（${POTION_RAR_ZH[p.rarity]}）：${p.desc}`;
+      btn.addEventListener('pointerdown', ev => beginPotionPointerDown(ev, i, btn));
       btn.onclick = (ev) => {
         ev.stopPropagation();
+        if (Date.now() < suppressPotionClickUntil) return;
         if (openPotionMenuSlot === i) { closePotionMenu(); return; }
         openPotionMenu(i, btn);
       };
       btn.onmouseenter = () => {
-        if (activeDrag || openPotionMenuSlot !== null) return;
+        if (activeDrag || activePotionDrag || openPotionMenuSlot !== null) return;
         const pop = document.getElementById('sts-info-popup');
+        const dragHint = p.target === 'passive' ? '' : (p.target === 'enemy' ? '<div style="margin-top:4px;font-size:0.74rem;color:#fde047;">🎯 可直接拖曳至敵人投擲，或點擊開啟選單</div>' : '<div style="margin-top:4px;font-size:0.74rem;color:#7dd3fc;">🧪 可直接向下拖曳使用，或點擊開啟選單</div>');
         pop.innerHTML = `
           <div class="sts-tip-card">
             <div class="sts-tip-title"><span>${p.name}</span><span class="pot-rar-tag pt-${p.rarity}">${POTION_RAR_ZH[p.rarity]}</span></div>
-            <div class="sts-tip-body">${p.desc}</div>
+            <div class="sts-tip-body">${p.desc}${dragHint}</div>
           </div>`;
         positionInfoPopup(btn.getBoundingClientRect());
       };
@@ -5539,6 +5759,10 @@ async function executePotionEffect(slotIdx, targetEnemyIdx = -1) {
   }
 
   renderCombat();
+  if (C.pendingExhaustDraw > 0) {
+    drawCount += C.pendingExhaustDraw;
+    C.pendingExhaustDraw = 0;
+  }
   if (drawCount > 0) {
     await drawCardsAnimated(drawCount, token);
     if (token !== actionToken) return;
@@ -5546,7 +5770,7 @@ async function executePotionEffect(slotIdx, targetEnemyIdx = -1) {
       const cands = C.hand.filter(c => c.type !== 'status' && c.type !== 'curse' && c.cost > 0);
       const pool = cands.length > 0 ? cands : C.hand.filter(c => c.type !== 'status' && c.type !== 'curse');
       if (pool.length > 0) {
-        const pick = pool[Math.floor(Math.random() * pool.length)];
+        const pick = pool[Math.floor((C.combatRng ? C.combatRng() : Math.random()) * pool.length)];
         pick.cost = 0;
         popUnitText(hEl, `🧪 ${pick.name} 0費!`, '#a5b4fc');
         renderCombat();
@@ -6650,7 +6874,8 @@ function createEncounterRoomData(kind, bossPhase = 1) {
     G.normalFightCount++;
   }
 
-  return { kind, enemies, consumedLament: (G.lamentCharges > 0), bossPhase: (kind === 'boss' ? bossPhase : 0) };
+  const combatSeed = (Math.floor(Math.random() * 0xFFFFFFFF) >>> 0) || 1;
+  return { kind, enemies, consumedLament: (G.lamentCharges > 0), bossPhase: (kind === 'boss' ? bossPhase : 0), combatSeed };
 }
 
 // ==================== 5. 敵人獨立意圖（攻 / 防 / 強化 / 負面完全分開） ====================
@@ -6867,17 +7092,24 @@ async function startCombatFromSnapshot(roomData) {
   }
 
   const isFinalAes = (G.hero.id === 'AES' && roomData.kind === 'boss');
-  const stage3 = G.hero.id === '3DES' ? (G.floor <= 4 ? 0 : G.floor <= 8 ? 1 : 2) : 0;
+  const stage3 = 0;
 
   let startEnergy = G.hero.energy;
   if (G.relics.includes('rel_fips')) startEnergy += 1;
   if (G.relics.includes('rel_iv')) startEnergy += 1;
 
-  const initDrawPile = shuffle(G.deck.map(c => Object.assign({}, c)));
+  // 固定種子洗牌（SL 機制重開同一場戰鬥時，牌堆順序與重洗順序維持完全一致）
+  const combatSeed = (typeof roomData.combatSeed === 'number' && roomData.combatSeed !== 0)
+    ? (roomData.combatSeed >>> 0)
+    : (((G.floor || 1) * 2654435761 + (G.battlesWon || 0) * 1597334677 + G.deck.length * 97 + 1) >>> 0);
+  const shuffleRng = createSeededRng(combatSeed);
+  const combatRng = createSeededRng((combatSeed ^ 0x85EBCA6B) >>> 0);
+
+  const initDrawPile = shuffle(G.deck.map(c => Object.assign({}, c)), shuffleRng);
   // 進階等級 1：每場戰鬥開始時，於抽牌堆塞入 1 張「進階之災」（詛咒｜永恆、虛無）
   if ((G.ascension || 0) >= 1) {
     const bane = cloneCard('cur_ascenders_bane');
-    const insIdx = Math.floor(Math.random() * (initDrawPile.length + 1));
+    const insIdx = Math.floor(shuffleRng() * (initDrawPile.length + 1));
     initDrawPile.splice(insIdx, 0, bane);
   }
 
@@ -6887,6 +7119,7 @@ async function startCombatFromSnapshot(roomData) {
   G.combat = {
     kind: roomData.kind,
     bossPhase: roomData.bossPhase || (roomData.kind === 'boss' ? 1 : 0),
+    combatSeed, shuffleRng, combatRng,
     enemies,
     turnNum: 1,
     energy: startEnergy,
@@ -6900,10 +7133,10 @@ async function startCombatFromSnapshot(roomData) {
     artifact: startArtifact, intangible: 0, panaceaUsed: false,
     firstAtkDone: false, firstSkillDone: false, phoenixUsed: false,
     desStance: 'L',
-    tdesStage: stage3, tdesProg: 0,
+    tdesStage: stage3, tdesProg: 0, tdesHealed: 0,
     aesSteps: [false, false, false, false], isFinalAes,
     powerBlk: 0, powerRetain: false, powerAes: 0,
-    powerDesMirror: false, powerTdesEternal: false, powerTdesVoid: 0,
+    powerDesMirror: false, powerTdesEternal: 0, powerTdesVoid: 0,
     powerDesFlow: 0, powerDesBlade: 0, powerTdesDraw: 0,
     powerAesMana: 0, powerAesArch: 0,
     pendingExhaustDraw: 0, nextTurnExtraDraw: 0, inTurnEnd: false
@@ -6943,7 +7176,7 @@ async function startCombatFromSnapshot(roomData) {
   if (G.relics.includes('rel_keyring') && G.combat.hand.length > 0) {
     const costCards = G.combat.hand.filter(c => c.cost > 0 && c.type !== 'status' && c.type !== 'curse');
     if (costCards.length > 0) {
-      const pick = costCards[Math.floor(Math.random() * costCards.length)];
+      const pick = costCards[Math.floor((G.combat.combatRng ? G.combat.combatRng() : Math.random()) * costCards.length)];
       pick.cost = 0;
       popUnitText(document.getElementById('hero-unit'), `🗝️ ${pick.name} 0費!`, '#2dd4bf');
       renderCombat();
@@ -6962,7 +7195,7 @@ async function drawCardsAnimated(n, token) {
     if (C.hand.length >= 9) break;
     if (C.drawPile.length === 0) {
       if (C.discardPile.length === 0) break;
-      C.drawPile = shuffle(C.discardPile);
+      C.drawPile = shuffle(C.discardPile, C.shuffleRng || Math.random);
       C.discardPile = [];
       if (G.relics.includes('rel_abacus')) {
         C.block += 6;
@@ -7162,7 +7395,7 @@ async function injectStatusCard(cardId, dest, sourceEl, token) {
     wrap.style.top = midY + 'px';
     wrap.classList.add('show');
   });
-  await sleep(740);
+  await sleep(1080);
   if (token !== actionToken || !G || !G.combat) { wrap.remove(); return; }
 
   // 階段 2：縮小並飛向抽牌堆 / 棄牌堆 / 手牌區
@@ -7178,12 +7411,12 @@ async function injectStatusCard(cardId, dest, sourceEl, token) {
   wrap.style.left = endX + 'px';
   wrap.style.top = endY + 'px';
 
-  await sleep(410);
+  await sleep(450);
   wrap.remove();
   if (token !== actionToken || !G || !G.combat) return;
 
   if (dest === 'draw') {
-    const idx = Math.floor(Math.random() * (C.drawPile.length + 1));
+    const idx = Math.floor((C.shuffleRng ? C.shuffleRng() : Math.random()) * (C.drawPile.length + 1));
     C.drawPile.splice(idx, 0, cardObj);
   } else if (dest === 'hand' && C.hand.length < 9) {
     C.hand.push(cardObj);
@@ -7236,7 +7469,7 @@ function showHeroEffectAnim(skillName, subText, tone = 'debuff') {
     </div>
   `;
   host.appendChild(wrap);
-  setTimeout(() => wrap.remove(), 980);
+  setTimeout(() => wrap.remove(), 1920);
 }
 
 // ==================== 7. 拖曳出牌系統 (Drag-to-Play + 曲線箭頭) ====================
@@ -7594,8 +7827,9 @@ function showHeroHoverInfo(heroEl, allowDuringDrag = false) {
     mechDesc = `生命 <span class="hl-b">${G.hp}/${G.maxHp}</span>${C.block > 0 ? ` ｜ 格擋 <span class="hl-b">${C.block}</span>` : ''}<br>目前姿態：<span class="hl-y">${cur}</span><br>攻擊牌自動切 R 態、技能牌自動切 L 態。`;
   } else if (G.hero.id === '3DES') {
     mechIcon = '🛡️';
-    const stageLbl = ['E 態（攻+2）', 'D 態（盾+2）', 'E 態（攻+2）'][C.tdesStage] || 'E 態';
-    mechDesc = `生命 <span class="hl-b">${G.hp}/${G.maxHp}</span>${C.block > 0 ? ` ｜ 格擋 <span class="hl-b">${C.block}</span>` : ''}<br>目前階段：<span class="hl-y">${stageLbl}</span>（推進 ${C.tdesProg}/2）<br>推進 E→D→E 並駕馭虛無／消耗連動。`;
+    const stageLbl = ['E① 態（攻+2）', 'D 態（盾+2）', 'E② 態（攻+2）'][C.tdesStage] || 'E① 態';
+    const healRem = Math.max(0, 6 - (C.tdesHealed || 0));
+    mechDesc = `生命 <span class="hl-b">${G.hp}/${G.maxHp}</span>${C.block > 0 ? ` ｜ 格擋 <span class="hl-b">${C.block}</span>` : ''}<br>目前階段：<span class="hl-y">${stageLbl}</span>（單步推進）<br>完成 E→D→E 獲盾＋抽牌（本戰尚可循環回血 <span class="hl-b">${healRem}</span>）。`;
   } else {
     mechIcon = '💠';
     const lit = C.aesSteps.filter(Boolean).length;
@@ -7612,11 +7846,11 @@ function showHeroHoverInfo(heroEl, allowDuringDrag = false) {
   if (C.intangible > 0) cards.push({ title: '無實體', icon: '👻', body: `當前回合受到的所有傷害均降為 <span class="hl-b">1</span>（剩餘 <span class="hl-b">${C.intangible}</span> 回合，回合結束減少 1 層）。` });
   if (C.artifact > 0) cards.push({ title: '人工製品', icon: '⚙️', body: `可抵禦接下來 <span class="hl-b">${C.artifact}</span> 次負面狀態（虛弱／易傷／脆弱）。` });
   if (C.powerBlk > 0) cards.push({ title: '護身結界', icon: '🛡️', body: `每回合開始自動獲得 <span class="hl-b">${C.powerBlk}</span> 點格擋。` });
-  if (C.powerRetain) cards.push({ title: '堅壁保留', icon: '🔒', body: `回合結束時最多保留 <span class="hl-b">10</span> 點格擋。` });
+  if (C.powerRetain) cards.push({ title: '堅壁保留', icon: '🔒', body: `回合結束時最多保留 <span class="hl-b">12</span> 點格擋。` });
   if (C.powerDesBlade > 0) cards.push({ title: '劍聖架勢', icon: '⚔️', body: `所有攻擊牌基礎傷害 <span class="hl-b">+${C.powerDesBlade}</span>。` });
   if (C.powerDesFlow > 0) cards.push({ title: '流轉架勢', icon: '⚡', body: `每次切換姿態，下張攻擊傷害 <span class="hl-b">+${C.powerDesFlow}</span>。` });
   if (C.powerDesMirror) cards.push({ title: '雙態過載', icon: '🔥', body: `每次切換姿態獲 <span class="hl-b">2</span> 盾並隨機打 <span class="hl-b">2</span> 傷。` });
-  if (C.powerTdesEternal) cards.push({ title: '不滅核心', icon: '💜', body: `每回合能量 <span class="hl-b">+1</span>，E-D-E 回復強化。` });
+  if (C.powerTdesEternal > 0) cards.push({ title: '不滅核心', icon: '💜', body: `每回合能量 <span class="hl-b">+${C.powerTdesEternal}</span>，E-D-E 循環額外 <span class="hl-b">+${C.powerTdesEternal * 4}</span> 盾並對全體造成 <span class="hl-b">${C.powerTdesEternal * 5}</span> 傷。` });
   if (C.powerTdesVoid > 0) cards.push({ title: '虛無共鳴', icon: '✨', body: `消耗牌時獲 <span class="hl-b">${C.powerTdesVoid}</span> 盾並打 <span class="hl-b">${C.powerTdesVoid}</span> 傷。` });
   if (C.powerTdesDraw > 0) cards.push({ title: '灰燼汲取', icon: '🃏', body: `消耗牌時額外抽 <span class="hl-b">${C.powerTdesDraw}</span> 張牌。` });
   if (C.powerAes > 0) cards.push({ title: '矩陣增幅', icon: '💠', body: `AES 爆發傷害額外 <span class="hl-b">+${C.powerAes}</span>。` });
@@ -7800,17 +8034,41 @@ function setDesStance(nextStance) {
 }
 
 function advance3Des() {
-  const C = G.combat;
-  C.tdesProg++;
-  if (C.tdesProg >= 2) {
-    C.tdesProg = 0;
-    C.tdesStage = (C.tdesStage + 1) % 3;
-    if (C.tdesStage === 0 && G.relics.includes('rel_ede')) {
-      const hGain = C.powerTdesEternal ? 4 : 3;
-      const bGain = C.powerTdesEternal ? 7 : 5;
-      G.hp = Math.min(G.maxHp, G.hp + hGain);
+  const C = G && G.combat;
+  if (!C || G.hero.id !== '3DES') return;
+  C.tdesStage = (C.tdesStage + 1) % 3;
+  if (C.tdesStage === 0) {
+    const heroEl = document.getElementById('hero-unit');
+    const parts = [];
+    const et = C.powerTdesEternal || 0;
+    if (G.relics.includes('rel_ede')) {
+      const bGain = 5 + et * 4;
       C.block += bGain;
-      popUnitText(document.getElementById('hero-unit'), `+${hGain}HP +${bGain}盾`, '#c084fc');
+      parts.push(`+${bGain}盾`);
+      if ((C.tdesHealed || 0) < 6) {
+        const hGain = Math.min(2, 6 - (C.tdesHealed || 0));
+        C.tdesHealed = (C.tdesHealed || 0) + hGain;
+        G.hp = Math.min(G.maxHp, G.hp + hGain);
+        parts.push(`+${hGain}HP`);
+      }
+      if (C.inTurnEnd) {
+        C.nextTurnExtraDraw += 1;
+        parts.push('下回+1牌');
+      } else {
+        C.pendingExhaustDraw += 1;
+        parts.push('+1牌');
+      }
+    } else if (et > 0) {
+      C.block += et * 4;
+      parts.push(`+${et * 4}盾`);
+    }
+    if (et > 0) {
+      C.enemies.forEach(e => { if (e.hp > 0) hitEnemy(e, et * 5, true); });
+      parts.push(`全體${et * 5}傷`);
+    }
+    if (parts.length > 0) {
+      popUnitText(heroEl, `🛡️ E-D-E ${parts.join(' ')}`, '#c084fc');
+      pulseAura(heroEl, 'aura-pulse-purple');
     }
   }
 }
@@ -7855,6 +8113,13 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
   if (card.type === 'status') {
     exhaustCard(card, true, dropX, dropY);
     renderCombat();
+    if (C.pendingExhaustDraw > 0) {
+      const stDraw = C.pendingExhaustDraw;
+      C.pendingExhaustDraw = 0;
+      await drawCardsAnimated(stDraw, token);
+      if (token !== actionToken) return;
+      renderCombat();
+    }
     if (C.enemies.every(e => e.hp <= 0)) {
       await sleep(320);
       if (token !== actionToken) return;
@@ -7965,34 +8230,28 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
     }
     case 'power_blk_4': C.powerBlk += 3; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-gold'); break;
     case 'power_des_mirror': C.powerDesMirror = true; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-gold'); break;
-    case 'tdes_e': advance3Des(); break;
-    case 'tdes_d':
-      if (C.tdesStage === 1) {
-        const si = C.hand.findIndex(x => x.type === 'status');
-        if (si >= 0) exhaustCard(C.hand.splice(si, 1)[0], true, window.innerWidth * 0.5, window.innerHeight * 0.66, 0);
-      }
-      advance3Des();
+    case 'tdes_e': break;
+    case 'tdes_d': break;
+    case 'tdes_d_draw':
+      if (C.tdesStage === 1) extraDrawAfter += 1;
       break;
     case 'tdes_d_cleanse': {
       const removedSt = C.hand.filter(x => x.type === 'status');
       C.hand = C.hand.filter(x => x.type !== 'status');
       removedSt.forEach((st, i) => exhaustCard(st, true, window.innerWidth * 0.5 + (i - (removedSt.length - 1) / 2) * 110, window.innerHeight * 0.66, i * 85));
-      advance3Des();
       break;
     }
-    case 'tdes_cycle': C.tdesProg = 1; advance3Des(); break;
     case 'tdes_burn_shield': {
       if (C.hand.length > 0) {
-        const rIdx = Math.floor(Math.random() * C.hand.length);
+        const rIdx = Math.floor((C.combatRng ? C.combatRng() : Math.random()) * C.hand.length);
         exhaustCard(C.hand.splice(rIdx, 1)[0], true, window.innerWidth * 0.5, window.innerHeight * 0.66, 0);
       }
-      advance3Des();
       break;
     }
     case 'tdes_ember': if (C.exhaustPile.length > 0) extraDrawAfter += 1; break;
     case 'power_tdes_draw': C.powerTdesDraw += 1; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-purple'); break;
     case 'tdes_fortify': {
-      const addB = Math.max(5, Math.floor(C.block * 0.5));
+      const addB = Math.max(6, Math.floor(C.block * 0.5));
       C.block += addB;
       popUnitText(document.getElementById('hero-unit'), `+${addB}盾`, '#38bdf8');
       break;
@@ -8000,15 +8259,18 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
     case 'tdes_soul_pyre': {
       const burned = C.hand.splice(0, C.hand.length);
       burned.forEach((bc, i) => exhaustCard(bc, true, window.innerWidth * 0.5 + (i - (burned.length - 1) / 2) * 95, window.innerHeight * 0.66, i * 75));
+      C.nextTurnExtraDraw += 2;
       if (burned.length > 0) {
         C.block += burned.length * 5;
-        popUnitText(document.getElementById('hero-unit'), `🔥 焚魂 ×${burned.length}`, '#e879f9');
+        popUnitText(document.getElementById('hero-unit'), `🔥 焚魂 ×${burned.length} 下回+2牌`, '#e879f9');
         const tgt = target || C.enemies.find(e => e.hp > 0);
         if (tgt && tgt.hp > 0) {
           const heroEl = document.getElementById('hero-unit');
           heroEl.classList.remove('lunge'); void heroEl.offsetWidth; heroEl.classList.add('lunge');
           hitEnemy(tgt, calcDmg(card.damage * burned.length, tgt));
         }
+      } else {
+        popUnitText(document.getElementById('hero-unit'), '🔥 下回+2牌', '#e879f9');
       }
       break;
     }
@@ -8018,12 +8280,11 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
       break;
     case 'tdes_fortress_art':
       C.artifact += 1;
-      advance3Des();
       popUnitText(document.getElementById('hero-unit'), '⚙️ 人工製品 +1!', '#fde047');
       break;
     case 'power_retain': C.powerRetain = true; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-gold'); break;
     case 'power_tdes_eternal':
-      C.powerTdesEternal = true;
+      C.powerTdesEternal = (C.powerTdesEternal || 0) + 1;
       C.maxEnergy += 1;
       pulseAura(document.getElementById('hero-unit'), 'aura-pulse-purple');
       break;
@@ -8068,6 +8329,13 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
   if (G.hero.id === 'DES' && !stanceHandled) {
     if (card.type === 'attack') setDesStance('R');
     else if (card.type === 'skill') setDesStance('L');
+  }
+  // 3DES 統一推進規則：凡含「推進 E-D-E」字樣（或專屬 E-D-E 推進特效）的牌，打出時必定立即推進 1 階段
+  if (G.hero.id === '3DES' && (
+    (card.desc && /推進\s*E-D-E/.test(card.desc)) ||
+    ['tdes_e', 'tdes_d', 'tdes_d_draw', 'tdes_d_cleanse', 'tdes_burn_shield', 'tdes_fortress_art'].includes(card.special)
+  )) {
+    advance3Des();
   }
 
   if (card.type !== 'power') {
@@ -8296,7 +8564,7 @@ async function endPlayerTurn() {
       const popMsg = it.buffIntangible ? '👻 無實體!' : (it.crack ? `破解+${it.crack}%` : `力量+${it.buffStr}`);
       popUnitText(eEl, popMsg, it.buffIntangible ? '#e2e8f0' : '#fbbf24');
       renderCombat();
-      await sleep(360);
+      await sleep(520);
     } else if (it.cat === 'debuff') {
       const skillName = it.skillName || '負面干擾';
       const statusCardName = it.status && GAME_DATA.cards[it.status] ? GAME_DATA.cards[it.status].name : '';
@@ -8340,12 +8608,12 @@ async function endPlayerTurn() {
       }
       renderCombat();
       if (it.status) {
-        await sleep(660);
+        await sleep(1250);
         if (token !== actionToken) return;
         await injectStatusCard(it.status, it.statusDest || 'discard', eEl, token);
         if (token !== actionToken) return;
       } else {
-        await sleep(820);
+        await sleep(1550);
       }
     }
 
@@ -8379,7 +8647,7 @@ async function endPlayerTurn() {
     extraDraw += 1;
     popUnitText(document.getElementById('hero-unit'), '📘 +4盾 +1牌', '#38bdf8');
   }
-  C.block = (C.powerRetain ? Math.min(10, C.block) : 0) + C.powerBlk + (C.powerAesArch * 3) + tomeBlk;
+  C.block = (C.powerRetain ? Math.min(12, C.block) : 0) + C.powerBlk + (C.powerAesArch * 3) + tomeBlk;
   if (C.powerDesBlade > 0) setDesStance('L');
   renderCombat();
   if (C.enemies.every(e => e.hp <= 0)) { isBusy = false; winCombat(); return; }
@@ -8520,12 +8788,12 @@ function renderCombat() {
   if (C.bonusStr > 0) hb.appendChild(createStatusBadge('mb-mech', 'str', `+${C.bonusStr}`, '連擊力量', '⚙️', `本場戰鬥所有攻擊傷害額外 <span class="hl-b">+${C.bonusStr}</span>。`));
   if (C.artifact > 0) hb.appendChild(createStatusBadge('mb-mech', 'artifact', `${C.artifact}`, '人工製品', '⚙️', `可抵禦接下來 <span class="hl-b">${C.artifact}</span> 次敵人施加的負面狀態（虛弱／易傷／脆弱）。`));
   if (C.powerBlk > 0) hb.appendChild(createStatusBadge('mb-blk', 'power_blk', `${C.powerBlk}`, '護身結界', '🛡️', `每回合開始自動獲得 <span class="hl-b">${C.powerBlk}</span> 點格擋。`));
-  if (C.powerRetain) hb.appendChild(createStatusBadge('mb-mech', 'power_retain', '', '堅壁保留', '🔒', `回合結束時最多保留 <span class="hl-b">10</span> 點格擋至下回合。`));
+  if (C.powerRetain) hb.appendChild(createStatusBadge('mb-mech', 'power_retain', '', '堅壁保留', '🔒', `回合結束時最多保留 <span class="hl-b">12</span> 點格擋至下回合。`));
   if (C.powerAes > 0) hb.appendChild(createStatusBadge('mb-mech', 'power_aes', `+${C.powerAes}`, '矩陣增幅', '💠', `每次 AES Round 爆發額外造成 <span class="hl-b">+${C.powerAes}</span> 全體傷害。`));
   if (C.powerDesMirror) hb.appendChild(createStatusBadge('mb-mech', 'power_mirror', '', '雙態過載', '🔥', `每次切換 L/R 姿態獲 <span class="hl-b">2</span> 格擋並對隨機敵人造成 <span class="hl-b">2</span> 傷害。`));
   if (C.powerDesFlow > 0) hb.appendChild(createStatusBadge('mb-mech', 'power_flow', `+${C.powerDesFlow}`, '流轉架勢', '⚡', `每次切換 L/R 姿態時，下張攻擊傷害額外 <span class="hl-b">+${C.powerDesFlow}</span>。`));
   if (C.powerDesBlade > 0) hb.appendChild(createStatusBadge('mb-mech', 'power_blade', `+${C.powerDesBlade}`, '劍聖架勢', '⚔️', `所有攻擊牌基礎傷害 <span class="hl-b">+${C.powerDesBlade}</span>，每回合開始切換至 L 態。`));
-  if (C.powerTdesEternal) hb.appendChild(createStatusBadge('mb-mech', 'power_eternal', '', '不滅核心', '💜', `每回合能量 <span class="hl-b">+1</span>，E-D-E 循環回復強化為 <span class="hl-b">4</span> 生命與 <span class="hl-b">7</span> 格擋。`));
+  if (C.powerTdesEternal > 0) hb.appendChild(createStatusBadge('mb-mech', 'power_eternal', C.powerTdesEternal > 1 ? `${C.powerTdesEternal}` : '', '不滅核心', '💜', `每回合能量 <span class="hl-b">+${C.powerTdesEternal}</span>，E-D-E 循環額外獲 <span class="hl-b">${C.powerTdesEternal * 4}</span> 格擋並對全體造成 <span class="hl-b">${C.powerTdesEternal * 5}</span> 傷害。`));
   if (C.powerTdesVoid > 0) hb.appendChild(createStatusBadge('mb-weak', 'power_void', `${C.powerTdesVoid}`, '虛無共鳴', '✨', `每當有牌進入消耗堆（含虛無），獲得 <span class="hl-b">${C.powerTdesVoid}</span> 格擋並對隨機敵人造成 <span class="hl-b">${C.powerTdesVoid}</span> 傷害。`));
   if (C.powerTdesDraw > 0) hb.appendChild(createStatusBadge('mb-weak', 'power_draw', `${C.powerTdesDraw}`, '灰燼汲取', '🃏', `每當有牌進入消耗堆（含虛無），額外抽 <span class="hl-b">${C.powerTdesDraw}</span> 張牌。`));
   if (C.powerAesMana > 0) hb.appendChild(createStatusBadge('mb-blk', 'power_mana', `+${C.powerAesMana}`, '魔力回流', '💠', `每次觸發 AES 爆發時，額外獲得 <span class="hl-b">${C.powerAesMana}</span> 點能量。`));
@@ -8551,9 +8819,26 @@ function renderCombat() {
     };
     mb.onmouseleave = hideInfoPopup;
   } else if (G.hero.id === '3DES') {
-    mb.onmouseenter = null; mb.onmouseleave = null;
-    const lbl = ['E 攻+2', 'D 盾+2', 'E 攻+2'];
-    mb.innerHTML = lbl.map((t, i) => `<span class="mech-pip ${C.tdesStage===i?'on-tdes':''}">${t}</span>`).join('');
+    const lbl = ['E① 攻+2', 'D 盾+2', 'E② 攻+2'];
+    mb.innerHTML = lbl.map((t, i) => `<span class="mech-pip ${C.tdesStage===i?'on-tdes':''}" style="cursor:help;">${t}</span>`).join('');
+    mb.onmouseenter = () => {
+      if (activeDrag) return;
+      const pop = document.getElementById('sts-info-popup');
+      const healRem = Math.max(0, 6 - (C.tdesHealed || 0));
+      const et = C.powerTdesEternal || 0;
+      const loopBlk = (G.relics.includes('rel_ede') ? 5 : 0) + et * 4;
+      pop.innerHTML = `
+        <div class="sts-tip-card">
+          <div class="sts-tip-title"><span>3DES · E-D-E 三重循環</span><span>🛡️</span></div>
+          <div class="sts-tip-body">
+            <span class="hl-y">E① / E② 態</span>：攻擊牌傷害 <span class="hl-b">+2</span>；<span class="hl-y">D 態</span>：格擋牌格擋 <span class="hl-b">+2</span>。<br>
+            凡打出含「<span class="hl-y">推進 E-D-E</span>」的牌或有牌進消耗堆，立即推進 <span class="hl-b">1</span> 階段。<br>
+            完成 <span class="hl-y">E①→D→E②</span> 循環：獲 <span class="hl-b">${loopBlk}</span> 格擋、抽 <span class="hl-b">1</span> 張牌${et > 0 ? `、全體 <span class="hl-b">${et * 5}</span> 傷` : ''}（本戰尚可循環回血 <span class="hl-b">${healRem}</span> 點）。
+          </div>
+        </div>`;
+      positionInfoPopup(mb.getBoundingClientRect());
+    };
+    mb.onmouseleave = hideInfoPopup;
   } else {
     mb.onmouseenter = null; mb.onmouseleave = null;
     const lbl = ['Sub', 'Shift', 'Mix', 'Key'];
