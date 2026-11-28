@@ -4476,14 +4476,17 @@ function openSettingsModal() {
   const inRun = !!G;
   const inCombat = inRun && (currentScreenId === 'scr-combat');
   const inEvent = inRun && (currentScreenId === 'scr-event');
+  const inLoot = inRun && (currentScreenId === 'scr-loot');
   document.getElementById('btn-set-resume').textContent = !inRun ? '關閉設定' : (inCombat ? '返回戰鬥' : '返回遊戲');
   document.getElementById('settings-hint').textContent = !inRun
     ? '可在此調整背景音樂音量、全螢幕模式或查閱百科大全。'
     : inCombat
-      ? '儲存並退出後，下次讀檔將回到本層戰鬥剛開始時的初始狀態。'
-      : inEvent
-        ? '儲存並退出後，下次讀檔將回到剛進入此問號房時的事件與初始選項。'
-        : '已自動保存於目前樓層，可安心隨時退出並於下次繼續。';
+      ? '儲存並退出後，下次讀檔將回到本層戰鬥剛開始時的初始狀態（牌序固定）。'
+      : inLoot
+        ? '儲存並退出後，下次讀檔將回到剛戰鬥完的獎勵畫面，可重新選擇獎勵且卡牌選項保持不變。'
+        : inEvent
+          ? '儲存並退出後，下次讀檔將回到剛進入此問號房時的事件與初始選項。'
+          : '已自動保存於目前樓層，可安心隨時退出並於下次繼續。';
   const saveBtn = document.getElementById('btn-set-save');
   const abBtn = document.getElementById('btn-set-abandon');
   if (saveBtn) saveBtn.style.display = inRun ? 'block' : 'none';
@@ -8757,17 +8760,17 @@ function renderLootList() {
 function claimLootItem(idx) {
   const it = G.lootState.items[idx];
   if (!it) return;
+  // SL 保護：領取戰利品／選擇卡牌獎勵時絕不覆寫剛進入獎勵畫面時的快照，
+  // 若玩家選完後反悔 SL，將完整回到剛戰鬥完的狀態並維持同一組固定獎勵與卡牌選項（直到點擊前進才正式存檔）。
   if (it.type === 'gold') {
     G.gold += it.amount;
     G.lootState.items.splice(idx, 1);
     updateTopBar();
-    saveFloorSnapshot('loot', G.lootState);
     renderLootList();
   } else if (it.type === 'relic') {
     if (!G.relics.includes(it.relicId)) G.relics.push(it.relicId);
     G.lootState.items.splice(idx, 1);
     updateTopBar();
-    saveFloorSnapshot('loot', G.lootState);
     renderLootList();
   } else if (it.type === 'potion') {
     if (!addPotionToBelt(it.potionId)) {
@@ -8776,7 +8779,6 @@ function claimLootItem(idx) {
     }
     G.lootState.items.splice(idx, 1);
     updateTopBar();
-    saveFloorSnapshot('loot', G.lootState);
     renderLootList();
   } else if (it.type === 'card_choice') {
     markCardsSeen(it.cardIds);
@@ -8786,7 +8788,6 @@ function claimLootItem(idx) {
       G.lootState.items.splice(idx, 1);
       closeCardModal();
       updateTopBar();
-      saveFloorSnapshot('loot', G.lootState);
       renderLootList();
     }, false, true);
   }
