@@ -36,6 +36,7 @@ struct Card {
     std::string desc;
     bool ethereal = false;
     bool eternal = false;
+    bool innate = false;
 };
 
 struct Hero {
@@ -167,7 +168,7 @@ std::vector<Hero> buildHeroes() {
 
 std::vector<Card> buildCards() {
     return {
-        // ==================== DES 衛士（4 初始 + 10 白 + 10 藍 + 6 金 = 30 張） ====================
+        // ==================== DES 衛士（4 初始 + 18 白 + 18 藍 + 10 金 = 50 張） ====================
         // 核心被動：打出攻擊牌自動切 R 態、技能牌自動切 L 態；控態牌與連動牌則具專屬型態效果
         // 初始卡牌
         {"des_strike","S-Box 打擊","DES","attack","starter","des_strike",1, 6,1,0, 0,0,0,0, false,false,"none",
@@ -234,7 +235,49 @@ std::vector<Card> buildCards() {
         {"des_r_blade_form","劍聖架勢","DES","power","rare","des_r_blade_form",2, 0,0,0, 0,0,0,0, false,false,"power_des_blade",
          "所有攻擊牌基礎傷害 +3，每回合開始切換至 L 態。"},
 
-        // ==================== 3DES 堡壘（4 初始 + 10 白 + 10 藍 + 6 金 = 30 張） ====================
+        // DES 衛士：擴充卡牌
+        {"des_c_probe","試鋒","DES","attack","common","des_c_jab",1, 6,1,0, 0,0,1,0, false,false,"none",
+         "造成 6 點傷害，給予 1 層易傷。"},
+        {"des_c_backhand","逆握短斬","DES","attack","common","des_c_pommel",1, 6,1,0, 0,0,0,0, false,false,"des_left_cut",
+         "造成 6 點傷害。處於 L 態時追加 4 點傷害。"},
+        {"des_c_recover","出鞘整步","DES","skill","common","des_c_brace",1, 0,0,6, 0,0,0,0, false,false,"des_r",
+         "獲得 6 點格擋，切至 R 態。"},
+        {"des_c_offhand","副手格架","DES","skill","common","des_c_wall",1, 0,0,6, 0,0,0,0, false,false,"des_right_wall",
+         "獲得 6 點格擋。處於 R 態時額外獲得 4 點格擋。"},
+        {"des_c_split","短距分流","DES","attack","common","des_c_twin",1, 4,1,3, 1,0,0,0, false,false,"none",
+         "造成 4 點傷害，獲得 3 點格擋，抽 1 張牌。"},
+        {"des_c_hook","卸力鉤斬","DES","attack","common","des_c_feint",1, 6,1,0, 0,0,0,1, false,false,"des_l",
+         "造成 6 點傷害、給予 1 層虛弱並切至 L 態。"},
+        {"des_c_foresight","預讀架勢","DES","skill","common","des_c_shift",1, 0,0,4, 2,0,0,0, false,true,"none",
+         "獲得 4 點格擋，抽 2 張牌。"},
+        {"des_c_sentry","起手守望","DES","skill","common","des_c_guardstep",1, 0,0,6, 0,0,0,0, false,false,"none",
+         "獲得 6 點格擋。", false, false, true},
+        {"des_u_pivot","折身格劍","DES","skill","uncommon","des_u_flip_guard",1, 0,0,7, 0,0,0,0, false,false,"des_reversal",
+         "獲得 7 點格擋。處於 R 態時，下張攻擊傷害 +4 並切至 L 態；否則切至 R 態。"},
+        {"des_u_bitstorm","位元風暴","DES","attack","uncommon","des_u_whirl",2, 7,1,0, 0,0,0,1, true,false,"des_swap",
+         "對全體造成 7 點傷害並給予 1 層虛弱。反轉 L / R 姿態。"},
+        {"des_u_overhand","重刃試探","DES","attack","uncommon","des_u_ambush",2, 12,1,0, 0,0,1,0, false,false,"des_left_cut",
+         "造成 12 點傷害，給予 1 層易傷。處於 L 態時追加 4 點傷害。"},
+        {"des_u_half_guard","半域護甲","DES","skill","uncommon","des_u_parity",2, 0,0,12, 1,0,0,0, false,false,"des_right_wall",
+         "獲得 12 點格擋，抽 1 張牌。處於 R 態時額外獲得 4 點格擋。"},
+        {"des_u_patrol","校驗巡防","DES","skill","uncommon","des_u_pc1",1, 0,0,6, 1,0,0,0, false,true,"next_turn_draw",
+         "獲得 6 點格擋，抽 1 張牌。下回合多抽 1 張牌。"},
+        {"des_u_crosscut","交叉刻痕","DES","attack","uncommon","des_u_feistel",1, 5,2,0, 0,0,0,0, false,true,"none",
+         "造成 5 點傷害 2 次。"},
+        {"des_u_register","換位預演","DES","skill","uncommon","des_u_stance_flow",1, 0,0,3, 1,0,0,0, false,false,"des_swap",
+         "獲得 3 點格擋，抽 1 張牌，反轉 L / R 姿態。", false, false, true},
+        {"des_u_flaring","燃刃蓄勢","DES","skill","uncommon","des_u_pc2",0, 0,0,0, 0,0,0,0, false,true,"next_atk_6",
+         "下張攻擊傷害 +6。"},
+        {"des_r_opening","初輪穿刺","DES","attack","rare","des_r_execute",1, 10,1,0, 0,0,1,0, false,true,"none",
+         "造成 10 點傷害，給予 1 層易傷。", false, false, true},
+        {"des_r_final_flip","逆位終式","DES","attack","rare","des_r_fp",2, 10,1,0, 0,0,0,0, true,false,"des_reversal",
+         "造成 10 點傷害。處於 R 態時，下張攻擊傷害 +4 並切至 L 態；否則切至 R 態。"},
+        {"des_r_parity_guard","終輪護陣","DES","power","rare","des_r_mirror",2, 0,0,0, 0,0,0,0, false,false,"power_des_parity",
+         "每回合第 2 次切換 L / R 姿態時，獲得 7 點格擋。"},
+        {"des_r_split_chain","交錯八位","DES","attack","rare","des_r_sbox8",2, 4,3,0, 0,0,0,1, false,false,"des_l",
+         "造成 4 點傷害 3 次，給予 1 層虛弱並切至 L 態。"},
+
+        // ==================== 3DES 堡壘（4 初始 + 18 白 + 18 藍 + 10 金 = 50 張） ====================
         // 核心節奏：凡含「推進 E-D-E」的牌皆立即推進 1 階段（E① → D → E② → 完成循環獲盾/抽牌/回血），並與虛無／消耗高速連動
         // 初始卡牌
         {"tdes_enc","加密打擊 (E)","3DES","attack","starter","tdes_enc",1, 6,1,0, 0,0,0,0, false,false,"tdes_e",
@@ -301,7 +344,49 @@ std::vector<Card> buildCards() {
         {"tdes_r_void_bastion","虛界聖殿","3DES","skill","rare","tdes_r_void_bastion",2, 0,0,15, 2,0,0,0, false,true,"tdes_void_bastion",
          "獲得 15 點格擋，回復 6 點生命，抽 2 張牌。推進 E-D-E。虛無。消耗。", true},
 
-        // ==================== AES 矩陣師（4 初始 + 10 白 + 10 藍 + 6 金 = 30 張） ====================
+        // 3DES 堡壘：擴充卡牌
+        {"tdes_c_lockplate","鉚接護板","3DES","skill","common","tdes_c_guard",1, 0,0,6, 0,0,0,0, false,false,"tdes_cycle_guard",
+         "獲得 6 點格擋。若此牌會完成循環，額外獲得 4 點格擋。推進 E-D-E。"},
+        {"tdes_c_keyring","密鑰扣環","3DES","skill","common","tdes_c_cycle_step",0, 0,0,3, 0,0,0,0, false,true,"tdes_d",
+         "獲得 3 點格擋。推進 E-D-E。"},
+        {"tdes_c_returning","回鑄輕斬","3DES","attack","common","tdes_c_iron_wave",1, 7,1,0, 0,0,0,0, false,false,"next_turn_draw",
+         "造成 7 點傷害。下回合多抽 1 張牌。推進 E-D-E。"},
+        {"tdes_c_layer_cut","分層開鑿","3DES","attack","common","tdes_c_bash",1, 6,1,0, 0,0,1,0, false,false,"tdes_e",
+         "造成 6 點傷害，給予 1 層易傷。推進 E-D-E。"},
+        {"tdes_c_baffle","初鍵擋板","3DES","skill","common","tdes_c_phantom_wall",1, 0,0,6, 0,0,0,0, false,false,"tdes_d",
+         "獲得 6 點格擋。推進 E-D-E。", false, false, true},
+        {"tdes_c_ash_cover","覆灰裝甲","3DES","skill","common","tdes_c_burn_shield",1, 0,0,6, 0,0,0,0, false,false,"tdes_graveguard",
+         "獲得 6 點格擋。消耗堆每張牌額外提供 1 點格擋（最多 +4）。推進 E-D-E。"},
+        {"tdes_c_furnace","熔鎧橫劈","3DES","attack","common","tdes_c_sweep",1, 8,1,0, 0,0,0,0, true,false,"tdes_e",
+         "對全體造成 8 點傷害。推進 E-D-E。", true},
+        {"tdes_c_fault_sort","故障篩檢","3DES","skill","common","tdes_c_ember_strike",1, 0,0,4, 1,0,0,0, false,false,"tdes_purge_fault",
+         "獲得 4 點格擋，消耗手牌中第一張詛咒或狀態牌，抽 1 張牌。"},
+        {"tdes_u_key_refund","中鍵分流","3DES","skill","uncommon","tdes_u_fortify",1, 0,0,6, 0,0,0,0, false,true,"tdes_d_rebate",
+         "獲得 6 點格擋。原處於 D 態時獲 1 點能量。推進 E-D-E。"},
+        {"tdes_u_emergency","緊急隔離","3DES","skill","uncommon","tdes_u_rev",1, 0,0,8, 1,0,0,0, false,true,"tdes_purge_fault",
+         "獲得 8 點格擋，消耗手牌中第一張詛咒或狀態牌，抽 1 張牌。推進 E-D-E。"},
+        {"tdes_u_chain_guard","鍊扣閉環","3DES","skill","uncommon","tdes_u_pgp",2, 0,0,13, 1,0,0,0, false,false,"tdes_cycle_guard",
+         "獲得 13 點格擋，抽 1 張牌。若此牌會完成循環，額外獲得 4 點格擋。推進 E-D-E。"},
+        {"tdes_u_forge_debris","鍛爐飛屑","3DES","attack","uncommon","tdes_u_ghost_flame",2, 9,1,0, 0,0,1,0, true,false,"tdes_e",
+         "對全體造成 9 點傷害並給予 1 層易傷。推進 E-D-E。"},
+        {"tdes_u_crucible","迴火鐵砧","3DES","attack","uncommon","tdes_u_phantom_blow",2, 13,1,0, 0,0,0,0, false,false,"tdes_ember",
+         "造成 13 點傷害。若消耗堆有牌，抽 1 張牌。推進 E-D-E。"},
+        {"tdes_u_burnout","餘熱防層","3DES","skill","uncommon","tdes_u_void_armor",1, 0,0,7, 0,0,0,1, false,false,"tdes_graveguard",
+         "獲得 7 點格擋並給予最前方敵人 1 層虛弱。消耗堆每張牌額外提供 1 點格擋（最多 +4）。推進 E-D-E。"},
+        {"tdes_u_counterseal","反擊封釘","3DES","skill","uncommon","tdes_u_mitm",1, 0,0,7, 0,0,0,0, false,false,"counter_8",
+         "獲得 7 點格擋；若有敵人準備攻擊，對其反擊造成 7 點傷害。", false, false, true},
+        {"tdes_u_heat_sink","散熱鑄片","3DES","skill","uncommon","tdes_u_dark_draw",1, 0,0,4, 1,0,0,0, false,false,"next_turn_draw",
+         "獲得 4 點格擋，抽 1 張牌。下回合多抽 1 張牌。推進 E-D-E。", true},
+        {"tdes_r_gatekeeper","三重鑄門","3DES","power","rare","tdes_r_3key",2, 0,0,0, 0,0,0,0, false,false,"power_tdes_gate",
+         "每回合開始時，若處於 D 態，獲得 5 點格擋並額外抽 1 張牌。"},
+        {"tdes_r_blackslag","黑渣連鎚","3DES","attack","rare","tdes_r_triple",1, 5,2,0, 0,0,0,0, false,false,"tdes_ember",
+         "造成 5 點傷害 2 次。若消耗堆有牌，抽 1 張牌。推進 E-D-E。"},
+        {"tdes_r_restart","備鍵重啟","3DES","skill","rare","tdes_r_eternal",1, 0,0,0, 1,0,0,0, false,true,"tdes_d_rebate",
+         "抽 1 張牌。原處於 D 態時獲 1 點能量。推進 E-D-E。", false, false, true},
+        {"tdes_r_cindershell","灰燼鎧心","3DES","skill","rare","tdes_r_void_bastion",2, 0,0,13, 0,0,0,0, false,true,"tdes_fortress_art",
+         "獲得 13 點格擋和 1 層人工製品。推進 E-D-E。"},
+
+        // ==================== AES 矩陣師（4 初始 + 18 白 + 18 藍 + 10 金 = 50 張） ====================
         // 初始卡牌（保持不變）
         {"aes_sub","SubBytes","AES","attack","starter","aes_sub",1, 5,1,0, 0,0,0,0, false,false,"aes_1",
          "造成 5 點傷害。點亮 ① SubBytes。"},
@@ -367,6 +452,48 @@ std::vector<Card> buildCards() {
         {"aes_r_archmage","矩陣主宰","AES","power","rare","aes_r_archmage",2, 0,0,0, 0,0,0,0, false,false,"power_aes_arch",
          "每回合開始自動點亮 1 個未點亮的矩陣步驟並獲 3 格擋。"},
 
+        // AES 矩陣師：擴充卡牌
+        {"aes_c_lookup","位元查表","AES","attack","common","aes_c_byte",1, 6,1,0, 1,0,0,0, false,true,"aes_1",
+         "造成 6 點傷害，抽 1 張牌。點亮 ① SubBytes。"},
+        {"aes_c_row_shift","斜列滑移","AES","skill","common","aes_c_row",1, 0,0,5, 0,0,1,0, false,false,"aes_2",
+         "獲得 5 點格擋，給予最前方敵人 1 層易傷。點亮 ② ShiftRows。"},
+        {"aes_c_parity","同位擴散","AES","attack","common","aes_c_col",1, 7,1,0, 0,0,0,1, false,false,"aes_3",
+         "造成 7 點傷害，給予 1 層虛弱。點亮 ③ MixColumns。"},
+        {"aes_c_xor_guard","互斥護壁","AES","skill","common","aes_c_lock",1, 0,0,7, 0,0,0,0, false,false,"aes_4",
+         "獲得 7 點格擋。點亮 ④ AddRoundKey。"},
+        {"aes_c_seedbyte","起始位元","AES","attack","common","aes_c_spark",1, 5,1,0, 0,0,0,0, false,false,"aes_1",
+         "造成 5 點傷害。點亮 ① SubBytes。", false, false, true},
+        {"aes_c_diagonal","斜對角脈衝","AES","attack","common","aes_c_pulse",0, 3,1,0, 0,0,0,0, true,true,"aes_3",
+         "對全體造成 3 點傷害。點亮 ③ MixColumns。"},
+        {"aes_c_guardrow","陣列前衛","AES","skill","common","aes_c_prism",1, 0,0,6, 0,0,0,0, false,false,"aes_ready_guard",
+         "獲得 6 點格擋。已點亮至少 2 步時額外獲得 3 點格擋。"},
+        {"aes_c_queue","計算排程","AES","skill","common","aes_c_scan",0, 0,0,3, 0,0,0,0, false,true,"next_turn_draw",
+         "獲得 3 點格擋。下回合多抽 1 張牌。"},
+        {"aes_u_double_lookup","交叉查表","AES","attack","uncommon","aes_u_128",2, 11,1,0, 0,0,0,0, false,false,"aes_13",
+         "造成 11 點傷害。同時點亮 ① 與 ③。"},
+        {"aes_u_key_shift","輪鑰移列","AES","skill","uncommon","aes_u_dual_34",2, 0,0,10, 0,0,0,1, false,false,"aes_24",
+         "獲得 10 點格擋，給予最前方敵人 1 層虛弱。同時點亮 ② 與 ④。"},
+        {"aes_u_crystal_key","晶鑰預置","AES","skill","uncommon","aes_u_xor",1, 0,0,5, 0,0,0,0, false,false,"aes_4",
+         "獲得 5 點格擋。點亮 ④ AddRoundKey。", false, false, true},
+        {"aes_u_trace","輪次追蹤","AES","skill","uncommon","aes_u_cascade",1, 0,0,3, 2,0,0,0, false,true,"aes_cascade",
+         "獲得 3 點格擋，抽 2 張牌，點亮下一個未點亮的步驟。"},
+        {"aes_u_key_burst","輪鑰散射","AES","attack","uncommon","aes_u_overload",2, 7,1,0, 0,0,1,0, true,false,"aes_4",
+         "對全體造成 7 點傷害並給予 1 層易傷。點亮 ④ AddRoundKey。"},
+        {"aes_u_matrix_probe","差分探針","AES","attack","uncommon","aes_u_nova",1, 6,1,0, 0,0,1,0, false,false,"aes_nova",
+         "造成 6 點傷害，給予 1 層易傷。已點亮至少 2 步時，抽 2 張牌。"},
+        {"aes_u_cache_rows","矩陣暫存","AES","skill","uncommon","aes_u_fast",1, 0,0,5, 0,0,0,0, false,false,"aes_ready_draw",
+         "獲得 5 點格擋。已點亮至少 2 步時抽 2 張牌，否則抽 1 張。"},
+        {"aes_u_quiet_lattice","靜態格陣","AES","skill","uncommon","aes_u_matrix_wall",1, 0,0,6, 0,0,0,0, false,false,"aes_2",
+         "獲得 6 點格擋。點亮 ② ShiftRows。", false, false, true},
+        {"aes_r_two_phase","雙相陣列","AES","attack","rare","aes_r_final",2, 8,1,0, 0,0,0,0, true,false,"aes_13",
+         "對全體造成 8 點傷害。同時點亮 ① 與 ③。"},
+        {"aes_r_inverse","逆矩陣封存","AES","power","rare","aes_r_256",2, 0,0,0, 0,0,0,0, false,false,"power_aes_inverse",
+         "每回合首次點亮新的矩陣步驟時，獲得 5 點格擋。"},
+        {"aes_r_key_forge","預置密鑰環","AES","skill","rare","aes_r_full_round",1, 0,0,0, 1,0,0,0, false,true,"aes_14",
+         "抽 1 張牌，同時點亮 ① 與 ④。", false, false, true},
+        {"aes_r_galois","有限域疾擊","AES","attack","rare","aes_r_starfall",2, 6,3,0, 0,0,1,0, false,false,"aes_3",
+         "造成 6 點傷害 3 次，給予 1 層易傷。點亮 ③ MixColumns。"},
+
         // ==================== 無色卡（不屬於任何職業，僅於商店或事件出現：4 白 + 5 藍 + 4 金 = 13 張） ====================
         {"uni_c_sig","印記護盾","NEUTRAL","skill","common","uni_c_sig",1, 0,0,6, 1,0,0,0, false,false,"none",
          "獲得 6 點格擋，抽 1 張牌。"},
@@ -405,7 +532,23 @@ std::vector<Card> buildCards() {
 
         // ==================== 詛咒牌 ====================
         {"cur_ascenders_bane","進階之災","CURSE","curse","curse","cur_ascenders_bane",0, 0,0,0, 0,0,0,0, false,false,"unplayable",
-         "無法打出。<br>永恆。虛無。", true, true}
+         "無法打出。<br>永恆。虛無。", true, true},
+        {"cur_packet_echo","封包迴響","CURSE","curse","curse","curse_echo",0, 0,0,0, 0,0,0,0, false,false,"unplayable",
+         "無法打出。", false, false, true},
+        {"cur_latency","延遲回波","CURSE","curse","curse","curse_latency",0, 0,0,0, 0,0,0,0, false,false,"curse_weak",
+         "無法打出。回合結束時若仍在手中，獲得 1 層虛弱。"},
+        {"cur_heat_damage","餘熱灼痕","CURSE","curse","curse","curse_heat",0, 0,0,0, 0,0,0,0, false,false,"curse_damage",
+         "無法打出。回合結束時若仍在手中，受到 2 點可格擋的傷害。"},
+        {"cur_malformed","殘缺編碼","CURSE","curse","curse","curse_malformed",0, 0,0,0, 0,0,0,0, false,false,"unplayable",
+         "無法打出。", true},
+        {"cur_overcommit","資源死鎖","CURSE","curse","curse","curse_deadlock",0, 0,0,0, 0,0,0,0, false,false,"curse_play_limit",
+         "無法打出。此牌在手中時，每回合最多打出 3 張牌。"},
+        {"cur_integrity_break","校驗崩解","CURSE","curse","curse","curse_integrity",0, 0,0,0, 0,0,0,0, false,false,"curse_frail",
+         "無法打出。回合結束時若仍在手中，獲得 1 層脆弱。"},
+        {"cur_residual_load","殘留負載","CURSE","curse","curse","curse_residual",0, 0,0,0, 0,0,0,0, false,false,"curse_hand_hp",
+         "無法打出。回合結束時，每張仍在手中的牌使你失去 1 點生命。"},
+        {"cur_dead_payload","無效載荷","CURSE","curse","curse","curse_payload",0, 0,0,0, 0,0,0,0, false,false,"unplayable",
+         "無法打出。"}
     };
 }
 
@@ -631,6 +774,7 @@ std::string serializeGameData() {
            << "\"aoe\":" << (c.aoe ? "true" : "false") << ",\"exhaust\":" << (c.exhaust ? "true" : "false") << ","
            << "\"ethereal\":" << (c.ethereal ? "true" : "false") << ","
            << "\"eternal\":" << (c.eternal ? "true" : "false") << ","
+           << (c.innate ? "\"innate\":true," : "")
            << "\"special\":\"" << c.special << "\",\"desc\":\"" << jsonEscape(c.desc) << "\"}"
            << (i + 1 < cards.size() ? "," : "") << "\n";
     }
@@ -1206,6 +1350,14 @@ button { touch-action: manipulation; }
   .legend-medallion svg { width: 15px; height: 15px; }
   .legend-medallion .map-emoji-ico { font-size: 0.92rem; }
   .legend-medallion .map-emoji-ico.map-emoji-elite { font-size: 0.98rem; }
+}
+
+@media (max-width: 480px) {
+  .map-canvas.wide-map .map-node:not(.mn-boss) { width: 29px; height: 29px; }
+  .map-canvas.wide-map .map-node.mn-elite { width: 33px; height: 33px; }
+  .map-canvas.wide-map .map-node:not(.mn-boss) svg { width: 19px; height: 19px; }
+  .map-canvas.wide-map .map-emoji-ico { font-size: 1.1rem; }
+  .map-canvas.wide-map .map-floor-tag { left: 4px; font-size: 0.63rem; }
 }
 
 /* ==================== 4. 戰鬥畫面 & 動畫 ==================== */
@@ -2387,6 +2539,7 @@ button { touch-action: manipulation; }
   font-size: 0.72rem; font-weight: 800; color: #fde68a;
   background: rgba(180, 83, 9, 0.45); border: 1px solid rgba(251, 191, 36, 0.55);
 }
+.ev-curse-cost { margin-top: 3px; color: #fda4af; font-size: 0.83em; line-height: 1.3; }
 .ev-reward-cards {
   display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
   margin: 12px 0 16px; padding: 12px; border-radius: 10px;
@@ -3130,6 +3283,7 @@ void writeHTMLBody(std::ofstream& out) {
         <button class="comp-tab" data-hero="3DES" onclick="switchCompTab('3DES')">🏰 3DES 堡壘</button>
         <button class="comp-tab" data-hero="AES" onclick="switchCompTab('AES')">💠 AES 矩陣師</button>
         <button class="comp-tab" data-hero="NEUTRAL" onclick="switchCompTab('NEUTRAL')">⚪ 無色卡</button>
+        <button class="comp-tab" data-hero="CURSE" onclick="switchCompTab('CURSE')">🕸️ 詛咒卡</button>
       </div>
       <div class="comp-meta-bar">
         <span id="comp-progress">已發現 0 / 0 張</span>
@@ -3604,7 +3758,7 @@ function getEnemySpriteSVG(art) {
   </svg>`;
 }
 
-// ==================== 100 款絕不重複・融入角色特徵的全幅卡牌插畫 ====================
+// ==================== 角色與卡牌插畫 ====================
 function getCardArtSVG(art) {
   // 角色特徵小元件：DES 黃金狼面戰盔、3DES 紫甲光縫盔與菱晶巨盾、AES 蒼藍菱面法冠與 4x4 矩陣
   const desHelm = (x, y, s = 1, flip = 1) => `<g transform="translate(${x},${y}) scale(${s * flip},${s})">
@@ -4300,7 +4454,42 @@ function getCardArtSVG(art) {
       <circle cx="24" cy="22" r="2.5" fill="#d8b4fe" opacity="0.7"/><circle cx="106" cy="54" r="2.5" fill="#d8b4fe" opacity="0.7"/>
     `),
 
-    // ==================== 詛咒牌（永恆鎖鏈與緋紅尖塔裂印） ====================
+    // ==================== 詛咒牌 ====================
+    curse_echo: wrap('curse_echo','#310b26','#100513','#f472b6',65,38,`
+      <path d="M18 38 H112 M27 25 H104 M27 51 H104" stroke="#9d174d" stroke-width="2"/>
+      <path d="M43 26 L65 14 L87 26 V50 L65 62 L43 50 Z M53 31 L65 24 L77 31 V45 L65 52 L53 45 Z" fill="none" stroke="#f9a8d4" stroke-width="2.5"/>
+      <circle cx="65" cy="38" r="4" fill="#fdf2f8"/>
+    `),
+    curse_latency: wrap('curse_latency','#290d30','#100514','#c084fc',65,38,`
+      <path d="M37 15 H93 M37 61 H93 M45 15 Q45 29 65 38 Q85 46 85 61 M85 15 Q85 29 65 38 Q45 46 45 61" fill="none" stroke="#e9d5ff" stroke-width="3" stroke-linecap="round"/>
+      <path d="M52 56 L65 42 L78 56 Z" fill="#c084fc"/><path d="M15 38 H34 M96 38 H115" stroke="#a855f7" stroke-dasharray="3 3"/>
+    `),
+    curse_heat: wrap('curse_heat','#3e0e0d','#180603','#fb923c',65,38,`
+      <path d="M39 53 Q27 42 44 30 L43 41 Q57 31 61 10 Q75 22 74 35 L88 26 Q103 48 84 62 Q61 73 39 53Z" fill="#be123c" stroke="#fdba74" stroke-width="2.5"/>
+      <path d="M55 57 Q46 49 65 35 Q66 46 78 49 Q70 65 55 57Z" fill="#fde68a"/>
+    `),
+    curse_malformed: wrap('curse_malformed','#230d2a','#100616','#a78bfa',65,38,`
+      <path d="M25 23 H51 L57 32 M25 37 H44 M25 51 H56 L68 38 M74 24 H104 M81 37 H104 M73 51 H104" fill="none" stroke="#c4b5fd" stroke-width="4" stroke-linecap="round"/>
+      <path d="M68 17 L59 32 L70 33 L62 48 L73 46 L67 62" fill="none" stroke="#f87171" stroke-width="3"/>
+    `),
+    curse_deadlock: wrap('curse_deadlock','#400f1e','#18050d','#fb7185',65,38,`
+      <path d="M38 45 V26 A13 13 0 0 1 64 26 V40 M64 38 V29 A13 13 0 0 1 90 29 V49" fill="none" stroke="#fda4af" stroke-width="4"/>
+      <rect x="32" y="38" width="38" height="21" rx="4" fill="#881337" stroke="#fda4af" stroke-width="2"/>
+      <rect x="64" y="43" width="34" height="20" rx="4" fill="#4c0519" stroke="#fda4af" stroke-width="2"/>
+      <path d="M50 46 V51 M80 50 V56" stroke="#fff1f2" stroke-width="3"/>
+    `),
+    curse_integrity: wrap('curse_integrity','#360d1c','#160811','#fb7185',65,38,`
+      <path d="M41 20 L65 12 L89 20 V41 L78 54 L65 64 L52 54 L41 41 Z" fill="#4c0519" stroke="#fecdd3" stroke-width="2.5"/>
+      <path d="M69 17 L57 31 L70 36 L60 47 L68 59" fill="none" stroke="#fb7185" stroke-width="3.5"/><path d="M24 47 L33 41 M106 28 L97 33" stroke="#fda4af" stroke-width="2.5"/>
+    `),
+    curse_residual: wrap('curse_residual','#351325','#100512','#f472b6',65,38,`
+      <path d="M29 52 L65 66 L102 52 M29 41 L65 55 L102 41 M29 30 L65 44 L102 30 L65 16Z" fill="none" stroke="#f9a8d4" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M56 30 H74 M65 23 V37" stroke="#f43f5e" stroke-width="3"/>
+    `),
+    curse_payload: wrap('curse_payload','#32111e','#12060c','#fb7185',65,38,`
+      <rect x="38" y="20" width="54" height="37" rx="4" fill="#4c0519" stroke="#fda4af" stroke-width="2.5"/>
+      <path d="M49 20 L65 34 L81 20 M54 42 L76 54 M76 42 L54 54" fill="none" stroke="#fb7185" stroke-width="3"/>
+    `),
     cur_ascenders_bane: wrap('cur_ascenders_bane','#2a0618','#0c030a','#e11d48',65,38,`
       <path d="M12 18 L118 58 M118 18 L12 58" stroke="#881337" stroke-width="4" stroke-dasharray="7 5" opacity="0.75"/>
       <polygon points="65,6 88,38 65,70 42,38" fill="#1f0714" stroke="#fb7185" stroke-width="2.4"/>
@@ -4603,7 +4792,7 @@ const SAVE_KEY = 'crypto_spire_sl_save_v2';
 const ASC_KEY = 'crypto_spire_ascension_v1';
 const MAX_ASCENSION_LEVEL = 6;
 const ASCENSION_RULES = {
-  1: { name: '進階之災', desc: '每場戰鬥開始時，在抽牌堆塞入 1 張詛咒牌【進階之災】（永恆、虛無）。' },
+  1: { name: '進階之災', desc: '每場戰鬥開始時，在抽牌堆塞入 1 張詛咒牌【進階之災】（永恆、虛無）。地圖上的精英房間增加。' },
   2: { name: '腰帶緊縮', desc: '商人刪卡費用變為 75 起（依序 125、175…），且藥水欄位由 3 減少為 2。' },
   3: { name: '貧乏',     desc: '金卡出現率降低（普通戰 5%→3%、精英戰 20%→10%），且角色初始僅擁有 80% 生命值。' },
   4: { name: '強勁攻勢', desc: '所有敵人變得更強（生命值 +15%～18%、攻擊力 +15%）。' },
@@ -6418,11 +6607,12 @@ function switchCompTab(heroId) {
 }
 
 function buildUnseenCardElement(c) {
-  const colorCls = c.hero === 'DES' ? 'c-des'
+  const colorCls = c.type === 'curse' ? 'c-curse'
+    : c.hero === 'DES' ? 'c-des'
     : c.hero === '3DES' ? 'c-3des'
     : c.hero === 'AES' ? 'c-aes' : 'c-neutral';
   const rarCls = 'r-' + (c.rarity || 'common');
-  const rarZh = { starter: '初始', common: '白卡', uncommon: '藍卡', rare: '金卡' }[c.rarity] || '白卡';
+  const rarZh = { starter: '初始', common: '白卡', uncommon: '藍卡', rare: '金卡', curse: '詛咒' }[c.rarity] || '白卡';
   const div = document.createElement('div');
   div.className = `sts-card sts-card-static ${colorCls} ${rarCls} card-unseen`;
   div.innerHTML = `
@@ -6432,7 +6622,7 @@ function buildUnseenCardElement(c) {
       <div style="font-size:2.2rem;font-weight:900;color:#64748b;">?</div>
       <span class="card-type-pill">${rarZh}</span>
     </div>
-    <div class="card-body-box"><div class="card-body-text">尚未遇見此卡牌<br>（於戰鬥或商店中探索解鎖）</div></div>
+    <div class="card-body-box"><div class="card-body-text">尚未遇見此卡牌<br>${c.type === 'curse' ? '（在事件或進階模式中發現）' : '（在戰鬥、商店或事件中發現）'}</div></div>
   `;
   return div;
 }
@@ -6443,9 +6633,9 @@ function renderCompendium() {
   });
 
   const seen = getSeenCardSet();
-  const rarOrder = { starter: 0, common: 1, uncommon: 2, rare: 3 };
+  const rarOrder = { starter: 0, common: 1, uncommon: 2, rare: 3, curse: 4 };
   const heroCards = Object.values(GAME_DATA.cards)
-    .filter(c => c.hero === activeCompTab && c.type !== 'status' && c.type !== 'curse')
+    .filter(c => c.hero === activeCompTab)
     .sort((a, b) => (rarOrder[a.rarity] ?? 9) - (rarOrder[b.rarity] ?? 9));
 
   const seenCount = heroCards.filter(c => seen.has(c.id)).length;
@@ -6453,7 +6643,9 @@ function renderCompendium() {
   document.getElementById('comp-progress').textContent =
     `已發現 ${seenCount} / ${heroCards.length} 張（未遇見 ${heroCards.length - seenCount} 張）${extraHint}`;
 
-  const showUp = document.getElementById('chk-comp-upgrade').checked;
+  const upgradeToggle = document.getElementById('chk-comp-upgrade');
+  upgradeToggle.closest('.modal-footer-bar').classList.toggle('show', activeCompTab !== 'CURSE');
+  const showUp = upgradeToggle.checked && activeCompTab !== 'CURSE';
   const wrap = document.getElementById('comp-cards');
   wrap.innerHTML = '';
 
@@ -6644,7 +6836,7 @@ function embarkGame() {
     ascension: runAsc,
     incenseCount: 0,
     lamentCharges: 0,
-    map: buildGraphMap(baseHero.mapFloors),
+    map: buildGraphMap(baseHero.mapFloors, runAsc),
     currentNodeId: null,
     usedEvents: [],
     battlesWon: 0,
@@ -6848,73 +7040,92 @@ function pickNeow(act) {
 }
 
 // ==================== 3. 羊皮紙分岔路線地圖 ====================
-function buildGraphMap(totalFloors) {
-  const COLS = 5;
+function buildGraphMap(totalFloors, ascension = 0, rng = Math.random) {
+  const columns = 7;
+  const cols = Array.from({ length: columns }, (_, i) => i);
   const grid = {};
   const edges = [];
-  const edgeSet = new Set();
+  const rows = Array.from({ length: totalFloors + 1 }, () => []);
+  const parents = new Map();
 
   function getOrCreate(f, c) {
     const id = `${f}-${c}`;
     if (!grid[id]) {
-      grid[id] = { id, floor: f, col: c, type: 'enemy', visited: false, next: [],
-        jx: (Math.random() - 0.5) * 3.2, jy: (Math.random() - 0.5) * 12 };
+      grid[id] = { id, floor: f, col: c, type: '', visited: false, next: [],
+        jx: (rng() - 0.5) * 2.2, jy: (rng() - 0.5) * 9 };
+      rows[f].push(grid[id]);
+      parents.set(id, []);
     }
     return grid[id];
   }
 
-  const starts = shuffle([0, 1, 2, 3, 4]).slice(0, 3);
-  starts.push(starts[1]);
-  const paths = [];
-  for (let p = 0; p < 4; p++) {
-    let col = starts[p];
-    const pathCols = [col];
-    for (let f = 1; f < totalFloors - 1; f++) {
-      const opts = [col];
-      if (col > 0) opts.push(col - 1);
-      if (col < COLS - 1) opts.push(col + 1);
-      col = opts[Math.floor(Math.random() * opts.length)];
-      pathCols.push(col);
-    }
-    paths.push(pathCols);
-  }
-  for (let f = 0; f < totalFloors - 1; f++) {
-    const colAtF = paths.map(p => p[f]).sort((a, b) => a - b);
-    for (let p = 0; p < paths.length; p++) paths[p][f] = colAtF[p];
+  function connect(from, to) {
+    if (from.next.includes(to.id)) return;
+    from.next.push(to.id);
+    parents.get(to.id).push(from);
+    edges.push({ from: from.id, to: to.id });
   }
 
-  const boss = getOrCreate(totalFloors, 2);
-  boss.type = 'boss'; boss.jx = 0; boss.jy = 0;
-
-  for (let p = 0; p < paths.length; p++) {
-    for (let f = 1; f <= totalFloors - 1; f++) {
-      const cur = getOrCreate(f, paths[p][f - 1]);
-      const nxt = (f === totalFloors - 1) ? boss : getOrCreate(f + 1, paths[p][f]);
-      const ek = `${cur.id}>${nxt.id}`;
-      if (!edgeSet.has(ek)) {
-        edgeSet.add(ek);
-        cur.next.push(nxt.id);
-        edges.push({ from: cur.id, to: nxt.id });
-      }
-    }
+  function nextColumns(f, fromCol) {
+    return cols.filter(toCol => {
+      if (Math.abs(toCol - fromCol) > 1) return false;
+      const destId = `${f + 1}-${toCol}`;
+      if (f === 1 && parents.get(destId)?.some(parent => parent.col !== fromCol)) return false;
+      return rows[f].every(node => node.next.every(id =>
+        (fromCol - node.col) * (toCol - grid[id].col) >= 0
+      ));
+    });
   }
 
-  const midChest = Math.floor(totalFloors * 0.55);
-  Object.values(grid).forEach(nd => {
-    if (nd.floor === totalFloors) nd.type = 'boss';
-    else if (nd.floor === 1) nd.type = 'enemy';
-    else if (nd.floor === totalFloors - 1) nd.type = 'rest';
-    else if (nd.floor === midChest) nd.type = 'treasure';
-    else {
-      const r = Math.random();
-      if (nd.floor >= 4 && r < 0.2) nd.type = 'elite';
-      else if (r < 0.52) nd.type = 'enemy';
-      else if (r < 0.74) nd.type = 'event';
-      else if (r < 0.87) nd.type = 'shop';
-      else nd.type = 'rest';
+  const choose = options => options[Math.floor(rng() * options.length)];
+  const lastRoom = totalFloors - 1;
+  const boss = getOrCreate(totalFloors, (columns - 1) / 2);
+  boss.type = 'boss';
+  boss.jx = boss.jy = 0;
+  for (let path = 0; path < 6; path++) {
+    const starts = cols.filter(col =>
+      (path !== 1 || col !== rows[1][0].col) && nextColumns(1, col).length > 0
+    );
+    let node = getOrCreate(1, choose(starts));
+    for (let floor = 1; floor < lastRoom; floor++) {
+      const next = getOrCreate(floor + 1, choose(nextColumns(floor, node.col)));
+      connect(node, next);
+      node = next;
     }
-  });
-  return { totalFloors, nodes: grid, edges };
+    connect(node, boss);
+  }
+
+  // 用角色的加密輪數決定樓層長度，寶箱放在約六成的位置。
+  const treasureFloor = Math.round(lastRoom * 9 / 15);
+  rows[1].forEach(node => { node.type = 'enemy'; });
+  rows[treasureFloor].forEach(node => { node.type = 'treasure'; });
+  rows[lastRoom].forEach(node => { node.type = 'rest'; });
+  const rooms = rows.flatMap(row => row.sort((a, b) => a.col - b.col)).filter(node => !node.type);
+  const roomCount = Object.keys(grid).length - 1;
+  const weights = { shop: 0.05, rest: 0.12, event: 0.22, elite: ascension >= 1 ? 0.128 : 0.08 };
+  const specialRooms = Object.entries(weights).flatMap(([type, weight]) =>
+    Array(Math.round(roomCount * weight)).fill(type)
+  );
+  const bucket = shuffle(specialRooms.concat(Array(Math.max(0, rooms.length - specialRooms.length)).fill('enemy')), rng);
+
+  for (const node of rooms) {
+    const inbound = parents.get(node.id);
+    const siblingTypes = new Set(inbound.flatMap(parent => parent.next.map(id => grid[id].type)));
+    const canAssign = type => {
+      if (siblingTypes.has(type)) return false;
+      if ((type === 'elite' || type === 'rest') && node.floor < 6) return false;
+      if (type === 'rest' && node.floor === lastRoom - 1) return false;
+      return !['elite', 'rest', 'shop'].includes(type) || inbound.every(parent => parent.type !== type);
+    };
+    const index = bucket.findIndex(canAssign);
+    if (index >= 0) {
+      [node.type] = bucket.splice(index, 1);
+    } else {
+      // 配額無法滿足分岔時，優先找其他合法房型，再回退到普通戰。
+      node.type = ['enemy', 'event', 'shop', 'rest', 'elite'].find(canAssign) || 'enemy';
+    }
+  }
+  return { totalFloors, columns, nodes: grid, edges };
 }
 
 function getReachableIds() {
@@ -7039,12 +7250,13 @@ function renderParchmentMap(canvasId, wrapId, interactive) {
   const rowH = M.isHiddenAct ? 124 : 82;
   const totalH = M.totalFloors * rowH + (M.isHiddenAct ? 200 : 155);
   const canvas = document.getElementById(canvasId);
+  canvas.classList.toggle('wide-map', M.columns === 7);
   canvas.style.height = totalH + 'px';
   canvas.innerHTML = M.isHiddenAct
     ? '<div class="map-act2-banner">🔥 隱藏地圖：最終試煉（商人 → 火堆 → 終焉「CodeName:Lee」）</div>'
     : '';
 
-  const colX = c => 14 + c * 18;
+  const colX = M.columns ? c => 15 + c * 77 / (M.columns - 1) : c => 14 + c * 18;
   const floorY = f => totalH - 65 - (f - 1) * rowH;
 
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -7503,7 +7715,9 @@ async function startCombatFromSnapshot(roomData) {
     const bane = cloneCard('cur_ascenders_bane');
     const insIdx = Math.floor(shuffleRng() * (initDrawPile.length + 1));
     initDrawPile.splice(insIdx, 0, bane);
+    markCardsSeen([bane.id]);
   }
+  const innateCards = initDrawPile.filter(card => card.innate);
 
   const startArtifact = (G.relics.includes('rel_clockwork') ? 1 : 0)
     + (G.relics.includes('rel_panacea_core') ? 1 : 0);
@@ -7520,7 +7734,7 @@ async function startCombatFromSnapshot(roomData) {
     maxEnergy: G.hero.energy,
     block: startBlock,
     vuln: 0, weak: 0, frail: 0,
-    drawPile: initDrawPile,
+    drawPile: initDrawPile.filter(card => !card.innate).concat(innateCards),
     hand: [], discardPile: [], exhaustPile: [],
     playedThisTurn: 0, atkCounter: 0, nextAtkBonus: 0,
     turnAtkCount: 0, turnSkillCount: 0, bonusStr: 0, urnHealed: 0,
@@ -7533,6 +7747,8 @@ async function startCombatFromSnapshot(roomData) {
     powerDesMirror: false, powerTdesEternal: 0, powerTdesVoid: 0,
     powerDesFlow: 0, powerDesBlade: 0, powerTdesDraw: 0,
     powerAesMana: 0, powerAesArch: 0,
+    powerDesParity: 0, turnStanceChanges: 0,
+    powerTdesGate: 0, powerAesInverse: 0, litNewStepThisTurn: false,
     pendingExhaustDraw: 0, nextTurnExtraDraw: 0, inTurnEnd: false
   };
 
@@ -7563,7 +7779,7 @@ async function startCombatFromSnapshot(roomData) {
   }
 
   const initDraw = 5 + (G.relics.includes('rel_ip') ? 1 : 0);
-  await drawCardsAnimated(initDraw, token);
+  await drawCardsAnimated(Math.max(initDraw, innateCards.length), token, Math.max(9, innateCards.length));
   if (token !== actionToken) return;
 
   // 商店遺物：萬用鑰匙圈（首回合隨機 1 張手牌費用變 0）
@@ -7581,12 +7797,12 @@ async function startCombatFromSnapshot(roomData) {
   document.getElementById('btn-end-turn').disabled = false;
 }
 
-async function drawCardsAnimated(n, token) {
+async function drawCardsAnimated(n, token, handLimit = 9) {
   const C = G.combat;
   const drawBtn = document.getElementById('btn-draw-pile');
   for (let i = 0; i < n; i++) {
     if (token !== actionToken || !G || !G.combat) return;
-    if (C.hand.length >= 9) break;
+    if (C.hand.length >= handLimit) break;
     if (C.drawPile.length === 0) {
       if (C.discardPile.length === 0) break;
       C.drawPile = shuffle(C.discardPile, C.shuffleRng || Math.random);
@@ -7871,14 +8087,27 @@ function cardNeedsSingleTarget(card) {
   return card.type === 'attack' && !card.aoe;
 }
 
+function isCardUnplayable(card) {
+  return card.type === 'curse' || card.special === 'unplayable';
+}
+
+function cardPlayBlockReason(card, C) {
+  if (isCardUnplayable(card)) return card.ethereal ? '無法打出，回合結束時消耗。' : '這張牌無法打出。';
+  if (C.playedThisTurn >= 3 && C.hand.some(c => c.special === 'curse_play_limit')) {
+    return '資源死鎖：本回合已打出 3 張牌。';
+  }
+  return '';
+}
+
 function beginCardDrag(e, handIdx, cardEl) {
   if (isBusy || !G || !G.combat || e.button !== 0) return;
   const C = G.combat;
   const card = C.hand[handIdx];
   if (!card) return;
 
-  if (card.special === 'unplayable') {
-    popUnitText(document.getElementById('hero-unit'), '無法打出！（回合末自動虛無消耗）', '#e879f9');
+  const blockReason = cardPlayBlockReason(card, C);
+  if (blockReason) {
+    popUnitText(document.getElementById('hero-unit'), blockReason, '#e879f9');
     return;
   }
   if (card.cost > C.energy) {
@@ -8085,6 +8314,7 @@ function calcCardRawDmg(card, playedBefore = null, target = null) {
   if (card.special === 'aes_4_scale') return card.damage + C.aesSteps.filter(Boolean).length * 3;
   if (card.special === 'des_ambush') return card.damage + ((target && target.vuln > 0) ? 5 : 0);
   if (card.special === 'des_execute') return (target && target.maxHp && target.hp <= target.maxHp / 2) ? card.damage * 2 : card.damage;
+  if (card.special === 'des_left_cut' && C.desStance === 'L') return card.damage + 4;
   return card.damage;
 }
 
@@ -8112,6 +8342,10 @@ function calcCardBlk(card) {
   if (!C) return card.block;
   let blk = card.block;
   if (card.special === 'aes_matrix_wall') blk += C.aesSteps.filter(Boolean).length * 3;
+  if (card.special === 'des_right_wall' && C.desStance === 'R') blk += 4;
+  if (card.special === 'tdes_cycle_guard' && C.tdesStage === 2) blk += 4;
+  if (card.special === 'tdes_graveguard') blk += Math.min(4, C.exhaustPile.length);
+  if (card.special === 'aes_ready_guard' && C.aesSteps.filter(Boolean).length >= 2) blk += 3;
   const hasChecksum = (card.type === 'skill' && G.relics.includes('rel_checksum') && !C.firstSkillDone);
   if (blk === 0 && !hasChecksum) return 0;
   if (blk > 0) {
@@ -8147,18 +8381,27 @@ function formatCardDescDynamic(card, target, liveMode) {
     } else if (card.hits > 0 && card.damage > 0) {
       const raw = calcCardRawDmg(card, C.playedThisTurn, effTarget);
       const fin = calcDmg(raw, effTarget);
-      text = text.replace(/(\d+)(\s*點?傷害)/, `${formatNumSpan(fin, card.damage)}$2`);
+      if (card.special === 'des_left_cut') {
+        text += `（目前 ${formatNumSpan(fin, card.damage)} 傷害）`;
+      } else {
+        text = text.replace(/(\d+)(\s*點?傷害)/, `${formatNumSpan(fin, card.damage)}$2`);
+      }
     }
 
     if (card.block > 0) {
       const finBlk = calcCardBlk(card);
-      text = text.replace(/(\d+)(\s*點?格擋)/, `${formatNumSpan(finBlk, card.block)}$2`);
+      if (['des_right_wall', 'tdes_cycle_guard', 'tdes_graveguard', 'aes_ready_guard'].includes(card.special)) {
+        text += `（目前 ${formatNumSpan(finBlk, card.block)} 格擋）`;
+      } else {
+        text = text.replace(/(\d+)(\s*點?格擋)/, `${formatNumSpan(finBlk, card.block)}$2`);
+      }
     }
   }
   const kws = [];
   if (card.eternal) kws.push('永恆。');
   if (card.ethereal) kws.push('虛無。');
   if (card.exhaust) kws.push('消耗。');
+  if (card.innate) kws.push('固有（必在起始手牌）。');
   if (kws.length > 0) {
     text = text.replace(/(?:<br>\s*|\s)*(?:永恆。|虛無。|消耗。)+$/g, '').trim();
     text = (text ? text : '') + `<div class="card-kw-line">${kws.join(' ')}</div>`;
@@ -8393,6 +8636,15 @@ function applyEnemyDebuff(e, kind, amt) {
   return true;
 }
 
+function applyPlayerDebuff(C, kind, amt) {
+  if (C.artifact > 0) {
+    C.artifact--;
+    return false;
+  }
+  C[kind] += amt;
+  return true;
+}
+
 function hitEnemy(e, dmg, ignoreBlock = false) {
   if (!e || e.hp <= 0) return;
   let rem = dmg;
@@ -8415,6 +8667,11 @@ function hitEnemy(e, dmg, ignoreBlock = false) {
 function setDesStance(nextStance) {
   const C = G.combat;
   if (C.desStance !== nextStance) {
+    C.turnStanceChanges++;
+    if (C.turnStanceChanges === 2 && C.powerDesParity > 0) {
+      C.block += C.powerDesParity;
+      popUnitText(document.getElementById('hero-unit'), `終輪護陣 +${C.powerDesParity}盾`, '#38bdf8');
+    }
     if (C.powerDesMirror) {
       C.block += 2;
       const alive = C.enemies.filter(e => e.hp > 0);
@@ -8470,6 +8727,13 @@ function advance3Des() {
 
 async function triggerAes(stepIdx, token) {
   const C = G.combat;
+  if (!C.litNewStepThisTurn && !C.aesSteps[stepIdx] && (!C.isFinalAes || stepIdx !== 2)) {
+    C.litNewStepThisTurn = true;
+    if (C.powerAesInverse > 0) {
+      C.block += C.powerAesInverse;
+      popUnitText(document.getElementById('hero-unit'), `逆矩陣封存 +${C.powerAesInverse}盾`, '#38bdf8');
+    }
+  }
   C.aesSteps[stepIdx] = true;
   const needMix = !C.isFinalAes;
   if (C.aesSteps[0] && C.aesSteps[1] && (needMix ? C.aesSteps[2] : true) && C.aesSteps[3]) {
@@ -8492,7 +8756,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
   if (isBusy || !G || !G.combat) return;
   const C = G.combat;
   const card = C.hand[handIdx];
-  if (!card || card.cost > C.energy) return;
+  if (!card || card.cost > C.energy || cardPlayBlockReason(card, C)) return;
 
   const token = actionToken;
   isBusy = true;
@@ -8609,14 +8873,25 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
       else setDesStance('R');
       stanceHandled = true;
       break;
+    case 'des_reversal':
+      if (C.desStance === 'R') {
+        C.nextAtkBonus += 4;
+        setDesStance('L');
+      } else {
+        setDesStance('R');
+      }
+      stanceHandled = true;
+      break;
     case 'des_rush': if (C.desStance === 'L') extraDrawAfter += 1; break;
     case 'des_guardstep': C.nextAtkBonus += 3; break;
     case 'des_ambush': if (target && target.vuln > 0) { C.energy += 1; popUnitText(document.getElementById('hero-unit'), '+1 能量!', '#fde047'); } break;
     case 'des_flip_guard': if (C.desStance === 'R') extraDrawAfter += 1; break;
     case 'des_bloodrush': G.hp = Math.max(1, G.hp - 3); popUnitText(document.getElementById('hero-unit'), '-3 HP', '#ef4444'); break;
     case 'power_des_flow': C.powerDesFlow += 2; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-gold'); break;
+    case 'power_des_parity': C.powerDesParity += 7; break;
     case 'power_des_blade': C.powerDesBlade += 3; setDesStance('L'); stanceHandled = true; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-gold'); break;
     case 'next_atk_6': C.nextAtkBonus += 6; break;
+    case 'next_turn_draw': C.nextTurnExtraDraw += 1; break;
     case 'cleanse_status': {
       const removedSt = C.hand.filter(x => x.type === 'status');
       C.hand = C.hand.filter(x => x.type !== 'status');
@@ -8630,6 +8905,17 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
     case 'tdes_d_draw':
       if (C.tdesStage === 1) extraDrawAfter += 1;
       break;
+    case 'tdes_d_rebate':
+      if (C.tdesStage === 1) {
+        C.energy += 1;
+        popUnitText(document.getElementById('hero-unit'), '+1 能量', '#fde047');
+      }
+      break;
+    case 'tdes_purge_fault': {
+      const index = C.hand.findIndex(c => c.type === 'curse' || c.type === 'status');
+      if (index >= 0) exhaustCard(C.hand.splice(index, 1)[0], true);
+      break;
+    }
     case 'tdes_d_cleanse': {
       const removedSt = C.hand.filter(x => x.type === 'status');
       C.hand = C.hand.filter(x => x.type !== 'status');
@@ -8645,6 +8931,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
     }
     case 'tdes_ember': if (C.exhaustPile.length > 0) extraDrawAfter += 1; break;
     case 'power_tdes_draw': C.powerTdesDraw += 1; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-purple'); break;
+    case 'power_tdes_gate': C.powerTdesGate += 1; break;
     case 'tdes_fortify': {
       const addB = Math.max(6, Math.floor(C.block * 0.5));
       C.block += addB;
@@ -8698,8 +8985,10 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
     case 'aes_3_boost': C.nextAtkBonus += 4; aesTriggered = [2]; break;
     case 'aes_4': case 'aes_4_scale': aesTriggered = [3]; break;
     case 'aes_12': aesTriggered = [0, 1]; break;
+    case 'aes_13': aesTriggered = [0, 2]; break;
     case 'aes_14': aesTriggered = [0, 3]; break;
     case 'aes_23': aesTriggered = [1, 2]; break;
+    case 'aes_24': aesTriggered = [1, 3]; break;
     case 'aes_34': aesTriggered = [2, 3]; break;
     case 'aes_scan': {
       const lit = C.aesSteps.filter(Boolean).length;
@@ -8714,8 +9003,10 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
     }
     case 'power_aes_mana': C.powerAesMana += 1; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-blue'); break;
     case 'aes_nova': if (C.aesSteps.filter(Boolean).length >= 2) extraDrawAfter += 2; break;
+    case 'aes_ready_draw': extraDrawAfter += C.aesSteps.filter(Boolean).length >= 2 ? 2 : 1; break;
     case 'aes_full_round': aesTriggered = C.isFinalAes ? [0, 1, 3] : [0, 1, 2, 3]; break;
     case 'power_aes_arch': C.powerAesArch += 1; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-blue'); break;
+    case 'power_aes_inverse': C.powerAesInverse += 5; break;
     case 'power_aes': C.powerAes += 5; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-gold'); break;
     case 'add_wep': pendingInject = { cardId: 'st_wep', dest: 'discard' }; break;
     case 'uni_heal_4':
@@ -8856,6 +9147,38 @@ async function triggerBurnStatusCard(card, token) {
   renderCombat();
 }
 
+function resolveEndTurnCurses(C) {
+  const heroEl = document.getElementById('hero-unit');
+  for (const card of C.hand) {
+    let hpLoss = 0;
+    switch (card.special) {
+      case 'curse_weak':
+      case 'curse_frail': {
+        const weak = card.special === 'curse_weak';
+        const applied = applyPlayerDebuff(C, weak ? 'weak' : 'frail', 1);
+        popUnitText(heroEl, applied ? (weak ? '虛弱 +1' : '脆弱 +1') : '人工製品抵禦！', applied ? '#fda4af' : '#fde047');
+        break;
+      }
+      case 'curse_damage': {
+        const damage = C.intangible > 0 ? 1 : 2;
+        const blocked = Math.min(C.block, damage);
+        C.block -= blocked;
+        hpLoss = damage - blocked;
+        if (!hpLoss) popUnitText(heroEl, '格擋！', '#38bdf8');
+        break;
+      }
+      case 'curse_hand_hp':
+        hpLoss = C.hand.length;
+        break;
+    }
+    if (hpLoss > 0) {
+      G.hp = Math.max(0, G.hp - hpLoss);
+      popUnitText(heroEl, `${card.name} −${hpLoss} HP`, '#f87171');
+      if (G.hp <= 0 && !trySaveFromDeath(heroEl)) return;
+    }
+  }
+}
+
 async function endPlayerTurn() {
   if (isBusy || !G || !G.combat) return;
   const token = actionToken;
@@ -8864,6 +9187,8 @@ async function endPlayerTurn() {
   document.getElementById('btn-end-turn').disabled = true;
 
   const C = G.combat;
+  // 已存在的狀態才在本次敵方行動後結算。回合末新施加的層數留到下輪。
+  const expiringDebuffs = ['vuln', 'weak', 'frail'].filter(kind => C[kind] > 0);
   if (G.relics.includes('rel_sha') && C.energy > 0) {
     C.block += C.energy * 5;
     popUnitText(document.getElementById('hero-unit'), `+${C.energy * 5}盾`, '#38bdf8');
@@ -8872,6 +9197,9 @@ async function endPlayerTurn() {
     C.block += 5;
     popUnitText(document.getElementById('hero-unit'), '🪨 +5盾', '#38bdf8');
   }
+
+  resolveEndTurnCurses(C);
+  if (G.hp <= 0) { isBusy = false; showEnding(false); return; }
 
   // 棄置／虛無自動消耗／反噬狀態牌分離結算
   const burnHand = C.hand.filter(c => c.special === 'status_burn');
@@ -9002,15 +9330,13 @@ async function endPlayerTurn() {
       const appliedParts = [];
       let appliedVuln = false, appliedWeak = false, appliedFrail = false;
       for (const [k, amt, lbl] of debuffEntries) {
-        if (C.artifact > 0) {
-          C.artifact--;
-          blockedCnt++;
-        } else {
-          C[k] += amt;
+        if (applyPlayerDebuff(C, k, amt)) {
           appliedParts.push(`${lbl} +${amt}`);
           if (k === 'vuln') appliedVuln = true;
           else if (k === 'weak') appliedWeak = true;
           else if (k === 'frail') appliedFrail = true;
+        } else {
+          blockedCnt++;
         }
       }
       if (blockedCnt > 0 && appliedParts.length === 0) {
@@ -9042,15 +9368,15 @@ async function endPlayerTurn() {
   }
 
   if (token !== actionToken) return;
-  if (C.vuln > 0) C.vuln--;
-  if (C.weak > 0) C.weak--;
-  if (C.frail > 0) C.frail--;
+  expiringDebuffs.forEach(kind => { if (C[kind] > 0) C[kind]--; });
   if (C.intangible > 0) C.intangible--;
 
   C.turnNum++;
   C.playedThisTurn = 0;
   C.turnAtkCount = 0;
   C.turnSkillCount = 0;
+  C.turnStanceChanges = 0;
+  C.litNewStepThisTurn = false;
   C.energy = C.maxEnergy;
   let extraDraw = C.nextTurnExtraDraw || 0;
   C.nextTurnExtraDraw = 0;
@@ -9065,7 +9391,12 @@ async function endPlayerTurn() {
     extraDraw += 1;
     popUnitText(document.getElementById('hero-unit'), '📘 +4盾 +1牌', '#38bdf8');
   }
-  C.block = (C.powerRetain ? Math.min(12, C.block) : 0) + C.powerBlk + (C.powerAesArch * 3) + tomeBlk;
+  const gateTriggers = C.tdesStage === 1 ? C.powerTdesGate : 0;
+  if (gateTriggers > 0) {
+    extraDraw += gateTriggers;
+    popUnitText(document.getElementById('hero-unit'), `三重鑄門 +${gateTriggers * 5}盾 +${gateTriggers}牌`, '#c084fc');
+  }
+  C.block = (C.powerRetain ? Math.min(12, C.block) : 0) + C.powerBlk + (C.powerAesArch * 3) + tomeBlk + (5 * gateTriggers);
   if (C.powerDesBlade > 0) setDesStance('L');
   renderCombat();
   if (C.enemies.every(e => e.hp <= 0)) { isBusy = false; winCombat(); return; }
@@ -9124,7 +9455,7 @@ function showLinkedCardPreview(cardId, label, anchorEl) {
 }
 
 function buildCardElement(c, onClickFn, staticMode = false, handIdx = -1, liveMode = false, targetEnemy = null, suppressLinked = false) {
-  const playable = staticMode || (G && G.combat && c.special !== 'unplayable' && c.cost <= G.combat.energy);
+  const playable = staticMode || (G && G.combat && !cardPlayBlockReason(c, G.combat) && c.cost <= G.combat.energy);
   const colorCls = c.type === 'curse' ? 'c-curse'
     : c.type === 'status' ? 'c-status'
     : c.hero === 'DES' ? 'c-des'
@@ -9141,7 +9472,7 @@ function buildCardElement(c, onClickFn, staticMode = false, handIdx = -1, liveMo
     + (c.upgraded ? ' card-upgraded' : '')
     + (c._justDrawn ? ' card-entering' : '');
   div.innerHTML = `
-    <div class="card-orb">${c.special === 'unplayable' ? '✕' : c.cost}</div>
+    <div class="card-orb">${isCardUnplayable(c) ? '✕' : c.cost}</div>
     <div class="card-banner">${c.name}</div>
     <div class="card-art-frame">
       <div class="card-art-clip">${getCardArtSVG(c.art)}</div>
@@ -9204,7 +9535,7 @@ function renderCombat() {
   if (C.frail > 0) hb.appendChild(createStatusBadge('mb-frail', 'frail', `${C.frail}`, '脆弱', '💔', `從卡牌獲得的格擋減少 <span class="hl-b">25%</span>（剩餘 <span class="hl-b">${C.frail}</span> 回合）。`));
   if (C.nextAtkBonus > 0) hb.appendChild(createStatusBadge('mb-mech', 'next_atk', `+${C.nextAtkBonus}`, '蓄力增傷', '⚡', `本回合下一張攻擊牌傷害額外 <span class="hl-b">+${C.nextAtkBonus}</span>。`));
   if (C.bonusStr > 0) hb.appendChild(createStatusBadge('mb-mech', 'str', `+${C.bonusStr}`, '連擊力量', '⚙️', `本場戰鬥所有攻擊傷害額外 <span class="hl-b">+${C.bonusStr}</span>。`));
-  if (C.artifact > 0) hb.appendChild(createStatusBadge('mb-mech', 'artifact', `${C.artifact}`, '人工製品', '⚙️', `可抵禦接下來 <span class="hl-b">${C.artifact}</span> 次敵人施加的負面狀態（虛弱／易傷／脆弱）。`));
+  if (C.artifact > 0) hb.appendChild(createStatusBadge('mb-mech', 'artifact', `${C.artifact}`, '人工製品', '⚙️', `可抵禦接下來 <span class="hl-b">${C.artifact}</span> 次負面狀態（虛弱／易傷／脆弱）。`));
   if (C.powerBlk > 0) hb.appendChild(createStatusBadge('mb-blk', 'power_blk', `${C.powerBlk}`, '護身結界', '🛡️', `每回合開始自動獲得 <span class="hl-b">${C.powerBlk}</span> 點格擋。`));
   if (C.powerRetain) hb.appendChild(createStatusBadge('mb-mech', 'power_retain', '', '堅壁保留', '🔒', `回合結束時最多保留 <span class="hl-b">12</span> 點格擋至下回合。`));
   if (C.powerAes > 0) hb.appendChild(createStatusBadge('mb-mech', 'power_aes', `+${C.powerAes}`, '矩陣增幅', '💠', `每次 AES Round 爆發額外造成 <span class="hl-b">+${C.powerAes}</span> 全體傷害。`));
@@ -9216,6 +9547,9 @@ function renderCombat() {
   if (C.powerTdesDraw > 0) hb.appendChild(createStatusBadge('mb-weak', 'power_draw', `${C.powerTdesDraw}`, '灰燼汲取', '🃏', `每當有牌進入消耗堆（含虛無），額外抽 <span class="hl-b">${C.powerTdesDraw}</span> 張牌。`));
   if (C.powerAesMana > 0) hb.appendChild(createStatusBadge('mb-blk', 'power_mana', `+${C.powerAesMana}`, '魔力回流', '💠', `每次觸發 AES 爆發時，額外獲得 <span class="hl-b">${C.powerAesMana}</span> 點能量。`));
   if (C.powerAesArch > 0) hb.appendChild(createStatusBadge('mb-blk', 'power_arch', `${C.powerAesArch}`, '矩陣主宰', '🌟', `每回合開始自動點亮 <span class="hl-b">${C.powerAesArch}</span> 個矩陣步驟並獲 <span class="hl-b">${C.powerAesArch * 3}</span> 格擋。`));
+  if (C.powerDesParity > 0) hb.appendChild(createStatusBadge('mb-blk', 'power_blk', `${C.powerDesParity}`, '終輪護陣', '🛡️', `每回合第 2 次切換 L / R 姿態時獲得 ${C.powerDesParity} 點格擋。`));
+  if (C.powerTdesGate > 0) hb.appendChild(createStatusBadge('mb-weak', 'power_retain', `${C.powerTdesGate}`, '三重鑄門', '🔒', `在 D 態開始回合時，獲得 ${C.powerTdesGate * 5} 點格擋並額外抽 ${C.powerTdesGate} 張牌。`));
+  if (C.powerAesInverse > 0) hb.appendChild(createStatusBadge('mb-blk', 'power_aes', `${C.powerAesInverse}`, '逆矩陣封存', '💠', `每回合首次點亮新的矩陣步驟時，獲得 ${C.powerAesInverse} 點格擋。`));
 
   const mb = document.getElementById('hero-mech-bar');
   if (G.hero.id === 'DES') {
@@ -10114,6 +10448,16 @@ const EVENT_ACTION_RELIC_PREVIEW = {
   get_mirror:      'rel_mirror',
   get_cipher_tome: 'rel_cipher_tome'
 };
+const EVENT_CURSE_BY_ACTION = {
+  get_bloodkey: 'cur_packet_echo',
+  get_mirror: 'cur_latency',
+  neutral_heal: 'cur_integrity_break',
+  up1_gold40: 'cur_heat_damage',
+  get_rc4: 'cur_malformed',
+  get_otp: 'cur_overcommit',
+  gold_75: 'cur_dead_payload',
+  get_rsa_9: 'cur_residual_load'
+};
 
 function showEventCardHoverPreview(cardId, anchorEl) {
   const pop = document.getElementById('ev-hover-card-pop');
@@ -10183,6 +10527,7 @@ function openEventFromId(evId, doSave = false) {
     const previewCid = EVENT_ACTION_CARD_PREVIEW[o.a];
     const previewRid = EVENT_ACTION_RELIC_PREVIEW[o.a];
     const previewRel = previewRid ? GAME_DATA.relics[previewRid] : null;
+    const curse = GAME_DATA.cards[EVENT_CURSE_BY_ACTION[o.a]];
     const previewTag = previewCid
       ? '<span class="ev-choice-preview-tag">🔍 預覽卡牌</span>'
       : (previewRel ? '<span class="ev-choice-preview-tag" style="color:#e9d5ff;background:rgba(107,33,168,0.45);border-color:rgba(192,132,252,0.55);">🏺 預覽遺物</span>' : '');
@@ -10190,6 +10535,15 @@ function openEventFromId(evId, doSave = false) {
       ? `<div style="margin-top:5px;font-size:0.82rem;font-weight:600;color:#cbd5e1;line-height:1.4;">${previewRel.icon} ${previewRel.name}：${previewRel.desc}</div>`
       : '';
     b.innerHTML = `<div>[ ${o.t} ] <span style="color:#93c5fd;font-size:0.86rem;margin-left:6px;">${o.s}</span>${previewTag}</div>${relicSubLine}`;
+    if (curse) {
+      const cost = document.createElement('div');
+      cost.className = 'ev-curse-cost';
+      const detail = curse.innate ? '必在起始手牌。'
+        : curse.ethereal ? '留在手中時於回合末消耗。'
+        : curse.desc.replace(/^無法打出。(?=.)/, '');
+      cost.textContent = `附帶詛咒【${curse.name}】 · ${detail}`;
+      b.appendChild(cost);
+    }
     if (previewCid) {
       b.addEventListener('mouseenter', () => showEventCardHoverPreview(previewCid, b));
       b.addEventListener('mouseleave', hideEventCardHoverPreview);
@@ -10382,6 +10736,14 @@ function runEventAction(act) {
     msg = `硬接重擊失去 9 生命，獲得無色金卡【${card.name}】！`;
   }
 
+  const curseId = EVENT_CURSE_BY_ACTION[act];
+  if (curseId) {
+    const curse = cloneCard(curseId);
+    G.deck.push(curse);
+    markCardsSeen([curseId]);
+    previewCards.push(curse);
+    msg += ` 詛咒【${curse.name}】加入牌組。`;
+  }
   showEventResult(msg, previewCards);
 }
 
