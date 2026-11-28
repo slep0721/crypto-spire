@@ -367,21 +367,33 @@ std::vector<Card> buildCards() {
         {"aes_r_archmage","矩陣主宰","AES","power","rare","aes_r_archmage",2, 0,0,0, 0,0,0,0, false,false,"power_aes_arch",
          "每回合開始自動點亮 1 個未點亮的矩陣步驟並獲 3 格擋。"},
 
-        // ==================== 無色卡（不屬於任何職業，僅於商店或事件出現：2 白 + 3 藍 + 2 金） ====================
+        // ==================== 無色卡（不屬於任何職業，僅於商店或事件出現：4 白 + 5 藍 + 4 金 = 13 張） ====================
         {"uni_c_sig","印記護盾","NEUTRAL","skill","common","uni_c_sig",1, 0,0,6, 1,0,0,0, false,false,"none",
          "獲得 6 點格擋，抽 1 張牌。"},
         {"uni_c_pad","輕甲填充","NEUTRAL","skill","common","uni_c_pad",0, 0,0,4, 1,0,0,0, false,true,"none",
          "獲得 4 點格擋，抽 1 張牌。消耗。"},
+        {"uni_c_dart","飛針突刺","NEUTRAL","attack","common","uni_c_dart",0, 4,1,0, 0,0,1,0, false,false,"none",
+         "造成 4 點傷害，給予 1 層易傷。"},
+        {"uni_c_bandage","應急繃帶","NEUTRAL","skill","common","uni_c_bandage",0, 0,0,3, 0,0,0,0, false,true,"uni_heal_4",
+         "獲得 3 點格擋並回復 4 點生命。消耗。"},
         {"uni_u_sha","聖光淨化","NEUTRAL","skill","uncommon","uni_u_sha",1, 4,1,8, 0,0,0,0, true,false,"cleanse_status",
          "消除狀態牌，獲得 8 點格擋，對全體造成 4 點傷害。"},
         {"uni_u_dh","靈力湧現","NEUTRAL","skill","uncommon","uni_u_dh",1, 0,0,6, 1,2,0,0, false,true,"none",
          "獲得 6 點格擋與 2 點能量，抽 1 張牌。消耗。"},
         {"uni_u_rc4","疾速透支","NEUTRAL","skill","uncommon","uni_u_rc4",0, 0,0,0, 2,1,0,0, false,true,"add_wep",
          "抽 2 張牌，獲得 1 點能量，將 1 張雜訊放入棄牌堆。消耗。"},
+        {"uni_u_panacea","萬能解毒劑","NEUTRAL","skill","uncommon","uni_u_panacea",0, 0,0,0, 1,0,0,0, false,true,"uni_artifact_1",
+         "獲得 1 層人工製品，抽 1 張牌。消耗。"},
+        {"uni_u_mind_blast","牌庫衝擊","NEUTRAL","attack","uncommon","uni_u_mind_blast",1, 4,1,0, 0,0,0,0, false,false,"scale_draw_pile",
+         "造成 4 點傷害，抽牌堆每有 1 張牌額外 +1 傷害。"},
         {"uni_r_rsa","破甲重錘","NEUTRAL","attack","rare","uni_r_rsa",2, 15,1,0, 0,0,2,2, false,false,"none",
          "造成 15 點傷害，給予 2 層易傷與 2 層虛弱。"},
         {"uni_r_otp","絕命密卷","NEUTRAL","skill","rare","uni_r_otp",0, 0,0,0, 1,0,2,2, true,true,"none",
          "對全體敵人給予 2 層易傷與 2 層虛弱，抽 1 張牌。消耗。"},
+        {"uni_r_apotheosis","全軍鍛造","NEUTRAL","skill","rare","uni_r_apotheosis",2, 0,0,0, 0,0,0,0, false,true,"uni_upgrade_all",
+         "本場戰鬥中，將手牌與牌堆中所有卡牌升級！消耗。"},
+        {"uni_r_phantom_cloak","虛空斗篷","NEUTRAL","skill","rare","uni_r_phantom_cloak",1, 0,0,6, 0,0,0,0, false,true,"uni_intangible_1",
+         "獲得 6 點格擋與 1 層無實體。虛無。消耗。", true},
 
         // ==================== 狀態牌 ====================
         {"st_corrupt","竄改封包","STATUS","status","status","st_corrupt",1, 0,0,0, 0,0,0,0, false,true,"status_burn",
@@ -3050,7 +3062,6 @@ void writeHTMLBody(std::ofstream& out) {
         <button class="settings-mute-btn" id="btn-bgm-mute" onclick="toggleBgmMute()" title="靜音／取消靜音">🔊</button>
         <input type="range" id="rng-bgm-vol" class="bgm-slider" min="0" max="100" step="1" value="70" oninput="onBgmVolumeInput(this.value)">
       </div>
-      <div class="settings-bgm-now" id="set-bgm-now">目前曲目：常態探索 BGM</div>
     </div>
     <button class="action-btn primary" id="btn-set-resume" onclick="closeSettingsModal()">返回遊戲</button>
     <button class="action-btn" id="btn-set-fs" onclick="toggleFullscreen()">⛶ 切換全螢幕模式</button>
@@ -4189,6 +4200,48 @@ function getCardArtSVG(art) {
       <circle cx="82" cy="48" r="7" fill="#dc2626" stroke="#fde047" stroke-width="1.6"/>
       <path d="M46 14 Q65 2 84 14" stroke="#f97316" stroke-width="3" fill="none"/>
     `),
+    uni_c_dart: wrap('uni_c_dart','#1f232c','#0b0e14','#fb923c',78,36,`
+      <path d="M12 56 L78 24" stroke="#fb923c" stroke-width="3.2" stroke-dasharray="6 4" opacity="0.82"/>
+      <polygon points="108,14 68,28 74,40" fill="#e2e8f0" stroke="#fef08a" stroke-width="1.8"/>
+      <path d="M56 36 L68 28 L74 40 L60 44 Z" fill="#94a3b8"/>
+      <circle cx="98" cy="20" r="14" fill="none" stroke="#f97316" stroke-width="2" stroke-dasharray="4 3"/>
+      <path d="M98 10 L114 26 M112 10 L96 28" stroke="#fde047" stroke-width="2.2" stroke-linecap="round"/>
+    `),
+    uni_c_bandage: wrap('uni_c_bandage','#0f2922','#071410','#4ade80',65,38,`
+      <rect x="24" y="24" width="82" height="28" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2.2" transform="rotate(-14 65 38)"/>
+      <rect x="24" y="24" width="82" height="28" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.2" transform="rotate(14 65 38)"/>
+      <rect x="60" y="22" width="10" height="32" rx="2.5" fill="#22c55e" stroke="#dcfce7" stroke-width="1.2"/>
+      <rect x="49" y="33" width="32" height="10" rx="2.5" fill="#22c55e" stroke="#dcfce7" stroke-width="1.2"/>
+      <circle cx="30" cy="18" r="3" fill="#86efac"/><circle cx="102" cy="18" r="2.5" fill="#4ade80"/><circle cx="96" cy="60" r="3.2" fill="#86efac"/>
+    `),
+    uni_u_panacea: wrap('uni_u_panacea','#29200e','#120d06','#fde047',65,40,`
+      <circle cx="65" cy="40" r="28" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="7 4"/>
+      <rect x="57" y="10" width="16" height="7" rx="2" fill="#b45309" stroke="#fef08a" stroke-width="1.4"/>
+      <path d="M59 17 H71 V26 L86 52 C88 57 84 63 78 63 H52 C46 63 42 57 44 52 L59 26 Z" fill="#1e293b" stroke="#fde047" stroke-width="2.2"/>
+      <path d="M51 44 H79 L83 53 C84 56 81 59 77 59 H53 C49 59 46 56 47 53 Z" fill="#facc15"/>
+      <polygon points="65,31 69,38 65,45 61,38" fill="#fef9c3"/>
+    `),
+    uni_u_mind_blast: wrap('uni_u_mind_blast','#1a1438','#0a0818','#38bdf8',65,38,`
+      <rect x="14" y="16" width="22" height="32" rx="3" fill="#1e293b" stroke="#94a3b8" stroke-width="1.6" transform="rotate(-16 25 32)"/>
+      <rect x="24" y="20" width="22" height="32" rx="3" fill="#334155" stroke="#cbd5e1" stroke-width="1.6" transform="rotate(-6 35 36)"/>
+      <path d="M46 38 Q72 16 118 38 Q72 60 46 38 Z" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2.2"/>
+      <line x1="48" y1="38" x2="118" y2="38" stroke="#e0f2fe" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="64" cy="38" r="10" fill="#7c3aed" stroke="#7dd3fc" stroke-width="2.2"/>
+      <circle cx="64" cy="38" r="4" fill="#ffffff"/>
+    `),
+    uni_r_apotheosis: wrap('uni_r_apotheosis','#33220a','#140d04','#fef08a',65,36,`
+      <polygon points="24,64 106,64 94,48 36,48" fill="#475569" stroke="#fde047" stroke-width="2"/>
+      <path d="M22 44 H108 L96 54 H34 Z" fill="#64748b" stroke="#fef08a" stroke-width="2"/>
+      <path d="M46 36 L65 10 L84 36" fill="none" stroke="#fde047" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M65 14 V44 M54 27 H76" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round"/>
+      <circle cx="34" cy="24" r="3" fill="#fef08a"/><circle cx="96" cy="22" r="3.5" fill="#facc15"/><circle cx="88" cy="34" r="2.5" fill="#ffffff"/>
+    `),
+    uni_r_phantom_cloak: wrap('uni_r_phantom_cloak','#1b1630','#090812','#cbd5e1',65,38,`
+      <path d="M65 10 C44 10 34 26 30 66 Q48 56 65 66 Q82 56 100 66 C96 26 86 10 65 10 Z" fill="rgba(148,163,184,0.34)" stroke="#e2e8f0" stroke-width="2.2"/>
+      <path d="M65 16 C54 16 48 26 48 38 C56 42 74 42 82 38 C82 26 76 16 65 16 Z" fill="#0f172a" stroke="#a855f7" stroke-width="1.8"/>
+      <circle cx="59" cy="28" r="2.6" fill="#38bdf8"/><circle cx="71" cy="28" r="2.6" fill="#38bdf8"/>
+      <path d="M24 44 Q42 36 52 46 M78 46 Q90 36 108 44" stroke="#c084fc" stroke-width="2" fill="none" opacity="0.72"/>
+    `),
 
     // ==================== 狀態牌（3 張獨立異常插畫） ====================
     st_corrupt: wrap('st_corrupt','#240a0d','#100507','#ef4444',65,38,`
@@ -4593,6 +4646,9 @@ function upgradeCardObj(c) {
     aes_r_full_round: { cost: -1 },
     aes_r_archmage:   { cost: -1 },
     uni_u_dh:         { cost: -1 },
+    uni_u_mind_blast: { cost: -1 },
+    uni_r_apotheosis: { cost: -1 },
+    uni_r_phantom_cloak:{ cost: -1 },
     // === 減益層數強化（易傷 / 虛弱 +1 層） ===
     des_ebox:         { dmg: 2, vuln: 1 },
     des_c_sweep:      { dmg: 2, vuln: 1 },
@@ -4627,6 +4683,9 @@ function upgradeCardObj(c) {
     aes_r_final:      { dmg: 3, draw: 1 },
     uni_c_sig:        { blk: 1, draw: 1 },
     uni_c_pad:        { blk: 1, draw: 1 },
+    uni_c_dart:       { dmg: 2, vuln: 1 },
+    uni_c_bandage:    { blk: 3 },
+    uni_u_panacea:    { draw: 1 },
     uni_u_rc4:        { draw: 1, energy: 1 }
   };
   const spec = specMap[c.id];
@@ -4850,21 +4909,23 @@ function loadSavedGame() {
 const BGM_VOL_KEY = 'crypto_spire_bgm_vol_v1';
 const BGM_MUTE_KEY = 'crypto_spire_bgm_mute_v1';
 // 經實測 RMS 響度平衡（統一控制於舒適區間約 -16.2 ~ -17.3 dBFS，高頻失真搖滾額外柔和收斂避免過吵）：
-// - normal (bgm_normal.mp3): RMS -11.53 dB (P75 -8.32 dB)  -> gain 0.58 (-4.73 dB) => -16.26 dB
+// - title  (bgm_title.mp3):  RMS -15.60 dB (P75 -14.61 dB) -> gain 0.88 (-1.11 dB) => -16.71 dB
+// - normal (bgm_normal.mp3): RMS -11.53 dB (P75  -8.32 dB) -> gain 0.58 (-4.73 dB) => -16.26 dB
 // - battle (bgm_battle.mp3): RMS -14.84 dB (P75 -14.02 dB) -> gain 0.85 (-1.41 dB) => -16.25 dB
 // - elite  (bgm_elite.mp3):  RMS -12.01 dB (P75 -11.25 dB) -> gain 0.56 (-5.04 dB) => -17.05 dB
-// - boss   (bgm_boss.mp3):   RMS -10.39 dB (P75 -9.88 dB)  -> gain 0.45 (-6.94 dB) => -17.33 dB
+// - boss   (bgm_boss.mp3):   RMS -10.39 dB (P75  -9.88 dB) -> gain 0.45 (-6.94 dB) => -17.33 dB
 const BGM_TRACKS = {
-  normal: { src: 'assets/bgm/bgm_normal.mp3', gain: 0.58, restartOnSwitch: false, label: '常態探索 BGM' },
-  battle: { src: 'assets/bgm/bgm_battle.mp3', gain: 0.85, restartOnSwitch: true,  label: '一般戰鬥 BGM' },
-  elite:  { src: 'assets/bgm/bgm_elite.mp3',  gain: 0.56, restartOnSwitch: true,  label: '精英戰鬥 BGM' },
-  boss:   { src: 'assets/bgm/bgm_boss.mp3',   gain: 0.45, restartOnSwitch: true,  label: '首領戰鬥 BGM' }
+  title:  { src: 'assets/bgm/bgm_title.mp3',  gain: 0.88, restartOnSwitch: false },
+  normal: { src: 'assets/bgm/bgm_normal.mp3', gain: 0.58, restartOnSwitch: false },
+  battle: { src: 'assets/bgm/bgm_battle.mp3', gain: 0.85, restartOnSwitch: true  },
+  elite:  { src: 'assets/bgm/bgm_elite.mp3',  gain: 0.56, restartOnSwitch: true  },
+  boss:   { src: 'assets/bgm/bgm_boss.mp3',   gain: 0.45, restartOnSwitch: true  }
 };
 const bgmAudioPool = {};
 let bgmVolume = 0.7;
 let bgmMuted = false;
 let bgmCurrentKey = null;
-let bgmDesiredKey = 'normal';
+let bgmDesiredKey = 'title';
 let bgmFadeTimer = null;
 let bgmUnlockInstalled = false;
 
@@ -4922,7 +4983,6 @@ function updateBgmUI() {
   const val = document.getElementById('set-bgm-val');
   const btn = document.getElementById('btn-bgm-mute');
   const tbBtn = document.getElementById('tb-bgm-btn');
-  const nowEl = document.getElementById('set-bgm-now');
   if (rng) rng.value = String(pct);
   if (val) val.textContent = effMuted ? '靜音' : `${pct}%`;
   if (btn) {
@@ -4932,11 +4992,6 @@ function updateBgmUI() {
   if (tbBtn) {
     tbBtn.textContent = effMuted ? '🔇' : (pct < 40 ? '🔉' : '🔊');
     tbBtn.title = effMuted ? '背景音樂：已靜音（點擊開啟）' : `背景音樂：${pct}%（點擊靜音）`;
-  }
-  if (nowEl) {
-    const rk = resolveBgmTrackKey(bgmDesiredKey || 'normal');
-    const lbl = BGM_TRACKS[rk] ? BGM_TRACKS[rk].label : '常態探索 BGM';
-    nowEl.textContent = `目前曲目：${lbl}`;
   }
 }
 
@@ -5053,6 +5108,7 @@ function fadeActiveBgmToTarget(durationMs = 360) {
 }
 
 function getDesiredBgmKeyForScreen(screenId) {
+  if (screenId === 'scr-home' || screenId === 'scr-select') return 'title';
   if (screenId === 'scr-combat' && G && G.combat) {
     if (G.combat.kind === 'boss' || G.combat.kind === 'final_boss') return 'boss';
     if (G.combat.kind === 'elite') return 'elite';
@@ -7851,6 +7907,7 @@ function calcCardRawDmg(card, playedBefore = null, target = null) {
   const played = (playedBefore !== null) ? playedBefore : C.playedThisTurn;
   if (card.special === 'scale_played') return card.damage + played * 2;
   if (card.special === 'scale_exhaust') return card.damage + (C.exhaustPile ? C.exhaustPile.length : 0) * 4;
+  if (card.special === 'scale_draw_pile') return card.damage + (C.drawPile ? C.drawPile.length : 0);
   if (card.special === 'dmg_eq_blk') return C.block;
   if (card.special === 'aes_4_scale') return card.damage + C.aesSteps.filter(Boolean).length * 3;
   if (card.special === 'des_ambush') return card.damage + ((target && target.vuln > 0) ? 5 : 0);
@@ -8488,6 +8545,35 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
     case 'power_aes_arch': C.powerAesArch += 1; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-blue'); break;
     case 'power_aes': C.powerAes += 5; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-gold'); break;
     case 'add_wep': pendingInject = { cardId: 'st_wep', dest: 'discard' }; break;
+    case 'uni_heal_4':
+      G.hp = Math.min(G.maxHp, G.hp + 4);
+      pulseAura(document.getElementById('hero-unit'), 'aura-pulse-blue');
+      popUnitText(document.getElementById('hero-unit'), '💚 +4 HP', '#4ade80');
+      break;
+    case 'uni_artifact_1':
+      C.artifact += 1;
+      pulseAura(document.getElementById('hero-unit'), 'aura-pulse-gold');
+      popUnitText(document.getElementById('hero-unit'), '⚙️ 人工製品 +1!', '#fde047');
+      break;
+    case 'uni_intangible_1':
+      C.intangible += 1;
+      pulseAura(document.getElementById('hero-unit'), 'aura-pulse-purple');
+      popUnitText(document.getElementById('hero-unit'), '👻 無實體 +1!', '#e2e8f0');
+      break;
+    case 'uni_upgrade_all': {
+      let upCnt = 0;
+      [C.hand, C.drawPile, C.discardPile].forEach(pile => {
+        pile.forEach(x => {
+          if (!x.upgraded && x.type !== 'status' && x.type !== 'curse') {
+            upgradeCardObj(x);
+            upCnt++;
+          }
+        });
+      });
+      pulseAura(document.getElementById('hero-unit'), 'aura-pulse-gold');
+      popUnitText(document.getElementById('hero-unit'), `⚒️ 全軍鍛造 ×${upCnt}`, '#fde047');
+      break;
+    }
   }
 
   // DES 核心被動：未指定特殊控態時，打出攻擊牌自動切 R 態、技能牌自動切 L 態
