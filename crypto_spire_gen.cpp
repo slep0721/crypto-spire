@@ -468,10 +468,12 @@ std::vector<Enemy> buildEnemies() {
         {"en_kpa","明文獵手","elite","elite_hunter", 88, 14, 14,"kpa"},
         {"en_cpa","神諭魔像","elite","elite_obelisk", 94, 16, 16,"cpa"},
         {"en_nemesis","虛影密使","elite","elite_nemesis", 70, 12, 10,"nemesis"},
-        // 最終首領
+        // 塔頂首領池（每局隨機抽出 1 隻作為該局首領）
         {"en_boss","暴力破解巨像","boss","boss_colossus", 168, 17, 16,"boss"},
-        // 進階 Lv.5 最終試煉隱藏首領（佔位符，待後續補完專屬細節）
-        {"en_final_boss","終焉密鑰（佔位首領）","final_boss","boss_final", 220, 18, 18,"final_boss", 2}
+        {"en_boss_mitm","中間人幻影 (MITM)","boss","boss_mitm", 156, 14, 16,"boss_mitm", 2},
+        {"en_boss_ddos","洪流核心 (DDoS)","boss","boss_ddos", 162, 15, 14,"boss_ddos"},
+        // 進階 Lv.5 最終試煉隱藏首領（佔位符，待後續接入專屬圖片與機制）
+        {"en_final_boss","終焉「CodeName:Lee」","final_boss","boss_final", 220, 18, 18,"final_boss", 2}
     };
 }
 
@@ -3289,6 +3291,42 @@ function getEnemySpriteSVG(art) {
       <circle cx="60" cy="68" r="7" fill="#ef4444"/><circle cx="130" cy="68" r="7" fill="#ef4444"/>
     </svg>`;
   }
+  if (art === 'boss_mitm') {
+    return `<svg width="186" height="196" viewBox="0 0 190 198">
+      <defs>
+        <linearGradient id="sgMitmL" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0c4a6e"/></linearGradient>
+        <linearGradient id="sgMitmR" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c026d3"/><stop offset="100%" stop-color="#581c87"/></linearGradient>
+      </defs>
+      <ellipse cx="95" cy="184" rx="70" ry="12" fill="rgba(0,0,0,0.7)"/>
+      <!-- 雙半劫持斗篷（左藍右紫，中間攔截訊號） -->
+      <path d="M95 16 L36 62 L24 172 L95 154 Z" fill="url(#sgMitmL)" stroke="#7dd3fc" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M95 16 L154 62 L166 172 L95 154 Z" fill="url(#sgMitmR)" stroke="#f0abfc" stroke-width="3" stroke-linejoin="round"/>
+      <!-- 中央攔截稜鏡與面具 -->
+      <polygon points="95,30 124,78 95,126 66,78" fill="#090d16" stroke="#fde047" stroke-width="3.2"/>
+      <line x1="95" y1="30" x2="95" y2="126" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="4 3"/>
+      <circle cx="82" cy="74" r="6" fill="#38bdf8"/><circle cx="108" cy="74" r="6" fill="#f0abfc"/>
+      <path d="M22 104 Q56 84 68 96 M168 104 Q134 84 122 96" fill="none" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+    </svg>`;
+  }
+  if (art === 'boss_ddos') {
+    return `<svg width="186" height="196" viewBox="0 0 190 198">
+      <defs>
+        <radialGradient id="sgDdosCore" cx="50%" cy="50%" r="52%"><stop offset="0%" stop-color="#fef08a"/><stop offset="45%" stop-color="#f97316"/><stop offset="100%" stop-color="#7c2d12" stop-opacity="0"/></radialGradient>
+        <linearGradient id="sgDdosBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#9a3412"/><stop offset="55%" stop-color="#450a0a"/><stop offset="100%" stop-color="#180507"/></linearGradient>
+      </defs>
+      <ellipse cx="95" cy="184" rx="74" ry="12" fill="rgba(0,0,0,0.72)"/>
+      <circle cx="95" cy="96" r="76" fill="url(#sgDdosCore)"/>
+      <!-- 環繞洪流封包衛星群 -->
+      <g fill="#f97316" stroke="#fef08a" stroke-width="2">
+        <polygon points="34,42 48,34 52,50 38,56"/><polygon points="156,42 142,34 138,50 152,56"/>
+        <polygon points="20,104 34,94 36,112 22,118"/><polygon points="170,104 156,94 154,112 168,118"/>
+        <polygon points="44,154 58,144 62,160 48,166"/><polygon points="146,154 132,144 128,160 142,166"/>
+      </g>
+      <polygon points="95,22 148,54 148,136 95,168 42,136 42,54" fill="url(#sgDdosBody)" stroke="#fb923c" stroke-width="4"/>
+      <polygon points="95,44 128,66 128,124 95,146 62,124 62,66" fill="#1c0a0a" stroke="#fde047" stroke-width="2.4"/>
+      <path d="M98 56 L78 98 H96 L88 134 L116 88 H98 Z" fill="#fde047" stroke="#f97316" stroke-width="2"/>
+    </svg>`;
+  }
   if (art === 'boss_final') {
     return `<svg width="196" height="206" viewBox="0 0 200 206">
       <defs>
@@ -4275,9 +4313,9 @@ const MAX_ASCENSION_LEVEL = 5;
 const ASCENSION_RULES = {
   1: { name: '進階之災', desc: '每場戰鬥開始時，在抽牌堆塞入 1 張詛咒牌【進階之災】（永恆、虛無）。' },
   2: { name: '腰帶緊縮', desc: '商人刪卡費用變為 75 起（依序 125、175…），且藥水欄位由 3 減少為 2。' },
-  3: { name: '貧乏',     desc: '戰鬥與商店的稀有（金）卡出現機率更低。' },
+  3: { name: '貧乏',     desc: '金卡出現率降低（普通戰 5%→3%、精英戰 20%→10%），且角色初始僅擁有 80% 生命值。' },
   4: { name: '強勁攻勢', desc: '所有敵人變得更強（生命值 +15%～18%、攻擊力 +15%）。' },
-  5: { name: '最終試煉', desc: '擊敗首領後回復 80% 生命，進入隱藏終章地圖（商人 → 火堆 → 最終 Boss）。' }
+  5: { name: '最終試煉', desc: '擊敗首領後回復 80% 生命，進入隱藏終章地圖（商人 → 火堆 → 終焉「CodeName:Lee」）。' }
 };
 let previewHeroId = null;
 let aesSelectedBits = 128;
@@ -4460,6 +4498,7 @@ function saveFloorSnapshot(phase, roomData = null) {
     shopRemoveCount: G.shopRemoveCount || 0,
     ascension: G.ascension || 0,
     act: G.act || 1,
+    act1BossId: G.act1BossId || 'en_boss',
     incenseCount: G.incenseCount || 0,
     lamentCharges: G.lamentCharges,
     map: deepClone(G.map),
@@ -4533,6 +4572,7 @@ function loadSavedGame() {
       shopRemoveCount: snap.shopRemoveCount || 0,
       ascension: snap.ascension || 0,
       act: snap.act || 1,
+      act1BossId: snap.act1BossId || 'en_boss',
       incenseCount: snap.incenseCount || 0,
       lamentCharges: snap.lamentCharges || 0,
       map: deepClone(snap.map),
@@ -4588,15 +4628,16 @@ function loadSavedGame() {
 // ==================== 背景音樂 (BGM) 管理與響度平衡系統 ====================
 const BGM_VOL_KEY = 'crypto_spire_bgm_vol_v1';
 const BGM_MUTE_KEY = 'crypto_spire_bgm_mute_v1';
-// 經實測 RMS 響度平衡（統一基準約 -15.6 dBFS）：
-// - normal (bgm_normal.mp3): 實測 RMS -11.53 dB (P75 -8.32 dB) -> gain 0.62 (-4.15 dB) => -15.68 dB
-// - battle (bgm_battle.mp3): 實測 RMS -14.84 dB (P75 -14.02 dB) -> gain 0.92 (-0.72 dB) => -15.56 dB
-// - elite / boss 預留曲目槽（後續接入音檔時只需填入 src 與校準後 gain）
+// 經實測 RMS 響度平衡（統一控制於舒適區間約 -16.2 ~ -17.3 dBFS，高頻失真搖滾額外柔和收斂避免過吵）：
+// - normal (bgm_normal.mp3): RMS -11.53 dB (P75 -8.32 dB)  -> gain 0.58 (-4.73 dB) => -16.26 dB
+// - battle (bgm_battle.mp3): RMS -14.84 dB (P75 -14.02 dB) -> gain 0.85 (-1.41 dB) => -16.25 dB
+// - elite  (bgm_elite.mp3):  RMS -12.01 dB (P75 -11.25 dB) -> gain 0.56 (-5.04 dB) => -17.05 dB
+// - boss   (bgm_boss.mp3):   RMS -10.39 dB (P75 -9.88 dB)  -> gain 0.45 (-6.94 dB) => -17.33 dB
 const BGM_TRACKS = {
-  normal: { src: 'assets/bgm/bgm_normal.mp3', gain: 0.62, restartOnSwitch: false, label: '常態探索 BGM' },
-  battle: { src: 'assets/bgm/bgm_battle.mp3', gain: 0.92, restartOnSwitch: true,  label: '一般戰鬥 BGM' },
-  elite:  { src: null, gain: 0.92, restartOnSwitch: true, fallback: 'battle', label: '精英戰鬥 BGM' },
-  boss:   { src: null, gain: 0.92, restartOnSwitch: true, fallback: 'battle', label: '首領戰鬥 BGM' }
+  normal: { src: 'assets/bgm/bgm_normal.mp3', gain: 0.58, restartOnSwitch: false, label: '常態探索 BGM' },
+  battle: { src: 'assets/bgm/bgm_battle.mp3', gain: 0.85, restartOnSwitch: true,  label: '一般戰鬥 BGM' },
+  elite:  { src: 'assets/bgm/bgm_elite.mp3',  gain: 0.56, restartOnSwitch: true,  label: '精英戰鬥 BGM' },
+  boss:   { src: 'assets/bgm/bgm_boss.mp3',   gain: 0.45, restartOnSwitch: true,  label: '首領戰鬥 BGM' }
 };
 const bgmAudioPool = {};
 let bgmVolume = 0.7;
@@ -5056,7 +5097,9 @@ const ENEMY_SKILL_SUMMARY = {
   cpa:        '精英循環：手牌塞入「竄改封包」＋2 層脆弱 → 高傷重擊 → 厚重格擋。',
   nemesis:    '精英 3 回合節奏：攻擊 → 進入 1 層無實體（0 傷害）→ 無實體期間交替發動重擊或「虛空雜波（抽牌堆塞干擾雜波＋1 虛弱）」。',
   boss:       '首領循環：推進破解進度＋力量 → 2 連擊 → 抽牌堆塞「竄改封包」＋虛弱/脆弱 → 格擋 → 重擊；破解達 100% 時發動毀滅一擊！',
-  final_boss: '【進階 Lv.5 最終試煉 · 佔位首領】開場 2 層人工製品，循環：厚重格擋 → 2 連擊 → 抽牌堆塞「竄改封包」＋虛弱/脆弱 → 強化 +2 力量 → 重擊（正式機制待後續補完）。'
+  boss_mitm:  '首領開場自帶 2 層人工製品；循環：封包劫持（抽牌堆塞干擾雜波＋虛弱/脆弱）→ 2 連擊 → 厚重格擋 → 強化（交替 +2 力量／1 層無實體）→ 重擊。',
+  boss_ddos:  '首領循環：單擊 → 洪流淹沒（棄牌堆塞「WEP 雜訊」＋2 層脆弱）→ 3 連擊彈幕 → 格擋 → 強化 +2 力量。',
+  final_boss: '【進階 Lv.5 隱藏首領｜終焉「CodeName:Lee」】佔位版本（後續將更新專屬立繪與機制）：開場 2 層人工製品，循環：厚重格擋 → 2 連擊 → 終焉雜訊 → 強化 +2 力量 → 毀滅重擊。'
 };
 const RELIC_RAR_ZH = {
   starter: '初始遺物', common: '普通遺物', uncommon: '罕見遺物',
@@ -5893,14 +5936,14 @@ function renderAscensionSelector(hid) {
 
 function toggleAscensionMode(checked) {
   ascEnabled = !!checked;
-  if (previewHeroId) renderAscensionSelector(previewHeroId);
+  if (previewHeroId) selectHeroPreview(previewHeroId);
 }
 
 function stepAscensionLevel(delta) {
   if (!previewHeroId) return;
   const maxAsc = getHeroMaxAscension(previewHeroId);
   selectedAscension = Math.max(1, Math.min(maxAsc, selectedAscension + delta));
-  renderAscensionSelector(previewHeroId);
+  selectHeroPreview(previewHeroId);
 }
 
 function selectHeroPreview(hid) {
@@ -5915,8 +5958,14 @@ function selectHeroPreview(hid) {
   document.getElementById('select-watermark').style.opacity = '0';
   document.getElementById('select-prompt').style.opacity = '0';
 
+  renderAscensionSelector(hid);
+  const effAsc = (ascEnabled && getHeroMaxAscension(hid) > 0) ? selectedAscension : 0;
+  const startHpPreview = (effAsc >= 3) ? Math.max(1, Math.round(h.maxHp * 0.80)) : h.maxHp;
+
   document.getElementById('sel-name').textContent = hid === 'AES' ? `AES-${aesSelectedBits}` : h.name;
-  document.getElementById('sel-hp').textContent = `${h.maxHp}/${h.maxHp}`;
+  document.getElementById('sel-hp').textContent = (effAsc >= 3)
+    ? `${startHpPreview}/${h.maxHp} (80%)`
+    : `${h.maxHp}/${h.maxHp}`;
   document.getElementById('sel-gold').textContent = h.gold;
   document.getElementById('sel-rounds').textContent = roundsTxt;
   document.getElementById('sel-desc').innerHTML = `${h.descLine1}<br>${h.descLine2}`;
@@ -5924,7 +5973,6 @@ function selectHeroPreview(hid) {
   document.getElementById('sel-relic-name').textContent = r.name;
   document.getElementById('sel-relic-desc').textContent = r.desc;
   document.getElementById('sel-aes-tiers').style.display = (hid === 'AES') ? 'flex' : 'none';
-  renderAscensionSelector(hid);
 
   document.getElementById('select-portrait').innerHTML = getHeroPortraitSVG(hid);
   document.getElementById('select-portrait').classList.add('show');
@@ -5949,13 +5997,17 @@ function embarkGame() {
   }
   const runAsc = (ascEnabled && getHeroMaxAscension(previewHeroId) > 0)
     ? Math.min(getHeroMaxAscension(previewHeroId), Math.max(1, selectedAscension)) : 0;
+  const startHp = (runAsc >= 3) ? Math.max(1, Math.round(baseHero.maxHp * 0.80)) : baseHero.maxHp;
+  const bossPool = ['en_boss', 'en_boss_mitm', 'en_boss_ddos'];
+  const chosenBossId = bossPool[Math.floor(Math.random() * bossPool.length)];
   G = {
     hero: baseHero,
-    hp: baseHero.maxHp,
+    hp: startHp,
     maxHp: baseHero.maxHp,
     gold: baseHero.gold,
     floor: 0,
     act: 1,
+    act1BossId: chosenBossId,
     deck: baseHero.starterDeck.map(id => cloneCard(id)),
     relics: [baseHero.relicId],
     potions: Array(runAsc >= 2 ? 2 : 3).fill(null),
@@ -6344,7 +6396,7 @@ function enterHiddenTrialAct() {
   G.hp = Math.min(G.maxHp, G.hp + healAmt);
   updateTopBar();
   openMainMap(true);
-  showFsToast(`🔥 進入進階 Lv.5 隱藏地圖【最終試煉】！已回復 ${healAmt} 點生命（80%），依序挑戰：商人 → 火堆 → 最終 Boss！`);
+  showFsToast(`🔥 進入進階 Lv.5 隱藏地圖【最終試煉】！已回復 ${healAmt} 點生命（80%），依序挑戰：商人 → 火堆 → 終焉「CodeName:Lee」！`);
 }
 
 function renderParchmentMap(canvasId, wrapId, interactive) {
@@ -6355,7 +6407,7 @@ function renderParchmentMap(canvasId, wrapId, interactive) {
   const canvas = document.getElementById(canvasId);
   canvas.style.height = totalH + 'px';
   canvas.innerHTML = M.isHiddenAct
-    ? '<div class="map-act2-banner">🔥 隱藏地圖：最終試煉（商人 → 火堆 → 最終 Boss）</div>'
+    ? '<div class="map-act2-banner">🔥 隱藏地圖：最終試煉（商人 → 火堆 → 終焉「CodeName:Lee」）</div>'
     : '';
 
   const colX = c => 14 + c * 18;
@@ -6391,7 +6443,14 @@ function renderParchmentMap(canvasId, wrapId, interactive) {
     canvas.appendChild(tag);
   }
 
-  const labelByType = Object.assign(Object.fromEntries(MAP_NODE_META.map(m => [m.type, m.name])), { final_boss: '最終試煉 Boss（佔位）' });
+  const act1Boss = getEnemyTmpl(G.act1BossId || 'en_boss');
+  const labelByType = Object.assign(
+    Object.fromEntries(MAP_NODE_META.map(m => [m.type, m.name])),
+    {
+      boss: act1Boss ? `最終首領：${act1Boss.name}` : '最終首領',
+      final_boss: '終焉「CodeName:Lee」（佔位）'
+    }
+  );
   Object.values(M.nodes).forEach(nd => {
     const btn = document.createElement('button');
     const isReach = reachable.has(nd.id);
@@ -6505,7 +6564,11 @@ function createEncounterRoomData(kind) {
   if (kind === 'final_boss') {
     enemies = [makeEnemy('en_final_boss', 1)];
   } else if (kind === 'boss') {
-    enemies = [makeEnemy('en_boss', 1)];
+    const bossPool = ['en_boss', 'en_boss_mitm', 'en_boss_ddos'];
+    const bid = (G.act1BossId && getEnemyTmpl(G.act1BossId))
+      ? G.act1BossId
+      : bossPool[Math.floor(Math.random() * bossPool.length)];
+    enemies = [makeEnemy(bid, 1)];
   } else if (kind === 'elite') {
     // 隱藏規則：3 精英（明文獵手 / 神諭魔像 / 虛影密使），下次必不重複！
     const elitePool = ['en_kpa', 'en_cpa', 'en_nemesis'];
@@ -6595,6 +6658,30 @@ function rollEnemyIntent(e) {
     else if (cyc === 3) e.intent = mkDebuff({ skillName: '終焉雜訊', status: 'st_corrupt', statusDest: 'draw', weak: 1, frail: 1, tip: '塞入「竄改封包」至抽牌堆，並施加 1 層虛弱與 1 層脆弱' });
     else if (cyc === 4) e.intent = mkBuff(2);
     else e.intent = mkAtk(e.atk + e.str + 6, 1, true);
+    return;
+  }
+
+  if (e.behavior === 'boss_mitm') {
+    // 中間人幻影 (MITM)：5 回合循環（封包劫持 → 2連擊 → 厚重格擋 → 強化/無實體交替 → 重擊）
+    const cyc = step % 5;
+    if (cyc === 1) e.intent = mkDebuff({ skillName: '封包劫持', status: 'st_daze', statusDest: 'draw', weak: 1, frail: 1, tip: '塞入「干擾雜波」（虛無）至抽牌堆，並施加 1 層虛弱與 1 層脆弱' });
+    else if (cyc === 2) e.intent = mkAtk(Math.floor((e.atk + e.str) * 0.64), 2);
+    else if (cyc === 3) e.intent = mkDef(e.blkBase + 6);
+    else if (cyc === 4) {
+      if (Math.floor((step - 1) / 5) % 2 === 1) e.intent = mkBuff(0, 0, 1);
+      else e.intent = mkBuff(2);
+    } else e.intent = mkAtk(e.atk + e.str + 6, 1);
+    return;
+  }
+
+  if (e.behavior === 'boss_ddos') {
+    // 洪流核心 (DDoS)：5 回合循環（單擊 → 洪流淹沒 → 3連擊彈幕 → 格擋 → +2 力量）
+    const cyc = step % 5;
+    if (cyc === 1) e.intent = mkAtk(e.atk + e.str, 1);
+    else if (cyc === 2) e.intent = mkDebuff({ skillName: '洪流淹沒', status: 'st_wep', statusDest: 'discard', frail: 2, tip: '塞入「WEP 雜訊」至棄牌堆，並施加 2 層脆弱' });
+    else if (cyc === 3) e.intent = mkAtk(Math.max(4, Math.floor((e.atk + e.str) * 0.40)), 3);
+    else if (cyc === 4) e.intent = mkDef(e.blkBase + 5);
+    else e.intent = mkBuff(2);
     return;
   }
 
@@ -7425,7 +7512,9 @@ const ENEMY_TRAIT_INFO = {
   cpa:     { title: '神諭壓制', icon: '📡', desc: '強悍精英！會直接往 <span class="hl-b">手牌</span> 塞入 <span class="hl-r">竄改封包</span> 並施加 <span class="hl-y">脆弱</span>，再發動重擊。' },
   nemesis:    { title: '相位虛影', icon: '👻', desc: '強悍精英！每 3 回合進入一次 <span class="hl-b">無實體</span> 狀態（受到所有傷害降為 <span class="hl-b">1</span>），請把握實體回合輸出！' },
   boss:       { title: '暴力破解', icon: '🖥️', desc: '會往 <span class="hl-b">抽牌堆</span> 塞入 <span class="hl-r">竄改封包</span> 並累積破解進度；達 <span class="hl-b">100%</span> 將發動毀滅重擊！' },
-  final_boss: { title: '最終試煉（佔位）', icon: '👑', desc: '進階 Lv.5 隱藏終章首領（目前為 <span class="hl-y">佔位版本</span>），開場附帶 <span class="hl-b">2 層人工製品</span>，完整專屬機制將於後續更新！' }
+  boss_mitm:  { title: '中間人攔截', icon: '🎭', desc: '開場自帶 <span class="hl-b">2 層人工製品</span>；擅長劫持封包塞入 <span class="hl-r">干擾雜波</span>，並交替強化力量與 <span class="hl-b">無實體</span>。' },
+  boss_ddos:  { title: '洪流彈幕', icon: '🌩️', desc: '會塞入 <span class="hl-r">WEP 雜訊</span> 與 <span class="hl-y">脆弱</span>，並以高速 <span class="hl-b">3 連擊</span> 配合力量成長壓制防線。' },
+  final_boss: { title: '終焉「CodeName:Lee」', icon: '👑', desc: '進階 Lv.5 隱藏終章首領（目前為 <span class="hl-y">佔位版本</span>），開場附帶 <span class="hl-b">2 層人工製品</span>，後續將更新專屬立繪與機制！' }
 };
 
 function positionInfoPopup(anchorRect) {
@@ -8634,10 +8723,12 @@ function getCardShopPrice(c) {
   return c.rarity === 'rare' ? 120 : c.rarity === 'uncommon' ? 75 : 45;
 }
 
-// 進階 Lv.3【貧乏】：大幅降低戰鬥與商店的稀有（金）卡出現機率
-function getAscAdjustedCardWeights(weights) {
+// 進階 Lv.3【貧乏】：普通戰金卡 5%→3%、精英戰金卡 20%→10%（商店亦同比下調）
+function getAscAdjustedCardWeights(weights, kind = 'other') {
   if (!G || (G.ascension || 0) < 3 || !weights || !weights.rare) return weights;
-  const newRare = Math.max(1, Math.floor(weights.rare * 0.45));
+  if (kind === 'normal') return { common: 67, uncommon: 30, rare: 3 };
+  if (kind === 'elite') return { common: 45, uncommon: 45, rare: 10 };
+  const newRare = Math.max(1, Math.floor(weights.rare * 0.5));
   const diff = weights.rare - newRare;
   if (weights.common > 0) {
     return { common: weights.common + diff, uncommon: weights.uncommon, rare: newRare };
@@ -8690,11 +8781,11 @@ function winCombat() {
     G.potionChance = Math.min(100, G.potionChance + 10);
   }
 
-  // 普通戰：白 65% / 藍 30% / 金 5%；精英戰：白 35% / 藍 45% / 金 20%（進階 Lv.3 貧乏下調金卡率）
+  // 普通戰：白 65% / 藍 30% / 金 5%（A3+ 金 3%）；精英戰：白 35% / 藍 45% / 金 20%（A3+ 金 10%）
   const baseWeights = (C.kind === 'elite')
     ? { common: 35, uncommon: 45, rare: 20 }
     : { common: 65, uncommon: 30, rare: 5 };
-  const weights = getAscAdjustedCardWeights(baseWeights);
+  const weights = getAscAdjustedCardWeights(baseWeights, C.kind === 'elite' ? 'elite' : 'normal');
   const picks = rollWeightedCards(G.hero.id, 3, weights, false);
   items.push({ id: 'cards', type: 'card_choice', cardIds: picks, label: '將 1 張卡牌加入牌組中', icon: '🃏' });
 
