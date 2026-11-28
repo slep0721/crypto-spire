@@ -1200,7 +1200,7 @@ button { touch-action: manipulation; }
 .battle-stage {
   position: absolute; inset: 48px 0 calc(var(--stage-bottom) + var(--safe-b)) 0;
   display: flex; align-items: flex-end; justify-content: space-between;
-  padding: 0 9% 16px 11%; z-index: 10;
+  padding: 0 max(168px, 11%) 16px max(120px, 11%); z-index: 10;
 }
 @keyframes unitBreathe {
   0%,100% { transform: translateY(0) scaleY(1); }
@@ -1513,8 +1513,8 @@ button { touch-action: manipulation; }
 
 /* ==================== 戰鬥底部操作列（全裝置無遮擋響應式排版） ==================== */
 .energy-orb {
-  position: fixed; left: 26px; bottom: calc(var(--card-h) + 18px + var(--safe-b)); z-index: 35;
-  width: 74px; height: 74px; border-radius: 50%;
+  position: fixed; left: 24px; bottom: calc(114px + var(--safe-b)); z-index: 35;
+  width: 72px; height: 72px; border-radius: 50%;
   background: radial-gradient(circle at 38% 32%, #fef3c7 0%, #f59e0b 40%, #9a3412 78%, #2e1005 100%);
   border: 3px solid #ca8a04;
   box-shadow: 0 0 0 4px rgba(30, 18, 10, 0.9), 0 0 22px rgba(245, 158, 11, 0.55), inset 0 0 16px rgba(255,251,235,0.45);
@@ -1562,10 +1562,10 @@ button { touch-action: manipulation; }
   box-shadow: 0 2px 6px rgba(0,0,0,0.85);
 }
 
-/* 原版鍛鐵六角「結束回合」按鈕（置於手牌右上角空域，平板/手機絕不遮擋手牌與敵人） */
+/* 原版鍛鐵六角「結束回合」按鈕（置於消耗堆上方、嚴格低於敵方血條與狀態列） */
 #btn-end-turn {
-  position: fixed; right: 20px; bottom: calc(var(--card-h) + 20px + var(--safe-b)); z-index: 35;
-  width: 148px; height: 46px; padding: 0; border: none; background: transparent;
+  position: fixed; right: 20px; bottom: calc(168px + var(--safe-b)); z-index: 35;
+  width: 146px; height: 44px; padding: 0; border: none; background: transparent;
   cursor: pointer; display: grid; place-items: center;
   filter: drop-shadow(0 6px 14px rgba(0,0,0,0.85));
   transition: transform 0.15s, filter 0.15s;
@@ -1603,13 +1603,13 @@ button { touch-action: manipulation; }
 
 /* ==================== 平板 / 手機多裝置響應式斷點 ==================== */
 @media (max-width: 1200px), (max-height: 760px) {
-  :root { --card-w: 124px; --card-h: 174px; --art-h: 58px; --stage-bottom: 220px; }
-  .battle-stage { padding: 0 max(5%, var(--safe-r)) 10px max(7%, var(--safe-l)); }
+  :root { --card-w: 124px; --card-h: 174px; --art-h: 58px; --stage-bottom: 214px; }
+  .battle-stage { padding: 0 max(136px, 11%) 12px max(96px, 10%); }
   .enemies-wrap { gap: 22px; }
   #hero-sprite svg, .enemy-unit > svg { max-height: 114px; width: auto; }
-  .energy-orb { left: max(14px, var(--safe-l)); width: 60px; height: 60px; font-size: 1.2rem; }
-  #btn-end-turn { right: max(14px, var(--safe-r)); width: 124px; height: 38px; }
-  #btn-end-turn .end-turn-txt { font-size: 0.9rem; }
+  .energy-orb { left: max(14px, var(--safe-l)); bottom: calc(98px + var(--safe-b)); width: 58px; height: 58px; font-size: 1.16rem; }
+  #btn-end-turn { right: max(14px, var(--safe-r)); bottom: calc(140px + var(--safe-b)); width: 120px; height: 36px; }
+  #btn-end-turn .end-turn-txt { font-size: 0.88rem; }
   .pile-btn { width: 54px; height: 62px; }
   .pile-btn svg { width: 44px; height: 46px; }
   #btn-draw-pile { left: max(10px, var(--safe-l)); }
@@ -1634,7 +1634,7 @@ button { touch-action: manipulation; }
   #tb-timer { display: none; }
   #sts-relic-bar { top: 42px; left: max(8px, var(--safe-l)); gap: 6px; }
   .relic-icon { width: 26px; height: 26px; font-size: 1.2rem; }
-  .battle-stage { inset: 40px 0 calc(var(--stage-bottom) + var(--safe-b)) 0; padding: 0 3% 8px 4%; }
+  .battle-stage { inset: 40px 0 calc(var(--stage-bottom) + var(--safe-b)) 0; padding: 0 max(112px, 12%) 10px max(78px, 10%); }
   .enemies-wrap { gap: 10px; }
   .enemy-unit { padding: 4px 6px; }
   #hero-sprite svg, .enemy-unit > svg { max-height: 92px; width: auto; }
@@ -1643,8 +1643,8 @@ button { touch-action: manipulation; }
   .hp-block-shield { left: -11px; width: 23px; height: 25px; }
   .hp-block-val { font-size: 0.68rem; }
   .unit-name { font-size: 0.74rem; }
-  .energy-orb { left: max(10px, var(--safe-l)); width: 50px; height: 50px; font-size: 1rem; }
-  #btn-end-turn { right: max(10px, var(--safe-r)); width: 102px; height: 34px; }
+  .energy-orb { left: max(10px, var(--safe-l)); bottom: calc(82px + var(--safe-b)); width: 48px; height: 48px; font-size: 0.98rem; }
+  #btn-end-turn { right: max(10px, var(--safe-r)); bottom: calc(122px + var(--safe-b)); width: 98px; height: 32px; }
   #btn-end-turn .end-turn-txt { font-size: 0.8rem; letter-spacing: 1px; }
   .pile-btn { width: 46px; height: 54px; }
   .pile-btn svg { width: 36px; height: 38px; }
@@ -1666,7 +1666,7 @@ button { touch-action: manipulation; }
 }
 /* ==================== 手機橫屏專屬全螢幕比例適配 (max-height: 540px) ==================== */
 @media (max-height: 540px) {
-  :root { --card-w: 112px; --card-h: 148px; --art-h: 44px; --stage-bottom: 158px; }
+  :root { --card-w: 110px; --card-h: 142px; --art-h: 42px; --stage-bottom: 162px; }
   #sts-topbar { height: 34px; padding: 0 max(10px, var(--safe-r)) 0 max(10px, var(--safe-l)); }
   .tb-left, .tb-center, .tb-right { gap: 8px; }
   .tb-stat { font-size: 0.78rem; gap: 4px; }
@@ -1676,13 +1676,13 @@ button { touch-action: manipulation; }
   .pot-slot svg { width: 18px; height: 18px; }
   #sts-relic-bar { top: 37px; left: max(10px, var(--safe-l)); gap: 6px; }
   .relic-icon { width: 24px; height: 24px; font-size: 1.15rem; }
-  /* 戰鬥舞台與卡片 */
-  .battle-stage { inset: 35px 0 calc(var(--stage-bottom) + var(--safe-b)) 0; padding: 0 max(6%, var(--safe-r)) 4px max(7%, var(--safe-l)); }
+  /* 戰鬥舞台與卡片（能量球與結束回合置於舞台下方兩側，絕不遮擋護甲值與敵人狀態） */
+  .battle-stage { inset: 35px 0 calc(var(--stage-bottom) + var(--safe-b)) 0; padding: 0 max(112px, 13%, var(--safe-r)) 8px max(82px, 11%, var(--safe-l)); }
   .enemies-wrap { gap: 16px; }
   .enemy-unit { padding: 3px 6px; }
   .enemy-intent { min-height: 24px; font-size: 1.02rem; margin-bottom: 2px; }
   .intent-svg { width: 24px; height: 24px; }
-  #hero-sprite svg, .enemy-unit > svg { max-height: 76px; width: auto; }
+  #hero-sprite svg, .enemy-unit > svg { max-height: 74px; width: auto; }
   .unit-name { font-size: 0.72rem; margin-top: 1px; }
   .unit-hp-wrap { width: 106px; height: 14px; margin-top: 3px; }
   .unit-hp-txt { font-size: 0.64rem; }
@@ -1695,14 +1695,14 @@ button { touch-action: manipulation; }
   .hero-mech-bar { margin-bottom: 3px; gap: 4px; }
   .mech-pip { font-size: 0.64rem; padding: 1px 6px; }
   .hand-fan { bottom: calc(4px + var(--safe-b)); }
-  .energy-orb { left: max(10px, var(--safe-l)); width: 44px; height: 44px; font-size: 0.94rem; bottom: calc(var(--card-h) + 6px + var(--safe-b)); }
-  #btn-end-turn { right: max(10px, var(--safe-r)); width: 96px; height: 32px; bottom: calc(var(--card-h) + 8px + var(--safe-b)); }
-  #btn-end-turn .end-turn-txt { font-size: 0.78rem; letter-spacing: 1px; }
+  .energy-orb { left: max(10px, var(--safe-l)); width: 44px; height: 44px; font-size: 0.94rem; bottom: calc(74px + var(--safe-b)); }
+  #btn-end-turn { right: max(10px, var(--safe-r)); width: 92px; height: 30px; bottom: calc(108px + var(--safe-b)); }
+  #btn-end-turn .end-turn-txt { font-size: 0.76rem; letter-spacing: 1px; }
   .pile-btn { width: 44px; height: 50px; bottom: calc(6px + var(--safe-b)); }
   .pile-btn svg { width: 34px; height: 36px; }
   .pile-lbl { font-size: 0.54rem; }
-  #btn-exhaust-pile { right: max(10px, var(--safe-r)); bottom: calc(62px + var(--safe-b)); width: 38px; height: 38px; }
-  #btn-exhaust-pile svg { width: 28px; height: 28px; }
+  #btn-exhaust-pile { right: max(10px, var(--safe-r)); bottom: calc(62px + var(--safe-b)); width: 36px; height: 36px; }
+  #btn-exhaust-pile svg { width: 26px; height: 26px; }
   .sts-card { padding: 4px; border-radius: 9px; border-width: 2.2px; }
   .card-orb { width: 22px; height: 22px; font-size: 0.76rem; top: -6px; left: -6px; border-width: 1.8px; }
   .card-banner { font-size: 0.66rem; padding: 1.5px 2px 1.5px 12px; letter-spacing: -0.3px; }
@@ -1773,10 +1773,14 @@ button { touch-action: manipulation; }
 }
 /* 超矮橫屏（手機開啟瀏覽器網址列尚未切全螢幕時，可視高度僅 220~360px） */
 @media (max-height: 360px) {
-  :root { --card-w: 100px; --card-h: 128px; --art-h: 34px; --stage-bottom: 132px; }
+  :root { --card-w: 100px; --card-h: 126px; --art-h: 34px; --stage-bottom: 132px; }
   #sts-topbar { height: 30px; }
   #sts-relic-bar { top: 32px; }
-  .battle-stage { inset: 30px 0 calc(var(--stage-bottom) + var(--safe-b)) 0; }
+  .battle-stage { inset: 30px 0 calc(var(--stage-bottom) + var(--safe-b)) 0; padding: 0 max(98px, 12%, var(--safe-r)) 6px max(68px, 10%, var(--safe-l)); }
+  .energy-orb { width: 38px; height: 38px; font-size: 0.84rem; bottom: calc(56px + var(--safe-b)); }
+  #btn-end-turn { width: 84px; height: 28px; bottom: calc(90px + var(--safe-b)); }
+  #btn-exhaust-pile { bottom: calc(52px + var(--safe-b)); width: 32px; height: 32px; }
+  .pile-btn { width: 40px; height: 44px; bottom: calc(4px + var(--safe-b)); }
   #hero-sprite svg, .enemy-unit > svg { max-height: 54px; }
   .enemy-intent { min-height: 18px; font-size: 0.88rem; }
   .intent-svg { width: 18px; height: 18px; }
@@ -2239,7 +2243,27 @@ button { touch-action: manipulation; }
   gap: 14px; width: 100%; justify-items: center;
 }
 .shop-card-slot {
-  display: flex; flex-direction: column; align-items: center; gap: 7px; width: 100%;
+  display: flex; flex-direction: column; align-items: center; gap: 7px; width: 100%; position: relative;
+}
+.shop-sale-tag {
+  position: absolute; top: -8px; right: 2px; z-index: 12; pointer-events: none;
+  padding: 2px 9px; border-radius: 5px; transform: rotate(10deg);
+  background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+  border: 1.8px solid #fef08a; color: #fef9c3;
+  font-size: 0.72rem; font-weight: 900; letter-spacing: 0.8px;
+  text-shadow: 0 1px 3px #000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.82), 0 0 12px rgba(239,68,68,0.68);
+}
+.shop-price-btn.is-sale {
+  background: linear-gradient(180deg, rgba(153,27,27,0.92), rgba(92,16,18,0.95));
+  border-color: #fde047;
+  box-shadow: 0 0 12px rgba(250,204,21,0.38);
+}
+.shop-orig-price {
+  text-decoration: line-through; color: #cbd5e1; opacity: 0.72; font-size: 0.76rem; margin-right: 2px;
+}
+.shop-sale-price {
+  color: #4ade80; font-weight: 900; text-shadow: 0 1px 3px #000;
 }
 .shop-card-slot .sts-card { width: 138px; height: 194px; }
 .shop-card-slot .card-art-frame { height: 68px; }
@@ -2915,7 +2939,7 @@ void writeHTMLBody(std::ofstream& out) {
     <div class="dungeon-pillars"></div><div class="dungeon-floor"></div>
     <div class="shop-stage">
       <div class="shop-top-controls">
-        <span class="shop-hint-txt" style="color:#cbd5e1;font-size:0.84rem;font-weight:800;text-shadow:0 1px 4px #000;">💰 神秘商人｜點擊卡牌可預覽鍛造效果，點擊下方金幣價簽購買</span>
+        <span class="shop-hint-txt" style="color:#cbd5e1;font-size:0.84rem;font-weight:800;text-shadow:0 1px 4px #000;">💰 神秘商人｜必有 1 張半價特賣卡！點擊卡牌預覽鍛造，點擊價簽購買</span>
         <label class="upgrade-toggle-label shop-up-toggle" style="padding:5px 13px;font-size:0.84rem;">
           <input type="checkbox" id="chk-shop-upgrade" onchange="renderShop()">
           <span>顯示鍛造後效果</span>
@@ -9093,7 +9117,7 @@ function layoutHandFan() {
   const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
   const shortScreen = vh < 540;
   const sampleW = cards[0].offsetWidth || (shortScreen ? 108 : vw < 760 ? 108 : vw < 1200 ? 124 : 146);
-  const sideReserve = shortScreen ? 124 : (vw < 760 ? 116 : (vw < 1200 ? 160 : 210));
+  const sideReserve = shortScreen ? (vw >= 660 ? 216 : 188) : (vw < 760 ? 180 : (vw < 1200 ? 280 : 340));
   const availW = Math.max(210, vw - sideReserve);
 
   let overlap = (vw < 760 || shortScreen) ? -10 : -8;
@@ -9511,7 +9535,9 @@ function generateShopData() {
   const classIds = [...atkIds, ...sklIds, ...pwrIds];
   const colorlessIds = rollColorlessCards(2, colW);
   const cardIds = [...classIds, ...colorlessIds];
-  return { relicIds, potionIds, classIds, colorlessIds, cardIds, removed: false, boughtCards: [], boughtPotions: [] };
+  // 商人規則：每間商店必有 1 張職業卡牌以 5 折特價出售（索引鎖定於 shopData，SL 不變）
+  const saleCardIdx = classIds.length > 0 ? Math.floor(Math.random() * classIds.length) : 0;
+  return { relicIds, potionIds, classIds, colorlessIds, cardIds, saleCardIdx, removed: false, boughtCards: [], boughtPotions: [] };
 }
 
 function fitShopCarpet() {
@@ -9570,6 +9596,9 @@ function openShopFromData(shopData, doSave = false, resetToggle = true) {
     shopData.colorlessIds = all.filter(id => GAME_DATA.cards[id] && GAME_DATA.cards[id].hero === 'NEUTRAL');
     shopData.cardIds = [...shopData.classIds, ...shopData.colorlessIds];
   }
+  if (typeof shopData.saleCardIdx !== 'number' || shopData.saleCardIdx < 0 || shopData.saleCardIdx >= (shopData.classIds.length || 1)) {
+    shopData.saleCardIdx = 0;
+  }
   markCardsSeen(shopData.cardIds);
   markRelicsSeen(shopData.relicIds);
   markPotionsSeen(shopData.potionIds);
@@ -9586,13 +9615,22 @@ function openShopFromData(shopData, doSave = false, resetToggle = true) {
 function renderShopCardSlot(cid, globalIdx, shopData, showUp) {
   const c = GAME_DATA.cards[cid];
   const bought = shopData.boughtCards.includes(globalIdx);
-  const price = applyShopDiscount(getCardShopPrice(c));
+  const isSale = (typeof shopData.saleCardIdx === 'number' && globalIdx === shopData.saleCardIdx);
+  const normalPrice = applyShopDiscount(getCardShopPrice(c));
+  const price = isSale ? Math.max(10, Math.round(normalPrice * 0.5)) : normalPrice;
   const slot = document.createElement('div');
-  slot.className = 'shop-card-slot' + (bought ? ' sold' : '');
+  slot.className = 'shop-card-slot' + (bought ? ' sold' : '') + (isSale && !bought ? ' on-sale' : '');
 
   if (bought) {
     slot.innerHTML = `<div class="shop-sold-placeholder">已售出</div><button class="shop-price-btn" disabled>已購買 ✓</button>`;
     return slot;
+  }
+
+  if (isSale) {
+    const tag = document.createElement('div');
+    tag.className = 'shop-sale-tag';
+    tag.textContent = '特價 50%';
+    slot.appendChild(tag);
   }
 
   const obj = cloneCard(cid);
@@ -9601,8 +9639,10 @@ function renderShopCardSlot(cid, globalIdx, shopData, showUp) {
   slot.appendChild(cardEl);
 
   const btn = document.createElement('button');
-  btn.className = 'shop-price-btn' + (G.gold < price ? ' cant-afford' : '');
-  btn.innerHTML = `🪙 ${price}`;
+  btn.className = 'shop-price-btn' + (isSale ? ' is-sale' : '') + (G.gold < price ? ' cant-afford' : '');
+  btn.innerHTML = isSale
+    ? `🪙 <span class="shop-orig-price">${normalPrice}</span> <span class="shop-sale-price">${price}</span>`
+    : `🪙 ${price}`;
   btn.disabled = (G.gold < price);
   btn.onclick = () => {
     if (G.gold < price || bought) return;
