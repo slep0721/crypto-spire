@@ -153,11 +153,11 @@ std::vector<Hero> buildHeroes() {
              "tdes_ede","tdes_k2"}
         },
         {
-            "AES", "AES 矩陣師", "10 層 · 128-bit 現代標準",
+            "AES", "AES-256 矩陣師", "14 層 · 256-bit 現代標準",
             "#0284c7", "#38bdf8",
             "radial-gradient(circle at 72% 45%, #0c4a6e 0%, #0a1f36 48%, #090b10 100%)",
-            72, 99, 3, 10, 10, 1,
-            "駕馭 4×4 矩陣變換的新世代高速魔導師。",
+            72, 99, 3, 14, 14, 1,
+            "駕馭 4×4 矩陣變換的新世代高速魔導師，共 14 層關卡。",
             "以抽牌和保留組齊矩陣步驟。爆發後接續追擊，或讓侵蝕在敵方行動前生效。",
             "rel_fips",
             {"aes_sub","aes_sub","aes_sub",
@@ -175,8 +175,8 @@ std::vector<Card> buildCards() {
         // 初始卡牌
         {"des_strike","S-Box 打擊","DES","attack","starter","des_strike",1, 7,1,0, 0,0,0,0, false,false,"none",
          "造成 7 點傷害。"},
-        {"des_defend","P-Box 防禦","DES","skill","starter","des_defend",1, 0,0,8, 0,0,0,0, false,false,"none",
-         "獲得 8 點格擋。"},
+        {"des_defend","P-Box 防禦","DES","skill","starter","des_defend",1, 0,0,7, 0,0,0,0, false,false,"none",
+         "獲得 7 點格擋。"},
         {"des_ebox","E-Box 擴張","DES","attack","starter","des_ebox",1, 6,1,0, 1,0,2,0, false,false,"none",
          "造成 6 點傷害，施加 2 層易傷，抽 1 張牌。"},
         {"des_swap","32-bit 換位","DES","skill","starter","des_swap",0, 0,0,4, 1,0,0,0, false,false,"des_swap",
@@ -273,7 +273,7 @@ std::vector<Card> buildCards() {
         {"des_r_opening","初輪穿刺","DES","attack","rare","des_r_opening",1, 8,1,0, 0,0,2,0, false,true,"none",
          "造成 8 點傷害，給予 2 層易傷。", false, false, true},
         {"des_r_final_flip","逆位終式","DES","attack","rare","des_r_final_flip",2, 10,1,0, 0,0,0,0, true,false,"des_reversal",
-         "造成 10 點傷害。處於 R 態時，下張攻擊傷害 +4 並切至 L 態；否則切至 R 態。"},
+         "對全體造成 10 點傷害。處於 R 態時，下張攻擊傷害 +4 並切至 L 態；否則切至 R 態。"},
         {"des_r_parity_guard","終輪護陣","DES","power","rare","des_r_parity_guard",2, 0,0,0, 0,0,0,0, false,false,"power_des_parity",
          "每回合最多保留 16 點格擋。第二次換位時獲得 7 點格擋。"},
         {"des_r_split_chain","交錯八位","DES","attack","rare","des_r_split_chain",2, 4,3,0, 0,0,0,1, false,false,"des_link_chain",
@@ -420,7 +420,7 @@ std::vector<Card> buildCards() {
         {"aes_c_lance","光束穿刺","AES","attack","common","aes_c_lance",1, 4,2,0, 0,0,0,0, false,false,"aes_1",
          "造成 4 點傷害 2 次。點亮 ① SubBytes。"},
         // 藍卡 Uncommon (10 張)
-        {"aes_u_gf","秘法擴散","AES","attack","uncommon","aes_u_gf",1, 6,1,0, 0,0,1,0, false,false,"aes_3",
+        {"aes_u_gf","秘法擴散","AES","attack","uncommon","aes_u_gf",1, 6,1,0, 0,0,0,0, false,false,"aes_3",
          "造成 6 點傷害，施加 5 層侵蝕。點亮 ③ MixColumns。", false, false, false, false, 5},
         {"aes_u_xor","靈光爆發","AES","attack","uncommon","aes_u_xor",0, 3,1,0, 0,0,0,0, false,false,"aes_4_scale",
          "點亮 ④。造成 3 傷害，目前每點亮 1 步額外 +3 傷害。"},
@@ -1140,12 +1140,6 @@ button { touch-action: manipulation; }
 }
 .sel-relic-name { color: #fde047; font-weight: 800; font-size: 1.02rem; text-shadow: 0 1px 4px #000; }
 .sel-relic-desc { color: #cbd5e1; font-size: 0.9rem; text-shadow: 0 1px 4px #000; }
-.aes-tier-row { display: flex; gap: 8px; margin-top: 8px; }
-.aes-tier-btn {
-  padding: 5px 12px; border-radius: 6px; border: 1.5px solid #475569;
-  background: rgba(15,23,42,0.8); color: #cbd5e1; cursor: pointer; font-weight: 700; font-size: 0.84rem;
-}
-.aes-tier-btn.active { background: #0284c7; border-color: #7dd3fc; color: #fff; }
 .sel-asc-row {
   margin-top: 10px; padding: 8px 12px; border-radius: 9px;
   background: rgba(15, 23, 42, 0.78); border: 1.5px solid rgba(148, 163, 184, 0.35);
@@ -1992,8 +1986,6 @@ button { touch-action: manipulation; }
   .sel-relic-icon { width: 28px; height: 28px; font-size: 1.35rem; }
   .sel-relic-name { font-size: 0.82rem; }
   .sel-relic-desc { font-size: 0.72rem; line-height: 1.3; }
-  .aes-tier-row { gap: 5px; margin-top: 4px; }
-  .aes-tier-btn { padding: 3px 8px; font-size: 0.72rem; }
   .sel-asc-row { margin-top: 5px; padding: 5px 8px; gap: 3px; }
   .sel-asc-toggle { font-size: 0.74rem; }
   .sel-asc-desc, .sel-asc-locked { font-size: 0.66rem; }
@@ -3040,11 +3032,6 @@ void writeHTMLBody(std::ofstream& out) {
         <div class="sel-relic-desc" id="sel-relic-desc"></div>
       </div>
     </div>
-    <div id="sel-aes-tiers" class="aes-tier-row" style="display:none;">
-      <button class="aes-tier-btn active" id="aes-btn-128" onclick="setAesTier(128)">AES-128 · 10 層路線</button>
-      <button class="aes-tier-btn" id="aes-btn-192" onclick="setAesTier(192)">AES-192 · 12 層路線</button>
-      <button class="aes-tier-btn" id="aes-btn-256" onclick="setAesTier(256)">AES-256 · 14 層路線</button>
-    </div>
     <div id="sel-asc-row" class="sel-asc-row"></div>
   </div>
 
@@ -3833,18 +3820,11 @@ function getEnemySpriteSVG(art) {
   if (art === 'boss_final') {
     return `<svg width="196" height="206" viewBox="0 0 200 206">
       <defs>
-        <radialGradient id="sgFinAura" cx="50%" cy="48%" r="52%"><stop offset="0%" stop-color="#e11d48" stop-opacity="0.62"/><stop offset="58%" stop-color="#4c0519" stop-opacity="0.3"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient>
-        <linearGradient id="sgFinBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3b0764"/><stop offset="50%" stop-color="#14061f"/><stop offset="100%" stop-color="#05020a"/></linearGradient>
+        <radialGradient id="sgFinAura" cx="50%" cy="48%" r="52%"><stop offset="0%" stop-color="#e11d48" stop-opacity="0.48"/><stop offset="62%" stop-color="#4c0519" stop-opacity="0.22"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient>
       </defs>
-      <ellipse cx="100" cy="192" rx="78" ry="12" fill="rgba(0,0,0,0.76)"/>
+      <ellipse cx="100" cy="194" rx="74" ry="10" fill="rgba(0,0,0,0.72)"/>
       <circle cx="100" cy="98" r="88" fill="url(#sgFinAura)"/>
-      <circle cx="100" cy="98" r="76" fill="none" stroke="#facc15" stroke-width="2.6" stroke-dasharray="14 8" opacity="0.72"/>
-      <polygon points="100,10 156,42 182,102 152,168 100,190 48,168 18,102 44,42" fill="url(#sgFinBody)" stroke="#f43f5e" stroke-width="4"/>
-      <polygon points="100,28 142,60 150,118 100,164 50,118 58,60" fill="#1e092e" stroke="#facc15" stroke-width="2.6"/>
-      <circle cx="100" cy="96" r="28" fill="#090310" stroke="#fb7185" stroke-width="3.6"/>
-      <polygon points="100,74 114,96 100,118 86,96" fill="#fef08a"/>
-      <circle cx="100" cy="96" r="6" fill="#be123c"/>
-      <path d="M58 64 L78 78 M142 64 L122 78 M56 128 L76 116 M144 128 L124 116" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+      <image href="assets/boss_lee.png" x="14" y="8" width="172" height="190" preserveAspectRatio="xMidYMax meet"/>
     </svg>`;
   }
   if (art === 'lee_left') {
@@ -5056,7 +5036,6 @@ const ASCENSION_RULES = {
   6: { name: '最終試煉', desc: '擊敗雙重首領後回復 80% 最大生命，進入終焉（商人 → 火堆 → Lee 的雙手 → CodeName:Lee）。' }
 };
 let previewHeroId = null;
-let aesSelectedBits = 128;
 let ascEnabled = false;
 let selectedAscension = 1;
 let G = null;
@@ -5164,6 +5143,7 @@ function upgradeCardObj(c) {
     des_c_shift:      { draw: 1 },
     des_c_pommel:     { dmg: 2, draw: 1 },
     des_u_pc1:        { blk: 2, draw: 1 },
+    des_u_flaring:    { desc: '下張攻擊傷害 +9。' },
     des_u_bloodrush:  { draw: 1, energy: 1 },
     tdes_k2:          { draw: 1 },
     tdes_c_compat:    { dmg: 2, draw: 1 },
@@ -5207,6 +5187,7 @@ function upgradeCardObj(c) {
       c.weak += spec.weak;
       c.desc = c.desc.replace(/(\d+)(\s*層?虛弱)/, `${c.weak}$2`);
     }
+    if (spec.desc) c.desc = spec.desc;
     return;
   }
   let buffed = false;
@@ -5284,6 +5265,8 @@ function saveFloorSnapshot(phase, roomData = null) {
     currentNodeId: G.currentNodeId,
     usedEvents: deepClone(G.usedEvents),
     battlesWon: G.battlesWon,
+    elitesDefeated: G.elitesDefeated || 0,
+    bossesDefeated: G.bossesDefeated || 0,
     normalFightCount: G.normalFightCount,
     lastEasyKey: G.lastEasyKey,
     lastHardKey: G.lastHardKey,
@@ -5364,6 +5347,8 @@ function loadSavedGame() {
       currentNodeId: snap.currentNodeId,
       usedEvents: deepClone(snap.usedEvents || []),
       battlesWon: snap.battlesWon || 0,
+      elitesDefeated: snap.elitesDefeated || 0,
+      bossesDefeated: snap.bossesDefeated || 0,
       normalFightCount: snap.normalFightCount || 0,
       lastEasyKey: snap.lastEasyKey || null,
       lastHardKey: snap.lastHardKey || null,
@@ -5420,13 +5405,19 @@ const BGM_MUTE_KEY = 'crypto_spire_bgm_mute_v1';
 // - normal (bgm_normal.mp3): RMS -11.53 dB (P75  -8.32 dB) -> gain 0.58 (-4.73 dB) => -16.26 dB
 // - battle (bgm_battle.mp3): RMS -14.84 dB (P75 -14.02 dB) -> gain 0.85 (-1.41 dB) => -16.25 dB
 // - elite  (bgm_elite.mp3):  RMS -12.01 dB (P75 -11.25 dB) -> gain 0.56 (-5.04 dB) => -17.05 dB
-// - boss   (bgm_boss.mp3):   RMS -10.39 dB (P75  -9.88 dB) -> gain 0.45 (-6.94 dB) => -17.33 dB
+// - boss_ddos     (bgm_boss.mp3):          RMS -10.39 dB (P75  -9.88 dB) -> gain 0.45 (-6.94 dB) => -17.33 dB
+// - boss_colossus (bgm_boss_colossus.mp3): RMS -13.52 dB (P75 -12.85 dB) -> gain 0.65 (-3.74 dB) => -17.26 dB
+// - boss_mitm     (bgm_boss_mitm.mp3):     RMS -11.24 dB (P75 -10.77 dB) -> gain 0.50 (-6.02 dB) => -17.26 dB
+// - boss_lee      (bgm_boss_lee.mp3):      RMS -12.45 dB (P75 -11.09 dB) -> gain 0.59 (-4.58 dB) => -17.03 dB
 const BGM_TRACKS = {
-  title:  { src: 'assets/bgm/bgm_title.mp3',  gain: 0.88, restartOnSwitch: false },
-  normal: { src: 'assets/bgm/bgm_normal.mp3', gain: 0.58, restartOnSwitch: false },
-  battle: { src: 'assets/bgm/bgm_battle.mp3', gain: 0.85, restartOnSwitch: true  },
-  elite:  { src: 'assets/bgm/bgm_elite.mp3',  gain: 0.56, restartOnSwitch: true  },
-  boss:   { src: 'assets/bgm/bgm_boss.mp3',   gain: 0.45, restartOnSwitch: true  }
+  title:         { src: 'assets/bgm/bgm_title.mp3',         gain: 0.88, restartOnSwitch: false },
+  normal:        { src: 'assets/bgm/bgm_normal.mp3',        gain: 0.58, restartOnSwitch: false },
+  battle:        { src: 'assets/bgm/bgm_battle.mp3',        gain: 0.85, restartOnSwitch: true  },
+  elite:         { src: 'assets/bgm/bgm_elite.mp3',         gain: 0.56, restartOnSwitch: true  },
+  boss_ddos:     { src: 'assets/bgm/bgm_boss.mp3',          gain: 0.45, restartOnSwitch: true  },
+  boss_colossus: { src: 'assets/bgm/bgm_boss_colossus.mp3', gain: 0.65, restartOnSwitch: true  },
+  boss_mitm:     { src: 'assets/bgm/bgm_boss_mitm.mp3',     gain: 0.50, restartOnSwitch: true  },
+  boss_lee:      { src: 'assets/bgm/bgm_boss_lee.mp3',      gain: 0.59, restartOnSwitch: true  }
 };
 const bgmAudioPool = {};
 let bgmVolume = 0.7;
@@ -5516,14 +5507,55 @@ function installBgmAutoplayUnlock() {
     document.removeEventListener('pointerdown', unlock, true);
     document.removeEventListener('keydown', unlock, true);
     document.removeEventListener('touchstart', unlock, true);
-    switchBgmTrack(bgmDesiredKey || 'normal', true);
+    if (bgmDesiredKey) switchBgmTrack(bgmDesiredKey, true);
   };
   document.addEventListener('pointerdown', unlock, true);
   document.addEventListener('keydown', unlock, true);
   document.addEventListener('touchstart', unlock, true);
 }
 
+function stopBgmSmooth(durationMs = 520) {
+  bgmDesiredKey = null;
+  updateBgmUI();
+  if (bgmFadeTimer) {
+    clearInterval(bgmFadeTimer);
+    bgmFadeTimer = null;
+  }
+  const prevKey = bgmCurrentKey;
+  const prevAudio = prevKey ? bgmAudioPool[prevKey] : null;
+  bgmCurrentKey = null;
+  Object.keys(bgmAudioPool).forEach(k => {
+    if (k !== prevKey) {
+      bgmAudioPool[k].pause();
+      bgmAudioPool[k].volume = 0;
+    }
+  });
+  if (!prevAudio || prevAudio.paused) {
+    if (prevAudio) prevAudio.volume = 0;
+    return;
+  }
+  const startVol = prevAudio.volume;
+  const steps = Math.max(8, Math.round(durationMs / 20));
+  let step = 0;
+  bgmFadeTimer = setInterval(() => {
+    step++;
+    const ratio = Math.min(1, step / steps);
+    const ease = 0.5 - 0.5 * Math.cos(Math.PI * ratio);
+    prevAudio.volume = Math.max(0, Math.min(1, startVol * (1 - ease)));
+    if (ratio >= 1) {
+      clearInterval(bgmFadeTimer);
+      bgmFadeTimer = null;
+      prevAudio.pause();
+      prevAudio.volume = 0;
+    }
+  }, 20);
+}
+
 function switchBgmTrack(reqKey, forceRestartIfPaused = false) {
+  if (!reqKey) {
+    stopBgmSmooth(520);
+    return;
+  }
   const nextKey = resolveBgmTrackKey(reqKey);
   bgmDesiredKey = reqKey;
   updateBgmUI();
@@ -5614,12 +5646,24 @@ function fadeActiveBgmToTarget(durationMs = 360) {
   }, 20);
 }
 
+function getBossBgmTrackKey(combat) {
+  const primary = combat && combat.enemies && combat.enemies[0];
+  if (!primary) return 'boss_lee';
+  if (primary.id === 'en_boss') return 'boss_colossus';
+  if (primary.id === 'en_boss_mitm') return 'boss_mitm';
+  if (primary.id === 'en_boss_ddos') return 'boss_ddos';
+  if (primary.id === 'en_final_boss') return 'boss_lee';
+  return 'elite';
+}
+
 function getDesiredBgmKeyForScreen(screenId) {
   if (screenId === 'scr-home' || screenId === 'scr-select') return 'title';
-  if (screenId === 'scr-tower-epilogue') return 'boss';
+  if (screenId === 'scr-tower-epilogue') return 'boss_lee';
   if (screenId === 'scr-combat' && G && G.combat) {
-    if (G.combat.kind === 'boss' || G.combat.kind === 'final_boss') return 'boss';
-    if (G.combat.kind === 'elite') return 'elite';
+    if (G.combat.kind === 'boss' || G.combat.kind === 'final_boss') {
+      return G.combat.bossBgmStarted ? getBossBgmTrackKey(G.combat) : null;
+    }
+    if (G.combat.kind === 'elite') return (G.act === 2) ? 'normal' : 'elite';
     return 'battle';
   }
   return 'normal';
@@ -5637,8 +5681,8 @@ function onBgmVolumeInput(valStr) {
   updateBgmUI();
   if (bgmCurrentKey && bgmAudioPool[bgmCurrentKey] && !bgmAudioPool[bgmCurrentKey].paused) {
     applyBgmLiveVolume();
-  } else {
-    switchBgmTrack(bgmDesiredKey || 'normal', true);
+  } else if (bgmDesiredKey) {
+    switchBgmTrack(bgmDesiredKey, true);
   }
 }
 
@@ -5649,8 +5693,8 @@ function toggleBgmMute() {
   updateBgmUI();
   if (bgmCurrentKey && bgmAudioPool[bgmCurrentKey] && !bgmAudioPool[bgmCurrentKey].paused) {
     fadeActiveBgmToTarget(360);
-  } else if (!bgmMuted) {
-    switchBgmTrack(bgmDesiredKey || 'normal', true);
+  } else if (!bgmMuted && bgmDesiredKey) {
+    switchBgmTrack(bgmDesiredKey, true);
   }
 }
 
@@ -5814,23 +5858,29 @@ function returnToHome() {
   showScreen('scr-home');
 }
 
-function recordRunStats(victory, elapsedSec) {
+function recordRunStats(victory, elapsedSec, finalScore = 0) {
+  let isNewBestScore = false;
   try {
     const raw = localStorage.getItem(STATS_KEY);
-    const st = raw ? JSON.parse(raw) : { plays: 0, wins: 0, bestFloor: {}, bestTimeSec: null };
+    const st = raw ? JSON.parse(raw) : { plays: 0, wins: 0, bestFloor: {}, bestTimeSec: null, bestScore: 0 };
     st.plays++;
     if (victory) {
       st.wins++;
       if (st.bestTimeSec === null || elapsedSec < st.bestTimeSec) st.bestTimeSec = elapsedSec;
     }
+    if (finalScore > (st.bestScore || 0)) {
+      st.bestScore = finalScore;
+      isNewBestScore = true;
+    }
     const hid = G.hero.id;
     st.bestFloor[hid] = Math.max(st.bestFloor[hid] || 0, G.floor);
     localStorage.setItem(STATS_KEY, JSON.stringify(st));
   } catch (e) {}
+  return isNewBestScore;
 }
 
 function openHomeStats() {
-  let st = { plays: 0, wins: 0, bestFloor: {}, bestTimeSec: null };
+  let st = { plays: 0, wins: 0, bestFloor: {}, bestTimeSec: null, bestScore: 0 };
   try {
     const raw = localStorage.getItem(STATS_KEY);
     if (raw) st = JSON.parse(raw);
@@ -5844,11 +5894,12 @@ function openHomeStats() {
   document.getElementById('stats-body').innerHTML = `
     <div>🎮 總遊玩局數：<strong>${st.plays}</strong> 局</div>
     <div>🏆 登頂通關次數：<strong style="color:#4ade80;">${st.wins}</strong> 次</div>
+    <div>🏅 歷史最高分數：<strong style="color:#fde047;">${(st.bestScore || 0).toLocaleString()}</strong> 分</div>
     <div>⏱️ 最速通關時間：<strong style="color:#38bdf8;">${bestTime}</strong></div>
     <hr style="border-color:#334155;margin:10px 0;">
     <div>🗝️ DES 最高紀錄：第 <strong>${st.bestFloor.DES || 0}</strong> / 16 層 ${fmtAsc('DES')}</div>
     <div>🏰 3DES 最高紀錄：第 <strong>${st.bestFloor['3DES'] || 0}</strong> / 12 層 ${fmtAsc('3DES')}</div>
-    <div>💠 AES 最高紀錄：第 <strong>${st.bestFloor.AES || 0}</strong> 層 ${fmtAsc('AES')}</div>
+    <div>💠 AES-256 最高紀錄：第 <strong>${st.bestFloor.AES || 0}</strong> / 14 層 ${fmtAsc('AES')}</div>
   `;
   document.getElementById('stats-modal').classList.add('open');
 }
@@ -5879,7 +5930,7 @@ const ENEMY_SKILL_SUMMARY = {
   cca:        '行動循環：手牌塞入「竄改封包」＋1 虛弱＋1 易傷 → 重擊 → 格擋。',
   hound:      '行動循環：2 連擊 → 施加 2 層易傷 → 高傷重擊。',
   sentry:     '行動循環：厚重格擋 → 重擊 → 抽牌堆塞入「WEP 雜訊」＋2 層脆弱。',
-  wraith:     '行動循環：施加 2 層虛弱＋1 層易傷 → 攻擊 → 強化 +3 力量。',
+  wraith:     '行動循環：施加 1 層虛弱＋1 層易傷＋2 層侵蝕 → 攻擊 → 強化 +3 力量。',
   golem:      '開場自帶 1 層人工製品；循環：格擋 → 攻擊 → 強化 +2 力量 → 重擊。',
   kpa:        '精英循環：攻擊 → 強化 +3 力量 → 高傷 2 連擊 → 格擋。',
   cpa:        '精英循環：手牌塞入「竄改封包」＋2 層脆弱 → 高傷重擊 → 厚重格擋。',
@@ -5889,7 +5940,7 @@ const ENEMY_SKILL_SUMMARY = {
   boss:       '首領循環：推進破解進度＋力量 → 2 連擊 → 抽牌堆塞「竄改封包」＋虛弱/脆弱 → 格擋 → 重擊；破解達 100% 時發動毀滅一擊！',
   boss_mitm:  '首領開場自帶 2 層人工製品；循環：封包劫持（抽牌堆塞干擾雜波＋虛弱/脆弱）→ 2 連擊 → 厚重格擋 → 強化（交替 +2 力量／1 層無實體）→ 重擊。',
   boss_ddos:  '首領循環：單擊 → 洪流淹沒（棄牌堆塞「WEP 雜訊」＋2 層脆弱）→ 3 連擊彈幕 → 格擋 → 強化 +2 力量。',
-  final_boss: '【進階 Lv.6 隱藏首領｜終焉「CodeName:Lee」】佔位版本（後續將更新專屬立繪與機制）：開場 2 層人工製品，循環：厚重格擋 → 2 連擊 → 終焉雜訊 → 強化 +2 力量 → 毀滅重擊。'
+  final_boss: '【進階 Lv.6 隱藏首領｜終焉「CodeName:Lee」】：開場 2 層人工製品，循環：厚重格擋 → 2 連擊 → 終焉雜訊 → 強化 +2 力量 → 毀滅重擊。'
 };
 const RELIC_RAR_ZH = {
   starter: '初始遺物', common: '普通遺物', uncommon: '罕見遺物',
@@ -6978,14 +7029,6 @@ function initSelectScreen() {
   refreshContinueButton();
 }
 
-function setAesTier(bits) {
-  aesSelectedBits = bits;
-  [128, 192, 256].forEach(b => {
-    document.getElementById('aes-btn-' + b).classList.toggle('active', b === bits);
-  });
-  if (previewHeroId === 'AES') selectHeroPreview('AES');
-}
-
 function clearHeroPreview() {
   previewHeroId = null;
   document.getElementById('scr-select').style.background = '';
@@ -7053,7 +7096,7 @@ function selectHeroPreview(hid) {
   const h = GAME_DATA.heroes[hid];
   const r = GAME_DATA.relics[h.relicId];
   const roundsTxt = hid === 'AES'
-    ? (aesSelectedBits === 128 ? '10 層 (10 Rounds)' : aesSelectedBits === 192 ? '12 層 (12 Rounds)' : '14 層 (14 Rounds)')
+    ? '14 層 (14 Rounds)'
     : (hid === '3DES' ? '12 層 (48 Rounds)' : '16 層 (16 Rounds)');
 
   document.getElementById('scr-select').style.background = h.bgGrad;
@@ -7064,7 +7107,7 @@ function selectHeroPreview(hid) {
   const effAsc = (ascEnabled && getHeroMaxAscension(hid) > 0) ? selectedAscension : 0;
   const startHpPreview = (effAsc >= 3) ? Math.max(1, Math.round(h.maxHp * 0.80)) : h.maxHp;
 
-  document.getElementById('sel-name').textContent = hid === 'AES' ? `AES-${aesSelectedBits}` : h.name;
+  document.getElementById('sel-name').textContent = h.name;
   document.getElementById('sel-hp').textContent = (effAsc >= 3)
     ? `${startHpPreview}/${h.maxHp} (80%)`
     : `${h.maxHp}/${h.maxHp}`;
@@ -7074,7 +7117,6 @@ function selectHeroPreview(hid) {
   document.getElementById('sel-relic-ico').textContent = r.icon;
   document.getElementById('sel-relic-name').textContent = r.name;
   document.getElementById('sel-relic-desc').textContent = r.desc;
-  document.getElementById('sel-aes-tiers').style.display = (hid === 'AES') ? 'flex' : 'none';
 
   document.getElementById('select-portrait').innerHTML = getHeroPortraitSVG(hid);
   document.getElementById('select-portrait').classList.add('show');
@@ -7091,12 +7133,6 @@ function embarkGame() {
   actionToken++;
   isBusy = false;
   const baseHero = Object.assign({}, GAME_DATA.heroes[previewHeroId]);
-  if (previewHeroId === 'AES') {
-    const rMap = { 128: 10, 192: 12, 256: 14 };
-    baseHero.totalRounds = rMap[aesSelectedBits];
-    baseHero.mapFloors = rMap[aesSelectedBits];
-    baseHero.name = `AES-${aesSelectedBits}`;
-  }
   const runAsc = (ascEnabled && getHeroMaxAscension(previewHeroId) > 0)
     ? Math.min(getHeroMaxAscension(previewHeroId), Math.max(1, selectedAscension)) : 0;
   const startHp = (runAsc >= 3) ? Math.max(1, Math.round(baseHero.maxHp * 0.80)) : baseHero.maxHp;
@@ -7127,6 +7163,8 @@ function embarkGame() {
     currentNodeId: null,
     usedEvents: [],
     battlesWon: 0,
+    elitesDefeated: 0,
+    bossesDefeated: 0,
     normalFightCount: 0,
     lastEasyKey: null,
     lastHardKey: null,
@@ -8085,7 +8123,7 @@ async function startCombatFromSnapshot(roomData) {
     G.hp = Math.max(1, G.hp - 3);
   }
 
-  const isFinalAes = (G.hero.id === 'AES' && roomData.kind === 'boss');
+  const isFinalAes = (G.hero.id === 'AES' && (roomData.kind === 'boss' || roomData.kind === 'final_boss'));
   const stage3 = 0;
 
   let startEnergy = G.hero.energy;
@@ -8118,6 +8156,7 @@ async function startCombatFromSnapshot(roomData) {
   G.combat = {
     kind: roomData.kind,
     bossPhase: roomData.bossPhase || (roomData.kind === 'boss' ? 1 : 0),
+    bossBgmStarted: false,
     combatSeed, shuffleRng, combatRng,
     enemies,
     facingFlank: enemies.some(e => e.flank === 'right') ? 'right' : null,
@@ -8145,6 +8184,10 @@ async function startCombatFromSnapshot(roomData) {
     pendingCardDraw: 0, nextTurnExtraDraw: 0, nextTurnExtraEnergy: 0, inTurnEnd: false
   };
 
+  // Boss 戰於我方首回合先行預載對應音軌，待敵方第 1 回合正式響起
+  if (roomData.kind === 'boss' || roomData.kind === 'final_boss') {
+    getOrCreateBgmAudio(getBossBgmTrackKey(G.combat));
+  }
   document.getElementById('hero-sprite').innerHTML = getHeroSpriteSVG(G.hero.id);
   renderCombat();
   showScreen('scr-combat');
@@ -8872,10 +8915,12 @@ const ENEMY_TRAIT_INFO = {
   kpa:     { title: '明文獵手', icon: '👹', desc: '強悍精英！不斷累積 <span class="hl-y">力量</span> 並施展高爆發連擊。' },
   cpa:     { title: '神諭壓制', icon: '📡', desc: '強悍精英！會直接往 <span class="hl-b">手牌</span> 塞入 <span class="hl-r">竄改封包</span> 並施加 <span class="hl-y">脆弱</span>，再發動重擊。' },
   nemesis:    { title: '相位虛影', icon: '👻', desc: '強悍精英！每 3 回合進入一次 <span class="hl-b">無實體</span> 狀態（受到所有傷害降為 <span class="hl-b">1</span>），請把握實體回合輸出！' },
+  lee_left:   { title: '終焉左翼', icon: '🤚', desc: '會替右側同伴施加格擋、施放重擊並塞入 <span class="hl-r">干擾雜波</span> 與 <span class="hl-y">虛弱</span>；兩手皆在場時，從背後發動的攻擊傷害 <span class="hl-r">+50%</span>。' },
+  lee_right:  { title: '終焉右翼', icon: '✋', desc: '擅長高速 <span class="hl-b">2 連擊</span> 並持續強化力量；對單體目標出牌或投擲藥水可切換角色朝向，避免背後受擊！' },
   boss:       { title: '暴力破解', icon: '🖥️', desc: '會往 <span class="hl-b">抽牌堆</span> 塞入 <span class="hl-r">竄改封包</span> 並累積破解進度；達 <span class="hl-b">100%</span> 將發動毀滅重擊！' },
   boss_mitm:  { title: '中間人攔截', icon: '🎭', desc: '開場自帶 <span class="hl-b">2 層人工製品</span>；擅長劫持封包塞入 <span class="hl-r">干擾雜波</span>，並交替強化力量與 <span class="hl-b">無實體</span>。' },
   boss_ddos:  { title: '洪流彈幕', icon: '🌩️', desc: '會塞入 <span class="hl-r">WEP 雜訊</span> 與 <span class="hl-y">脆弱</span>，並以高速 <span class="hl-b">3 連擊</span> 配合力量成長壓制防線。' },
-  final_boss: { title: '終焉「CodeName:Lee」', icon: '👑', desc: '進階 Lv.6 隱藏終章首領（目前為 <span class="hl-y">佔位版本</span>），開場附帶 <span class="hl-b">2 層人工製品</span>，後續將更新專屬立繪與機制！' }
+  final_boss: { title: '終焉「CodeName:Lee」', icon: '👑', desc: '進階 Lv.6 隱藏終章首領，開場附帶 <span class="hl-b">2 層人工製品</span>，擅長厚重格擋、多段連擊與終焉雜訊壓制！' }
 };
 
 function positionInfoPopup(anchorRect) {
@@ -8928,10 +8973,11 @@ function showHeroHoverInfo(heroEl, allowDuringDrag = false) {
   if (C.bonusStr > 0) cards.push({ title: '力量', icon: '💪', body: `所有攻擊傷害額外增加 <span class="hl-b">+${C.bonusStr}</span> 點。` });
   if (C.nextAtkBonus > 0) cards.push({ title: '蓄力增傷', icon: '⚡', body: `下一張攻擊牌傷害額外 <span class="hl-b">+${C.nextAtkBonus}</span>。` });
   if (C.intangible > 0) cards.push({ title: '無實體', icon: '👻', body: `當前回合受到的所有傷害均降為 <span class="hl-b">1</span>（剩餘 <span class="hl-b">${C.intangible}</span> 回合，回合結束減少 1 層）。` });
-  if (C.artifact > 0) cards.push({ title: '人工製品', icon: '⚙️', body: `可抵禦接下來 <span class="hl-b">${C.artifact}</span> 次負面狀態（虛弱／易傷／脆弱）。` });
+  if (C.artifact > 0) cards.push({ title: '人工製品', icon: '⚙️', body: `可抵禦接下來 <span class="hl-b">${C.artifact}</span> 次負面狀態（虛弱／易傷／脆弱／侵蝕）。` });
   if (C.dexterity > 0) cards.push({ title: '敏捷', icon: '🛡️', body: `卡牌的格擋增加 <span class="hl-b">${C.dexterity}</span> 點。` });
   if (C.poison > 0) cards.push({ title: '侵蝕', icon: '🧪', body: `回合開始時受到 <span class="hl-b">${C.poison}</span> 點穿透傷害，隨後減少 1 層。` });
   if (C.powerRetain) cards.push({ title: '堅壁保留', icon: '🔒', body: `回合結束時最多保留 <span class="hl-b">12</span> 點格擋。` });
+  if (C.powerDesParity > 0) cards.push({ title: '終輪護陣', icon: '🔒', body: `每回合最多保留 <span class="hl-b">16</span> 點格擋，第 2 次換位獲得 <span class="hl-b">${C.powerDesParity}</span> 點格擋。` });
   if (C.powerDesBlade > 0) cards.push({ title: '劍聖架勢', icon: '⚔️', body: `每回合開始時獲得 ${C.powerDesBlade} 點力量，並切至 L 態。` });
   if (C.powerDesExhaust > 0) cards.push({ title: '校驗巡防', icon: '🛡️', body: `每回合前兩次消耗各獲 ${C.powerDesExhaust * 3} 點格擋，並抽 ${C.powerDesExhaust} 張牌。` });
   if (C.powerDesFlow > 0) cards.push({ title: '流轉架勢', icon: '⚡', body: `每回合首次換位時，抽 <span class="hl-b">${C.powerDesFlow}</span> 張牌。` });
@@ -8939,9 +8985,11 @@ function showHeroHoverInfo(heroEl, allowDuringDrag = false) {
   if (C.powerTdesEternal > 0) cards.push({ title: '不滅核心', icon: '💜', body: `E-D-E 循環額外獲 <span class="hl-b">${C.powerTdesEternal * 4}</span> 格擋，並對全體造成 <span class="hl-b">${C.powerTdesEternal * 5}</span> 點穿透傷害。` });
   if (C.powerTdesVoid > 0) cards.push({ title: '虛無共鳴', icon: '✨', body: `消耗牌時獲 <span class="hl-b">${C.powerTdesVoid}</span> 盾並打 <span class="hl-b">${C.powerTdesVoid}</span> 傷。` });
   if (C.powerTdesDraw > 0) cards.push({ title: '灰燼汲取', icon: '🃏', body: `每回合前兩張牌被消耗時，各額外抽 <span class="hl-b">${C.powerTdesDraw}</span> 張牌。` });
+  if (C.powerTdesGate > 0) cards.push({ title: '三重鑄門', icon: '🚪', body: `處於 D 態開始回合時，獲得 <span class="hl-b">${C.powerTdesGate * 5}</span> 點格擋並多抽 <span class="hl-b">${C.powerTdesGate}</span> 張牌。` });
   if (C.powerAes > 0) cards.push({ title: '矩陣增幅', icon: '💠', body: `AES 爆發傷害額外 <span class="hl-b">+${C.powerAes}</span>。` });
   if (C.powerAesMana > 0) cards.push({ title: '魔力回流', icon: '💠', body: `AES 爆發額外獲 <span class="hl-b">+${C.powerAesMana}</span> 能量。` });
   if (C.powerAesArch > 0) cards.push({ title: '矩陣主宰', icon: '🌟', body: `每回合開始點亮 <span class="hl-b">${C.powerAesArch}</span> 步驟並獲 <span class="hl-b">${C.powerAesArch * 3}</span> 盾。` });
+  if (C.powerAesInverse > 0) cards.push({ title: '逆矩陣封存', icon: '🔷', body: `每回合首次點亮新的矩陣步驟時，獲得 <span class="hl-b">${C.powerAesInverse}</span> 點格擋。` });
 
   const pop = document.getElementById('sts-info-popup');
   pop.innerHTML = cards.slice(0, 6).map(c => `
@@ -9359,7 +9407,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
       C.bonusStr += 2;
       pulseAura(document.getElementById('hero-unit'), 'aura-pulse-gold');
       break;
-    case 'next_atk_6': C.nextAtkBonus += 6; break;
+    case 'next_atk_6': C.nextAtkBonus += card.upgraded ? 9 : 6; break;
     case 'next_turn_draw': C.nextTurnExtraDraw += 1; break;
     case 'cleanse_status':
     case 'des_exhaust_fault': {
@@ -9718,6 +9766,12 @@ async function endPlayerTurn() {
     if (G.hp <= 0) { isBusy = false; showEnding(false); return; }
   }
   if (G.hp <= 0) { isBusy = false; showEnding(false); return; }
+
+  // Boss 戰 BGM 於敵方第 1 回合開始時響起，營造氛圍
+  if ((C.kind === 'boss' || C.kind === 'final_boss') && !C.bossBgmStarted) {
+    C.bossBgmStarted = true;
+    syncBgmForScreen('scr-combat');
+  }
 
   // 橫幅：敵方回合
   await showTurnBanner('敵方回合', `第 ${C.turnNum} 回合`, token);
@@ -10394,6 +10448,8 @@ function getAscAdjustedCardWeights(weights, kind = 'other') {
 function winCombat() {
   const C = G.combat;
   G.battlesWon++;
+  if (C.kind === 'elite') G.elitesDefeated = (G.elitesDefeated || 0) + 1;
+  if (C.kind === 'boss' || C.kind === 'final_boss') G.bossesDefeated = (G.bossesDefeated || 0) + 1;
   if (G.relics.includes('rel_dh')) G.hp = Math.min(G.maxHp, G.hp + 5);
   updateTopBar();
 
@@ -10591,6 +10647,7 @@ function describeUpgradeDiff(before, after) {
   if (after.energyGain > before.energyGain) diffs.push(`能量 ${before.energyGain} → ${after.energyGain}`);
   if (after.vuln > before.vuln) diffs.push(`易傷 ${before.vuln} → ${after.vuln} 層`);
   if (after.weak > before.weak) diffs.push(`虛弱 ${before.weak} → ${after.weak} 層`);
+  if (before.id === 'des_u_flaring' && after.upgraded) diffs.push('下張攻擊增傷 +6 → +9');
   return diffs.length > 0 ? diffs.join(' ｜ ') : '能力強化';
 }
 
@@ -11546,10 +11603,45 @@ function closeCardModal() {
   document.getElementById('card-modal').classList.remove('open');
 }
 
+function calcRunScore(victory, elapsedSec, towerKnockdown = false) {
+  const totalFloors = (G.act === 2) ? (G.hero.mapFloors + G.floor) : G.floor;
+  const floorPts = totalFloors * 20;
+  const battlePts = (G.battlesWon || 0) * 25;
+  const elitePts = (G.elitesDefeated || 0) * 60;
+  const bossPts = (G.bossesDefeated || 0) * 120;
+  const relicPts = (G.relics ? G.relics.length : 0) * 25;
+  const upgCount = G.deck ? G.deck.filter(c => c.upgraded).length : 0;
+  const forgePts = upgCount * 15;
+  const goldPts = Math.floor((G.gold || 0) * 0.5);
+  const hpPts = victory ? (G.hp * 3) : 0;
+  const clearPts = victory ? ((G.act === 2 && !towerKnockdown) ? 550 : 200) : 0;
+  const speedPts = (victory && elapsedSec > 0 && elapsedSec < 900) ? Math.max(0, Math.round((900 - elapsedSec) / 9)) : 0;
+  const baseScore = floorPts + battlePts + elitePts + bossPts + relicPts + forgePts + goldPts + hpPts + clearPts + speedPts;
+  const ascMult = 1 + (G.ascension || 0) * 0.15;
+  const finalScore = Math.round(baseScore * ascMult);
+  // 將本場戰績與分數編碼為實質雜湊密文（末段 8 位十六進位封裝本場最終分數）
+  const scoreHex = finalScore.toString(16).toUpperCase().padStart(8, '0');
+  const seed = ((finalScore * 2654435761) ^ ((G.battlesWon || 0) * 1597334677) ^ (elapsedSec * 2246822519) ^ ((G.deck ? G.deck.length : 10) * 374761393)) >>> 0;
+  const rng = createSeededRng(seed || 1);
+  const ch = '0123456789ABCDEF';
+  const prefixLen = (G.hero.id === 'AES' ? 24 : 8);
+  let prefix = '';
+  for (let i = 0; i < prefixLen; i++) prefix += ch[Math.floor(rng() * 16)];
+  const cipherHex = `0x${prefix}${scoreHex}`;
+  const parts = [
+    `層數 +${floorPts}`,
+    `戰績 +${battlePts + elitePts + bossPts}`,
+    `收藏鍛造 +${relicPts + forgePts + goldPts}`
+  ];
+  if (victory) parts.push(`登頂狀態 +${clearPts + hpPts + speedPts}`);
+  return { finalScore, baseScore, ascMult, cipherHex, parts };
+}
+
 function showEnding(victory, towerKnockdown = false) {
   if (timerHandle) clearInterval(timerHandle);
   const elapsedSec = Math.floor((Date.now() - G.startTime) / 1000) + (G.savedElapsedSec || 0);
-  recordRunStats(victory, elapsedSec);
+  const scoreInfo = calcRunScore(victory, elapsedSec, towerKnockdown);
+  const isNewBest = recordRunStats(victory, elapsedSec, scoreInfo.finalScore);
   const unlockedAsc = victory ? unlockAscensionForHero(G.hero.id) : 0;
   clearSaveData();
   const elapsed = document.getElementById('tb-timer').textContent;
@@ -11570,12 +11662,21 @@ function showEnding(victory, towerKnockdown = false) {
   } else {
     subEl.textContent = `止步於第 ${G.floor} 層 ｜ 耗時 ${elapsed}`;
   }
-  let hex = '';
-  const ch = '0123456789ABCDEF';
-  for (let i = 0; i < (G.hero.id === 'AES' ? 32 : 16); i++) hex += ch[Math.floor(Math.random() * 16)];
-  document.getElementById('end-cipher').textContent = victory
-    ? `CIPHERTEXT: 0x${hex}`
-    : 'ENCRYPTION BROKEN';
+  const multTxt = G.ascension > 0 ? ` × A${G.ascension} (${scoreInfo.ascMult.toFixed(2)}×)` : '';
+  const bestBadge = isNewBest
+    ? `<span style="display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:rgba(234,179,8,0.22);border:1px solid #facc15;color:#fde047;font-size:0.78rem;vertical-align:middle;">✨ 歷史新高</span>`
+    : '';
+  document.getElementById('end-cipher').innerHTML = `
+    <div style="font-family:'Microsoft JhengHei',sans-serif;font-size:1.38rem;font-weight:900;color:#fde047;margin-bottom:6px;">
+      🏅 最終分數：${scoreInfo.finalScore.toLocaleString()} 分${bestBadge}
+    </div>
+    <div style="font-family:'Microsoft JhengHei',sans-serif;font-size:0.82rem;color:#cbd5e1;line-height:1.5;margin-bottom:8px;">
+      ${scoreInfo.parts.join(' ｜ ')}${multTxt}
+    </div>
+    <div style="font-size:0.76rem;color:${victory ? '#38bdf8' : '#f87171'};opacity:0.9;">
+      ${victory ? `CIPHERTEXT: ${scoreInfo.cipherHex}` : `ENCRYPTION BROKEN · DIGEST: ${scoreInfo.cipherHex}`}
+    </div>
+  `;
   showScreen('scr-end');
 }
 
