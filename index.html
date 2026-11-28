@@ -442,8 +442,15 @@ button { touch-action: manipulation; }
 .map-node.mn-shop     { background: radial-gradient(circle at 35% 30%, #14532d, #0a2917); border-color: #facc15; }
 .map-node.mn-rest     { background: radial-gradient(circle at 35% 30%, #7c2d12, #381207); border-color: #fb923c; }
 .map-node.mn-treasure { background: radial-gradient(circle at 35% 30%, #1e3a8a, #0f1f4d); border-color: #fde047; }
-.map-node.mn-boss     { width: 76px; height: 76px; background: radial-gradient(circle at 35% 30%, #881337, #2b0610); border: 3.5px solid #fbbf24; box-shadow: 0 6px 20px rgba(159,18,57,0.75); }
-.map-node.mn-boss svg { width: 52px; height: 52px; }
+.map-node.mn-boss     { width: 82px; height: 82px; background: radial-gradient(circle at 35% 30%, #881337, #2b0610); border: 3.5px solid #fbbf24; box-shadow: 0 6px 20px rgba(159,18,57,0.75); overflow: visible; }
+.map-node.mn-boss svg { width: 62px; height: 62px; }
+.map-boss-caption {
+  position: absolute; top: -24px; left: 50%; transform: translateX(-50%);
+  padding: 2px 10px; border-radius: 999px; white-space: nowrap; pointer-events: none;
+  background: rgba(15, 23, 42, 0.92); border: 1.5px solid #fbbf24;
+  color: #fef08a; font-size: 0.74rem; font-weight: 900; letter-spacing: 0.5px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.85); text-shadow: 0 1px 2px #000;
+}
 .map-node.visited { opacity: 0.78; filter: saturate(0.65); box-shadow: 0 0 0 3px #3f2e1d, 0 2px 6px rgba(0,0,0,0.5); }
 .map-visited-mark {
   position: absolute; right: -4px; bottom: -4px;
@@ -3847,13 +3854,14 @@ function getEventCGSVG(evId) {
 // ==================== 全域狀態與 SL 存檔鍵 ====================
 const SAVE_KEY = 'crypto_spire_sl_save_v2';
 const ASC_KEY = 'crypto_spire_ascension_v1';
-const MAX_ASCENSION_LEVEL = 5;
+const MAX_ASCENSION_LEVEL = 6;
 const ASCENSION_RULES = {
   1: { name: '進階之災', desc: '每場戰鬥開始時，在抽牌堆塞入 1 張詛咒牌【進階之災】（永恆、虛無）。' },
   2: { name: '腰帶緊縮', desc: '商人刪卡費用變為 75 起（依序 125、175…），且藥水欄位由 3 減少為 2。' },
   3: { name: '貧乏',     desc: '金卡出現率降低（普通戰 5%→3%、精英戰 20%→10%），且角色初始僅擁有 80% 生命值。' },
   4: { name: '強勁攻勢', desc: '所有敵人變得更強（生命值 +15%～18%、攻擊力 +15%）。' },
-  5: { name: '最終試煉', desc: '擊敗首領後回復 80% 生命，進入隱藏終章地圖（商人 → 火堆 → 終焉「CodeName:Lee」）。' }
+  5: { name: '雙重 Boss', desc: '塔頂首領戰需連續擊敗兩位不同的首領（首位倒下後立即迎戰第二位首領）。' },
+  6: { name: '最終試煉', desc: '擊敗雙重首領後回復 80% 生命，進入隱藏終章地圖（商人 → 火堆 → 終焉「CodeName:Lee」）。' }
 };
 let previewHeroId = null;
 let aesSelectedBits = 128;
@@ -4037,6 +4045,7 @@ function saveFloorSnapshot(phase, roomData = null) {
     ascension: G.ascension || 0,
     act: G.act || 1,
     act1BossId: G.act1BossId || 'en_boss',
+    act1Boss2Id: G.act1Boss2Id || 'en_boss_mitm',
     incenseCount: G.incenseCount || 0,
     lamentCharges: G.lamentCharges,
     map: deepClone(G.map),
@@ -4111,6 +4120,7 @@ function loadSavedGame() {
       ascension: snap.ascension || 0,
       act: snap.act || 1,
       act1BossId: snap.act1BossId || 'en_boss',
+      act1Boss2Id: snap.act1Boss2Id || ['en_boss', 'en_boss_mitm', 'en_boss_ddos'].find(x => x !== (snap.act1BossId || 'en_boss')),
       incenseCount: snap.incenseCount || 0,
       lamentCharges: snap.lamentCharges || 0,
       map: deepClone(snap.map),
@@ -4637,7 +4647,7 @@ const ENEMY_SKILL_SUMMARY = {
   boss:       '首領循環：推進破解進度＋力量 → 2 連擊 → 抽牌堆塞「竄改封包」＋虛弱/脆弱 → 格擋 → 重擊；破解達 100% 時發動毀滅一擊！',
   boss_mitm:  '首領開場自帶 2 層人工製品；循環：封包劫持（抽牌堆塞干擾雜波＋虛弱/脆弱）→ 2 連擊 → 厚重格擋 → 強化（交替 +2 力量／1 層無實體）→ 重擊。',
   boss_ddos:  '首領循環：單擊 → 洪流淹沒（棄牌堆塞「WEP 雜訊」＋2 層脆弱）→ 3 連擊彈幕 → 格擋 → 強化 +2 力量。',
-  final_boss: '【進階 Lv.5 隱藏首領｜終焉「CodeName:Lee」】佔位版本（後續將更新專屬立繪與機制）：開場 2 層人工製品，循環：厚重格擋 → 2 連擊 → 終焉雜訊 → 強化 +2 力量 → 毀滅重擊。'
+  final_boss: '【進階 Lv.6 隱藏首領｜終焉「CodeName:Lee」】佔位版本（後續將更新專屬立繪與機制）：開場 2 層人工製品，循環：厚重格擋 → 2 連擊 → 終焉雜訊 → 強化 +2 力量 → 毀滅重擊。'
 };
 const RELIC_RAR_ZH = {
   starter: '初始遺物', common: '普通遺物', uncommon: '罕見遺物',
@@ -5536,8 +5546,9 @@ function embarkGame() {
   const runAsc = (ascEnabled && getHeroMaxAscension(previewHeroId) > 0)
     ? Math.min(getHeroMaxAscension(previewHeroId), Math.max(1, selectedAscension)) : 0;
   const startHp = (runAsc >= 3) ? Math.max(1, Math.round(baseHero.maxHp * 0.80)) : baseHero.maxHp;
-  const bossPool = ['en_boss', 'en_boss_mitm', 'en_boss_ddos'];
-  const chosenBossId = bossPool[Math.floor(Math.random() * bossPool.length)];
+  const bossPool = shuffle(['en_boss', 'en_boss_mitm', 'en_boss_ddos']);
+  const chosenBossId = bossPool[0];
+  const chosenBoss2Id = bossPool[1];
   G = {
     hero: baseHero,
     hp: startHp,
@@ -5546,6 +5557,7 @@ function embarkGame() {
     floor: 0,
     act: 1,
     act1BossId: chosenBossId,
+    act1Boss2Id: chosenBoss2Id,
     deck: baseHero.starterDeck.map(id => cloneCard(id)),
     relics: [baseHero.relicId],
     potions: Array(runAsc >= 2 ? 2 : 3).fill(null),
@@ -5923,6 +5935,12 @@ function buildHiddenTrialMap() {
   return { totalFloors: 3, nodes, edges, isHiddenAct: true };
 }
 
+function getBossMapIconSVG(bossId) {
+  const tmpl = getEnemyTmpl(bossId);
+  if (tmpl) return getEnemySpriteSVG(tmpl.art);
+  return getMapNodeSVG('boss');
+}
+
 function enterHiddenTrialAct() {
   if (!G) return;
   G.act = 2;
@@ -5934,14 +5952,14 @@ function enterHiddenTrialAct() {
   G.hp = Math.min(G.maxHp, G.hp + healAmt);
   updateTopBar();
   openMainMap(true);
-  showFsToast(`🔥 進入進階 Lv.5 隱藏地圖【最終試煉】！已回復 ${healAmt} 點生命（80%），依序挑戰：商人 → 火堆 → 終焉「CodeName:Lee」！`);
+  showFsToast(`🔥 進入進階 Lv.6 隱藏地圖【最終試煉】！已回復 ${healAmt} 點生命（80%），依序挑戰：商人 → 火堆 → 終焉「CodeName:Lee」！`);
 }
 
 function renderParchmentMap(canvasId, wrapId, interactive) {
   renderMapLegends();
   const M = G.map;
   const rowH = M.isHiddenAct ? 124 : 82;
-  const totalH = M.totalFloors * rowH + (M.isHiddenAct ? 180 : 130);
+  const totalH = M.totalFloors * rowH + (M.isHiddenAct ? 200 : 155);
   const canvas = document.getElementById(canvasId);
   canvas.style.height = totalH + 'px';
   canvas.innerHTML = M.isHiddenAct
@@ -5985,20 +6003,31 @@ function renderParchmentMap(canvasId, wrapId, interactive) {
   const labelByType = Object.assign(
     Object.fromEntries(MAP_NODE_META.map(m => [m.type, m.name])),
     {
-      boss: act1Boss ? `最終首領：${act1Boss.name}` : '最終首領',
+      boss: act1Boss
+        ? `最終首領：${act1Boss.name}${(G.ascension || 0) >= 5 ? '（雙重 Boss：戰勝後將連續迎戰第二位首領）' : ''}`
+        : '最終首領',
       final_boss: '終焉「CodeName:Lee」（佔位）'
     }
   );
   Object.values(M.nodes).forEach(nd => {
     const btn = document.createElement('button');
     const isReach = reachable.has(nd.id);
-    const visType = nd.type === 'final_boss' ? 'boss' : nd.type;
-    btn.className = `map-node mn-${visType}` + (visType === 'boss' ? ' boss-node' : '')
+    const isBossNode = (nd.type === 'boss' || nd.type === 'final_boss');
+    const visType = isBossNode ? 'boss' : nd.type;
+    btn.className = `map-node mn-${visType}` + (isBossNode ? ' boss-node' : '')
       + (nd.visited ? ' visited' : '') + (isReach ? ' reachable' : '');
     btn.style.left = `${colX(nd.col) + nd.jx}%`;
     btn.style.top = (floorY(nd.floor) + nd.jy) + 'px';
     btn.title = `${labelByType[nd.type] || nd.type}（${M.isHiddenAct ? '終章 ' : ''}第 ${nd.floor} 層）`;
-    btn.innerHTML = `${getMapNodeSVG(visType)}${nd.visited ? '<span class="map-visited-mark">✓</span>' : ''}`;
+    if (isBossNode) {
+      const bossId = nd.type === 'final_boss' ? 'en_final_boss' : (G.act1BossId || 'en_boss');
+      const bTmpl = getEnemyTmpl(bossId);
+      const capName = bTmpl ? bTmpl.name : '最終首領';
+      const capSuffix = (nd.type === 'boss' && (G.ascension || 0) >= 5) ? ' ＋ ？？？' : '';
+      btn.innerHTML = `<span class="map-boss-caption">${capName}${capSuffix}</span>${getBossMapIconSVG(bossId)}${nd.visited ? '<span class="map-visited-mark">✓</span>' : ''}`;
+    } else {
+      btn.innerHTML = `${getMapNodeSVG(visType)}${nd.visited ? '<span class="map-visited-mark">✓</span>' : ''}`;
+    }
     if (isReach) btn.onclick = () => enterMapNode(nd.id);
     canvas.appendChild(btn);
   });
@@ -6064,7 +6093,7 @@ function enterMapNode(nodeId) {
 function finishNode() {
   updateTopBar();
   if (G.floor >= G.map.totalFloors) {
-    if ((G.ascension || 0) >= 5 && (G.act || 1) < 2) {
+    if ((G.ascension || 0) >= 6 && (G.act || 1) < 2) {
       enterHiddenTrialAct();
       return;
     }
@@ -6077,7 +6106,7 @@ function finishNode() {
 // ==================== 4. 遇敵隱藏規則（前3弱怪、第4起強怪；雙精英A/B不重複） ====================
 function getEnemyTmpl(id) { return GAME_DATA.enemies.find(e => e.id === id); }
 
-function createEncounterRoomData(kind) {
+function createEncounterRoomData(kind, bossPhase = 1) {
   const ratio = G.floor / G.map.totalFloors;
   const asc4 = ((G.ascension || 0) >= 4);
   const makeEnemy = (id, scale) => {
@@ -6103,9 +6132,16 @@ function createEncounterRoomData(kind) {
     enemies = [makeEnemy('en_final_boss', 1)];
   } else if (kind === 'boss') {
     const bossPool = ['en_boss', 'en_boss_mitm', 'en_boss_ddos'];
-    const bid = (G.act1BossId && getEnemyTmpl(G.act1BossId))
-      ? G.act1BossId
-      : bossPool[Math.floor(Math.random() * bossPool.length)];
+    let bid;
+    if (bossPhase === 2) {
+      bid = (G.act1Boss2Id && G.act1Boss2Id !== G.act1BossId && getEnemyTmpl(G.act1Boss2Id))
+        ? G.act1Boss2Id
+        : bossPool.find(id => id !== (G.act1BossId || 'en_boss'));
+    } else {
+      bid = (G.act1BossId && getEnemyTmpl(G.act1BossId))
+        ? G.act1BossId
+        : bossPool[Math.floor(Math.random() * bossPool.length)];
+    }
     enemies = [makeEnemy(bid, 1)];
   } else if (kind === 'elite') {
     // 隱藏規則：3 精英（明文獵手 / 神諭魔像 / 虛影密使），下次必不重複！
@@ -6152,7 +6188,7 @@ function createEncounterRoomData(kind) {
     G.normalFightCount++;
   }
 
-  return { kind, enemies, consumedLament: (G.lamentCharges > 0) };
+  return { kind, enemies, consumedLament: (G.lamentCharges > 0), bossPhase: (kind === 'boss' ? bossPhase : 0) };
 }
 
 // ==================== 5. 敵人獨立意圖（攻 / 防 / 強化 / 負面完全分開） ====================
@@ -6388,6 +6424,7 @@ async function startCombatFromSnapshot(roomData) {
 
   G.combat = {
     kind: roomData.kind,
+    bossPhase: roomData.bossPhase || (roomData.kind === 'boss' ? 1 : 0),
     enemies,
     turnNum: 1,
     energy: startEnergy,
@@ -6414,7 +6451,14 @@ async function startCombatFromSnapshot(roomData) {
   renderCombat();
   showScreen('scr-combat');
 
-  await showTurnBanner('戰鬥開始', G.ascension > 0 ? `第 1 回合 · 進階 Lv.${G.ascension}` : '第 1 回合', token);
+  const isDoubleBoss = (roomData.kind === 'boss' && (G.ascension || 0) >= 5);
+  const bannerTitle = isDoubleBoss
+    ? ((G.combat.bossPhase === 2) ? '雙重首領 (2/2)' : '首領戰 (1/2)')
+    : '戰鬥開始';
+  const bannerSub = (isDoubleBoss && G.combat.bossPhase === 2)
+    ? `${enemies[0].name} 緊接登場！`
+    : (G.ascension > 0 ? `第 1 回合 · 進階 Lv.${G.ascension}` : '第 1 回合');
+  await showTurnBanner(bannerTitle, bannerSub, token);
   if (token !== actionToken) return;
 
   if ((G.ascension || 0) >= 1) {
@@ -7052,7 +7096,7 @@ const ENEMY_TRAIT_INFO = {
   boss:       { title: '暴力破解', icon: '🖥️', desc: '會往 <span class="hl-b">抽牌堆</span> 塞入 <span class="hl-r">竄改封包</span> 並累積破解進度；達 <span class="hl-b">100%</span> 將發動毀滅重擊！' },
   boss_mitm:  { title: '中間人攔截', icon: '🎭', desc: '開場自帶 <span class="hl-b">2 層人工製品</span>；擅長劫持封包塞入 <span class="hl-r">干擾雜波</span>，並交替強化力量與 <span class="hl-b">無實體</span>。' },
   boss_ddos:  { title: '洪流彈幕', icon: '🌩️', desc: '會塞入 <span class="hl-r">WEP 雜訊</span> 與 <span class="hl-y">脆弱</span>，並以高速 <span class="hl-b">3 連擊</span> 配合力量成長壓制防線。' },
-  final_boss: { title: '終焉「CodeName:Lee」', icon: '👑', desc: '進階 Lv.5 隱藏終章首領（目前為 <span class="hl-y">佔位版本</span>），開場附帶 <span class="hl-b">2 層人工製品</span>，後續將更新專屬立繪與機制！' }
+  final_boss: { title: '終焉「CodeName:Lee」', icon: '👑', desc: '進階 Lv.6 隱藏終章首領（目前為 <span class="hl-y">佔位版本</span>），開場附帶 <span class="hl-b">2 層人工製品</span>，後續將更新專屬立繪與機制！' }
 };
 
 function positionInfoPopup(anchorRect) {
@@ -8282,7 +8326,16 @@ function winCombat() {
 
   if (C.kind === 'final_boss') { showEnding(true); return; }
   if (C.kind === 'boss') {
-    if ((G.ascension || 0) >= 5 && (G.act || 1) < 2) {
+    // 進階 Lv.5【雙重 Boss】：首位首領陣亡後，立即連續迎戰第二位不同首領！
+    if ((G.ascension || 0) >= 5 && (C.bossPhase || 1) === 1) {
+      const room2 = createEncounterRoomData('boss', 2);
+      saveFloorSnapshot('combat', room2);
+      showFsToast(`🔥 進階 Lv.5 雙重 Boss！第二位首領【${room2.enemies[0].name}】緊接登場！`);
+      startCombatFromSnapshot(room2);
+      return;
+    }
+    // 進階 Lv.6【最終試煉】：擊敗雙重首領後進入隱藏終章地圖
+    if ((G.ascension || 0) >= 6 && (G.act || 1) < 2) {
       enterHiddenTrialAct();
       return;
     }
