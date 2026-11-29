@@ -1149,6 +1149,28 @@ button { touch-action: manipulation; }
   background: rgba(69, 10, 10, 0.72); border-color: #ef4444;
   box-shadow: 0 0 14px rgba(239, 68, 68, 0.32);
 }
+.sel-asc-row.dread-active {
+  background: rgba(46, 10, 62, 0.82); border-color: #c084fc;
+  box-shadow: 0 0 18px rgba(192, 132, 252, 0.42), inset 0 0 16px rgba(190, 18, 60, 0.25);
+}
+.sel-dread-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  margin-top: 4px; padding-top: 6px; border-top: 1px solid rgba(192, 132, 252, 0.32);
+}
+.sel-dread-toggle {
+  display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+  font-size: 0.88rem; font-weight: 900; color: #f5d0fe;
+}
+.sel-dread-toggle input { width: 16px; height: 16px; accent-color: #c084fc; cursor: pointer; }
+.sel-dread-tag {
+  font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+  background: rgba(126, 34, 206, 0.45); border: 1px solid #d8b4fe; color: #fae8ff;
+}
+.tb-dread-badge {
+  background: linear-gradient(135deg, #6b21a8, #be123c) !important;
+  border-color: #f0abfc !important; color: #fae8ff !important;
+  box-shadow: 0 0 10px rgba(192, 132, 252, 0.5);
+}
 .sel-asc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .sel-asc-toggle {
   display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
@@ -1281,27 +1303,91 @@ button { touch-action: manipulation; }
   content: ''; position: absolute; inset: 58% 0 0;
   border-top: 1px solid #6d3453; background: linear-gradient(#251225, #090913);
 }
-#tower-hero, #tower-lee { position: absolute; bottom: 24%; width: clamp(70px, 26vmin, 185px); }
-#tower-hero { left: 21%; transform-origin: 50% 85%; }
-#tower-lee { right: 20%; }
+#tower-hero, #tower-lee { position: absolute; bottom: 26%; width: clamp(74px, 24vmin, 178px); transition: transform 0.28s ease, opacity 0.4s ease; }
+#tower-hero { left: 19%; transform-origin: 50% 85%; }
+#tower-lee { right: 19%; transform-origin: 50% 60%; }
 #tower-hero svg, #tower-lee svg { display: block; width: 100%; height: auto; }
 .tower-impact {
-  position: absolute; left: 29%; right: 23%; top: 49%; height: 5px; border-radius: 100%;
-  background: #ffe4e6; box-shadow: 0 0 18px 7px #fb7185; opacity: 0; transform-origin: right center;
+  position: absolute; left: 28%; right: 23%; top: 47%; height: 6px; border-radius: 100%;
+  background: #ffe4e6; box-shadow: 0 0 22px 9px #fb7185; opacity: 0; transform-origin: right center;
 }
 .tower-scene h2 {
-  position: absolute; left: 0; right: 0; top: 18%; margin: 0; text-align: center;
-  font-size: clamp(1.15rem, 5vmin, 2.25rem); text-shadow: 0 2px 15px #000;
+  position: absolute; left: 0; right: 0; top: 10%; margin: 0; text-align: center;
+  font-size: clamp(1.1rem, 4.6vmin, 2.15rem); text-shadow: 0 2px 15px #000;
 }
-.tower-scene.playing #tower-lee { animation: towerBossArrives 2.25s both; }
-.tower-scene.playing #tower-hero { animation: towerHeroFalls 2.25s both; }
-.tower-scene.playing .tower-impact { animation: towerImpact 2.25s both; }
-@keyframes towerBossArrives { 0% { opacity: 0; transform: translateY(-23%); } 36%,100% { opacity: 1; transform: none; } }
-@keyframes towerHeroFalls { 0%,49% { transform: none; } 57% { transform: translate(-10%, -9%) rotate(-18deg); } 75%,100% { transform: translate(-27%, 17%) rotate(-73deg); } }
-@keyframes towerImpact { 0%,46%,60%,100% { opacity: 0; transform: scaleX(.12); } 51% { opacity: 1; transform: scaleX(1); } }
+.tower-dialog {
+  position: absolute; left: 50%; bottom: max(14px, calc(4% + var(--safe-b))); transform: translateX(-50%);
+  width: min(640px, 90vw); padding: 12px 20px; border-radius: 12px;
+  background: rgba(12, 8, 22, 0.9); border: 2px solid rgba(251, 113, 133, 0.72);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.85), 0 0 20px rgba(225, 29, 72, 0.28);
+  opacity: 0; pointer-events: none; transition: opacity 0.3s ease, transform 0.3s ease;
+  text-align: center; z-index: 10;
+}
+.tower-dialog.show { opacity: 1; }
+.tower-dialog .td-speaker {
+  font-size: clamp(0.74rem, 1.8vw, 0.88rem); font-weight: 900; color: #fda4af;
+  letter-spacing: 0.1em; margin-bottom: 4px;
+}
+.tower-dialog .td-text {
+  font-size: clamp(0.95rem, 2.5vw, 1.24rem); font-weight: 800; color: #fff1f2;
+  line-height: 1.5; text-shadow: 0 2px 6px #000;
+}
+.tower-skip-btn {
+  position: absolute; right: max(16px, var(--safe-r)); top: max(14px, var(--safe-t)); z-index: 12;
+  padding: 6px 14px; border-radius: 999px; border: 1.5px solid rgba(255, 228, 230, 0.45);
+  background: rgba(15, 23, 42, 0.72); color: #ffe4e6; font-size: 0.8rem; font-weight: 800;
+  cursor: pointer; transition: background 0.15s, border-color 0.15s;
+}
+.tower-skip-btn:hover { background: rgba(190, 18, 60, 0.72); border-color: #fde047; }
+#tower-hero.tower-strike { animation: towerHeroStrike 0.36s ease-out; }
+#tower-lee.tower-hit-guard { animation: towerLeeGuard 0.32s ease-out; }
+.tower-scene.knockdown #tower-hero { animation: towerHeroFalls 1.25s forwards; }
+.tower-scene.knockdown .tower-impact { animation: towerImpact 1.1s forwards; }
+.tower-scene.dissolving #tower-lee { animation: towerLeeDissolve 2.1s forwards; }
+.tower-dissolve-mote {
+  position: absolute; width: 8px; height: 8px; border-radius: 50%; pointer-events: none; z-index: 8;
+  background: #f5d0fe; box-shadow: 0 0 12px 3px #e11d48;
+  animation: towerMoteRise 1.6s ease-out forwards;
+}
+@keyframes towerHeroStrike {
+  0% { transform: translateX(0) scale(1); }
+  40% { transform: translateX(34%) scale(1.07) rotate(6deg); }
+  100% { transform: translateX(0) scale(1); }
+}
+@keyframes towerLeeGuard {
+  0%, 100% { transform: translateX(0); filter: brightness(1); }
+  35% { transform: translateX(6px); filter: brightness(1.35); }
+}
+@keyframes towerHeroFalls {
+  0% { transform: none; }
+  25% { transform: translate(-10%, -10%) rotate(-18deg); }
+  65%, 100% { transform: translate(-28%, 18%) rotate(-74deg); opacity: 0.92; }
+}
+@keyframes towerImpact {
+  0% { opacity: 0; transform: scaleX(.1); }
+  18%, 48% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(1.04); }
+}
+@keyframes towerLeeDissolve {
+  0% { opacity: 1; transform: translateY(0) scale(1); filter: brightness(1) blur(0px); }
+  22% { opacity: 1; transform: translateY(-4px) scale(1.03); filter: brightness(1.8) drop-shadow(0 0 18px #f43f5e) blur(0.6px); }
+  60% { opacity: 0.58; transform: translateY(-22px) scale(1.08); filter: brightness(2.4) hue-rotate(28deg) blur(3.5px); }
+  100% { opacity: 0; transform: translateY(-54px) scale(1.16); filter: brightness(3) hue-rotate(48deg) blur(10px); }
+}
+@keyframes towerMoteRise {
+  0% { opacity: 0.95; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--mx, 0px), var(--my, -110px)) scale(0.15); }
+}
+@media (max-height: 540px) {
+  #tower-hero, #tower-lee { bottom: 28%; width: clamp(68px, 23vmin, 128px); }
+  .tower-scene h2 { top: 6%; }
+  .tower-dialog { padding: 8px 14px; }
+}
 @media (prefers-reduced-motion: reduce) {
-  #act-intro.show, .act-intro-frame, .tower-scene.playing #tower-lee, .tower-scene.playing #tower-hero, .tower-scene.playing .tower-impact { animation: none; }
-  .tower-scene.playing #tower-hero { transform: translate(-21%, 17%) rotate(-73deg); }
+  #act-intro.show, .act-intro-frame, #tower-hero.tower-strike, #tower-lee.tower-hit-guard,
+  .tower-scene.knockdown #tower-hero, .tower-scene.knockdown .tower-impact, .tower-scene.dissolving #tower-lee { animation: none; }
+  .tower-scene.knockdown #tower-hero { transform: translate(-21%, 17%) rotate(-73deg); }
+  .tower-scene.dissolving #tower-lee { opacity: 0; }
 }
 
 /* ==================== 3. 羊皮紙地圖畫面 ==================== */
@@ -3288,10 +3374,15 @@ void writeHTMLBody(std::ofstream& out) {
 
 <section id="scr-tower-epilogue" class="screen" aria-label="塔頂演出">
   <div class="tower-scene" id="tower-scene">
-    <h2>終焉「CodeName:Lee」</h2>
+    <h2 id="tower-scene-title">終焉「CodeName:Lee」</h2>
     <div id="tower-hero" aria-hidden="true"></div>
     <div id="tower-lee" aria-hidden="true"></div>
     <div class="tower-impact" aria-hidden="true"></div>
+    <div class="tower-dialog" id="tower-dialog" aria-live="polite">
+      <div class="td-speaker">終焉「CodeName:Lee」</div>
+      <div class="td-text" id="tower-dialog-text"></div>
+    </div>
+    <button class="tower-skip-btn" id="tower-skip-btn" onclick="skipTowerEpilogue()">略過演出 ⏭</button>
   </div>
 </section>
 
@@ -5021,6 +5112,7 @@ void writeEngineJS(std::ofstream& out) {
 // ==================== 全域狀態與 SL 存檔鍵 ====================
 const SAVE_KEY = 'crypto_spire_sl_save_v2';
 const ASC_KEY = 'crypto_spire_ascension_v1';
+const DREAD_KEY = 'crypto_spire_dread_v1';
 const MAX_ASCENSION_LEVEL = 6;
 const HAND_LIMIT = 10;
 const EDE_HEAL_CAP = 4;
@@ -5029,7 +5121,7 @@ const UNKNOWN_ROOM_WEIGHTS = { enemy: 10, treasure: 2, shop: 3 };
 const EVENT_MIN_FLOOR = { ev_oracle: 4, ev_shrine: 4, ev_shadow_duel: 5 };
 const ASCENSION_RULES = {
   1: { name: '進階之災', desc: '每場戰鬥開始時，在抽牌堆塞入 1 張詛咒牌【進階之災】（永恆、虛無）。地圖上的精英房間增加。' },
-  2: { name: '腰帶緊縮', desc: '商人刪卡費用變為 75 起（依序 125、175…），且藥水欄位由 3 減少為 2。' },
+  2: { name: '財源緊縮', desc: '戰鬥、寶箱與事件獲得的金幣減少 20%，且藥水欄位由 3 減少為 2。' },
   3: { name: '貧乏',     desc: '基礎金卡率降低（普通戰 5%→3%、精英戰 20%→10%），且角色初始僅擁有 80% 生命值。' },
   4: { name: '強勁攻勢', desc: '所有敵人變得更強（生命值 +15%～18%、攻擊力 +15%）。' },
   5: { name: '雙重 Boss', desc: '塔頂首領戰需連續擊敗兩位不同的首領（首位倒下後立即迎戰第二位首領）。' },
@@ -5038,6 +5130,8 @@ const ASCENSION_RULES = {
 let previewHeroId = null;
 let ascEnabled = false;
 let selectedAscension = 1;
+let dreadEnabled = false;
+let towerEpilogueDoneFn = null;
 let G = null;
 let timerHandle = null;
 let modalMandatory = false;
@@ -5256,6 +5350,7 @@ function saveFloorSnapshot(phase, roomData = null) {
     lastRoomType: G.lastRoomType || null,
     shopRemoveCount: G.shopRemoveCount || 0,
     ascension: G.ascension || 0,
+    dreadMode: !!G.dreadMode,
     act: G.act || 1,
     act1BossId: G.act1BossId || 'en_boss',
     act1Boss2Id: G.act1Boss2Id || 'en_boss_mitm',
@@ -5296,7 +5391,8 @@ function refreshContinueButton() {
     const flTxt = (snap.act === 2)
       ? `終焉 第 ${snap.floor}/${shouldExtendTrialMap(snap) ? 4 : snap.map.totalFloors} 層`
       : `第 ${snap.floor}/${snap.hero.mapFloors} 層`;
-    meta.textContent = `${snap.hero.name}${snap.ascension > 0 ? ` · 🔥 A${snap.ascension}` : ''} · ${flTxt} · ❤️ ${snap.hp}/${snap.maxHp}`;
+    const modeTag = snap.dreadMode ? ' · 👁️ 恐懼模式' : (snap.ascension > 0 ? ` · 🔥 A${snap.ascension}` : '');
+    meta.textContent = `${snap.hero.name}${modeTag} · ${flTxt} · ❤️ ${snap.hp}/${snap.maxHp}`;
     btn.style.display = 'flex';
   } catch (e) {
     btn.style.display = 'none';
@@ -5338,6 +5434,7 @@ function loadSavedGame() {
       lastRoomType: snap.lastRoomType ?? snap.map?.nodes[snap.currentNodeId]?.type ?? null,
       shopRemoveCount: snap.shopRemoveCount || 0,
       ascension: snap.ascension || 0,
+      dreadMode: !!snap.dreadMode,
       act: snap.act || 1,
       act1BossId: snap.act1BossId || 'en_boss',
       act1Boss2Id: snap.act1Boss2Id || ['en_boss', 'en_boss_mitm', 'en_boss_ddos'].find(x => x !== (snap.act1BossId || 'en_boss')),
@@ -5803,11 +5900,74 @@ function unlockAscensionForHero(hid) {
   return 0;
 }
 
+function getDreadData() {
+  try {
+    const raw = localStorage.getItem(DREAD_KEY);
+    const data = raw ? JSON.parse(raw) : {};
+    return { DES: !!data.DES, '3DES': !!data['3DES'], AES: !!data.AES };
+  } catch (e) {
+    return { DES: false, '3DES': false, AES: false };
+  }
+}
+
+function isDreadUnlocked(hid) {
+  return !!getDreadData()[hid];
+}
+
+function unlockDreadForHero(hid) {
+  if (!hid) return false;
+  const data = getDreadData();
+  if (data[hid]) return false;
+  data[hid] = true;
+  try { localStorage.setItem(DREAD_KEY, JSON.stringify(data)); } catch (e) {}
+  return true;
+}
+
+function getActiveDreadDominion() {
+  if (!G || !G.dreadMode) return null;
+  if (G.act === 2) {
+    return {
+      id: 'dread_lee',
+      name: '終焉「CodeName:Lee」的支配',
+      desc: '左右手改為於同回合對玩家進行群攻夾擊。'
+    };
+  }
+  if (G.act1Boss2Id === 'en_boss') {
+    return {
+      id: 'dread_colossus',
+      name: '暴力破解巨像的支配',
+      desc: '第一幕非首領戰：敵人開場獲得 +2 力量，第 2 回合往抽牌堆塞入「竄改封包」。'
+    };
+  }
+  if (G.act1Boss2Id === 'en_boss_mitm') {
+    return {
+      id: 'dread_mitm',
+      name: '中間人幻影的支配',
+      desc: '第一幕非首領戰：敵人開場獲得 1 層人工製品，第 3 回合玩家獲得 2 層脆弱與 2 層虛弱。'
+    };
+  }
+  return {
+    id: 'dread_ddos',
+    name: '洪流核心的支配',
+    desc: '第一幕非首領戰：偶數回合往抽牌堆塞入「WEP 雜訊」，第 3 回合玩家獲得 2 層脆弱。'
+  };
+}
+
+function applyAscGoldGain(amount) {
+  if (amount <= 0) return 0;
+  return (G && (G.ascension || 0) >= 2) ? Math.max(1, Math.round(amount * 0.80)) : amount;
+}
+
 function getAscensionSummaryText(lvl) {
   const lines = [];
   for (let i = 1; i <= lvl; i++) {
     const r = ASCENSION_RULES[i];
     if (r) lines.push(`Lv.${i}【${r.name}】：${r.desc}`);
+  }
+  if (G && G.dreadMode) {
+    const dom = getActiveDreadDominion();
+    lines.push(`👁️ 恐懼模式：含 A0～A6 全部規則`);
+    if (dom) lines.push(`【${dom.name}】：${dom.desc}`);
   }
   return lines.join('\n');
 }
@@ -5888,9 +6048,12 @@ function openHomeStats() {
   const bestTime = st.bestTimeSec === null ? '尚無通關紀錄'
     : `${String(Math.floor(st.bestTimeSec / 60)).padStart(2, '0')}:${String(st.bestTimeSec % 60).padStart(2, '0')}`;
   const asc = getAscensionData();
-  const fmtAsc = hid => asc[hid] > 0
-    ? `<span style="color:#fca5a5;margin-left:8px;font-size:0.84rem;">🔥 進階 Lv.${asc[hid]} 已解鎖</span>`
-    : `<span style="color:#64748b;margin-left:8px;font-size:0.82rem;">（通關解鎖進階）</span>`;
+  const dread = getDreadData();
+  const fmtAsc = hid => dread[hid]
+    ? `<span style="color:#f0abfc;margin-left:8px;font-size:0.84rem;">👁️ 恐懼模式已解鎖</span>`
+    : (asc[hid] > 0
+      ? `<span style="color:#fca5a5;margin-left:8px;font-size:0.84rem;">🔥 進階 Lv.${asc[hid]} 已解鎖</span>`
+      : `<span style="color:#64748b;margin-left:8px;font-size:0.82rem;">（通關解鎖進階）</span>`);
   document.getElementById('stats-body').innerHTML = `
     <div>🎮 總遊玩局數：<strong>${st.plays}</strong> 局</div>
     <div>🏆 登頂通關次數：<strong style="color:#4ade80;">${st.wins}</strong> 次</div>
@@ -7044,17 +7207,30 @@ function renderAscensionSelector(hid) {
   const box = document.getElementById('sel-asc-row');
   if (!box) return;
   const maxAsc = getHeroMaxAscension(hid);
+  const dreadAvail = isDreadUnlocked(hid);
+  if (!dreadAvail) dreadEnabled = false;
   if (maxAsc <= 0) {
     ascEnabled = false;
+    dreadEnabled = false;
     selectedAscension = 1;
-    box.classList.remove('active');
+    box.classList.remove('active', 'dread-active');
     box.innerHTML = `<div class="sel-asc-locked">🔒 通關此角色後解鎖【進階模式】（最高 Lv.${MAX_ASCENSION_LEVEL}）</div>`;
     return;
   }
+  if (dreadEnabled) {
+    ascEnabled = true;
+    selectedAscension = MAX_ASCENSION_LEVEL;
+  }
   selectedAscension = Math.max(1, Math.min(maxAsc, selectedAscension || 1));
-  box.classList.toggle('active', ascEnabled);
+  box.classList.toggle('active', ascEnabled && !dreadEnabled);
+  box.classList.toggle('dread-active', dreadEnabled);
   let impactHtml = `<div class="sel-asc-desc">已解鎖至進階 Lv.${maxAsc} / ${MAX_ASCENSION_LEVEL}（勾選即可開啟挑戰，效果逐級累積）</div>`;
-  if (ascEnabled) {
+  if (dreadEnabled) {
+    impactHtml = `<div class="sel-asc-list">
+      <div class="sel-asc-item cur"><strong>👁️ 恐懼模式（包含 A0～A6 全規則）</strong>：依第一幕第二位尾王對第一幕非尾關戰鬥施加專屬【支配】負面效果。</div>
+      <div class="sel-asc-item"><strong>第二幕支配</strong>：終焉「CodeName:Lee」的支配 — 左右手改為同回合對玩家進行群攻夾擊。</div>
+    </div>`;
+  } else if (ascEnabled) {
     const items = [];
     for (let lv = selectedAscension; lv >= 1; lv--) {
       const r = ASCENSION_RULES[lv];
@@ -7063,24 +7239,43 @@ function renderAscensionSelector(hid) {
     }
     impactHtml = `<div class="sel-asc-list">${items.join('')}</div>`;
   }
+  const dreadHtml = dreadAvail ? `
+    <div class="sel-dread-bar">
+      <label class="sel-dread-toggle">
+        <input type="checkbox" ${dreadEnabled ? 'checked' : ''} onchange="toggleDreadMode(this.checked)">
+        <span>👁️ 恐懼模式</span>
+      </label>
+      <span class="sel-dread-tag">A6＋尾王支配</span>
+    </div>` : '';
   box.innerHTML = `
     <div class="sel-asc-head">
       <label class="sel-asc-toggle">
-        <input type="checkbox" ${ascEnabled ? 'checked' : ''} onchange="toggleAscensionMode(this.checked)">
+        <input type="checkbox" ${ascEnabled ? 'checked' : ''} ${dreadEnabled ? 'disabled' : ''} onchange="toggleAscensionMode(this.checked)">
         <span>🔥 進階模式</span>
       </label>
       <div class="sel-asc-step">
-        <button class="sel-asc-btn" onclick="stepAscensionLevel(-1)" ${(!ascEnabled || selectedAscension <= 1) ? 'disabled' : ''}>−</button>
+        <button class="sel-asc-btn" onclick="stepAscensionLevel(-1)" ${(!ascEnabled || dreadEnabled || selectedAscension <= 1) ? 'disabled' : ''}>−</button>
         <span class="sel-asc-lvl">Lv.${selectedAscension}</span>
-        <button class="sel-asc-btn" onclick="stepAscensionLevel(1)" ${(!ascEnabled || selectedAscension >= maxAsc) ? 'disabled' : ''}>+</button>
+        <button class="sel-asc-btn" onclick="stepAscensionLevel(1)" ${(!ascEnabled || dreadEnabled || selectedAscension >= maxAsc) ? 'disabled' : ''}>+</button>
       </div>
     </div>
+    ${dreadHtml}
     ${impactHtml}
   `;
 }
 
 function toggleAscensionMode(checked) {
   ascEnabled = !!checked;
+  if (!ascEnabled) dreadEnabled = false;
+  if (previewHeroId) selectHeroPreview(previewHeroId);
+}
+
+function toggleDreadMode(checked) {
+  dreadEnabled = !!checked;
+  if (dreadEnabled) {
+    ascEnabled = true;
+    selectedAscension = MAX_ASCENSION_LEVEL;
+  }
   if (previewHeroId) selectHeroPreview(previewHeroId);
 }
 
@@ -7133,8 +7328,10 @@ function embarkGame() {
   actionToken++;
   isBusy = false;
   const baseHero = Object.assign({}, GAME_DATA.heroes[previewHeroId]);
-  const runAsc = (ascEnabled && getHeroMaxAscension(previewHeroId) > 0)
-    ? Math.min(getHeroMaxAscension(previewHeroId), Math.max(1, selectedAscension)) : 0;
+  const runDread = !!(dreadEnabled && isDreadUnlocked(previewHeroId));
+  const runAsc = runDread ? MAX_ASCENSION_LEVEL
+    : ((ascEnabled && getHeroMaxAscension(previewHeroId) > 0)
+      ? Math.min(getHeroMaxAscension(previewHeroId), Math.max(1, selectedAscension)) : 0);
   const startHp = (runAsc >= 3) ? Math.max(1, Math.round(baseHero.maxHp * 0.80)) : baseHero.maxHp;
   const bossPool = shuffle(['en_boss', 'en_boss_mitm', 'en_boss_ddos']);
   const chosenBossId = bossPool[0];
@@ -7157,6 +7354,7 @@ function embarkGame() {
     lastRoomType: null,
     shopRemoveCount: 0,
     ascension: runAsc,
+    dreadMode: runDread,
     incenseCount: 0,
     lamentCharges: 0,
     map: buildGraphMap(baseHero.mapFloors, runAsc),
@@ -7201,12 +7399,20 @@ function updateTopBar() {
   document.getElementById('tb-hero-name').textContent = G.hero.name;
   const ascBadge = document.getElementById('tb-asc-badge');
   if (ascBadge) {
-    if (G.ascension > 0) {
+    if (G.dreadMode) {
+      const dom = getActiveDreadDominion();
       ascBadge.style.display = 'inline-flex';
+      ascBadge.classList.add('tb-dread-badge');
+      ascBadge.textContent = `👁️ 恐懼`;
+      ascBadge.title = getAscensionSummaryText(G.ascension) + (dom ? `\n當前支配：${dom.name}` : '');
+    } else if (G.ascension > 0) {
+      ascBadge.style.display = 'inline-flex';
+      ascBadge.classList.remove('tb-dread-badge');
       ascBadge.textContent = `🔥 A${G.ascension}`;
       ascBadge.title = getAscensionSummaryText(G.ascension);
     } else {
       ascBadge.style.display = 'none';
+      ascBadge.classList.remove('tb-dread-badge');
     }
   }
   document.getElementById('tb-hp').textContent = `${G.hp}/${G.maxHp}`;
@@ -7236,6 +7442,9 @@ function updateTopBar() {
     div.innerHTML = `${r.icon}${counter}<div class="relic-tooltip"><strong style="color:#fde047;">${r.name}</strong> <span class="relic-rar-tag rt-${r.rarity}">${RELIC_RAR_ZH[r.rarity]}</span><br>${r.desc}</div>`;
     rBar.appendChild(div);
   });
+  if (currentScreenId === 'scr-shop' && typeof fitShopCarpet === 'function') {
+    requestAnimationFrame(fitShopCarpet);
+  }
 }
 
 // 隨機產生 4 個風格互異的初始祝福選項（共 14 種選項池！）
@@ -7701,20 +7910,136 @@ function finishFirstAct() {
   playTowerKnockdown();
 }
 
+function skipTowerEpilogue() {
+  if (!towerEpilogueDoneFn) return;
+  const done = towerEpilogueDoneFn;
+  towerEpilogueDoneFn = null;
+  actionToken++;
+  isBusy = false;
+  done();
+}
+
 async function playTowerKnockdown() {
   const token = ++actionToken;
   isBusy = true;
   const scene = document.getElementById('tower-scene');
-  scene.classList.remove('playing');
-  document.getElementById('tower-hero').innerHTML = getHeroSpriteSVG(G.hero.id);
-  document.getElementById('tower-lee').innerHTML = getEnemySpriteSVG('boss_final');
+  const heroEl = document.getElementById('tower-hero');
+  const leeEl = document.getElementById('tower-lee');
+  const dlg = document.getElementById('tower-dialog');
+  const dlgTxt = document.getElementById('tower-dialog-text');
+  const titleEl = document.getElementById('tower-scene-title');
+  scene.classList.remove('knockdown', 'dissolving');
+  scene.querySelectorAll('.tower-dissolve-mote').forEach(m => m.remove());
+  dlg.classList.remove('show');
+  dlgTxt.textContent = '';
+  if (titleEl) titleEl.textContent = '終焉「CodeName:Lee」';
+  heroEl.innerHTML = getHeroSpriteSVG(G.hero.id);
+  leeEl.innerHTML = getEnemySpriteSVG('boss_final');
+  const finish = () => {
+    towerEpilogueDoneFn = null;
+    isBusy = false;
+    showEnding(true, true, false);
+  };
+  towerEpilogueDoneFn = finish;
   showScreen('scr-tower-epilogue');
   void scene.offsetWidth;
-  scene.classList.add('playing');
-  await sleep(window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 950 : 2250);
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 階段 1：角色對終焉「CodeName:Lee」猛攻輸出（全數無效）
+  const strikeLabels = ['0', '無效', '格擋', '0'];
+  const strikeColors = ['#fde047', '#38bdf8', '#c084fc', '#f87171'];
+  if (!reduced) {
+    await sleep(320);
+    if (token !== actionToken) return;
+    for (let i = 0; i < 4; i++) {
+      heroEl.classList.remove('tower-strike'); void heroEl.offsetWidth; heroEl.classList.add('tower-strike');
+      await sleep(140);
+      if (token !== actionToken) return;
+      spawnSlashVFX(leeEl, strikeColors[i]);
+      leeEl.classList.remove('tower-hit-guard'); void leeEl.offsetWidth; leeEl.classList.add('tower-hit-guard');
+      popUnitText(leeEl, strikeLabels[i], '#94a3b8');
+      await sleep(310);
+      if (token !== actionToken) return;
+    }
+  }
+
+  // 階段 2：終焉「CodeName:Lee」台詞 1
+  dlgTxt.textContent = '「通訊網路期中考80，還想過我這關?」';
+  dlg.classList.add('show');
+  await sleep(reduced ? 1200 : 2400);
   if (token !== actionToken) return;
-  isBusy = false;
-  showEnding(true, true);
+
+  // 階段 3：終焉「CodeName:Lee」台詞 2
+  dlgTxt.textContent = '「回塔底去吧，待你變得更強，再來見我一面。」';
+  await sleep(reduced ? 1200 : 2400);
+  if (token !== actionToken) return;
+
+  // 階段 4：一擊震飛角色
+  dlg.classList.remove('show');
+  scene.classList.add('knockdown');
+  await sleep(reduced ? 700 : 1450);
+  if (token !== actionToken) return;
+  finish();
+}
+
+async function playLeeDreadEpilogue() {
+  const token = ++actionToken;
+  isBusy = true;
+  const scene = document.getElementById('tower-scene');
+  const heroEl = document.getElementById('tower-hero');
+  const leeEl = document.getElementById('tower-lee');
+  const dlg = document.getElementById('tower-dialog');
+  const dlgTxt = document.getElementById('tower-dialog-text');
+  const titleEl = document.getElementById('tower-scene-title');
+  scene.classList.remove('knockdown', 'dissolving');
+  scene.querySelectorAll('.tower-dissolve-mote').forEach(m => m.remove());
+  dlg.classList.remove('show');
+  dlgTxt.textContent = '';
+  if (titleEl) titleEl.textContent = G.dreadMode ? '恐懼終焉 · 征服者' : '終焉「CodeName:Lee」敗退';
+  heroEl.innerHTML = getHeroSpriteSVG(G.hero.id);
+  leeEl.innerHTML = getEnemySpriteSVG('boss_final');
+  const finish = () => {
+    towerEpilogueDoneFn = null;
+    isBusy = false;
+    const unlockedDread = unlockDreadForHero(G.hero.id);
+    showEnding(true, false, unlockedDread);
+  };
+  towerEpilogueDoneFn = finish;
+  showScreen('scr-tower-epilogue');
+  void scene.offsetWidth;
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  await sleep(reduced ? 250 : 450);
+  if (token !== actionToken) return;
+
+  // 終焉「CodeName:Lee」通關台詞
+  dlgTxt.textContent = '「想要更進階的挑戰嗎?再來攀登這座塔一次吧。」';
+  dlg.classList.add('show');
+  await sleep(reduced ? 1300 : 2700);
+  if (token !== actionToken) return;
+
+  // 終焉「CodeName:Lee」消逝動畫與粒子飛散
+  scene.classList.add('dissolving');
+  if (!reduced) {
+    const lr = leeEl.getBoundingClientRect();
+    const sr = scene.getBoundingClientRect();
+    for (let i = 0; i < 24; i++) {
+      const mote = document.createElement('div');
+      mote.className = 'tower-dissolve-mote';
+      const sz = 4 + Math.random() * 6;
+      mote.style.width = sz + 'px';
+      mote.style.height = sz + 'px';
+      mote.style.left = (lr.left - sr.left + lr.width * (0.15 + Math.random() * 0.7)) + 'px';
+      mote.style.top = (lr.top - sr.top + lr.height * (0.15 + Math.random() * 0.75)) + 'px';
+      mote.style.setProperty('--mx', ((Math.random() - 0.5) * 90).toFixed(1) + 'px');
+      mote.style.setProperty('--my', (-(60 + Math.random() * 130)).toFixed(1) + 'px');
+      mote.style.animationDelay = (Math.random() * 0.65).toFixed(2) + 's';
+      scene.appendChild(mote);
+    }
+  }
+  await sleep(reduced ? 800 : 2250);
+  if (token !== actionToken) return;
+  finish();
 }
 
 function toggleMapOverlay(force) {
@@ -7927,20 +8252,31 @@ function rollEnemyIntent(e) {
 
   if (e.behavior === 'lee_left') {
     const cycle = (step - 1) % 4;
+    const isDread = !!(G && G.dreadMode);
     if (cycle === 0) e.intent = { ...mkDef(e.blkBase), allyBlock: 6 };
     else if (cycle === 1) e.intent = mkAtk(e.atk + e.str + 2);
     else if (cycle === 2) e.intent = mkDebuff({
-      skillName: '左手・斷訊', weak: 1, status: 'st_daze', statusDest: 'discard',
-      tip: '施加 1 層虛弱，並將 1 張干擾雜波放入棄牌堆'
+      skillName: '左手・斷訊', weak: 1, status: 'st_daze',
+      statusDest: isDread ? 'draw' : 'discard',
+      tip: isDread
+        ? '施加 1 層虛弱，並將 1 張干擾雜波放入抽牌堆'
+        : '施加 1 層虛弱，並將 1 張干擾雜波放入棄牌堆'
     });
     else e.intent = mkAtk(e.atk + e.str);
     return;
   }
   if (e.behavior === 'lee_right') {
     const cycle = (step - 1) % 4;
-    if (cycle === 0 || cycle === 2) e.intent = mkAtk(Math.floor((e.atk + e.str) * 0.62), 2);
-    else if (cycle === 1) e.intent = mkBuff(1);
-    else e.intent = mkDef(e.blkBase);
+    if (G && G.dreadMode) {
+      // 恐懼模式【終焉「CodeName:Lee」的支配】：與左手於第 2、4 回合同回合群攻夾擊！
+      if (cycle === 0) e.intent = mkBuff(1);
+      else if (cycle === 1 || cycle === 3) e.intent = mkAtk(Math.floor((e.atk + e.str) * 0.62), 2);
+      else e.intent = mkDef(e.blkBase);
+    } else {
+      if (cycle === 0 || cycle === 2) e.intent = mkAtk(Math.floor((e.atk + e.str) * 0.62), 2);
+      else if (cycle === 1) e.intent = mkBuff(1);
+      else e.intent = mkDef(e.blkBase);
+    }
     return;
   }
   if (e.behavior === 'final_boss') {
@@ -8106,9 +8442,14 @@ async function startCombatFromSnapshot(roomData) {
 
   const enemies = deepClone(roomData.enemies);
   markEnemiesSeen(enemies.map(e => e.id));
+  const act1Dread = (G.dreadMode && G.act === 1 && roomData.kind !== 'boss') ? getActiveDreadDominion() : null;
   enemies.forEach(e => {
     if (typeof e.artifact !== 'number') e.artifact = e.initArtifact || 0;
     if (typeof e.intangible !== 'number') e.intangible = 0;
+    if (act1Dread) {
+      if (act1Dread.id === 'dread_colossus') e.str = (e.str || 0) + 2;
+      else if (act1Dread.id === 'dread_mitm') e.artifact += 1;
+    }
     rollEnemyIntent(e);
     if (G.relics.includes('rel_salt')) {
       if (e.artifact > 0) e.artifact--;
@@ -8175,8 +8516,8 @@ async function startCombatFromSnapshot(roomData) {
     desStance: 'L',
     tdesStage: stage3, tdesProg: 0, tdesHealed: 0,
     aesSteps: [false, false, false, false], isFinalAes, aesBurstThisTurn: false,
-    powerRetain: false, powerAes: 0,
-    powerDesMirror: false, powerTdesEternal: 0, powerTdesVoid: 0,
+    powerRetain: 0, powerAes: 0,
+    powerDesMirror: 0, powerTdesEternal: 0, powerTdesVoid: 0,
     powerDesFlow: 0, powerDesBlade: 0, powerDesExhaust: 0, powerTdesDraw: 0,
     powerAesMana: 0, powerAesArch: 0,
     powerDesParity: 0, turnStanceChanges: 0,
@@ -8196,11 +8537,23 @@ async function startCombatFromSnapshot(roomData) {
   const bannerTitle = isDoubleBoss
     ? ((G.combat.bossPhase === 2) ? '雙重首領 (2/2)' : '首領戰 (1/2)')
     : '戰鬥開始';
+  const activeDom = (G.dreadMode && (G.act === 2 || roomData.kind !== 'boss')) ? getActiveDreadDominion() : null;
   const bannerSub = (isDoubleBoss && G.combat.bossPhase === 2)
     ? `${enemies[0].name} 緊接登場！`
-    : (G.ascension > 0 ? `第 1 回合 · 進階 Lv.${G.ascension}` : '第 1 回合');
+    : activeDom
+      ? `第 1 回合 · 👁️ ${activeDom.name}`
+      : (G.ascension > 0 ? `第 1 回合 · 進階 Lv.${G.ascension}` : '第 1 回合');
   await showTurnBanner(bannerTitle, bannerSub, token);
   if (token !== actionToken) return;
+
+  if (act1Dread) {
+    const hEl = document.getElementById('hero-unit');
+    if (act1Dread.id === 'dread_colossus') popUnitText(hEl, '👁️ 支配：敵全體力量 +2', '#f0abfc');
+    else if (act1Dread.id === 'dread_mitm') popUnitText(hEl, '👁️ 支配：敵全體人工製品 +1', '#f0abfc');
+    else popUnitText(hEl, '👁️ 洪流核心的支配生效中', '#f0abfc');
+  } else if (G.dreadMode && G.act === 2 && roomData.kind === 'elite') {
+    popUnitText(document.getElementById('hero-unit'), '👁️ Lee 的支配：雙手同步群攻！', '#f0abfc');
+  }
 
   if ((G.ascension || 0) >= 1) {
     popUnitText(document.getElementById('hero-unit'), '🔥 進階之災已混入抽牌堆', '#fb7185');
@@ -8976,12 +9329,12 @@ function showHeroHoverInfo(heroEl, allowDuringDrag = false) {
   if (C.artifact > 0) cards.push({ title: '人工製品', icon: '⚙️', body: `可抵禦接下來 <span class="hl-b">${C.artifact}</span> 次負面狀態（虛弱／易傷／脆弱／侵蝕）。` });
   if (C.dexterity > 0) cards.push({ title: '敏捷', icon: '🛡️', body: `卡牌的格擋增加 <span class="hl-b">${C.dexterity}</span> 點。` });
   if (C.poison > 0) cards.push({ title: '侵蝕', icon: '🧪', body: `回合開始時受到 <span class="hl-b">${C.poison}</span> 點穿透傷害，隨後減少 1 層。` });
-  if (C.powerRetain) cards.push({ title: '堅壁保留', icon: '🔒', body: `回合結束時最多保留 <span class="hl-b">12</span> 點格擋。` });
-  if (C.powerDesParity > 0) cards.push({ title: '終輪護陣', icon: '🔒', body: `每回合最多保留 <span class="hl-b">16</span> 點格擋，第 2 次換位獲得 <span class="hl-b">${C.powerDesParity}</span> 點格擋。` });
+  if (C.powerRetain > 0) cards.push({ title: '固守壁壘', icon: '🔒', body: `回合結束時最多保留 <span class="hl-b">${C.powerRetain * 12}</span> 點格擋。` });
+  if (C.powerDesParity > 0) cards.push({ title: '終輪護陣', icon: '🔒', body: `每回合最多保留 <span class="hl-b">${C.powerDesParity * 16}</span> 點格擋，第 2 次換位獲得 <span class="hl-b">${C.powerDesParity * 7}</span> 點格擋。` });
   if (C.powerDesBlade > 0) cards.push({ title: '劍聖架勢', icon: '⚔️', body: `每回合開始時獲得 ${C.powerDesBlade} 點力量，並切至 L 態。` });
   if (C.powerDesExhaust > 0) cards.push({ title: '校驗巡防', icon: '🛡️', body: `每回合前兩次消耗各獲 ${C.powerDesExhaust * 3} 點格擋，並抽 ${C.powerDesExhaust} 張牌。` });
   if (C.powerDesFlow > 0) cards.push({ title: '流轉架勢', icon: '⚡', body: `每回合首次換位時，抽 <span class="hl-b">${C.powerDesFlow}</span> 張牌。` });
-  if (C.powerDesMirror) cards.push({ title: '雙態過載', icon: '🔥', body: `每次切換姿態獲 <span class="hl-b">2</span> 盾並隨機打 <span class="hl-b">2</span> 傷。` });
+  if (C.powerDesMirror > 0) cards.push({ title: '雙態過載', icon: '🔥', body: `每次切換姿態獲 <span class="hl-b">${C.powerDesMirror * 2}</span> 盾並隨機打 <span class="hl-b">${C.powerDesMirror}×2</span> 傷。` });
   if (C.powerTdesEternal > 0) cards.push({ title: '不滅核心', icon: '💜', body: `E-D-E 循環額外獲 <span class="hl-b">${C.powerTdesEternal * 4}</span> 格擋，並對全體造成 <span class="hl-b">${C.powerTdesEternal * 5}</span> 點穿透傷害。` });
   if (C.powerTdesVoid > 0) cards.push({ title: '虛無共鳴', icon: '✨', body: `消耗牌時獲 <span class="hl-b">${C.powerTdesVoid}</span> 盾並打 <span class="hl-b">${C.powerTdesVoid}</span> 傷。` });
   if (C.powerTdesDraw > 0) cards.push({ title: '灰燼汲取', icon: '🃏', body: `每回合前兩張牌被消耗時，各額外抽 <span class="hl-b">${C.powerTdesDraw}</span> 張牌。` });
@@ -9171,14 +9524,18 @@ function setDesStance(nextStance) {
   if (C.desStance !== nextStance) {
     C.turnStanceChanges++;
     if (C.turnStanceChanges === 2 && C.powerDesParity > 0) {
-      C.block += C.powerDesParity;
-      popUnitText(document.getElementById('hero-unit'), `終輪護陣 +${C.powerDesParity}盾`, '#38bdf8');
+      const parityGain = C.powerDesParity * 7;
+      C.block += parityGain;
+      popUnitText(document.getElementById('hero-unit'), `終輪護陣 +${parityGain}盾`, '#38bdf8');
     }
-    if (C.powerDesMirror) {
-      C.block += 2;
-      const alive = C.enemies.filter(e => e.hp > 0);
-      if (alive.length > 0) hitEnemy(alive[Math.floor(C.combatRng() * alive.length)], 2, true);
-      popUnitText(document.getElementById('hero-unit'), '雙態過載!', '#fbbf24');
+    if (C.powerDesMirror > 0) {
+      const stacks = C.powerDesMirror;
+      C.block += 2 * stacks;
+      for (let k = 0; k < stacks; k++) {
+        const alive = C.enemies.filter(e => e.hp > 0);
+        if (alive.length > 0) hitEnemy(alive[Math.floor(C.combatRng() * alive.length)], 2, true);
+      }
+      popUnitText(document.getElementById('hero-unit'), stacks > 1 ? `雙態過載 ×${stacks}!` : '雙態過載!', '#fbbf24');
     }
     if (C.powerDesFlow > 0 && C.turnStanceChanges === 1) {
       C.pendingCardDraw += C.powerDesFlow;
@@ -9399,7 +9756,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
     case 'des_bloodrush': G.hp = Math.max(1, G.hp - 3); popUnitText(document.getElementById('hero-unit'), '-3 HP', '#ef4444'); break;
     case 'power_des_flow': C.powerDesFlow += 1; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-gold'); break;
     case 'power_dexterity': C.dexterity += 1; break;
-    case 'power_des_parity': C.powerDesParity += 7; break;
+    case 'power_des_parity': C.powerDesParity += 1; break;
     case 'power_des_exhaust': C.powerDesExhaust += 1; break;
     case 'des_strength': C.bonusStr += 2; break;
     case 'power_des_blade':
@@ -9417,7 +9774,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
       removedSt.forEach((st, i) => exhaustCard(st, true, window.innerWidth * 0.5 + (i - (removedSt.length - 1) / 2) * 110, window.innerHeight * 0.66, i * 85));
       break;
     }
-    case 'power_des_mirror': C.powerDesMirror = true; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-gold'); break;
+    case 'power_des_mirror': C.powerDesMirror += 1; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-gold'); break;
     case 'tdes_e': break;
     case 'tdes_d': break;
     case 'tdes_d_draw':
@@ -9483,7 +9840,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
       C.artifact += 1;
       popUnitText(document.getElementById('hero-unit'), '⚙️ 人工製品 +1!', '#fde047');
       break;
-    case 'power_retain': C.powerRetain = true; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-gold'); break;
+    case 'power_retain': C.powerRetain += 1; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-gold'); break;
     case 'power_tdes_eternal':
       C.powerTdesEternal = (C.powerTdesEternal || 0) + 1;
       pulseAura(document.getElementById('hero-unit'), 'aura-pulse-purple');
@@ -9949,7 +10306,7 @@ async function endPlayerTurn() {
     extraDraw += gateTriggers;
     popUnitText(document.getElementById('hero-unit'), `三重鑄門 +${gateTriggers * 5}盾 +${gateTriggers}牌`, '#c084fc');
   }
-  const blockCarryLimit = C.powerDesParity > 0 ? 16 : C.powerRetain ? 12 : 0;
+  const blockCarryLimit = (C.powerDesParity * 16) + (C.powerRetain * 12);
   C.block = Math.min(blockCarryLimit, C.block) + (C.powerAesArch * 3) + tomeBlk + (5 * gateTriggers);
   if (C.turnNum === 4 && G.relics.includes('rel_stabilizer')) {
     C.block += 8;
@@ -9977,6 +10334,46 @@ async function endPlayerTurn() {
   // 橫幅：我方回合 + 第 X 回合
   await showTurnBanner('我方回合', `第 ${C.turnNum} 回合`, token);
   if (token !== actionToken) return;
+
+  // 恐懼模式：第一幕非尾關戰鬥的回合觸發支配效果
+  if (G.dreadMode && G.act === 1 && C.kind !== 'boss') {
+    const dom = getActiveDreadDominion();
+    if (dom && dom.id === 'dread_colossus' && C.turnNum === 2) {
+      showHeroEffectAnim(dom.name, '塞入 竄改封包 至抽牌堆', 'debuff');
+      await injectStatusCard('st_corrupt', 'draw', null, token);
+      if (token !== actionToken) return;
+    } else if (dom && dom.id === 'dread_mitm' && C.turnNum === 3) {
+      const pParts = [];
+      let blkCnt = 0;
+      if (applyPlayerDebuff(C, 'frail', 2)) pParts.push('脆弱 +2'); else blkCnt++;
+      if (applyPlayerDebuff(C, 'weak', 2)) pParts.push('虛弱 +2'); else blkCnt++;
+      if (blkCnt > 0 && pParts.length === 0) {
+        showHeroEffectAnim(dom.name, `人工製品抵禦${blkCnt > 1 ? ` ×${blkCnt}` : ''}！`, 'block');
+      } else {
+        if (blkCnt > 0) pParts.unshift(`抵禦×${blkCnt}`);
+        showHeroEffectAnim(dom.name, pParts.join(' · '), 'debuff');
+      }
+      renderCombat();
+      await sleep(950);
+      if (token !== actionToken) return;
+    } else if (dom && dom.id === 'dread_ddos') {
+      if (C.turnNum % 2 === 0) {
+        showHeroEffectAnim(dom.name, '塞入 WEP 雜訊 至抽牌堆', 'debuff');
+        await injectStatusCard('st_wep', 'draw', null, token);
+        if (token !== actionToken) return;
+      }
+      if (C.turnNum === 3) {
+        if (applyPlayerDebuff(C, 'frail', 2)) {
+          showHeroEffectAnim(dom.name, '脆弱 +2', 'frail');
+        } else {
+          showHeroEffectAnim(dom.name, '人工製品抵禦！', 'block');
+        }
+        renderCombat();
+        await sleep(900);
+        if (token !== actionToken) return;
+      }
+    }
+  }
 
   tickIncenseBurner();
   renderCombat();
@@ -10162,9 +10559,13 @@ function renderCombat() {
   if (C.artifact > 0) hb.appendChild(createStatusBadge('mb-mech', 'artifact', `${C.artifact}`, '人工製品', '⚙️', `可抵禦接下來 <span class="hl-b">${C.artifact}</span> 次負面狀態。`));
   if (C.dexterity > 0) hb.appendChild(createStatusBadge('mb-blk', 'block', `+${C.dexterity}`, '敏捷', '🛡️', `卡牌的格擋增加 ${C.dexterity} 點。`));
   if (C.poison > 0) hb.appendChild(createStatusBadge('mb-poison', 'poison', `${C.poison}`, '侵蝕', '🧪', `回合開始時受到 ${C.poison} 點穿透傷害，隨後減少 1 層。`));
-  if (C.powerRetain) hb.appendChild(createStatusBadge('mb-mech', 'power_retain', '', '堅壁保留', '🔒', `回合結束時最多保留 <span class="hl-b">12</span> 點格擋至下回合。`));
+  const dreadDomBadge = (G.dreadMode && (G.act === 2 || C.kind !== 'boss')) ? getActiveDreadDominion() : null;
+  if (dreadDomBadge) {
+    hb.appendChild(createStatusBadge('mb-crack', 'crack', '👁', dreadDomBadge.name, '👁️', dreadDomBadge.desc));
+  }
+  if (C.powerRetain > 0) hb.appendChild(createStatusBadge('mb-mech', 'power_retain', `${C.powerRetain * 12}`, '固守壁壘', '🔒', `回合結束時最多保留 <span class="hl-b">${C.powerRetain * 12}</span> 點格擋至下回合。`));
   if (C.powerAes > 0) hb.appendChild(createStatusBadge('mb-mech', 'power_aes', `+${C.powerAes}`, '矩陣增幅', '💠', `每次 AES Round 爆發額外造成 <span class="hl-b">+${C.powerAes}</span> 全體傷害。`));
-  if (C.powerDesMirror) hb.appendChild(createStatusBadge('mb-mech', 'power_mirror', '', '雙態過載', '🔥', `每次切換 L/R 姿態獲 <span class="hl-b">2</span> 格擋並對隨機敵人造成 <span class="hl-b">2</span> 傷害。`));
+  if (C.powerDesMirror > 0) hb.appendChild(createStatusBadge('mb-mech', 'power_mirror', C.powerDesMirror > 1 ? `${C.powerDesMirror}` : '', '雙態過載', '🔥', `每次切換 L/R 姿態獲 <span class="hl-b">${C.powerDesMirror * 2}</span> 格擋並對隨機敵人觸發 <span class="hl-b">${C.powerDesMirror}</span> 次 2 點傷害。`));
   if (C.powerDesFlow > 0) hb.appendChild(createStatusBadge('mb-mech', 'power_flow', `+${C.powerDesFlow}`, '流轉架勢', '⚡', `每回合第一次換位時，抽 ${C.powerDesFlow} 張牌。`));
   if (C.powerDesBlade > 0) hb.appendChild(createStatusBadge('mb-mech', 'power_blade', `+${C.powerDesBlade}`, '劍聖架勢', '⚔️', `每回合開始時獲 ${C.powerDesBlade} 點力量，並切至 L 態。`));
   if (C.powerDesExhaust > 0) hb.appendChild(createStatusBadge('mb-blk', 'power_blk', `${C.powerDesExhaust}`, '校驗巡防', '🛡️', `每回合前兩次消耗各獲 ${C.powerDesExhaust * 3} 點格擋並抽 ${C.powerDesExhaust} 張牌。`));
@@ -10173,7 +10574,7 @@ function renderCombat() {
   if (C.powerTdesDraw > 0) hb.appendChild(createStatusBadge('mb-weak', 'power_draw', `${C.powerTdesDraw}`, '灰燼汲取', '🃏', `每回合前兩張牌進入消耗堆時，各額外抽 ${C.powerTdesDraw} 張牌。`));
   if (C.powerAesMana > 0) hb.appendChild(createStatusBadge('mb-blk', 'power_mana', `+${C.powerAesMana}`, '魔力回流', '💠', `每次觸發 AES 爆發時，額外獲得 <span class="hl-b">${C.powerAesMana}</span> 點能量。`));
   if (C.powerAesArch > 0) hb.appendChild(createStatusBadge('mb-blk', 'power_arch', `${C.powerAesArch}`, '矩陣主宰', '🌟', `每回合開始自動點亮 <span class="hl-b">${C.powerAesArch}</span> 個矩陣步驟並獲 <span class="hl-b">${C.powerAesArch * 3}</span> 格擋。`));
-  if (C.powerDesParity > 0) hb.appendChild(createStatusBadge('mb-blk', 'power_retain', `${C.powerDesParity}`, '終輪護陣', '🛡️', `每回合保留最多 16 點格擋。第二次換位時獲得 ${C.powerDesParity} 點格擋。`));
+  if (C.powerDesParity > 0) hb.appendChild(createStatusBadge('mb-blk', 'power_retain', `${C.powerDesParity * 16}`, '終輪護陣', '🛡️', `每回合保留最多 ${C.powerDesParity * 16} 點格擋。第二次換位時獲得 ${C.powerDesParity * 7} 點格擋。`));
   if (C.powerTdesGate > 0) hb.appendChild(createStatusBadge('mb-weak', 'power_retain', `${C.powerTdesGate}`, '三重鑄門', '🔒', `在 D 態開始回合時，獲得 ${C.powerTdesGate * 5} 點格擋並額外抽 ${C.powerTdesGate} 張牌。`));
   if (C.powerAesInverse > 0) hb.appendChild(createStatusBadge('mb-blk', 'power_aes', `${C.powerAesInverse}`, '逆矩陣封存', '💠', `每回合首次點亮新的矩陣步驟時，獲得 ${C.powerAesInverse} 點格擋。`));
 
@@ -10453,7 +10854,7 @@ function winCombat() {
   if (G.relics.includes('rel_dh')) G.hp = Math.min(G.maxHp, G.hp + 5);
   updateTopBar();
 
-  if (C.kind === 'final_boss') { showEnding(true); return; }
+  if (C.kind === 'final_boss') { playLeeDreadEpilogue(); return; }
   if (C.kind === 'boss') {
     // 進階 Lv.5【雙重 Boss】：首位首領陣亡後，立即連續迎戰第二位不同首領！
     if ((G.ascension || 0) >= 5 && (C.bossPhase || 1) === 1) {
@@ -10468,7 +10869,8 @@ function winCombat() {
   }
 
   const pouchBonus = G.relics.includes('rel_coin_pouch') ? 12 : 0;
-  const goldAmt = (C.kind === 'elite' ? (35 + Math.floor(Math.random() * 16)) : (12 + Math.floor(Math.random() * 14))) + pouchBonus;
+  const rawGoldAmt = (C.kind === 'elite' ? (35 + Math.floor(Math.random() * 16)) : (12 + Math.floor(Math.random() * 14))) + pouchBonus;
+  const goldAmt = applyAscGoldGain(rawGoldAmt);
   const items = [{ id: 'gold', type: 'gold', amount: goldAmt, label: `${goldAmt} 金幣`, icon: '🪙' }];
 
   if (C.kind === 'elite') {
@@ -10508,7 +10910,7 @@ function winCombat() {
 
 function generateChestLoot() {
   const bonus = G.relics.includes('rel_mirror') ? 35 : 0;
-  const goldAmt = 35 + Math.floor(Math.random() * 25) + bonus;
+  const goldAmt = applyAscGoldGain(35 + Math.floor(Math.random() * 25) + bonus);
   const items = [{ id: 'gold', type: 'gold', amount: goldAmt, label: `${goldAmt} 金幣`, icon: '🪙' }];
   const got = rollRelicByRarity({ common: 50, uncommon: 35, rare: 15 });
   if (got) {
@@ -10709,9 +11111,7 @@ function applyShopDiscount(price) {
 
 function getShopRemovePrice() {
   const cnt = (G && G.shopRemoveCount) ? G.shopRemoveCount : 0;
-  // 進階 Lv.2【腰帶緊縮】：移牌起始 75，每次 +50（75 -> 125 -> 175...）
-  const base = (G && (G.ascension || 0) >= 2) ? (75 + cnt * 50) : (50 + cnt * 25);
-  return applyShopDiscount(base);
+  return applyShopDiscount(50 + cnt * 25);
 }
 
 function generateShopData() {
@@ -10760,18 +11160,32 @@ function fitShopCarpet() {
   shell.style.height = '';
   shell.style.marginLeft = '0px';
 
+  // 動態避開左上角遺物欄（手機版或遺物較多換行時絕不遮擋商店提示說明！）
+  const rBar = document.getElementById('sts-relic-bar');
+  const stageRectRaw = stage.getBoundingClientRect();
+  if (rBar && rBar.classList.contains('show') && rBar.children.length > 0) {
+    const rbRect = rBar.getBoundingClientRect();
+    const neededTop = Math.max(8, Math.ceil(rbRect.bottom - stageRectRaw.top) + 6);
+    stage.style.paddingTop = neededTop + 'px';
+  } else {
+    stage.style.paddingTop = '';
+  }
+
   const topCtrl = stage.querySelector('.shop-top-controls');
   const leaveBtn = scr.querySelector('.shop-leave-ribbon');
   const stageRect = stage.getBoundingClientRect();
+  const cs = getComputedStyle(stage);
+  const padTop = parseFloat(cs.paddingTop) || 0;
+  const padBot = parseFloat(cs.paddingBottom) || 0;
+  const padL = parseFloat(cs.paddingLeft) || 0;
+  const padR = parseFloat(cs.paddingRight) || 0;
   const topH = topCtrl ? (topCtrl.getBoundingClientRect().height + 6) : 34;
   const natW = carpet.offsetWidth || 920;
   const natH = carpet.offsetHeight || 490;
 
   const isShort = window.innerHeight <= 560;
-  const padX = isShort ? 14 : 28;
-  const padY = isShort ? 8 : 18;
-  const availW = Math.max(240, stageRect.width - padX);
-  const availH = Math.max(160, stageRect.height - topH - padY);
+  const availW = Math.max(240, stageRect.width - padL - padR - (isShort ? 4 : 12));
+  const availH = Math.max(150, stageRect.height - padTop - padBot - topH - (isShort ? 4 : 10));
 
   const scale = Math.min(1, availW / natW, availH / natH);
   const scaledW = Math.round(natW * scale);
@@ -11306,7 +11720,7 @@ function runEventAction(act) {
       if (got) { G.relics.push(got.id); markRelicsSeen([got.id]); msg = `失去 8 生命，獲得遺物【${got.icon} ${got.name}】！`; }
     }
   } else if (act === 'get_mirror') {
-    const gAdd = 40 + mirrorBonus;
+    const gAdd = applyAscGoldGain(40 + mirrorBonus);
     G.gold += gAdd;
     if (!G.relics.includes('rel_mirror')) {
       G.relics.push('rel_mirror'); markRelicsSeen(['rel_mirror']);
@@ -11341,11 +11755,11 @@ function runEventAction(act) {
     }
   } else if (act === 'maxhp_5') { G.maxHp += 5; G.hp += 5; msg = '最大生命提升了 5 點！'; }
   else if (act === 'gold_75') {
-    const gAdd = 75 + mirrorBonus;
+    const gAdd = applyAscGoldGain(75 + mirrorBonus);
     G.gold += gAdd;
     msg = `獲得 ${gAdd} 金幣！`;
   } else if (act === 'up1_gold40') {
-    const gAdd = 25 + mirrorBonus;
+    const gAdd = applyAscGoldGain(25 + mirrorBonus);
     G.gold += gAdd;
     const up = shuffle(G.deck.filter(c => !c.upgraded && c.type !== 'status' && c.type !== 'curse'), rng)[0];
     if (up) { upgradeCardObj(up); previewCards = [up]; }
@@ -11358,7 +11772,7 @@ function runEventAction(act) {
       msg = `花費 75 金幣購得【${got.icon} ${got.name}】：${got.desc}`;
     } else msg = '商販的遺物已經售完。';
   } else if (act === 'get_rc4') {
-    const gAdd = 25 + mirrorBonus;
+    const gAdd = applyAscGoldGain(25 + mirrorBonus);
     markCardsSeen(['uni_u_rc4']);
     const card = cloneCard('uni_u_rc4');
     G.deck.push(card); G.gold += gAdd;
@@ -11617,7 +12031,7 @@ function calcRunScore(victory, elapsedSec, towerKnockdown = false) {
   const clearPts = victory ? ((G.act === 2 && !towerKnockdown) ? 550 : 200) : 0;
   const speedPts = (victory && elapsedSec > 0 && elapsedSec < 900) ? Math.max(0, Math.round((900 - elapsedSec) / 9)) : 0;
   const baseScore = floorPts + battlePts + elitePts + bossPts + relicPts + forgePts + goldPts + hpPts + clearPts + speedPts;
-  const ascMult = 1 + (G.ascension || 0) * 0.15;
+  const ascMult = G.dreadMode ? 2.30 : (1 + (G.ascension || 0) * 0.15);
   const finalScore = Math.round(baseScore * ascMult);
   // 將本場戰績與分數編碼為實質雜湊密文（末段 8 位十六進位封裝本場最終分數）
   const scoreHex = finalScore.toString(16).toUpperCase().padStart(8, '0');
@@ -11637,7 +12051,7 @@ function calcRunScore(victory, elapsedSec, towerKnockdown = false) {
   return { finalScore, baseScore, ascMult, cipherHex, parts };
 }
 
-function showEnding(victory, towerKnockdown = false) {
+function showEnding(victory, towerKnockdown = false, unlockedDread = false) {
   if (timerHandle) clearInterval(timerHandle);
   const elapsedSec = Math.floor((Date.now() - G.startTime) / 1000) + (G.savedElapsedSec || 0);
   const scoreInfo = calcRunScore(victory, elapsedSec, towerKnockdown);
@@ -11645,24 +12059,33 @@ function showEnding(victory, towerKnockdown = false) {
   const unlockedAsc = victory ? unlockAscensionForHero(G.hero.id) : 0;
   clearSaveData();
   const elapsed = document.getElementById('tb-timer').textContent;
-  const ascLabel = G.ascension > 0 ? ` · 進階 Lv.${G.ascension}` : '';
+  const ascLabel = G.dreadMode ? ' · 👁️ 恐懼模式' : (G.ascension > 0 ? ` · 進階 Lv.${G.ascension}` : '');
   document.getElementById('end-title').textContent = towerKnockdown
     ? `登頂成功 · ${G.hero.name}${ascLabel}`
     : victory
     ? (G.act === 2
-      ? `🏆 最終試煉征服者！${G.hero.name} 制霸進階 Lv.${G.ascension}！`
+      ? (G.dreadMode
+        ? `👁️ 恐懼征服者！${G.hero.name} 突破恐懼模式終焉試煉！`
+        : `🏆 最終試煉征服者！${G.hero.name} 制霸進階 Lv.${G.ascension}！`)
       : `🏆 登頂成功！${G.hero.name}${ascLabel} 完成所有 ${G.hero.totalRounds} Rounds！`)
     : `💀 挑戰失敗${ascLabel}`;
   const subEl = document.getElementById('end-sub');
   if (victory) {
     const baseTxt = `${towerKnockdown ? '你被終焉「CodeName:Lee」擊倒。<br>' : ''}總耗時 ${elapsed} ｜ 勝場 ${G.battlesWon} ｜ 收集遺物 ${G.relics.length} 件 ｜ 牌組 ${G.deck.length} 張`;
-    subEl.innerHTML = unlockedAsc > 0
-      ? `${baseTxt}<br><span style="display:inline-block;margin-top:8px;padding:4px 14px;border-radius:999px;background:rgba(153,27,27,0.55);border:1.5px solid #f87171;color:#fde68a;font-weight:900;">🔥 已為【${G.hero.name}】解鎖進階模式 Lv.${unlockedAsc}！</span>`
-      : baseTxt;
+    let badges = '';
+    if (unlockedAsc > 0) {
+      badges += `<br><span style="display:inline-block;margin-top:8px;padding:4px 14px;border-radius:999px;background:rgba(153,27,27,0.55);border:1.5px solid #f87171;color:#fde68a;font-weight:900;">🔥 已為【${G.hero.name}】解鎖進階模式 Lv.${unlockedAsc}！</span>`;
+    }
+    if (unlockedDread) {
+      badges += `<br><span style="display:inline-block;margin-top:8px;padding:4px 14px;border-radius:999px;background:rgba(88,28,135,0.72);border:1.5px solid #e879f9;color:#fae8ff;font-weight:900;">👁️ 已為【${G.hero.name}】解鎖【恐懼模式】！</span>`;
+    }
+    subEl.innerHTML = baseTxt + badges;
   } else {
-    subEl.textContent = `止步於第 ${G.floor} 層 ｜ 耗時 ${elapsed}`;
+    subEl.textContent = `止步於${G.act === 2 ? '終焉 ' : ''}第 ${G.floor} 層 ｜ 耗時 ${elapsed}`;
   }
-  const multTxt = G.ascension > 0 ? ` × A${G.ascension} (${scoreInfo.ascMult.toFixed(2)}×)` : '';
+  const multTxt = G.dreadMode
+    ? ` × 恐懼 (${scoreInfo.ascMult.toFixed(2)}×)`
+    : (G.ascension > 0 ? ` × A${G.ascension} (${scoreInfo.ascMult.toFixed(2)}×)` : '');
   const bestBadge = isNewBest
     ? `<span style="display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:rgba(234,179,8,0.22);border:1px solid #facc15;color:#fde047;font-size:0.78rem;vertical-align:middle;">✨ 歷史新高</span>`
     : '';
