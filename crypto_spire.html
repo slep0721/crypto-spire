@@ -522,7 +522,8 @@ body.fast-mode .screen.active { animation-duration: 0.11s; }
   background: linear-gradient(90deg, #2a454f, #355a66, #243e47);
   border-color: #d8b566; border-left-color: #f0d78c; transform: translate3d(4px, 0, 0);
 }
-.sts-choice-bar:disabled { opacity: 0.55; cursor: not-allowed; }
+.sts-choice-bar:disabled, .sts-choice-bar.is-unavailable { opacity: 0.55; cursor: not-allowed; }
+.sts-choice-bar.is-unavailable:hover { transform: none; border-color: #59727a; border-left-color: #bfa26a; }
 .txt-good { color: #8ad692; }
 .txt-bad { color: #e8908a; }
 
@@ -1591,6 +1592,7 @@ body.fast-mode #turn-banner.play {
 }
 .sts-card-static { margin: 0 !important; transform: none !important; cursor: pointer; }
 .sts-card-static:hover { transform: translate3d(0, -7px, 0) scale3d(1.05, 1.05, 1) !important; }
+.sts-card-drag-ghost { margin: 0 !important; pointer-events: none !important; transition: none !important; will-change: transform; }
 
 .fly-discard {
   position: fixed; width: 90px; height: 126px; border-radius: 8px;
@@ -2092,6 +2094,11 @@ body.fast-mode #turn-banner.play {
   display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 4px;
   font-size: 0.72rem; font-weight: 800; color: #f5de93;
   background: rgba(138, 86, 26, 0.48); border: 1px solid rgba(216, 181, 102, 0.6);
+}
+.ev-preview-hint {
+  margin-top: 8px; padding: 4px 10px; border-radius: 4px;
+  background: rgba(138, 86, 26, 0.22); border-left: 3px solid #d8b566;
+  color: #f0d788; font-size: 0.82rem; font-weight: 800; line-height: 1.4;
 }
 .ev-curse-cost { margin-top: 3px; color: #eda39a; font-size: 0.83em; line-height: 1.3; }
 .ev-reward-cards {
@@ -9017,7 +9024,7 @@ function hitTestCachedEnemies(rects, x, y) {
 }
 
 function beginCardDrag(e, handIdx, cardEl) {
-  if (isBusy || !G || !G.combat || e.button !== 0) return;
+  if (isBusy || !G || !G.combat || (e.pointerType === 'mouse' && e.button !== 0)) return;
   const C = G.combat;
   const card = C.hand[handIdx];
   if (!card) return;
@@ -9044,14 +9051,17 @@ function beginCardDrag(e, handIdx, cardEl) {
   document.getElementById('hand-fan').classList.add('is-dragging');
 
   const ghost = buildCardElement(card, null, true, -1, true, null);
+  ghost.classList.remove('sts-card-static');
+  ghost.classList.add('sts-card-drag-ghost');
   ghost.style.position = 'fixed';
   ghost.style.left = '0px';
   ghost.style.top = '0px';
+  ghost.style.margin = '0';
   ghost.style.pointerEvents = 'none';
   ghost.style.zIndex = '85';
   ghost.style.transition = 'none';
   ghost.style.transformOrigin = 'top left';
-  ghost.style.boxShadow = '0 0 24px rgba(250, 204, 21, 0.85), 0 14px 28px rgba(0,0,0,0.88)';
+  ghost.style.boxShadow = '0 0 24px rgba(216, 181, 102, 0.8), 0 14px 28px rgba(0,0,0,0.9)';
 
   const ghostWrap = document.getElementById('drag-ghost-wrap');
   ghostWrap.innerHTML = '';
@@ -9094,6 +9104,7 @@ function beginCardDrag(e, handIdx, cardEl) {
 
   window.addEventListener('pointermove', updateCardDrag);
   window.addEventListener('pointerup', finishCardDrag);
+  window.addEventListener('pointercancel', cancelCardDrag);
   window.addEventListener('contextmenu', cancelDragOnRightClick);
 }
 
@@ -9205,6 +9216,7 @@ function cancelCardDrag() {
   hideInfoPopup();
   window.removeEventListener('pointermove', updateCardDrag);
   window.removeEventListener('pointerup', finishCardDrag);
+  window.removeEventListener('pointercancel', cancelCardDrag);
   window.removeEventListener('contextmenu', cancelDragOnRightClick);
   activeDrag = null;
 }
@@ -12332,13 +12344,116 @@ function hideEventCardHoverPreview() {
   if (pop) pop.classList.remove('show');
 }
 
+function openEventCardPreviewModal(cardId, curseId = null) {
+  hideEventCardHoverPreview();
+  hideInfoPopup();
+  const mainCard = cardId && GAME_DATA.cards[cardId] ? cloneCard(cardId) : null;
+  const curseCard = curseId && GAME_DATA.cards[curseId] ? cloneCard(curseId) : null;
+  if (!mainCard && !curseCard) return;
+
+  pileModalContext = null;
+  modalMandatory = false;
+  document.getElementById('modal-close-btn').style.display = 'inline-block';
+  document.getElementById('modal-cards').style.display = 'none';
+  document.getElementById('modal-footer').classList.remove('show');
+  const stage = document.getElementById('modal-forge-preview');
+  stage.style.display = 'block';
+
+  if (mainCard) {
+    const canUpg = mainCard.type !== 'status' && mainCard.type !== 'curse';
+    const after = canUpg ? makeUpgradedPreview(mainCard) : null;
+    const diffTxt = after ? describeUpgradeDiff(mainCard, after) : '';
+    const linkedMeta = CARD_LINKED_PREVIEW[mainCard.special] || null;
+    document.getElementById('modal-title').textContent = `🃏 事件卡牌預覽：${mainCard.name}`;
+    stage.innerHTML = `
+      <div class="upgrade-compare-stage">
+        ${diffTxt ? `<div class="upgrade-diff-badge">✨ 鍛造強化：${diffTxt}</div>` : ''}
+        <div class="upgrade-compare-cards">
+          <div>
+            <div class="upgrade-slot-label">${canUpg ? '獲得卡牌（鍛造前）' : '獲得卡牌'}</div>
+            <div id="insp-slot-before"></div>
+          </div>
+          ${after ? `<div class="upgrade-arrow">➔</div><div><div class="upgrade-slot-label after">鍛造後 (+)</div><div id="insp-slot-after"></div></div>` : ''}
+          ${linkedMeta ? `<div><div class="upgrade-slot-label" style="color:#eda39a;">${linkedMeta.label}</div><div id="insp-slot-linked"></div></div>` : ''}
+          ${curseCard ? `<div><div class="upgrade-slot-label" style="color:#eda39a;">附帶詛咒</div><div class="ev-prev-curse-slot"></div></div>` : ''}
+        </div>
+        <button class="action-btn primary" onclick="closeCardModal()">↩️ 返回事件</button>
+      </div>`;
+    document.getElementById('insp-slot-before').appendChild(buildCardElement(mainCard, null, true, -1, false, null, true));
+    if (after) document.getElementById('insp-slot-after').appendChild(buildCardElement(after, null, true, -1, false, null, true));
+    if (linkedMeta) document.getElementById('insp-slot-linked').appendChild(buildCardElement(cloneCard(linkedMeta.cardId), null, true, -1, false, null, true));
+    if (curseCard) {
+      const cs = stage.querySelector('.ev-prev-curse-slot');
+      if (cs) cs.appendChild(buildCardElement(curseCard, null, true, -1, false, null, true));
+    }
+  } else {
+    document.getElementById('modal-title').textContent = `💀 事件詛咒預覽：${curseCard.name}`;
+    stage.innerHTML = `
+      <div class="upgrade-compare-stage">
+        <div class="upgrade-compare-cards">
+          <div>
+            <div class="upgrade-slot-label" style="color:#eda39a;">將加入牌組的詛咒</div>
+            <div id="insp-slot-before"></div>
+          </div>
+        </div>
+        <button class="action-btn primary" onclick="closeCardModal()">↩️ 返回事件</button>
+      </div>`;
+    document.getElementById('insp-slot-before').appendChild(buildCardElement(curseCard, null, true, -1, false, null, true));
+  }
+  document.getElementById('card-modal').classList.add('open');
+}
+
+function openEventRelicPreviewModal(relicId, curseId = null) {
+  hideEventCardHoverPreview();
+  hideInfoPopup();
+  const rel = GAME_DATA.relics[relicId];
+  if (!rel) return;
+  const curseCard = curseId && GAME_DATA.cards[curseId] ? cloneCard(curseId) : null;
+  pileModalContext = null;
+  modalMandatory = false;
+  document.getElementById('modal-title').textContent = `🏺 事件遺物預覽：${rel.name}`;
+  document.getElementById('modal-close-btn').style.display = 'inline-block';
+  document.getElementById('modal-cards').style.display = 'none';
+  document.getElementById('modal-footer').classList.remove('show');
+  const stage = document.getElementById('modal-forge-preview');
+  stage.style.display = 'block';
+  stage.innerHTML = `
+    <div class="upgrade-compare-stage">
+      <div class="shop-inspect-goods-card">
+        <div class="shop-inspect-ico">${rel.icon}</div>
+        <div class="shop-inspect-meta">
+          <div class="shop-inspect-name"><span>${rel.name}</span><span class="relic-rar-tag rt-${rel.rarity}">${RELIC_RAR_ZH[rel.rarity]}</span></div>
+          <div class="shop-inspect-desc">${rel.desc}</div>
+        </div>
+      </div>
+      ${curseCard ? `<div class="upgrade-compare-cards"><div><div class="upgrade-slot-label" style="color:#eda39a;">附帶詛咒</div><div class="ev-prev-curse-slot"></div></div></div>` : ''}
+      <button class="action-btn primary" onclick="closeCardModal()">↩️ 返回事件</button>
+    </div>`;
+  if (curseCard) {
+    const cs = stage.querySelector('.ev-prev-curse-slot');
+    if (cs) cs.appendChild(buildCardElement(curseCard, null, true, -1, false, null, true));
+  }
+  document.getElementById('card-modal').classList.add('open');
+}
+
 function openEventFromId(evId, doSave = false, eventSeed = null) {
   const ev = GAME_DATA.events.find(e => e.id === evId) || GAME_DATA.events[0];
   hideEventCardHoverPreview();
   G.eventSeed = eventSeed || ((G.floor * 2654435761 + GAME_DATA.events.indexOf(ev) + 1) >>> 0);
   document.getElementById('ev-title').textContent = ev.title;
   document.getElementById('ev-cg-frame').innerHTML = getEventCGSVG(ev.id);
-  document.getElementById('ev-story').textContent = ev.story;
+  const hasCardPreview = ev.opts.some(o => EVENT_ACTION_CARD_PREVIEW[o.a] || EVENT_CURSE_BY_ACTION[o.a]);
+  const hasRelicPreview = ev.opts.some(o => EVENT_ACTION_RELIC_PREVIEW[o.a]);
+  const storyEl = document.getElementById('ev-story');
+  storyEl.textContent = ev.story;
+  if (hasCardPreview || hasRelicPreview) {
+    const hint = document.createElement('div');
+    hint.className = 'ev-preview-hint';
+    hint.textContent = hasCardPreview
+      ? '💡 提示：長按選項即可「長按預覽卡牌」詳情'
+      : '💡 提示：長按選項即可預覽遺物詳情';
+    storyEl.appendChild(hint);
+  }
   const res = document.getElementById('ev-result');
   res.style.display = 'none';
   res.innerHTML = '';
@@ -12355,14 +12470,17 @@ function openEventFromId(evId, doSave = false, eventSeed = null) {
     const curse = GAME_DATA.cards[EVENT_CURSE_BY_ACTION[o.a]];
     const unavailable = eventUnavailable(o.a);
     const previewTag = previewCid
-      ? '<span class="ev-choice-preview-tag">🔍 預覽卡牌</span>'
-      : (previewRel ? '<span class="ev-choice-preview-tag" style="color:#e9d5ff;background:rgba(107,33,168,0.45);border-color:rgba(192,132,252,0.55);">🏺 預覽遺物</span>' : '');
+      ? '<span class="ev-choice-preview-tag">🔍 長按預覽卡牌</span>'
+      : (previewRel
+          ? '<span class="ev-choice-preview-tag" style="color:#e9d5ff;background:rgba(107,33,168,0.45);border-color:rgba(192,132,252,0.55);">🏺 長按預覽遺物</span>'
+          : (curse ? '<span class="ev-choice-preview-tag" style="color:#f5bfb8;background:rgba(128,28,36,0.5);border-color:rgba(217,118,118,0.6);">💀 長按預覽卡牌</span>' : ''));
     const relicSubLine = previewRel
-      ? `<div style="margin-top:5px;font-size:0.82rem;font-weight:600;color:#cbd5e1;line-height:1.4;">${previewRel.icon} ${previewRel.name}：${previewRel.desc}</div>`
+      ? `<div style="margin-top:5px;font-size:0.82rem;font-weight:600;color:#d4c6ab;line-height:1.4;">${previewRel.icon} ${previewRel.name}：${previewRel.desc}</div>`
       : '';
-    b.innerHTML = `<div>[ ${o.t} ] <span style="color:#93c5fd;font-size:0.86rem;margin-left:6px;">${o.s}</span>${previewTag}</div>${relicSubLine}`;
+    b.innerHTML = `<div>[ ${o.t} ] <span style="color:#9ad2e3;font-size:0.86rem;margin-left:6px;">${o.s}</span>${previewTag}</div>${relicSubLine}`;
     if (unavailable) {
-      b.disabled = true;
+      b.classList.add('is-unavailable');
+      b.dataset.unavailable = '1';
       b.append(`（${unavailable}）`);
     }
     if (curse) {
@@ -12377,14 +12495,24 @@ function openEventFromId(evId, doSave = false, eventSeed = null) {
     if (previewCid) {
       b.addEventListener('mouseenter', () => showEventCardHoverPreview(previewCid, b));
       b.addEventListener('mouseleave', hideEventCardHoverPreview);
+      bindShopLongPress(b, () => openEventCardPreviewModal(previewCid, curse ? curse.id : null));
     } else if (previewRid) {
       b.addEventListener('mouseenter', () => showEventRelicHoverPreview(previewRid, b));
       b.addEventListener('mouseleave', hideEventCardHoverPreview);
+      bindShopLongPress(b, () => openEventRelicPreviewModal(previewRid, curse ? curse.id : null));
+    } else if (curse) {
+      b.addEventListener('mouseenter', () => showEventCardHoverPreview(curse.id, b));
+      b.addEventListener('mouseleave', hideEventCardHoverPreview);
+      bindShopLongPress(b, () => openEventCardPreviewModal(null, curse.id));
     }
-    b.onclick = () => { hideEventCardHoverPreview(); runEventAction(o.a); };
+    b.onclick = () => {
+      if (unavailable) return;
+      hideEventCardHoverPreview();
+      runEventAction(o.a);
+    };
     opts.appendChild(b);
   });
-  if (!opts.querySelector('button:not(:disabled)')) {
+  if (!opts.querySelector('button:not([data-unavailable="1"])')) {
     const leave = document.createElement('button');
     leave.className = 'sts-choice-bar';
     leave.textContent = '離開';
