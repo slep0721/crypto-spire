@@ -594,7 +594,7 @@ std::vector<Relic> buildRelics() {
         {"rel_nonce","一次性 Nonce","uncommon","⏱️","每場戰鬥打出的第 1 張攻擊牌傷害 +5。",150},
         {"rel_hmac","HMAC 印記","uncommon","🔏","每回合打出第 3 張牌時，獲得 5 點格擋。",165},
         {"rel_padding","區塊填充","uncommon","🧱","在營火選擇休息時，額外多回復 10 點生命。",150},
-        {"rel_shuriken","連擊齒輪","uncommon","⚙️","單回合打出第 3 張攻擊牌時，本場所有攻擊傷害 +1。",165},
+        {"rel_shuriken","連擊齒輪","uncommon","⚙️","單回合打出第 3 張攻擊牌時，本場戰鬥獲得 1 點力量。",165},
         {"rel_kunai","護身羅盤","uncommon","🧭","單回合打出第 3 張技能牌時，獲得 5 點格擋。",165},
         {"rel_ash_urn","餘燼骨灰盒","uncommon","⚱️","每當有牌進消耗堆（含虛無），回復 2 生命（每戰最多 8 點）。",160},
         {"rel_surge_limiter","突波限流器","uncommon","🔌","敵方連擊的第二擊起，每擊的格擋前傷害降低 2 點（最低 1 點）。",170},
@@ -824,7 +824,7 @@ std::vector<Potion> buildPotions() {
         {"pot_explosive","爆裂藥劑","uncommon","all_enemies","round","#dc2626","#fdba74",false,75,
          "對所有敵人造成 10 點傷害。"},
         {"pot_strength","狂力藥劑","uncommon","self","tall","#b91c1c","#fca5a5",false,75,
-         "本場戰鬥力量 +2（所有攻擊傷害 +2）。"},
+         "本場戰鬥力量 +2（每段攻擊傷害 +2）。"},
         {"pot_regen","修復藥劑","uncommon","self","bottle","#16a34a","#86efac",true,75,
          "立即回復 15% 最大生命（戰鬥內外皆可使用）。"},
         {"pot_cleanse","淨化藥劑","uncommon","self","round","#38bdf8","#e0f2fe",false,75,
@@ -8981,16 +8981,11 @@ function rollEnemyIntent(e) {
   e.turn++;
   const step = e.turn;
 
-  const mkAtk = (baseDamage, hits = 1, nuke = false) => {
-    const dmg = baseDamage + (G.dreadMode && G.act === 2 ? 1 : 0);
-    const label = hits > 1 ? `${dmg}×${hits}` : String(dmg);
-    return {
-      cat: 'attack', dmg, hits, blk: 0, buffStr: 0, crack: 0, buffIntangible: 0, weak: 0, vuln: 0, status: null, nuke,
-      icon: nuke ? '💥' : '⚔️',
-      label,
-      tip: `敵人準備發動攻擊，造成 ${label} 點傷害`
-    };
-  };
+  const mkAtk = (baseDamage, hits = 1, nuke = false) => ({
+    cat: 'attack', baseDamage: baseDamage + (G.dreadMode && G.act === 2 ? 1 : 0),
+    hits, blk: 0, buffStr: 0, crack: 0, buffIntangible: 0, weak: 0, vuln: 0, status: null, nuke,
+    icon: nuke ? '💥' : '⚔️'
+  });
   const mkDef = (blk) => ({
     cat: 'defend', dmg: 0, hits: 0, blk, buffStr: 0, crack: 0, buffIntangible: 0, weak: 0, vuln: 0, status: null,
     icon: '🛡️', label: `${blk}`,
@@ -9018,7 +9013,7 @@ function rollEnemyIntent(e) {
     const cycle = (step - 1) % 4;
     const isDread = !!(G && G.dreadMode);
     if (cycle === 0) e.intent = { ...mkDef(e.blkBase), allyBlock: 6 };
-    else if (cycle === 1) e.intent = mkAtk(e.atk + e.str + 2);
+    else if (cycle === 1) e.intent = mkAtk(e.atk + 2);
     else if (cycle === 2) e.intent = mkDebuff({
       skillName: '左手・斷訊', weak: 1, status: 'st_daze',
       statusDest: isDread ? 'draw' : 'discard',
@@ -9026,7 +9021,7 @@ function rollEnemyIntent(e) {
         ? '施加 1 層虛弱，並將 1 張干擾雜波放入抽牌堆'
         : '施加 1 層虛弱，並將 1 張干擾雜波放入棄牌堆'
     });
-    else e.intent = mkAtk(e.atk + e.str);
+    else e.intent = mkAtk(e.atk);
     return;
   }
   if (e.behavior === 'lee_right') {
@@ -9034,10 +9029,10 @@ function rollEnemyIntent(e) {
     if (G && G.dreadMode) {
       // 恐懼模式【終焉「CodeName:Lee」的支配】：與左手於第 2、4 回合同回合群攻夾擊！
       if (cycle === 0) e.intent = mkBuff(1);
-      else if (cycle === 1 || cycle === 3) e.intent = mkAtk(Math.floor((e.atk + e.str) * 0.62), 2);
+      else if (cycle === 1 || cycle === 3) e.intent = mkAtk(Math.floor(e.atk * 0.62), 2);
       else e.intent = mkDef(e.blkBase);
     } else {
-      if (cycle === 0 || cycle === 2) e.intent = mkAtk(Math.floor((e.atk + e.str) * 0.62), 2);
+      if (cycle === 0 || cycle === 2) e.intent = mkAtk(Math.floor(e.atk * 0.62), 2);
       else if (cycle === 1) e.intent = mkBuff(1);
       else e.intent = mkDef(e.blkBase);
     }
@@ -9064,9 +9059,9 @@ function rollEnemyIntent(e) {
     }
     const cyc = (step - 2) % 3;
     if (cyc === 0) {
-      e.intent = mkAtk(Math.max(3, Math.floor((e.atk + e.str) * 0.28)), 3);
+      e.intent = mkAtk(Math.max(3, Math.floor(e.atk * 0.28)), 3);
     } else if (cyc === 1) {
-      e.intent = mkAtk(Math.floor((e.atk + e.str) * 0.92), 1, true);
+      e.intent = mkAtk(Math.floor(e.atk * 0.92), 1, true);
     } else {
       e.intent = {
         ...mkBuff(2),
@@ -9083,21 +9078,21 @@ function rollEnemyIntent(e) {
     // 中間人幻影 (MITM)：5 回合循環（封包劫持 → 2連擊 → 厚重格擋 → 強化/無實體交替 → 重擊）
     const cyc = step % 5;
     if (cyc === 1) e.intent = mkDebuff({ skillName: '封包劫持', status: 'st_daze', statusDest: 'draw', weak: 1, frail: 1, tip: '塞入「干擾雜波」（虛無）至抽牌堆，並施加 1 層虛弱與 1 層脆弱' });
-    else if (cyc === 2) e.intent = mkAtk(Math.floor((e.atk + e.str) * 0.64), 2);
+    else if (cyc === 2) e.intent = mkAtk(Math.floor(e.atk * 0.64), 2);
     else if (cyc === 3) e.intent = mkDef(e.blkBase + 6);
     else if (cyc === 4) {
       if (Math.floor((step - 1) / 5) % 2 === 1) e.intent = mkBuff(0, 0, 1);
       else e.intent = mkBuff(2);
-    } else e.intent = mkAtk(e.atk + e.str + 6, 1);
+    } else e.intent = mkAtk(e.atk + 6, 1);
     return;
   }
 
   if (e.behavior === 'boss_ddos') {
     // 洪流核心 (DDoS)：5 回合循環（單擊 → 洪流淹沒 → 3連擊彈幕 → 格擋 → +2 力量）
     const cyc = step % 5;
-    if (cyc === 1) e.intent = mkAtk(e.atk + e.str, 1);
+    if (cyc === 1) e.intent = mkAtk(e.atk, 1);
     else if (cyc === 2) e.intent = mkDebuff({ skillName: '洪流淹沒', status: 'st_wep', statusDest: 'discard', frail: 2, tip: '塞入「WEP 雜訊」至棄牌堆，並施加 2 層脆弱' });
-    else if (cyc === 3) e.intent = mkAtk(Math.max(4, Math.floor((e.atk + e.str) * 0.40)), 3);
+    else if (cyc === 3) e.intent = mkAtk(Math.max(4, Math.floor(e.atk * 0.40)), 3);
     else if (cyc === 4) e.intent = mkDef(e.blkBase + 5);
     else e.intent = mkBuff(2);
     return;
@@ -9106,102 +9101,102 @@ function rollEnemyIntent(e) {
   if (e.behavior === 'boss') {
     const cg = G.hero.id === 'DES' ? 28 : 10;
     if (e.crack >= 100) {
-      e.intent = mkAtk(32 + e.str, 1, true);
+      e.intent = mkAtk(32, 1, true);
       return;
     }
     const cyc = step % 5;
     if (cyc === 1) e.intent = mkBuff(1, cg);
-    else if (cyc === 2) e.intent = mkAtk(Math.floor((e.atk + e.str) * 0.72), 2);
+    else if (cyc === 2) e.intent = mkAtk(Math.floor(e.atk * 0.72), 2);
     else if (cyc === 3) e.intent = mkDebuff({ skillName: '協定汙染', status: 'st_corrupt', statusDest: 'draw', weak: 1, frail: 1, tip: '塞入「竄改封包」至抽牌堆，並施加 1 層虛弱與 1 層脆弱' });
     else if (cyc === 4) e.intent = mkDef(e.blkBase + 5);
-    else e.intent = mkAtk(e.atk + e.str + 5, 1);
+    else e.intent = mkAtk(e.atk + 5, 1);
     return;
   }
 
   if (e.behavior === 'sniff') {
     const m = step % 3;
-    if (m === 1) e.intent = mkAtk(e.atk + e.str);
+    if (m === 1) e.intent = mkAtk(e.atk);
     else if (m === 2) e.intent = mkDef(e.blkBase);
     else e.intent = mkDebuff({ skillName: '流量嗅探', weak: 2, tip: '對你施加 2 層虛弱（攻擊傷害 -25%）' });
   } else if (e.behavior === 'mod') {
     const m = step % 3;
-    if (m === 1) e.intent = mkAtk(e.atk + e.str);
+    if (m === 1) e.intent = mkAtk(e.atk);
     else if (m === 2) e.intent = mkDebuff({ skillName: '封包竄改', status: 'st_corrupt', statusDest: 'discard', frail: 1, tip: '塞入「竄改封包」至棄牌堆，並施加 1 層脆弱（格擋 -25%）' });
-    else e.intent = mkAtk(e.atk + e.str + 2);
+    else e.intent = mkAtk(e.atk + 2);
   } else if (e.behavior === 'cto') {
     const m = step % 3;
     if (m === 1) e.intent = mkDef(e.blkBase);
-    else if (m === 2) e.intent = mkAtk(e.atk + e.str);
+    else if (m === 2) e.intent = mkAtk(e.atk);
     else e.intent = mkBuff(2);
   } else if (e.behavior === 'mite') {
     const m = step % 3;
-    if (m === 1) e.intent = mkAtk(e.atk + e.str);
+    if (m === 1) e.intent = mkAtk(e.atk);
     else if (m === 2) e.intent = mkDebuff({ skillName: '雜波干擾', status: 'st_daze', statusDest: 'draw', tip: '塞入 1 張「干擾雜波」（虛無）至抽牌堆' });
     else e.intent = mkDef(e.blkBase);
   } else if (e.behavior === 'leech') {
     const m = step % 3;
-    if (m === 1) e.intent = mkAtk(e.atk + e.str);
+    if (m === 1) e.intent = mkAtk(e.atk);
     else if (m === 2) e.intent = mkBuff(2);
-    else e.intent = mkAtk(e.atk + e.str + 2);
+    else e.intent = mkAtk(e.atk + 2);
   } else if (e.behavior === 'jam') {
     const m = step % 3;
-    if (m === 1) e.intent = mkAtk(e.atk + e.str);
+    if (m === 1) e.intent = mkAtk(e.atk);
     else if (m === 2) e.intent = mkDef(e.blkBase);
     else e.intent = mkDebuff({ skillName: '頻段阻塞', frail: 2, tip: '對你施加 2 層脆弱（卡牌格擋 -25%）' });
   } else if (e.behavior === 'forge') {
     const m = step % 3;
     if (m === 1) e.intent = mkBuff(2);
-    else if (m === 2) e.intent = mkAtk(e.atk + e.str, 2);
+    else if (m === 2) e.intent = mkAtk(e.atk, 2);
     else e.intent = mkDef(e.blkBase);
   } else if (e.behavior === 'cca') {
     const m = step % 3;
     if (m === 1) e.intent = mkDebuff({ skillName: '逆向滲透', status: 'st_corrupt', statusDest: 'hand', weak: 1, vuln: 1, tip: '塞入「竄改封包」至手牌，並施加 1 層虛弱與 1 層易傷' });
-    else if (m === 2) e.intent = mkAtk(e.atk + e.str + 2);
+    else if (m === 2) e.intent = mkAtk(e.atk + 2);
     else e.intent = mkDef(e.blkBase);
   } else if (e.behavior === 'hound') {
     const m = step % 3;
-    if (m === 1) e.intent = mkAtk(Math.max(4, Math.floor((e.atk + e.str) * 0.78)), 2);
+    if (m === 1) e.intent = mkAtk(Math.max(4, Math.floor(e.atk * 0.78)), 2);
     else if (m === 2) e.intent = mkDebuff({ skillName: '破防撕咬', vuln: 2, tip: '對你施加 2 層易傷（受到攻擊傷害 +50%）' });
-    else e.intent = mkAtk(e.atk + e.str + 4);
+    else e.intent = mkAtk(e.atk + 4);
   } else if (e.behavior === 'sentry') {
     const m = step % 3;
     if (m === 1) e.intent = mkDef(e.blkBase);
-    else if (m === 2) e.intent = mkAtk(e.atk + e.str + 2);
+    else if (m === 2) e.intent = mkAtk(e.atk + 2);
     else e.intent = mkDebuff({ skillName: '雜訊壓制', status: 'st_wep', statusDest: 'draw', frail: 2, tip: '塞入「WEP 雜訊」至抽牌堆，並施加 2 層脆弱' });
   } else if (e.behavior === 'wraith') {
     const m = step % 3;
     if (m === 1) e.intent = mkDebuff({ skillName: '時序詛咒', weak: 1, vuln: 1, poison: 2, tip: '施加 1 層虛弱、1 層易傷與 2 層侵蝕' });
-    else if (m === 2) e.intent = mkAtk(e.atk + e.str);
+    else if (m === 2) e.intent = mkAtk(e.atk);
     else e.intent = mkBuff(3);
   } else if (e.behavior === 'golem') {
     const m = step % 4;
     if (m === 1) e.intent = mkDef(e.blkBase);
-    else if (m === 2) e.intent = mkAtk(e.atk + e.str);
+    else if (m === 2) e.intent = mkAtk(e.atk);
     else if (m === 3) e.intent = mkBuff(2);
-    else e.intent = mkAtk(e.atk + e.str + 3);
+    else e.intent = mkAtk(e.atk + 3);
   } else if (e.behavior === 'nemesis') {
     // 虛影密使（平衡型第 3 精英）：每 3 回合進入 1 回合無實體，蓄力回合 0 傷害
     const m = step % 3;
-    if (m === 1) e.intent = mkAtk(e.atk + e.str);
+    if (m === 1) e.intent = mkAtk(e.atk);
     else if (m === 2) e.intent = mkBuff(0, 0, 1);
-    else if (Math.floor(step / 3) % 2 === 1) e.intent = mkAtk(e.atk + e.str + 2);
+    else if (Math.floor(step / 3) % 2 === 1) e.intent = mkAtk(e.atk + 2);
     else e.intent = mkDebuff({ skillName: '虛空雜波', status: 'st_daze', statusDest: 'draw', weak: 1, tip: '塞入「干擾雜波」（虛無）至抽牌堆，並施加 1 層虛弱' });
   } else if (e.behavior === 'kpa') {
     const m = step % 4;
-    if (m === 1) e.intent = mkAtk(e.atk + e.str);
+    if (m === 1) e.intent = mkAtk(e.atk);
     else if (m === 2) e.intent = mkBuff(3);
-    else if (m === 3) e.intent = mkAtk(Math.floor((e.atk + e.str) * 0.72), 2);
+    else if (m === 3) e.intent = mkAtk(Math.floor(e.atk * 0.72), 2);
     else e.intent = mkDef(e.blkBase);
   } else { // cpa（雙體神諭魔像：甲/乙錯位 3 回合循環，每回合必為不同意圖）
     const m = step % 3;
     const cpaDebuff = () => mkDebuff({ skillName: '密文神諭', status: 'st_corrupt', statusDest: 'hand', frail: 1, tip: '塞入「竄改封包」至手牌，並施加 1 層脆弱' });
     if (e.cpaRole === 'a') {
-      if (m === 1) e.intent = mkAtk(e.atk + e.str + 1);
+      if (m === 1) e.intent = mkAtk(e.atk + 1);
       else if (m === 2) e.intent = mkDef(e.blkBase);
       else e.intent = cpaDebuff();
     } else {
       if (m === 1) e.intent = cpaDebuff();
-      else if (m === 2) e.intent = mkAtk(e.atk + e.str + 1);
+      else if (m === 2) e.intent = mkAtk(e.atk + 1);
       else e.intent = mkDef(e.blkBase);
     }
   }
@@ -9243,6 +9238,8 @@ async function startCombatFromSnapshot(roomData) {
   enemies.forEach(e => {
     if (typeof e.artifact !== 'number') e.artifact = e.initArtifact || 0;
     if (typeof e.intangible !== 'number') e.intangible = 0;
+    const strength = Number(e.str);
+    e.str = Number.isFinite(strength) ? strength : 0;
     if (act2Dread) {
       const bonusHp = Math.round(e.maxHp * 0.05);
       e.maxHp += bonusHp;
@@ -9254,7 +9251,7 @@ async function startCombatFromSnapshot(roomData) {
       e.invincibleLeft = e.invincibleCap;
     }
     if (act1Dread) {
-      if (act1Dread.id === 'dread_colossus') e.str = (e.str || 0) + 2;
+      if (act1Dread.id === 'dread_colossus') e.str += 2;
       else if (act1Dread.id === 'dread_mitm') e.artifact += 1;
     }
     rollEnemyIntent(e);
@@ -10028,7 +10025,8 @@ function effectiveAttackDamage(raw, weak, vulnerable, intangible, vulnMult = 1.5
 }
 
 function getEnemyAttackHits(enemy, combat) {
-  const { dmg, hits } = enemy.intent;
+  const { baseDamage, hits } = enemy.intent;
+  const dmg = baseDamage + enemy.str;
   const vulnMult = (G && G.relics && G.relics.includes('rel_odd_mushroom')) ? 1.25 : 1.5;
   const opening = effectiveAttackDamage(
     isBackAttack(enemy, combat) ? dmg * 1.5 : dmg, enemy.weak, combat.vuln, combat.intangible, vulnMult
@@ -10058,15 +10056,14 @@ function formatEnemyAttackHits(hits) {
   return hits.length === 2 ? `${opening}+${followup}` : `${opening}+${followup}×${hits.length - 1}`;
 }
 
-function calcDmg(raw, target) {
+function calcDmg(raw, target, tdesStage = G.combat.tdesStage) {
   const C = G.combat;
-  let d = raw;
+  let d = raw + C.bonusStr;
   if (G.relics.includes('rel_kerck')) d += 2;
   if (G.relics.includes('rel_bloodkey')) d += 3;
   if (G.relics.includes('rel_nonce') && !C.firstAtkDone) d += 5;
-  if (C.bonusStr) d += C.bonusStr;
   if (G.hero.id === 'DES' && C.desStance === 'L') d += 2;
-  if (G.hero.id === '3DES' && (C.tdesStage === 0 || C.tdesStage === 2)) d += 2;
+  if (G.hero.id === '3DES' && (tdesStage === 0 || tdesStage === 2)) d += 2;
   d += C.nextAtkBonus;
   if (G.relics.includes('rel_pen_nib') && ((C.atkCounter || 0) % 8 === 7)) d *= 2;
   return effectiveAttackDamage(d, C.weak, target?.vuln, target?.intangible);
@@ -10101,6 +10098,10 @@ function formatNumSpan(val, base) {
   return String(val);
 }
 
+function strengthDescription(strength) {
+  return `每段攻擊傷害${strength < 0 ? '減少' : '增加'} <span class="hl-b">${Math.abs(strength)}</span> 點。`;
+}
+
 function formatCardDescDynamic(card, target, liveMode) {
   let text = card.desc;
   if (liveMode && G && G.combat && card.type !== 'status' && card.type !== 'curse') {
@@ -10115,7 +10116,12 @@ function formatCardDescDynamic(card, target, liveMode) {
 
     if (card.special === 'dmg_eq_blk') {
       const fin = calcDmg(C.block, effTarget);
-      text += ` <span class="${fin > C.block ? 'num-up' : (fin < C.block ? 'num-down' : 'hl-b')}">（目前 ${fin} 傷害）</span>`;
+      text += `（目前 ${formatNumSpan(fin, C.block)} 傷害）`;
+    } else if (card.special === 'tdes_soul_pyre') {
+      const hits = Math.max(0, C.hand.length - 1);
+      const stage = G.relics.includes('rel_ede') ? (C.tdesStage + hits) % 3 : C.tdesStage;
+      const fin = calcDmg(card.damage, effTarget, stage);
+      text = text.replace(/(\d+)(\s*點?傷害)/, `${formatNumSpan(fin, card.damage)}$2`);
     } else if (card.hits > 0 && card.damage > 0) {
       const raw = calcCardRawDmg(card, effTarget);
       const fin = calcDmg(raw, effTarget);
@@ -10221,7 +10227,7 @@ function showHeroHoverInfo(heroEl, allowDuringDrag = false) {
   if (C.vuln > 0) cards.push({ title: '易傷', icon: '💥', body: `受到的攻擊傷害增加 <span class="hl-b">50%</span>（剩餘 <span class="hl-b">${C.vuln}</span> 回合）。` });
   if (C.weak > 0) cards.push({ title: '虛弱', icon: '🌀', body: `造成的攻擊傷害減少 <span class="hl-b">25%</span>（剩餘 <span class="hl-b">${C.weak}</span> 回合）。` });
   if (C.frail > 0) cards.push({ title: '脆弱', icon: '💔', body: `從卡牌獲得的格擋減少 <span class="hl-b">25%</span>（剩餘 <span class="hl-b">${C.frail}</span> 回合）。` });
-  if (C.bonusStr > 0) cards.push({ title: '力量', icon: '💪', body: `所有攻擊傷害額外增加 <span class="hl-b">+${C.bonusStr}</span> 點。` });
+  if (C.bonusStr) cards.push({ title: '力量', icon: '💪', body: strengthDescription(C.bonusStr) });
   if (C.nextAtkBonus > 0) cards.push({ title: '蓄力增傷', icon: '⚡', body: `下一張攻擊牌傷害額外 <span class="hl-b">+${C.nextAtkBonus}</span>。` });
   if (C.intangible > 0) cards.push({ title: '無實體', icon: '👻', body: `當前回合受到的所有傷害均降為 <span class="hl-b">1</span>（剩餘 <span class="hl-b">${C.intangible}</span> 回合，回合結束減少 1 層）。` });
   if (C.artifact > 0) cards.push({ title: '人工製品', icon: '⚙️', body: `可抵禦接下來 <span class="hl-b">${C.artifact}</span> 次負面狀態（虛弱／易傷／脆弱／侵蝕）。` });
@@ -10277,7 +10283,8 @@ function showEnemyHoverInfo(e, unitEl) {
       : (it.crack > 0
         ? `推進破解進度 <span class="hl-b">+${it.crack}%</span>${it.buffStr ? ` 並提升力量 <span class="hl-b">+${it.buffStr}</span>` : ''}`
         : `強化自身力量 <span class="hl-b">+${it.buffStr}</span>`);
-    cards.push({ title: '強化', icon: it.icon, body: `這名敵人將要 <span class="hl-y">強化</span>：${detail}` });
+    const block = it.blk > 0 ? `並獲得 <span class="hl-b">${it.blk}</span> 點格擋` : '';
+    cards.push({ title: it.skillName || '強化', icon: it.icon, body: `這名敵人將要 <span class="hl-y">強化</span>：${detail}${block}` });
   } else {
     cards.push({ title: it.skillName ? `負面干擾 · ${it.skillName}` : '負面干擾', icon: '☣️', body: `這名敵人將要 <span class="hl-y">${it.tip}</span>` });
   }
@@ -10293,7 +10300,7 @@ function showEnemyHoverInfo(e, unitEl) {
   if (e.poison > 0) cards.push({ title: '侵蝕', icon: '🧪', body: `行動前受到 <span class="hl-b">${e.poison}</span> 點穿透傷害，隨後減少 1 層。` });
   if (e.weak > 0) cards.push({ title: '虛弱', icon: '🌀', body: `造成的攻擊傷害減少 <span class="hl-b">25%</span>（剩餘 <span class="hl-b">${e.weak}</span> 回合）。` });
   if (e.invincibleCap > 0) cards.push({ title: '終焉鎖界', icon: '🛡️', body: `每回合最多承受 <span class="hl-b">${e.invincibleCap}</span> 點生命傷害（本回合尚可承受 <span class="hl-y">${Math.max(0, e.invincibleLeft)}</span> 點）。` });
-  if (e.str > 0) cards.push({ title: '力量', icon: '💪', body: `所有攻擊傷害額外增加 <span class="hl-b">${e.str}</span> 點。` });
+  if (e.str) cards.push({ title: '力量', icon: '💪', body: strengthDescription(e.str) });
   if (e.behavior === 'boss') cards.push({ title: '金鑰破解進度', icon: '🔓', body: `目前進度 <span class="hl-b">${e.crack}%</span>，達 <span class="hl-b">100%</span> 將發動重擊。` });
 
   const pop = document.getElementById('sts-info-popup');
@@ -10572,16 +10579,24 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
     : C.enemies.find(e => e.hp > 0);
   if (targetIdx >= 0 && cardNeedsSingleTarget(card)) faceFlank(C, target);
 
-  const baseDmg = calcCardRawDmg(card, target);
+  let attackHits = card.hits;
+  if (card.special === 'tdes_soul_pyre') {
+    const burned = C.hand.splice(0);
+    attackHits = burned.length;
+    burned.forEach((bc, i) => exhaustCard(bc, true, window.innerWidth * 0.5 + (i - (burned.length - 1) / 2) * 95, window.innerHeight * 0.66, i * 75));
+    C.nextTurnExtraDraw += 2;
+    C.block += attackHits * 4;
+    const message = attackHits > 0 ? `🔥 焚魂 ×${attackHits} 下回+2牌` : '🔥 下回+2牌';
+    popUnitText(document.getElementById('hero-unit'), message, '#e879f9');
+  }
 
-  // 攻擊動畫（多段傷害逐段打出；事件遺物「死靈重播典」可重播首張 ≥2 費攻擊牌傷害！）
   let ritualKilled = false;
-  if (card.hits > 0 && baseDmg > 0) {
+  if (card.type === 'attack') {
     const heroEl = document.getElementById('hero-unit');
-    const usedBonus = C.nextAtkBonus;
+    const baseDmg = calcCardRawDmg(card, target);
     const targets = card.aoe ? C.enemies.filter(e => e.hp > 0) : (target ? [target] : []);
     const targetWasAlive = !!(target && target.hp > 0);
-    const triggerNecro = (card.type === 'attack' && card.cost >= 2 && G.relics.includes('rel_necronomicon') && !C.necroUsed);
+    const triggerNecro = attackHits > 0 && card.cost >= 2 && G.relics.includes('rel_necronomicon') && !C.necroUsed;
     if (triggerNecro) C.necroUsed = true;
     const passes = triggerNecro ? 2 : 1;
     for (let pass = 0; pass < passes; pass++) {
@@ -10592,18 +10607,18 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
         await animSleep(130);
         if (token !== actionToken) return;
       }
-      for (let h = 0; h < card.hits; h++) {
+      for (let h = 0; h < attackHits; h++) {
         if (token !== actionToken) return;
         heroEl.classList.remove('lunge'); void heroEl.offsetWidth; heroEl.classList.add('lunge');
         targets.forEach(t => { if (t.hp > 0) hitEnemy(t, calcDmg(baseDmg, t)); });
         renderCombat();
-        if (card.hits > 1 && h + 1 < card.hits) await animSleep(115);
+        if (h + 1 < attackHits) await animSleep(115);
       }
     }
     if (card.special === 'evc_ritual_kill' && targetWasAlive && target && target.hp <= 0) {
       ritualKilled = true;
     }
-    if (usedBonus > 0) C.nextAtkBonus = 0;
+    C.nextAtkBonus = 0;
     if (G.relics.includes('rel_whet_charm') && !C.firstAtkDone) {
       targets.forEach(t => { if (t.hp > 0) applyEnemyDebuff(t, 'vuln', 1); });
     }
@@ -10754,24 +10769,6 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
       const addB = Math.max(6, Math.floor(C.block * 0.5));
       C.block += addB;
       popUnitText(document.getElementById('hero-unit'), `+${addB}盾`, '#38bdf8');
-      break;
-    }
-    case 'tdes_soul_pyre': {
-      const burned = C.hand.splice(0, C.hand.length);
-      burned.forEach((bc, i) => exhaustCard(bc, true, window.innerWidth * 0.5 + (i - (burned.length - 1) / 2) * 95, window.innerHeight * 0.66, i * 75));
-      C.nextTurnExtraDraw += 2;
-      if (burned.length > 0) {
-        C.block += burned.length * 4;
-        popUnitText(document.getElementById('hero-unit'), `🔥 焚魂 ×${burned.length} 下回+2牌`, '#e879f9');
-        const tgt = target || C.enemies.find(e => e.hp > 0);
-        if (tgt && tgt.hp > 0) {
-          const heroEl = document.getElementById('hero-unit');
-          heroEl.classList.remove('lunge'); void heroEl.offsetWidth; heroEl.classList.add('lunge');
-          hitEnemy(tgt, calcDmg(card.damage * burned.length, tgt));
-        }
-      } else {
-        popUnitText(document.getElementById('hero-unit'), '🔥 下回+2牌', '#e879f9');
-      }
       break;
     }
     case 'tdes_void_bastion':
@@ -11656,7 +11653,7 @@ function renderCombat() {
     if (C.weak > 0) hbFrag.appendChild(createStatusBadge('mb-weak', 'weak', `${C.weak}`, '虛弱', '🌀', `你造成的攻擊傷害減少 <span class="hl-b">25%</span>（剩餘 <span class="hl-b">${C.weak}</span> 回合）。`));
     if (C.frail > 0) hbFrag.appendChild(createStatusBadge('mb-frail', 'frail', `${C.frail}`, '脆弱', '💔', `從卡牌獲得的格擋減少 <span class="hl-b">25%</span>（剩餘 <span class="hl-b">${C.frail}</span> 回合）。`));
     if (C.nextAtkBonus > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'next_atk', `+${C.nextAtkBonus}`, '蓄力增傷', '⚡', `本回合下一張攻擊牌傷害額外 <span class="hl-b">+${C.nextAtkBonus}</span>。`));
-    if (C.bonusStr > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'str', `+${C.bonusStr}`, '力量', '⚙️', `本場戰鬥所有攻擊傷害額外 <span class="hl-b">+${C.bonusStr}</span>。`));
+    if (C.bonusStr) hbFrag.appendChild(createStatusBadge('mb-mech', 'str', C.bonusStr > 0 ? `+${C.bonusStr}` : String(C.bonusStr), '力量', '💪', strengthDescription(C.bonusStr)));
     if (C.artifact > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'artifact', `${C.artifact}`, '人工製品', '⚙️', `可抵禦接下來 <span class="hl-b">${C.artifact}</span> 次負面狀態。`));
     if (C.dexterity > 0) hbFrag.appendChild(createStatusBadge('mb-blk', 'block', `+${C.dexterity}`, '敏捷', '🛡️', `卡牌的格擋增加 ${C.dexterity} 點。`));
     if (C.poison > 0) hbFrag.appendChild(createStatusBadge('mb-poison', 'poison', `${C.poison}`, '侵蝕', '🧪', `回合開始時受到 ${C.poison} 點穿透傷害，隨後減少 1 層。`));
@@ -11839,7 +11836,7 @@ function renderCombat() {
       if (e.vuln > 0) ebFrag.appendChild(createStatusBadge('mb-vuln', 'vuln', `${e.vuln}`, '易傷', '💥', `此敵人受到的攻擊傷害增加 <span class="hl-b">50%</span>（剩餘 <span class="hl-b">${e.vuln}</span> 回合）。`));
       if (e.weak > 0) ebFrag.appendChild(createStatusBadge('mb-weak', 'weak', `${e.weak}`, '虛弱', '🌀', `此敵人造成的攻擊傷害減少 <span class="hl-b">25%</span>（剩餘 <span class="hl-b">${e.weak}</span> 回合）。`));
       if (e.poison > 0) ebFrag.appendChild(createStatusBadge('mb-poison', 'poison', `${e.poison}`, '侵蝕', '🧪', `行動前受到 ${e.poison} 點穿透傷害，隨後減少 1 層。`));
-      if (e.str > 0) ebFrag.appendChild(createStatusBadge('mb-mech', 'str', `+${e.str}`, '力量', '💪', `此敵人所有攻擊傷害額外增加 <span class="hl-b">${e.str}</span> 點。`));
+      if (e.str) ebFrag.appendChild(createStatusBadge('mb-mech', 'str', e.str > 0 ? `+${e.str}` : String(e.str), '力量', '💪', strengthDescription(e.str)));
       if (e.behavior === 'boss') ebFrag.appendChild(createStatusBadge('mb-crack', 'crack', `${e.crack}%`, '金鑰破解進度', '🔓', `進度達 <span class="hl-b">100%</span> 時將發動金鑰洩漏重擊！`));
       eb.appendChild(ebFrag);
     }
