@@ -9309,6 +9309,7 @@ async function startCombatFromSnapshot(roomData) {
     maxEnergy: G.hero.energy,
     block: startBlock,
     vuln: 0, weak: 0, frail: 0, poison: 0,
+    enemyTurnVuln: null,
     drawPile: initDrawPile.filter(card => !card.innate).concat(innateCards),
     hand: [], discardPile: [], exhaustPile: [],
     playedThisTurn: 0, atkCounter: 0, nextAtkBonus: 0,
@@ -10032,8 +10033,9 @@ function playerVulnerabilityDescription(turns) {
 function getEnemyAttackHits(enemy, combat) {
   const { baseDamage, hits } = enemy.intent;
   const dmg = baseDamage + enemy.str;
+  const vulnerable = combat.enemyTurnVuln ?? combat.vuln;
   const opening = effectiveAttackDamage(
-    isBackAttack(enemy, combat) ? dmg * 1.5 : dmg, enemy.weak, combat.vuln, combat.intangible, playerVulnerabilityMultiplier()
+    isBackAttack(enemy, combat) ? dmg * 1.5 : dmg, enemy.weak, vulnerable, combat.intangible, playerVulnerabilityMultiplier()
   );
   const followup = G.relics.includes('rel_surge_limiter') && opening > 1
     ? Math.max(1, opening - 2)
@@ -11066,8 +11068,6 @@ async function endPlayerTurn() {
   document.getElementById('btn-end-turn').disabled = true;
 
   const C = G.combat;
-  // 本回合已有的易傷仍會影響敵方攻擊，等敵方行動後再扣除。
-  const hadVulnerable = C.vuln > 0;
   if (G.relics.includes('rel_sha') && C.energy > 0) {
     C.block += C.energy * 5;
     popUnitText(document.getElementById('hero-unit'), `+${C.energy * 5}盾`, '#38bdf8');
@@ -11140,7 +11140,8 @@ async function endPlayerTurn() {
     syncBgmForScreen('scr-combat');
   }
 
-  // 橫幅：敵方回合
+  // 本輪敵方攻擊只使用回合開始時已有的易傷，新施加的易傷留到下輪。
+  C.enemyTurnVuln = C.vuln;
   await showTurnBanner('敵方回合', `第 ${C.turnNum} 回合`, token);
   if (token !== actionToken) return;
 
@@ -11308,7 +11309,8 @@ async function endPlayerTurn() {
   }
 
   if (token !== actionToken) return;
-  if (hadVulnerable && C.vuln > 0) C.vuln--;
+  if (C.enemyTurnVuln > 0 && C.vuln > 0) C.vuln--;
+  C.enemyTurnVuln = null;
   if (C.intangible > 0) C.intangible--;
   C.enemies.forEach(e => { if (e.invincibleCap > 0) e.invincibleLeft = e.invincibleCap; });
 
