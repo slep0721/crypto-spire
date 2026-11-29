@@ -2885,8 +2885,10 @@ body.fast-mode #turn-banner.play {
   text-shadow: 0 4px 6px rgba(0,0,0,0.72);
 }
 .shop-goods-btn svg { width: 42px; height: 42px; }
-.shop-goods-btn:hover:not(:disabled) { transform: scale3d(1.14, 1.14, 1); background: rgba(216,181,102,0.16); border-color: rgba(216,181,102,0.62); }
-.shop-goods-btn:disabled { opacity: 0.42; cursor: not-allowed; filter: grayscale(0.6); }
+.shop-goods-btn:hover:not(:disabled):not(.cant-buy) { transform: scale3d(1.14, 1.14, 1); background: rgba(216,181,102,0.16); border-color: rgba(216,181,102,0.62); }
+.shop-goods-btn:disabled, .shop-goods-btn.cant-buy { opacity: 0.45; filter: grayscale(0.55); }
+.shop-goods-btn:disabled { cursor: not-allowed; }
+.shop-goods-btn.cant-buy { cursor: pointer; }
 .shop-price-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 4px;
   padding: 3px 11px; border-radius: 4px;
@@ -2895,8 +2897,8 @@ body.fast-mode #turn-banner.play {
   text-shadow: 0 1px 3px #000; transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
   white-space: nowrap;
 }
-.shop-price-btn:hover:not(:disabled) { transform: scale3d(1.07, 1.07, 1); background: rgba(138, 86, 26, 0.9); border-color: #f0d788; }
-.shop-price-btn.cant-afford { color: #e88078; border-color: rgba(204, 76, 68, 0.62); }
+.shop-price-btn:hover:not(:disabled):not(.cant-afford) { transform: scale3d(1.07, 1.07, 1); background: rgba(138, 86, 26, 0.9); border-color: #f0d788; }
+.shop-price-btn.cant-afford { color: #e88078; border-color: rgba(204, 76, 68, 0.62); opacity: 0.78; }
 .shop-price-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
 /* 右下卡牌移除服務牌匾（原版石刻牌匾） */
@@ -2909,8 +2911,46 @@ body.fast-mode #turn-banner.play {
   display: flex; flex-direction: column; align-items: center; justify-content: space-between;
   transition: transform 0.15s ease, box-shadow 0.15s ease; position: relative;
 }
-.shop-remove-placard:hover:not(:disabled) { transform: translate3d(0, -6px, 0) scale3d(1.04, 1.04, 1); box-shadow: 0 0 18px rgba(216,181,102,0.52), 0 12px 26px rgba(0,0,0,0.85); }
-.shop-remove-placard:disabled { opacity: 0.5; cursor: not-allowed; filter: grayscale(0.5); }
+.shop-remove-placard:hover:not(:disabled):not(.cant-buy) { transform: translate3d(0, -6px, 0) scale3d(1.04, 1.04, 1); box-shadow: 0 0 18px rgba(216,181,102,0.52), 0 12px 26px rgba(0,0,0,0.85); }
+.shop-remove-placard:disabled, .shop-remove-placard.cant-buy { opacity: 0.52; filter: grayscale(0.45); }
+.shop-remove-placard:disabled { cursor: not-allowed; }
+.shop-remove-placard.cant-buy { cursor: pointer; }
+/* 商店商品長按資訊面板（即時金額與購買鈕） */
+.shop-inspect-wallet {
+  display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap;
+  padding: 9px 18px; border-radius: 6px;
+  background: linear-gradient(180deg, rgba(24, 21, 18, 0.92), rgba(15, 13, 11, 0.96));
+  border: 1.5px solid var(--sts-brass);
+  box-shadow: inset 0 1px 0 rgba(239, 224, 188, 0.12), 0 4px 12px rgba(0,0,0,0.65);
+  font-size: 0.96rem; font-weight: 800; color: var(--sts-ivory);
+}
+.shop-inspect-wallet .siw-gold { color: #ebd07f; font-size: 1.08rem; font-family: var(--sts-serif); }
+.shop-inspect-wallet .siw-price { color: #f6e7c4; font-size: 1.04rem; font-family: var(--sts-serif); }
+.shop-inspect-wallet .siw-short { color: #e88078; font-size: 0.84rem; font-weight: 800; }
+.shop-inspect-goods-card {
+  display: flex; align-items: center; gap: 18px; max-width: 560px; width: 100%;
+  padding: 16px 20px; border-radius: 7px; text-align: left;
+  background: linear-gradient(180deg, rgba(44, 52, 56, 0.94), rgba(26, 31, 34, 0.98));
+  border: 2px solid var(--sts-brass);
+  box-shadow: inset 0 0 0 1px rgba(239,224,188,0.14), 0 10px 26px rgba(0,0,0,0.82);
+}
+.shop-inspect-ico {
+  width: 72px; height: 72px; flex-shrink: 0; border-radius: 8px;
+  display: grid; place-items: center; font-size: 3rem; line-height: 1;
+  background: radial-gradient(circle at 50% 45%, rgba(74, 64, 48, 0.48), rgba(16, 14, 12, 0.92));
+  border: 1.5px solid #756347;
+}
+.shop-inspect-ico svg { width: 54px; height: 54px; }
+.shop-inspect-meta { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
+.shop-inspect-name {
+  font-size: 1.18rem; font-weight: 900; font-family: var(--sts-serif); color: #ebd07f;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.shop-inspect-desc { font-size: 0.92rem; line-height: 1.55; color: var(--sts-ivory); }
+.shop-inspect-actions {
+  display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;
+}
+.shop-inspect-tip { font-size: 0.76rem; color: var(--sts-muted); }
 .srp-title {
   font-size: 0.9rem; font-weight: 900; font-family: var(--sts-serif); color: #f6e7c4; text-align: center; line-height: 1.25;
   text-shadow: 0 2px 4px #000;
@@ -3181,6 +3221,18 @@ body.fast-mode #turn-banner.play {
   .modal-inner .card-art-frame { height: 46px; }
   .modal-inner .card-banner { font-size: 0.65rem; padding: 2px 3px 2px 12px; }
   .modal-inner .card-body-text { font-size: 0.58rem; line-height: 1.2; }
+  .shop-inspect-wallet { padding: 5px 12px; gap: 10px; font-size: 0.8rem; }
+  .shop-inspect-wallet .siw-gold, .shop-inspect-wallet .siw-price { font-size: 0.88rem; }
+  .shop-inspect-goods-card { padding: 10px 14px; gap: 12px; }
+  .shop-inspect-ico { width: 52px; height: 52px; font-size: 2.1rem; }
+  .shop-inspect-ico svg { width: 38px; height: 38px; }
+  .shop-inspect-name { font-size: 0.98rem; }
+  .shop-inspect-desc { font-size: 0.78rem; line-height: 1.38; }
+  .upgrade-compare-stage { gap: 8px; padding: 4px 0 2px; }
+  .upgrade-compare-cards { gap: 14px; }
+  .upgrade-arrow { font-size: 1.5rem; }
+  .upgrade-slot-label { font-size: 0.74rem; margin-bottom: 4px; }
+  .upgrade-diff-badge { padding: 3px 10px; font-size: 0.78rem; }
   .modal-footer-bar { margin-top: 8px; padding-top: 8px; gap: 10px; }
   .upgrade-toggle-label { padding: 5px 11px; font-size: 0.78rem; gap: 7px; }
   .upgrade-toggle-label input { width: 15px; height: 15px; }
@@ -12304,6 +12356,42 @@ function openShopFromData(shopData, doSave = false, resetToggle = true) {
   requestAnimationFrame(fitShopCarpet);
 }
 
+let suppressShopClickUntil = 0;
+
+function bindShopLongPress(el, onLongPress) {
+  if (!el || typeof onLongPress !== 'function') return;
+  let timer = null;
+  let sx = 0, sy = 0;
+  const clear = () => {
+    if (timer) { clearTimeout(timer); timer = null; }
+  };
+  el.addEventListener('pointerdown', ev => {
+    if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+    clear();
+    sx = ev.clientX; sy = ev.clientY;
+    timer = setTimeout(() => {
+      timer = null;
+      suppressShopClickUntil = Date.now() + 450;
+      hideInfoPopup();
+      onLongPress();
+    }, 360);
+  });
+  el.addEventListener('pointermove', ev => {
+    if (!timer) return;
+    if (Math.hypot(ev.clientX - sx, ev.clientY - sy) > 12) clear();
+  });
+  el.addEventListener('pointerup', clear);
+  el.addEventListener('pointercancel', clear);
+  el.addEventListener('pointerleave', clear);
+  el.addEventListener('contextmenu', ev => { ev.preventDefault(); });
+  el.addEventListener('click', ev => {
+    if (Date.now() < suppressShopClickUntil) {
+      ev.preventDefault();
+      ev.stopPropagation();
+    }
+  }, true);
+}
+
 function renderShopCardSlot(cid, globalIdx, shopData, showUp) {
   const c = GAME_DATA.cards[cid];
   const bought = shopData.boughtCards.includes(globalIdx);
@@ -12327,7 +12415,31 @@ function renderShopCardSlot(cid, globalIdx, shopData, showUp) {
 
   const obj = cloneCard(cid);
   const dispCard = showUp ? makeUpgradedPreview(obj) : obj;
-  const cardEl = buildCardElement(dispCard, () => openShopCardInspect(cid), true);
+  let cardEl = null;
+
+  const buyThisCard = (fromModal = false) => {
+    if (!G || !G._shopData) return false;
+    if (G._shopData.boughtCards.includes(globalIdx) || G.gold < price) return false;
+    hideEventCardHoverPreview();
+    const sr = cardEl ? cardEl.getBoundingClientRect() : null;
+    const boughtCard = cloneCard(cid);
+    G.gold -= price; G.deck.push(boughtCard);
+    G._shopData.boughtCards.push(globalIdx);
+    if (fromModal) closeCardModal();
+    updateTopBar();
+    renderShop();
+    const ox = (sr && sr.width > 0) ? (sr.left + sr.width / 2) : (window.innerWidth * 0.5);
+    const oy = (sr && sr.height > 0) ? (sr.top + sr.height / 2) : (window.innerHeight * 0.5);
+    spawnCardToDeckFly(boughtCard, { x: ox, y: oy });
+    return true;
+  };
+
+  const inspectThisCard = () => openShopItemInspect({
+    type: 'card', cid, globalIdx, isSale, normalPrice, price,
+    onBuy: () => buyThisCard(true)
+  });
+
+  cardEl = buildCardElement(dispCard, inspectThisCard, true);
   slot.appendChild(cardEl);
 
   const btn = document.createElement('button');
@@ -12335,19 +12447,12 @@ function renderShopCardSlot(cid, globalIdx, shopData, showUp) {
   btn.innerHTML = isSale
     ? `🪙 <span class="shop-orig-price">${normalPrice}</span> <span class="shop-sale-price">${price}</span>`
     : `🪙 ${price}`;
-  btn.disabled = (G.gold < price);
   btn.onclick = () => {
-    if (G.gold < price || bought) return;
-    hideEventCardHoverPreview();
-    const sr = cardEl.getBoundingClientRect();
-    const boughtCard = cloneCard(cid);
-    G.gold -= price; G.deck.push(boughtCard);
-    shopData.boughtCards.push(globalIdx);
-    updateTopBar();
-    renderShop();
-    spawnCardToDeckFly(boughtCard, { x: sr.left + sr.width / 2, y: sr.top + sr.height / 2 });
+    if (G.gold < price) { inspectThisCard(); return; }
+    buyThisCard(false);
   };
   slot.appendChild(btn);
+  bindShopLongPress(slot, inspectThisCard);
   return slot;
 }
 
@@ -12372,7 +12477,7 @@ function renderShop() {
     colWrap.appendChild(renderShopCardSlot(cid, classIds.length + i, shopData, showUp));
   });
 
-  // 3. 下中第一排：3 件遺物（圖示＋價簽，懸停顯示詳細說明卡）
+  // 3. 下中第一排：3 件遺物（圖示＋價簽，懸停提示＆長按開啟含現有金幣與購買鈕的商品資訊）
   const rShelf = document.getElementById('shop-relics');
   rShelf.innerHTML = '';
   (shopData.relicIds || []).forEach(rid => {
@@ -12380,22 +12485,34 @@ function renderShop() {
     if (!r) return;
     const owned = G.relics.includes(rid);
     const price = applyShopDiscount(r.price);
+    const cantAfford = !owned && (G.gold < price);
     const item = document.createElement('div');
     item.className = 'shop-goods-item';
 
-    const buyRelic = () => {
-      if (G.gold < price || G.relics.includes(rid)) return;
+    const buyRelic = (fromModal = false) => {
+      if (G.gold < price || G.relics.includes(rid)) return false;
       hideInfoPopup();
       G.gold -= price; grantRelic(rid);
+      if (fromModal) closeCardModal();
       updateTopBar();
       renderShop(); // 買到 VIP 75 折立刻套用全場價格！
+      return true;
     };
 
+    const inspectRelic = () => openShopItemInspect({
+      type: 'relic', rid, price,
+      onBuy: () => buyRelic(true)
+    });
+
     const icoBtn = document.createElement('button');
-    icoBtn.className = 'shop-goods-btn';
-    icoBtn.disabled = owned || (G.gold < price);
+    icoBtn.className = 'shop-goods-btn' + (cantAfford ? ' cant-buy' : '');
+    icoBtn.disabled = owned;
     icoBtn.textContent = r.icon;
-    icoBtn.onclick = buyRelic;
+    icoBtn.onclick = () => {
+      if (owned) return;
+      if (G.gold < price) { inspectRelic(); return; }
+      buyRelic(false);
+    };
     icoBtn.onmouseenter = () => {
       const pop = document.getElementById('sts-info-popup');
       pop.innerHTML = `
@@ -12408,17 +12525,22 @@ function renderShop() {
     icoBtn.onmouseleave = hideInfoPopup;
 
     const pBtn = document.createElement('button');
-    pBtn.className = 'shop-price-btn' + (!owned && G.gold < price ? ' cant-afford' : '');
-    pBtn.disabled = owned || (G.gold < price);
+    pBtn.className = 'shop-price-btn' + (cantAfford ? ' cant-afford' : '');
+    pBtn.disabled = owned;
     pBtn.textContent = owned ? '已購 ✓' : `🪙 ${price}`;
-    pBtn.onclick = buyRelic;
+    pBtn.onclick = () => {
+      if (owned) return;
+      if (G.gold < price) { inspectRelic(); return; }
+      buyRelic(false);
+    };
 
     item.appendChild(icoBtn);
     item.appendChild(pBtn);
+    if (!owned) bindShopLongPress(item, inspectRelic);
     rShelf.appendChild(item);
   });
 
-  // 4. 下中第二排：3 瓶藥水（圖示＋價簽，懸停顯示詳細說明卡）
+  // 4. 下中第二排：3 瓶藥水（圖示＋價簽，懸停提示＆長按開啟含現有金幣與購買鈕的商品資訊）
   const pShelf = document.getElementById('shop-potions');
   pShelf.innerHTML = '';
   const maxSlots = getMaxPotionSlots();
@@ -12428,24 +12550,38 @@ function renderShop() {
     if (!p) return;
     const bought = (shopData.boughtPotions || []).includes(pIdx);
     const price = applyShopDiscount(p.price);
+    const cantBuy = !bought && (beltFull || G.gold < price);
     const item = document.createElement('div');
     item.className = 'shop-goods-item';
 
-    const buyPotion = () => {
-      if (bought || beltFull || G.gold < price) return;
-      if (!addPotionToBelt(pid)) return;
+    const buyPotion = (fromModal = false) => {
+      const curMax = getMaxPotionSlots();
+      const curFull = Array.isArray(G.potions) && G.potions.slice(0, curMax).every(Boolean);
+      if ((shopData.boughtPotions || []).includes(pIdx) || curFull || G.gold < price) return false;
+      if (!addPotionToBelt(pid)) return false;
       hideInfoPopup();
       G.gold -= price;
       shopData.boughtPotions.push(pIdx);
+      if (fromModal) closeCardModal();
       updateTopBar();
       renderShop();
+      return true;
     };
 
+    const inspectPotion = () => openShopItemInspect({
+      type: 'potion', pid, pIdx, price,
+      onBuy: () => buyPotion(true)
+    });
+
     const icoBtn = document.createElement('button');
-    icoBtn.className = 'shop-goods-btn';
-    icoBtn.disabled = bought || beltFull || (G.gold < price);
+    icoBtn.className = 'shop-goods-btn' + (cantBuy ? ' cant-buy' : '');
+    icoBtn.disabled = bought;
     icoBtn.innerHTML = getPotionSVG(p);
-    icoBtn.onclick = buyPotion;
+    icoBtn.onclick = () => {
+      if (bought) return;
+      if (beltFull || G.gold < price) { inspectPotion(); return; }
+      buyPotion(false);
+    };
     icoBtn.onmouseenter = () => {
       const pop = document.getElementById('sts-info-popup');
       pop.innerHTML = `
@@ -12459,21 +12595,36 @@ function renderShop() {
 
     const pBtn = document.createElement('button');
     pBtn.className = 'shop-price-btn' + (!bought && G.gold < price ? ' cant-afford' : '');
-    pBtn.disabled = bought || beltFull || (G.gold < price);
+    pBtn.disabled = bought;
     pBtn.textContent = bought ? '已購 ✓' : (beltFull ? '欄位滿' : `🪙 ${price}`);
-    pBtn.onclick = buyPotion;
+    pBtn.onclick = () => {
+      if (bought) return;
+      if (beltFull || G.gold < price) { inspectPotion(); return; }
+      buyPotion(false);
+    };
 
     item.appendChild(icoBtn);
     item.appendChild(pBtn);
+    if (!bought) bindShopLongPress(item, inspectPotion);
     pShelf.appendChild(item);
   });
 
   // 5. 右下：卡牌移除服務（初始 50 金幣，每移除一次 +25 金幣）
   const remSlot = document.getElementById('shop-remove-slot');
   const remPrice = getShopRemovePrice();
-  const remDisabled = shopData.removed || (G.gold < remPrice);
+  const remRemoved = !!shopData.removed;
+  const remCantAfford = !remRemoved && (G.gold < remPrice);
+  const inspectRemove = () => openShopItemInspect({
+    type: 'remove', price: remPrice,
+    onBuy: () => {
+      if (G.gold < remPrice || (G._shopData && G._shopData.removed)) return false;
+      closeCardModal();
+      shopRemoveCard();
+      return true;
+    }
+  });
   remSlot.innerHTML = `
-    <button class="shop-remove-placard" id="shop-remove-btn" ${remDisabled ? 'disabled' : ''} onclick="shopRemoveCard()">
+    <button class="shop-remove-placard ${remCantAfford ? 'cant-buy' : ''}" id="shop-remove-btn" ${remRemoved ? 'disabled' : ''}>
       <div class="srp-title">卡牌移除服務</div>
       <svg viewBox="0 0 88 94" width="84" height="90" aria-hidden="true">
         <g transform="rotate(-10 44 46)">
@@ -12487,53 +12638,204 @@ function renderShop() {
         <line x1="64" y1="64" x2="64" y2="75" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>
         <circle cx="64" cy="81" r="2.2" fill="#dc2626"/>
       </svg>
-      <div class="srp-sub">${shopData.removed ? '本層已使用 ✓' : '從牌組永久移除 1 張'}</div>
+      <div class="srp-sub">${remRemoved ? '本層已使用 ✓' : '從牌組永久移除 1 張'}</div>
     </button>
-    <button class="shop-price-btn ${!shopData.removed && G.gold < remPrice ? 'cant-afford' : ''}" ${remDisabled ? 'disabled' : ''} onclick="shopRemoveCard()">
-      ${shopData.removed ? '已使用 ✓' : `🪙 ${remPrice}`}
+    <button class="shop-price-btn ${remCantAfford ? 'cant-afford' : ''}" ${remRemoved ? 'disabled' : ''}>
+      ${remRemoved ? '已使用 ✓' : `🪙 ${remPrice}`}
     </button>
   `;
+  const remBtns = remSlot.querySelectorAll('button');
+  remBtns.forEach(b => {
+    b.onclick = () => {
+      if (remRemoved) return;
+      if (G.gold < remPrice) { inspectRemove(); return; }
+      shopRemoveCard();
+    };
+  });
+  if (!remRemoved && !remSlot._lpBound) {
+    remSlot._lpBound = true;
+    bindShopLongPress(remSlot, () => {
+      if (!G || !G._shopData || G._shopData.removed) return;
+      const curPrice = getShopRemovePrice();
+      openShopItemInspect({
+        type: 'remove', price: curPrice,
+        onBuy: () => {
+          if (G.gold < curPrice || (G._shopData && G._shopData.removed)) return false;
+          closeCardModal();
+          shopRemoveCard();
+          return true;
+        }
+      });
+    });
+  }
   requestAnimationFrame(fitShopCarpet);
 }
 
-function openShopCardInspect(cid) {
+function openShopItemInspect(info) {
+  if (!G || !info) return;
+  hideInfoPopup();
   hideEventCardHoverPreview();
-  const card = cloneCard(cid);
-  const after = makeUpgradedPreview(card);
-  const diffTxt = describeUpgradeDiff(card, after);
-  const linkedMeta = CARD_LINKED_PREVIEW[card.special] || null;
   pileModalContext = null;
   modalMandatory = false;
-  document.getElementById('modal-title').textContent = `🔍 商店卡牌鍛造預覽：${card.name}`;
+  const shopData = G._shopData || {};
+  const curGold = G.gold || 0;
+  const price = typeof info.price === 'number' ? info.price : 0;
+  const canAfford = curGold >= price;
+  const shortAmt = Math.max(0, price - curGold);
+
   document.getElementById('modal-close-btn').style.display = 'inline-block';
   document.getElementById('modal-cards').style.display = 'none';
   document.getElementById('modal-footer').classList.remove('show');
-
   const stage = document.getElementById('modal-forge-preview');
   stage.style.display = 'block';
-  stage.innerHTML = `
-    <div class="upgrade-compare-stage">
-      <div class="upgrade-diff-badge">✨ 鍛造強化：${diffTxt}</div>
-      <div class="upgrade-compare-cards">
-        <div>
-          <div class="upgrade-slot-label">鍛造前</div>
-          <div id="insp-slot-before"></div>
-        </div>
-        <div class="upgrade-arrow">➔</div>
-        <div>
-          <div class="upgrade-slot-label after">鍛造後 (+)</div>
-          <div id="insp-slot-after"></div>
-        </div>
-        ${linkedMeta ? `<div><div class="upgrade-slot-label" style="color:#fca5a5;">${linkedMeta.label}</div><div id="insp-slot-linked"></div></div>` : ''}
-      </div>
-      <button class="action-btn primary" onclick="closeCardModal()">↩️ 返回商店</button>
+
+  const priceDisplay = (info.isSale && typeof info.normalPrice === 'number')
+    ? `🪙 <span class="shop-orig-price">${info.normalPrice}</span> <span class="shop-sale-price">${price}</span>（半價特賣）`
+    : `🪙 ${price}`;
+  const walletHtml = `
+    <div class="shop-inspect-wallet">
+      <span>💰 現有金幣：<strong class="siw-gold">${curGold}</strong></span>
+      <span>🏷️ 商品價格：<strong class="siw-price">${priceDisplay}</strong>${!canAfford ? ` <span class="siw-short">（還差 ${shortAmt} 金幣）</span>` : ''}</span>
     </div>`;
-  document.getElementById('insp-slot-before').appendChild(buildCardElement(card, null, true, -1, false, null, true));
-  document.getElementById('insp-slot-after').appendChild(buildCardElement(after, null, true, -1, false, null, true));
-  if (linkedMeta) {
-    document.getElementById('insp-slot-linked').appendChild(buildCardElement(cloneCard(linkedMeta.cardId), null, true, -1, false, null, true));
+
+  let sold = false;
+  let extraBlocked = false;
+  let buyLabel = `🛒 購買（🪙 ${price}）`;
+
+  if (info.type === 'card') {
+    const card = cloneCard(info.cid);
+    const after = makeUpgradedPreview(card);
+    const diffTxt = describeUpgradeDiff(card, after);
+    const linkedMeta = CARD_LINKED_PREVIEW[card.special] || null;
+    sold = typeof info.globalIdx === 'number' && Array.isArray(shopData.boughtCards) && shopData.boughtCards.includes(info.globalIdx);
+    buyLabel = sold ? '已購買 ✓' : (canAfford ? `🛒 購買卡牌（🪙 ${price}）` : `🪙 金幣不足（${price}）`);
+    document.getElementById('modal-title').textContent = `🛍️ 商店卡牌資訊：${card.name}`;
+    stage.innerHTML = `
+      <div class="upgrade-compare-stage">
+        ${walletHtml}
+        <div class="upgrade-diff-badge">✨ 鍛造強化：${diffTxt}</div>
+        <div class="upgrade-compare-cards">
+          <div>
+            <div class="upgrade-slot-label">鍛造前</div>
+            <div id="insp-slot-before"></div>
+          </div>
+          <div class="upgrade-arrow">➔</div>
+          <div>
+            <div class="upgrade-slot-label after">鍛造後 (+)</div>
+            <div id="insp-slot-after"></div>
+          </div>
+          ${linkedMeta ? `<div><div class="upgrade-slot-label" style="color:#eda39a;">${linkedMeta.label}</div><div id="insp-slot-linked"></div></div>` : ''}
+        </div>
+        <div class="shop-inspect-actions">
+          <button class="action-btn primary shop-inspect-buy-btn" ${(sold || !canAfford) ? 'disabled' : ''}>${buyLabel}</button>
+          <button class="action-btn" onclick="closeCardModal()">↩️ 返回商店</button>
+        </div>
+      </div>`;
+    document.getElementById('insp-slot-before').appendChild(buildCardElement(card, null, true, -1, false, null, true));
+    document.getElementById('insp-slot-after').appendChild(buildCardElement(after, null, true, -1, false, null, true));
+    if (linkedMeta) {
+      document.getElementById('insp-slot-linked').appendChild(buildCardElement(cloneCard(linkedMeta.cardId), null, true, -1, false, null, true));
+    }
+  } else if (info.type === 'relic') {
+    const r = GAME_DATA.relics[info.rid];
+    if (!r) return;
+    sold = G.relics.includes(info.rid);
+    buyLabel = sold ? '已擁有 ✓' : (canAfford ? `🛒 購買遺物（🪙 ${price}）` : `🪙 金幣不足（${price}）`);
+    document.getElementById('modal-title').textContent = `🛍️ 商店遺物資訊：${r.name}`;
+    stage.innerHTML = `
+      <div class="upgrade-compare-stage">
+        ${walletHtml}
+        <div class="shop-inspect-goods-card">
+          <div class="shop-inspect-ico">${r.icon}</div>
+          <div class="shop-inspect-meta">
+            <div class="shop-inspect-name"><span>${r.name}</span><span class="relic-rar-tag rt-${r.rarity}">${RELIC_RAR_ZH[r.rarity]}</span></div>
+            <div class="shop-inspect-desc">${r.desc}</div>
+          </div>
+        </div>
+        <div class="shop-inspect-actions">
+          <button class="action-btn primary shop-inspect-buy-btn" ${(sold || !canAfford) ? 'disabled' : ''}>${buyLabel}</button>
+          <button class="action-btn" onclick="closeCardModal()">↩️ 返回商店</button>
+        </div>
+      </div>`;
+  } else if (info.type === 'potion') {
+    const p = GAME_DATA.potions[info.pid];
+    if (!p) return;
+    const maxSlots = getMaxPotionSlots();
+    const usedSlots = Array.isArray(G.potions) ? G.potions.slice(0, maxSlots).filter(Boolean).length : 0;
+    const beltFull = usedSlots >= maxSlots;
+    sold = typeof info.pIdx === 'number' && Array.isArray(shopData.boughtPotions) && shopData.boughtPotions.includes(info.pIdx);
+    extraBlocked = beltFull;
+    buyLabel = sold ? '已購買 ✓' : (beltFull ? `🧪 藥水欄已滿（${usedSlots}/${maxSlots}）` : (canAfford ? `🛒 購買藥水（🪙 ${price}）` : `🪙 金幣不足（${price}）`));
+    document.getElementById('modal-title').textContent = `🛍️ 商店藥水資訊：${p.name}`;
+    stage.innerHTML = `
+      <div class="upgrade-compare-stage">
+        ${walletHtml}
+        <div class="shop-inspect-goods-card">
+          <div class="shop-inspect-ico">${getPotionSVG(p)}</div>
+          <div class="shop-inspect-meta">
+            <div class="shop-inspect-name"><span>${p.name}</span><span class="pot-rar-tag pt-${p.rarity}">${POTION_RAR_ZH[p.rarity]}</span></div>
+            <div class="shop-inspect-desc">${p.desc}<br><span style="color:var(--sts-muted);font-size:0.84rem;">藥水欄狀態：${usedSlots} / ${maxSlots}${beltFull ? '（已滿，請先使用或丟棄藥水）' : ''}</span></div>
+          </div>
+        </div>
+        <div class="shop-inspect-actions">
+          <button class="action-btn primary shop-inspect-buy-btn" ${(sold || extraBlocked || !canAfford) ? 'disabled' : ''}>${buyLabel}</button>
+          <button class="action-btn" onclick="closeCardModal()">↩️ 返回商店</button>
+        </div>
+      </div>`;
+  } else if (info.type === 'remove') {
+    sold = !!shopData.removed;
+    const remCnt = G.shopRemoveCount || 0;
+    buyLabel = sold ? '本層已使用 ✓' : (canAfford ? `✂️ 移除 1 張卡牌（🪙 ${price}）` : `🪙 金幣不足（${price}）`);
+    document.getElementById('modal-title').textContent = '🛍️ 商店服務資訊：卡牌移除服務';
+    stage.innerHTML = `
+      <div class="upgrade-compare-stage">
+        ${walletHtml}
+        <div class="shop-inspect-goods-card">
+          <div class="shop-inspect-ico">✂️</div>
+          <div class="shop-inspect-meta">
+            <div class="shop-inspect-name"><span>卡牌移除服務</span></div>
+            <div class="shop-inspect-desc">從你的牌組中永久移除 1 張卡牌，精簡牌組循環。<br><span style="color:var(--sts-muted);font-size:0.84rem;">每間商店限用 1 次（本局已移除 ${remCnt} 次，下次費用 +25 金幣）。</span></div>
+          </div>
+        </div>
+        <div class="shop-inspect-actions">
+          <button class="action-btn primary shop-inspect-buy-btn" ${(sold || !canAfford) ? 'disabled' : ''}>${buyLabel}</button>
+          <button class="action-btn" onclick="closeCardModal()">↩️ 返回商店</button>
+        </div>
+      </div>`;
+  }
+
+  const buyBtn = stage.querySelector('.shop-inspect-buy-btn');
+  if (buyBtn && !buyBtn.disabled && typeof info.onBuy === 'function') {
+    buyBtn.onclick = () => info.onBuy();
   }
   document.getElementById('card-modal').classList.add('open');
+}
+
+function openShopCardInspect(cid) {
+  const shopData = (G && G._shopData) ? G._shopData : null;
+  const c = GAME_DATA.cards[cid];
+  let globalIdx = -1, isSale = false, normalPrice = c ? applyShopDiscount(getCardShopPrice(c)) : 0, price = normalPrice;
+  if (shopData) {
+    const allIds = [...(shopData.classIds || []), ...(shopData.colorlessIds || [])];
+    globalIdx = allIds.indexOf(cid);
+    isSale = (typeof shopData.saleCardIdx === 'number' && globalIdx === shopData.saleCardIdx);
+    price = isSale ? Math.max(10, Math.round(normalPrice * 0.5)) : normalPrice;
+  }
+  openShopItemInspect({
+    type: 'card', cid, globalIdx, isSale, normalPrice, price,
+    onBuy: () => {
+      if (!G || !G._shopData || globalIdx < 0) return false;
+      if (G._shopData.boughtCards.includes(globalIdx) || G.gold < price) return false;
+      const boughtCard = cloneCard(cid);
+      G.gold -= price; G.deck.push(boughtCard);
+      G._shopData.boughtCards.push(globalIdx);
+      closeCardModal();
+      updateTopBar();
+      renderShop();
+      spawnCardToDeckFly(boughtCard, { x: window.innerWidth * 0.5, y: window.innerHeight * 0.5 });
+      return true;
+    }
+  });
 }
 
 function shopRemoveCard() {
