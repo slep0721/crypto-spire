@@ -548,7 +548,7 @@ std::vector<Card> buildCards() {
         {"cur_packet_echo","封包迴響","CURSE","curse","curse","curse_echo",0, 0,0,0, 0,0,0,0, false,false,"unplayable",
          "無法打出。", false, false, true},
         {"cur_latency","延遲回波","CURSE","curse","curse","curse_latency",0, 0,0,0, 0,0,0,0, false,false,"curse_weak",
-         "無法打出。回合結束時若仍在手中，獲得 1 層虛弱。"},
+         "無法打出。回合結束時若仍在手中，獲得 1 層虛弱，使下回合的攻擊傷害降低 25%。"},
         {"cur_heat_damage","餘熱灼痕","CURSE","curse","curse","curse_heat",0, 0,0,0, 0,0,0,0, false,false,"curse_damage",
          "無法打出。回合結束時若仍在手中，受到 2 點可格擋的傷害。"},
         {"cur_malformed","殘缺編碼","CURSE","curse","curse","curse_malformed",0, 0,0,0, 0,0,0,0, false,false,"unplayable",
@@ -556,7 +556,7 @@ std::vector<Card> buildCards() {
         {"cur_overcommit","資源死鎖","CURSE","curse","curse","curse_deadlock",0, 0,0,0, 0,0,0,0, false,false,"curse_play_limit",
          "無法打出。此牌在手中時，每回合最多打出 3 張牌。"},
         {"cur_integrity_break","校驗崩解","CURSE","curse","curse","curse_integrity",0, 0,0,0, 0,0,0,0, false,false,"curse_frail",
-         "無法打出。回合結束時若仍在手中，獲得 1 層脆弱。"},
+         "無法打出。回合結束時若仍在手中，獲得 1 層脆弱，使下回合從卡牌獲得的格擋降低 25%。"},
         {"cur_residual_load","殘留負載","CURSE","curse","curse","curse_residual",0, 0,0,0, 0,0,0,0, false,false,"curse_hand_hp",
          "無法打出。回合結束時，每張仍在手中的牌使你失去 1 點生命。"},
         {"cur_dead_payload","無效載荷","CURSE","curse","curse","curse_payload",0, 0,0,0, 0,0,0,0, false,false,"unplayable",
@@ -9255,18 +9255,6 @@ async function startCombatFromSnapshot(roomData) {
       else if (act1Dread.id === 'dread_mitm') e.artifact += 1;
     }
     rollEnemyIntent(e);
-    if (G.relics.includes('rel_salt')) {
-      if (e.artifact > 0) e.artifact--;
-      else e.weak += 1;
-    }
-    if (G.relics.includes('rel_red_mask')) {
-      if (e.artifact > 0) e.artifact--;
-      else e.vuln += 1;
-    }
-    if (G.relics.includes('rel_toxic_stream')) {
-      if (e.artifact > 0) e.artifact--;
-      else e.poison = (e.poison || 0) + 3;
-    }
   });
   if (roomData.consumedLament && G.lamentCharges > 0) {
     G.lamentCharges--;
@@ -9354,6 +9342,14 @@ async function startCombatFromSnapshot(roomData) {
   if (ewInit) ewInit.dataset.uids = '';
   renderCombat();
   showScreen('scr-combat');
+
+  for (const enemy of enemies) {
+    if (G.relics.includes('rel_salt')) applyEnemyDebuff(enemy, 'weak', 1);
+    if (G.relics.includes('rel_red_mask')) applyEnemyDebuff(enemy, 'vuln', 1);
+    if (G.relics.includes('rel_toxic_stream')) applyEnemyDebuff(enemy, 'poison', 3);
+  }
+  renderCombat();
+  if (enemies.every(enemy => enemy.hp <= 0)) { isBusy = false; winCombat(); return; }
 
   const isDoubleBoss = (roomData.kind === 'boss' && (G.ascension || 0) >= 5);
   const bannerTitle = isDoubleBoss
@@ -10024,12 +10020,20 @@ function effectiveAttackDamage(raw, weak, vulnerable, intangible, vulnMult = 1.5
   return intangible > 0 ? Math.min(1, damage) : damage;
 }
 
+function playerVulnerabilityMultiplier() {
+  return G.relics.includes('rel_odd_mushroom') ? 1.25 : 1.5;
+}
+
+function playerVulnerabilityDescription(turns) {
+  const bonus = (playerVulnerabilityMultiplier() - 1) * 100;
+  return `受到的攻擊傷害增加 <span class="hl-b">${bonus}%</span>（剩餘 <span class="hl-b">${turns}</span> 回合）。`;
+}
+
 function getEnemyAttackHits(enemy, combat) {
   const { baseDamage, hits } = enemy.intent;
   const dmg = baseDamage + enemy.str;
-  const vulnMult = (G && G.relics && G.relics.includes('rel_odd_mushroom')) ? 1.25 : 1.5;
   const opening = effectiveAttackDamage(
-    isBackAttack(enemy, combat) ? dmg * 1.5 : dmg, enemy.weak, combat.vuln, combat.intangible, vulnMult
+    isBackAttack(enemy, combat) ? dmg * 1.5 : dmg, enemy.weak, combat.vuln, combat.intangible, playerVulnerabilityMultiplier()
   );
   const followup = G.relics.includes('rel_surge_limiter') && opening > 1
     ? Math.max(1, opening - 2)
@@ -10106,30 +10110,26 @@ function formatCardDescDynamic(card, target, liveMode) {
   let text = card.desc;
   if (liveMode && G && G.combat && card.type !== 'status' && card.type !== 'curse') {
     const C = G.combat;
-    let effTarget = target;
-    if (!effTarget && card.aoe) {
-      const alive = C.enemies.filter(e => e.hp > 0);
-      if (alive.length > 0 && (alive.every(e => e.intangible > 0) || alive.every(e => e.vuln > 0))) {
-        effTarget = alive[0];
-      }
-    }
-
     if (card.special === 'dmg_eq_blk') {
-      const fin = calcDmg(C.block, effTarget);
+      const fin = calcDmg(C.block, target);
       text += `（目前 ${formatNumSpan(fin, C.block)} 傷害）`;
     } else if (card.special === 'tdes_soul_pyre') {
       const hits = Math.max(0, C.hand.length - 1);
       const stage = G.relics.includes('rel_ede') ? (C.tdesStage + hits) % 3 : C.tdesStage;
-      const fin = calcDmg(card.damage, effTarget, stage);
+      const fin = calcDmg(card.damage, target, stage);
       text = text.replace(/(\d+)(\s*點?傷害)/, `${formatNumSpan(fin, card.damage)}$2`);
     } else if (card.hits > 0 && card.damage > 0) {
-      const raw = calcCardRawDmg(card, effTarget);
-      const fin = calcDmg(raw, effTarget);
+      const targets = card.aoe ? C.enemies.filter(enemy => enemy.hp > 0) : [];
+      const raw = calcCardRawDmg(card, targets[0] || target);
+      const damage = targets.length ? targets.map(enemy => calcDmg(raw, enemy)) : [calcDmg(raw, target)];
+      const lowest = Math.min(...damage), highest = Math.max(...damage);
+      const low = formatNumSpan(lowest, card.damage);
+      const preview = lowest === highest ? low : `${low}～${formatNumSpan(highest, card.damage)}`;
       if (['des_left_cut', 'des_marked_cut', 'des_block_strike', 'des_shift_finisher', 'des_link_chain',
         'tdes_ash_cut', 'tdes_ash_follow', 'scale_exhaust', 'aes_burst_strike', 'aes_4_scale'].includes(card.special)) {
-        text += `（目前 ${formatNumSpan(fin, card.damage)} 傷害）`;
+        text += `（目前 ${preview} 傷害）`;
       } else {
-        text = text.replace(/(\d+)(\s*點?傷害)/, `${formatNumSpan(fin, card.damage)}$2`);
+        text = text.replace(/(\d+)(\s*點?傷害)/, `${preview}$2`);
       }
     }
 
@@ -10224,7 +10224,7 @@ function showHeroHoverInfo(heroEl, allowDuringDrag = false) {
   }
   cards.push({ title: `${G.hero.name}`, icon: mechIcon, body: mechDesc });
 
-  if (C.vuln > 0) cards.push({ title: '易傷', icon: '💥', body: `受到的攻擊傷害增加 <span class="hl-b">50%</span>（剩餘 <span class="hl-b">${C.vuln}</span> 回合）。` });
+  if (C.vuln > 0) cards.push({ title: '易傷', icon: '💥', body: playerVulnerabilityDescription(C.vuln) });
   if (C.weak > 0) cards.push({ title: '虛弱', icon: '🌀', body: `造成的攻擊傷害減少 <span class="hl-b">25%</span>（剩餘 <span class="hl-b">${C.weak}</span> 回合）。` });
   if (C.frail > 0) cards.push({ title: '脆弱', icon: '💔', body: `從卡牌獲得的格擋減少 <span class="hl-b">25%</span>（剩餘 <span class="hl-b">${C.frail}</span> 回合）。` });
   if (C.bonusStr) cards.push({ title: '力量', icon: '💪', body: strengthDescription(C.bonusStr) });
@@ -11066,8 +11066,8 @@ async function endPlayerTurn() {
   document.getElementById('btn-end-turn').disabled = true;
 
   const C = G.combat;
-  // 已存在的狀態才在本次敵方行動後結算。回合末新施加的層數留到下輪。
-  const expiringDebuffs = ['vuln', 'weak', 'frail'].filter(kind => C[kind] > 0);
+  // 本回合已有的易傷仍會影響敵方攻擊，等敵方行動後再扣除。
+  const hadVulnerable = C.vuln > 0;
   if (G.relics.includes('rel_sha') && C.energy > 0) {
     C.block += C.energy * 5;
     popUnitText(document.getElementById('hero-unit'), `+${C.energy * 5}盾`, '#38bdf8');
@@ -11082,6 +11082,9 @@ async function endPlayerTurn() {
     popUnitText(document.getElementById('hero-unit'), '🧬 突變力量消退', '#94a3b8');
   }
 
+  // 先扣除本回合用過的虛弱與脆弱，再結算手牌詛咒給下一回合的層數。
+  if (C.weak > 0) C.weak--;
+  if (C.frail > 0) C.frail--;
   resolveEndTurnCurses(C);
   if (G.hp <= 0) { isBusy = false; showEnding(false); return; }
 
@@ -11305,7 +11308,7 @@ async function endPlayerTurn() {
   }
 
   if (token !== actionToken) return;
-  expiringDebuffs.forEach(kind => { if (C[kind] > 0) C[kind]--; });
+  if (hadVulnerable && C.vuln > 0) C.vuln--;
   if (C.intangible > 0) C.intangible--;
   C.enemies.forEach(e => { if (e.invincibleCap > 0) e.invincibleLeft = e.invincibleCap; });
 
@@ -11646,10 +11649,7 @@ function renderCombat() {
         '指定敵人施放卡牌或投擲藥水即可轉向。從背後受到的攻擊傷害提高 50%。擊倒其中一手後解除。'));
     }
     if (C.intangible > 0) hbFrag.appendChild(createStatusBadge('mb-ghost', 'intangible', `${C.intangible}`, '無實體', '👻', `當前回合受到的所有傷害均降為 <span class="hl-b">1</span>（剩餘 <span class="hl-b">${C.intangible}</span> 回合，回合結束減少 1 層）。`));
-    if (C.vuln > 0) {
-      const vPct = G.relics.includes('rel_odd_mushroom') ? '25%' : '50%';
-      hbFrag.appendChild(createStatusBadge('mb-vuln', 'vuln', `${C.vuln}`, '易傷', '💥', `受到的攻擊傷害增加 <span class="hl-b">${vPct}</span>（剩餘 <span class="hl-b">${C.vuln}</span> 回合）。`));
-    }
+    if (C.vuln > 0) hbFrag.appendChild(createStatusBadge('mb-vuln', 'vuln', `${C.vuln}`, '易傷', '💥', playerVulnerabilityDescription(C.vuln)));
     if (C.weak > 0) hbFrag.appendChild(createStatusBadge('mb-weak', 'weak', `${C.weak}`, '虛弱', '🌀', `你造成的攻擊傷害減少 <span class="hl-b">25%</span>（剩餘 <span class="hl-b">${C.weak}</span> 回合）。`));
     if (C.frail > 0) hbFrag.appendChild(createStatusBadge('mb-frail', 'frail', `${C.frail}`, '脆弱', '💔', `從卡牌獲得的格擋減少 <span class="hl-b">25%</span>（剩餘 <span class="hl-b">${C.frail}</span> 回合）。`));
     if (C.nextAtkBonus > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'next_atk', `+${C.nextAtkBonus}`, '蓄力增傷', '⚡', `本回合下一張攻擊牌傷害額外 <span class="hl-b">+${C.nextAtkBonus}</span>。`));
@@ -12027,8 +12027,9 @@ function winCombat() {
   G.battlesWon++;
   if (C.kind === 'elite') G.elitesDefeated = (G.elitesDefeated || 0) + 1;
   if (C.kind === 'boss' || C.kind === 'final_boss') G.bossesDefeated = (G.bossesDefeated || 0) + 1;
-  if (G.relics.includes('rel_dh')) G.hp = Math.min(G.maxHp, G.hp + 5);
-  if (G.relics.includes('rel_meat_bone') && G.hp <= G.maxHp * 0.5) G.hp = Math.min(G.maxHp, G.hp + 10);
+  const emergencyHeal = G.relics.includes('rel_meat_bone') && G.hp <= G.maxHp * 0.5 ? 10 : 0;
+  const victoryHeal = G.relics.includes('rel_dh') ? 5 : 0;
+  G.hp = Math.min(G.maxHp, G.hp + emergencyHeal + victoryHeal);
   updateTopBar();
 
   if (C.kind === 'final_boss') { playLeeDreadEpilogue(); return; }
