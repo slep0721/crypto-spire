@@ -26,7 +26,7 @@ namespace CryptoSpire
 
         public GameWindow()
         {
-            Text = "Crypto Spire · 密碼學尖塔 v1.2.1";
+            Text = "Crypto Spire · 密碼學尖塔 v1.2.2";
             BackColor = Color.FromArgb(16, 12, 20);
             ClientSize = new Size(1200, 720);
             MinimumSize = new Size(640, 400);
