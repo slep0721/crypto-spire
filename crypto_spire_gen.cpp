@@ -1768,9 +1768,22 @@ body.fast-mode .screen.active { animation-duration: 0.11s; }
   animation: unitBreathe 3.2s ease-in-out infinite;
   transform-origin: center bottom;
 }
-.enemy-unit.is-final-boss > svg {
+.enemy-unit.is-final-boss > .lee-combat-art {
   width: 256px; height: 268px; max-height: 268px;
 }
+.lee-combat-art {
+  position: relative; flex: none; aspect-ratio: 256 / 268;
+  animation: unitBreathe 3.2s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+.lee-combat-art > svg { display: block; width: 100%; height: 100%; }
+.lee-combat-art > img {
+  position: absolute; left: 2.5%; top: 1.56%; width: 95%; height: 95.31%;
+  object-fit: contain; object-position: center bottom; pointer-events: none;
+}
+.lee-portrait-awakened { visibility: hidden; }
+.lee-awakened .awakened-portrait-ready > .lee-portrait-awakened { visibility: visible; }
+.lee-awakened .awakened-portrait-ready > .lee-portrait-original { visibility: hidden; }
 /* 終焉「CodeName:Lee」專屬技能全螢幕特寫動畫 */
 .lee-skill-cutin {
   position: fixed; inset: 0; z-index: 155; pointer-events: none;
@@ -2264,7 +2277,7 @@ body.fast-mode #turn-banner.play {
   .battle-stage { padding: 0 max(136px, 11%) 12px max(96px, 10%); }
   .enemies-wrap { gap: 22px; }
   #hero-sprite svg, .enemy-unit > svg { max-height: 114px; width: auto; }
-  .enemy-unit.is-final-boss > svg { max-height: 172px; width: auto; height: auto; }
+  .enemy-unit.is-final-boss > .lee-combat-art { max-height: 172px; width: auto; height: 172px; }
   .energy-orb { left: max(14px, var(--safe-l)); bottom: calc(98px + var(--safe-b)); width: 58px; height: 58px; font-size: 1.16rem; }
   #btn-end-turn { right: max(14px, var(--safe-r)); bottom: calc(140px + var(--safe-b)); width: 120px; height: 36px; }
   #btn-end-turn .end-turn-txt { font-size: 0.88rem; }
@@ -2296,7 +2309,7 @@ body.fast-mode #turn-banner.play {
   .enemies-wrap { gap: 10px; }
   .enemy-unit { padding: 4px 6px; }
   #hero-sprite svg, .enemy-unit > svg { max-height: 92px; width: auto; }
-  .enemy-unit.is-final-boss > svg { max-height: 138px; width: auto; height: auto; }
+  .enemy-unit.is-final-boss > .lee-combat-art { max-height: 138px; width: auto; height: 138px; }
   .unit-hp-wrap { width: 102px; height: 14px; }
   .unit-hp-txt { font-size: 0.66rem; }
   .hp-block-shield { left: -11px; width: 23px; height: 25px; }
@@ -2342,7 +2355,7 @@ body.fast-mode #turn-banner.play {
   .enemy-intent { min-height: 24px; font-size: 1.02rem; margin-bottom: 2px; }
   .intent-svg { width: 24px; height: 24px; }
   #hero-sprite svg, .enemy-unit > svg { max-height: 74px; width: auto; }
-  .enemy-unit.is-final-boss > svg { max-height: 116px; width: auto; height: auto; }
+  .enemy-unit.is-final-boss > .lee-combat-art { max-height: 116px; width: auto; height: 116px; }
   .enemy-unit.is-final-boss .enemy-intent { margin-bottom: 0; min-height: 20px; }
   .unit-name { font-size: 0.72rem; margin-top: 1px; }
   .unit-hp-wrap { width: 106px; height: 14px; margin-top: 3px; }
@@ -2441,7 +2454,7 @@ body.fast-mode #turn-banner.play {
   #btn-exhaust-pile { bottom: calc(52px + var(--safe-b)); width: 32px; height: 32px; }
   .pile-btn { width: 40px; height: 44px; bottom: calc(4px + var(--safe-b)); }
   #hero-sprite svg, .enemy-unit > svg { max-height: 54px; }
-  .enemy-unit.is-final-boss > svg { max-height: 84px; width: auto; height: auto; }
+  .enemy-unit.is-final-boss > .lee-combat-art { max-height: 84px; width: auto; height: 84px; }
   .enemy-intent { min-height: 18px; font-size: 0.88rem; }
   .intent-svg { width: 18px; height: 18px; }
   .unit-hp-wrap { width: 92px; height: 12px; }
@@ -3520,7 +3533,7 @@ html.is-native-apk #fs-mobile-banner { display: none !important; }
 .combat-pet { font-size:0.8em; margin:0.2em 0; color:#e4d2ff; }
 .stone-btn.stone-sealed { filter: saturate(.45); opacity: .72; cursor: not-allowed; }
 .home-menu-btn:disabled { opacity: .65; cursor: not-allowed; }
-.enemy-unit.lee-awakened > svg {
+.enemy-unit.lee-awakened > .lee-combat-art {
   filter: drop-shadow(0 0 8px #ff524da0) drop-shadow(0 0 18px #a71963bf);
   animation: leeAuraBreath 2.6s ease-in-out infinite;
 }
@@ -3654,7 +3667,7 @@ html.is-native-apk #fs-mobile-banner { display: none !important; }
 @keyframes leeJudgmentWave { 0% { opacity: .86; transform: scale(.46); } 100% { opacity: 0; transform: scale(1.95); } }
 @keyframes leeJudgmentBeam { 0% { opacity: 0; transform: scaleX(.3); } 18% { opacity: .88; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(.15); } }
 @media (prefers-reduced-motion: reduce) {
-  .enemy-unit.lee-awakened > svg { animation: none; }
+  .enemy-unit.lee-awakened > .lee-combat-art { animation: none; }
   .lee-transform-sigil, .lee-transform-surge, .lee-transform-embers, .lee-transform-wave { display: none; }
   .lee-transform-old { animation-name: leeOldDissolve; }
   .lee-transform-new { animation-name: leeNewDissolve; }
@@ -4391,7 +4404,11 @@ function getChestSVG() {
   </svg>`;
 }
 
-function getEnemySpriteSVG(art) {
+const LEE_ORIGINAL_PORTRAIT = 'assets/boss_lee.png';
+const LEE_AWAKENED_PORTRAIT = location.protocol === 'file:'
+  ? 'assets/boss_lee_awakened.png' : 'assets/boss_lee_awakened.png?v=b2213c52';
+
+function getEnemySpriteSVG(art, includeLeePortrait = true) {
   if (art === 'slime_blue') {
     return `<svg width="114" height="94" viewBox="0 0 116 96">
       <defs><radialGradient id="sgBlue" cx="36%" cy="28%" r="70%"><stop offset="0%" stop-color="#cbd5e1"/><stop offset="48%" stop-color="#526478"/><stop offset="100%" stop-color="#1a2430"/></radialGradient></defs>
@@ -4625,7 +4642,7 @@ function getEnemySpriteSVG(art) {
       <circle cx="120" cy="122" r="112" fill="url(#sgFinAura)"/>
       <circle cx="120" cy="122" r="98" fill="none" stroke="rgba(216,181,102,0.34)" stroke-width="2" stroke-dasharray="10 7"/>
       <circle cx="120" cy="122" r="82" fill="none" stroke="rgba(244,63,94,0.32)" stroke-width="1.6"/>
-      <image href="assets/${art === 'boss_final_awakened' ? 'boss_lee_awakened.png' : 'boss_lee.png'}" x="6" y="4" width="228" height="244" preserveAspectRatio="xMidYMax meet"/>
+      ${includeLeePortrait ? `<image href="${art === 'boss_final_awakened' ? LEE_AWAKENED_PORTRAIT : LEE_ORIGINAL_PORTRAIT}" x="6" y="4" width="228" height="244" preserveAspectRatio="xMidYMax meet"/>` : ''}
     </svg>`;
   }
   if (art === 'lee_left') {
@@ -9977,10 +9994,6 @@ async function startCombatFromSnapshot(roomData) {
   if (roomData.kind === 'boss' || roomData.kind === 'final_boss') {
     getOrCreateBgmAudio(getBossBgmTrackKey(G.combat));
   }
-  if (roomData.kind === 'final_boss') {
-    const portrait = new Image();
-    portrait.src = 'assets/boss_lee_awakened.png';
-  }
   document.getElementById('hero-sprite').innerHTML = getHeroSpriteSVG(G.hero.id);
   const fanInit = document.getElementById('hand-fan');
   if (fanInit) fanInit.innerHTML = '';
@@ -10257,6 +10270,11 @@ function exhaustCard(card, showVfx = true, startX = 0, startY = 0, delayMs = 0) 
 }
 
 // 敵人 / 效果塞牌展示動畫：先展示塞入的實體卡牌與目的地標籤，再飛入抽牌堆 / 棄牌堆 / 手牌
+function setLeeAwakenedPortrait(img) {
+  img.addEventListener('error', () => { img.src = LEE_ORIGINAL_PORTRAIT; }, { once: true });
+  img.src = LEE_AWAKENED_PORTRAIT;
+}
+
 const LEE_CINEMATIC_MS = 3000;
 const LEE_ATTACK_TIMING = {
   triple: { duration: 1500, impacts: [360, 690, 1030] },
@@ -10273,14 +10291,15 @@ async function playLeeTransformation(title, token) {
     <div class="lee-transform-surge"></div>
     <div class="lee-transform-embers"></div>
     <div class="lee-transform-stage">
-      <img class="lee-transform-old" src="assets/boss_lee.png" alt="">
-      <img class="lee-transform-new" src="assets/boss_lee_awakened.png" alt="">
+      <img class="lee-transform-old" src="${LEE_ORIGINAL_PORTRAIT}" alt="">
+      <img class="lee-transform-new" alt="">
     </div>
     <div class="lee-transform-wave"></div>
     <div class="lee-transform-copy">
       <span>終焉 · CodeName:Lee</span>
       <strong>${title}</strong>
     </div>`;
+  setLeeAwakenedPortrait(effect.querySelector('.lee-transform-new'));
   document.body.appendChild(effect);
   await sleep(LEE_CINEMATIC_MS);
   effect.remove();
@@ -10328,8 +10347,9 @@ async function playLeeSkillCutin(title, sub, token = actionToken) {
         <div class="lee-cutin-title">「${title}」</div>
         <div class="lee-cutin-sub">${sub}</div>
       </div>
-      <img class="lee-cutin-portrait" src="assets/boss_lee_awakened.png" alt="CodeName:Lee">
+      <img class="lee-cutin-portrait" alt="">
     </div>`;
+  setLeeAwakenedPortrait(wrap.querySelector('.lee-cutin-portrait'));
   document.body.appendChild(wrap);
   const waitMs = fastModeEnabled ? 760 : 1320;
   await sleep(waitMs);
@@ -12072,11 +12092,7 @@ async function endPlayerTurn() {
         const ok = await playLeeTransformation(skillName, token);
         if (!ok) return;
         e.art = 'boss_final_awakened';
-        const portrait = eEl?.querySelector('svg image');
-        if (portrait) {
-          portrait.setAttribute('href', 'assets/boss_lee_awakened.png');
-          eEl.classList.add('lee-awakened');
-        }
+        eEl?.classList.add('lee-awakened');
       }
       if (eEl) pulseAura(eEl, 'aura-pulse-purple');
       const debuffEntries = [
@@ -12581,7 +12597,11 @@ function renderCombat() {
       u.className = 'enemy-unit' + (e.id === 'en_final_boss' ? ' is-final-boss' : '');
       u.innerHTML = `
         <div class="enemy-intent"></div>
-        ${getEnemySpriteSVG(e.art)}
+        ${e.id === 'en_final_boss' ? `<div class="lee-combat-art">
+          ${getEnemySpriteSVG('boss_final', false)}
+          <img class="lee-portrait-original" src="${LEE_ORIGINAL_PORTRAIT}" alt="">
+          <img class="lee-portrait-awakened" alt="">
+        </div>` : getEnemySpriteSVG(e.art)}
         <div class="unit-name">${e.name}</div>
         <div class="unit-hp-wrap">
           <div class="unit-hp-track">
@@ -12597,6 +12617,11 @@ function renderCombat() {
         </div>
         <div class="unit-badges"></div>
       `;
+      const portrait = u.querySelector('.lee-portrait-awakened');
+      if (portrait) {
+        portrait.addEventListener('load', () => portrait.parentElement.classList.add('awakened-portrait-ready'), { once: true });
+        portrait.src = LEE_AWAKENED_PORTRAIT;
+      }
       u.addEventListener('mouseenter', () => {
         const cur = G?.combat?.enemies[eIdx];
         if (cur && cur.hp > 0) showEnemyHoverInfo(cur, u);
