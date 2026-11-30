@@ -6,12 +6,14 @@
 
 ## 角色介紹
 - **DES 衛士**（16 層 / 16 Rounds）：切換 L / R 姿態，高速 S-Box 連擊與換位壓制。
-- **3DES 堡壘**（12 層 / 48 Rounds）：推進 E → D → E 循環，並結合【虛無／消耗】連動化消逝為護盾與爆發。
-- **AES 矩陣師**（10 / 12 / 14 層）：依序點亮 SubBytes、ShiftRows、MixColumns、AddRoundKey 觸發全體爆發。
+- **3DES 堡壘**（12 層 / 48 Rounds）：每打出一張牌便前進一步，完成 E → D → E 循環獲得 4 點格擋，戰勝後回復 5 點生命。
+- **AES 矩陣師**（14 層）：打出標記 ①～④ 的牌，四種步驟都點亮後觸發爆發。
 
 ## 檔案說明
-- `index.html` / `crypto_spire.html`：獨立單檔網頁遊戲（零外部相依，可直接開啟遊玩）。
+- `index.html` / `crypto_spire.html`：可直接用瀏覽器開啟的網頁遊戲。原聲與角色圖片讀取同一目錄的 assets。
 - `crypto_spire_gen.cpp`：C++17 遊戲產生器原始碼。
+- `windows/Launcher.cs`：Windows 遊戲視窗，使用 Microsoft Edge WebView2 Runtime。
+- [恐懼模式首領數值](恐懼模式-Boss數值.md)
 
 ```bash
 g++ -std=c++17 -O2 -finput-charset=UTF-8 -fexec-charset=UTF-8 crypto_spire_gen.cpp -o crypto_spire_gen.exe
