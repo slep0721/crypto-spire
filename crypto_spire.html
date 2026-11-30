@@ -10113,6 +10113,10 @@ function getEnemyAttackHits(enemy, combat) {
   return Array.from({ length: hits || 1 }, (_, index) => index === 0 ? opening : followup);
 }
 
+function getEnemyAttackStrengthGain(enemy, combat) {
+  return (enemy.intent.buffStr || 0) + (enemy.behavior === 'boss' ? combat.bruteForce : 0);
+}
+
 function getFlankPartner(enemy, combat) {
   return enemy.flank ? combat.enemies.find(e => e.hp > 0 && e.flank && e.flank !== enemy.flank) : null;
 }
@@ -10333,10 +10337,11 @@ function showEnemyHoverInfo(e, unitEl) {
   // 卡片 1：意圖卡 (完全仿圖1 上方卡片)
   if (it.cat === 'attack') {
     const dmgText = `<span class="hl-b">${formatEnemyAttackHits(getEnemyAttackHits(e, C))}</span>`;
+    const strengthGain = getEnemyAttackStrengthGain(e, C);
     cards.push({
       title: it.nuke ? '毀滅攻勢' : '攻勢',
       icon: it.icon,
-      body: `這名敵人將要 <span class="hl-y">攻擊</span> 造成 ${dmgText} 點傷害`
+      body: `這名敵人將要 <span class="hl-y">攻擊</span> 造成 ${dmgText} 點傷害${strengthGain ? `，攻擊後獲得 ${strengthGain} 點力量` : ''}。`
     });
   } else if (it.cat === 'defend') {
     cards.push({
@@ -11378,7 +11383,7 @@ async function endPlayerTurn() {
         await leeAttack.finish();
         if (token !== actionToken) return;
       }
-      const gainedStrength = (it.buffStr || 0) + (e.behavior === 'boss' ? C.bruteForce : 0);
+      const gainedStrength = getEnemyAttackStrengthGain(e, C);
       if (gainedStrength > 0 && e.hp > 0 && e.intent.cat !== 'stun') {
         e.str += gainedStrength;
         popUnitText(eEl, '力量 +' + gainedStrength, '#fbbf24');
@@ -11440,9 +11445,14 @@ async function endPlayerTurn() {
         eEl?.classList.add('lee-awakened');
       }
       if (eEl) pulseAura(eEl, 'aura-pulse-purple');
-      if (it.bruteForce) e.bruteDamage = 0;
+      const appliedParts = [];
+      if (it.bruteForce) {
+        // 暴力破解由巨像的受傷門檻解除。
+        e.bruteDamage = 0;
+        C.bruteForce = it.bruteForce;
+        appliedParts.push('暴力破解');
+      }
       const debuffEntries = [
-        ['bruteForce', it.bruteForce || 0, '暴力破解'],
         ['forcedSort', it.forcedSort || 0, '強制整理'],
         ['vuln', it.vuln || 0, '易傷'],
         ['weak', it.weak || 0, '虛弱'],
@@ -11450,7 +11460,6 @@ async function endPlayerTurn() {
         ['poison', it.poison || 0, '侵蝕']
       ].filter(x => x[1] > 0);
       let blockedCnt = 0;
-      const appliedParts = [];
       let appliedVuln = false, appliedWeak = false, appliedFrail = false;
       for (const [k, amt, lbl] of debuffEntries) {
         if (applyPlayerDebuff(C, k, amt)) {
@@ -12006,7 +12015,8 @@ function renderCombat() {
 
     let intentLabel = e.intent.label;
     if (e.intent.cat === 'attack') {
-      intentLabel = formatEnemyAttackHits(getEnemyAttackHits(e, C)) + (e.intent.buffStr ? ' · 力量 +' + e.intent.buffStr : '');
+      const strengthGain = getEnemyAttackStrengthGain(e, C);
+      intentLabel = formatEnemyAttackHits(getEnemyAttackHits(e, C)) + (strengthGain ? ' · 力量 +' + strengthGain : '');
     } else if (e.intent.cat === 'buff') {
       intentLabel = e.intent.buffIntangible > 0 ? '無實體'
         : (e.intent.skillName === '終焉覺醒' ? e.intent.label : `+${e.intent.buffStr}`);
