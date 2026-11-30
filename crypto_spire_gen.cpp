@@ -7,7 +7,7 @@
 // ============================================================================
 // Crypto Spire - Slay the Spire 風格密碼學卡牌網頁遊戲產生器 (C++17)
 // 功能特色：
-//   - 三大角色：DES (16層)、3DES (48 Rounds / 12層)、AES (10/12/14層)
+//   - 三大角色：DES (16層)、3DES (64 Rounds / 16層)、AES (10/12/14層)
 //   - 拖曳出牌 + 曲線指向箭頭 + 抽牌/攻防動畫 + 回合切換橫幅動畫
 //   - 獨立分開的敵人意圖（攻擊 / 防禦 / 強化 / 負面效果）
 //   - 原版「好好搜刮！」捲軸獎勵 UI 與寶箱系統
@@ -141,10 +141,10 @@ std::vector<Hero> buildHeroes() {
              "des_ebox","des_swap"}
         },
         {
-            "3DES", "3DES 堡壘", "48 Rounds (12 層) · 168-bit 金鑰",
+            "3DES", "3DES 堡壘", "64 Rounds (16 層) · 168-bit 金鑰",
             "#7c4d9c", "#bfa0d9",
             "radial-gradient(circle at 72% 45%, #3d214d 0%, #1c1124 50%, #0c090e 100%)",
-            78, 99, 3, 48, 12, 4,
+            78, 99, 3, 64, 16, 4,
             "擅長格擋，並利用消耗牌觸發效果。",
             "每打出一張牌就前進一步。走完一圈獲得 4 點格擋，戰勝後回復 5 點生命。",
             "rel_ede",
@@ -467,8 +467,8 @@ std::vector<Card> buildCards() {
         // 金卡 Rare (6 張)
         {"aes_r_expand","爆裂擴展","AES","power","rare","aes_r_expand",1, 0,0,0, 0,0,0,0, false,false,"power_aes",
          "每次觸發 AES 爆發時，額外造成 +5 全體傷害。"},
-        {"aes_r_256","絕對屏障","AES","skill","rare","aes_r_256",2, 0,0,14, 1,0,0,0, false,false,"reduce_crack",
-         "獲得 14 點格擋與 1 層人工製品，抽 1 張牌。使敵方破解進度降低 20%。"},
+        {"aes_r_256","絕對屏障","AES","skill","rare","aes_r_256",2, 0,0,14, 1,0,0,0, false,false,"uni_artifact_1",
+         "獲得 14 點格擋與 1 層人工製品，抽 1 張牌。"},
         {"aes_r_final","終局突襲","AES","attack","rare","aes_r_final",2, 15,1,0, 1,0,0,0, false,false,"aes_14",
          "造成 15 點傷害，抽 1 張牌，同時點亮 ① 與 ④！"},
         {"aes_r_full_round","瞬發全陣","AES","skill","rare","aes_r_full_round",2, 0,0,0, 0,0,0,0, false,true,"aes_full_round",
@@ -653,8 +653,8 @@ std::vector<Relic> buildRelics() {
 
         // 事件遺物 (event — 10 件，僅限事件取得)
         {"rel_lament","守護者悲嘆","event","🐋","接下來 3 場戰鬥中的敵人只有 1 點生命！",0},
-        {"rel_wang_draw","虛式：王","event","👑","拾起時，最大生命減半。戰鬥首回合多抽 3 張牌，之後每回合多抽 1 張。",0},
-        {"rel_wang_vault","王之寶庫","event","🏺","拾起時失去所有金幣，增加 6 格藥水欄並填滿所有欄位。",0},
+        {"rel_wang_draw","虛式：王","event","👑","戰鬥首回合多抽 2 張牌，之後每回合多抽 1 張。",0},
+        {"rel_wang_vault","王之寶庫","event","🏺","拾起時失去 30 點生命，增加 3 格藥水欄並填滿所有空位。",0},
         {"rel_brave_proof","勇者的證明","event","🗡️","此後加入牌組的可升級卡牌一律升級。",0},
         {"rel_black_poodle","黑貴賓","event","🐩","每場戰鬥召喚 6 生命的黑貴賓。每回合攻擊隨機敵人 6 或 7 點。在場時，替你承受原本會扣除生命的傷害。",0},
         {"rel_bloodkey","血契密鑰","event","🩸","所有攻擊牌基礎傷害 +3，但每場戰鬥開始時失去 3 生命。",0},
@@ -696,7 +696,7 @@ std::vector<Enemy> buildEnemies() {
         {"en_cpa","神諭魔像","elite","elite_obelisk", 50, 11, 11,"cpa"},
         {"en_nemesis","虛影密使","elite","elite_nemesis", 70, 12, 10,"nemesis"},
         // 塔頂首領池（每局隨機抽出 1 隻作為該局首領）
-        {"en_boss","暴力破解巨像","boss","boss_colossus", 168, 17, 16,"boss"},
+        {"en_boss","暴力破解巨像","boss","boss_colossus", 168, 16, 16,"boss"},
         {"en_boss_mitm","中間人幻影 (MITM)","boss","boss_mitm", 156, 14, 16,"boss_mitm", 2},
         {"en_boss_ddos","洪流核心 (DDoS)","boss","boss_ddos", 162, 15, 14,"boss_ddos"},
         // 終焉雙守衛與首領
@@ -3779,7 +3779,7 @@ void writeHTMLBody(std::ofstream& out) {
     <button class="home-menu-btn" onclick="openHomeStats()">🏆 遊玩紀錄</button>
     <button class="home-menu-btn" onclick="openSettingsModal()">⚙️ 遊戲設定</button>
   </nav>
-  <div class="home-version">CRYPTO SPIRE · v1.2.0</div>
+  <div class="home-version">CRYPTO SPIRE · v1.2.1</div>
 </section>
 
 <dialog id="beta-info-dialog" class="beta-info-dialog">
@@ -5820,13 +5820,6 @@ function getIntentSVG(it) {
         <circle cx="15" cy="16" r="0.9" fill="#38bdf8"/><circle cx="21" cy="16" r="0.9" fill="#38bdf8"/>
       </svg>`;
     }
-    if (it.crack > 0) {
-      return `<svg class="intent-svg" viewBox="0 0 36 36">
-        <path d="M12 16 V11 C12 7 24 7 24 11 V13" fill="none" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
-        <rect x="8" y="15" width="20" height="16" rx="4" fill="#b45309" stroke="#fef08a" stroke-width="2"/>
-        <circle cx="18" cy="22" r="2.6" fill="#fef08a"/>
-      </svg>`;
-    }
     return `<svg class="intent-svg" viewBox="0 0 36 36">
       <path d="M18 4 L29 17 H22 V31 H14 V17 H7 Z" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.8" stroke-linejoin="round"/>
       <path d="M18 9 L23 15 H19.5 V27 H16.5 V15 H13 Z" fill="#fef08a" opacity="0.7"/>
@@ -6423,6 +6416,7 @@ function saveFloorSnapshot(phase, roomData = null) {
     ascension: G.ascension || 0,
     dreadMode: !!G.dreadMode,
     wangWepDebt: !!G.wangWepDebt,
+    wangPotionSlots: G.wangPotionSlots || 0,
     bathVisits: G.bathVisits || 0,
     act: G.act || 1,
     act1BossId: G.act1BossId || 'en_boss',
@@ -6503,8 +6497,10 @@ function loadSavedGame() {
     cancelPotionTarget();
     document.getElementById('map-overlay').classList.remove('open');
 
+    const wangPotionSlots = snap.wangPotionSlots ?? (snap.relics.includes('rel_wang_vault') ? 6 : 0);
     G = {
       hero: deepClone(snap.hero),
+      wangPotionSlots,
       hp: snap.hp,
       maxHp: snap.maxHp,
       gold: snap.gold,
@@ -6512,7 +6508,7 @@ function loadSavedGame() {
       deck: snap.deck.map(restoreDeckCard),
       relics: deepClone(snap.relics),
       potions: (() => {
-        const cap = potionCapacity(snap);
+        const cap = potionCapacity({ ...snap, wangPotionSlots });
         const arr = [];
         for (let i = 0; i < cap; i++) arr.push(Array.isArray(snap.potions) ? (snap.potions[i] || null) : null);
         return arr;
@@ -7294,7 +7290,7 @@ function openHomeStats() {
     <div>⏱️ 最速通關時間：<strong style="color:#38bdf8;">${bestTime}</strong></div>
     <hr style="border-color:#334155;margin:10px 0;">
     <div>🗝️ DES 最高紀錄：第 <strong>${st.bestFloor.DES || 0}</strong> / 16 層 ${fmtAsc('DES')}</div>
-    <div>🏰 3DES 最高紀錄：第 <strong>${st.bestFloor['3DES'] || 0}</strong> / 12 層 ${fmtAsc('3DES')}</div>
+    <div>🏰 3DES 最高紀錄：第 <strong>${st.bestFloor['3DES'] || 0}</strong> / 16 層 ${fmtAsc('3DES')}</div>
     <div>💠 AES-256 最高紀錄：第 <strong>${st.bestFloor.AES || 0}</strong> / 14 層 ${fmtAsc('AES')}</div>
   `;
   document.getElementById('stats-modal').classList.add('open');
@@ -7334,7 +7330,7 @@ const ENEMY_SKILL_SUMMARY = {
   black_poodle: '好戰：受到攻擊時獲得 1 點力量。首回合低吼，之後交替二連擊並獲得 1 力量，以及重擊並獲得 2 力量。',
   lee_left:   '從左側包夾。先替同伴加格擋，再施以重擊或封包干擾。兩手都在場時，從背後打來的攻擊傷害增加 50%。',
   lee_right:  '從右側包夾。用快速連擊和逐步強化施壓。用指定目標的牌或藥水可切換朝向。',
-  boss:       '首領循環：推進破解進度＋力量 → 2 連擊 → 抽牌堆塞「竄改封包」＋虛弱/脆弱 → 格擋 → 重擊；破解達 100% 時發動毀滅一擊！',
+  boss:       '先施加暴力破解並反覆重擊。受到足夠生命傷害後清空力量並眩暈一回合，再循環強制整理、重擊、二連擊後力量＋2。',
   boss_mitm:  '首領開場自帶 2 層人工製品；循環：封包劫持（抽牌堆塞干擾雜波＋虛弱/脆弱）→ 2 連擊 → 厚重格擋 → 強化（交替 +2 力量／1 層無實體）→ 重擊。',
   boss_ddos:  '首領循環：單擊 → 洪流淹沒（棄牌堆塞「WEP 雜訊」＋2 層脆弱）→ 3 連擊彈幕 → 格擋 → 強化 +2 力量。',
   final_boss: '【終焉首領｜終焉「CodeName:Lee」】：開場 2 層人工製品與終焉鎖界（每回合最多承受最大生命五分之一的生命傷害，無條件捨去）。第 1 回合施放「你才是挑戰者」往棄牌堆塞入全狀態牌並施加 99 虛弱與 99 易傷；隨後循環：3 連斬 → 終焉審判重擊 → 終焉覺醒（+2 力量與格擋）。'
@@ -7398,17 +7394,15 @@ function markRelicsSeen(relicIds) {
 }
 
 function grantRelic(rid) {
-  if (!G || !rid || G.relics.includes(rid)) return false;
+  if (!G || !rid || G.relics.includes(rid) || (rid === 'rel_wang_vault' && G.hp <= 30)) return false;
   G.relics.push(rid);
   markRelicsSeen([rid]);
   if (rid === 'rel_vital_patch') {
     G.maxHp += 7;
     G.hp = Math.min(G.maxHp, G.hp + 7);
-  } else if (rid === 'rel_wang_draw') {
-    G.maxHp = Math.max(1, Math.floor(G.maxHp / 2));
-    G.hp = Math.min(G.hp, G.maxHp);
   } else if (rid === 'rel_wang_vault') {
-    G.gold = 0;
+    G.hp -= 30;
+    G.wangPotionSlots = 3;
     while (G.potions.length < getMaxPotionSlots()) G.potions.push(null);
     for (let i = 0; i < getMaxPotionSlots(); i++) {
       if (!G.potions[i]) addPotionToBelt(rollPotionByRarity().id);
@@ -7556,7 +7550,7 @@ function markEnemiesSeen(enemyIds) {
 }
 
 function potionCapacity(run) {
-  return (run?.ascension >= 2 ? 2 : 3) + (run?.relics?.includes('rel_wang_vault') ? 6 : 0);
+  return (run?.ascension >= 2 ? 2 : 3) + (run?.wangPotionSlots ?? 0);
 }
 
 function getMaxPotionSlots() {
@@ -8565,7 +8559,7 @@ function selectHeroPreview(hid) {
   const r = GAME_DATA.relics[h.relicId];
   const roundsTxt = hid === 'AES'
     ? '14 層 (14 Rounds)'
-    : (hid === '3DES' ? '12 層 (48 Rounds)' : '16 層 (16 Rounds)');
+    : (hid === '3DES' ? '16 層 (64 Rounds)' : '16 層 (16 Rounds)');
 
   document.getElementById('scr-select').style.background = h.bgGrad;
   document.getElementById('select-watermark').style.opacity = '0';
@@ -9101,15 +9095,16 @@ function openWangIntro() {
     ? '這裡已經沒有人類了，代替我，了結這個世界。' : '帶上其中一個東西吧，我想你用得上';
   const choices = [
     ['shop', '獲得 666 金幣並立刻逛一次商店。離開後仍可造訪地圖上的商人。往後每場戰鬥開始時，在抽牌堆加入 2 張 WEP 雜訊。'],
-    ['draw', '獲得【虛式：王】。最大生命減半。首回合多抽 3 張牌，之後每回合多抽 1 張。'],
-    ['vault', '獲得【王之寶庫】。失去所有金幣，增加 6 格藥水欄並填滿所有欄位。'],
+    ['draw', '獲得【虛式：王】。首回合多抽 2 張牌，之後每回合多抽 1 張。'],
+    ['vault', '獲得【王之寶庫】。失去 30 點生命，增加 3 格藥水欄並填滿所有空位。'],
     ['leave', dread ? '收起字條' : '相信自己，直接離開']
   ];
   const wrap = document.getElementById('neow-choices');
   wrap.replaceChildren(...choices.filter(([key]) => !dread || key === 'leave').map(([key, text]) => {
     const button = document.createElement('button');
     button.className = 'sts-choice-bar';
-    button.textContent = text;
+    button.disabled = key === 'vault' && G.hp <= 30;
+    button.textContent = text + (button.disabled ? '（生命需高於 30）' : '');
     button.onclick = () => pickWang(key);
     return button;
   }));
@@ -9125,7 +9120,7 @@ function pickWang(choice) {
     openShopFromData({ ...generateShopData(), isWangShop: true }, true);
   } else {
     if (choice === 'draw') grantRelic('rel_wang_draw');
-    if (choice === 'vault') grantRelic('rel_wang_vault');
+    if (choice === 'vault' && !grantRelic('rel_wang_vault')) return;
     updateTopBar();
     openMainMap(true);
   }
@@ -9524,9 +9519,9 @@ function createEncounterRoomData(kind, bossPhase = 1, forcedEnemy = null) {
       ...t,
       uid: Math.random().toString(36).slice(2),
       hp, maxHp: Math.max(hp, 1),
-      atk,
+      atk: id === 'en_boss' ? (asc4 ? 19 : t.baseAtk) : atk,
       blkBase: Math.round(t.baseBlk * scale),
-      block: 0, vuln: 0, weak: 0, poison: 0, str: 0, crack: 0,
+      block: 0, vuln: 0, weak: 0, poison: 0, str: 0,
       artifact: t.initArtifact || 0, intangible: 0,
       turn: 0, intent: null
     };
@@ -9626,24 +9621,20 @@ function rollEnemyIntent(e) {
 
   const mkAtk = (baseDamage, hits = 1, nuke = false) => ({
     cat: 'attack', baseDamage: baseDamage + (G.dreadMode && G.act === 2 ? 1 : 0),
-    hits, blk: 0, buffStr: 0, crack: 0, buffIntangible: 0, weak: 0, vuln: 0, status: null, nuke,
+    hits, blk: 0, buffStr: 0, buffIntangible: 0, weak: 0, vuln: 0, status: null, nuke,
     icon: nuke ? '💥' : '⚔️'
   });
   const mkDef = (blk) => ({
-    cat: 'defend', dmg: 0, hits: 0, blk, buffStr: 0, crack: 0, buffIntangible: 0, weak: 0, vuln: 0, status: null,
+    cat: 'defend', dmg: 0, hits: 0, blk, buffStr: 0, buffIntangible: 0, weak: 0, vuln: 0, status: null,
     icon: '🛡️', label: `${blk}`,
     tip: `敵人準備防禦，獲得 ${blk} 點格擋`
   });
-  const mkBuff = (str, crack = 0, buffIntangible = 0) => ({
-    cat: 'buff', dmg: 0, hits: 0, blk: 0, buffStr: str, crack, buffIntangible, weak: 0, vuln: 0, status: null,
-    icon: buffIntangible > 0 ? '👻' : (crack > 0 ? '🔓' : '⬆️'),
-    label: buffIntangible > 0 ? '無實體' : (crack > 0 ? `破解+${crack}%` : `強化`),
-    tip: buffIntangible > 0
-      ? `敵人將進入無實體狀態 ${buffIntangible} 回合（受到的所有傷害降為 1）`
-      : (crack > 0 ? `敵人正在破解金鑰（進度 +${crack}%${str ? `，力量 +${str}` : ''}）` : `敵人準備強化自身，力量 +${str}`)
+  const mkBuff = (str, buffIntangible = 0) => ({
+    cat: 'buff', dmg: 0, hits: 0, blk: 0, buffStr: str, buffIntangible,
+    icon: buffIntangible > 0 ? '👻' : '⬆️'
   });
   const mkDebuff = (opts) => ({
-    cat: 'debuff', dmg: 0, hits: 0, blk: 0, buffStr: 0, crack: 0, buffIntangible: 0,
+    cat: 'debuff', dmg: 0, hits: 0, blk: 0, buffStr: 0, buffIntangible: 0,
     weak: opts.weak || 0, vuln: opts.vuln || 0, frail: opts.frail || 0,
     poison: opts.poison || 0,
     status: opts.status || null, statusDest: opts.statusDest || 'discard',
@@ -9732,7 +9723,7 @@ function rollEnemyIntent(e) {
     else if (cyc === 2) e.intent = mkAtk(Math.floor(e.atk * 0.64), 2);
     else if (cyc === 3) e.intent = mkDef(e.blkBase + 6);
     else if (cyc === 4) {
-      if (Math.floor((step - 1) / 5) % 2 === 1) e.intent = mkBuff(0, 0, 1);
+      if (Math.floor((step - 1) / 5) % 2 === 1) e.intent = mkBuff(0, 1);
       else e.intent = mkBuff(2);
     } else e.intent = mkAtk(e.atk + 6, 1);
     return;
@@ -9750,17 +9741,19 @@ function rollEnemyIntent(e) {
   }
 
   if (e.behavior === 'boss') {
-    const cg = G.hero.id === 'DES' ? 28 : 10;
-    if (e.crack >= 100) {
-      e.intent = mkAtk(32, 1, true);
-      return;
+    const hard = G.ascension >= 4;
+    if (step === 1) {
+      e.intent = { ...mkDebuff({
+        skillName: '暴力破解', tip: '巨像每次攻擊後獲得 ' + (hard ? 2 : 1) + ' 力量。對它造成 ' + (hard ? 90 : 76) + ' 點生命傷害即可中斷。'
+      }), bruteForce: hard ? 2 : 1 };
+    } else if (e.colossusNextTurn) {
+      const cycle = (step - e.colossusNextTurn) % 3;
+      if (cycle === 0) e.intent = { ...mkDebuff({ skillName: '強制整理', tip: '下個我方回合最多只能打出一張牌。' }), forcedSort: 1 };
+      else if (cycle === 1) e.intent = mkAtk(e.atk, 1, true);
+      else e.intent = { ...mkAtk(hard ? 13 : 11, 2), buffStr: 2 };
+    } else {
+      e.intent = mkAtk(e.atk, 1, true);
     }
-    const cyc = step % 5;
-    if (cyc === 1) e.intent = mkBuff(1, cg);
-    else if (cyc === 2) e.intent = mkAtk(Math.floor(e.atk * 0.72), 2);
-    else if (cyc === 3) e.intent = mkDebuff({ skillName: '協定汙染', status: 'st_corrupt', statusDest: 'draw', weak: 1, frail: 1, tip: '塞入「竄改封包」至抽牌堆，並施加 1 層虛弱與 1 層脆弱' });
-    else if (cyc === 4) e.intent = mkDef(e.blkBase + 5);
-    else e.intent = mkAtk(e.atk + 5, 1);
     return;
   }
 
@@ -9829,7 +9822,7 @@ function rollEnemyIntent(e) {
     // 虛影密使（平衡型第 3 精英）：每 3 回合進入 1 回合無實體，蓄力回合 0 傷害
     const m = step % 3;
     if (m === 1) e.intent = mkAtk(e.atk);
-    else if (m === 2) e.intent = mkBuff(0, 0, 1);
+    else if (m === 2) e.intent = mkBuff(0, 1);
     else if (Math.floor(step / 3) % 2 === 1) e.intent = mkAtk(e.atk + 2);
     else e.intent = mkDebuff({ skillName: '虛空雜波', status: 'st_daze', statusDest: 'draw', weak: 1, tip: '塞入「干擾雜波」（虛無）至抽牌堆，並施加 1 層虛弱' });
   } else if (e.behavior === 'kpa') {
@@ -9891,6 +9884,7 @@ async function startCombatFromSnapshot(roomData) {
     if (typeof e.intangible !== 'number') e.intangible = 0;
     const strength = Number(e.str);
     e.str = Number.isFinite(strength) ? strength : 0;
+    if (e.id === 'en_boss') e.atk = G.ascension >= 4 ? 19 : getEnemyTmpl(e.id).baseAtk;
     if (act2Dread) {
       const bonusHp = Math.round(e.maxHp * 0.05);
       e.maxHp += bonusHp;
@@ -9966,7 +9960,7 @@ async function startCombatFromSnapshot(roomData) {
     maxEnergy: G.hero.energy,
     block: startBlock,
     vuln: 0, weak: 0, frail: 0, poison: 0,
-    enemyTurnVuln: null,
+    enemyTurnVuln: null, bruteForce: 0, forcedSort: 0,
     drawPile: initDrawPile.filter(card => !card.innate).concat(innateCards),
     hand: [], discardPile: [], exhaustPile: [],
     playedThisTurn: 0, atkCounter: 0, nextAtkBonus: 0,
@@ -10045,7 +10039,7 @@ async function startCombatFromSnapshot(roomData) {
     if (G.combat.enemies.every(e => e.hp <= 0)) { isBusy = false; winCombat(); return; }
   }
 
-  const initDraw = 5 + (G.relics.includes('rel_ip') ? 1 : 0) + (G.relics.includes('rel_wang_draw') ? 3 : 0);
+  const initDraw = 5 + (G.relics.includes('rel_ip') ? 1 : 0) + (G.relics.includes('rel_wang_draw') ? 2 : 0);
   await drawCardsAnimated(Math.max(initDraw, innateCards.length), token, Math.max(HAND_LIMIT, innateCards.length));
   if (token !== actionToken) return;
 
@@ -10475,6 +10469,7 @@ function isCardUnplayable(card) {
 }
 
 function cardPlayBlockReason(card, C) {
+  if (C.forcedSort > 0 && C.playedThisTurn >= 1) return '強制整理：本回合最多只能打出一張牌。';
   if (isCardUnplayable(card)) return card.ethereal ? '無法打出，回合結束時消耗。' : '這張牌無法打出。';
   const phase = G?.tutorial?.phase;
   if (phase && phase !== 'practice' && card.id !== COMBAT_TUTORIAL_ROLES[G.hero.id][phase]) {
@@ -10902,7 +10897,7 @@ const ENEMY_TRAIT_INFO = {
   nemesis:    { title: '相位虛影', icon: '👻', desc: '強悍精英！每 3 回合進入一次 <span class="hl-b">無實體</span> 狀態（受到所有傷害降為 <span class="hl-b">1</span>），請把握實體回合輸出！' },
   lee_left:   { title: '終焉左翼', icon: '🤚', desc: '會替右側同伴施加格擋、施放重擊並塞入 <span class="hl-r">干擾雜波</span> 與 <span class="hl-y">虛弱</span>；兩手皆在場時，從背後發動的攻擊傷害 <span class="hl-r">+50%</span>。' },
   lee_right:  { title: '終焉右翼', icon: '✋', desc: '擅長高速 <span class="hl-b">2 連擊</span> 並持續強化力量；對單體目標出牌或投擲藥水可切換角色朝向，避免背後受擊！' },
-  boss:       { title: '暴力破解', icon: '🖥️', desc: '會往 <span class="hl-b">抽牌堆</span> 塞入 <span class="hl-r">竄改封包</span> 並累積破解進度；達 <span class="hl-b">100%</span> 將發動毀滅重擊！' },
+  boss:       { title: '暴力破解', icon: '🖥️', desc: '首回合施加暴力破解。破解中每次攻擊後獲得力量，受到足夠生命傷害時清空力量並眩暈一回合。' },
   boss_mitm:  { title: '中間人攔截', icon: '🎭', desc: '開場自帶 <span class="hl-b">2 層人工製品</span>；擅長劫持封包塞入 <span class="hl-r">干擾雜波</span>，並交替強化力量與 <span class="hl-b">無實體</span>。' },
   boss_ddos:  { title: '洪流彈幕', icon: '🌩️', desc: '會塞入 <span class="hl-r">WEP 雜訊</span> 與 <span class="hl-y">脆弱</span>，並以高速 <span class="hl-b">3 連擊</span> 配合力量成長壓制防線。' },
   final_boss: { title: '終焉「CodeName:Lee」', icon: '👑', desc: '終焉的最終首領。具備 <span class="hl-b">終焉鎖界</span>（每回合最多承受最大生命五分之一的生命傷害，無條件捨去）；第 1 回合將施放專屬技「<span class="hl-y">你才是挑戰者</span>」，往棄牌堆塞入所有狀態牌並施加 99 層虛弱與 99 層易傷！' }
@@ -11007,11 +11002,11 @@ function showEnemyHoverInfo(e, unitEl) {
   } else if (it.cat === 'buff') {
     const detail = it.buffIntangible > 0
       ? `進入 <span class="hl-b">無實體</span> 狀態 ${it.buffIntangible} 回合（受到的所有傷害降為 1）`
-      : (it.crack > 0
-        ? `推進破解進度 <span class="hl-b">+${it.crack}%</span>${it.buffStr ? ` 並提升力量 <span class="hl-b">+${it.buffStr}</span>` : ''}`
-        : `強化自身力量 <span class="hl-b">+${it.buffStr}</span>`);
+      : `強化自身力量 <span class="hl-b">+${it.buffStr}</span>`;
     const block = it.blk > 0 ? `並獲得 <span class="hl-b">${it.blk}</span> 點格擋` : '';
     cards.push({ title: it.skillName || '強化', icon: it.icon, body: `這名敵人將要 <span class="hl-y">強化</span>：${detail}${block}` });
+  } else if (it.cat === 'stun') {
+    cards.push({ title: it.label, icon: it.icon, body: it.tip });
   } else {
     cards.push({ title: it.skillName ? `負面干擾 · ${it.skillName}` : '負面干擾', icon: '☣️', body: `這名敵人將要 <span class="hl-y">${it.tip}</span>` });
   }
@@ -11028,7 +11023,6 @@ function showEnemyHoverInfo(e, unitEl) {
   if (e.weak > 0) cards.push({ title: '虛弱', icon: '🌀', body: `造成的攻擊傷害減少 <span class="hl-b">25%</span>（剩餘 <span class="hl-b">${e.weak}</span> 回合）。` });
   if (e.invincibleCap > 0) cards.push({ title: '終焉鎖界', icon: '🛡️', body: `每回合最多承受 <span class="hl-b">${e.invincibleCap}</span> 點生命傷害（本回合尚可承受 <span class="hl-y">${Math.max(0, e.invincibleLeft)}</span> 點）。` });
   if (e.str) cards.push({ title: '力量', icon: '💪', body: strengthDescription(e.str) });
-  if (e.behavior === 'boss') cards.push({ title: '金鑰破解進度', icon: '🔓', body: `目前進度 <span class="hl-b">${e.crack}%</span>，達 <span class="hl-b">100%</span> 將發動重擊。` });
 
   const pop = document.getElementById('sts-info-popup');
   pop.innerHTML = cards.map(c => `
@@ -11165,7 +11159,18 @@ function hitEnemy(e, dmg, ignoreBlock = false, isAttack = false) {
     e.invincibleLeft = capLeft - rem;
   }
   if (rem > 0) {
+    const hpBefore = e.hp;
     e.hp = Math.max(0, e.hp - rem);
+    if (Number.isFinite(e.bruteDamage) && e.hp > 0) {
+      e.bruteDamage += hpBefore - e.hp;
+      if (e.bruteDamage >= (G.ascension >= 4 ? 90 : 76)) {
+        e.bruteDamage = null;
+        e.str = 0;
+        G.combat.bruteForce = 0;
+        e.intent = { cat: 'stun', label: '眩暈', icon: '💫', tip: '本回合無法行動。' };
+        popUnitText(el, '暴力破解解除 · 眩暈', '#f0d788');
+      }
+    }
     popUnitText(el, `-${rem}`, '#f87171');
     if (el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
   } else {
@@ -11613,15 +11618,6 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
     case 'aes_nova': if (C.aesBurstThisTurn || C.aesSteps.filter(Boolean).length >= 2) extraDrawAfter += 2; break;
     case 'aes_ready_draw': extraDrawAfter += C.aesSteps.filter(Boolean).length >= 2 ? 2 : 1; break;
     case 'aes_full_round': aesTriggered = C.isFinalAes ? [0, 1, 3] : [0, 1, 2, 3]; break;
-    case 'reduce_crack':
-      C.artifact += 1;
-      C.enemies.filter(e => e.hp > 0 && e.crack > 0).forEach(e => {
-        const reduced = Math.min(20, e.crack);
-        e.crack -= reduced;
-        if (e.intent?.nuke && e.crack < 100) { e.turn--; rollEnemyIntent(e); }
-        popUnitText(document.getElementById('enemy-' + e.uid), `破解 −${reduced}%`, '#38bdf8');
-      });
-      break;
     case 'power_aes_arch': C.powerAesArch += 1; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-blue'); break;
     case 'power_aes_inverse': C.powerAesInverse += 5; break;
     case 'power_aes': C.powerAes += 5; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-gold'); break;
@@ -11947,6 +11943,7 @@ async function endPlayerTurn() {
   }
 
   // 本輪敵方攻擊只使用回合開始時已有的易傷，新施加的易傷留到下輪。
+  C.forcedSort = 0;
   C.enemyTurnVuln = C.vuln;
   await showTurnBanner('敵方回合', `第 ${C.turnNum} 回合`, token);
   if (token !== actionToken) return;
@@ -11975,7 +11972,7 @@ async function endPlayerTurn() {
       const leeAttack = e.id === 'en_final_boss' ? beginLeeAttackAnimation(it.nuke, hEl) : null;
       const hits = getEnemyAttackHits(e, C);
       for (let hitIndex = 0; hitIndex < hits.length; hitIndex++) {
-        if (e.hp <= 0) break;
+        if (e.hp <= 0 || e.intent.cat === 'stun') break;
         if (token !== actionToken) return;
         if (leeAttack) await leeAttack.waitForImpact(hitIndex);
         else {
@@ -12036,11 +12033,15 @@ async function endPlayerTurn() {
         await leeAttack.finish();
         if (token !== actionToken) return;
       }
-      if (it.buffStr && e.hp > 0) {
-        e.str += it.buffStr;
-        popUnitText(eEl, '力量 +' + it.buffStr, '#fbbf24');
+      const gainedStrength = (it.buffStr || 0) + (e.behavior === 'boss' ? C.bruteForce : 0);
+      if (gainedStrength > 0 && e.hp > 0 && e.intent.cat !== 'stun') {
+        e.str += gainedStrength;
+        popUnitText(eEl, '力量 +' + gainedStrength, '#fbbf24');
       }
-      if (it.nuke) e.crack = 0;
+    } else if (it.cat === 'stun') {
+      e.colossusNextTurn = e.turn + 1;
+      popUnitText(eEl, '眩暈', '#f0d788');
+      await animSleep(380);
     } else if (it.cat === 'defend') {
       e.block += it.blk;
       pulseAura(eEl, 'aura-pulse-blue');
@@ -12071,14 +12072,13 @@ async function endPlayerTurn() {
       }
       if (it.buffStr) e.str += it.buffStr;
       if (it.blk) e.block += it.blk;
-      if (it.crack) e.crack = Math.min(100, e.crack + it.crack);
       if (it.buffIntangible) {
         e.intangible = (e.intangible || 0) + it.buffIntangible;
         gainedIntangible = true;
       }
       pulseAura(eEl, it.buffIntangible ? 'aura-pulse-purple' : 'aura-pulse-gold');
       const popMsg = it.buffIntangible ? '👻 無實體!'
-        : (it.skillName === '終焉覺醒' ? `👑 力量+${it.buffStr} 盾+${it.blk}` : (it.crack ? `破解+${it.crack}%` : `力量+${it.buffStr}`));
+        : (it.skillName === '終焉覺醒' ? `👑 力量+${it.buffStr} 盾+${it.blk}` : `力量+${it.buffStr}`);
       popUnitText(eEl, popMsg, it.buffIntangible ? '#e2e8f0' : '#fbbf24');
       renderCombat();
       await animSleep(320);
@@ -12095,7 +12095,10 @@ async function endPlayerTurn() {
         eEl?.classList.add('lee-awakened');
       }
       if (eEl) pulseAura(eEl, 'aura-pulse-purple');
+      if (it.bruteForce) e.bruteDamage = 0;
       const debuffEntries = [
+        ['bruteForce', it.bruteForce || 0, '暴力破解'],
+        ['forcedSort', it.forcedSort || 0, '強制整理'],
         ['vuln', it.vuln || 0, '易傷'],
         ['weak', it.weak || 0, '虛弱'],
         ['frail', it.frail || 0, '脆弱'],
@@ -12147,7 +12150,7 @@ async function endPlayerTurn() {
     if (e.vuln > 0) e.vuln--;
     if (e.weak > 0) e.weak--;
     if (!gainedIntangible && e.intangible > 0) e.intangible--;
-    rollEnemyIntent(e);
+    if (e.intent.cat !== 'stun' || it.cat === 'stun') rollEnemyIntent(e);
   }
 
   if (token !== actionToken) return;
@@ -12495,7 +12498,7 @@ function renderCombat() {
     C.powerRetain, C.powerAes, C.powerDesMirror, C.powerDesFlow, C.powerDesBlade, C.powerDesExhaust,
     C.powerTdesEternal, C.powerTdesVoid, C.powerTdesDraw, C.powerAesMana, C.powerAesArch,
     C.powerDesParity, C.powerTdesGate, C.powerAesInverse,
-    C.drawLocked, C.powerExhaustDraw, C.powerExhaustBlock, C.barricade, C.powerBlockDamage
+    C.bruteForce, C.forcedSort, C.drawLocked, C.powerExhaustDraw, C.powerExhaustBlock, C.barricade, C.powerBlockDamage
   ].join('|');
   if (hb.dataset.sig !== hbSig) {
     hb.dataset.sig = hbSig;
@@ -12523,6 +12526,8 @@ function renderCombat() {
     if (C.powerDesFlow > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'power_flow', `+${C.powerDesFlow}`, '流轉架勢', '⚡', `每回合第一次換位時，抽 ${C.powerDesFlow} 張牌。`));
     if (C.powerDesBlade > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'power_blade', `+${C.powerDesBlade}`, '劍聖架勢', '⚔️', `每回合開始時獲 ${C.powerDesBlade} 點力量，並切至 L 態。`));
     if (C.powerDesExhaust > 0) hbFrag.appendChild(createStatusBadge('mb-blk', 'power_blk', `${C.powerDesExhaust}`, '校驗巡防', '🛡️', `每回合前兩次消耗各獲 ${C.powerDesExhaust * 3} 點格擋並抽 ${C.powerDesExhaust} 張牌。`));
+    if (C.bruteForce > 0) hbFrag.appendChild(createStatusBadge('mb-weak', 'weak', String(C.bruteForce), '暴力破解', '🔓', '巨像每次攻擊後獲得 ' + C.bruteForce + ' 點力量。對巨像造成 ' + (G.ascension >= 4 ? 90 : 76) + ' 點生命傷害可解除。'));
+    if (C.forcedSort > 0) hbFrag.appendChild(createStatusBadge('mb-weak', 'weak', '1', '強制整理', '☣️', '本回合只能打出一張牌。'));
     if (C.drawLocked) hbFrag.appendChild(createStatusBadge('mb-mech', 'weak', '', '戰鬥專注', '⊘', '本回合不可再抽牌。'));
     if (C.powerExhaustDraw > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'power_eternal', C.powerExhaustDraw, '通曉萬物', '📖', '每當你消耗一張牌，抽 ' + C.powerExhaustDraw + ' 張牌。'));
     if (C.powerExhaustBlock > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'invincible', C.powerExhaustBlock, '無懼疼痛', '🛡️', '每當你消耗一張牌，獲得 ' + C.powerExhaustBlock + ' 點格擋。'));
@@ -12659,9 +12664,9 @@ function renderCombat() {
       intentLabel = formatEnemyAttackHits(getEnemyAttackHits(e, C)) + (e.intent.buffStr ? ' · 力量 +' + e.intent.buffStr : '');
     } else if (e.intent.cat === 'buff') {
       intentLabel = e.intent.buffIntangible > 0 ? '無實體'
-        : (e.intent.crack > 0 ? `+${e.intent.crack}%` : (e.intent.skillName === '終焉覺醒' ? e.intent.label : `+${e.intent.buffStr}`));
+        : (e.intent.skillName === '終焉覺醒' ? e.intent.label : `+${e.intent.buffStr}`);
     } else if (e.intent.cat === 'debuff') {
-      intentLabel = e.intent.specialLeeChallenger ? '挑戰者' : '';
+      intentLabel = e.intent.specialLeeChallenger ? '挑戰者' : (e.intent.bruteForce || e.intent.forcedSort ? e.intent.skillName : '');
     }
     const intentSig = `${e.intent.cat}|${intentLabel}|${e.intent.nuke ? 1 : 0}`;
     if (intentEl && intentEl.dataset.sig !== intentSig) {
@@ -12686,7 +12691,7 @@ function renderCombat() {
     }
 
     const backAtk = isBackAttack(e, C);
-    const ebSig = `${backAtk ? 1 : 0}|${e.intangible}|${e.artifact}|${e.vuln}|${e.weak}|${e.poison}|${e.str}|${e.behavior === 'boss' ? e.crack : -1}|${e.invincibleCap > 0 ? e.invincibleLeft : -1}`;
+    const ebSig = `${backAtk ? 1 : 0}|${e.intangible}|${e.artifact}|${e.vuln}|${e.weak}|${e.poison}|${e.str}|${e.invincibleCap > 0 ? e.invincibleLeft : -1}`;
     if (eb && eb.dataset.sig !== ebSig) {
       eb.dataset.sig = ebSig;
       eb.innerHTML = '';
@@ -12699,7 +12704,6 @@ function renderCombat() {
       if (e.weak > 0) ebFrag.appendChild(createStatusBadge('mb-weak', 'weak', `${e.weak}`, '虛弱', '🌀', `此敵人造成的攻擊傷害減少 <span class="hl-b">25%</span>（剩餘 <span class="hl-b">${e.weak}</span> 回合）。`));
       if (e.poison > 0) ebFrag.appendChild(createStatusBadge('mb-poison', 'poison', `${e.poison}`, '侵蝕', '🧪', `行動前受到 ${e.poison} 點穿透傷害，隨後減少 1 層。`));
       if (e.str) ebFrag.appendChild(createStatusBadge('mb-mech', 'str', e.str > 0 ? `+${e.str}` : String(e.str), '力量', '💪', strengthDescription(e.str)));
-      if (e.behavior === 'boss') ebFrag.appendChild(createStatusBadge('mb-crack', 'crack', `${e.crack}%`, '金鑰破解進度', '🔓', `進度達 <span class="hl-b">100%</span> 時將發動金鑰洩漏重擊！`));
       eb.appendChild(ebFrag);
     }
   });
@@ -15081,7 +15085,7 @@ int main() {
         << "<meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n"
         << "<meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\">\n"
         << "<meta name=\"theme-color\" content=\"#0a0d14\">\n"
-        << "<title>Crypto Spire · 密碼學尖塔 v1.2.0</title>\n"
+        << "<title>Crypto Spire · 密碼學尖塔 v1.2.1</title>\n"
         << "<style>\n";
     writeCSS(out);
     out << "</style>\n"
