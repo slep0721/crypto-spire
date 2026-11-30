@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0a0d14">
-<title>Crypto Spire · 密碼學尖塔 v1.2.0 beta</title>
+<title>Crypto Spire · 密碼學尖塔 v1.2.0</title>
 <style>
 
 :root {
@@ -2532,9 +2532,152 @@ html.is-native-apk #fs-mobile-banner { display: none !important; }
 .wang-portrait img { display:block; width:100%; margin-bottom:0.4em; }
 
 .combat-pet { font-size:0.8em; margin:0.2em 0; color:#e4d2ff; }
-.lee-morph-flash { animation:leeMorph 0.65s ease-out; }
-@keyframes leeMorph { 0% { opacity:0.15; } 28% { opacity:1; filter:brightness(3); } 100% { filter:brightness(1); } }
-@media (prefers-reduced-motion:reduce) { .lee-morph-flash { animation:none; } }
+.stone-btn.stone-sealed { filter: saturate(.45); opacity: .72; cursor: not-allowed; }
+.home-menu-btn:disabled { opacity: .65; cursor: not-allowed; }
+.enemy-unit.lee-awakened > svg {
+  filter: drop-shadow(0 0 8px #ff524da0) drop-shadow(0 0 18px #a71963bf);
+  animation: leeAuraBreath 2.6s ease-in-out infinite;
+}
+@keyframes leeAuraBreath {
+  50% { filter: drop-shadow(0 0 12px #ff8259dd) drop-shadow(0 0 26px #c6246988); }
+}
+
+.lee-cinematic {
+  position: fixed; inset: 0; overflow: hidden; z-index: 155; pointer-events: none;
+  isolation: isolate;
+}
+.lee-transformation {
+  background: radial-gradient(ellipse at 50% 52%, #552041 0%, #180c24 37%, #07040df5 73%);
+  animation: leeCinemaEnvelope var(--lee-duration) linear both;
+}
+.lee-transform-stage {
+  position: absolute; inset: 4vh 0 10vh;
+  display: grid; place-items: center;
+}
+.lee-transform-stage img {
+  grid-area: 1/1; max-width: 78vw; object-fit: contain; object-position: center bottom;
+}
+.lee-transform-old {
+  height: min(61vh, 450px);
+  animation: leeOldForm var(--lee-duration) both;
+}
+.lee-transform-new {
+  height: min(81vh, 710px);
+  animation: leeNewForm var(--lee-duration) both;
+}
+.lee-transform-sigil, .lee-transform-wave, .lee-transform-surge, .lee-transform-embers {
+  position: absolute; top: 48%; left: 50%; translate: -50% -50%; aspect-ratio: 1;
+}
+.lee-transform-sigil {
+  width: min(62vw, 70vh); border: 1px solid #f273a5a8; border-radius: 50%;
+  box-shadow: 0 0 36px #f8126277, inset 0 0 45px #f8167155;
+  background: radial-gradient(circle, transparent 51%, #ffaf8933 52%, transparent 54%),
+    repeating-conic-gradient(from 4deg, #f2bd9755 0deg 1deg, transparent 1deg 30deg);
+  mask-image: radial-gradient(circle, transparent 33%, #000 53%, #000 70%, transparent 73%);
+  animation: leeSigilRise var(--lee-duration) ease-in-out both;
+}
+.lee-transform-surge {
+  width: min(90vw, 108vh); border-radius: 50%;
+  background: conic-gradient(from 20deg, transparent, #6e286755, transparent, #ff7c6666, transparent, #ab2b6777, transparent);
+  mask-image: radial-gradient(circle, transparent 14%, #000 42%, transparent 72%);
+  animation: leePressure var(--lee-duration) ease-out both;
+}
+.lee-transform-embers {
+  width: min(70vw, 86vh);
+  background: radial-gradient(circle at 30% 20%, #f6be8d 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 36%, #f4aabb 0 1px, transparent 3px),
+    radial-gradient(circle at 13% 69%, #e977a8 0 1px, transparent 3px),
+    radial-gradient(circle at 85% 77%, #f6be8d 0 2px, transparent 3px),
+    radial-gradient(circle at 57% 8%, #f6be8d 0 1px, transparent 3px),
+    radial-gradient(circle at 45% 86%, #ff8a97 0 2px, transparent 3px);
+  animation: leeEmbersLift var(--lee-duration) ease-out both;
+}
+.lee-transform-wave {
+  width: min(75vw, 85vh); border: 2px solid #ffaab6;
+  border-radius: 50%; box-shadow: 0 0 28px #ec587c, inset 0 0 25px #ff627573;
+  animation: leeTransformWave var(--lee-duration) ease-out both;
+}
+.lee-transform-copy {
+  position: absolute; inset: auto 4vw 7vh; text-align: center;
+  color: #fff1dc; font-family: var(--sts-serif); text-shadow: 0 2px 5px #20091c, 0 0 18px #d72275;
+  animation: leeCallout var(--lee-duration) both;
+}
+.lee-transform-copy span { display: block; font-size: clamp(.7rem, 2vmin, 1.05rem); letter-spacing: .19em; }
+.lee-transform-copy strong { display: block; font-size: clamp(1.65rem, 6.7vmin, 4.6rem); }
+
+@keyframes leeCinemaEnvelope { 0%, 100% { opacity: 0; } 8%, 91% { opacity: 1; } }
+@keyframes leeOldForm {
+  0% { opacity: 0; transform: scale(.9); }
+  14% { opacity: 1; transform: scale(1); }
+  45% { opacity: 1; transform: scale(1.07); filter: drop-shadow(0 0 24px #bd225b); }
+  52%, 100% { opacity: 0; transform: scale(1.11); }
+}
+@keyframes leeNewForm {
+  0%, 43% { opacity: 0; transform: scale(.93); }
+  53% { opacity: 1; transform: scale(1.04); filter: drop-shadow(0 0 25px #ff667d) saturate(1.25); }
+  100% { opacity: 1; transform: scale(1.09); filter: drop-shadow(0 0 13px #ed3562); }
+}
+@keyframes leeSigilRise {
+  0% { opacity: 0; transform: scale(.65) rotate(-25deg); }
+  43% { opacity: .95; transform: scale(1) rotate(25deg); }
+  100% { opacity: .24; transform: scale(1.33) rotate(70deg); }
+}
+@keyframes leePressure {
+  0%, 24% { opacity: 0; transform: scale(.65); }
+  54% { opacity: .91; transform: scale(1.1); }
+  100% { opacity: .45; transform: scale(1.5) rotate(55deg); }
+}
+@keyframes leeEmbersLift { from { opacity: .25; transform: translateY(12%) scale(.75); } to { opacity: .85; transform: translateY(-16%) scale(1.35); } }
+@keyframes leeTransformWave {
+  0%, 44% { opacity: 0; transform: scale(.3); }
+  50% { opacity: .8; transform: scale(.46); }
+  83%, 100% { opacity: 0; transform: scale(1.75); }
+}
+@keyframes leeCallout { 0%, 47% { opacity: 0; transform: translateY(10px); } 62%, 100% { opacity: 1; transform: none; } }
+
+.lee-attack { animation: leeCinemaEnvelope var(--lee-duration) linear both; }
+.lee-attack-veil { position: absolute; inset: 0; background: linear-gradient(115deg,#18092370,transparent 55%,#48102678); }
+.lee-heavy .lee-attack-veil { background: radial-gradient(ellipse at var(--strike-x) var(--strike-y),#71134415,#15061be0); }
+.lee-attack-name {
+  position: absolute; inset: 12vh 0 auto; color: #ffe1cf; font: 900 clamp(1.1rem, 4.6vmin, 3rem) var(--sts-serif);
+  text-align: center; text-shadow: 0 0 14px #d92762, 0 2px 5px #1c0416; letter-spacing: .2em;
+}
+.lee-impact { position: absolute; left: var(--strike-x); top: var(--strike-y); }
+.lee-impact i { position: absolute; display: block; }
+.lee-attack-slash {
+  left: 0; top: 0; width: clamp(120px, 29vmin, 340px); height: clamp(12px, 3vmin, 28px);
+  translate: -50% -50%; rotate: var(--angle); transform-origin: 85% 50%;
+  clip-path: polygon(0 56%, 64% 7%, 100% 0, 76% 70%, 28% 100%);
+  background: linear-gradient(90deg, #ac174e00, #e12680df 24%, #ffc1c6 64%, #fff4e0 94%);
+  animation: leeSlashStroke .4s var(--delay) ease-out both;
+}
+@keyframes leeSlashStroke { 0% { opacity: 0; transform: translateX(28%) scaleX(.3); } 22% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateX(-21%) scaleX(1.18); } }
+.lee-judgment-charge, .lee-judgment-wave {
+  width: clamp(90px, 24vmin, 235px); aspect-ratio: 1; translate: -50% -50%;
+  border: 2px solid #f596bf; border-radius: 50%; box-shadow: 0 0 28px #ed477cac;
+}
+.lee-judgment-charge { animation: leeJudgmentCharge var(--judgment-impact) ease-in both; background: radial-gradient(circle, #ff967142 14%, transparent 65%); }
+.lee-judgment-wave { animation: leeJudgmentWave .67s var(--judgment-impact) ease-out both; }
+.lee-judgment-beam {
+  bottom: -12vh; width: clamp(38px, 14vmin, 160px); height: 85vh; translate: -50% 0;
+  background: linear-gradient(90deg, #d4125e00, #eb3768 22%, #ffcaab 43%, #ffeedd 50%, #ff779c 70%, #d4125e00);
+  clip-path: polygon(30% 0, 82% 0, 75% 69%, 100% 100%, 0 100%, 23% 68%);
+  animation: leeJudgmentBeam .76s var(--judgment-impact) ease-out both;
+}
+@keyframes leeJudgmentCharge { from { opacity: 0; transform: scale(1.3); } to { opacity: .9; transform: scale(.45); } }
+@keyframes leeJudgmentWave { 0% { opacity: .86; transform: scale(.46); } 100% { opacity: 0; transform: scale(1.95); } }
+@keyframes leeJudgmentBeam { 0% { opacity: 0; transform: scaleX(.3); } 18% { opacity: .88; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(.15); } }
+@media (prefers-reduced-motion: reduce) {
+  .enemy-unit.lee-awakened > svg { animation: none; }
+  .lee-transform-sigil, .lee-transform-surge, .lee-transform-embers, .lee-transform-wave { display: none; }
+  .lee-transform-old { animation-name: leeOldDissolve; }
+  .lee-transform-new { animation-name: leeNewDissolve; }
+  .lee-transform-copy { animation-name: leeNewDissolve; }
+  .lee-attack-slash, .lee-judgment-charge, .lee-judgment-wave, .lee-judgment-beam { animation-name: leeQuietImpact; }
+}
+@keyframes leeOldDissolve { 0%, 43% { opacity: 1; } 54%, 100% { opacity: 0; } }
+@keyframes leeNewDissolve { 0%, 43% { opacity: 0; } 56%, 100% { opacity: 1; } }
+@keyframes leeQuietImpact { 0%, 100% { opacity: 0; } 30% { opacity: .48; } }
 
 .tb-potions.expanded-belt { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:2px; }
 .expanded-belt .pot-slot { width:clamp(14px, 2.4vw, 24px); height:clamp(14px, 2.4vh, 24px); }
@@ -2636,7 +2779,7 @@ html.is-native-apk #fs-mobile-banner { display: none !important; }
     <button class="home-menu-btn" onclick="openHomeStats()">🏆 遊玩紀錄</button>
     <button class="home-menu-btn" onclick="openSettingsModal()">⚙️ 遊戲設定</button>
   </nav>
-  <div class="home-version">CRYPTO SPIRE · v1.2.0 beta</div>
+  <div class="home-version">CRYPTO SPIRE · v1.2.0</div>
 </section>
 
 <dialog id="beta-info-dialog" class="beta-info-dialog">
@@ -2737,7 +2880,6 @@ html.is-native-apk #fs-mobile-banner { display: none !important; }
     <div class="tutorial-role-buttons" hidden>
       <button class="action-btn" onclick="openTutorial('DES')">練習 DES</button>
       <button class="action-btn" onclick="openTutorial('3DES')">練習 3DES</button>
-      <button class="action-btn" onclick="openTutorial('AES')">練習 AES</button>
     </div>
     <button class="action-btn" onclick="exitToTitle(false)">返回首頁</button>
   </div>
@@ -5296,9 +5438,12 @@ function getEventCGSVG(evId) {
 
 // ==================== 全域狀態與 SL 存檔鍵 ====================
 const SAVE_KEY = 'crypto_spire_sl_save_v2';
+const SEALED_AES_SAVE_KEY = 'crypto_spire_sl_save_sealed_aes';
 const ASC_KEY = 'crypto_spire_ascension_v1';
 const DREAD_KEY = 'crypto_spire_dread_v1';
 const MAX_ASCENSION_LEVEL = 5;
+const SEALED_HERO = 'AES';
+const SEALED_HERO_MESSAGE = 'AES 矩陣師目前處於封印，開放時間待定。';
 const HAND_LIMIT = 10;
 const ACT_NAMES = { 1: '密文迴廊', 2: '終焉' };
 const UNKNOWN_ROOM_WEIGHTS = { enemy: 10, treasure: 2, shop: 3 };
@@ -5559,6 +5704,7 @@ function showScreen(id) {
     intro.classList.remove('show');
     intro.setAttribute('aria-hidden', 'true');
   }
+  if (id !== 'scr-combat') document.querySelectorAll('.lee-cinematic').forEach(effect => effect.remove());
   if (typeof hideInfoPopup === 'function') hideInfoPopup();
   if (typeof hideEventCardHoverPreview === 'function') hideEventCardHoverPreview();
   if (typeof closePotionMenu === 'function') closePotionMenu();
@@ -5625,6 +5771,12 @@ function saveFloorSnapshot(phase, roomData = null) {
   };
   G.floorSnapshot = snap;
   try {
+    const previous = localStorage.getItem(SAVE_KEY);
+    if (previous && G.floor === 0 && phase === 'neow') {
+      let previousHero;
+      try { previousHero = JSON.parse(previous)?.hero?.id; } catch (e) {}
+      if (previousHero === SEALED_HERO) localStorage.setItem(SEALED_AES_SAVE_KEY, previous);
+    }
     localStorage.setItem(SAVE_KEY, JSON.stringify(snap));
     flashSavedNotice();
   } catch (e) {}
@@ -5643,6 +5795,12 @@ function refreshContinueButton() {
     if (!raw) { btn.style.display = 'none'; return; }
     const snap = JSON.parse(raw);
     if (!snap || !snap.hero) { btn.style.display = 'none'; return; }
+    btn.disabled = snap.hero.id === SEALED_HERO;
+    if (btn.disabled) {
+      meta.textContent = '🔒 AES 矩陣師存檔 · 角色封印中';
+      btn.style.display = 'flex';
+      return;
+    }
     const flTxt = (snap.act === 2)
       ? `終焉 第 ${snap.floor}/${shouldExtendTrialMap(snap) ? 4 : snap.map.totalFloors} 層`
       : `第 ${snap.floor}/${snap.hero.mapFloors} 層`;
@@ -5659,6 +5817,10 @@ function loadSavedGame() {
     const raw = localStorage.getItem(SAVE_KEY);
     if (!raw) return;
     const snap = JSON.parse(raw);
+    if (snap?.hero?.id === SEALED_HERO) {
+      showFsToast(SEALED_HERO_MESSAGE);
+      return;
+    }
     actionToken++;
     isBusy = false;
     cancelCardDrag();
@@ -6257,7 +6419,7 @@ const COMBAT_TUTORIAL_TOUR = [
 
 async function openTutorial(heroId = 'DES') {
   const kit = COMBAT_TUTORIAL_ROLES[heroId];
-  if (!kit || (G && !G.tutorial)) return;
+  if (!kit || heroId === SEALED_HERO || (G && !G.tutorial)) return;
   const hero = { ...GAME_DATA.heroes[heroId] };
   const map = buildGraphMap(hero.mapFloors, 0, createSeededRng(120));
   const firstNode = Object.values(map.nodes).find(node => node.floor === 1);
@@ -7671,7 +7833,10 @@ function initSelectScreen() {
     const btn = document.createElement('button');
     btn.className = 'stone-btn';
     btn.id = 'stone-' + hid;
-    btn.innerHTML = `${getStoneEmblemSVG(hid)}<span class="stone-label">${hid}</span>`;
+    const sealed = hid === SEALED_HERO;
+    btn.classList.toggle('stone-sealed', sealed);
+    if (sealed) btn.setAttribute('aria-disabled', 'true');
+    btn.innerHTML = `${getStoneEmblemSVG(hid)}<span class="stone-label">${sealed ? '🔒 AES · 封印中' : hid}</span>`;
     btn.onclick = () => selectHeroPreview(hid);
     row.appendChild(btn);
   });
@@ -7718,6 +7883,11 @@ function stepAscensionLevel(delta) {
 }
 
 function selectHeroPreview(hid) {
+  if (hid === SEALED_HERO) {
+    clearHeroPreview();
+    showFsToast(SEALED_HERO_MESSAGE);
+    return;
+  }
   previewHeroId = hid;
   const h = GAME_DATA.heroes[hid];
   const r = GAME_DATA.relics[h.relicId];
@@ -7755,7 +7925,7 @@ function selectHeroPreview(hid) {
 
 // ==================== 2. 啟程 & 初始祝福 ====================
 function embarkGame() {
-  if (!previewHeroId) return;
+  if (!previewHeroId || previewHeroId === SEALED_HERO) return;
   actionToken++;
   isBusy = false;
   const baseHero = Object.assign({}, GAME_DATA.heroes[previewHeroId]);
@@ -9152,6 +9322,10 @@ async function startCombatFromSnapshot(roomData) {
   if (roomData.kind === 'boss' || roomData.kind === 'final_boss') {
     getOrCreateBgmAudio(getBossBgmTrackKey(G.combat));
   }
+  if (roomData.kind === 'final_boss') {
+    const portrait = new Image();
+    portrait.src = 'assets/boss_lee_awakened.png';
+  }
   document.getElementById('hero-sprite').innerHTML = getHeroSpriteSVG(G.hero.id);
   const fanInit = document.getElementById('hand-fan');
   if (fanInit) fanInit.innerHTML = '';
@@ -9428,9 +9602,69 @@ function exhaustCard(card, showVfx = true, startX = 0, startY = 0, delayMs = 0) 
 }
 
 // 敵人 / 效果塞牌展示動畫：先展示塞入的實體卡牌與目的地標籤，再飛入抽牌堆 / 棄牌堆 / 手牌
-async function playLeeSkillCutin(title, sub, tone = 'challenger', token = actionToken) {
+const LEE_CINEMATIC_MS = 3000;
+const LEE_ATTACK_TIMING = {
+  triple: { duration: 1500, impacts: [360, 690, 1030] },
+  heavy: { duration: 1800, impacts: [980] }
+};
+
+async function playLeeTransformation(title, token) {
+  const effect = document.createElement('div');
+  effect.className = 'lee-cinematic lee-transformation';
+  effect.setAttribute('aria-hidden', 'true');
+  effect.style.setProperty('--lee-duration', LEE_CINEMATIC_MS + 'ms');
+  effect.innerHTML = `
+    <div class="lee-transform-sigil"></div>
+    <div class="lee-transform-surge"></div>
+    <div class="lee-transform-embers"></div>
+    <div class="lee-transform-stage">
+      <img class="lee-transform-old" src="assets/boss_lee.png" alt="">
+      <img class="lee-transform-new" src="assets/boss_lee_awakened.png" alt="">
+    </div>
+    <div class="lee-transform-wave"></div>
+    <div class="lee-transform-copy">
+      <span>終焉 · CodeName:Lee</span>
+      <strong>${title}</strong>
+    </div>`;
+  document.body.appendChild(effect);
+  await sleep(LEE_CINEMATIC_MS);
+  effect.remove();
+  return token === actionToken;
+}
+
+function beginLeeAttackAnimation(isHeavy, target) {
+  const move = isHeavy ? 'heavy' : 'triple';
+  const { duration, impacts } = LEE_ATTACK_TIMING[move];
+  const effect = document.createElement('div');
+  effect.className = 'lee-cinematic lee-attack lee-' + move;
+  effect.setAttribute('aria-hidden', 'true');
+  effect.style.setProperty('--lee-duration', duration + 'ms');
+  const anchor = target.getBoundingClientRect();
+  effect.style.setProperty('--strike-x', (anchor.left + anchor.width * 0.5) + 'px');
+  effect.style.setProperty('--strike-y', (anchor.top + anchor.height * 0.46) + 'px');
+  effect.innerHTML = `
+    <div class="lee-attack-veil"></div>
+    <div class="lee-attack-name">${isHeavy ? '終焉審判' : '終焉三連斬'}</div>
+    <div class="lee-impact">${isHeavy
+      ? '<i class="lee-judgment-charge"></i><i class="lee-judgment-beam"></i><i class="lee-judgment-wave"></i>'
+      : impacts.map((impact, index) => `<i class="lee-attack-slash" style="--delay:${impact - 80}ms;--angle:${[-34, 30, -5][index]}deg"></i>`).join('')}
+    </div>`;
+  if (isHeavy) effect.style.setProperty('--judgment-impact', (impacts[0] - 70) + 'ms');
+  const started = performance.now();
+  document.body.appendChild(effect);
+  const waitUntil = ms => sleep(Math.max(0, started + ms - performance.now()));
+  return {
+    waitForImpact: index => waitUntil(impacts[index]),
+    finish: async () => {
+      await waitUntil(duration);
+      effect.remove();
+    }
+  };
+}
+
+async function playLeeSkillCutin(title, sub, token = actionToken) {
   const wrap = document.createElement('div');
-  wrap.className = 'lee-skill-cutin' + (tone === 'awaken' ? ' tone-awaken' : '');
+  wrap.className = 'lee-skill-cutin tone-awaken';
   wrap.innerHTML = `
     <div class="lee-cutin-ring"></div>
     <div class="lee-cutin-band">
@@ -9439,7 +9673,7 @@ async function playLeeSkillCutin(title, sub, tone = 'challenger', token = action
         <div class="lee-cutin-title">「${title}」</div>
         <div class="lee-cutin-sub">${sub}</div>
       </div>
-      <img class="lee-cutin-portrait" src="assets/boss_lee.png" alt="CodeName:Lee">
+      <img class="lee-cutin-portrait" src="assets/boss_lee_awakened.png" alt="CodeName:Lee">
     </div>`;
   document.body.appendChild(wrap);
   const waitMs = fastModeEnabled ? 760 : 1320;
@@ -11063,11 +11297,17 @@ async function endPlayerTurn() {
     const hEl = document.getElementById('hero-unit');
 
     if (it.cat === 'attack') {
-      for (const raw of getEnemyAttackHits(e, C)) {
+      const leeAttack = e.id === 'en_final_boss' ? beginLeeAttackAnimation(it.nuke, hEl) : null;
+      const hits = getEnemyAttackHits(e, C);
+      for (let hitIndex = 0; hitIndex < hits.length; hitIndex++) {
         if (e.hp <= 0) break;
         if (token !== actionToken) return;
-        if (eEl) { eEl.classList.remove('lunge-left'); void eEl.offsetWidth; eEl.classList.add('lunge-left'); }
-        await animSleep(110);
+        if (leeAttack) await leeAttack.waitForImpact(hitIndex);
+        else {
+          if (eEl) { eEl.classList.remove('lunge-left'); void eEl.offsetWidth; eEl.classList.add('lunge-left'); }
+          await animSleep(110);
+        }
+        const raw = hits[hitIndex];
         if (token !== actionToken) return;
 
         let rem = raw;
@@ -11100,15 +11340,26 @@ async function endPlayerTurn() {
           hitEnemy(e, 3, true);
         }
         renderCombat();
-        if (G.hp <= 0) { isBusy = false; showEnding(false); return; }
+        if (G.hp <= 0) {
+          if (leeAttack) await leeAttack.finish();
+          if (token !== actionToken) return;
+          isBusy = false;
+          showEnding(false);
+          return;
+        }
         if (C.enemies.every(x => x.hp <= 0)) {
-          await animSleep(190);
+          if (leeAttack) await leeAttack.finish();
+          else await animSleep(190);
           if (token !== actionToken) return;
           isBusy = false;
           winCombat();
           return;
         }
-        await animSleep(165);
+        if (!leeAttack) await animSleep(165);
+      }
+      if (leeAttack) {
+        await leeAttack.finish();
+        if (token !== actionToken) return;
       }
       if (it.buffStr && e.hp > 0) {
         e.str += it.buffStr;
@@ -11129,7 +11380,7 @@ async function endPlayerTurn() {
     } else if (it.cat === 'buff') {
       if (it.skillName === '終焉覺醒') {
         const subTxt = `+${it.buffStr} 力量 · +${it.blk} 格擋`;
-        const ok = await playLeeSkillCutin(it.skillName, subTxt, 'awaken', token);
+        const ok = await playLeeSkillCutin(it.skillName, subTxt, token);
         if (!ok) return;
         if (it.cleanse) e.weak = e.vuln = e.poison = 0;
         if (it.artifact) e.artifact += it.artifact;
@@ -11163,13 +11414,13 @@ async function endPlayerTurn() {
         : (it.status ? [it.status] : []);
       const statusCardName = statusList.map(id => GAME_DATA.cards[id]?.name || '').filter(Boolean).join('、');
       if (it.specialLeeChallenger) {
-        const ok = await playLeeSkillCutin(skillName, '全狀態封包注入棄牌堆 · 虛弱 99 · 易傷 99', 'challenger', token);
+        const ok = await playLeeTransformation(skillName, token);
         if (!ok) return;
         e.art = 'boss_final_awakened';
         const portrait = eEl?.querySelector('svg image');
         if (portrait) {
           portrait.setAttribute('href', 'assets/boss_lee_awakened.png');
-          portrait.closest('svg').classList.add('lee-morph-flash');
+          eEl.classList.add('lee-awakened');
         }
       }
       if (eEl) pulseAura(eEl, 'aura-pulse-purple');
@@ -11718,6 +11969,7 @@ function renderCombat() {
     }
     u.classList.remove('enemy-dead');
     u.removeAttribute('aria-hidden');
+    u.classList.toggle('lee-awakened', e.art === 'boss_final_awakened');
     u.classList.toggle('is-intangible', e.intangible > 0);
     u.classList.toggle('potion-targetable', pendingPotionSlot !== null);
     if (hpWrapEl) hpWrapEl.style.visibility = '';
