@@ -26,7 +26,7 @@ namespace CryptoSpire
 
         public GameWindow()
         {
-            Text = "Crypto Spire · 密碼學尖塔 v1.2.3";
+            Text = "Crypto Spire · 密碼學尖塔 v1.3.0";
             BackColor = Color.FromArgb(16, 12, 20);
             ClientSize = new Size(1200, 720);
             MinimumSize = new Size(640, 400);
@@ -50,6 +50,7 @@ namespace CryptoSpire
                 view.CoreWebView2.SetVirtualHostNameToFolderMapping(
                     "cryptospire.local", gameDirectory, CoreWebView2HostResourceAccessKind.DenyCors);
                 view.CoreWebView2.ContainsFullScreenElementChanged += UpdateFullscreen;
+                view.CoreWebView2.WindowCloseRequested += (s, e) => Close();
                 view.Source = new Uri("https://cryptospire.local/index.html");
             }
             catch (Exception error)

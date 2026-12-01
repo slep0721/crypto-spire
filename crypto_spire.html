@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0a0d14">
-<title>Crypto Spire · 密碼學尖塔 v1.3.0 beta</title>
+<title>Crypto Spire · 密碼學尖塔 v1.3.0</title>
 <style>
 
 :root {
@@ -2567,6 +2567,22 @@ html.android-low-power :is(.map-node.reachable, #chest-stage-btn) {
 .map-boss-icons svg { width:72px; height:72px; }
 .double-boss-node .map-boss-icons svg { width:46px; height:46px; }
 .home-splash { color:#fde047; font-weight:900; font-size:clamp(0.8rem, 2.2vw, 1.2rem); text-shadow:2px 2px #332309; transform:rotate(-7deg); margin-top:0.55rem; }
+.home-splash.is-corrupted {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: clamp(0.72rem, 1.85vw, 1.06rem);
+  letter-spacing: 0.06em;
+  color: #ff4d7d;
+  text-shadow: 2px 0 0 rgba(0, 240, 255, 0.72), -2px 0 0 rgba(255, 42, 109, 0.78), 0 0 12px rgba(255, 42, 109, 0.55);
+  transform: rotate(-4deg);
+  white-space: nowrap;
+  animation: homeSplashGlitch 2.8s steps(1) infinite;
+}
+@keyframes homeSplashGlitch {
+  0%, 84%, 100% { transform: rotate(-4deg) translate(0, 0); opacity: 0.96; }
+  86% { transform: rotate(-4deg) translate(-2px, 1px) skewX(-5deg); opacity: 0.82; }
+  89% { transform: rotate(-4deg) translate(2px, -1px) skewX(4deg); opacity: 1; }
+  92% { transform: rotate(-4deg) translate(-1px, 0); opacity: 0.9; }
+}
 .beta-info-dialog { width:min(560px, 92vw); max-height:85dvh; overflow:auto; touch-action:pan-y; padding:1rem 1.4rem; background:#201a1c; color:#ffedcf; border:1px solid #b08754; border-radius:14px; }
 .beta-info-dialog::backdrop { background:#000a; }
 .beta-info-dialog p, .beta-info-dialog li { margin:0.65em 0; line-height:1.5; }
@@ -2826,22 +2842,53 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art { animation: n
   100% { transform: translate(2px, -1px); opacity: 0.96; }
 }
 
-/* 終幕開場：終焉 CodeName:Lee 覺醒姿態告別＋光幕粒子消逝 */
+/* 終幕開場：終焉 CodeName:Lee 覺醒姿態告別＋光幕粒子消逝（全解析度自適應對稱舞台） */
+.tower-scene.lee-farewell-mode h2 {
+  top: max(12px, calc(var(--safe-t) + 10px));
+  font-size: clamp(1rem, 4.2vmin, 2rem);
+}
+.tower-scene.lee-farewell-mode #tower-hero {
+  position: absolute;
+  left: 24%;
+  right: auto;
+  bottom: clamp(86px, 24dvh, 26%);
+  width: clamp(64px, min(20vw, 24dvh), 166px);
+  transform: translateX(-50%);
+  transform-origin: 50% 85%;
+}
 .tower-scene.lee-farewell-mode #tower-lee {
-  display: grid; place-items: center; position: relative;
+  position: absolute;
+  left: 74%;
+  right: auto;
+  bottom: clamp(82px, 22dvh, 25%);
+  width: auto;
+  max-width: 44vw;
+  display: grid;
+  place-items: center;
+  transform: translateX(-50%);
+  transform-origin: 50% 60%;
 }
 .lee-farewell-wrap {
-  position: relative; height: min(52vh, 360px); width: min(36vw, 270px);
-  display: grid; place-items: center;
+  position: relative;
+  height: clamp(132px, min(46dvh, 42vw), 330px);
+  width: clamp(100px, min(35dvh, 36vw), 255px);
+  display: grid;
+  place-items: center;
 }
 .lee-farewell-halo {
-  position: absolute; width: 92%; aspect-ratio: 1; border-radius: 50%;
+  position: absolute;
+  width: min(92%, 100%);
+  max-height: 92%;
+  aspect-ratio: 1;
+  border-radius: 50%;
   border: 1.5px solid rgba(246, 190, 141, 0.42);
   box-shadow: 0 0 38px rgba(236, 72, 153, 0.42), inset 0 0 34px rgba(251, 191, 36, 0.22);
   transition: transform 2.8s ease, opacity 2.8s ease;
 }
 .lee-farewell-img {
-  position: relative; z-index: 2; height: 100%; width: auto; max-width: 100%; object-fit: contain;
+  position: relative; z-index: 2;
+  height: 100%; width: auto; max-width: 100%; max-height: 100%;
+  object-fit: contain; display: block;
   filter: drop-shadow(0 0 14px rgba(244, 114, 182, 0.65));
   -webkit-mask-image: linear-gradient(to top, transparent var(--lee-dissolve, -20%), #000 calc(var(--lee-dissolve, -20%) + 18%));
   mask-image: linear-gradient(to top, transparent var(--lee-dissolve, -20%), #000 calc(var(--lee-dissolve, -20%) + 18%));
@@ -2855,16 +2902,45 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art { animation: n
   position: absolute; inset: 0; width: 100%; height: 100%; z-index: 12; pointer-events: none;
 }
 .lee-farewell-relic-pop {
-  position: absolute; top: max(56px, calc(var(--safe-t) + 46px)); left: 50%; transform: translateX(-50%);
-  z-index: 16; padding: 7px 18px; border-radius: 999px;
+  position: absolute; top: clamp(54px, 9.5dvh, 76px); left: 50%; transform: translateX(-50%);
+  z-index: 16; padding: clamp(5px, 1.2vmin, 8px) clamp(12px, 2.6vw, 18px); border-radius: 999px;
+  max-width: min(92vw, 520px);
   background: linear-gradient(90deg, rgba(44, 16, 44, 0.94), rgba(88, 22, 68, 0.94));
   border: 1.5px solid rgba(251, 191, 36, 0.8); color: #fef3c7;
-  font-weight: 800; font-size: clamp(0.8rem, 2.2vmin, 0.98rem);
+  font-weight: 800; font-size: clamp(0.76rem, 2.2vmin, 0.98rem);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7), 0 0 18px rgba(244, 114, 182, 0.45);
   display: inline-flex; align-items: center; gap: 8px; opacity: 0; transition: opacity 0.45s ease;
   white-space: nowrap;
 }
 .lee-farewell-relic-pop.show { opacity: 1; }
+@media (max-height: 540px) {
+  .tower-scene.lee-farewell-mode h2 {
+    top: max(6px, var(--safe-t));
+    font-size: clamp(0.88rem, 3.6vmin, 1.32rem);
+  }
+  .tower-scene.lee-farewell-mode .lee-farewell-relic-pop {
+    top: max(30px, calc(var(--safe-t) + 28px));
+    padding: 3px 11px;
+    font-size: clamp(0.68rem, 2.4vmin, 0.84rem);
+  }
+  .tower-scene.lee-farewell-mode .tower-dialog {
+    padding: 6px 12px;
+    bottom: max(6px, calc(2dvh + var(--safe-b)));
+  }
+  .tower-scene.lee-farewell-mode .tower-dialog .td-speaker { font-size: 0.7rem; margin-bottom: 2px; }
+  .tower-scene.lee-farewell-mode .tower-dialog .td-text { font-size: clamp(0.82rem, 3.2vmin, 1.02rem); line-height: 1.35; }
+  .tower-scene.lee-farewell-mode #tower-hero {
+    bottom: max(66px, calc(23dvh + var(--safe-b)));
+    width: clamp(44px, min(16vw, 24dvh, calc((100dvh - 122px) * 0.72)), 104px);
+  }
+  .tower-scene.lee-farewell-mode #tower-lee {
+    bottom: max(64px, calc(22dvh + var(--safe-b)));
+  }
+  .tower-scene.lee-farewell-mode .lee-farewell-wrap {
+    height: clamp(56px, min(44dvh, calc(100dvh - 122px), 42vw), 196px);
+    width: clamp(44px, min(34dvh, calc((100dvh - 122px) * 0.78), 34vw), 152px);
+  }
+}
 
 /* 原初之王:王條悟 戰鬥場內型態 2 氣場與周圍動態雜訊 */
 .enemy-unit.is-primordial-wang .wang-primordial-art {
@@ -3036,6 +3112,14 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art { animation: n
 .wang-crash-code { color: #ff2a6d; font-size: clamp(1.1rem, 3.8vmin, 1.85rem); font-weight: 900; letter-spacing: 0.06em; text-shadow: 2px 0 0 #00f0ff; }
 .wang-crash-dump { color: #94a3b8; font-size: clamp(0.74rem, 2vmin, 0.92rem); line-height: 1.6; white-space: pre-wrap; max-width: 760px; }
 .wang-crash-whisper { margin-top: 14px; color: #ffe4ec; font-family: var(--sts-serif); font-size: clamp(0.95rem, 2.8vmin, 1.2rem); opacity: 0.9; }
+.wang-crash-screen.exiting {
+  animation: wangCrashBlackout 0.24s steps(2) forwards;
+}
+@keyframes wangCrashBlackout {
+  0% { filter: contrast(2.4) brightness(1.4); transform: translateX(-6px); }
+  50% { filter: invert(1) contrast(3); transform: translateX(8px); }
+  100% { opacity: 0; background: #000; transform: none; }
+}
 </style>
 </head>
 <body>
@@ -3098,7 +3182,7 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art { animation: n
   <div class="home-title-box">
     <div class="home-logo">CRYPTO<br>SPIRE</div>
     <div class="home-subtitle">密碼學尖塔</div>
-    <div class="home-splash">塔頂有著神秘的主人...</div>
+    <div class="home-splash" id="home-splash">塔頂有著神秘的主人...</div>
   </div>
   <nav class="home-menu">
     <button class="home-menu-btn continue-item" id="home-btn-continue" style="display:none;" onclick="loadSavedGame()">
@@ -3111,7 +3195,7 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art { animation: n
     <button class="home-menu-btn" onclick="openHomeStats()">🏆 遊玩紀錄</button>
     <button class="home-menu-btn" onclick="openSettingsModal()">⚙️ 遊戲設定</button>
   </nav>
-  <div class="home-version">CRYPTO SPIRE · v1.3.0 beta</div>
+  <div class="home-version">CRYPTO SPIRE · v1.3.0</div>
 </section>
 
 <dialog id="beta-info-dialog" class="beta-info-dialog">
@@ -6186,6 +6270,7 @@ function showScreen(id) {
   }
   if (typeof updateFullscreenUI === 'function') updateFullscreenUI();
   if (typeof syncBgmForScreen === 'function') syncBgmForScreen(id);
+  if (id === 'scr-home' && typeof refreshHomeSplash === 'function') refreshHomeSplash();
   if (id === 'scr-shop' && typeof fitShopCarpet === 'function') requestAnimationFrame(fitShopCarpet);
 }
 
@@ -6821,6 +6906,43 @@ function unlockEndingForHero(hid) {
   return true;
 }
 
+function hasClearedDreadMode() {
+  const ending = getEndingData();
+  if (Object.values(ending).some(Boolean)) return true;
+  try {
+    const raw = localStorage.getItem(STATS_KEY);
+    if (raw) {
+      const st = JSON.parse(raw);
+      if (Array.isArray(st.runs) && st.runs.some(r => r && r.victory && r.dread)) return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
+function generateRandomErrorCode() {
+  const hex = (len) => Array.from({ length: len }, () => '0123456789ABCDEF'[Math.floor(Math.random() * 16)]).join('');
+  const prefixes = ['ERR_0x', 'FATAL_0x', 'FAULT_0x', 'SEG_0x', 'SYS_ERR::0x', 'MEM_0x'];
+  const tags = ['NULL_PTR', 'CORRUPT', 'OVERFLOW', 'UNHANDLED', 'STACK_ERR', 'ACCESS_DENIED', 'DESYNC'];
+  const p = prefixes[Math.floor(Math.random() * prefixes.length)];
+  const t = tags[Math.floor(Math.random() * tags.length)];
+  const mode = Math.floor(Math.random() * 3);
+  if (mode === 0) return `${p}${hex(8)}::${t}`;
+  if (mode === 1) return `${p}${hex(4)}-${hex(4)}-${hex(4)} [${t}]`;
+  return `0x${hex(4)}_${hex(4)}_0x${hex(4)} // ${t}`;
+}
+
+function refreshHomeSplash() {
+  const el = document.getElementById('home-splash');
+  if (!el) return;
+  if (hasClearedDreadMode()) {
+    el.textContent = generateRandomErrorCode();
+    el.classList.add('is-corrupted');
+  } else {
+    el.textContent = '塔頂有著神秘的主人...';
+    el.classList.remove('is-corrupted');
+  }
+}
+
 function getActiveDreadDominion() {
   if (!G || !G.dreadMode) return null;
   if (G.act === 3) {
@@ -7092,6 +7214,7 @@ function initHomeScreen() {
     <ellipse cx="640" cy="682" rx="680" ry="82" fill="#0d0b0c" opacity="0.94"/>
   </svg>`;
   refreshContinueButton();
+  refreshHomeSplash();
 }
 
 function goToCharacterSelect() {
@@ -8422,6 +8545,7 @@ function initSelectScreen() {
     row.appendChild(btn);
   });
   refreshContinueButton();
+  refreshHomeSplash();
 }
 
 function clearHeroPreview() {
@@ -9146,31 +9270,52 @@ async function playAct3LeeFarewell() {
   await sleep(reduced ? 900 : 2100);
   if (token !== actionToken) { cleanup(); return; }
 
-  // 覺醒 CodeName:Lee 專屬光幕掃描＋密文粒子消逝動畫
+  // 覺醒 CodeName:Lee 專屬光幕掃描＋密文粒子消逝動畫（動態同步畫布與視窗尺寸，全解析度不偏移）
   if (reduced) {
     leeImg.style.opacity = '0';
     leeHalo.style.opacity = '0';
     await sleep(600);
   } else {
+    try { if (leeImg.decode) await leeImg.decode(); } catch (e) {}
+    if (token !== actionToken) { cleanup(); return; }
     const lctx = fxCanvas.getContext('2d');
-    const sr = scene.getBoundingClientRect();
-    fxCanvas.width = Math.max(1, Math.round(sr.width));
-    fxCanvas.height = Math.max(1, Math.round(sr.height));
-    const lr = leeImg.getBoundingClientRect();
-    const cx = lr.left - sr.left + lr.width / 2;
-    const topY = lr.top - sr.top;
-    const botY = topY + lr.height;
     const HEX = '0123456789ABCDEF';
     const particles = [];
     const durMs = 2800;
     const tStart = performance.now();
+    let lastCssW = 0, lastCssH = 0, lastDpr = 0;
+
+    const syncCanvasMetrics = () => {
+      const sr = scene.getBoundingClientRect();
+      const cssW = Math.max(1, sr.width);
+      const cssH = Math.max(1, sr.height);
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (Math.abs(cssW - lastCssW) > 0.5 || Math.abs(cssH - lastCssH) > 0.5 || dpr !== lastDpr) {
+        if (lastCssW > 0 && lastCssH > 0) {
+          const sx = cssW / lastCssW, sy = cssH / lastCssH;
+          for (const pt of particles) { pt.x *= sx; pt.y *= sy; }
+        }
+        fxCanvas.width = Math.max(1, Math.round(cssW * dpr));
+        fxCanvas.height = Math.max(1, Math.round(cssH * dpr));
+        lastCssW = cssW; lastCssH = cssH; lastDpr = dpr;
+      }
+      lctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { sr, cssW, cssH };
+    };
 
     await new Promise(resolve => {
       function tick(now) {
         if (token !== actionToken) { resolve(); return; }
         const elapsed = now - tStart;
         const p = Math.min(1, elapsed / durMs);
-        lctx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+        const { sr, cssW, cssH } = syncCanvasMetrics();
+        lctx.clearRect(0, 0, cssW, cssH);
+
+        const rawLr = leeImg.getBoundingClientRect();
+        const lr = (rawLr.width > 4 && rawLr.height > 4) ? rawLr : leeEl.getBoundingClientRect();
+        const cx = lr.left - sr.left + lr.width / 2;
+        const topY = lr.top - sr.top;
+        const botY = topY + lr.height;
 
         const maskPct = -18 + p * 124;
         leeImg.style.setProperty('--lee-dissolve', maskPct.toFixed(1) + '%');
@@ -9179,24 +9324,26 @@ async function playAct3LeeFarewell() {
         leeHalo.style.opacity = String(Math.max(0, 1 - p * 1.15));
         leeHalo.style.transform = `scale(${(1 + p * 0.36).toFixed(2)})`;
 
-        if (p < 0.95) {
+        if (p < 0.95 && lr.width > 0 && lr.height > 0) {
           const curY = botY - p * (botY - topY);
           const halfW = lr.width * (p < 0.65 ? 0.44 : 0.26);
+          const scale = Math.max(0.65, Math.min(1.15, lr.height / 240));
           for (let k = 0; k < 6; k++) {
             particles.push({
               x: cx + (Math.random() - 0.5) * halfW * 2,
-              y: curY + (Math.random() - 0.5) * 14,
-              vx: (Math.random() - 0.5) * 1.2,
-              vy: -(0.8 + Math.random() * 2.1),
+              y: curY + (Math.random() - 0.5) * 14 * scale,
+              vx: (Math.random() - 0.5) * 1.2 * scale,
+              vy: -(0.8 + Math.random() * 2.1) * scale,
               life: 1,
               decay: 0.011 + Math.random() * 0.014,
-              sz: 2 + Math.random() * 4.5,
+              sz: (2 + Math.random() * 4.5) * scale,
               glyph: Math.random() < 0.36 ? HEX[Math.floor(Math.random() * 16)] : null,
               col: Math.random() < 0.55 ? '#fde047' : (Math.random() < 0.8 ? '#f472b6' : '#67e8f9')
             });
           }
         }
-        lctx.font = 'bold 11px monospace';
+        const glyphPx = Math.max(9, Math.round(Math.min(12, Math.max(9, lr.height * 0.045))));
+        lctx.font = `bold ${glyphPx}px monospace`;
         for (let i = particles.length - 1; i >= 0; i--) {
           const pt = particles[i];
           pt.x += pt.vx; pt.y += pt.vy; pt.life -= pt.decay;
@@ -9471,8 +9618,8 @@ async function playTowerKnockdown() {
   const dlg = document.getElementById('tower-dialog');
   const dlgTxt = document.getElementById('tower-dialog-text');
   const titleEl = document.getElementById('tower-scene-title');
-  scene.classList.remove('knockdown', 'dissolving');
-  scene.querySelectorAll('.tower-dissolve-mote').forEach(m => m.remove());
+  scene.classList.remove('knockdown', 'dissolving', 'lee-farewell-mode');
+  scene.querySelectorAll('.tower-dissolve-mote, .lee-farewell-canvas, .lee-farewell-relic-pop').forEach(m => m.remove());
   dlg.classList.remove('show');
   dlgTxt.textContent = '';
   if (titleEl) titleEl.textContent = '終焉「CodeName:Lee」';
@@ -9534,8 +9681,8 @@ async function playLeeDreadEpilogue() {
   const dlg = document.getElementById('tower-dialog');
   const dlgTxt = document.getElementById('tower-dialog-text');
   const titleEl = document.getElementById('tower-scene-title');
-  scene.classList.remove('knockdown', 'dissolving');
-  scene.querySelectorAll('.tower-dissolve-mote').forEach(m => m.remove());
+  scene.classList.remove('knockdown', 'dissolving', 'lee-farewell-mode');
+  scene.querySelectorAll('.tower-dissolve-mote, .lee-farewell-canvas, .lee-farewell-relic-pop').forEach(m => m.remove());
   dlg.classList.remove('show');
   dlgTxt.textContent = '';
   if (titleEl) titleEl.textContent = G.dreadMode ? '恐懼終焉 · 征服者' : '終焉「CodeName:Lee」敗退';
@@ -9873,7 +10020,7 @@ function rollEnemyIntent(e) {
       if (cyc === 0) {
         e.intent = { ...mkAtk(45, 1, true), skillName: '離散之拳', wangMove: 'fist', tip: '【離散之拳】重擊造成 45 點傷害。' };
       } else if (cyc === 1) {
-        e.intent = { ...mkAtk(15, 3), skillName: "Rock'n'Roll", wangMove: 'rock', tip: "【Rock'n'Roll】3 × 15 狂暴連擊！" };
+        e.intent = { ...mkAtk(3, 15), skillName: "Rock'n'Roll", wangMove: 'rock', tip: "【Rock'n'Roll】基礎 3 點傷害 × 15 連擊！" };
       } else {
         e.intent = { ...mkBuff(1), skillName: '讓氣氛更加熱鬧一點吧!', label: '讓氣氛更加熱鬧一點吧! +1', tip: '【讓氣氛更加熱鬧一點吧!】獲得 +1 力量。' };
       }
@@ -12591,13 +12738,14 @@ async function endPlayerTurn() {
       }
       const leeAttack = e.id === 'en_final_boss' ? beginLeeAttackAnimation(it.nuke, hEl) : null;
       const hits = getEnemyAttackHits(e, C);
+      const rapidBarrage = !!(it.wangFinalBarrage || hits.length >= 10);
       for (let hitIndex = 0; hitIndex < hits.length; hitIndex++) {
         if (e.hp <= 0 || e.intent.cat === 'stun') break;
         if (token !== actionToken) return;
         if (leeAttack) await leeAttack.waitForImpact(hitIndex);
         else {
           if (eEl) { eEl.classList.remove('lunge-left'); void eEl.offsetWidth; eEl.classList.add('lunge-left'); }
-          await animSleep(it.wangFinalBarrage ? 42 : 110);
+          await animSleep(rapidBarrage ? 42 : 110);
         }
         const raw = hits[hitIndex];
         if (token !== actionToken) return;
@@ -12647,7 +12795,7 @@ async function endPlayerTurn() {
           winCombat();
           return;
         }
-        if (!leeAttack) await animSleep(it.wangFinalBarrage ? 55 : 165);
+        if (!leeAttack) await animSleep(rapidBarrage ? 55 : 165);
       }
       if (leeAttack) {
         await leeAttack.finish();
@@ -15714,6 +15862,25 @@ function showEnding(victory, towerKnockdown = false, unlockedDread = false, unlo
   showScreen('scr-end');
 }
 
+function forceExitEndingGame() {
+  // 1. Android APK 原生橋接：直接結束 Activity 並終止程序（強制退出遊戲）
+  try {
+    if (window.CryptoSpireNative && typeof window.CryptoSpireNative.forceExit === 'function') {
+      window.CryptoSpireNative.forceExit();
+      return;
+    }
+  } catch (e) {}
+  // 2. 桌面封裝（WebView2 / Electron / Cordova）或瀏覽器分頁關閉
+  try { if (navigator.app && typeof navigator.app.exitApp === 'function') navigator.app.exitApp(); } catch (e) {}
+  try { window.open('', '_self'); } catch (e) {}
+  try { window.close(); } catch (e) {}
+  // 3. 若在一般瀏覽器因安全性政策無法自動關閉視窗，立即跳離至空白頁強制終止遊戲執行
+  setTimeout(() => {
+    try { window.location.replace('about:blank'); } catch (e) {}
+    try { document.documentElement.innerHTML = ''; } catch (e) {}
+  }, 240);
+}
+
 async function showPrimordialWangEnding() {
   if (!G || G.runRecorded) return;
   const token = ++actionToken;
@@ -15777,20 +15944,25 @@ async function showPrimordialWangEnding() {
     }
   } catch (e) {}
 
-  // 故意使遊戲進入不可逆崩潰畫面（所有遊玩紀錄已於前面安全寫入 localStorage，重新開啟遊戲即可檢視）
+  // 故意使遊戲顯示致命錯誤 CG 後強制退出（所有遊玩紀錄已於前面安全寫入 localStorage，重新開啟遊戲即可檢視）
   document.body.innerHTML = `
-    <div class="wang-crash-screen" role="alert">
+    <div class="wang-crash-screen" id="wang-crash-screen" role="alert">
       <div class="wang-crash-code">FATAL EXCEPTION: 0x00000666 [WORLD_INSTANCE_TERMINATED]</div>
       <div class="wang-crash-dump">Process: com.cryptospire.next (PID 666)
 Signal: SIGSEGV (SEGV_MAPERR) at 0x0000000000000666
 Cause: Primordial Sovereign memory space collapsed — nothing remains.
 Archive: Play record &amp; clear score flushed safely to local storage.
-Status: Application halted. Restart required.</div>
+Status: Force terminating application...</div>
       <div class="wang-crash-whisper">「現在你已經成為這世界的王了，離開吧，這裡甚麼也不剩了」</div>
     </div>`;
+  await sleep(reduced ? 1200 : 2200);
+  const crashEl = document.getElementById('wang-crash-screen');
+  if (crashEl) crashEl.classList.add('exiting');
+  await sleep(240);
   setTimeout(() => {
+    try { forceExitEndingGame(); } catch (e) {}
     throw new Error('FATAL EXCEPTION 0x00000666: CRYPTO_SPIRE_WORLD_TERMINATED (Run record preserved)');
-  }, 60);
+  }, 40);
 }
 
 // 防止平板 / 手機雙擊放大，並提供全螢幕模式＋精準可視高度同步
@@ -15846,7 +16018,7 @@ function updateFullscreenUI() {
     const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
     const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
     const isShortLandscape = (vw > vh && vh < 480);
-    bn.classList.toggle('show', !G?.tutorial && !fs && !fsBannerDismissed && isShortLandscape);
+    bn.classList.toggle('show', !G?.tutorial && currentScreenId !== 'scr-tower-epilogue' && !fs && !fsBannerDismissed && isShortLandscape);
   }
 }
 
