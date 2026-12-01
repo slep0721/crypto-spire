@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0a0d14">
-<title>Crypto Spire · 密碼學尖塔 v1.2.3</title>
+<title>Crypto Spire · 密碼學尖塔 v1.2.3-hotfix</title>
 <style>
 
 :root {
@@ -16,6 +16,7 @@
   --art-h: 74px;
   --stage-bottom: 236px;
   --app-h: 100dvh;
+  --safe-t: env(safe-area-inset-top, 0px);
   --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-l: env(safe-area-inset-left, 0px);
   --safe-r: env(safe-area-inset-right, 0px);
@@ -1194,9 +1195,15 @@ body.fast-mode #turn-banner.play {
   color: rgba(226, 214, 190, 0.85); font-weight: 800; font-family: var(--sts-serif); font-size: 0.95rem; letter-spacing: 1.5px;
 }
 #drag-drop-zone.show { display: flex; }
-#drag-drop-zone.touch-drop {
-  left: max(3%, var(--safe-l)); right: max(3%, var(--safe-r));
-  top: max(44px, var(--safe-t)); bottom: calc(var(--stage-bottom) + var(--safe-b) - 8px);
+#drag-drop-zone.card-drop {
+  position: absolute;
+  left: max(7%, calc(var(--safe-l) + 8px)); right: max(7%, calc(var(--safe-r) + 8px));
+  top: max(14%, calc(var(--safe-t) + 48px));
+  padding: clamp(4px, 2%, 14px) 8px 0;
+  text-align: center;
+}
+#drag-drop-zone.card-drop.touch-drop {
+  left: max(4%, calc(var(--safe-l) + 8px)); right: max(4%, calc(var(--safe-r) + 8px));
 }
 #drag-drop-zone.hot {
   border-color: rgba(216, 181, 102, 0.85); background: rgba(216, 181, 102, 0.08);
@@ -2816,7 +2823,7 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art { animation: n
     <button class="home-menu-btn" onclick="openHomeStats()">🏆 遊玩紀錄</button>
     <button class="home-menu-btn" onclick="openSettingsModal()">⚙️ 遊戲設定</button>
   </nav>
-  <div class="home-version">CRYPTO SPIRE · v1.2.3</div>
+  <div class="home-version">CRYPTO SPIRE · v1.2.3-hotfix</div>
 </section>
 
 <dialog id="beta-info-dialog" class="beta-info-dialog">
@@ -10169,7 +10176,8 @@ function beginCardDrag(e, handIdx, cardEl) {
     ghost.style.transform = `translate3d(${(anchorX - gw / 2).toFixed(1)}px, ${(anchorY - 24).toFixed(1)}px, 0) scale(1.06)`;
   } else if (dropZoneEl) {
     dropZoneEl.classList.toggle('touch-drop', e.pointerType === 'touch');
-    dropZoneEl.classList.add('show');
+    dropZoneEl.classList.add('show', 'card-drop');
+    layoutCardDropZone(activeDrag);
   }
   flushCardDragFrame();
 
@@ -10210,16 +10218,27 @@ function isPointOverHero(x, y) {
   return (x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad);
 }
 
-function isInsideCardDropZone(zone, x, y) {
-  if (!zone) return false;
-  const { left, right, top, bottom } = zone.getBoundingClientRect();
-  return x >= left && x <= right && y >= top && y <= bottom;
+function layoutCardDropZone(drag) {
+  const zone = drag.dropZoneEl;
+  if (drag.needsTarget || !zone) return;
+  const scene = zone.parentElement.getBoundingClientRect();
+  const stage = document.getElementById('battle-stage').getBoundingClientRect();
+  const hand = document.getElementById('hand-fan').getBoundingClientRect();
+  const gap = Math.max(4, Math.min(12, scene.height * 0.018));
+  // Keep the lower edge above the hand and inside the upper part of the scene.
+  const bottom = Math.min(stage.bottom, hand.top - gap, scene.top + scene.height * 0.72);
+  zone.style.bottom = (scene.bottom - bottom) + 'px';
+  drag.dropRect = zone.getBoundingClientRect();
+}
+
+function isInsideCardDropZone(rect, x, y) {
+  return !!rect && x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
 }
 
 function flushCardDragFrame() {
   if (!activeDrag) return;
   activeDrag.rafId = 0;
-  const { ghost, needsTarget, gw, gh, enemyRects, heroEl, heroRect, dropZoneEl, curX, curY, pointerType } = activeDrag;
+  const { ghost, needsTarget, gw, gh, enemyRects, heroEl, heroRect, dropZoneEl, dropRect, curX, curY, pointerType } = activeDrag;
   let hitIdx = -1;
 
   if (needsTarget) {
@@ -10240,8 +10259,8 @@ function flushCardDragFrame() {
     }
     drawTargetingArrow(activeDrag.anchorX, activeDrag.anchorY - 18, curX, curY, hitIdx >= 0);
   } else {
-    const touchLift = (pointerType === 'touch') ? 46 : 0;
-    const inZone = isInsideCardDropZone(dropZoneEl, curX, curY);
+    const touchLift = pointerType === 'touch' ? Math.min(28, gh * 0.15) : 0;
+    const inZone = isInsideCardDropZone(dropRect, curX, curY);
     const sc = inZone ? 1.08 : 0.96;
     const tx = curX - (gw * sc) / 2;
     const ty = curY - (gh * sc) / 2 - touchLift;
@@ -10282,7 +10301,9 @@ function cancelCardDrag(event) {
   document.getElementById('hand-fan').classList.remove('is-dragging');
   document.getElementById('drag-ghost-wrap').innerHTML = '';
   clearDragArrowSVG();
-  document.getElementById('drag-drop-zone').classList.remove('show', 'hot', 'touch-drop');
+  const zone = activeDrag.dropZoneEl;
+  zone.classList.remove('show', 'hot', 'card-drop', 'touch-drop');
+  zone.style.removeProperty('bottom');
   if (activeDrag.hoveredEnemyEl) activeDrag.hoveredEnemyEl.classList.remove('drop-hover');
   const heroEl = activeDrag.heroEl || document.getElementById('hero-unit');
   if (heroEl) heroEl.classList.remove('hero-drop-hover');
@@ -10296,11 +10317,11 @@ function cancelCardDrag(event) {
 
 function finishCardDrag(e) {
   if (!activeDrag || activeDrag.pointerId !== e.pointerId) return;
-  const { card, needsTarget, dropZoneEl } = activeDrag;
+  const { card, needsTarget, dropRect } = activeDrag;
   const dropX = e.clientX, dropY = e.clientY;
   const handIdx = G?.combat?.hand.findIndex(held => held.uid === card.uid) ?? -1;
   const targetIdx = needsTarget ? findEnemyAtPoint(dropX, dropY) : -1;
-  const valid = needsTarget ? targetIdx >= 0 : isInsideCardDropZone(dropZoneEl, dropX, dropY);
+  const valid = needsTarget ? targetIdx >= 0 : isInsideCardDropZone(dropRect, dropX, dropY);
   cancelCardDrag();
   if (handIdx >= 0 && valid) playCard(handIdx, targetIdx, dropX, dropY);
 }
@@ -14755,6 +14776,7 @@ function syncAppViewportHeight() {
   if (h > 120) document.documentElement.style.setProperty('--app-h', h + 'px');
   updateFullscreenUI();
   if (G && G.combat) layoutHandFan();
+  if (activeDrag) layoutCardDropZone(activeDrag);
   if (typeof fitShopCarpet === 'function') fitShopCarpet();
   document.querySelectorAll('.sts-card:not(.card-unseen)').forEach(queueCardTextFit);
 }
