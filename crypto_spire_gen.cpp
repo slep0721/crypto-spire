@@ -2849,15 +2849,18 @@ body.fast-mode #turn-banner.play {
   position: relative; margin: 4px 0; overflow: visible; flex-shrink: 0;
 }
 .card-art-clip {
-  width: 100%; height: 100%; border-radius: 2px; overflow: hidden; display: grid; place-items: center;
+  position: relative; width: 100%; height: 100%; min-width: 0; min-height: 0;
+  border-radius: 2px; overflow: hidden; display: grid; place-items: center;
 }
 .card-art-clip svg, .card-art-clip img { width: 100%; height: 100%; display: block; }
 .card-art-gif-wrap {
-  width: 100%; height: 100%; display: grid; place-items: center;
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  padding: 1px 2px 5px; box-sizing: border-box; overflow: hidden;
   background: radial-gradient(circle at 60% 58%, rgba(255,152,77,0.34), rgba(78,36,32,0.88) 46%, #150e1e 100%);
 }
 .card-art-gif-wrap img {
-  width: 100%; height: 100%; object-fit: contain;
+  width: 100%; height: 100%; max-width: 100%; max-height: 100%; min-width: 0; min-height: 0;
+  object-fit: contain; object-position: center;
   pointer-events: none; user-select: none; -webkit-user-drag: none;
 }
 .card-type-pill {
@@ -3841,7 +3844,7 @@ void writeHTMLBody(std::ofstream& out) {
     <button class="home-menu-btn" onclick="openHomeStats()">🏆 遊玩紀錄</button>
     <button class="home-menu-btn" onclick="openSettingsModal()">⚙️ 遊戲設定</button>
   </nav>
-  <div class="home-version">CRYPTO SPIRE · v1.2.3正式版</div>
+  <div class="home-version">CRYPTO SPIRE · v1.2.4</div>
 </section>
 
 <dialog id="beta-info-dialog" class="beta-info-dialog">
@@ -8008,7 +8011,7 @@ function updatePotionDrag(e) {
     const banner = document.getElementById('potion-target-banner');
     if (p.target === 'enemy' && inCombat) {
       G.combat.enemies.forEach(en => {
-        if (en.hp > 0) {
+        if (isEnemyTargetable(en)) {
           const u = document.getElementById('enemy-' + en.uid);
           if (u) u.classList.add('potion-targetable');
         }
@@ -8112,7 +8115,7 @@ function startPotionAimMode(slotIdx, initX = null, initY = null) {
   if (!G || !G.combat || !Array.isArray(G.potions) || !G.potions[slotIdx]) return;
   const p = GAME_DATA.potions[G.potions[slotIdx]];
   if (!p || p.target !== 'enemy') return;
-  const aliveIdx = G.combat.enemies.map((e, i) => e.hp > 0 ? i : -1).filter(i => i >= 0);
+  const aliveIdx = G.combat.enemies.map((e, i) => isEnemyTargetable(e) ? i : -1).filter(i => i >= 0);
   if (aliveIdx.length === 0) return;
 
   cancelPotionTarget();
@@ -8308,12 +8311,13 @@ async function executePotionEffect(slotIdx, targetEnemyIdx = -1) {
   const token = actionToken;
   isBusy = true;
   const hEl = document.getElementById('hero-unit');
-  const tgt = (targetEnemyIdx >= 0) ? C.enemies[targetEnemyIdx] : C.enemies.find(e => e.hp > 0);
+  const tgt = (targetEnemyIdx >= 0) ? C.enemies[targetEnemyIdx] : C.enemies.find(isEnemyTargetable);
   if (p.target === 'enemy' && targetEnemyIdx >= 0) faceFlank(C, tgt);
   let drawCount = 0;
 
-  if (p.id === 'pot_fire' && tgt && tgt.hp > 0) {
-    hitEnemy(tgt, 18);
+  if (p.id === 'pot_fire' && isEnemyTargetable(tgt)) {
+    if (tgt.hp > 0) hitEnemy(tgt, 18);
+    else popUnitText(document.getElementById('enemy-' + tgt.uid), '核心無敵', '#93c5fd');
   } else if (p.id === 'pot_block') {
     gainPlayerBlock(C, 12);
     pulseAura(hEl, 'aura-pulse-blue');
@@ -8325,12 +8329,12 @@ async function executePotionEffect(slotIdx, targetEnemyIdx = -1) {
     C.energy += 2;
     pulseAura(hEl, 'aura-pulse-gold');
     popUnitText(hEl, '⚡ +2 能量!', '#fde047');
-  } else if (p.id === 'pot_weak' && tgt && tgt.hp > 0) {
+  } else if (p.id === 'pot_weak' && isEnemyTargetable(tgt)) {
     if (applyEnemyDebuff(tgt, 'weak', 3)) {
       const eEl = document.getElementById('enemy-' + tgt.uid);
       if (eEl) { pulseAura(eEl, 'aura-pulse-purple'); popUnitText(eEl, '虛弱 +3', '#d8b4fe'); }
     }
-  } else if (p.id === 'pot_vuln' && tgt && tgt.hp > 0) {
+  } else if (p.id === 'pot_vuln' && isEnemyTargetable(tgt)) {
     if (applyEnemyDebuff(tgt, 'vuln', 3)) {
       const eEl = document.getElementById('enemy-' + tgt.uid);
       if (eEl) { pulseAura(eEl, 'aura-pulse-gold'); popUnitText(eEl, '易傷 +3', '#fdba74'); }
@@ -10758,7 +10762,7 @@ function cacheEnemyHitRects() {
   const list = [];
   for (let i = 0; i < C.enemies.length; i++) {
     const en = C.enemies[i];
-    if (en.hp <= 0) continue;
+    if (!isEnemyTargetable(en)) continue;
     const el = document.getElementById('enemy-' + en.uid);
     if (!el) continue;
     const r = el.getBoundingClientRect();
@@ -10867,7 +10871,7 @@ function findEnemyAtPoint(x, y) {
   if (!C) return -1;
   for (let i = 0; i < C.enemies.length; i++) {
     const en = C.enemies[i];
-    if (en.hp <= 0) continue;
+    if (!isEnemyTargetable(en)) continue;
     const el = document.getElementById('enemy-' + en.uid);
     if (!el) continue;
     const r = el.getBoundingClientRect();
@@ -11398,8 +11402,12 @@ function createStatusBadge(cls, iconKey, countText, title, icon, descHtml) {
   return sp;
 }
 
+function isEnemyTargetable(e) {
+  return !!e && (e.hp > 0 || !!e.coreBurstTurn);
+}
+
 function applyEnemyDebuff(e, kind, amt) {
-  if (!e || e.hp <= 0 || amt <= 0) return false;
+  if (!isEnemyTargetable(e) || amt <= 0) return false;
   const el = document.getElementById('enemy-' + e.uid);
   if (e.artifact > 0) {
     e.artifact--;
@@ -11656,9 +11664,9 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
     return;
   }
 
-  const target = (targetIdx >= 0 && C.enemies[targetIdx] && C.enemies[targetIdx].hp > 0)
+  const target = (targetIdx >= 0 && isEnemyTargetable(C.enemies[targetIdx]))
     ? C.enemies[targetIdx]
-    : C.enemies.find(e => e.hp > 0);
+    : C.enemies.find(isEnemyTargetable);
   if (targetIdx >= 0 && cardNeedsSingleTarget(card)) faceFlank(C, target);
 
   let attackHits = card.hits;
@@ -11685,7 +11693,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
   if (card.type === 'attack') {
     const heroEl = document.getElementById('hero-unit');
     const baseDmg = calcCardRawDmg(card, target);
-    const targets = card.aoe ? C.enemies.filter(e => e.hp > 0) : (target ? [target] : []);
+    const targets = card.aoe ? C.enemies.filter(isEnemyTargetable) : (target ? [target] : []);
     const targetWasAlive = !!(target && target.hp > 0);
     const triggerNecro = attackHits > 0 && card.cost >= 2 && G.relics.includes('rel_necronomicon') && !C.necroUsed;
     if (triggerNecro) C.necroUsed = true;
@@ -11701,7 +11709,10 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
       for (let h = 0; h < attackHits; h++) {
         if (token !== actionToken) return;
         heroEl.classList.remove('lunge'); void heroEl.offsetWidth; heroEl.classList.add('lunge');
-        targets.forEach(t => { if (t.hp > 0) hitEnemy(t, calcDmg(baseDmg, t), false, true, true); });
+        targets.forEach(t => {
+          if (t.hp > 0) hitEnemy(t, calcDmg(baseDmg, t), false, true, true);
+          else if (t.coreBurstTurn && h === 0) popUnitText(document.getElementById('enemy-' + t.uid), '核心無敵', '#93c5fd');
+        });
         renderCombat();
         if (h + 1 < attackHits) await animSleep(115);
       }
@@ -11711,7 +11722,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
     }
     C.nextAtkBonus = 0;
     if (G.relics.includes('rel_whet_charm') && !C.firstAtkDone) {
-      targets.forEach(t => { if (t.hp > 0) applyEnemyDebuff(t, 'vuln', 1); });
+      targets.forEach(t => { if (isEnemyTargetable(t)) applyEnemyDebuff(t, 'vuln', 1); });
     }
     C.firstAtkDone = true;
 
@@ -11759,15 +11770,15 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
 
   if (card.energyGain > 0) C.energy += card.energyGain;
 
-  const debuffTargets = card.aoe ? C.enemies.filter(e => e.hp > 0) : (target ? [target] : []);
+  const debuffTargets = card.aoe ? C.enemies.filter(isEnemyTargetable) : (target ? [target] : []);
   if (card.vuln > 0) {
-    debuffTargets.forEach(t => { if (t && t.hp > 0) applyEnemyDebuff(t, 'vuln', card.vuln); });
+    debuffTargets.forEach(t => { if (isEnemyTargetable(t)) applyEnemyDebuff(t, 'vuln', card.vuln); });
   }
   if (card.weak > 0) {
-    debuffTargets.forEach(t => { if (t && t.hp > 0) applyEnemyDebuff(t, 'weak', card.weak); });
+    debuffTargets.forEach(t => { if (isEnemyTargetable(t)) applyEnemyDebuff(t, 'weak', card.weak); });
   }
   if (card.poison > 0) {
-    debuffTargets.forEach(t => applyEnemyDebuff(t, 'poison', card.poison));
+    debuffTargets.forEach(t => { if (isEnemyTargetable(t)) applyEnemyDebuff(t, 'poison', card.poison); });
   }
 
   let aesTriggered = [];
@@ -12305,7 +12316,11 @@ async function endPlayerTurn() {
   for (const e of C.enemies) {
     if (token !== actionToken) return;
     if (e.coreBurstTurn) {
-      if (e.coreBurstTurn > C.turnNum) continue;
+      if (e.coreBurstTurn > C.turnNum) {
+        if (e.vuln > 0) e.vuln--;
+        if (e.weak > 0) e.weak--;
+        continue;
+      }
       const hero = document.getElementById('hero-unit');
       showHeroEffectAnim('核心自爆', `傷害 ${e.coreProtocol}`, 'debuff');
       await animSleep(420);
@@ -13027,7 +13042,7 @@ function renderCombat() {
       }
       u.addEventListener('mouseenter', () => {
         const cur = G?.combat?.enemies[eIdx];
-        if (cur && cur.hp > 0) showEnemyHoverInfo(cur, u);
+        if (isEnemyTargetable(cur)) showEnemyHoverInfo(cur, u);
       });
       u.addEventListener('mouseleave', () => hideInfoPopup());
       ew.appendChild(u);
@@ -13054,7 +13069,7 @@ function renderCombat() {
     u.removeAttribute('aria-hidden');
     u.classList.toggle('lee-awakened', e.art === 'boss_final_awakened');
     u.classList.toggle('is-intangible', e.intangible > 0 || !!e.coreBurstTurn);
-    u.classList.toggle('potion-targetable', pendingPotionSlot !== null);
+    u.classList.toggle('potion-targetable', pendingPotionSlot !== null && isEnemyTargetable(e));
     if (hpWrapEl) hpWrapEl.style.visibility = '';
 
     let intentLabel = e.intent.label;
@@ -15505,7 +15520,7 @@ int main() {
         << "<meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n"
         << "<meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\">\n"
         << "<meta name=\"theme-color\" content=\"#0a0d14\">\n"
-        << "<title>Crypto Spire · 密碼學尖塔 v1.2.3正式版</title>\n"
+        << "<title>Crypto Spire · 密碼學尖塔 v1.2.4</title>\n"
         << "<style>\n";
     writeCSS(out);
     out << "</style>\n"
