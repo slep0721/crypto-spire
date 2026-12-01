@@ -216,7 +216,7 @@ std::vector<Card> buildCards() {
         {"des_u_whirl","旋風亂斬","DES","attack","uncommon","des_u_whirl",2, 5,2,0, 0,0,0,0, true,false,"des_swap",
          "對所有敵人造成 5 點傷害 2 次，反轉 L / R 姿態。"},
         {"des_u_overload","超負荷","DES","power","uncommon","des_u_overload",1, 0,0,0, 0,0,0,0, false,false,"des_overload",
-         "每對敵人施加 1 層易傷，抽 1 張牌並獲得 4 點格擋。"},
+         "每對敵人施加易傷時，抽 1 張牌並獲得 4 點格擋。"},
         {"des_u_end_process","結束進程","DES","skill","uncommon","des_u_end_process",1, 0,0,0, 0,0,1,0, false,true,"des_end_process",
          "給予敵人 1 層易傷，獲得等同敵人目前易傷層數的力量。消耗。"},
         {"des_u_flip_guard","反手格擋","DES","skill","uncommon","des_u_flip_guard",1, 0,0,8, 0,0,0,0, false,false,"des_flip_guard",
@@ -2851,7 +2851,15 @@ body.fast-mode #turn-banner.play {
 .card-art-clip {
   width: 100%; height: 100%; border-radius: 2px; overflow: hidden; display: grid; place-items: center;
 }
-.card-art-clip svg { width: 100%; height: 100%; display: block; }
+.card-art-clip svg, .card-art-clip img { width: 100%; height: 100%; display: block; }
+.card-art-gif-wrap {
+  width: 100%; height: 100%; display: grid; place-items: center;
+  background: radial-gradient(circle at 60% 58%, rgba(255,152,77,0.34), rgba(78,36,32,0.88) 46%, #150e1e 100%);
+}
+.card-art-gif-wrap img {
+  width: 100%; height: 100%; object-fit: contain;
+  pointer-events: none; user-select: none; -webkit-user-drag: none;
+}
 .card-type-pill {
   position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%);
   background: #423e38; border: 1.2px solid #b8af9e; color: #f0e8d6;
@@ -3833,7 +3841,7 @@ void writeHTMLBody(std::ofstream& out) {
     <button class="home-menu-btn" onclick="openHomeStats()">🏆 遊玩紀錄</button>
     <button class="home-menu-btn" onclick="openSettingsModal()">⚙️ 遊戲設定</button>
   </nav>
-  <div class="home-version">CRYPTO SPIRE · v1.2.3-hotfix</div>
+  <div class="home-version">CRYPTO SPIRE · v1.2.3正式版</div>
 </section>
 
 <dialog id="beta-info-dialog" class="beta-info-dialog">
@@ -5151,11 +5159,7 @@ function getCardArtSVG(art) {
       <path d="M78 35 L38 60 M54 50 L60 59 M45 55 L51 64" stroke="#e879f9" stroke-width="4" stroke-linecap="round"/>
       <circle cx="65" cy="42" r="5" fill="#fff"/>
     `),
-    des_u_overload: wrap('des_u_overload','#4e2420','#150e1e','#ff984d',72,35,`
-      <path d="M55 29h32v39H55zM61 23v6m10-6v6m10-6v6m-20 39v7m10-7v7m10-7v7" fill="#27213b" stroke="#e9c971" stroke-width="3"/>
-      <path d="M72 30 61 49h12l-5 15 16-22H72z" fill="#fff2a0" stroke="#ff913e" stroke-width="2"/>
-      <path d="M48 37H30L18 25m31 39H34L20 75m71-33h15l13-16M91 58h19l12 16" fill="none" stroke="#f47452" stroke-width="3"/>
-      <path d="M22 46l12 7-12 8m97-15-12 7 12 8" fill="none" stroke="#ffc983" stroke-width="2"/>`),
+    des_u_overload: `<div class="card-art-gif-wrap"><img src="assets/des_u_overload.gif" alt="超負荷" draggable="false"></div>`,
     des_u_end_process: wrap('des_u_end_process','#293350','#12111a','#f47563',66,38,`
       <rect x="28" y="22" width="84" height="53" rx="6" fill="#181a2e" stroke="#97cbda" stroke-width="3"/>
       <path d="M29 33h82M36 28h4m5 0h4" stroke="#97cbda" stroke-width="2"/>
@@ -6461,7 +6465,7 @@ function upgradeCardObj(c) {
     tdes_u_tamper:     { desc: '消耗手牌中所有非攻擊牌。每消耗 1 張牌，獲得 6 點格擋。' },
     tdes_u_steady:     { blk: 3 },
     tdes_u_blood:      { energy: 1 },
-    des_u_overload:    { cost: -1, desc: '每對敵人施加 1 層易傷，抽 1 張牌並獲得 5 點格擋。' },
+    des_u_overload:    { cost: -1, desc: '每對敵人施加易傷時，抽 1 張牌並獲得 5 點格擋。' },
     tdes_u_exploit_weakness: { cost: -1 },
     tdes_u_press_opening: { vuln: 1, weak: 1 },
     des_u_end_process: { vuln: 1 },
@@ -6774,7 +6778,8 @@ const BGM_MUTE_KEY = 'crypto_spire_bgm_mute_v1';
 // - title  (bgm_title.mp3):  RMS -15.60 dB (P75 -14.61 dB) -> gain 0.88 (-1.11 dB) => -16.71 dB
 // - normal (bgm_normal.mp3): RMS -11.53 dB (P75  -8.32 dB) -> gain 0.58 (-4.73 dB) => -16.26 dB
 // - battle (bgm_battle.mp3): RMS -14.84 dB (P75 -14.02 dB) -> gain 0.85 (-1.41 dB) => -16.25 dB
-// - elite  (bgm_elite.mp3):  RMS -12.01 dB (P75 -11.25 dB) -> gain 0.56 (-5.04 dB) => -17.05 dB
+// - elite        (bgm_elite.mp3):        RMS -12.01 dB (P75 -11.25 dB) -> gain 0.56 (-5.04 dB) => -17.05 dB
+// - elite_poodle (bgm_black_poodle.mp3): RMS -11.92 dB -> gain 0.54 (-5.35 dB) => -17.27 dB
 // - boss_ddos     (bgm_boss.mp3):          RMS -10.39 dB (P75  -9.88 dB) -> gain 0.45 (-6.94 dB) => -17.33 dB
 // - boss_colossus (bgm_boss_colossus.mp3): RMS -13.52 dB (P75 -12.85 dB) -> gain 0.65 (-3.74 dB) => -17.26 dB
 // - boss_mitm     (bgm_boss_mitm.mp3):     RMS -11.24 dB (P75 -10.77 dB) -> gain 0.50 (-6.02 dB) => -17.26 dB
@@ -6784,6 +6789,7 @@ const BGM_TRACKS = {
   normal:        { src: 'assets/bgm/bgm_normal.mp3',        gain: 0.58, restartOnSwitch: false },
   battle:        { src: 'assets/bgm/bgm_battle.mp3',        gain: 0.85, restartOnSwitch: true  },
   elite:         { src: 'assets/bgm/bgm_elite.mp3',         gain: 0.56, restartOnSwitch: true  },
+  elite_poodle:  { src: 'assets/bgm/bgm_black_poodle.mp3',  gain: 0.54, restartOnSwitch: true  },
   boss_ddos:     { src: 'assets/bgm/bgm_boss.mp3',          gain: 0.45, restartOnSwitch: true  },
   boss_colossus: { src: 'assets/bgm/bgm_boss_colossus.mp3', gain: 0.65, restartOnSwitch: true  },
   boss_mitm:     { src: 'assets/bgm/bgm_boss_mitm.mp3',     gain: 0.50, restartOnSwitch: true  },
@@ -6981,7 +6987,10 @@ function getDesiredBgmKeyForScreen(screenId) {
     if (G.combat.kind === 'boss' || G.combat.kind === 'final_boss') {
       return G.combat.bossBgmStarted ? getBossBgmTrackKey(G.combat) : null;
     }
-    if (G.combat.kind === 'elite') return (G.act === 2) ? 'normal' : 'elite';
+    if (G.combat.kind === 'elite') {
+      if (G.combat.enemies && G.combat.enemies.some(e => e.id === 'en_black_poodle')) return 'elite_poodle';
+      return (G.act === 2) ? 'normal' : 'elite';
+    }
     return 'battle';
   }
   return 'normal';
@@ -11241,7 +11250,7 @@ function showHeroHoverInfo(heroEl, allowDuringDrag = false) {
   if (C.powerDesExhaust > 0) cards.push({ title: '校驗巡防', icon: '🛡️', body: `每回合前兩次消耗各獲 ${C.powerDesExhaust * 3} 點格擋，並抽 ${C.powerDesExhaust} 張牌。` });
   if (C.powerDesFlow > 0) cards.push({ title: '流轉架勢', icon: '⚡', body: `每回合首次換位時，抽 <span class="hl-b">${C.powerDesFlow}</span> 張牌。` });
   if (C.powerDesMirror > 0) cards.push({ title: '雙態過載', icon: '🔥', body: `每次切換姿態獲 <span class="hl-b">${C.powerDesMirror * 2}</span> 盾並隨機打 <span class="hl-b">${C.powerDesMirror}×2</span> 傷。` });
-  if (C.powerDesOverload) cards.push({ title: '超負荷', icon: '⚡', body: `每施加 1 層易傷，抽 ${C.powerDesOverload} 張牌並獲得 ${C.powerDesOverloadBlock} 點格擋。` });
+  if (C.powerDesOverload) cards.push({ title: '超負荷', icon: '⚡', body: `每對敵人施加易傷時，抽 ${C.powerDesOverload} 張牌並獲得 ${C.powerDesOverloadBlock} 點格擋。` });
   if (C.powerTdesExploitWeakness > 0) cards.push({ title: '趁勢欺人', icon: '✦', body: `虛弱的敵人受到的傷害增加 ${C.powerTdesExploitWeakness * 50}%。` });
   if (C.powerTdesEternal > 0) cards.push({ title: '不滅核心', icon: '💜', body: `每打出 1 張牌，獲得 <span class="hl-b">${C.powerTdesEternal}</span> 點格擋。` });
   if (C.powerTdesVoid > 0) cards.push({ title: '虛無共鳴', icon: '✨', body: `消耗牌時獲 <span class="hl-b">${C.powerTdesVoid}</span> 盾並打 <span class="hl-b">${C.powerTdesVoid}</span> 傷。` });
@@ -11404,9 +11413,9 @@ function applyEnemyDebuff(e, kind, amt) {
   if (kind === 'vuln') {
     const C = G.combat;
     if (C.powerDesOverload > 0) {
-      if (C.enemyTurnVuln !== null) C.nextTurnExtraDraw += C.powerDesOverload * amt;
-      else C.pendingCardDraw += C.powerDesOverload * amt;
-      for (let i = 0; i < amt; i++) gainPlayerBlock(C, C.powerDesOverloadBlock);
+      if (C.enemyTurnVuln !== null) C.nextTurnExtraDraw += C.powerDesOverload;
+      else C.pendingCardDraw += C.powerDesOverload;
+      gainPlayerBlock(C, C.powerDesOverloadBlock);
     }
     if (G.relics.includes('rel_snow')) hitEnemy(e, 4, true);
   }
@@ -12920,7 +12929,7 @@ function renderCombat() {
     if (C.powerExhaustBlock > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'invincible', C.powerExhaustBlock, '無懼疼痛', '🛡️', '每當你消耗一張牌，獲得 ' + C.powerExhaustBlock + ' 點格擋。'));
     if (C.barricade) hbFrag.appendChild(createStatusBadge('mb-mech', 'invincible', '', '壁壘', '🛡️', '你的格擋不再隨回合切換消失。'));
     if (C.powerBlockDamage > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'power_eternal', C.powerBlockDamage, '「擋」的力量', '⚔️', '每次獲得格擋，對隨機敵人造成 ' + C.powerBlockDamage + ' 點傷害。'));
-    if (C.powerDesOverload) hbFrag.appendChild(createStatusBadge('mb-mech', 'overload', String(C.powerDesOverload), '超負荷', '⚡', `每施加 1 層易傷，抽 ${C.powerDesOverload} 張牌並獲得 ${C.powerDesOverloadBlock} 點格擋。`));
+    if (C.powerDesOverload) hbFrag.appendChild(createStatusBadge('mb-mech', 'overload', String(C.powerDesOverload), '超負荷', '⚡', `每對敵人施加易傷時，抽 ${C.powerDesOverload} 張牌並獲得 ${C.powerDesOverloadBlock} 點格擋。`));
     if (C.powerTdesExploitWeakness > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'exploit_weakness', `+${C.powerTdesExploitWeakness * 50}%`, '趁勢欺人', '✦', `虛弱的敵人受到的傷害增加 ${C.powerTdesExploitWeakness * 50}%。`));
     if (C.powerTdesEternal > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'power_eternal', C.powerTdesEternal > 1 ? `${C.powerTdesEternal}` : '', '不滅核心', '💜', `每打出 1 張牌，獲得 ${C.powerTdesEternal} 點格擋。`));
     if (C.powerTdesVoid > 0) hbFrag.appendChild(createStatusBadge('mb-weak', 'power_void', `${C.powerTdesVoid}`, '虛無共鳴', '✨', `每當有牌進入消耗堆（含虛無），獲得 <span class="hl-b">${C.powerTdesVoid}</span> 格擋並對隨機敵人造成 <span class="hl-b">${C.powerTdesVoid}</span> 傷害。`));
@@ -15496,7 +15505,7 @@ int main() {
         << "<meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n"
         << "<meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\">\n"
         << "<meta name=\"theme-color\" content=\"#0a0d14\">\n"
-        << "<title>Crypto Spire · 密碼學尖塔 v1.2.3-hotfix</title>\n"
+        << "<title>Crypto Spire · 密碼學尖塔 v1.2.3正式版</title>\n"
         << "<style>\n";
     writeCSS(out);
     out << "</style>\n"
