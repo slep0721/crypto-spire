@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0a0d14">
-<title>Crypto Spire · 密碼學尖塔 v1.2.4</title>
+<title>Crypto Spire · 密碼學尖塔 v1.3.0 beta</title>
 <style>
 
 :root {
@@ -2759,6 +2759,283 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art { animation: n
   .combat-tutorial p { font-size: .78rem; }
   .combat-tutorial-controls button { font-size: .75rem; }
 }
+
+/* ==================== 結局模式、終幕與原初之王特效 ==================== */
+.sel-asc-row.ending-active {
+  border-color: rgba(255, 42, 109, 0.85) !important;
+  background: linear-gradient(135deg, rgba(46, 8, 28, 0.92), rgba(14, 16, 40, 0.94)) !important;
+  box-shadow: 0 0 18px rgba(255, 42, 109, 0.35), inset 0 0 14px rgba(0, 240, 255, 0.16);
+}
+.sel-asc-row.ending-active .sel-asc-lvl {
+  color: #ffe4ec !important;
+  text-shadow: 0 0 10px #ff2a6d, 1px 0 0 #00f0ff;
+}
+.tb-ending-badge {
+  background: linear-gradient(135deg, #4c0519, #1e1b4b) !important;
+  border-color: #ff2a6d !important;
+  color: #ffe4ec !important;
+  box-shadow: 0 0 12px rgba(255, 42, 109, 0.55);
+}
+.relic-lee-icon {
+  display: inline-flex; width: 1.4em; height: 1.4em; border-radius: 50%; overflow: hidden;
+  border: 1.5px solid #f472b6; vertical-align: middle; background: #160a1e;
+  box-shadow: 0 0 6px rgba(244, 114, 182, 0.55);
+}
+.relic-lee-icon img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+
+#act-intro.final-ending-act {
+  background: radial-gradient(ellipse at 50% 50%, rgba(74, 8, 34, 0.92), rgba(7, 3, 14, 0.98) 72%);
+}
+#act-intro.final-ending-act .act-intro-frame {
+  border-color: rgba(255, 42, 109, 0.85);
+  box-shadow: 0 0 42px rgba(255, 42, 109, 0.45), inset 0 0 28px rgba(0, 240, 255, 0.22);
+}
+#act-intro.final-ending-act h2 {
+  color: #fff1f5;
+  text-shadow: 0 0 18px #ff2a6d, 3px 0 0 rgba(0, 240, 255, 0.7), -3px 0 0 rgba(255, 42, 109, 0.7);
+  animation: wangTextJitter 1.4s steps(1) infinite;
+}
+
+/* 終幕地圖 ??? 雜訊王條悟圖示（刻意模糊與雜訊覆蓋，不洩漏真面目） */
+.map-wang-glitched {
+  position: relative; width: 64px; height: 64px; border-radius: 50%; overflow: hidden;
+  display: inline-grid; place-items: center; background: #090511;
+  border: 2px solid #ff2a6d; box-shadow: 0 0 16px rgba(255, 42, 109, 0.65), 0 0 24px rgba(0, 240, 255, 0.3);
+}
+.map-wang-glitched img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: contrast(2.8) brightness(0.45) grayscale(0.85) blur(3.5px);
+  transform: scale(1.12);
+}
+.map-wang-glitched::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.62) 0 2px, rgba(255,255,255,0.22) 2px 3px, rgba(255,30,86,0.24) 3px 5px),
+    repeating-linear-gradient(90deg, rgba(0,240,255,0.18) 0 4px, transparent 4px 9px);
+  mix-blend-mode: hard-light;
+  animation: mapNoiseFlicker 0.22s steps(2) infinite;
+}
+.map-wang-glitched::after {
+  content: '???'; position: absolute; inset: 0; display: grid; place-items: center;
+  font-family: var(--sts-serif); font-weight: 900; font-size: 1.15rem; letter-spacing: 0.08em;
+  color: #fff1f5; text-shadow: 0 0 10px #ff2a6d, 2px 0 0 #00f0ff, -2px 0 0 #ff2a6d;
+}
+@keyframes mapNoiseFlicker {
+  0% { transform: translate(0, 0); opacity: 0.92; }
+  50% { transform: translate(-2px, 1px); opacity: 0.74; }
+  100% { transform: translate(2px, -1px); opacity: 0.96; }
+}
+
+/* 終幕開場：終焉 CodeName:Lee 覺醒姿態告別＋光幕粒子消逝 */
+.tower-scene.lee-farewell-mode #tower-lee {
+  display: grid; place-items: center; position: relative;
+}
+.lee-farewell-wrap {
+  position: relative; height: min(52vh, 360px); width: min(36vw, 270px);
+  display: grid; place-items: center;
+}
+.lee-farewell-halo {
+  position: absolute; width: 92%; aspect-ratio: 1; border-radius: 50%;
+  border: 1.5px solid rgba(246, 190, 141, 0.42);
+  box-shadow: 0 0 38px rgba(236, 72, 153, 0.42), inset 0 0 34px rgba(251, 191, 36, 0.22);
+  transition: transform 2.8s ease, opacity 2.8s ease;
+}
+.lee-farewell-img {
+  position: relative; z-index: 2; height: 100%; width: auto; max-width: 100%; object-fit: contain;
+  filter: drop-shadow(0 0 14px rgba(244, 114, 182, 0.65));
+  -webkit-mask-image: linear-gradient(to top, transparent var(--lee-dissolve, -20%), #000 calc(var(--lee-dissolve, -20%) + 18%));
+  mask-image: linear-gradient(to top, transparent var(--lee-dissolve, -20%), #000 calc(var(--lee-dissolve, -20%) + 18%));
+}
+.lee-farewell-scan {
+  position: absolute; left: 4%; right: 4%; height: 3px; bottom: var(--lee-scan-y, -10%); z-index: 4;
+  background: linear-gradient(90deg, transparent, #fde047, #fff7ed, #f472b6, transparent);
+  box-shadow: 0 0 16px #fde047, 0 0 30px #ec4899; opacity: 0; pointer-events: none;
+}
+.lee-farewell-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 12; pointer-events: none;
+}
+.lee-farewell-relic-pop {
+  position: absolute; top: max(56px, calc(var(--safe-t) + 46px)); left: 50%; transform: translateX(-50%);
+  z-index: 16; padding: 7px 18px; border-radius: 999px;
+  background: linear-gradient(90deg, rgba(44, 16, 44, 0.94), rgba(88, 22, 68, 0.94));
+  border: 1.5px solid rgba(251, 191, 36, 0.8); color: #fef3c7;
+  font-weight: 800; font-size: clamp(0.8rem, 2.2vmin, 0.98rem);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7), 0 0 18px rgba(244, 114, 182, 0.45);
+  display: inline-flex; align-items: center; gap: 8px; opacity: 0; transition: opacity 0.45s ease;
+  white-space: nowrap;
+}
+.lee-farewell-relic-pop.show { opacity: 1; }
+
+/* 原初之王:王條悟 戰鬥場內型態 2 氣場與周圍動態雜訊 */
+.enemy-unit.is-primordial-wang .wang-primordial-art {
+  position: relative; width: 196px; height: 224px; display: grid; place-items: center;
+  margin: 0 auto 2px; overflow: visible;
+}
+.enemy-unit.is-primordial-wang.wang-intro-hidden { opacity: 0; pointer-events: none; }
+.wang-primordial-ring-outer, .wang-primordial-ring-inner {
+  position: absolute; top: 50%; left: 50%; border-radius: 50%; pointer-events: none;
+}
+.wang-primordial-ring-outer {
+  width: 218px; height: 218px; transform: translate(-50%, -50%);
+  border: 1.5px solid rgba(255, 62, 118, 0.62);
+  box-shadow: 0 0 32px rgba(255, 34, 98, 0.5), inset 0 0 32px rgba(0, 240, 255, 0.25);
+  background: repeating-conic-gradient(from 0deg, rgba(255, 86, 130, 0.25) 0deg 2deg, transparent 2deg 18deg);
+  mask-image: radial-gradient(circle, transparent 58%, #000 66%, #000 78%, transparent 82%);
+  animation: wangRingSpin 16s linear infinite;
+}
+.wang-primordial-ring-inner {
+  width: 174px; height: 174px; transform: translate(-50%, -50%);
+  border: 1px dashed rgba(56, 232, 255, 0.58);
+  box-shadow: 0 0 22px rgba(56, 232, 255, 0.34);
+  animation: wangRingSpinRev 11s linear infinite;
+}
+.wang-primordial-glow {
+  position: absolute; inset: -12px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 48%, rgba(255, 45, 98, 0.42) 0%, rgba(128, 22, 178, 0.26) 44%, transparent 74%);
+  filter: blur(8px); animation: wangGlowPulse 2.4s ease-in-out infinite;
+}
+.wang-primordial-portrait {
+  position: relative; width: 158px; height: 214px; z-index: 3;
+  animation: wangFloat 3.4s ease-in-out infinite;
+}
+.wang-primordial-portrait img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none;
+}
+.wang-primordial-main {
+  z-index: 3;
+  filter: drop-shadow(0 0 10px rgba(255, 48, 104, 0.88)) drop-shadow(0 0 24px rgba(145, 32, 220, 0.74)) drop-shadow(0 0 6px rgba(0, 240, 255, 0.58));
+  animation: wangMainBreath 2.4s ease-in-out infinite;
+}
+.wang-primordial-glitch-r {
+  z-index: 2; opacity: 0.62; mix-blend-mode: screen;
+  filter: drop-shadow(-4px 0 0 #ff1e56) contrast(1.5) saturate(2.3) hue-rotate(-14deg);
+  animation: wangGlitchSliceR 2.6s steps(1) infinite;
+}
+.wang-primordial-glitch-c {
+  z-index: 2; opacity: 0.58; mix-blend-mode: screen;
+  filter: drop-shadow(4px 0 0 #00f0ff) contrast(1.4) saturate(2.1) hue-rotate(155deg);
+  animation: wangGlitchSliceC 3.1s steps(1) infinite;
+}
+.wang-primordial-canvas {
+  position: absolute; inset: -24px -38px; width: calc(100% + 76px); height: calc(100% + 48px);
+  z-index: 4; pointer-events: none;
+}
+@keyframes wangRingSpin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes wangRingSpinRev { to { transform: translate(-50%, -50%) rotate(-360deg); } }
+@keyframes wangGlowPulse { 0%, 100% { transform: scale(0.96); opacity: 0.78; } 50% { transform: scale(1.08); opacity: 1; } }
+@keyframes wangFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes wangMainBreath {
+  0%, 100% { filter: drop-shadow(0 0 10px rgba(255, 48, 104, 0.88)) drop-shadow(0 0 24px rgba(145, 32, 220, 0.74)) drop-shadow(0 0 6px rgba(0, 240, 255, 0.58)); }
+  50% { filter: drop-shadow(0 0 16px rgba(255, 70, 128, 1)) drop-shadow(0 0 34px rgba(190, 32, 255, 0.9)) drop-shadow(0 0 10px rgba(0, 240, 255, 0.82)); }
+}
+@keyframes wangGlitchSliceR {
+  0%, 72%, 100% { clip-path: inset(100% 0 0 0); transform: translate(0, 0); }
+  74% { clip-path: inset(12% 0 62% 0); transform: translate(-7px, -1px); }
+  77% { clip-path: inset(56% 0 18% 0); transform: translate(6px, 1px); }
+  80% { clip-path: inset(28% 0 46% 0); transform: translate(-5px, 0); }
+  83% { clip-path: inset(100% 0 0 0); transform: translate(0, 0); }
+  91% { clip-path: inset(8% 0 74% 0); transform: translate(-8px, 0); }
+  94% { clip-path: inset(68% 0 10% 0); transform: translate(7px, -1px); }
+}
+@keyframes wangGlitchSliceC {
+  0%, 66%, 100% { clip-path: inset(100% 0 0 0); transform: translate(0, 0); }
+  68% { clip-path: inset(38% 0 36% 0); transform: translate(7px, 1px); }
+  71% { clip-path: inset(16% 0 66% 0); transform: translate(-6px, -1px); }
+  74% { clip-path: inset(100% 0 0 0); transform: translate(0, 0); }
+  86% { clip-path: inset(48% 0 24% 0); transform: translate(8px, 0); }
+  89% { clip-path: inset(22% 0 58% 0); transform: translate(-5px, 1px); }
+}
+@keyframes wangTextJitter {
+  0%, 88%, 100% { transform: translate(0, 0); }
+  90% { transform: translate(-2px, 1px); }
+  93% { transform: translate(2px, -1px); }
+  96% { transform: translate(-1px, 0); }
+}
+@media (max-width: 960px) {
+  .enemy-unit.is-primordial-wang .wang-primordial-art { width: 158px; height: 180px; }
+  .wang-primordial-ring-outer { width: 174px; height: 174px; }
+  .wang-primordial-ring-inner { width: 140px; height: 140px; }
+  .wang-primordial-portrait { width: 128px; height: 172px; }
+}
+@media (max-height: 540px) {
+  .enemy-unit.is-primordial-wang .wang-primordial-art { width: 122px; height: 132px; }
+  .wang-primordial-ring-outer { width: 132px; height: 132px; }
+  .wang-primordial-ring-inner { width: 106px; height: 106px; }
+  .wang-primordial-portrait { width: 96px; height: 128px; }
+}
+@media (max-height: 410px) {
+  .enemy-unit.is-primordial-wang .wang-primordial-art { width: 96px; height: 102px; }
+  .wang-primordial-ring-outer { width: 104px; height: 104px; }
+  .wang-primordial-ring-inner { width: 84px; height: 84px; }
+  .wang-primordial-portrait { width: 76px; height: 98px; }
+}
+
+/* 原初之王進場次元撕裂＋雜訊包圍與消散演出層（鎖定全畫面輸入） */
+.wang-intro-overlay {
+  position: fixed; inset: 0; z-index: 175; pointer-events: all;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 50%, #160722 0%, #05020a 72%);
+  isolation: isolate;
+}
+.wang-intro-overlay.phase-reveal { background: transparent; }
+.wang-rift-crack {
+  position: absolute; top: -4%; bottom: -4%; left: 50%; width: 4px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, transparent, #67e8f9 14%, #ffffff 50%, #ff2a6d 86%, transparent);
+  box-shadow: 0 0 26px #fff, 0 0 65px #ff2a6d, 0 0 110px #00f0ff;
+  clip-path: polygon(45% 0%, 62% 10%, 32% 22%, 70% 35%, 24% 49%, 76% 64%, 34% 79%, 58% 92%, 44% 100%, 38% 92%, 22% 79%, 62% 64%, 14% 49%, 58% 35%, 20% 22%, 48% 10%, 38% 0%);
+  transition: width 2.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+}
+.wang-intro-overlay.rift-open .wang-rift-crack { width: min(56vw, 440px); }
+.wang-rift-void {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 42, 109, 0.25), rgba(0, 240, 255, 0.12) 38%, transparent 70%);
+  transition: opacity 1.8s ease;
+}
+.wang-intro-overlay.rift-open .wang-rift-void { opacity: 1; }
+.wang-intro-form1 {
+  position: relative; z-index: 4; width: min(44vmin, 250px); height: min(44vmin, 250px);
+  border-radius: 50%; object-fit: cover; opacity: 0; transform: scale(0.35);
+  filter: contrast(2.8) grayscale(0.85) blur(6px);
+  transition: opacity 0.9s ease, transform 1.1s cubic-bezier(0.16, 1, 0.3, 1), filter 1.2s ease;
+}
+.wang-intro-form1.emerged { opacity: 1; transform: scale(1); }
+.wang-intro-form1.revealed { filter: drop-shadow(0 0 26px #ff2a6d) drop-shadow(0 0 46px rgba(0, 240, 255, 0.6)); }
+.wang-intro-dlg {
+  position: absolute; bottom: max(26px, 8vh); left: 50%; transform: translateX(-50%);
+  width: min(580px, 90vw); padding: 14px 22px; border-radius: 10px; z-index: 8;
+  background: rgba(11, 6, 20, 0.94); border: 1.8px solid rgba(255, 42, 109, 0.8);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.85), 0 0 22px rgba(255, 42, 109, 0.35);
+  text-align: center; font-family: var(--sts-serif); opacity: 0; transition: opacity 0.45s ease;
+}
+.wang-intro-dlg.show { opacity: 1; }
+.wang-intro-dlg .sp { color: #ff85a2; font-size: 0.86rem; font-weight: 800; letter-spacing: 0.14em; margin-bottom: 5px; }
+.wang-intro-dlg .tx { color: #fff4f7; font-size: clamp(1rem, 3.2vmin, 1.32rem); font-weight: 800; line-height: 1.5; }
+.wang-intro-callout {
+  position: absolute; inset: auto 4vw 10vh; text-align: center; z-index: 12;
+  font-family: var(--sts-serif); pointer-events: none; opacity: 0; transition: opacity 0.7s ease;
+}
+.wang-intro-callout.show { opacity: 1; }
+.wang-intro-callout span { display: block; font-size: clamp(0.75rem, 2.2vmin, 1.05rem); letter-spacing: 0.28em; color: #67e8f9; text-shadow: 0 0 12px #00f0ff; }
+.wang-intro-callout strong { display: block; font-size: clamp(1.8rem, 6.8vmin, 4.2rem); color: #fff1f5; text-shadow: 0 0 24px #ff2a6d, 3px 0 0 #00f0ff, -3px 0 0 #ff2a6d; }
+.wang-noise-canvas {
+  position: fixed; inset: 0; width: 100%; height: 100%; z-index: 190; pointer-events: none;
+}
+
+/* 故意崩潰結局畫面 */
+.wang-crash-screen {
+  position: fixed; inset: 0; z-index: 99999; background: #030205; color: #e2e8f0;
+  font-family: Consolas, "Courier New", monospace; padding: max(22px, 5vh) max(18px, 5vw);
+  display: flex; flex-direction: column; justify-content: center; gap: 10px;
+  overflow: hidden; user-select: none; cursor: none;
+}
+.wang-crash-screen::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 3px);
+}
+.wang-crash-code { color: #ff2a6d; font-size: clamp(1.1rem, 3.8vmin, 1.85rem); font-weight: 900; letter-spacing: 0.06em; text-shadow: 2px 0 0 #00f0ff; }
+.wang-crash-dump { color: #94a3b8; font-size: clamp(0.74rem, 2vmin, 0.92rem); line-height: 1.6; white-space: pre-wrap; max-width: 760px; }
+.wang-crash-whisper { margin-top: 14px; color: #ffe4ec; font-family: var(--sts-serif); font-size: clamp(0.95rem, 2.8vmin, 1.2rem); opacity: 0.9; }
 </style>
 </head>
 <body>
@@ -2834,7 +3111,7 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art { animation: n
     <button class="home-menu-btn" onclick="openHomeStats()">🏆 遊玩紀錄</button>
     <button class="home-menu-btn" onclick="openSettingsModal()">⚙️ 遊戲設定</button>
   </nav>
-  <div class="home-version">CRYPTO SPIRE · v1.2.4</div>
+  <div class="home-version">CRYPTO SPIRE · v1.3.0 beta</div>
 </section>
 
 <dialog id="beta-info-dialog" class="beta-info-dialog">
@@ -3553,6 +3830,7 @@ const GAME_DATA = {
     "rel_mutagen":{"id":"rel_mutagen","name":"突變強化核","rarity":"event","icon":"🧬","desc":"每場戰鬥第 1 回合獲得 3 點力量，第 1 回合結束時移除。","price":0},
     "rel_odd_mushroom":{"id":"rel_odd_mushroom","name":"異常抗性菌核","rarity":"event","icon":"🍄","desc":"處於易傷狀態時，額外承受的傷害由 +50% 降低為 +25%。","price":0},
     "rel_red_mask":{"id":"rel_red_mask","name":"赤紅加密面具","rarity":"event","icon":"🎭","desc":"每場戰鬥開始時，給予所有敵人 1 層易傷。","price":0},
+    "rel_codename_lee":{"id":"rel_codename_lee","name":"終焉「CodeName:Lee」","rarity":"event","icon":"🕶️","desc":"純紀念遺物，沒有任何效果。送給跨越終焉、直面真相的挑戰者。","price":0},
     "rel_vip":{"id":"rel_vip","name":"CA 貴賓憑證","rarity":"shop","icon":"💳","desc":"商店中所有卡牌、遺物與移牌服務享 75 折優惠。","price":120},
     "rel_abacus":{"id":"rel_abacus","name":"模數算盤","rarity":"shop","icon":"🧮","desc":"每當棄牌堆洗回抽牌堆時，獲得 6 點格擋。","price":140},
     "rel_keyring":{"id":"rel_keyring","name":"萬用鑰匙圈","rarity":"shop","icon":"🗝️","desc":"每場戰鬥首回合抽牌後，隨機 1 張手牌本場費用變為 0。","price":155},
@@ -3599,7 +3877,8 @@ const GAME_DATA = {
     {"id":"en_lee_left","name":"終焉「Lee之左手」","tier":"elite","art":"lee_left","baseHp":68,"baseAtk":11,"baseBlk":11,"behavior":"lee_left","initArtifact":1},
     {"id":"en_lee_right","name":"終焉「Lee之右手」","tier":"elite","art":"lee_right","baseHp":78,"baseAtk":11,"baseBlk":8,"behavior":"lee_right","initArtifact":1},
     {"id":"en_black_poodle","name":"黑貴賓","tier":"elite","art":"black_poodle","baseHp":42,"baseAtk":6,"baseBlk":0,"behavior":"black_poodle","initArtifact":0},
-    {"id":"en_final_boss","name":"終焉「CodeName:Lee」","tier":"final_boss","art":"boss_final","baseHp":220,"baseAtk":18,"baseBlk":18,"behavior":"final_boss","initArtifact":2}
+    {"id":"en_final_boss","name":"終焉「CodeName:Lee」","tier":"final_boss","art":"boss_final","baseHp":220,"baseAtk":18,"baseBlk":18,"behavior":"final_boss","initArtifact":2},
+    {"id":"en_primordial_wang","name":"原初之王:王條悟","tier":"final_boss","art":"boss_wang_form2","baseHp":666,"baseAtk":45,"baseBlk":0,"behavior":"boss_primordial_wang","initArtifact":0}
   ],
   events: [
     {"id":"ev_black_poodle","title":"黑貴賓","story":"在你的路上，出現了一隻可愛的黑貴賓。牠坐在石階上搖尾巴。要帶牠走嗎？","opts":[{"t":"帶牠走","s":"獲得事件遺物【黑貴賓】","a":"poodle_adopt"},{"t":"與牠戰鬥，讓牠臣服","s":"進入菁英戰。勝利可獲得【黑貴賓】和菁英戰獎勵","a":"poodle_fight"},{"t":"","s":"","a":""}]},
@@ -3816,8 +4095,16 @@ function getChestSVG() {
 const LEE_ORIGINAL_PORTRAIT = 'assets/boss_lee.png';
 const LEE_AWAKENED_PORTRAIT = location.protocol === 'file:'
   ? 'assets/boss_lee_awakened.png' : 'assets/boss_lee_awakened.png?v=b2213c52';
+const WANG_FORM1_PORTRAIT = 'assets/wang_tiaowu.png';
+const WANG_FORM2_PORTRAIT = 'assets/wang_tiaowu_form2.png';
 
 function getEnemySpriteSVG(art, includeLeePortrait = true) {
+  if (art === 'boss_wang_form1') {
+    return `<img src="${WANG_FORM1_PORTRAIT}" alt="王條悟" style="max-height:132px;width:auto;border-radius:50%;filter:drop-shadow(0 0 12px #ff2a6d);">`;
+  }
+  if (art === 'boss_wang_form2') {
+    return `<img src="${WANG_FORM2_PORTRAIT}" alt="原初之王:王條悟" style="max-height:150px;width:auto;filter:drop-shadow(0 0 10px #ff2a6d) drop-shadow(0 0 18px #00f0ff99);">`;
+  }
   if (art === 'slime_blue') {
     return `<svg width="114" height="94" viewBox="0 0 116 96">
       <defs><radialGradient id="sgBlue" cx="36%" cy="28%" r="70%"><stop offset="0%" stop-color="#cbd5e1"/><stop offset="48%" stop-color="#526478"/><stop offset="100%" stop-color="#1a2430"/></radialGradient></defs>
@@ -5322,7 +5609,9 @@ function getIntentSVG(it) {
 
 // ==================== 8 個隨機事件專屬手繪 CG ====================
 function renderRelicIcon(relic) {
-  return relic.id === 'rel_black_poodle' ? `<span class="relic-poodle-icon">${getEnemySpriteSVG('black_poodle')}</span>` : relic.icon;
+  if (relic.id === 'rel_black_poodle') return `<span class="relic-poodle-icon">${getEnemySpriteSVG('black_poodle')}</span>`;
+  if (relic.id === 'rel_codename_lee') return `<span class="relic-lee-icon"><img src="${LEE_AWAKENED_PORTRAIT}" alt="CodeName:Lee"></span>`;
+  return relic.icon;
 }
 
 function getEventCGSVG(evId) {
@@ -5606,11 +5895,12 @@ const SAVE_KEY = 'crypto_spire_sl_save_v2';
 const SEALED_AES_SAVE_KEY = 'crypto_spire_sl_save_sealed_aes';
 const ASC_KEY = 'crypto_spire_ascension_v1';
 const DREAD_KEY = 'crypto_spire_dread_v1';
+const ENDING_KEY = 'crypto_spire_ending_v1';
 const MAX_ASCENSION_LEVEL = 5;
 const SEALED_HERO = 'AES';
 const SEALED_HERO_MESSAGE = 'AES 矩陣師目前處於封印，開放時間待定。';
 const HAND_LIMIT = 10;
-const ACT_NAMES = { 1: '密文迴廊', 2: '終焉' };
+const ACT_NAMES = { 1: '密文迴廊', 2: '終焉', 3: '???' };
 const UNKNOWN_ROOM_WEIGHTS = { enemy: 10, treasure: 2, shop: 3 };
 const EVENT_MIN_FLOOR = {
   ev_black_poodle: 4, ev_face_fear: 8,
@@ -5627,6 +5917,7 @@ const ASCENSION_RULES = {
 let previewHeroId = null;
 let selectedAscension = 0;
 let dreadEnabled = false;
+let endingEnabled = false;
 let towerEpilogueDoneFn = null;
 let G = null;
 let timerHandle = null;
@@ -5929,6 +6220,8 @@ function saveFloorSnapshot(phase, roomData = null) {
     shopRemoveCount: G.shopRemoveCount || 0,
     ascension: G.ascension || 0,
     dreadMode: !!G.dreadMode,
+    endingMode: !!G.endingMode,
+    act3BossPair: Array.isArray(G.act3BossPair) ? [...G.act3BossPair] : null,
     wangWepDebt: !!G.wangWepDebt,
     wangPotionSlots: G.wangPotionSlots || 0,
     bathVisits: G.bathVisits || 0,
@@ -5981,10 +6274,12 @@ function refreshContinueButton() {
       btn.style.display = 'flex';
       return;
     }
-    const flTxt = (snap.act === 2)
+    const flTxt = (snap.act === 3)
+      ? `終幕 第 ${snap.floor}/${snap.map.totalFloors} 層`
+      : (snap.act === 2)
       ? `終焉 第 ${snap.floor}/${shouldExtendTrialMap(snap) ? 4 : snap.map.totalFloors} 層`
       : `第 ${snap.floor}/${snap.hero.mapFloors} 層`;
-    const modeTag = snap.dreadMode ? ' · 👁️ 恐懼模式' : (snap.ascension > 0 ? ` · 🔥 A${snap.ascension}` : '');
+    const modeTag = snap.endingMode ? ' · 🌌 結局' : (snap.dreadMode ? ' · 👁️ 恐懼模式' : (snap.ascension > 0 ? ` · 🔥 A${snap.ascension}` : ''));
     meta.textContent = `${snap.hero.name}${modeTag} · ${flTxt} · ❤️ ${snap.hp}/${snap.maxHp}`;
     btn.style.display = 'flex';
   } catch (e) {
@@ -6034,6 +6329,8 @@ function loadSavedGame() {
       shopRemoveCount: snap.shopRemoveCount || 0,
       ascension: Math.min(MAX_ASCENSION_LEVEL, snap.ascension || 0),
       dreadMode: !!snap.dreadMode,
+      endingMode: !!snap.endingMode,
+      act3BossPair: Array.isArray(snap.act3BossPair) ? [...snap.act3BossPair] : null,
       wangWepDebt: !!snap.wangWepDebt,
       bathVisits: snap.bathVisits || 0,
       act: snap.act || 1,
@@ -6074,6 +6371,10 @@ function loadSavedGame() {
       openNeowIntro();
     } else if (snap.phase === 'act2_intro') {
       showSecondActIntro();
+    } else if (snap.phase === 'act3_lee_farewell') {
+      playAct3LeeFarewell();
+    } else if (snap.phase === 'act3_intro') {
+      showFinalActIntro();
     } else if (snap.phase === 'wang') {
       openWangIntro();
     } else if (snap.phase === 'neow_done') {
@@ -6121,6 +6422,7 @@ const BGM_MUTE_KEY = 'crypto_spire_bgm_mute_v1';
 // - boss_colossus (bgm_boss_colossus.mp3): RMS -13.52 dB (P75 -12.85 dB) -> gain 0.65 (-3.74 dB) => -17.26 dB
 // - boss_mitm     (bgm_boss_mitm.mp3):     RMS -11.24 dB (P75 -10.77 dB) -> gain 0.50 (-6.02 dB) => -17.26 dB
 // - boss_lee      (bgm_boss_lee.mp3):      RMS -12.45 dB (P75 -11.09 dB) -> gain 0.59 (-4.58 dB) => -17.03 dB
+// - boss_wang     (bgm_boss_wang.mp3):     RMS -15.31 dB -> gain 0.82 (-1.72 dB) => -17.03 dB
 const BGM_TRACKS = {
   title:         { src: 'assets/bgm/bgm_title.mp3',         gain: 0.88, restartOnSwitch: false },
   normal:        { src: 'assets/bgm/bgm_normal.mp3',        gain: 0.58, restartOnSwitch: false },
@@ -6130,7 +6432,8 @@ const BGM_TRACKS = {
   boss_ddos:     { src: 'assets/bgm/bgm_boss.mp3',          gain: 0.45, restartOnSwitch: true  },
   boss_colossus: { src: 'assets/bgm/bgm_boss_colossus.mp3', gain: 0.65, restartOnSwitch: true  },
   boss_mitm:     { src: 'assets/bgm/bgm_boss_mitm.mp3',     gain: 0.50, restartOnSwitch: true  },
-  boss_lee:      { src: 'assets/bgm/bgm_boss_lee.mp3',      gain: 0.59, restartOnSwitch: true  }
+  boss_lee:      { src: 'assets/bgm/bgm_boss_lee.mp3',      gain: 0.59, restartOnSwitch: true  },
+  boss_wang:     { src: 'assets/bgm/bgm_boss_wang.mp3',     gain: 0.82, restartOnSwitch: true  }
 };
 const bgmAudioPool = {};
 let bgmVolume = 0.7;
@@ -6314,6 +6617,7 @@ function getBossBgmTrackKey(combat) {
   if (primary.id === 'en_boss_mitm') return 'boss_mitm';
   if (primary.id === 'en_boss_ddos') return 'boss_ddos';
   if (primary.id === 'en_final_boss') return 'boss_lee';
+  if (primary.id === 'en_primordial_wang') return 'boss_wang';
   return 'elite';
 }
 
@@ -6321,7 +6625,7 @@ function getDesiredBgmKeyForScreen(screenId) {
   if (screenId === 'scr-home' || screenId === 'scr-select') return 'title';
   if (screenId === 'scr-tower-epilogue') return 'boss_lee';
   if (screenId === 'scr-combat' && G && G.combat) {
-    if (G.combat.kind === 'boss' || G.combat.kind === 'final_boss') {
+    if (G.combat.kind === 'boss' || G.combat.kind === 'final_boss' || G.combat.kind === 'primordial_boss') {
       return G.combat.bossBgmStarted ? getBossBgmTrackKey(G.combat) : null;
     }
     if (G.combat.kind === 'elite') {
@@ -6494,8 +6798,38 @@ function unlockDreadForHero(hid) {
   return true;
 }
 
+function getEndingData() {
+  try {
+    const raw = localStorage.getItem(ENDING_KEY);
+    const data = raw ? JSON.parse(raw) : {};
+    return { DES: !!data.DES, '3DES': !!data['3DES'], AES: !!data.AES };
+  } catch (e) {
+    return { DES: false, '3DES': false, AES: false };
+  }
+}
+
+function isEndingUnlocked(hid) {
+  return !!getEndingData()[hid];
+}
+
+function unlockEndingForHero(hid) {
+  if (!hid) return false;
+  const data = getEndingData();
+  if (data[hid]) return false;
+  data[hid] = true;
+  try { localStorage.setItem(ENDING_KEY, JSON.stringify(data)); } catch (e) {}
+  return true;
+}
+
 function getActiveDreadDominion() {
   if (!G || !G.dreadMode) return null;
+  if (G.act === 3) {
+    return {
+      id: 'dread_ending',
+      name: '終幕的壓迫',
+      desc: '結局模式終幕：面對強化 1.25 倍血量的雙首領夾擊與原初之王的最終考驗。'
+    };
+  }
   if (G.act === 2) {
     return {
       id: 'dread_lee',
@@ -6537,7 +6871,9 @@ function getAscensionSummaryText(lvl) {
   }
   if (G && G.dreadMode) {
     const dom = getActiveDreadDominion();
-    lines.push(`👁️ 恐懼模式：含 A0～A5 全部規則`);
+    lines.push(G.endingMode
+      ? `🌌 結局模式：含恐懼模式與 A0～A5 全部負面增益，擊敗第二幕終焉「CodeName:Lee」後開啟終幕「???」。`
+      : `👁️ 恐懼模式：含 A0～A5 全部規則`);
     if (G.act === 2) lines.push('終焉覺醒另施加 1 層脆弱和 1 層易傷。Lee 每次覺醒獲得 1 層人工製品，偶數次覺醒清除自身負面效果。');
     if (dom) lines.push(`【${dom.name}】：${dom.desc}`);
   }
@@ -6554,7 +6890,7 @@ function openBetaInfo(title, html) {
 function openDifficultyInfo() {
   if (!G) return;
   const rules = getAscensionSummaryText(G.ascension);
-  openBetaInfo(G.dreadMode ? '恐懼模式' : `進階 A${G.ascension}`,
+  openBetaInfo(G.endingMode ? '結局模式' : (G.dreadMode ? '恐懼模式' : `進階 A${G.ascension}`),
     `<ul>${(rules || '基礎難度。').split('\n').map(rule => `<li>${rule}</li>`).join('')}</ul>
     <p>打倒至少兩隻菁英，才能從塔頂進入第二章「終焉」。</p>`);
 }
@@ -6785,7 +7121,7 @@ function recordRunStats(victory, elapsedSec, finalScore = 0) {
     }
     const hid = G.hero.id;
     const run = {
-      date: Date.now(), hero: hid, ascension: G.ascension || 0, dread: !!G.dreadMode,
+      date: Date.now(), hero: hid, ascension: G.ascension || 0, dread: !!G.dreadMode, ending: !!G.endingMode,
       victory, act: G.act, floor: G.floor, elapsedSec, score: finalScore,
       hp: G.hp, maxHp: G.maxHp, gold: G.gold, battles: G.battlesWon,
       elites: G.elitesDefeated || 0, bosses: G.bossesDefeated || 0,
@@ -6810,7 +7146,10 @@ function openHomeStats() {
     : `${String(Math.floor(st.bestTimeSec / 60)).padStart(2, '0')}:${String(st.bestTimeSec % 60).padStart(2, '0')}`;
   const asc = getAscensionData();
   const dread = getDreadData();
-  const fmtAsc = hid => dread[hid]
+  const ending = getEndingData();
+  const fmtAsc = hid => ending[hid]
+    ? `<span style="color:#ff85a2;margin-left:8px;font-size:0.84rem;">🌌 結局模式已解鎖</span>`
+    : dread[hid]
     ? `<span style="color:#f0abfc;margin-left:8px;font-size:0.84rem;">👁️ 恐懼模式已解鎖</span>`
     : (asc[hid] > 0
       ? `<span style="color:#fca5a5;margin-left:8px;font-size:0.84rem;">🔥 進階 Lv.${asc[hid]} 已解鎖</span>`
@@ -6839,12 +7178,13 @@ function openHomeStats() {
     const row = document.createElement('details');
     row.className = 'run-history-row';
     const summary = document.createElement('summary');
-    summary.textContent = `${run.victory ? '勝利' : '戰敗'} · ${GAME_DATA.heroes[run.hero]?.name || run.hero} · ${run.dread ? '恐懼' : 'A' + run.ascension} · ${new Date(run.date).toLocaleString()}`;
+    summary.textContent = `${run.victory ? '勝利' : '戰敗'} · ${GAME_DATA.heroes[run.hero]?.name || run.hero} · ${run.ending ? '結局' : (run.dread ? '恐懼' : 'A' + run.ascension)} · ${new Date(run.date).toLocaleString()}`;
     row.appendChild(summary);
     const info = document.createElement('div');
     const time = `${Math.floor(run.elapsedSec / 60)}:${String(run.elapsedSec % 60).padStart(2, '0')}`;
     const names = run.encounter.map(id => getEnemyTmpl(id)?.name || id);
-    info.textContent = `${run.act === 2 ? '終焉' : '第一幕'}第 ${run.floor} 層 · ${run.score} 分 · ${time} · 生命 ${run.hp}/${run.maxHp} · ${run.gold} 金幣 · 擊敗 ${run.elites} 隻菁英、${run.bosses} 位首領 · ${run.battles} 場勝利${names.length ? ' · 最後交戰 ' + names.join('、') : ''}`;
+    const actLbl = run.act === 3 ? '終幕' : (run.act === 2 ? '終焉' : '第一幕');
+    info.textContent = `${actLbl}第 ${run.floor} 層 · ${run.score} 分 · ${time} · 生命 ${run.hp}/${run.maxHp} · ${run.gold} 金幣 · 擊敗 ${run.elites} 隻菁英、${run.bosses} 位首領 · ${run.battles} 場勝利${names.length ? ' · 最後交戰 ' + names.join('、') : ''}`;
     row.appendChild(info);
     const loot = document.createElement('div');
     loot.textContent = '遺物 ' + (run.relics.map(id => GAME_DATA.relics[id]?.name || id).join('、') || '無')
@@ -6905,7 +7245,8 @@ const ENEMY_SKILL_SUMMARY = {
   boss:       '首回合對自己啟動暴力破解並獲得力量，之後反覆重擊並增加力量。自戰鬥開始累計受到足夠生命傷害後清空力量並眩暈一回合，再循環強制整理、重擊、二連擊後力量＋2。',
   boss_mitm:  '開場 1 層人工製品。重擊 → 棄牌堆塞干擾雜波並獲得力量 → 二連擊，偶數回合同時獲得 1 層無實體。',
   boss_ddos:  '首回合啟動核心協議，之後循環洪流淹沒、三連擊、格擋、力量 +2，且每個行動增加核心數值。生命歸零後進入無敵，在第二個敵方回合自爆。',
-  final_boss: '【終焉首領｜終焉「CodeName:Lee」】：開場 2 層人工製品與終焉鎖界（每回合最多承受最大生命五分之一的生命傷害，無條件捨去）。第 1 回合施放「你才是挑戰者」往棄牌堆塞入全狀態牌並施加 99 虛弱與 99 易傷；隨後循環：3 連斬 → 終焉審判重擊 → 終焉覺醒（+2 力量與格擋）。'
+  final_boss: '【終焉首領｜終焉「CodeName:Lee」】：開場 2 層人工製品與終焉鎖界（每回合最多承受最大生命五分之一的生命傷害，無條件捨去）。第 1 回合施放「你才是挑戰者」往棄牌堆塞入全狀態牌並施加 99 虛弱與 99 易傷；隨後循環：3 連斬 → 終焉審判重擊 → 終焉覺醒（+2 力量與格擋）。',
+  boss_primordial_wang: '【終幕最終首領｜原初之王:王條悟】：進場先手施放「你才是挑戰者+」（99 層易傷、99 層虛弱、99 層脆弱）。循環 3 次「離散之拳 45 → Rock\'n\'Roll 3×15 → 讓氣氛更加熱鬧一點吧!(力量+1)」，若仍存活則施放「一切都結束了」(力量+99) 後接 15 連擊，撐過即勝。'
 };
 const RELIC_RAR_ZH = {
   starter: '初始遺物', common: '普通遺物', uncommon: '罕見遺物',
@@ -8098,27 +8439,46 @@ function renderAscensionSelector(hid) {
   const box = document.getElementById('sel-asc-row');
   const max = getHeroMaxAscension(hid);
   selectedAscension = Math.min(max, selectedAscension);
-  dreadEnabled = dreadEnabled && isDreadUnlocked(hid) && max === MAX_ASCENSION_LEVEL;
-  const label = dreadEnabled ? '👁️ 恐懼模式' : `A${selectedAscension}`;
+  const canDread = isDreadUnlocked(hid) && max === MAX_ASCENSION_LEVEL;
+  const canEnding = canDread && isEndingUnlocked(hid);
+  endingEnabled = endingEnabled && canEnding;
+  dreadEnabled = (dreadEnabled || endingEnabled) && canDread;
+  const label = endingEnabled ? '🌌 結局' : (dreadEnabled ? '👁️ 恐懼模式' : `A${selectedAscension}`);
   const rule = ASCENSION_RULES[selectedAscension];
-  const description = dreadEnabled ? '沿用 A5 的強化，並在兩幕追加首領的支配。'
+  const description = endingEnabled
+    ? '最高難度：含恐懼模式全部負面增益，擊敗第二幕 CodeName:Lee 後開啟終幕「???」。'
+    : dreadEnabled
+    ? (canEnding ? '沿用 A5 的強化，並在兩幕追加首領的支配。（按 ▶ 可切換至「結局」模式）' : '沿用 A5 的強化，並在兩幕追加首領的支配。通關此模式後解鎖「結局」。')
     : rule ? `【${rule.name}】${rule.desc}`
     : max === 0 ? '以此角色通關後解鎖 A1。' : '基礎難度。';
   box.classList.toggle('active', selectedAscension > 0);
-  box.classList.toggle('dread-active', dreadEnabled);
+  box.classList.toggle('dread-active', dreadEnabled && !endingEnabled);
+  box.classList.toggle('ending-active', endingEnabled);
+  const nextDisabled = endingEnabled || (dreadEnabled && !canEnding) || (!dreadEnabled && selectedAscension === max && !canDread);
   box.innerHTML = `<div class="sel-asc-step beta-asc-step">
-    <button class="sel-asc-btn" aria-label="降低進階難度" onclick="stepAscensionLevel(-1)" ${selectedAscension === 0 ? 'disabled' : ''}>◀</button>
+    <button class="sel-asc-btn" aria-label="降低進階難度" onclick="stepAscensionLevel(-1)" ${selectedAscension === 0 && !dreadEnabled && !endingEnabled ? 'disabled' : ''}>◀</button>
     <span class="sel-asc-lvl">${label}</span>
-    <button class="sel-asc-btn" aria-label="提高進階難度" onclick="stepAscensionLevel(1)" ${dreadEnabled || (selectedAscension === max && !(max === MAX_ASCENSION_LEVEL && isDreadUnlocked(hid))) ? 'disabled' : ''}>▶</button>
+    <button class="sel-asc-btn" aria-label="提高進階難度" onclick="stepAscensionLevel(1)" ${nextDisabled ? 'disabled' : ''}>▶</button>
   </div><div class="sel-asc-desc">${description}</div>`;
 }
 
 function stepAscensionLevel(delta) {
   if (!previewHeroId) return;
   const max = getHeroMaxAscension(previewHeroId);
-  if (dreadEnabled && delta < 0) dreadEnabled = false;
-  else if (delta > 0 && selectedAscension === MAX_ASCENSION_LEVEL && isDreadUnlocked(previewHeroId)) dreadEnabled = true;
-  else selectedAscension = Math.max(0, Math.min(max, selectedAscension + delta));
+  const canDread = max === MAX_ASCENSION_LEVEL && isDreadUnlocked(previewHeroId);
+  const canEnding = canDread && isEndingUnlocked(previewHeroId);
+  if (endingEnabled && delta < 0) {
+    endingEnabled = false;
+    dreadEnabled = true;
+  } else if (dreadEnabled && delta > 0 && canEnding) {
+    endingEnabled = true;
+  } else if (dreadEnabled && delta < 0) {
+    dreadEnabled = false;
+  } else if (delta > 0 && selectedAscension === MAX_ASCENSION_LEVEL && canDread) {
+    dreadEnabled = true;
+  } else {
+    selectedAscension = Math.max(0, Math.min(max, selectedAscension + delta));
+  }
   selectHeroPreview(previewHeroId);
 }
 
@@ -8169,7 +8529,8 @@ function embarkGame() {
   actionToken++;
   isBusy = false;
   const baseHero = Object.assign({}, GAME_DATA.heroes[previewHeroId]);
-  const runDread = !!(dreadEnabled && isDreadUnlocked(previewHeroId));
+  const runEnding = !!(endingEnabled && isEndingUnlocked(previewHeroId) && isDreadUnlocked(previewHeroId));
+  const runDread = runEnding || !!(dreadEnabled && isDreadUnlocked(previewHeroId));
   const runAsc = runDread ? MAX_ASCENSION_LEVEL : selectedAscension;
   const startHp = (runAsc >= 3) ? Math.max(1, Math.round(baseHero.maxHp * 0.80)) : baseHero.maxHp;
   const bossPool = shuffle(['en_boss', 'en_boss_mitm', 'en_boss_ddos']);
@@ -8194,6 +8555,8 @@ function embarkGame() {
     shopRemoveCount: 0,
     ascension: runAsc,
     dreadMode: runDread,
+    endingMode: runEnding,
+    act3BossPair: null,
     incenseCount: 0,
     lamentCharges: 0,
     map: buildGraphMap(baseHero.mapFloors, runAsc),
@@ -8239,12 +8602,15 @@ function updateTopBar() {
   document.getElementById('tb-potions').classList.toggle('expanded-belt', getMaxPotionSlots() > 3);
   const ascBadge = document.getElementById('tb-asc-badge');
   if (ascBadge) {
-    ascBadge.classList.toggle('tb-dread-badge', G.dreadMode);
-    ascBadge.textContent = G.dreadMode ? `👁️ A${G.ascension}` : `A${G.ascension}`;
+    ascBadge.classList.toggle('tb-dread-badge', G.dreadMode && !G.endingMode);
+    ascBadge.classList.toggle('tb-ending-badge', !!G.endingMode);
+    ascBadge.textContent = G.endingMode ? '🌌 結局' : (G.dreadMode ? `👁️ A${G.ascension}` : `A${G.ascension}`);
   }
   document.getElementById('tb-hp').textContent = `${G.hp}/${G.maxHp}`;
   document.getElementById('tb-gold').textContent = G.gold;
-  const rText = (G.act === 2)
+  const rText = (G.act === 3)
+    ? `終幕 第 ${G.floor}/${G.map.totalFloors} 層`
+    : (G.act === 2)
     ? `終焉 第 ${G.floor}/${G.map.totalFloors} 層`
     : (G.hero.roundsPerFloor > 1
       ? `第 ${G.floor}/${G.hero.mapFloors} 層 (R${G.floor * G.hero.roundsPerFloor}/${G.hero.totalRounds})`
@@ -8616,6 +8982,23 @@ function buildHiddenTrialMap() {
   return { totalFloors: 4, nodes, edges, isHiddenAct: true };
 }
 
+function buildFinalEndingMap() {
+  const nodes = {
+    '1-2': { id: '1-2', floor: 1, col: 2, type: 'rest', visited: false, next: ['2-2'], jx: 0, jy: 0 },
+    '2-2': { id: '2-2', floor: 2, col: 2, type: 'elite', visited: false, next: ['3-2'], jx: 0, jy: 0 },
+    '3-2': { id: '3-2', floor: 3, col: 2, type: 'shop', visited: false, next: ['4-2'], jx: 0, jy: 0 },
+    '4-2': { id: '4-2', floor: 4, col: 2, type: 'rest', visited: false, next: ['5-2'], jx: 0, jy: 0 },
+    '5-2': { id: '5-2', floor: 5, col: 2, type: 'primordial_boss', visited: false, next: [], jx: 0, jy: 0 }
+  };
+  const edges = [
+    { from: '1-2', to: '2-2' },
+    { from: '2-2', to: '3-2' },
+    { from: '3-2', to: '4-2' },
+    { from: '4-2', to: '5-2' }
+  ];
+  return { totalFloors: 5, nodes, edges, isHiddenAct: true, isFinalAct: true };
+}
+
 function shouldExtendTrialMap(snap) {
   return snap.act === 2 && snap.map?.isHiddenAct && snap.map.totalFloors === 3 && snap.floor < 3;
 }
@@ -8658,6 +9041,184 @@ async function showSecondActIntro() {
   saveFloorSnapshot('wang');
   openWangIntro();
   showFsToast('🔥 終焉入口已開啟，回復 80% 最大生命。');
+}
+
+function enterFinalEndingAct() {
+  if (!G || G.act === 3) return;
+  G._shopData = null;
+  G._returnBattleLoot = null;
+  G.act = 3;
+  G.floor = 0;
+  G.currentNodeId = null;
+  G.combat = null;
+  G.act3BossPair = shuffle(['en_boss', 'en_boss_mitm', 'en_boss_ddos']).slice(0, 2);
+  G.map = buildFinalEndingMap();
+  const healAmt = Math.round(G.maxHp * 0.80);
+  G.hp = Math.min(G.maxHp, G.hp + healAmt);
+  updateTopBar();
+  saveFloorSnapshot('act3_lee_farewell');
+  showFsToast('🌌 進入終幕「???」，回復 80% 最大生命！');
+  return playAct3LeeFarewell();
+}
+
+async function showFinalActIntro() {
+  const token = ++actionToken;
+  isBusy = true;
+  showScreen('scr-act-transition');
+  await playActIntro(3, token);
+  if (token !== actionToken) return;
+  isBusy = false;
+  openMainMap(true);
+}
+
+async function playAct3LeeFarewell() {
+  const token = ++actionToken;
+  isBusy = true;
+  const scene = document.getElementById('tower-scene');
+  const heroEl = document.getElementById('tower-hero');
+  const leeEl = document.getElementById('tower-lee');
+  const dlg = document.getElementById('tower-dialog');
+  const dlgTxt = document.getElementById('tower-dialog-text');
+  const titleEl = document.getElementById('tower-scene-title');
+  scene.classList.remove('knockdown', 'dissolving', 'lee-farewell-mode');
+  scene.querySelectorAll('.tower-dissolve-mote, .lee-farewell-canvas, .lee-farewell-relic-pop').forEach(m => m.remove());
+  scene.classList.add('lee-farewell-mode');
+  dlg.classList.remove('show');
+  dlgTxt.textContent = '';
+  if (titleEl) titleEl.textContent = '終焉「CodeName:Lee」';
+  heroEl.innerHTML = getHeroSpriteSVG(G.hero.id);
+  leeEl.innerHTML = `
+    <div class="lee-farewell-wrap">
+      <div class="lee-farewell-halo"></div>
+      <img class="lee-farewell-img" alt="終焉 CodeName:Lee">
+      <div class="lee-farewell-scan"></div>
+    </div>`;
+  const leeImg = leeEl.querySelector('.lee-farewell-img');
+  const leeHalo = leeEl.querySelector('.lee-farewell-halo');
+  const leeScan = leeEl.querySelector('.lee-farewell-scan');
+  setLeeAwakenedPortrait(leeImg);
+
+  const fxCanvas = document.createElement('canvas');
+  fxCanvas.className = 'lee-farewell-canvas';
+  scene.appendChild(fxCanvas);
+
+  const relicPop = document.createElement('div');
+  relicPop.className = 'lee-farewell-relic-pop';
+  relicPop.innerHTML = `${renderRelicIcon(GAME_DATA.relics.rel_codename_lee)} <span>獲得紀念遺物：【終焉「CodeName:Lee」】</span>`;
+  scene.appendChild(relicPop);
+
+  let rafId = 0;
+  const cleanup = () => {
+    cancelAnimationFrame(rafId);
+    scene.classList.remove('lee-farewell-mode', 'dissolving');
+    fxCanvas.remove();
+    relicPop.remove();
+  };
+  const grantCommemorative = () => {
+    if (G && !G.relics.includes('rel_codename_lee')) {
+      grantRelic('rel_codename_lee');
+      updateTopBar();
+    }
+  };
+  const finish = () => {
+    towerEpilogueDoneFn = null;
+    grantCommemorative();
+    cleanup();
+    isBusy = false;
+    saveFloorSnapshot('act3_intro');
+    showFinalActIntro();
+  };
+  towerEpilogueDoneFn = finish;
+  showScreen('scr-tower-epilogue');
+  void scene.offsetWidth;
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  await sleep(reduced ? 250 : 500);
+  if (token !== actionToken) { cleanup(); return; }
+
+  dlgTxt.textContent = '「我想，都走到這一步了，是時候面對真正的挑戰了。」';
+  dlg.classList.add('show');
+  await sleep(reduced ? 500 : 1000);
+  if (token !== actionToken) { cleanup(); return; }
+
+  grantCommemorative();
+  relicPop.classList.add('show');
+  await sleep(reduced ? 900 : 2100);
+  if (token !== actionToken) { cleanup(); return; }
+
+  // 覺醒 CodeName:Lee 專屬光幕掃描＋密文粒子消逝動畫
+  if (reduced) {
+    leeImg.style.opacity = '0';
+    leeHalo.style.opacity = '0';
+    await sleep(600);
+  } else {
+    const lctx = fxCanvas.getContext('2d');
+    const sr = scene.getBoundingClientRect();
+    fxCanvas.width = Math.max(1, Math.round(sr.width));
+    fxCanvas.height = Math.max(1, Math.round(sr.height));
+    const lr = leeImg.getBoundingClientRect();
+    const cx = lr.left - sr.left + lr.width / 2;
+    const topY = lr.top - sr.top;
+    const botY = topY + lr.height;
+    const HEX = '0123456789ABCDEF';
+    const particles = [];
+    const durMs = 2800;
+    const tStart = performance.now();
+
+    await new Promise(resolve => {
+      function tick(now) {
+        if (token !== actionToken) { resolve(); return; }
+        const elapsed = now - tStart;
+        const p = Math.min(1, elapsed / durMs);
+        lctx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+
+        const maskPct = -18 + p * 124;
+        leeImg.style.setProperty('--lee-dissolve', maskPct.toFixed(1) + '%');
+        leeScan.style.setProperty('--lee-scan-y', Math.min(102, p * 105).toFixed(1) + '%');
+        leeScan.style.opacity = p < 0.96 ? '1' : '0';
+        leeHalo.style.opacity = String(Math.max(0, 1 - p * 1.15));
+        leeHalo.style.transform = `scale(${(1 + p * 0.36).toFixed(2)})`;
+
+        if (p < 0.95) {
+          const curY = botY - p * (botY - topY);
+          const halfW = lr.width * (p < 0.65 ? 0.44 : 0.26);
+          for (let k = 0; k < 6; k++) {
+            particles.push({
+              x: cx + (Math.random() - 0.5) * halfW * 2,
+              y: curY + (Math.random() - 0.5) * 14,
+              vx: (Math.random() - 0.5) * 1.2,
+              vy: -(0.8 + Math.random() * 2.1),
+              life: 1,
+              decay: 0.011 + Math.random() * 0.014,
+              sz: 2 + Math.random() * 4.5,
+              glyph: Math.random() < 0.36 ? HEX[Math.floor(Math.random() * 16)] : null,
+              col: Math.random() < 0.55 ? '#fde047' : (Math.random() < 0.8 ? '#f472b6' : '#67e8f9')
+            });
+          }
+        }
+        lctx.font = 'bold 11px monospace';
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const pt = particles[i];
+          pt.x += pt.vx; pt.y += pt.vy; pt.life -= pt.decay;
+          if (pt.life <= 0) { particles.splice(i, 1); continue; }
+          lctx.globalAlpha = pt.life;
+          lctx.fillStyle = pt.col;
+          if (pt.glyph) lctx.fillText(pt.glyph, pt.x, pt.y);
+          else lctx.fillRect(pt.x, pt.y, pt.sz, pt.sz);
+        }
+        lctx.globalAlpha = 1;
+
+        if (elapsed < durMs + 750 || particles.length > 0) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          resolve();
+        }
+      }
+      rafId = requestAnimationFrame(tick);
+    });
+  }
+  if (token !== actionToken) { cleanup(); return; }
+  finish();
 }
 
 function openWangIntro() {
@@ -8712,7 +9273,9 @@ function renderParchmentMap(canvasId, wrapId, interactive) {
   const canvas = document.getElementById(canvasId);
   canvas.classList.toggle('wide-map', M.columns === 7);
   canvas.style.height = totalH + 'px';
-  canvas.innerHTML = M.isHiddenAct
+  canvas.innerHTML = M.isFinalAct
+    ? `<div class="map-act2-banner" style="border-color:rgba(255,42,109,0.7);color:#ffe4ec;">終幕：???　火堆 → 雙首領夾擊 → 商人 → 火堆 → ???</div>`
+    : M.isHiddenAct
     ? `<div class="map-act2-banner">終焉　商人 → 火堆 → ${M.totalFloors === 4 ? 'Lee 的雙手 → ' : ''}CodeName:Lee</div>`
     : '';
 
@@ -8745,7 +9308,7 @@ function renderParchmentMap(canvasId, wrapId, interactive) {
     const tag = document.createElement('div');
     tag.className = 'map-floor-tag';
     tag.style.top = floorY(f) + 'px';
-    tag.textContent = M.isHiddenAct ? `終${f}` : (G.hero.roundsPerFloor > 1 ? `R${f * G.hero.roundsPerFloor}` : `F${f}`);
+    tag.textContent = M.isFinalAct ? `末${f}` : (M.isHiddenAct ? `終${f}` : (G.hero.roundsPerFloor > 1 ? `R${f * G.hero.roundsPerFloor}` : `F${f}`));
     canvas.appendChild(tag);
   }
 
@@ -8756,24 +9319,29 @@ function renderParchmentMap(canvasId, wrapId, interactive) {
       boss: act1Boss
         ? `最終首領：${act1Boss.name}${(G.ascension || 0) >= 5 ? '（雙重 Boss：戰勝後將連續迎戰第二位首領）' : ''}`
         : '最終首領',
-      final_boss: '終焉「CodeName:Lee」'
+      final_boss: '終焉「CodeName:Lee」',
+      primordial_boss: '???'
     }
   );
   Object.values(M.nodes).forEach(nd => {
     const btn = document.createElement('button');
     const isReach = reachable.has(nd.id);
-    const isBossNode = (nd.type === 'boss' || nd.type === 'final_boss');
+    const isBossNode = (nd.type === 'boss' || nd.type === 'final_boss' || nd.type === 'primordial_boss');
     const visType = isBossNode ? 'boss' : nd.type;
     btn.className = `map-node mn-${visType}` + (isBossNode ? ' boss-node' : '')
       + (nd.visited ? ' visited' : '') + (isReach ? ' reachable' : '');
     btn.style.left = `${colX(nd.col) + nd.jx}%`;
     btn.style.top = (floorY(nd.floor) + nd.jy) + 'px';
     const revealedType = nd.resolvedType || nd.type;
-    const roomLabel = M.isHiddenAct && nd.type === 'elite'
+    const roomLabel = M.isFinalAct && nd.type === 'elite'
+      ? `終幕夾擊菁英戰：${(G.act3BossPair || []).map(id => getEnemyTmpl(id)?.name || id).join(' ＋ ') || '隨機兩位第一幕首領'}`
+      : M.isHiddenAct && nd.type === 'elite'
       ? '終焉「Lee之左手」與終焉「Lee之右手」'
       : labelByType[revealedType] || revealedType;
-    btn.title = `${roomLabel}（${M.isHiddenAct ? '終焉 ' : ''}第 ${nd.floor} 層）`;
-    if (isBossNode) {
+    btn.title = `${roomLabel}（${M.isFinalAct ? '終幕 ' : (M.isHiddenAct ? '終焉 ' : '')}第 ${nd.floor} 層）`;
+    if (nd.type === 'primordial_boss') {
+      btn.innerHTML = `<span class="map-boss-caption" style="color:#ff85a2;">???</span><span class="map-boss-icons"><span class="map-wang-glitched"><img src="${WANG_FORM1_PORTRAIT}" alt="???"></span></span>${nd.visited ? '<span class="map-visited-mark">✓</span>' : ''}`;
+    } else if (isBossNode) {
       const bossId = nd.type === 'final_boss' ? 'en_final_boss' : (G.act1BossId || 'en_boss');
       const bTmpl = getEnemyTmpl(bossId);
       const capName = bTmpl ? bTmpl.name : '最終首領';
@@ -8833,6 +9401,12 @@ function returnToShop() {
 
 function leaveLoot() {
   const loot = G.lootState;
+  if (loot?.postLeeEnding) {
+    G.lootState = null;
+    G._returnBattleLoot = null;
+    enterFinalEndingAct();
+    return;
+  }
   G._returnBattleLoot = loot?.battle && loot.items.length ? loot : null;
   finishNode();
 }
@@ -8858,9 +9432,10 @@ function openMainMap(doSave = true) {
 
 async function playActIntro(act = 1, token = actionToken) {
   const intro = document.getElementById('act-intro');
-  document.getElementById('act-intro-chapter').textContent = act === 2 ? '第二章' : '第一章';
+  document.getElementById('act-intro-chapter').textContent = act === 3 ? '終幕' : (act === 2 ? '第二章' : '第一章');
   document.getElementById('act-intro-name').textContent = ACT_NAMES[act];
   intro.classList.toggle('ending-act', act === 2);
+  intro.classList.toggle('final-ending-act', act === 3);
   intro.classList.add('show');
   intro.setAttribute('aria-hidden', 'false');
   await sleep(window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 950 : 1800);
@@ -8970,7 +9545,8 @@ async function playLeeDreadEpilogue() {
     towerEpilogueDoneFn = null;
     isBusy = false;
     const unlockedDread = G.ascension >= MAX_ASCENSION_LEVEL && unlockDreadForHero(G.hero.id);
-    showEnding(true, false, unlockedDread);
+    const unlockedEnding = G.dreadMode && !G.endingMode && unlockEndingForHero(G.hero.id);
+    showEnding(true, false, unlockedDread, unlockedEnding);
   };
   towerEpilogueDoneFn = finish;
   showScreen('scr-tower-epilogue');
@@ -9053,7 +9629,7 @@ function enterMapNode(nodeId) {
   G.lastRoomType = roomType;
   updateTopBar();
 
-  if (['enemy', 'elite', 'boss', 'final_boss'].includes(roomType)) {
+  if (['enemy', 'elite', 'boss', 'final_boss', 'primordial_boss'].includes(roomType)) {
     const roomData = createEncounterRoomData(roomType);
     // 在戰鬥開始前立即寫入樓層快照（SL 機制：存的是剛進入此層時的血量與滿血敵人！）
     saveFloorSnapshot('combat', roomData);
@@ -9089,7 +9665,8 @@ function finishNode() {
   if (G) G._shopData = null;
   updateTopBar();
   if (G.floor >= G.map.totalFloors) {
-    if (G.act === 2) showEnding(true);
+    if (G.act === 3) showPrimordialWangEnding();
+    else if (G.act === 2) showEnding(true);
     else finishFirstAct();
     return;
   }
@@ -9123,8 +9700,28 @@ function createEncounterRoomData(kind, bossPhase = 1, forcedEnemy = null) {
   let enemies = [];
   if (forcedEnemy) {
     enemies = [makeEnemy(forcedEnemy, 1)];
+  } else if (kind === 'primordial_boss') {
+    const t = getEnemyTmpl('en_primordial_wang');
+    enemies = [{
+      ...t,
+      uid: Math.random().toString(36).slice(2),
+      hp: 666, maxHp: 666, atk: 45, blkBase: 0,
+      art: 'boss_wang_form1',
+      block: 0, vuln: 0, weak: 0, poison: 0, str: 0,
+      artifact: 0, intangible: 0, turn: 0, intent: null
+    }];
   } else if (kind === 'final_boss') {
     enemies = [makeEnemy('en_final_boss', 1)];
+  } else if (kind === 'elite' && G.act === 3) {
+    const pair = (Array.isArray(G.act3BossPair) && G.act3BossPair.length === 2)
+      ? G.act3BossPair
+      : shuffle(['en_boss', 'en_boss_mitm', 'en_boss_ddos']).slice(0, 2);
+    const makeAct3Boss = (id, flank) => {
+      const e = makeEnemy(id, 1);
+      const scaledHp = (G.lamentCharges > 0) ? 1 : Math.round(e.maxHp * 1.25);
+      return { ...e, hp: scaledHp, maxHp: Math.max(scaledHp, 1), flank };
+    };
+    enemies = [makeAct3Boss(pair[0], 'left'), makeAct3Boss(pair[1], 'right')];
   } else if (kind === 'elite' && G.act === 2) {
     enemies = [
       { ...makeEnemy('en_lee_left', 1), flank: 'left' },
@@ -9270,6 +9867,24 @@ function rollEnemyIntent(e) {
     }
     return;
   }
+  if (e.behavior === 'boss_primordial_wang') {
+    if (step <= 9) {
+      const cyc = (step - 1) % 3;
+      if (cyc === 0) {
+        e.intent = { ...mkAtk(45, 1, true), skillName: '離散之拳', wangMove: 'fist', tip: '【離散之拳】重擊造成 45 點傷害。' };
+      } else if (cyc === 1) {
+        e.intent = { ...mkAtk(15, 3), skillName: "Rock'n'Roll", wangMove: 'rock', tip: "【Rock'n'Roll】3 × 15 狂暴連擊！" };
+      } else {
+        e.intent = { ...mkBuff(1), skillName: '讓氣氛更加熱鬧一點吧!', label: '讓氣氛更加熱鬧一點吧! +1', tip: '【讓氣氛更加熱鬧一點吧!】獲得 +1 力量。' };
+      }
+    } else if (step === 10) {
+      e.intent = { ...mkBuff(99), skillName: '一切都結束了', label: '一切都結束了 +99', tip: '【一切都結束了】獲得 +99 力量！下回合發動最終 15 連擊。' };
+    } else {
+      e.intent = { ...mkAtk(1, 15, true), skillName: '最終 15 連擊', wangFinalBarrage: true, tip: '最終 15 連擊！若能撐下這 15 次攻擊，原初之王將直接敗亡。' };
+    }
+    return;
+  }
+
   if (e.behavior === 'final_boss') {
     // 終焉首領「CodeName:Lee」：T1 必放「你才是挑戰者」，T2 起 3 回合節奏（3 連斬 → 終焉審判重擊 → 終焉覺醒）
     if (step === 1) {
@@ -9485,7 +10100,8 @@ async function startCombatFromSnapshot(roomData) {
     e.str = Number.isFinite(strength) ? strength : 0;
     if (e.id === 'en_boss_mitm') {
       e.artifact = 1;
-      if (e.maxHp !== 1) e.hp = e.maxHp = G.ascension >= 4 ? 135 : 120;
+      const baseMitm = G.ascension >= 4 ? 135 : 120;
+      if (e.maxHp !== 1) e.hp = e.maxHp = G.act === 3 ? Math.round(baseMitm * 1.25) : baseMitm;
     }
     if (e.id === 'en_lee_left' || e.id === 'en_lee_right') e.artifact = G.dreadMode ? 2 : 1;
     if (e.id === 'en_boss') {
@@ -9593,17 +10209,27 @@ async function startCombatFromSnapshot(roomData) {
     pendingCardDraw: 0, nextTurnExtraDraw: 0, nextTurnExtraEnergy: 0, inTurnEnd: false
   };
 
-  // Boss 戰於我方首回合先行預載對應音軌，待敵方第 1 回合正式響起
-  if (roomData.kind === 'boss' || roomData.kind === 'final_boss') {
+  // Boss 戰於我方首回合先行預載對應音軌，待敵方第 1 回合（或王條悟型態 2 變身）正式響起
+  if (roomData.kind === 'boss' || roomData.kind === 'final_boss' || roomData.kind === 'primordial_boss') {
     getOrCreateBgmAudio(getBossBgmTrackKey(G.combat));
   }
+  const endBtnInit = document.getElementById('btn-end-turn');
+  if (endBtnInit) endBtnInit.disabled = true;
   document.getElementById('hero-sprite').innerHTML = getHeroSpriteSVG(G.hero.id);
   const fanInit = document.getElementById('hand-fan');
   if (fanInit) fanInit.innerHTML = '';
   const ewInit = document.getElementById('enemies-wrap');
   if (ewInit) ewInit.dataset.uids = '';
+  if (roomData.kind === 'primordial_boss' && enemies[0]) {
+    enemies[0]._introHidden = true;
+  }
   renderCombat();
   showScreen('scr-combat');
+
+  if (roomData.kind === 'primordial_boss' && enemies[0]) {
+    const ok = await playWangFinalBossIntro(enemies[0], token);
+    if (!ok || token !== actionToken) return;
+  }
 
   for (const enemy of enemies) {
     if (G.relics.includes('rel_salt')) applyEnemyDebuff(enemy, 'weak', 1);
@@ -9614,7 +10240,9 @@ async function startCombatFromSnapshot(roomData) {
   if (allEnemiesDefeated(enemies)) { isBusy = false; winCombat(); return; }
 
   const isDoubleBoss = (roomData.kind === 'boss' && (G.ascension || 0) >= 5);
-  const bannerTitle = G.tutorial ? '實戰教學' : isDoubleBoss
+  const bannerTitle = G.tutorial ? '實戰教學'
+    : roomData.kind === 'primordial_boss' ? '終幕 · 原初之王'
+    : isDoubleBoss
     ? ((G.combat.bossPhase === 2) ? '雙重首領 (2/2)' : '首領戰 (1/2)')
     : '戰鬥開始';
   const activeDom = (G.dreadMode && (G.act === 2 || roomData.kind !== 'boss')) ? getActiveDreadDominion() : null;
@@ -9958,6 +10586,269 @@ async function playLeeSkillCutin(title, sub, token = actionToken) {
   await sleep(waitMs);
   wrap.remove();
   return token === actionToken;
+}
+
+function drawWangStaticFrame(canvas, ctx, intensity, darkVeil = true) {
+  const w = Math.max(1, window.innerWidth);
+  const h = Math.max(1, window.innerHeight);
+  const dw = Math.min(w, 640);
+  const dh = Math.min(h, 360);
+  if (canvas.width !== dw || canvas.height !== dh) {
+    canvas.width = dw;
+    canvas.height = dh;
+  }
+  canvas.style.opacity = String(Math.max(0, Math.min(1, intensity)));
+  ctx.clearRect(0, 0, dw, dh);
+  if (darkVeil && intensity > 0.52) {
+    ctx.fillStyle = `rgba(9, 5, 16, ${Math.min(0.98, (intensity - 0.52) * 2.15)})`;
+    ctx.fillRect(0, 0, dw, dh);
+  }
+  const blocks = Math.floor(90 + intensity * 660);
+  for (let i = 0; i < blocks; i++) {
+    const bw = 4 + Math.random() * (24 + intensity * 72);
+    const bh = 2 + Math.random() * (5 + intensity * 14);
+    const bx = Math.random() * dw;
+    const by = Math.random() * dh;
+    const r = Math.random();
+    if (r < 0.64) {
+      const g = Math.floor(140 + Math.random() * 115);
+      ctx.fillStyle = `rgba(${g},${g},${Math.min(255, g + 10)},${0.18 + intensity * 0.78})`;
+    } else if (r < 0.83) {
+      ctx.fillStyle = `rgba(255,30,86,${0.25 + intensity * 0.65})`;
+    } else {
+      ctx.fillStyle = `rgba(0,240,255,${0.22 + intensity * 0.62})`;
+    }
+    ctx.fillRect(bx, by, bw, bh);
+  }
+  if (intensity > 0.35) {
+    const tears = Math.floor(intensity * 10);
+    for (let t = 0; t < tears; t++) {
+      ctx.fillStyle = t % 2 === 0 ? `rgba(255,42,109,${intensity * 0.45})` : `rgba(0,240,255,${intensity * 0.4})`;
+      ctx.fillRect(0, Math.random() * dh, dw, 1 + Math.random() * 4);
+    }
+  }
+}
+
+function animateWangStaticRamp(canvas, fromVal, toVal, durationMs, token) {
+  const ctx = canvas.getContext('2d');
+  const start = performance.now();
+  return new Promise(resolve => {
+    function step(now) {
+      if (token !== actionToken) { resolve(false); return; }
+      const p = Math.min(1, (now - start) / Math.max(1, durationMs));
+      const eased = fromVal < toVal ? (p * p * (3 - 2 * p)) : (1 - Math.pow(1 - p, 2));
+      const val = fromVal + (toVal - fromVal) * eased;
+      drawWangStaticFrame(canvas, ctx, val, true);
+      if (p < 1) requestAnimationFrame(step);
+      else resolve(true);
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+function startWangBossAuraLoop(canvas) {
+  if (!canvas || canvas.dataset.auraRunning === '1') return;
+  canvas.dataset.auraRunning = '1';
+  const ctx = canvas.getContext('2d');
+  const lowPower = document.documentElement.classList.contains('android-low-power');
+  const sparks = [];
+  const bars = [];
+  const HEX = '0123456789ABCDEF#?%!';
+  let lastTick = 0;
+
+  function loop(now) {
+    if (!canvas.isConnected) return;
+    if (lowPower && now - lastTick < 55) { requestAnimationFrame(loop); return; }
+    lastTick = now;
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(1, Math.round(rect.width));
+    const h = Math.max(1, Math.round(rect.height));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+    ctx.clearRect(0, 0, w, h);
+    const cx = w / 2, cy = h / 2;
+    const maxBars = lowPower ? 8 : 16;
+    const maxSparks = lowPower ? 20 : 44;
+
+    if (Math.random() < 0.38 && bars.length < maxBars) {
+      const side = Math.random() < 0.5 ? -1 : 1;
+      bars.push({
+        x: cx + side * (w * 0.16 + Math.random() * w * 0.24) - w * 0.08,
+        y: cy + (Math.random() - 0.5) * h * 0.78,
+        bw: w * (0.08 + Math.random() * 0.16),
+        bh: 2 + Math.random() * 5,
+        life: 4 + Math.floor(Math.random() * 6),
+        col: Math.random() < 0.45 ? '#00f0ff' : (Math.random() < 0.72 ? '#ff1e56' : '#f8fafc')
+      });
+    }
+    for (let i = bars.length - 1; i >= 0; i--) {
+      const b = bars[i];
+      ctx.fillStyle = b.col;
+      ctx.globalAlpha = Math.min(0.85, b.life / 8);
+      ctx.fillRect(b.x, b.y, b.bw, b.bh);
+      b.x += (Math.random() - 0.5) * 5;
+      if (--b.life <= 0) bars.splice(i, 1);
+    }
+
+    if (sparks.length < maxSparks) {
+      const ang = Math.random() * Math.PI * 2;
+      sparks.push({
+        x: cx + Math.cos(ang) * (w * 0.22 + Math.random() * w * 0.18),
+        y: cy + Math.sin(ang) * (h * 0.26 + Math.random() * h * 0.18),
+        vx: (Math.random() - 0.5) * 0.65,
+        vy: -(0.4 + Math.random() * 1.05),
+        sz: 2 + Math.random() * 3,
+        life: 1,
+        decay: 0.015 + Math.random() * 0.015,
+        glyph: Math.random() < 0.34 ? HEX[Math.floor(Math.random() * HEX.length)] : null,
+        col: Math.random() < 0.4 ? '#38e8ff' : (Math.random() < 0.8 ? '#ff2a6d' : '#fde047')
+      });
+    }
+    ctx.font = 'bold 10px monospace';
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const p = sparks[i];
+      p.x += p.vx; p.y += p.vy; p.life -= p.decay;
+      if (p.life <= 0) { sparks.splice(i, 1); continue; }
+      ctx.globalAlpha = p.life * 0.88;
+      ctx.fillStyle = p.col;
+      if (p.glyph) ctx.fillText(p.glyph, p.x, p.y);
+      else ctx.fillRect(p.x, p.y, p.sz, p.sz);
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+}
+
+async function playWangSkillCutin(title, sub, token = actionToken) {
+  const wrap = document.createElement('div');
+  wrap.className = 'lee-skill-cutin tone-awaken';
+  wrap.innerHTML = `
+    <div class="lee-cutin-ring" style="border-color:#ff2a6d;box-shadow:0 0 36px #ff2a6d,inset 0 0 32px #00f0ff77;"></div>
+    <div class="lee-cutin-band" style="border-color:rgba(255,42,109,0.85);background:linear-gradient(90deg,rgba(12,6,24,0.96),rgba(78,10,42,0.94),rgba(12,6,24,0.96));">
+      <div class="lee-cutin-copy">
+        <div class="lee-cutin-kicker" style="color:#67e8f9;">原初之王 · 王條悟</div>
+        <div class="lee-cutin-title" style="text-shadow:0 0 18px #ff2a6d,2px 0 0 #00f0ff;">「${title}」</div>
+        <div class="lee-cutin-sub">${sub}</div>
+      </div>
+      <img class="lee-cutin-portrait" src="${WANG_FORM2_PORTRAIT}" alt="原初之王:王條悟">
+    </div>`;
+  document.body.appendChild(wrap);
+  const waitMs = fastModeEnabled ? 820 : 1450;
+  await sleep(waitMs);
+  wrap.remove();
+  return token === actionToken;
+}
+
+async function playWangFinalBossIntro(boss, token) {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ov = document.createElement('div');
+  ov.className = 'wang-intro-overlay';
+  ov.innerHTML = `
+    <div class="wang-rift-void"></div>
+    <div class="wang-rift-crack"></div>
+    <img class="wang-intro-form1" src="${WANG_FORM1_PORTRAIT}" alt="王條悟">
+    <div class="wang-intro-dlg">
+      <div class="sp">???</div>
+      <div class="tx">「沒想到你有這個能耐走到這裡，那麼，我們開始吧?」</div>
+    </div>
+    <div class="wang-intro-callout">
+      <span>PRIMORDIAL SOVEREIGN</span>
+      <strong>原初之王：王條悟</strong>
+    </div>`;
+  const noiseCanvas = document.createElement('canvas');
+  noiseCanvas.className = 'wang-noise-canvas';
+  document.body.appendChild(ov);
+  document.body.appendChild(noiseCanvas);
+
+  const f1 = ov.querySelector('.wang-intro-form1');
+  const dlg = ov.querySelector('.wang-intro-dlg');
+  const sp = ov.querySelector('.wang-intro-dlg .sp');
+  const callout = ov.querySelector('.wang-intro-callout');
+
+  const cleanup = () => {
+    ov.remove();
+    noiseCanvas.remove();
+  };
+
+  try {
+    // 階段 1：從畫面中間撕裂整個世界（約 3 秒）
+    await sleep(60);
+    if (token !== actionToken) { cleanup(); return false; }
+    ov.classList.add('rift-open');
+    await sleep(reduced ? 1200 : 3000);
+    if (token !== actionToken) { cleanup(); return false; }
+
+    // 階段 2：雜訊王條悟從裂縫現身 → 顯露真面目並對話
+    f1.classList.add('emerged');
+    await sleep(reduced ? 450 : 950);
+    if (token !== actionToken) { cleanup(); return false; }
+    f1.classList.add('revealed');
+    sp.textContent = '王條悟';
+    dlg.classList.add('show');
+    await sleep(reduced ? 1200 : 2600);
+    if (token !== actionToken) { cleanup(); return false; }
+
+    // 階段 3：雜訊逐漸產生直到整個畫面被包圍（約 5 秒）
+    const ok1 = await animateWangStaticRamp(noiseCanvas, 0, 1, reduced ? 1600 : 5000, token);
+    if (!ok1 || token !== actionToken) { cleanup(); return false; }
+
+    // 轉換至型態 2 並在此刻正式響起最終戰 BGM！
+    boss._introHidden = false;
+    boss.art = 'boss_wang_form2';
+    renderCombat();
+    if (G && G.combat) {
+      G.combat.bossBgmStarted = true;
+      syncBgmForScreen('scr-combat');
+    }
+    ov.classList.add('phase-reveal');
+    ov.querySelector('.wang-rift-crack').style.opacity = '0';
+    f1.style.display = 'none';
+    dlg.classList.remove('show');
+    callout.classList.add('show');
+
+    // 階段 4：雜訊漸漸消散（約 5 秒），展現原初之王型態 2
+    const ok2 = await animateWangStaticRamp(noiseCanvas, 1, 0, reduced ? 1600 : 5000, token);
+    if (!ok2 || token !== actionToken) { cleanup(); return false; }
+    callout.classList.remove('show');
+    cleanup();
+
+    // 階段 5：先手施放「你才是挑戰者+」（99 層易傷、99 層虛弱、99 層脆弱）
+    const cutinOk = await playWangSkillCutin('你才是挑戰者+', '易傷 +99 · 虛弱 +99 · 脆弱 +99', token);
+    if (!cutinOk || token !== actionToken) return false;
+
+    const C = G.combat;
+    const hEl = document.getElementById('hero-unit');
+    const debuffs = [['vuln', 99, '易傷'], ['weak', 99, '虛弱'], ['frail', 99, '脆弱']];
+    const applied = [];
+    let blocked = 0;
+    for (const [k, amt, lbl] of debuffs) {
+      if (applyPlayerDebuff(C, k, amt)) applied.push(`${lbl} +${amt}`);
+      else blocked++;
+    }
+    if (applied.length > 0 && !C.rollbackUsed && G.relics.includes('rel_rollback_index')) {
+      C.rollbackUsed = true;
+      C.nextTurnExtraEnergy += 1;
+      C.nextTurnExtraDraw += 1;
+      popUnitText(hEl, '⏪ 下回 +1能 +1牌', '#fbbf24');
+    }
+    if (blocked > 0 && applied.length === 0) {
+      pulseAura(hEl, 'aura-pulse-gold');
+      showHeroEffectAnim('你才是挑戰者+', `人工製品抵禦 ×${blocked}！`, 'block');
+    } else {
+      const txt = blocked > 0 ? `${applied.join(' · ')}（人工製品抵禦 ×${blocked}）` : applied.join(' · ');
+      pulseAura(hEl, 'aura-pulse-purple');
+      showHeroEffectAnim('你才是挑戰者+', txt, 'debuff');
+    }
+    renderCombat();
+    await sleep(reduced ? 500 : 1100);
+    return token === actionToken;
+  } catch (err) {
+    cleanup();
+    return false;
+  }
 }
 
 async function injectStatusCard(cardId, dest, sourceEl, token) {
@@ -11693,6 +12584,11 @@ async function endPlayerTurn() {
     if (it.coreGrowth) e.coreProtocol += it.coreGrowth;
 
     if (it.cat === 'attack') {
+      if (e.id === 'en_primordial_wang' && it.skillName) {
+        const sub = it.wangFinalBarrage ? '承受住最終 15 連擊即獲勝！' : formatEnemyAttackHits(getEnemyAttackHits(e, C));
+        const ok = await playWangSkillCutin(it.skillName, sub, token);
+        if (!ok) return;
+      }
       const leeAttack = e.id === 'en_final_boss' ? beginLeeAttackAnimation(it.nuke, hEl) : null;
       const hits = getEnemyAttackHits(e, C);
       for (let hitIndex = 0; hitIndex < hits.length; hitIndex++) {
@@ -11701,7 +12597,7 @@ async function endPlayerTurn() {
         if (leeAttack) await leeAttack.waitForImpact(hitIndex);
         else {
           if (eEl) { eEl.classList.remove('lunge-left'); void eEl.offsetWidth; eEl.classList.add('lunge-left'); }
-          await animSleep(110);
+          await animSleep(it.wangFinalBarrage ? 42 : 110);
         }
         const raw = hits[hitIndex];
         if (token !== actionToken) return;
@@ -11751,11 +12647,21 @@ async function endPlayerTurn() {
           winCombat();
           return;
         }
-        if (!leeAttack) await animSleep(165);
+        if (!leeAttack) await animSleep(it.wangFinalBarrage ? 55 : 165);
       }
       if (leeAttack) {
         await leeAttack.finish();
         if (token !== actionToken) return;
+      }
+      if (it.wangFinalBarrage && e.hp > 0 && G.hp > 0) {
+        e.hp = 0;
+        popUnitText(eEl, '原初之王崩解！', '#ff85a2');
+        renderCombat();
+        await animSleep(480);
+        if (token !== actionToken) return;
+        isBusy = false;
+        winCombat();
+        return;
       }
       const gainedStrength = getEnemyAttackStrengthGain(e);
       if (gainedStrength > 0 && e.hp > 0 && e.intent.cat !== 'stun') {
@@ -11778,6 +12684,10 @@ async function endPlayerTurn() {
       renderCombat();
       await animSleep(230);
     } else if (it.cat === 'buff') {
+      if (e.id === 'en_primordial_wang' && it.skillName) {
+        const ok = await playWangSkillCutin(it.skillName, `力量 +${it.buffStr}`, token);
+        if (!ok) return;
+      }
       if (it.skillName === '終焉覺醒') {
         const subTxt = `+${it.buffStr} 力量 · +${it.blk} 格擋`;
         const ok = await playLeeSkillCutin(it.skillName, subTxt, token);
@@ -12346,13 +13256,25 @@ function renderCombat() {
       const u = document.createElement('div');
       u.id = 'enemy-' + e.uid;
       if (e.flank) u.dataset.flank = e.flank;
-      u.className = 'enemy-unit' + (e.id === 'en_final_boss' ? ' is-final-boss' : '');
+      u.className = 'enemy-unit'
+        + (e.id === 'en_final_boss' ? ' is-final-boss' : '')
+        + (e.id === 'en_primordial_wang' ? ' is-primordial-wang' : '');
       u.innerHTML = `
         <div class="enemy-intent"></div>
         ${e.id === 'en_final_boss' ? `<div class="lee-combat-art">
           ${getEnemySpriteSVG('boss_final', false)}
           <img class="lee-portrait-original" src="${LEE_ORIGINAL_PORTRAIT}" alt="">
           <img class="lee-portrait-awakened" alt="">
+        </div>` : e.id === 'en_primordial_wang' ? `<div class="wang-primordial-art">
+          <div class="wang-primordial-ring-outer"></div>
+          <div class="wang-primordial-ring-inner"></div>
+          <div class="wang-primordial-glow"></div>
+          <div class="wang-primordial-portrait">
+            <img class="wang-primordial-glitch-r" src="${WANG_FORM2_PORTRAIT}" alt="">
+            <img class="wang-primordial-glitch-c" src="${WANG_FORM2_PORTRAIT}" alt="">
+            <img class="wang-primordial-main" src="${WANG_FORM2_PORTRAIT}" alt="原初之王:王條悟">
+          </div>
+          <canvas class="wang-primordial-canvas"></canvas>
         </div>` : getEnemySpriteSVG(e.art)}
         <div class="unit-name">${e.name}</div>
         <div class="unit-hp-wrap">
@@ -12374,6 +13296,8 @@ function renderCombat() {
         portrait.addEventListener('load', () => portrait.parentElement.classList.add('awakened-portrait-ready'), { once: true });
         portrait.src = LEE_AWAKENED_PORTRAIT;
       }
+      const wangCanvas = u.querySelector('.wang-primordial-canvas');
+      if (wangCanvas) startWangBossAuraLoop(wangCanvas);
       u.addEventListener('mouseenter', () => {
         const cur = G?.combat?.enemies[eIdx];
         if (isEnemyTargetable(cur)) showEnemyHoverInfo(cur, u);
@@ -12402,6 +13326,7 @@ function renderCombat() {
     u.classList.remove('enemy-dead');
     u.removeAttribute('aria-hidden');
     u.classList.toggle('lee-awakened', e.art === 'boss_final_awakened');
+    u.classList.toggle('wang-intro-hidden', !!e._introHidden);
     u.classList.toggle('is-intangible', e.intangible > 0 || !!e.coreBurstTurn);
     u.classList.toggle('potion-targetable', pendingPotionSlot !== null && isEnemyTargetable(e));
     if (hpWrapEl) hpWrapEl.style.visibility = '';
@@ -12409,7 +13334,9 @@ function renderCombat() {
     let intentLabel = e.intent.label;
     if (e.intent.cat === 'attack') {
       const strengthGain = getEnemyAttackStrengthGain(e);
-      intentLabel = formatEnemyAttackHits(getEnemyAttackHits(e, C)) + (strengthGain ? ' · 力量 +' + strengthGain : '');
+      const dmgTxt = formatEnemyAttackHits(getEnemyAttackHits(e, C));
+      const skillPrefix = (e.id === 'en_primordial_wang' && e.intent.skillName) ? `${e.intent.skillName} ` : '';
+      intentLabel = skillPrefix + dmgTxt + (strengthGain ? ' · 力量 +' + strengthGain : '');
     } else if (e.intent.cat === 'buff') {
       intentLabel = e.intent.buffIntangible > 0 ? '無實體'
         : (e.intent.label || `+${e.intent.buffStr}`);
@@ -12667,13 +13594,18 @@ function winCombat() {
   const C = G.combat;
   G.battlesWon++;
   if (C.kind === 'elite') G.elitesDefeated = (G.elitesDefeated || 0) + 1;
-  if (C.kind === 'boss' || C.kind === 'final_boss') G.bossesDefeated = (G.bossesDefeated || 0) + 1;
+  if (C.kind === 'boss' || C.kind === 'final_boss' || C.kind === 'primordial_boss') G.bossesDefeated = (G.bossesDefeated || 0) + 1;
   const emergencyHeal = G.relics.includes('rel_meat_bone') && G.hp <= G.maxHp * 0.5 ? 10 : 0;
   const victoryHeal = (G.relics.includes('rel_dh') ? 5 : 0) + (G.relics.includes('rel_ede') ? 5 : 0);
   G.hp = Math.min(G.maxHp, G.hp + emergencyHeal + victoryHeal);
   updateTopBar();
 
-  if (C.kind === 'final_boss') { playLeeDreadEpilogue(); return; }
+  if (C.kind === 'primordial_boss') { showPrimordialWangEnding(); return; }
+  if (C.kind === 'final_boss') {
+    if (G.endingMode) { openEndingPostLeeLoot(); return; }
+    playLeeDreadEpilogue();
+    return;
+  }
   if (C.kind === 'boss') {
     // 進階 Lv.5【雙重 Boss】：首位首領陣亡後，立即連續迎戰第二位不同首領！
     if ((G.ascension || 0) >= 5 && (C.bossPhase || 1) === 1) {
@@ -12727,6 +13659,67 @@ function winCombat() {
   items.push({ id: 'cards', type: 'card_choice', cardIds: picks, upgradedIds: rollOfferedUpgrades(picks), label: '將 1 張卡牌加入牌組中', icon: '🃏' });
 
   openLootScreen({ title: '好好搜刮！', items, battle: true }, true);
+}
+
+function openEndingPostLeeLoot() {
+  const items = [];
+  // 3 瓶藥水獎勵
+  for (let i = 0; i < 3; i++) {
+    const pot = rollPotionByRarity({ common: 30, uncommon: 40, rare: 30 });
+    if (pot) {
+      markPotionsSeen([pot.id]);
+      items.push({ id: `end_pot_${i}_${pot.id}`, type: 'potion', potionId: pot.id, label: pot.name, desc: pot.desc });
+    }
+  }
+  // 3 個遺物獎勵（避免重複）
+  const usedRelics = new Set(G.relics);
+  for (let i = 0; i < 3; i++) {
+    const pool = Object.values(GAME_DATA.relics).filter(r =>
+      ['common', 'uncommon', 'rare'].includes(r.rarity) && !usedRelics.has(r.id)
+    );
+    if (pool.length === 0) break;
+    const weights = { common: 25, uncommon: 40, rare: 35 };
+    const rRoll = Math.random() * 100;
+    const rar = rRoll < weights.rare ? 'rare' : (rRoll < weights.rare + weights.uncommon ? 'uncommon' : 'common');
+    let cands = pool.filter(r => r.rarity === rar);
+    if (cands.length === 0) cands = pool;
+    const got = cands[Math.floor(Math.random() * cands.length)];
+    usedRelics.add(got.id);
+    markRelicsSeen([got.id]);
+    items.push({ id: `end_rel_${i}_${got.id}`, type: 'relic', relicId: got.id, label: got.name, desc: got.desc, icon: got.icon });
+  }
+  // 4 個特殊升級卡牌自選獎勵（DES + 3DES 全職業金/藍/白卡池 ＋ 無色卡池）
+  const allHeroCards = availableCardTemplates().filter(c =>
+    (c.hero === 'DES' || c.hero === '3DES') && c.type !== 'status' && c.type !== 'curse'
+  );
+  const rareIds = allHeroCards.filter(c => c.rarity === 'rare').map(c => c.id);
+  const uncommonIds = allHeroCards.filter(c => c.rarity === 'uncommon').map(c => c.id);
+  const commonIds = allHeroCards.filter(c => c.rarity === 'common').map(c => c.id);
+  const neutralIds = availableCardTemplates().filter(c =>
+    c.hero === 'NEUTRAL' && c.type !== 'status' && c.type !== 'curse' && c.rarity !== 'event'
+  ).map(c => c.id);
+  if (rareIds.length) items.push({
+    id: 'end_card_rare', type: 'card_choice', cardIds: rareIds, allUpgraded: true,
+    modalTitle: '🌟 自選 1 張升級金卡（DES / 3DES）',
+    label: '自選 1 張升級金卡（DES / 3DES 全池）', icon: '🌟'
+  });
+  if (uncommonIds.length) items.push({
+    id: 'end_card_uncommon', type: 'card_choice', cardIds: uncommonIds, allUpgraded: true,
+    modalTitle: '🔷 自選 1 張升級藍卡（DES / 3DES）',
+    label: '自選 1 張升級藍卡（DES / 3DES 全池）', icon: '🔷'
+  });
+  if (commonIds.length) items.push({
+    id: 'end_card_common', type: 'card_choice', cardIds: commonIds, allUpgraded: true,
+    modalTitle: '⚪ 自選 1 張升級白卡（DES / 3DES）',
+    label: '自選 1 張升級白卡（DES / 3DES 全池）', icon: '⚪'
+  });
+  if (neutralIds.length) items.push({
+    id: 'end_card_neutral', type: 'card_choice', cardIds: neutralIds, allUpgraded: true,
+    modalTitle: '💎 自選 1 張升級無色卡（無色全池）',
+    label: '自選 1 張升級無色卡（無色全池）', icon: '💎'
+  });
+
+  openLootScreen({ title: '終焉戰利品 · 迎向最終之幕', items, battle: false, postLeeEnding: true }, true);
 }
 
 function generateChestLoot() {
@@ -12837,15 +13830,15 @@ function claimLootItem(idx) {
     renderLootList();
   } else if (it.type === 'card_choice') {
     markCardsSeen(it.cardIds);
-    const cards = it.cardIds.map(id => makeOfferedCard(id, it.upgradedIds));
-    openCustomCardModal('🃏 選擇 1 張卡牌加入牌組', cards, picked => {
+    const cards = it.cardIds.map(id => it.allUpgraded ? prepareAcquiredCard(cloneCard(id, true)) : makeOfferedCard(id, it.upgradedIds));
+    openCustomCardModal(it.modalTitle || '🃏 選擇 1 張卡牌加入牌組', cards, picked => {
       addCardToDeck(picked);
       G.lootState.items.splice(idx, 1);
       closeCardModal();
       updateTopBar();
       renderLootList();
       spawnCardToDeckFly(picked);
-    }, false, true);
+    }, false, !it.allUpgraded);
   }
 }
 
@@ -14625,7 +15618,8 @@ function closeCardModal() {
 }
 
 function calcRunScore(victory, elapsedSec, towerKnockdown = false) {
-  const totalFloors = (G.act === 2) ? (G.hero.mapFloors + G.floor) : G.floor;
+  const totalFloors = (G.act === 3) ? (G.hero.mapFloors + 4 + G.floor)
+    : (G.act === 2) ? (G.hero.mapFloors + G.floor) : G.floor;
   const floorPts = totalFloors * 20;
   const battlePts = (G.battlesWon || 0) * 25;
   const elitePts = (G.elitesDefeated || 0) * 60;
@@ -14635,10 +15629,10 @@ function calcRunScore(victory, elapsedSec, towerKnockdown = false) {
   const forgePts = upgCount * 15;
   const goldPts = Math.floor((G.gold || 0) * 0.5);
   const hpPts = victory ? (G.hp * 3) : 0;
-  const clearPts = victory ? ((G.act === 2 && !towerKnockdown) ? 550 : 200) : 0;
+  const clearPts = victory ? (G.act === 3 ? 1000 : ((G.act === 2 && !towerKnockdown) ? 550 : 200)) : 0;
   const speedPts = (victory && elapsedSec > 0 && elapsedSec < 900) ? Math.max(0, Math.round((900 - elapsedSec) / 9)) : 0;
   const baseScore = floorPts + battlePts + elitePts + bossPts + relicPts + forgePts + goldPts + hpPts + clearPts + speedPts;
-  const ascMult = G.dreadMode ? 2.30 : (1 + (G.ascension || 0) * 0.15);
+  const ascMult = G.endingMode ? 3.00 : (G.dreadMode ? 2.30 : (1 + (G.ascension || 0) * 0.15));
   const finalScore = Math.round(baseScore * ascMult);
   // 將本場戰績與分數編碼為實質雜湊密文（末段 8 位十六進位封裝本場最終分數）
   const scoreHex = finalScore.toString(16).toUpperCase().padStart(8, '0');
@@ -14658,7 +15652,7 @@ function calcRunScore(victory, elapsedSec, towerKnockdown = false) {
   return { finalScore, baseScore, ascMult, cipherHex, parts };
 }
 
-function showEnding(victory, towerKnockdown = false, unlockedDread = false) {
+function showEnding(victory, towerKnockdown = false, unlockedDread = false, unlockedEnding = false) {
   if (G?.tutorial) { finishTutorial(victory); return; }
   if (!G || G.runRecorded) return;
   G.runRecorded = true;
@@ -14669,7 +15663,7 @@ function showEnding(victory, towerKnockdown = false, unlockedDread = false) {
   const unlockedAsc = victory ? unlockAscensionForHero(G.hero.id) : 0;
   clearSaveData();
   const elapsed = document.getElementById('tb-timer').textContent;
-  const ascLabel = G.dreadMode ? ' · 👁️ 恐懼模式' : (G.ascension > 0 ? ` · 進階 Lv.${G.ascension}` : '');
+  const ascLabel = G.endingMode ? ' · 🌌 結局模式' : (G.dreadMode ? ' · 👁️ 恐懼模式' : (G.ascension > 0 ? ` · 進階 Lv.${G.ascension}` : ''));
   document.getElementById('end-title').textContent = towerKnockdown
     ? `登頂成功 · ${G.hero.name}${ascLabel}`
     : victory
@@ -14689,11 +15683,17 @@ function showEnding(victory, towerKnockdown = false, unlockedDread = false) {
     if (unlockedDread) {
       badges += `<br><span style="display:inline-block;margin-top:8px;padding:4px 14px;border-radius:999px;background:rgba(88,28,135,0.72);border:1.5px solid #e879f9;color:#fae8ff;font-weight:900;">👁️ 已為【${G.hero.name}】解鎖【恐懼模式】！</span>`;
     }
+    if (unlockedEnding) {
+      badges += `<br><span style="display:inline-block;margin-top:8px;padding:4px 14px;border-radius:999px;background:linear-gradient(90deg,rgba(76,5,25,0.88),rgba(30,27,75,0.88));border:1.5px solid #ff2a6d;color:#ffe4ec;font-weight:900;box-shadow:0 0 14px rgba(255,42,109,0.5);">🌌 已為【${G.hero.name}】解鎖最高難度【結局】！</span>`;
+    }
     subEl.innerHTML = baseTxt + badges;
   } else {
-    subEl.textContent = `止步於${G.act === 2 ? '終焉 ' : ''}第 ${G.floor} 層 ｜ 耗時 ${elapsed}`;
+    const actPrefix = G.act === 3 ? '終幕 ' : (G.act === 2 ? '終焉 ' : '');
+    subEl.textContent = `止步於${actPrefix}第 ${G.floor} 層 ｜ 耗時 ${elapsed}`;
   }
-  const multTxt = G.dreadMode
+  const multTxt = G.endingMode
+    ? ` × 結局 (${scoreInfo.ascMult.toFixed(2)}×)`
+    : G.dreadMode
     ? ` × 恐懼 (${scoreInfo.ascMult.toFixed(2)}×)`
     : (G.ascension > 0 ? ` × A${G.ascension} (${scoreInfo.ascMult.toFixed(2)}×)` : '');
   const bestBadge = isNewBest
@@ -14710,7 +15710,87 @@ function showEnding(victory, towerKnockdown = false, unlockedDread = false) {
       ${victory ? `CIPHERTEXT: ${scoreInfo.cipherHex}` : `ENCRYPTION BROKEN · DIGEST: ${scoreInfo.cipherHex}`}
     </div>
   `;
+  document.querySelectorAll('#scr-end button').forEach(b => { b.disabled = false; b.style.visibility = ''; });
   showScreen('scr-end');
+}
+
+async function showPrimordialWangEnding() {
+  if (!G || G.runRecorded) return;
+  const token = ++actionToken;
+  G.runRecorded = true;
+  if (timerHandle) clearInterval(timerHandle);
+
+  // 先完整寫入遊玩紀錄並清除進行中存檔，確保後續崩潰絕對保留所有戰績！
+  const elapsedSec = Math.floor((Date.now() - G.startTime) / 1000) + (G.savedElapsedSec || 0);
+  const scoreInfo = calcRunScore(true, elapsedSec, false);
+  const isNewBest = recordRunStats(true, elapsedSec, scoreInfo.finalScore);
+  unlockAscensionForHero(G.hero.id);
+  unlockDreadForHero(G.hero.id);
+  unlockEndingForHero(G.hero.id);
+  clearSaveData();
+
+  const elapsed = document.getElementById('tb-timer').textContent;
+  document.getElementById('end-title').textContent = '原初之王：王條悟';
+  document.getElementById('end-sub').innerHTML = `
+    <div style="font-size:1.18rem;font-weight:900;color:#ffe4ec;text-shadow:0 0 14px #ff2a6d,2px 0 0 rgba(0,240,255,0.65);margin:8px 0 14px;line-height:1.65;">
+      「現在你已經成為這世界的王了，離開吧，這裡甚麼也不剩了」
+    </div>
+    <div style="font-size:0.86rem;color:#cbd5e1;">
+      總耗時 ${elapsed} ｜ 勝場 ${G.battlesWon} ｜ 收集遺物 ${G.relics.length} 件 ｜ 牌組 ${G.deck.length} 張
+    </div>`;
+  const bestBadge = isNewBest
+    ? `<span style="display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:rgba(234,179,8,0.22);border:1px solid #facc15;color:#fde047;font-size:0.78rem;vertical-align:middle;">✨ 歷史新高</span>`
+    : '';
+  document.getElementById('end-cipher').innerHTML = `
+    <div style="font-family:'Microsoft JhengHei',sans-serif;font-size:1.38rem;font-weight:900;color:#fde047;margin-bottom:6px;">
+      🏅 最終分數：${scoreInfo.finalScore.toLocaleString()} 分${bestBadge}
+    </div>
+    <div style="font-family:'Microsoft JhengHei',sans-serif;font-size:0.82rem;color:#cbd5e1;line-height:1.5;margin-bottom:8px;">
+      ${scoreInfo.parts.join(' ｜ ')} × 結局 (${scoreInfo.ascMult.toFixed(2)}×)
+    </div>
+    <div style="font-size:0.76rem;color:#ff85a2;opacity:0.92;">
+      WORLD_SEED_CONSUMED · DIGEST: ${scoreInfo.cipherHex}
+    </div>`;
+  // 結算期間鎖定按鈕，讓 5 秒雜訊覆蓋與崩潰完整呈現
+  document.querySelectorAll('#scr-end button').forEach(b => { b.disabled = true; b.style.visibility = 'hidden'; });
+  showScreen('scr-end');
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const noiseCanvas = document.createElement('canvas');
+  noiseCanvas.className = 'wang-noise-canvas';
+  document.body.appendChild(noiseCanvas);
+  await animateWangStaticRamp(noiseCanvas, 0, 1, reduced ? 2000 : 5000, token);
+
+  // 切斷音樂並輸出短促爆音雜訊（安全包覆）
+  try { pauseOtherBgmTracks(null); } catch (e) {}
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (AudioCtx) {
+      const actx = new AudioCtx();
+      const buf = actx.createBuffer(1, actx.sampleRate * 0.22, actx.sampleRate);
+      const chData = buf.getChannelData(0);
+      for (let i = 0; i < chData.length; i++) chData[i] = (Math.random() * 2 - 1) * 0.18;
+      const src = actx.createBufferSource();
+      src.buffer = buf;
+      src.connect(actx.destination);
+      src.start();
+    }
+  } catch (e) {}
+
+  // 故意使遊戲進入不可逆崩潰畫面（所有遊玩紀錄已於前面安全寫入 localStorage，重新開啟遊戲即可檢視）
+  document.body.innerHTML = `
+    <div class="wang-crash-screen" role="alert">
+      <div class="wang-crash-code">FATAL EXCEPTION: 0x00000666 [WORLD_INSTANCE_TERMINATED]</div>
+      <div class="wang-crash-dump">Process: com.cryptospire.next (PID 666)
+Signal: SIGSEGV (SEGV_MAPERR) at 0x0000000000000666
+Cause: Primordial Sovereign memory space collapsed — nothing remains.
+Archive: Play record &amp; clear score flushed safely to local storage.
+Status: Application halted. Restart required.</div>
+      <div class="wang-crash-whisper">「現在你已經成為這世界的王了，離開吧，這裡甚麼也不剩了」</div>
+    </div>`;
+  setTimeout(() => {
+    throw new Error('FATAL EXCEPTION 0x00000666: CRYPTO_SPIRE_WORLD_TERMINATED (Run record preserved)');
+  }, 60);
 }
 
 // 防止平板 / 手機雙擊放大，並提供全螢幕模式＋精準可視高度同步
