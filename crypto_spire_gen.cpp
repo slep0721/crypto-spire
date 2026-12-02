@@ -3795,7 +3795,10 @@ html.android-low-power :is(.map-node.reachable, #chest-stage-btn) {
   filter: drop-shadow(0 0 8px #ff524da0) drop-shadow(0 0 18px #a71963bf);
   animation: leeAuraBreath 2.6s ease-in-out infinite;
 }
-html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art { animation: none; }
+html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art {
+  filter: drop-shadow(0 0 10px #ff524db8);
+  animation: none;
+}
 @keyframes leeAuraBreath {
   50% { filter: drop-shadow(0 0 12px #ff8259dd) drop-shadow(0 0 26px #c6246988); }
 }
@@ -4319,15 +4322,13 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art { animation: n
 .dungeon-bg-svg-lee {
   position: absolute; inset: 0; width: 100%; height: 100%;
   pointer-events: none; z-index: 0; display: none;
+  contain: strict; transform: translateZ(0);
 }
 .dungeon-scene.theme-human-city > .dungeon-bg-svg,
 .dungeon-scene.theme-void > .dungeon-bg-svg,
 .dungeon-scene.theme-final-lee > .dungeon-bg-svg { display: none; }
 .dungeon-scene.theme-human-city > .dungeon-bg-svg-hc { display: block; }
-.dungeon-scene.theme-final-lee > .dungeon-bg-svg-lee { display: block; transition: filter 0.8s ease; }
-.dungeon-scene.theme-final-lee.lee-phase2 > .dungeon-bg-svg-lee {
-  filter: contrast(1.09) saturate(1.26) brightness(1.04);
-}
+.dungeon-scene.theme-final-lee > .dungeon-bg-svg-lee { display: block; }
 .dungeon-scene.theme-void > .dungeon-bg-svg-void {
   display: block;
   animation: voidBgDrift 9s ease-in-out infinite;
@@ -4355,15 +4356,15 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art { animation: n
   border-top: none;
 }
 
-/* 終焉「CodeName:Lee」王座殿專屬動態特效（全轉由單一輕量 GPU Canvas 繪製，杜絕行動端 SVG 全畫面重繪卡頓） */
+/* 終焉「CodeName:Lee」王座殿專屬動態特效（預烘烤離屏貼圖＋零配置 GPU Canvas，穩定 60–120+ FPS） */
 #lee-fx-layer {
   position: absolute; inset: 0; pointer-events: none; z-index: 1;
-  display: none; overflow: hidden; contain: strict;
+  display: none; overflow: hidden; contain: strict; transform: translateZ(0);
 }
 .dungeon-scene.theme-final-lee #lee-fx-layer { display: block; }
 #lee-fx-canvas {
   position: absolute; inset: 0; width: 100%; height: 100%;
-  will-change: contents;
+  transform: translateZ(0);
 }
 
 /* 第一章變體「人類之都」進場章節橫幅色調 */
@@ -4452,6 +4453,8 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art { animation: n
 }
 html.android-low-power .dungeon-scene.theme-void > .dungeon-bg-svg-void,
 html.android-low-power .void-scanline-layer { animation: none; }
+html.android-low-power #void-noise-canvas { mix-blend-mode: normal; opacity: 0.56; }
+html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgba(11, 6, 22, 0.88); }
 
 /* 3 敵人編隊全解析度防重疊排版（適用人類之都強怪與群怪菁英） */
 #battle-stage.has-multi-3 {
@@ -7532,6 +7535,7 @@ function getActiveSceneTheme() {
 function syncDungeonBackdrops() {
   const theme = getActiveSceneTheme();
   const isLeePhase2 = theme === 'final-lee' && !!(G && G.combat && Array.isArray(G.combat.enemies) && G.combat.enemies.some(e => e.art === 'boss_final_awakened'));
+  leeFxPhase2 = isLeePhase2;
   document.querySelectorAll('.dungeon-scene').forEach(sc => {
     sc.classList.toggle('theme-human-city', theme === 'human-city');
     sc.classList.toggle('theme-void', theme === 'void');
@@ -7544,8 +7548,91 @@ function syncDungeonBackdrops() {
   else stopLeeCombatFx();
 }
 
+let leeFxCleanup = null;
+let leeFxSprites = null;
+let leeFxPhase2 = false;
+
+function buildLeeFxSprites() {
+  if (leeFxSprites) return leeFxSprites;
+  const mk = (w, h, fn) => {
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    fn(c.getContext('2d'), w, h);
+    return c;
+  };
+  const drawTri = (g, cx, cy, r, ang) => {
+    g.beginPath();
+    for (let k = 0; k < 3; k++) {
+      const a = ang + k * (Math.PI * 2 / 3);
+      const px = cx + Math.cos(a) * r, py = cy + Math.sin(a) * r;
+      if (k === 0) g.moveTo(px, py); else g.lineTo(px, py);
+    }
+    g.closePath();
+    g.stroke();
+  };
+  const outerRing = mk(304, 304, (g, w, h) => {
+    const cx = w * 0.5, cy = h * 0.5;
+    g.strokeStyle = '#e6be6a';
+    g.lineWidth = 3.2;
+    g.lineCap = 'round';
+    g.beginPath();
+    for (let t = 0; t < 8; t++) {
+      const a = t * (Math.PI / 4);
+      g.moveTo(cx + Math.cos(a) * 126, cy + Math.sin(a) * 126);
+      g.lineTo(cx + Math.cos(a) * 142, cy + Math.sin(a) * 142);
+    }
+    g.stroke();
+  });
+  const makeMidRing = (ringCol, triCol) => mk(272, 272, (g, w, h) => {
+    const cx = w * 0.5, cy = h * 0.5;
+    g.strokeStyle = ringCol;
+    g.lineWidth = 2.8;
+    g.setLineDash([20, 12]);
+    g.beginPath(); g.arc(cx, cy, 112, 0, Math.PI * 2); g.stroke();
+    g.setLineDash([]);
+    g.strokeStyle = triCol;
+    g.lineWidth = 2.2;
+    drawTri(g, cx, cy, 122, Math.PI / 2);
+  });
+  const innerTri = mk(272, 272, (g, w, h) => {
+    g.strokeStyle = '#e6be6a';
+    g.lineWidth = 2.2;
+    drawTri(g, w * 0.5, h * 0.5, 122, -Math.PI / 2);
+  });
+  const makeGlowDot = (sz, c0, c1, c2) => mk(sz, sz, (g, w, h) => {
+    const r = w * 0.5;
+    const gr = g.createRadialGradient(r, r, 0, r, r, r);
+    gr.addColorStop(0, c0);
+    gr.addColorStop(0.45, c1);
+    gr.addColorStop(1, c2);
+    g.fillStyle = gr;
+    g.fillRect(0, 0, w, h);
+  });
+  const GLYPHS = ['3DES', 'KEY', 'LOCK', 'E-D-E', '◇', '0xEE', 'FIN'];
+  const makeGlyphs = (col) => GLYPHS.map(txt => mk(72, 26, (g) => {
+    g.font = 'bold 16px Consolas, monospace';
+    g.textBaseline = 'middle';
+    g.fillStyle = col;
+    g.fillText(txt, 2, 14);
+  }));
+  leeFxSprites = {
+    outerRing,
+    midRingP1: makeMidRing('rgba(225,29,72,0.82)', 'rgba(244,63,94,0.58)'),
+    midRingP2: makeMidRing('rgba(251,113,133,0.92)', 'rgba(253,224,71,0.68)'),
+    innerTri,
+    emberGold: makeGlowDot(24, '#fef9c3', 'rgba(251,191,36,0.85)', 'rgba(251,191,36,0)'),
+    emberRed: makeGlowDot(24, '#ffe4e6', 'rgba(244,63,94,0.88)', 'rgba(244,63,94,0)'),
+    circuitOrb: makeGlowDot(36, '#fef08a', 'rgba(251,191,36,0.62)', 'rgba(244,63,94,0)'),
+    brazierGlow: makeGlowDot(128, 'rgba(254,240,138,0.55)', 'rgba(245,158,11,0.24)', 'rgba(225,29,72,0)'),
+    glyphsP1: makeGlyphs('#e6be6a'),
+    glyphsP2: makeGlyphs('#fb7185')
+  };
+  return leeFxSprites;
+}
+
 function stopLeeCombatFx() {
   if (leeFxRaf) { cancelAnimationFrame(leeFxRaf); leeFxRaf = 0; }
+  if (leeFxCleanup) { leeFxCleanup(); leeFxCleanup = null; }
 }
 
 function startLeeCombatFx() {
@@ -7555,36 +7642,37 @@ function startLeeCombatFx() {
   if (leeFxRaf) return;
 
   const ctx = canvas.getContext('2d', { alpha: true });
+  const spr = buildLeeFxSprites();
   const lowPower = document.documentElement.classList.contains('android-low-power')
     || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const GLYPHS = ['3DES', 'KEY', 'LOCK', 'E-D-E', '◇', '0xEE', 'FIN'];
-  const maxEmbers = lowPower ? 26 : 46;
+  const maxEmbers = lowPower ? 30 : 48;
   const embers = Array.from({ length: maxEmbers }, (_, i) => ({
     x: 120 + Math.random() * 1360,
     y: Math.random() * 880,
-    vy: 28 + Math.random() * 48,
+    vy: 30 + Math.random() * 50,
     phase: Math.random() * Math.PI * 2,
     amp: 8 + Math.random() * 16,
-    size: 2.2 + Math.random() * 3.4,
+    sz: 9 + Math.random() * 11,
     crimson: i % 3 === 0,
-    alpha: 0.36 + Math.random() * 0.52
+    alpha: 0.42 + Math.random() * 0.50
   }));
-  const runeCnt = lowPower ? 5 : 9;
+  const runeCnt = lowPower ? 6 : 9;
   const runes = Array.from({ length: runeCnt }, () => ({
-    x: 140 + Math.random() * 1320,
+    x: 140 + Math.random() * 1300,
     y: Math.random() * 860,
-    vy: 14 + Math.random() * 18,
-    txt: GLYPHS[Math.floor(Math.random() * GLYPHS.length)],
-    alpha: 0.16 + Math.random() * 0.18
+    vy: 15 + Math.random() * 18,
+    idx: Math.floor(Math.random() * spr.glyphsP1.length),
+    alpha: 0.18 + Math.random() * 0.18
   }));
-  const waves = [{ r: 40, a: 0.55 }];
+  // 固定容量震波池（零陣列 GC 配置）
+  const waves = [{ active: true, r: 42, a: 0.52 }, { active: false, r: 0, a: 0 }, { active: false, r: 0, a: 0 }];
 
-  // 僅於尺寸變動時重設畫布解析度（上限 720px 寬，杜絕每幀 DOM layout reflow 與高解析填色瓶頸）
-  let cachedW = 0, cachedH = 0, sScale = 1, ox = 0, oy = 0;
+  // 僅於尺寸變更時配置畫布緩衝（手機上限 540px、桌面 960px 寬由 GPU 硬體縮放，穩定 60–120+ FPS）
+  let cachedW = 0, cachedH = 0, sScale = 1, ox = 0, oy = 0, astroX = 0, astroY = 0;
   const syncSize = () => {
     const lw = Math.max(1, layer.clientWidth);
     const lh = Math.max(1, layer.clientHeight);
-    const maxW = lowPower ? 560 : 760;
+    const maxW = lowPower ? 540 : 960;
     const ratio = Math.min(1, maxW / lw);
     const w = Math.max(1, Math.round(lw * ratio));
     const h = Math.max(1, Math.round(lh * ratio));
@@ -7594,196 +7682,194 @@ function startLeeCombatFx() {
       sScale = Math.max(w / 1600, h / 900);
       ox = (w - 1600 * sScale) * 0.5;
       oy = (h - 900 * sScale) * 0.5;
+      astroX = ox + 800 * sScale;
+      astroY = oy + 278 * sScale;
     }
   };
   syncSize();
   const onResize = () => syncSize();
   window.addEventListener('resize', onResize);
+  leeFxCleanup = () => window.removeEventListener('resize', onResize);
 
   let lastTs = performance.now();
-  let lastDraw = 0;
   let lastWave = lastTs;
   let elapsed = 0;
-  // 行動端穩定鎖定 ~30 FPS (33ms)，桌面端流暢 ~45-60 FPS (22ms)，絕不掉回卡頓的 10 FPS
-  const frameInterval = lowPower ? 33 : 22;
-
-  const drawTriangle = (r, angle) => {
-    ctx.beginPath();
-    for (let k = 0; k < 3; k++) {
-      const a = angle + k * (Math.PI * 2 / 3);
-      const px = Math.cos(a) * r, py = Math.sin(a) * r;
-      if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-    }
-    ctx.closePath();
-    ctx.stroke();
-  };
 
   const drawFrame = (now) => {
     if (getActiveSceneTheme() !== 'final-lee' || currentScreenId !== 'scr-combat') {
-      window.removeEventListener('resize', onResize);
       stopLeeCombatFx();
       return;
     }
+    // 不人為限幀：完全貼合螢幕原生刷新率（60Hz / 90Hz / 120Hz）以 Delta-Time 流暢運行！
     leeFxRaf = requestAnimationFrame(drawFrame);
-    if (now - lastDraw < frameInterval) return;
-    const dt = Math.min(0.08, (now - lastTs) / 1000);
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) * 0.001));
     lastTs = now;
-    lastDraw = now;
     elapsed += dt;
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, cachedW, cachedH);
-    // 與 SVG viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" 像素級精準對齊！
     ctx.setTransform(sScale, 0, 0, sScale, ox, oy);
 
-    const p2 = !!(G && G.combat && Array.isArray(G.combat.enemies) && G.combat.enemies.some(e => e.art === 'boss_final_awakened'));
+    const p2 = leeFxPhase2;
     const spd = p2 ? 1.85 : 1.0;
 
-    // 1. 彩窗斜射光束（極輕量兩道半透明多邊形）
+    // 1. 彩窗斜射光束（零字串配置）
     const rayShift = Math.sin(elapsed * (p2 ? 1.1 : 0.65)) * 18;
-    ctx.fillStyle = p2 ? 'rgba(244,63,94,0.075)' : 'rgba(225,29,72,0.048)';
+    ctx.fillStyle = p2 ? '#f43f5e' : '#e11d48';
+    ctx.globalAlpha = p2 ? 0.08 : 0.05;
     ctx.beginPath();
     ctx.moveTo(300 + rayShift, 90); ctx.lineTo(445 + rayShift, 90);
     ctx.lineTo(580 + rayShift, 610); ctx.lineTo(420 + rayShift, 610);
-    ctx.closePath(); ctx.fill();
-    ctx.beginPath();
     ctx.moveTo(1060 - rayShift, 90); ctx.lineTo(1205 - rayShift, 90);
     ctx.lineTo(1320 - rayShift, 610); ctx.lineTo(1165 - rayShift, 610);
-    ctx.closePath(); ctx.fill();
+    ctx.fill();
 
-    // 2. 三重密鑰星盤反向旋轉（800, 278 精準疊合靜態王座殿星盤）
-    ctx.save();
-    ctx.translate(800, 278);
-    // 外環刻度順時針旋轉
-    const aOuter = elapsed * 0.16 * spd;
-    ctx.save();
-    ctx.rotate(aOuter);
-    ctx.strokeStyle = 'rgba(230,190,106,0.72)';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    for (let t = 0; t < 8; t++) {
-      const ang = t * (Math.PI / 4);
-      ctx.moveTo(Math.cos(ang) * 126, Math.sin(ang) * 126);
-      ctx.lineTo(Math.cos(ang) * 141, Math.sin(ang) * 141);
-    }
-    ctx.stroke();
-    ctx.restore();
+    // 2. 三重密鑰星盤（直接矩陣旋轉 + 預烘烤貼圖，零 save/restore 堆疊開銷）
+    const a1 = elapsed * 0.16 * spd;
+    let cs = Math.cos(a1) * sScale, sn = Math.sin(a1) * sScale;
+    ctx.globalAlpha = 0.82;
+    ctx.setTransform(cs, sn, -sn, cs, astroX, astroY);
+    ctx.drawImage(spr.outerRing, -152, -152);
 
-    // 中環緋紅虛線與倒三角逆時針旋轉
-    const aMid = -elapsed * 0.24 * spd;
-    ctx.save();
-    ctx.rotate(aMid);
-    ctx.strokeStyle = p2 ? 'rgba(244,63,94,0.88)' : 'rgba(225,29,72,0.78)';
-    ctx.lineWidth = 2.8;
-    ctx.setLineDash([20, 12]);
-    ctx.beginPath(); ctx.arc(0, 0, 112, 0, Math.PI * 2); ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.strokeStyle = 'rgba(244,63,94,0.58)';
-    ctx.lineWidth = 2.2;
-    drawTriangle(122, Math.PI / 2);
-    ctx.restore();
+    const a2 = -elapsed * 0.24 * spd;
+    cs = Math.cos(a2) * sScale; sn = Math.sin(a2) * sScale;
+    ctx.globalAlpha = 0.92;
+    ctx.setTransform(cs, sn, -sn, cs, astroX, astroY);
+    ctx.drawImage(p2 ? spr.midRingP2 : spr.midRingP1, -136, -136);
 
-    // 內環正三角順時針旋轉
-    ctx.save();
-    ctx.rotate(elapsed * 0.19 * spd);
-    ctx.strokeStyle = 'rgba(230,190,106,0.58)';
-    ctx.lineWidth = 2.2;
-    drawTriangle(122, -Math.PI / 2);
-    ctx.restore();
+    const a3 = elapsed * 0.19 * spd;
+    cs = Math.cos(a3) * sScale; sn = Math.sin(a3) * sScale;
+    ctx.globalAlpha = 0.72;
+    ctx.setTransform(cs, sn, -sn, cs, astroX, astroY);
+    ctx.drawImage(spr.innerTri, -136, -136);
 
-    // 中央鎖孔脈動光圈（取代昂貴的 SVG filter: drop-shadow）
+    ctx.setTransform(sScale, 0, 0, sScale, ox, oy);
+
+    // 中央鎖孔脈動光圈
     const corePulse = 0.5 + 0.5 * Math.sin(elapsed * (p2 ? 4.2 : 2.1));
-    ctx.strokeStyle = p2
-      ? `rgba(253,224,71,${(0.35 + corePulse * 0.55).toFixed(2)})`
-      : `rgba(244,63,94,${(0.28 + corePulse * 0.44).toFixed(2)})`;
-    ctx.lineWidth = 2.5 + corePulse * 2;
     const cr = 40 + corePulse * 10;
+    ctx.strokeStyle = p2 ? '#fde047' : '#f43f5e';
+    ctx.globalAlpha = p2 ? (0.36 + corePulse * 0.52) : (0.28 + corePulse * 0.42);
+    ctx.lineWidth = 2.4 + corePulse * 1.8;
     ctx.beginPath();
-    ctx.moveTo(0, -cr); ctx.lineTo(cr * 0.82, 0); ctx.lineTo(0, cr); ctx.lineTo(-cr * 0.82, 0);
-    ctx.closePath(); ctx.stroke();
-    ctx.restore();
+    ctx.moveTo(800, 278 - cr); ctx.lineTo(800 + cr * 0.82, 278);
+    ctx.lineTo(800, 278 + cr); ctx.lineTo(800 - cr * 0.82, 278);
+    ctx.closePath();
+    ctx.stroke();
 
-    // 3. 左右黑曜石巨柱密文電路流光點（沿電路路徑平滑移動）
+    // 3. 左右巨柱密文電路流光點（貼圖快速繪製）
     const cProg = (elapsed * (p2 ? 0.55 : 0.28)) % 1;
     const cyFlow = 36 + cProg * 504;
     const cxL = (cyFlow > 202 && cyFlow < 338) ? 162 : 196;
     const cxR = (cyFlow > 202 && cyFlow < 338) ? 1438 : 1404;
-    ctx.fillStyle = p2 ? 'rgba(253,224,71,0.92)' : 'rgba(251,191,36,0.82)';
-    ctx.beginPath(); ctx.arc(cxL, cyFlow, 6, 0, Math.PI * 2); ctx.arc(cxR, cyFlow, 6, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = 'rgba(244,63,94,0.38)';
-    ctx.beginPath(); ctx.arc(cxL, cyFlow, 13, 0, Math.PI * 2); ctx.arc(cxR, cyFlow, 13, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = p2 ? 0.95 : 0.82;
+    ctx.drawImage(spr.circuitOrb, cxL - 18, cyFlow - 18);
+    ctx.drawImage(spr.circuitOrb, cxR - 18, cyFlow - 18);
 
     // 4. 雙座祭壇火盆動態光暈搖曳
-    const fl1 = 0.22 + 0.14 * Math.sin(elapsed * 5.2);
-    const fl2 = 0.22 + 0.14 * Math.sin(elapsed * 5.2 + 2.1);
-    ctx.fillStyle = `rgba(251,191,36,${fl1.toFixed(2)})`;
-    ctx.beginPath(); ctx.arc(372, 372, 34 + fl1 * 45, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = `rgba(251,191,36,${fl2.toFixed(2)})`;
-    ctx.beginPath(); ctx.arc(1228, 372, 34 + fl2 * 45, 0, Math.PI * 2); ctx.fill();
+    const fl1 = 0.55 + 0.30 * Math.sin(elapsed * 5.2);
+    const fl2 = 0.55 + 0.30 * Math.sin(elapsed * 5.2 + 2.1);
+    const bs1 = 96 + fl1 * 36, bs2 = 96 + fl2 * 36;
+    ctx.globalAlpha = fl1 * 0.72;
+    ctx.drawImage(spr.brazierGlow, 372 - bs1 * 0.5, 372 - bs1 * 0.5, bs1, bs1);
+    ctx.globalAlpha = fl2 * 0.72;
+    ctx.drawImage(spr.brazierGlow, 1228 - bs2 * 0.5, 372 - bs2 * 0.5, bs2, bs2);
 
-    // 5. 終焉鎖界震波（從 800, 278 平滑擴散）
+    // 5. 終焉鎖界震波（零配置物件池）
     const wavePeriod = p2 ? 2400 : 4200;
     if (now - lastWave >= wavePeriod) {
       lastWave = now;
-      waves.push({ r: 42, a: p2 ? 0.65 : 0.45 });
+      for (let i = 0; i < waves.length; i++) {
+        if (!waves[i].active) { waves[i].active = true; waves[i].r = 42; waves[i].a = p2 ? 0.65 : 0.45; break; }
+      }
     }
-    for (let i = waves.length - 1; i >= 0; i--) {
+    const waveDecay = 1 - 1.27 * dt;
+    const waveStep = dt * (p2 ? 260 : 175);
+    for (let i = 0; i < waves.length; i++) {
       const wv = waves[i];
-      wv.r += dt * (p2 ? 260 : 175);
-      wv.a *= Math.pow(0.28, dt);
-      if (wv.r > 860 || wv.a < 0.02) { waves.splice(i, 1); continue; }
-      ctx.strokeStyle = p2 ? `rgba(244,63,94,${wv.a.toFixed(2)})` : `rgba(230,190,106,${wv.a.toFixed(2)})`;
-      ctx.lineWidth = p2 ? 2.8 : 2.2;
+      if (!wv.active) continue;
+      wv.r += waveStep;
+      wv.a *= waveDecay;
+      if (wv.r > 860 || wv.a < 0.02) { wv.active = false; continue; }
+      ctx.strokeStyle = p2 ? '#f43f5e' : '#e6be6a';
+      ctx.globalAlpha = wv.a;
+      ctx.lineWidth = p2 ? 2.6 : 2.0;
       ctx.beginPath(); ctx.arc(800, 278, wv.r, 0, Math.PI * 2); ctx.stroke();
       const dr = wv.r * 0.78;
-      ctx.strokeStyle = `rgba(253,224,71,${(wv.a * 0.65).toFixed(2)})`;
-      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = '#fde047';
+      ctx.globalAlpha = wv.a * 0.62;
+      ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(800, 278 - dr); ctx.lineTo(800 + dr, 278);
       ctx.lineTo(800, 278 + dr); ctx.lineTo(800 - dr, 278);
       ctx.closePath(); ctx.stroke();
     }
 
-    // 6. 升騰密文聖紋符碼
-    ctx.font = 'bold 16px Consolas, monospace';
-    for (const rn of runes) {
+    // 6. 升騰密文聖紋符碼（預烘烤貼圖，完全零 fillText 耗時）
+    const gSet = p2 ? spr.glyphsP2 : spr.glyphsP1;
+    const gBoost = p2 ? 1.35 : 1.0;
+    for (let i = 0; i < runes.length; i++) {
+      const rn = runes[i];
       rn.y -= rn.vy * spd * dt;
       if (rn.y < -30) {
         rn.y = 920;
-        rn.x = 140 + Math.random() * 1320;
-        rn.txt = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+        rn.x = 140 + Math.random() * 1300;
+        rn.idx = Math.floor(Math.random() * gSet.length);
       }
-      const a = Math.min(0.42, rn.alpha * (p2 ? 1.35 : 1.0));
-      ctx.fillStyle = p2 ? `rgba(251,113,133,${a.toFixed(2)})` : `rgba(230,190,106,${a.toFixed(2)})`;
-      ctx.fillText(rn.txt, rn.x, rn.y);
+      ctx.globalAlpha = Math.min(0.45, rn.alpha * gBoost);
+      ctx.drawImage(gSet[rn.idx], rn.x, rn.y);
     }
 
-    // 7. 飄浮緋金餘燼火花
-    const activeEmbers = p2 ? maxEmbers : Math.floor(maxEmbers * 0.68);
+    // 7. 飄浮緋金餘燼火花（預烘烤柔光貼圖 GPU 批次繪製）
+    const activeEmbers = p2 ? maxEmbers : Math.floor(maxEmbers * 0.72);
     for (let i = 0; i < activeEmbers; i++) {
       const em = embers[i];
       em.y -= em.vy * spd * dt;
       em.phase += 1.9 * spd * dt;
-      if (em.y < -20) {
+      if (em.y < -24) {
         em.y = 910;
         em.x = Math.random() < 0.55
           ? (Math.random() < 0.5 ? 260 + Math.random() * 220 : 1120 + Math.random() * 220)
           : (120 + Math.random() * 1360);
       }
       const px = em.x + Math.sin(em.phase) * em.amp;
-      const r = em.size * (p2 ? 1.15 : 1.0);
-      ctx.fillStyle = (em.crimson || (p2 && i % 2 === 0))
-        ? `rgba(244,63,94,${em.alpha.toFixed(2)})`
-        : `rgba(251,191,36,${em.alpha.toFixed(2)})`;
-      ctx.beginPath(); ctx.arc(px, em.y, r, 0, Math.PI * 2); ctx.fill();
+      const sz = em.sz * (p2 ? 1.15 : 1.0);
+      const half = sz * 0.5;
+      ctx.globalAlpha = em.alpha;
+      ctx.drawImage((em.crimson || (p2 && (i & 1) === 0)) ? spr.emberRed : spr.emberGold, px - half, em.y - half, sz, sz);
     }
+    ctx.globalAlpha = 1;
   };
   leeFxRaf = requestAnimationFrame(drawFrame);
+}
+
+let voidFxCleanup = null;
+let voidFxGlyphs = null;
+
+function buildVoidFxGlyphs() {
+  if (voidFxGlyphs) return voidFxGlyphs;
+  const tags = ['0x00', '0x1A', '0x3F', '0x66', '0x7C', '0x8E', '0xA4', '0xC9', '0xDE', '0xEE', '0xF0', '0xFF'];
+  const mk = (txt, col) => {
+    const c = document.createElement('canvas');
+    c.width = 32; c.height = 14;
+    const g = c.getContext('2d');
+    g.font = 'bold 9px monospace';
+    g.textBaseline = 'middle';
+    g.fillStyle = col;
+    g.fillText(txt, 1, 7);
+    return c;
+  };
+  voidFxGlyphs = {
+    cyan: tags.map(t => mk(t, 'rgba(103,232,249,0.42)')),
+    pink: tags.map(t => mk(t, 'rgba(255,133,162,0.42)'))
+  };
+  return voidFxGlyphs;
 }
 
 function stopVoidCombatFx() {
   if (voidFxRaf) { cancelAnimationFrame(voidFxRaf); voidFxRaf = 0; }
   if (voidFxPopupTimer) { clearTimeout(voidFxPopupTimer); voidFxPopupTimer = 0; }
+  if (voidFxCleanup) { voidFxCleanup(); voidFxCleanup = null; }
   const host = document.getElementById('void-glitch-windows');
   if (host) host.innerHTML = '';
 }
@@ -7795,13 +7881,27 @@ function startVoidCombatFx() {
   if (!layer || !canvas || !winHost) return;
   if (voidFxRaf) return;
 
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', { alpha: true });
+  const glyphs = buildVoidFxGlyphs();
   const lowPower = document.documentElement.classList.contains('android-low-power')
     || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const HEX = '0123456789ABCDEF';
   const rHex = (n) => Array.from({ length: n }, () => HEX[Math.floor(Math.random() * 16)]).join('');
+  let w = 1, h = 1;
+  const syncVoidSize = () => {
+    const lw = Math.max(1, layer.clientWidth);
+    const lh = Math.max(1, layer.clientHeight);
+    const ratio = Math.min(0.5, (lowPower ? 420 : 640) / lw);
+    w = Math.max(1, Math.round(lw * ratio));
+    h = Math.max(1, Math.round(lh * ratio));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  };
+  syncVoidSize();
+  window.addEventListener('resize', syncVoidSize);
+  voidFxCleanup = () => window.removeEventListener('resize', syncVoidSize);
+
   let lastDraw = 0;
-  const frameInterval = lowPower ? 140 : 48;
+  const frameInterval = lowPower ? 33 : 28;
 
   const drawFrame = (now) => {
     if (getActiveSceneTheme() !== 'void' || currentScreenId !== 'scr-combat') {
@@ -7811,9 +7911,6 @@ function startVoidCombatFx() {
     voidFxRaf = requestAnimationFrame(drawFrame);
     if (now - lastDraw < frameInterval) return;
     lastDraw = now;
-    const w = Math.max(1, Math.floor(layer.clientWidth * 0.5));
-    const h = Math.max(1, Math.floor(layer.clientHeight * 0.5));
-    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     ctx.clearRect(0, 0, w, h);
 
     // 細緻異次元噪點微粒
@@ -7840,12 +7937,12 @@ function startVoidCombatFx() {
       }
     }
 
-    // 虛空裂縫十六進位漂浮碎片
-    ctx.font = 'bold 9px monospace';
-    const glyphCnt = lowPower ? 3 : 8;
+    // 虛空裂縫十六進位漂浮碎片（預烘烤離屏貼圖，零每幀 fillText）
+    const glyphCnt = lowPower ? 4 : 8;
+    const gLen = glyphs.cyan.length;
     for (let g = 0; g < glyphCnt; g++) {
-      ctx.fillStyle = g % 2 === 0 ? 'rgba(103,232,249,0.34)' : 'rgba(255,133,162,0.34)';
-      ctx.fillText('0x' + rHex(2), Math.random() * w, Math.random() * h * 0.72);
+      const spr = (g & 1) === 0 ? glyphs.cyan[(Math.random() * gLen) | 0] : glyphs.pink[(Math.random() * gLen) | 0];
+      ctx.drawImage(spr, Math.random() * w, Math.random() * h * 0.72);
     }
   };
   voidFxRaf = requestAnimationFrame(drawFrame);
@@ -13376,78 +13473,107 @@ function animateWangStaticRamp(canvas, fromVal, toVal, durationMs, token) {
   });
 }
 
+let wangAuraGlyphs = null;
+function buildWangAuraGlyphs() {
+  if (wangAuraGlyphs) return wangAuraGlyphs;
+  const chars = ['0', '1', 'A', 'F', '#', '?', '%', '!'];
+  const cols = ['#38e8ff', '#ff2a6d', '#fde047'];
+  wangAuraGlyphs = cols.map(col => chars.map(ch => {
+    const c = document.createElement('canvas');
+    c.width = 12; c.height = 14;
+    const g = c.getContext('2d');
+    g.font = 'bold 10px monospace';
+    g.textBaseline = 'middle';
+    g.fillStyle = col;
+    g.fillText(ch, 2, 7);
+    return c;
+  }));
+  return wangAuraGlyphs;
+}
+
 function startWangBossAuraLoop(canvas) {
   if (!canvas || canvas.dataset.auraRunning === '1') return;
   canvas.dataset.auraRunning = '1';
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', { alpha: true });
+  const glyphs = buildWangAuraGlyphs();
   const lowPower = document.documentElement.classList.contains('android-low-power');
-  const sparks = [];
+  const maxBars = lowPower ? 8 : 14;
+  const maxSparks = lowPower ? 22 : 42;
   const bars = [];
-  const HEX = '0123456789ABCDEF#?%!';
-  let lastTick = 0;
-
-  function loop(now) {
-    if (!canvas.isConnected) return;
-    if (lowPower && now - lastTick < 55) { requestAnimationFrame(loop); return; }
-    lastTick = now;
+  const sparks = [];
+  const cols = ['#38e8ff', '#ff2a6d', '#fde047'];
+  let w = 1, h = 1;
+  const syncAuraSize = () => {
     const rect = canvas.getBoundingClientRect();
-    const w = Math.max(1, Math.round(rect.width));
-    const h = Math.max(1, Math.round(rect.height));
+    w = Math.max(1, Math.round(rect.width));
+    h = Math.max(1, Math.round(rect.height));
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
       canvas.height = h;
     }
-    ctx.clearRect(0, 0, w, h);
-    const cx = w / 2, cy = h / 2;
-    const maxBars = lowPower ? 8 : 16;
-    const maxSparks = lowPower ? 20 : 44;
+  };
+  syncAuraSize();
+  window.addEventListener('resize', syncAuraSize);
+  let lastTs = performance.now();
 
-    if (Math.random() < 0.38 && bars.length < maxBars) {
+  function loop(now) {
+    if (!canvas.isConnected) {
+      window.removeEventListener('resize', syncAuraSize);
+      return;
+    }
+    requestAnimationFrame(loop);
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) * 0.001));
+    lastTs = now;
+    const fScale = dt * 60;
+    if (w <= 1 || h <= 1) syncAuraSize();
+    ctx.clearRect(0, 0, w, h);
+    const cx = w * 0.5, cy = h * 0.5;
+
+    if (Math.random() < 0.35 * fScale && bars.length < maxBars) {
       const side = Math.random() < 0.5 ? -1 : 1;
       bars.push({
         x: cx + side * (w * 0.16 + Math.random() * w * 0.24) - w * 0.08,
         y: cy + (Math.random() - 0.5) * h * 0.78,
         bw: w * (0.08 + Math.random() * 0.16),
         bh: 2 + Math.random() * 5,
-        life: 4 + Math.floor(Math.random() * 6),
+        life: 0.08 + Math.random() * 0.10,
         col: Math.random() < 0.45 ? '#00f0ff' : (Math.random() < 0.72 ? '#ff1e56' : '#f8fafc')
       });
     }
     for (let i = bars.length - 1; i >= 0; i--) {
       const b = bars[i];
       ctx.fillStyle = b.col;
-      ctx.globalAlpha = Math.min(0.85, b.life / 8);
+      ctx.globalAlpha = Math.min(0.85, b.life * 7.5);
       ctx.fillRect(b.x, b.y, b.bw, b.bh);
-      b.x += (Math.random() - 0.5) * 5;
-      if (--b.life <= 0) bars.splice(i, 1);
+      b.x += (Math.random() - 0.5) * 4 * fScale;
+      b.life -= dt;
+      if (b.life <= 0) { bars[i] = bars[bars.length - 1]; bars.pop(); }
     }
 
     if (sparks.length < maxSparks) {
       const ang = Math.random() * Math.PI * 2;
+      const ci = Math.random() < 0.4 ? 0 : (Math.random() < 0.8 ? 1 : 2);
       sparks.push({
         x: cx + Math.cos(ang) * (w * 0.22 + Math.random() * w * 0.18),
         y: cy + Math.sin(ang) * (h * 0.26 + Math.random() * h * 0.18),
-        vx: (Math.random() - 0.5) * 0.65,
-        vy: -(0.4 + Math.random() * 1.05),
+        vx: (Math.random() - 0.5) * 38,
+        vy: -(24 + Math.random() * 64),
         sz: 2 + Math.random() * 3,
         life: 1,
-        decay: 0.015 + Math.random() * 0.015,
-        glyph: Math.random() < 0.34 ? HEX[Math.floor(Math.random() * HEX.length)] : null,
-        col: Math.random() < 0.4 ? '#38e8ff' : (Math.random() < 0.8 ? '#ff2a6d' : '#fde047')
+        decay: 0.9 + Math.random() * 0.9,
+        gSpr: Math.random() < 0.34 ? glyphs[ci][(Math.random() * glyphs[ci].length) | 0] : null,
+        col: cols[ci]
       });
     }
-    ctx.font = 'bold 10px monospace';
     for (let i = sparks.length - 1; i >= 0; i--) {
       const p = sparks[i];
-      p.x += p.vx; p.y += p.vy; p.life -= p.decay;
-      if (p.life <= 0) { sparks.splice(i, 1); continue; }
+      p.x += p.vx * dt; p.y += p.vy * dt; p.life -= p.decay * dt;
+      if (p.life <= 0) { sparks[i] = sparks[sparks.length - 1]; sparks.pop(); continue; }
       ctx.globalAlpha = p.life * 0.88;
-      ctx.fillStyle = p.col;
-      if (p.glyph) ctx.fillText(p.glyph, p.x, p.y);
-      else ctx.fillRect(p.x, p.y, p.sz, p.sz);
+      if (p.gSpr) ctx.drawImage(p.gSpr, p.x, p.y);
+      else { ctx.fillStyle = p.col; ctx.fillRect(p.x, p.y, p.sz, p.sz); }
     }
     ctx.globalAlpha = 1;
-    requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
 }
