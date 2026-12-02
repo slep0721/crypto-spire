@@ -3169,98 +3169,16 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art { animation: n
   border-top: none;
 }
 
-/* 終焉「CodeName:Lee」王座殿專屬動態特效（星盤旋轉、電路流動、火盆搖曳、鎖界震波與緋金餘燼） */
+/* 終焉「CodeName:Lee」王座殿專屬動態特效（全轉由單一輕量 GPU Canvas 繪製，杜絕行動端 SVG 全畫面重繪卡頓） */
 #lee-fx-layer {
   position: absolute; inset: 0; pointer-events: none; z-index: 1;
-  display: none; overflow: hidden;
+  display: none; overflow: hidden; contain: strict;
 }
 .dungeon-scene.theme-final-lee #lee-fx-layer { display: block; }
 #lee-fx-canvas {
   position: absolute; inset: 0; width: 100%; height: 100%;
-  opacity: 0.88; mix-blend-mode: screen;
+  will-change: contents;
 }
-.lee-godrays {
-  position: absolute; inset: -10% -5% 18% -5%; pointer-events: none;
-  background:
-    linear-gradient(112deg, transparent 14%, rgba(225, 29, 72, 0.09) 22%, rgba(251, 191, 36, 0.05) 26%, transparent 34%),
-    linear-gradient(112deg, transparent 54%, rgba(244, 63, 94, 0.08) 62%, rgba(253, 230, 138, 0.05) 66%, transparent 74%);
-  opacity: 0.78;
-  animation: leeRaysDrift 7.5s ease-in-out infinite alternate;
-}
-.dungeon-scene.theme-final-lee.lee-phase2 .lee-godrays {
-  background:
-    linear-gradient(112deg, transparent 14%, rgba(244, 63, 94, 0.16) 22%, rgba(251, 191, 36, 0.09) 26%, transparent 34%),
-    linear-gradient(112deg, transparent 54%, rgba(225, 29, 72, 0.15) 62%, rgba(253, 230, 138, 0.08) 66%, transparent 74%);
-  animation-duration: 4.5s;
-}
-@keyframes leeRaysDrift {
-  0%   { opacity: 0.55; transform: translate3d(-1.2%, 0, 0); }
-  100% { opacity: 0.96; transform: translate3d(1.2%, 0, 0); }
-}
-.dungeon-bg-svg-lee .lee-eclipse-halo {
-  transform-box: view-box; transform-origin: 800px 255px;
-  animation: leeEclipseBreath 6.2s ease-in-out infinite;
-}
-.dungeon-scene.theme-final-lee.lee-phase2 .dungeon-bg-svg-lee .lee-eclipse-halo {
-  animation-duration: 3.1s;
-}
-@keyframes leeEclipseBreath {
-  0%, 100% { opacity: 0.78; transform: scale(0.96); }
-  50%      { opacity: 1; transform: scale(1.06); }
-}
-.dungeon-bg-svg-lee .lee-ring-outer,
-.dungeon-bg-svg-lee .lee-ring-mid,
-.dungeon-bg-svg-lee .lee-ring-inner,
-.dungeon-bg-svg-lee .lee-keyhole-core {
-  transform-box: view-box; transform-origin: 800px 278px;
-}
-.dungeon-bg-svg-lee .lee-ring-outer { animation: leeSpinCW 42s linear infinite; }
-.dungeon-bg-svg-lee .lee-ring-mid   { animation: leeSpinCCW 28s linear infinite; }
-.dungeon-bg-svg-lee .lee-ring-inner { animation: leeSpinCW 34s linear infinite; }
-.dungeon-bg-svg-lee .lee-keyhole-core { animation: leeCorePulse 3.2s ease-in-out infinite; }
-.dungeon-scene.theme-final-lee.lee-phase2 .dungeon-bg-svg-lee .lee-ring-outer { animation-duration: 18s; }
-.dungeon-scene.theme-final-lee.lee-phase2 .dungeon-bg-svg-lee .lee-ring-mid   { animation-duration: 12s; }
-.dungeon-scene.theme-final-lee.lee-phase2 .dungeon-bg-svg-lee .lee-ring-inner { animation-duration: 15s; }
-.dungeon-scene.theme-final-lee.lee-phase2 .dungeon-bg-svg-lee .lee-keyhole-core { animation-duration: 1.5s; }
-@keyframes leeSpinCW  { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-@keyframes leeSpinCCW { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
-@keyframes leeCorePulse {
-  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(244, 63, 94, 0.55)); }
-  50%      { transform: scale(1.08); filter: drop-shadow(0 0 16px rgba(253, 224, 71, 0.85)); }
-}
-.dungeon-bg-svg-lee .lee-circuit-flow {
-  stroke-dasharray: 26 58;
-  animation: leeCircuitFlow 4.2s linear infinite;
-}
-.dungeon-scene.theme-final-lee.lee-phase2 .dungeon-bg-svg-lee .lee-circuit-flow {
-  animation-duration: 2.0s;
-}
-@keyframes leeCircuitFlow {
-  from { stroke-dashoffset: 84; }
-  to   { stroke-dashoffset: 0; }
-}
-.dungeon-bg-svg-lee .lee-brazier-flame {
-  transform-box: fill-box; transform-origin: 50% 92%;
-  animation: leeFlameFlicker 1.25s ease-in-out infinite alternate;
-}
-.dungeon-bg-svg-lee .lee-brazier-flame.b-right { animation-delay: -0.55s; }
-@keyframes leeFlameFlicker {
-  0%   { transform: scale(0.95, 0.94) skewX(-2deg); }
-  50%  { transform: scale(1.04, 1.08) skewX(2deg); }
-  100% { transform: scale(0.98, 1.03) skewX(-1.5deg); }
-}
-.dungeon-bg-svg-lee .lee-brazier-halo {
-  animation: leeHaloFlicker 2.4s ease-in-out infinite alternate;
-}
-@keyframes leeHaloFlicker {
-  0%   { opacity: 0.78; }
-  100% { opacity: 1; }
-}
-html.android-low-power .dungeon-bg-svg-lee .lee-ring-outer,
-html.android-low-power .dungeon-bg-svg-lee .lee-ring-mid,
-html.android-low-power .dungeon-bg-svg-lee .lee-ring-inner,
-html.android-low-power .dungeon-bg-svg-lee .lee-circuit-flow,
-html.android-low-power .lee-godrays { animation: none; }
 
 /* 第一章變體「人類之都」進場章節橫幅色調 */
 #act-intro.human-city-act {
@@ -3618,7 +3536,6 @@ html.android-low-power .void-scanline-layer { animation: none; }
     </div>
     <div id="lee-fx-layer" aria-hidden="true">
       <canvas id="lee-fx-canvas"></canvas>
-      <div class="lee-godrays"></div>
     </div>
     <div class="dungeon-floor"></div>
 
@@ -6687,31 +6604,14 @@ function getFinalLeeSceneSVG(sfx = '0') {
     <g>
       <path d="M625 608 V215 Q800 62 975 215 V608 Z" fill="#13090e" stroke="#4a2b34" stroke-width="6"/>
       <path d="M648 608 V228 Q800 94 952 228 V608 Z" fill="#0d060a" stroke="#b98b3c" stroke-width="2.5" opacity="0.82"/>
-      <!-- 三重加密鎖界星盤（呼應 3DES 與終焉鎖界，多層反向緩慢旋轉） -->
+      <!-- 三重加密鎖界星盤底層靜態外框（動態旋轉環與脈動交由輕量 Canvas 疊層流暢渲染） -->
       <g fill="none" stroke-linecap="round">
-        <g class="lee-ring-outer">
-          <circle cx="800" cy="278" r="134" stroke="#b98b3c" stroke-width="3.5" opacity="0.76"/>
-          <g stroke="#e6be6a" stroke-width="2.6" opacity="0.72">
-            <line x1="800" y1="138" x2="800" y2="152"/><line x1="800" y1="404" x2="800" y2="418"/>
-            <line x1="660" y1="278" x2="674" y2="278"/><line x1="926" y1="278" x2="940" y2="278"/>
-            <line x1="702" y1="180" x2="712" y2="190"/><line x1="888" y1="366" x2="898" y2="376"/>
-            <line x1="898" y1="180" x2="888" y2="190"/><line x1="712" y1="366" x2="702" y2="376"/>
-          </g>
-        </g>
-        <g class="lee-ring-mid">
-          <circle cx="800" cy="278" r="112" stroke="#e11d48" stroke-width="2.6" stroke-dasharray="18 10" opacity="0.82"/>
-          <polygon points="800,402 908,216 692,216" stroke="#f43f5e" stroke-width="2.4" opacity="0.62"/>
-        </g>
-        <g class="lee-ring-inner">
-          <circle cx="800" cy="278" r="78" stroke="#e6be6a" stroke-width="2.6" opacity="0.74"/>
-          <polygon points="800,154 908,340 692,340" stroke="#e6be6a" stroke-width="2.4" opacity="0.58"/>
-        </g>
-        <!-- 中央終焉鎖孔徽章（脈動核心） -->
-        <g class="lee-keyhole-core">
-          <polygon points="800,236 834,278 800,320 766,278" fill="#2c0d18" stroke="#fde68a" stroke-width="3"/>
-          <circle cx="800" cy="272" r="9" fill="#f43f5e" stroke="#fef08a" stroke-width="2"/>
-          <polygon points="795,280 805,280 808,298 792,298" fill="#fde68a"/>
-        </g>
+        <circle cx="800" cy="278" r="134" stroke="#b98b3c" stroke-width="3.2" opacity="0.52"/>
+        <circle cx="800" cy="278" r="78" stroke="#e6be6a" stroke-width="2" opacity="0.34"/>
+        <!-- 中央終焉鎖孔徽章 -->
+        <polygon points="800,236 834,278 800,320 766,278" fill="#2c0d18" stroke="#fde68a" stroke-width="3"/>
+        <circle cx="800" cy="272" r="9" fill="#f43f5e" stroke="#fef08a" stroke-width="2"/>
+        <polygon points="795,280 805,280 808,298 792,298" fill="#fde68a"/>
       </g>
       <!-- 王座高台階與黑曜石王座剪影 -->
       <rect x="688" y="552" width="224" height="56" fill="#23141b" stroke="#0b0608" stroke-width="4"/>
@@ -6728,10 +6628,9 @@ function getFinalLeeSceneSVG(sfx = '0') {
         <path d="M0 120 H246 M0 245 H244 M0 370 H242 M0 495 H238"/>
         <path d="M124 0 V120 M176 120 V245 M96 245 V370 M164 370 V495"/>
       </g>
-      <!-- 左柱黃金密文電路紋（含能量脈流） -->
+      <!-- 左柱黃金密文電路紋 -->
       <g fill="none" stroke="#d4a84f" stroke-width="2.6" opacity="0.58">
         <path d="M196 36 V168 L162 202 V338 L196 372 V540"/>
-        <path class="lee-circuit-flow" d="M196 36 V168 L162 202 V338 L196 372 V540" stroke="#fde047" stroke-width="3.2" opacity="0.95"/>
         <circle cx="196" cy="36" r="5" fill="#f43f5e"/><circle cx="162" cy="270" r="5" fill="#fde68a"/>
         <polygon points="196,536 206,550 196,564 186,550" fill="#d4a84f"/>
       </g>
@@ -6745,10 +6644,9 @@ function getFinalLeeSceneSVG(sfx = '0') {
         <path d="M1354 120 H1600 M1356 245 H1600 M1358 370 H1600 M1362 495 H1600"/>
         <path d="M1476 0 V120 M1424 120 V245 M1504 245 V370 M1436 370 V495"/>
       </g>
-      <!-- 右柱黃金密文電路紋（含能量脈流） -->
+      <!-- 右柱黃金密文電路紋 -->
       <g fill="none" stroke="#d4a84f" stroke-width="2.6" opacity="0.58">
         <path d="M1404 36 V168 L1438 202 V338 L1404 372 V540"/>
-        <path class="lee-circuit-flow" d="M1404 36 V168 L1438 202 V338 L1404 372 V540" stroke="#fde047" stroke-width="3.2" opacity="0.95"/>
         <circle cx="1404" cy="36" r="5" fill="#f43f5e"/><circle cx="1438" cy="270" r="5" fill="#fde68a"/>
         <polygon points="1404,536 1414,550 1404,564 1394,550" fill="#d4a84f"/>
       </g>
@@ -6861,127 +6759,228 @@ function startLeeCombatFx() {
   if (!layer || !canvas) return;
   if (leeFxRaf) return;
 
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', { alpha: true });
   const lowPower = document.documentElement.classList.contains('android-low-power')
     || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const GLYPHS = ['3DES', 'KEY', 'LOCK', 'E-D-E', '◇', '0xEE', 'FIN', 'K1·K2·K3'];
-  const maxEmbers = lowPower ? 20 : 52;
+  const GLYPHS = ['3DES', 'KEY', 'LOCK', 'E-D-E', '◇', '0xEE', 'FIN'];
+  const maxEmbers = lowPower ? 26 : 46;
   const embers = Array.from({ length: maxEmbers }, (_, i) => ({
-    x: Math.random(),
-    y: Math.random(),
-    vy: 0.0012 + Math.random() * 0.0026,
+    x: 120 + Math.random() * 1360,
+    y: Math.random() * 880,
+    vy: 28 + Math.random() * 48,
     phase: Math.random() * Math.PI * 2,
-    amp: 0.003 + Math.random() * 0.006,
-    size: 1.2 + Math.random() * 2.4,
+    amp: 8 + Math.random() * 16,
+    size: 2.2 + Math.random() * 3.4,
     crimson: i % 3 === 0,
-    alpha: 0.32 + Math.random() * 0.56
+    alpha: 0.36 + Math.random() * 0.52
   }));
-  const runeCnt = lowPower ? 4 : 10;
+  const runeCnt = lowPower ? 5 : 9;
   const runes = Array.from({ length: runeCnt }, () => ({
-    x: 0.06 + Math.random() * 0.88,
-    y: Math.random(),
-    vy: 0.0005 + Math.random() * 0.0009,
+    x: 140 + Math.random() * 1320,
+    y: Math.random() * 860,
+    vy: 14 + Math.random() * 18,
     txt: GLYPHS[Math.floor(Math.random() * GLYPHS.length)],
-    alpha: 0.14 + Math.random() * 0.18
+    alpha: 0.16 + Math.random() * 0.18
   }));
-  const waves = [{ r: 0.06, a: 0.55 }];
+  const waves = [{ r: 40, a: 0.55 }];
+
+  // 僅於尺寸變動時重設畫布解析度（上限 720px 寬，杜絕每幀 DOM layout reflow 與高解析填色瓶頸）
+  let cachedW = 0, cachedH = 0, sScale = 1, ox = 0, oy = 0;
+  const syncSize = () => {
+    const lw = Math.max(1, layer.clientWidth);
+    const lh = Math.max(1, layer.clientHeight);
+    const maxW = lowPower ? 560 : 760;
+    const ratio = Math.min(1, maxW / lw);
+    const w = Math.max(1, Math.round(lw * ratio));
+    const h = Math.max(1, Math.round(lh * ratio));
+    if (w !== cachedW || h !== cachedH) {
+      cachedW = w; cachedH = h;
+      canvas.width = w; canvas.height = h;
+      sScale = Math.max(w / 1600, h / 900);
+      ox = (w - 1600 * sScale) * 0.5;
+      oy = (h - 900 * sScale) * 0.5;
+    }
+  };
+  syncSize();
+  const onResize = () => syncSize();
+  window.addEventListener('resize', onResize);
+
+  let lastTs = performance.now();
   let lastDraw = 0;
-  let lastWave = performance.now();
-  const frameInterval = lowPower ? 100 : 40;
+  let lastWave = lastTs;
+  let elapsed = 0;
+  // 行動端穩定鎖定 ~30 FPS (33ms)，桌面端流暢 ~45-60 FPS (22ms)，絕不掉回卡頓的 10 FPS
+  const frameInterval = lowPower ? 33 : 22;
+
+  const drawTriangle = (r, angle) => {
+    ctx.beginPath();
+    for (let k = 0; k < 3; k++) {
+      const a = angle + k * (Math.PI * 2 / 3);
+      const px = Math.cos(a) * r, py = Math.sin(a) * r;
+      if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.stroke();
+  };
 
   const drawFrame = (now) => {
     if (getActiveSceneTheme() !== 'final-lee' || currentScreenId !== 'scr-combat') {
+      window.removeEventListener('resize', onResize);
       stopLeeCombatFx();
       return;
     }
     leeFxRaf = requestAnimationFrame(drawFrame);
     if (now - lastDraw < frameInterval) return;
+    const dt = Math.min(0.08, (now - lastTs) / 1000);
+    lastTs = now;
     lastDraw = now;
+    elapsed += dt;
 
-    const w = Math.max(1, Math.floor(layer.clientWidth * 0.65));
-    const h = Math.max(1, Math.floor(layer.clientHeight * 0.65));
-    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-    ctx.clearRect(0, 0, w, h);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, cachedW, cachedH);
+    // 與 SVG viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" 像素級精準對齊！
+    ctx.setTransform(sScale, 0, 0, sScale, ox, oy);
 
     const p2 = !!(G && G.combat && Array.isArray(G.combat.enemies) && G.combat.enemies.some(e => e.art === 'boss_final_awakened'));
-    const speedMul = p2 ? 1.65 : 1.0;
-    const activeEmbers = p2 ? maxEmbers : Math.floor(maxEmbers * 0.68);
-    const wavePeriod = p2 ? 2300 : 4100;
+    const spd = p2 ? 1.85 : 1.0;
 
+    // 1. 彩窗斜射光束（極輕量兩道半透明多邊形）
+    const rayShift = Math.sin(elapsed * (p2 ? 1.1 : 0.65)) * 18;
+    ctx.fillStyle = p2 ? 'rgba(244,63,94,0.075)' : 'rgba(225,29,72,0.048)';
+    ctx.beginPath();
+    ctx.moveTo(300 + rayShift, 90); ctx.lineTo(445 + rayShift, 90);
+    ctx.lineTo(580 + rayShift, 610); ctx.lineTo(420 + rayShift, 610);
+    ctx.closePath(); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(1060 - rayShift, 90); ctx.lineTo(1205 - rayShift, 90);
+    ctx.lineTo(1320 - rayShift, 610); ctx.lineTo(1165 - rayShift, 610);
+    ctx.closePath(); ctx.fill();
+
+    // 2. 三重密鑰星盤反向旋轉（800, 278 精準疊合靜態王座殿星盤）
+    ctx.save();
+    ctx.translate(800, 278);
+    // 外環刻度順時針旋轉
+    const aOuter = elapsed * 0.16 * spd;
+    ctx.save();
+    ctx.rotate(aOuter);
+    ctx.strokeStyle = 'rgba(230,190,106,0.72)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let t = 0; t < 8; t++) {
+      const ang = t * (Math.PI / 4);
+      ctx.moveTo(Math.cos(ang) * 126, Math.sin(ang) * 126);
+      ctx.lineTo(Math.cos(ang) * 141, Math.sin(ang) * 141);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    // 中環緋紅虛線與倒三角逆時針旋轉
+    const aMid = -elapsed * 0.24 * spd;
+    ctx.save();
+    ctx.rotate(aMid);
+    ctx.strokeStyle = p2 ? 'rgba(244,63,94,0.88)' : 'rgba(225,29,72,0.78)';
+    ctx.lineWidth = 2.8;
+    ctx.setLineDash([20, 12]);
+    ctx.beginPath(); ctx.arc(0, 0, 112, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = 'rgba(244,63,94,0.58)';
+    ctx.lineWidth = 2.2;
+    drawTriangle(122, Math.PI / 2);
+    ctx.restore();
+
+    // 內環正三角順時針旋轉
+    ctx.save();
+    ctx.rotate(elapsed * 0.19 * spd);
+    ctx.strokeStyle = 'rgba(230,190,106,0.58)';
+    ctx.lineWidth = 2.2;
+    drawTriangle(122, -Math.PI / 2);
+    ctx.restore();
+
+    // 中央鎖孔脈動光圈（取代昂貴的 SVG filter: drop-shadow）
+    const corePulse = 0.5 + 0.5 * Math.sin(elapsed * (p2 ? 4.2 : 2.1));
+    ctx.strokeStyle = p2
+      ? `rgba(253,224,71,${(0.35 + corePulse * 0.55).toFixed(2)})`
+      : `rgba(244,63,94,${(0.28 + corePulse * 0.44).toFixed(2)})`;
+    ctx.lineWidth = 2.5 + corePulse * 2;
+    const cr = 40 + corePulse * 10;
+    ctx.beginPath();
+    ctx.moveTo(0, -cr); ctx.lineTo(cr * 0.82, 0); ctx.lineTo(0, cr); ctx.lineTo(-cr * 0.82, 0);
+    ctx.closePath(); ctx.stroke();
+    ctx.restore();
+
+    // 3. 左右黑曜石巨柱密文電路流光點（沿電路路徑平滑移動）
+    const cProg = (elapsed * (p2 ? 0.55 : 0.28)) % 1;
+    const cyFlow = 36 + cProg * 504;
+    const cxL = (cyFlow > 202 && cyFlow < 338) ? 162 : 196;
+    const cxR = (cyFlow > 202 && cyFlow < 338) ? 1438 : 1404;
+    ctx.fillStyle = p2 ? 'rgba(253,224,71,0.92)' : 'rgba(251,191,36,0.82)';
+    ctx.beginPath(); ctx.arc(cxL, cyFlow, 6, 0, Math.PI * 2); ctx.arc(cxR, cyFlow, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(244,63,94,0.38)';
+    ctx.beginPath(); ctx.arc(cxL, cyFlow, 13, 0, Math.PI * 2); ctx.arc(cxR, cyFlow, 13, 0, Math.PI * 2); ctx.fill();
+
+    // 4. 雙座祭壇火盆動態光暈搖曳
+    const fl1 = 0.22 + 0.14 * Math.sin(elapsed * 5.2);
+    const fl2 = 0.22 + 0.14 * Math.sin(elapsed * 5.2 + 2.1);
+    ctx.fillStyle = `rgba(251,191,36,${fl1.toFixed(2)})`;
+    ctx.beginPath(); ctx.arc(372, 372, 34 + fl1 * 45, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = `rgba(251,191,36,${fl2.toFixed(2)})`;
+    ctx.beginPath(); ctx.arc(1228, 372, 34 + fl2 * 45, 0, Math.PI * 2); ctx.fill();
+
+    // 5. 終焉鎖界震波（從 800, 278 平滑擴散）
+    const wavePeriod = p2 ? 2400 : 4200;
     if (now - lastWave >= wavePeriod) {
       lastWave = now;
-      waves.push({ r: 0.03, a: p2 ? 0.68 : 0.46 });
+      waves.push({ r: 42, a: p2 ? 0.65 : 0.45 });
     }
-
-    // 1. 終焉鎖界震波（從中央鎖孔星盤向外擴散的幾何圓環＋菱形波）
-    const cx = w * 0.5, cy = h * 0.31;
-    const maxR = Math.hypot(w, h) * 0.52;
     for (let i = waves.length - 1; i >= 0; i--) {
       const wv = waves[i];
-      wv.r += (p2 ? 0.011 : 0.0075);
-      wv.a *= 0.965;
-      if (wv.r > 1.05 || wv.a < 0.02) { waves.splice(i, 1); continue; }
-      const rad = wv.r * maxR;
-      ctx.save();
-      ctx.strokeStyle = p2 ? `rgba(244,63,94,${wv.a.toFixed(3)})` : `rgba(230,190,106,${wv.a.toFixed(3)})`;
-      ctx.lineWidth = p2 ? 1.9 : 1.4;
+      wv.r += dt * (p2 ? 260 : 175);
+      wv.a *= Math.pow(0.28, dt);
+      if (wv.r > 860 || wv.a < 0.02) { waves.splice(i, 1); continue; }
+      ctx.strokeStyle = p2 ? `rgba(244,63,94,${wv.a.toFixed(2)})` : `rgba(230,190,106,${wv.a.toFixed(2)})`;
+      ctx.lineWidth = p2 ? 2.8 : 2.2;
+      ctx.beginPath(); ctx.arc(800, 278, wv.r, 0, Math.PI * 2); ctx.stroke();
+      const dr = wv.r * 0.78;
+      ctx.strokeStyle = `rgba(253,224,71,${(wv.a * 0.65).toFixed(2)})`;
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
-      ctx.arc(cx, cy, rad, 0, Math.PI * 2);
-      ctx.stroke();
-      // 內層幾何菱形鎖界波紋
-      const dr = rad * 0.78;
-      ctx.strokeStyle = `rgba(253,224,71,${(wv.a * 0.72).toFixed(3)})`;
-      ctx.lineWidth = 1.1;
-      ctx.beginPath();
-      ctx.moveTo(cx, cy - dr); ctx.lineTo(cx + dr, cy);
-      ctx.lineTo(cx, cy + dr); ctx.lineTo(cx - dr, cy);
-      ctx.closePath();
-      ctx.stroke();
-      ctx.restore();
+      ctx.moveTo(800, 278 - dr); ctx.lineTo(800 + dr, 278);
+      ctx.lineTo(800, 278 + dr); ctx.lineTo(800 - dr, 278);
+      ctx.closePath(); ctx.stroke();
     }
 
-    // 2. 緩慢升騰的密文聖紋符碼（區別於王條悟的故障錯誤代碼，展現絕對加密威壓）
-    ctx.font = 'bold 10px Consolas, monospace';
+    // 6. 升騰密文聖紋符碼
+    ctx.font = 'bold 16px Consolas, monospace';
     for (const rn of runes) {
-      rn.y -= rn.vy * speedMul;
-      if (rn.y < -0.05) {
-        rn.y = 1.02;
-        rn.x = 0.06 + Math.random() * 0.88;
+      rn.y -= rn.vy * spd * dt;
+      if (rn.y < -30) {
+        rn.y = 920;
+        rn.x = 140 + Math.random() * 1320;
         rn.txt = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
       }
-      const a = rn.alpha * (p2 ? 1.35 : 1.0);
-      ctx.fillStyle = p2 ? `rgba(251,113,133,${Math.min(0.45, a).toFixed(3)})` : `rgba(230,190,106,${a.toFixed(3)})`;
-      ctx.fillText(rn.txt, rn.x * w, rn.y * h);
+      const a = Math.min(0.42, rn.alpha * (p2 ? 1.35 : 1.0));
+      ctx.fillStyle = p2 ? `rgba(251,113,133,${a.toFixed(2)})` : `rgba(230,190,106,${a.toFixed(2)})`;
+      ctx.fillText(rn.txt, rn.x, rn.y);
     }
 
-    // 3. 飄浮緋金火盆餘燼與灰燼火花
+    // 7. 飄浮緋金餘燼火花
+    const activeEmbers = p2 ? maxEmbers : Math.floor(maxEmbers * 0.68);
     for (let i = 0; i < activeEmbers; i++) {
       const em = embers[i];
-      em.y -= em.vy * speedMul;
-      em.phase += 0.06 * speedMul;
-      if (em.y < -0.04) {
-        em.y = 0.98 + Math.random() * 0.08;
-        // 偏向左右火盆與下方地磚升起
+      em.y -= em.vy * spd * dt;
+      em.phase += 1.9 * spd * dt;
+      if (em.y < -20) {
+        em.y = 910;
         em.x = Math.random() < 0.55
-          ? (Math.random() < 0.5 ? 0.16 + Math.random() * 0.16 : 0.68 + Math.random() * 0.16)
-          : Math.random();
+          ? (Math.random() < 0.5 ? 260 + Math.random() * 220 : 1120 + Math.random() * 220)
+          : (120 + Math.random() * 1360);
       }
-      const px = (em.x + Math.sin(em.phase) * em.amp) * w;
-      const py = em.y * h;
-      const r = em.size * (p2 ? 1.18 : 1.0);
-      const col = (em.crimson || (p2 && i % 2 === 0))
-        ? `rgba(244,63,94,${em.alpha.toFixed(3)})`
-        : `rgba(251,191,36,${em.alpha.toFixed(3)})`;
-      ctx.fillStyle = col;
-      ctx.beginPath();
-      ctx.arc(px, py, r, 0, Math.PI * 2);
-      ctx.fill();
-      if (r > 1.8) {
-        ctx.fillStyle = `rgba(254,240,138,${(em.alpha * 0.72).toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(px, py, r * 0.45, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      const px = em.x + Math.sin(em.phase) * em.amp;
+      const r = em.size * (p2 ? 1.15 : 1.0);
+      ctx.fillStyle = (em.crimson || (p2 && i % 2 === 0))
+        ? `rgba(244,63,94,${em.alpha.toFixed(2)})`
+        : `rgba(251,191,36,${em.alpha.toFixed(2)})`;
+      ctx.beginPath(); ctx.arc(px, em.y, r, 0, Math.PI * 2); ctx.fill();
     }
   };
   leeFxRaf = requestAnimationFrame(drawFrame);
