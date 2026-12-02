@@ -228,7 +228,7 @@ std::vector<Card> buildCards() {
         {"des_u_cripple","斷筋斬","DES","attack","uncommon","des_u_cripple",2, 11,1,0, 0,0,2,2, false,true,"none",
          "造成 11 點傷害，給予 2 層易傷與 2 層虛弱。消耗。"},
         // 金卡 Rare (6 張)
-        {"des_r_sbox8","八連重擊","DES","attack","rare","des_r_sbox8",2, 3,4,0, 0,0,0,2, false,false,"none",
+        {"des_r_sbox8","八連重擊","DES","attack","rare","des_r_sbox8",1, 3,4,0, 0,0,0,2, false,false,"none",
          "造成 3 點傷害 4 次，給予 2 層虛弱。"},
         {"des_r_fp","終結連斬","DES","attack","rare","des_r_fp",2, 14,1,0, 0,0,0,0, false,false,"des_shift_finisher",
          "造成 14 點傷害，本回合每次換位追加 3 點。"},
@@ -716,17 +716,44 @@ std::vector<Enemy> buildEnemies() {
         {"en_wraith","時序側信道幽靈","hard","wraith", 56, 11, 11,"wraith"},
         {"en_golem","校驗魔像","hard","verify_golem", 58, 11, 12,"golem", 1},
         // 精英強敵池 (3 精英，連續遇敵不重複)
-        {"en_kpa","明文獵手","elite","elite_hunter", 88, 14, 14,"kpa"},
+        {"en_kpa","明文獵手","elite","elite_hunter", 100, 14, 0,"kpa"},
         {"en_cpa","神諭魔像","elite","elite_obelisk", 50, 11, 11,"cpa"},
         {"en_nemesis","虛影密使","elite","elite_nemesis", 70, 12, 10,"nemesis"},
         // 塔頂首領池（每局隨機抽出 1 隻作為該局首領）
         {"en_boss","暴力破解巨像","boss","boss_colossus", 168, 16, 16,"boss"},
         {"en_boss_mitm","中間人幻影 (MITM)","boss","boss_mitm", 120, 25, 16,"boss_mitm", 1},
         {"en_boss_ddos","洪流核心 (DDoS)","boss","boss_ddos", 162, 15, 14,"boss_ddos"},
+        // ==================== 第一幕變體「人類之都」敵人池 ====================
+        // 人類之都：弱怪池 (5 種，難度對齊密文迴廊)
+        {"en_hc_pickpocket","街巷竊密賊","easy","hc_pickpocket", 25, 6, 6,"hc_pickpocket"},
+        {"en_hc_crier","流言報信員","easy","hc_crier", 27, 5, 5,"hc_crier"},
+        {"en_hc_guard","城門稽查兵","easy","hc_guard", 32, 7, 8,"hc_guard"},
+        {"en_hc_pigeon","明文信鴿","easy","hc_pigeon", 21, 4, 5,"hc_pigeon"},
+        {"en_hc_taxman","城邦稅吏","easy","hc_taxman", 30, 7, 7,"hc_taxman"},
+        // 人類之都：強怪池 (7 種，支援至多 3 敵編隊)
+        {"en_hc_knight","聖殿明文騎士","hard","hc_knight", 56, 11, 12,"hc_knight"},
+        {"en_hc_phisher","假面說客","hard","hc_phisher", 48, 9, 9,"hc_phisher"},
+        {"en_hc_alchemist","都城鍊金術士","hard","hc_alchemist", 46, 10, 8,"hc_alchemist"},
+        {"en_hc_bell","鐘樓敲鐘人","hard","hc_bell", 52, 11, 11,"hc_bell", 1},
+        {"en_hc_thug","暗巷打手","hard","hc_thug", 42, 8, 7,"hc_thug"},
+        {"en_hc_sniper","高塔弩手","hard","hc_sniper", 38, 12, 7,"hc_sniper"},
+        {"en_hc_carriage","鐵甲押運車","hard","hc_carriage", 58, 12, 13,"hc_carriage"},
+        // 人類之都：3 菁英（含群怪菁英「市集三議會」、分裂菁英「黃金偶劇師」＋「失控木偶」）
+        {"en_hc_council_tax","議會・收稅官","elite","hc_council_tax", 34, 7, 7,"hc_council_tax"},
+        {"en_hc_council_judge","議會・大法官","elite","hc_council_judge", 38, 10, 8,"hc_council_judge"},
+        {"en_hc_council_herald","議會・宣講官","elite","hc_council_herald", 32, 8, 7,"hc_council_herald"},
+        {"en_hc_sentinel","活體鐘樓守望","elite","hc_sentinel", 74, 11, 10,"hc_sentinel"},
+        {"en_hc_puppeteer","黃金偶劇師","elite","hc_puppeteer", 66, 10, 10,"hc_puppeteer"},
+        {"en_hc_puppet","失控木偶","elite","hc_puppet", 17, 6, 0,"hc_puppet"},
+        // 人類之都：3 首領（含群怪首領「王城雙子星」）
+        {"en_hc_boss_inquisitor","大教堂審判官","boss","hc_boss_inquisitor", 152, 16, 13,"hc_boss_inquisitor", 1},
+        {"en_hc_boss_automaton","皇城鐘錶巨龍","boss","hc_boss_automaton", 162, 14, 15,"hc_boss_automaton"},
+        {"en_hc_boss_twin_sun","白晝劍聖・索爾","boss","hc_boss_twin_sun", 86, 14, 11,"hc_boss_twin_sun"},
+        {"en_hc_boss_twin_moon","永夜策士・露娜","boss","hc_boss_twin_moon", 82, 11, 8,"hc_boss_twin_moon", 1},
         // 終焉雙守衛與首領
         {"en_lee_left","終焉「Lee之左手」","elite","lee_left", 68, 11, 11,"lee_left", 1},
         {"en_lee_right","終焉「Lee之右手」","elite","lee_right", 78, 11, 8,"lee_right", 1},
-        {"en_black_poodle","黑貴賓","elite","black_poodle",42,6,0,"black_poodle"},
+        {"en_black_poodle","黑貴賓","elite","black_poodle",67,6,0,"black_poodle"},
         {"en_final_boss","終焉「CodeName:Lee」","final_boss","boss_final", 220, 18, 18,"final_boss", 2},
         {"en_primordial_wang","原初之王:王條悟","final_boss","boss_wang_form2", 666, 45, 0,"boss_primordial_wang", 0}
     };
@@ -888,6 +915,154 @@ std::vector<GameEvent> buildEvents() {
             "凝聚儀式光刃（失去 7 生命）", "獲得事件卡【儀式密刃】", "stone_dagger",
             "刻印赤紅協定（花費 60 金幣）", "獲得事件遺物【赤紅加密面具】", "stone_mask",
             "輕觸表層記憶", "從 3 張無色卡中挑選 1 張加入牌組", "pick_colorless_3"
+        },
+        // ==================== 第一幕變體「人類之都」專屬事件池（21 個 + 共用黑貴賓 = 22 個） ====================
+        {
+            "ev_hc_fountain","王城許願噴泉",
+            "白石廣場中央的青銅噴泉流淌著微溫泉水，池底閃爍著無數旅人投下的金幣與許願牌。",
+            "投幣許願（花費 25 金幣）", "獲得 1 瓶隨機藥水並隨機升級 1 張牌", "hc_fountain_wish",
+            "掬飲清泉", "回復 22% 最大生命", "hc_fountain_drink",
+            "撈起池底金幣（失去 6 生命）", "獲得 55 金幣", "hc_fountain_grab"
+        },
+        {
+            "ev_hc_tavern","喧鬧的明文酒館",
+            "推開橡木門，壁爐火光與骰子碰撞聲迎面而來。角落的情報販子朝你舉起酒杯。",
+            "暢飲麥酒休整", "回復 14 點生命", "hc_tavern_rest",
+            "下注擲骰（花費 35 金幣）", "獲得 1 件隨機普通或罕見遺物", "hc_tavern_gamble",
+            "交換街頭情報", "從 3 張本職業牌中挑選 1 張加入牌組", "hc_tavern_card"
+        },
+        {
+            "ev_hc_clocktower","停擺的大鐘樓",
+            "高聳的鐘樓內部齒輪凝滯，唯有中央主發條仍在低鳴，鐘面旁刻著古老的時間加密公式。",
+            "上緊主發條（失去 5 生命）", "獲得事件遺物【古密典殘頁】", "get_cipher_tome",
+            "拆下青銅齒輪", "獲得 65 金幣", "hc_clock_gold",
+            "在鐘室靜坐調息", "回復 10 點生命並隨機升級 1 張牌", "hc_clock_rest"
+        },
+        {
+            "ev_hc_market","黃昏露天市集",
+            "琥珀燈火點亮整條石板長街，戴著銅眼鏡的攤販悄聲打開一隻貼滿封蠟的木箱。",
+            "買下封蠟木箱（花費 75 金幣）", "獲得 1 件隨機遺物", "buy_relic_75",
+            "典當一張舊牌", "從牌組移除 1 張牌並獲得 25 金幣", "hc_market_sell",
+            "隨意逛逛後離開", "不受任何影響", "leave"
+        },
+        {
+            "ev_hc_cathedral","白石大教堂",
+            "彩繪玻璃灑下紫金色暮光，管風琴低沉迴盪。莊嚴的石壇前懸掛著一柄無名天平。",
+            "向聖壇懺悔", "從牌組永久移除 1 張牌", "remove_card",
+            "獻上奉獻金（花費 45 金幣）", "自選 1 張卡牌進行鍛造升級", "forge_pick_45",
+            "接受暮光祈福", "回復 25% 最大生命", "hc_cathedral_heal"
+        },
+        {
+            "ev_hc_theater","木偶劇院後台",
+            "空無一人的劇院後台掛滿華麗戲服，化妝鏡前擺著一副滲出微光的赤紅戲具與幾瓶道具藥水。",
+            "戴上赤紅戲具（花費 60 金幣）", "獲得事件遺物【赤紅加密面具】", "stone_mask",
+            "改寫演出劇本", "自選 1 張牌，隨機轉化為同職業的新牌", "lw_transform",
+            "帶走道具藥瓶", "獲得 1 瓶隨機藥水", "post_potion"
+        },
+        {
+            "ev_hc_foundry","王家鑄幣廠",
+            "炙熱的青銅鑄模整齊排列，金水在溝槽中流動。值夜工匠向你比出保密手勢。",
+            "重鑄武器（失去 6 生命）", "自選 1 張卡牌進行鍛造升級", "hc_foundry_forge",
+            "暗中夾帶金錠", "獲得 130 金幣", "hc_foundry_steal",
+            "禮貌告辭", "不受任何影響", "leave"
+        },
+        {
+            "ev_hc_alley_duel","暗巷劍客",
+            "斗篷劍客倚在濕潤石牆邊擦拭重劍：「想在人類之都活下去，光會算數可不夠。接我三招嗎？」",
+            "硬接三招試煉（失去 9 生命）", "獲得無色金卡【破甲重錘】", "get_rsa_9",
+            "互換劍術筆記", "從 3 張無色卡中挑選 1 張加入牌組", "pick_colorless_3",
+            "拱手離開", "不受任何影響", "leave"
+        },
+        {
+            "ev_hc_apothecary","都城藥劑工坊",
+            "玻璃蒸餾瓶裡冒泡著翡翠與湛藍藥液，白髮調藥師興致勃勃地推來兩管試劑。",
+            "試飲實驗藥劑（失去 7 生命）", "獲得 2 瓶隨機藥水", "hc_apoth_brew",
+            "購買淨化草藥（花費 40 金幣）", "回復 32% 最大生命", "hc_apoth_heal",
+            "婉拒離開", "不受任何影響", "leave"
+        },
+        {
+            "ev_hc_bazaar_mirror","占卜師的水晶帳棚",
+            "紫金布簾後，盲眼占卜師的銀鏡映出你手中最鋒利的底牌。",
+            "映照分身牌影（失去 7 生命）", "自選牌組中 1 張牌，複製並加入牌組", "hc_mirror_dup",
+            "購入魔鏡護符（花費 45 金幣）", "獲得事件遺物【魔鏡雜湊】", "hc_mirror_relic",
+            "走出帳棚", "不受任何影響", "leave"
+        },
+        {
+            "ev_hc_beggar","城門口的盲眼詩人",
+            "石拱門下，老詩人抱著魯特琴低吟明文王國興衰的歌謠，腳邊放著一只磨損的銅碗。",
+            "施捨銅幣（花費 45 金幣）", "從牌組永久移除 1 張牌", "hc_beggar_remove",
+            "坐下聆聽史詩", "獲得無色卡【印記護盾】並回復 8 生命", "get_sig_heal",
+            "點頭致意後離開", "不受任何影響", "leave"
+        },
+        {
+            "ev_hc_archives","城邦戶籍檔案室",
+            "高牆塞滿泛黃捲軸與公文匣，書桌上攤開著一枚尚溫熱的王室密印。",
+            "抄錄王室密卷（失去 6 生命）", "獲得無色金卡【絕命密卷】", "get_otp",
+            "改寫檔案登錄（花費 40 金幣）", "自選 1 張牌，隨機轉化成同職業、同類別的牌", "transform_40",
+            "搜刮抽屜零錢", "獲得 60 金幣", "hc_archives_gold"
+        },
+        {
+            "ev_hc_sewer_gate","通往深淵的密道",
+            "石板廣場下方的鐵柵已被撬開，冷風裹挾著終焉的氣息湧出。門栓旁插著一柄勇者短劍與沉重錢袋。",
+            "步入地下密道", "立刻進入第二章「終焉」", "fear_jump",
+            "奪劍負傷前行", "失去目前生命的 50%，獲得【勇者的證明】", "fear_brave",
+            "拿走金袋並關門", "獲得 67 金幣與【弱者的證明】", "fear_leave"
+        },
+        {
+            "ev_hc_guild_trial","傭兵公會懸賞欄",
+            "厚重木板上釘滿蠟封懸賞令，最上方那張沾著乾涸血印的契約承諾賦予驚人戰力。",
+            "簽下血契委託（失去 8 生命）", "獲得事件遺物【血契密鑰】", "get_bloodkey",
+            "領取公會急難補給", "回復 10 生命並獲得無色卡【輕甲填充】", "hc_guild_supply",
+            "轉身離去", "不受任何影響", "leave"
+        },
+        {
+            "ev_hc_noble_banquet","貴族假面晚宴",
+            "水晶吊燈照耀大理石大廳，戴著金面具的貴族端著紅酒與純金密鑰神像談笑風生。",
+            "舉杯暢飲佳釀（失去 6 生命）", "最大生命 +6", "hc_banquet_toast",
+            "趁亂奪走黃金神像（最大生命 -6）", "獲得事件遺物【黃金密鑰神像】", "gi_take_maxhp",
+            "低調離席", "不受任何影響", "leave"
+        },
+        {
+            "ev_hc_street_chemist","地下街調藥狂人",
+            "狹窄石梯下的油燈搖曳，戴著防毒面具的街頭工匠搖晃著橘色霓虹針筒：「試試城邦最新禁藥？」",
+            "注射街頭興奮劑", "獲得事件卡【超頻注入】", "jax_card",
+            "植入脈衝突變核", "獲得事件遺物【突變強化核】", "jax_mutagen",
+            "接受牌組重組手術", "隨機將牌組中 2 張牌轉化為新牌", "jax_transform2"
+        },
+        {
+            "ev_hc_bell_foundry","無聲鐘樓祭壇",
+            "鐘樓頂層的霧氣中浮現數道純白幽影，他們低聲吟唱：「以三成生機換取虛無庇護，可願交易？」",
+            "締結虛無誓約（最大生命 -30%）", "獲得 3 張事件卡【零知識幻影】", "ghost_accept",
+            "換取幽靈令牌（失去 7 生命）", "獲得稀有藥水【幽靈瓶】（欄滿改獲 1 張零知識幻影）", "ghost_potion",
+            "拒絕並下樓", "不受任何影響", "leave"
+        },
+        {
+            "ev_hc_night_guild","赤月商會密室",
+            "暗紅絲絨幕帳後走出數名披著黑斗篷的夜間商會成員：「捨棄凡俗打擊，融入赤月血脈吧。」",
+            "加入赤月血盟（最大生命 -20%）", "將所有初始攻擊牌替換為事件卡【流量噬咬】", "vamp_accept",
+            "購得一管血樣（失去 6 生命）", "獲得 1 張事件卡【流量噬咬】", "vamp_sample",
+            "婉拒退出", "不受任何影響", "leave"
+        },
+        {
+            "ev_hc_forbidden_vault","王室禁書庫",
+            "鐵柵深處鎖著兩冊散發暗紅微光的王室禁典，翻閱書頁的代價是以鮮血為墨。",
+            "研讀《重播律法》（失去 14 生命）", "獲得事件遺物【死靈重播典】", "tome_necro",
+            "摘錄《秘典要義》（失去 9 生命）", "獲得事件遺物【秘典索引】", "tome_ench",
+            "鎖上鐵門離開", "不受任何影響", "leave"
+        },
+        {
+            "ev_hc_plaza_statue","廣場英雄石像",
+            "風化的英雄雕像矗立在暮色中，石劍劍柄閃耀微光，底座則堆滿祭拜用的加速捲軸。",
+            "拔出石像殘刃（失去 7 生命）", "獲得事件卡【儀式密刃】", "stone_dagger",
+            "取走加速捲軸", "獲得無色卡【疾速透支】+ 25 金幣", "get_rc4",
+            "向英雄致敬（花費 30 金幣）", "隨機升級至多 2 張卡牌", "upgrade_2"
+        },
+        {
+            "ev_hc_moss_cellar","古酒窖螢光菌",
+            "老城酒窖的橡木桶間滋長著散發紫藍微光的奇異菌核，散發出微甜的發酵酒香。",
+            "採摘抗性菌核（失去 10 生命）", "獲得事件遺物【異常抗性菌核】", "mush_stomp",
+            "品嚐甘甜酒糟", "回復 28% 最大生命", "hc_cellar_drink",
+            "最大生命強化（最大生命 +5）", "最大生命 +5", "bf_maxhp"
         }
     };
 }
@@ -1063,7 +1238,7 @@ button { touch-action: manipulation; font-family: inherit; }
 }
 #sts-topbar.show { display: flex; }
 .tb-left, .tb-center, .tb-right { display: flex; align-items: center; gap: 16px; }
-.tb-stat { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.95rem; color: var(--sts-ivory); text-shadow: 0 2px 3px #000; }
+.tb-stat { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.95rem; color: var(--sts-ivory); text-shadow: 0 2px 3px #000; white-space: nowrap; }
 .tb-hp { color: #e26d6d; }
 .tb-gold { color: #e4be63; }
 .tb-asc {
@@ -2143,9 +2318,10 @@ body.fast-mode .lee-cutin-portrait { animation-duration: 0.78s; }
 .hl-b { color: #9ad2e3; font-weight: 900; }
 .hl-r { color: #eda39a; font-weight: 800; }
 
-.hero-mech-bar { display: flex; gap: 5px; margin-bottom: 6px; }
+.hero-mech-bar { display: flex; gap: 5px; margin-bottom: 6px; flex-wrap: nowrap; }
 .mech-pip {
   padding: 2px 8px; border-radius: 4px; font-size: 0.72rem; font-weight: 800; font-family: var(--sts-serif);
+  white-space: nowrap;
   background: rgba(24, 21, 18, 0.84); border: 1.5px solid #574c3d; color: #8c7e6b;
   transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
 }
@@ -4131,6 +4307,310 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art { animation: n
   50% { filter: invert(1) contrast(3); transform: translateX(8px); }
   100% { opacity: 0; background: #000; transform: none; }
 }
+
+/* ==================== v1.4.0 第一幕「人類之都」＆終焉「CodeName:Lee」＆終幕異次元向量背景 ==================== */
+.dungeon-bg-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 46%;
+  pointer-events: none; z-index: 0; display: none;
+}
+.dungeon-bg-svg-hc,
+.dungeon-bg-svg-void,
+.dungeon-bg-svg-lee {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 0; display: none;
+}
+.dungeon-scene.theme-human-city > .dungeon-bg-svg,
+.dungeon-scene.theme-void > .dungeon-bg-svg,
+.dungeon-scene.theme-final-lee > .dungeon-bg-svg { display: none; }
+.dungeon-scene.theme-human-city > .dungeon-bg-svg-hc { display: block; }
+.dungeon-scene.theme-final-lee > .dungeon-bg-svg-lee { display: block; transition: filter 0.8s ease; }
+.dungeon-scene.theme-final-lee.lee-phase2 > .dungeon-bg-svg-lee {
+  filter: contrast(1.09) saturate(1.26) brightness(1.04);
+}
+.dungeon-scene.theme-void > .dungeon-bg-svg-void {
+  display: block;
+  animation: voidBgDrift 9s ease-in-out infinite;
+}
+@keyframes voidBgDrift {
+  0%, 100% { transform: scale(1.015) translate3d(0, 0, 0); }
+  50%      { transform: scale(1.038) translate3d(0, -3px, 0); }
+}
+.dungeon-scene.theme-human-city .dungeon-pillars {
+  background: radial-gradient(ellipse at 50% 44%, transparent 46%, rgba(8, 7, 13, 0.72) 100%);
+}
+.dungeon-scene.theme-final-lee .dungeon-pillars {
+  background: radial-gradient(ellipse at 50% 44%, rgba(225, 29, 72, 0.05) 0%, rgba(12, 5, 10, 0.36) 58%, rgba(6, 2, 5, 0.82) 100%);
+}
+.dungeon-scene.theme-final-lee.lee-phase2 .dungeon-pillars {
+  background: radial-gradient(ellipse at 50% 44%, rgba(244, 63, 94, 0.14) 0%, rgba(22, 4, 12, 0.44) 56%, rgba(6, 2, 5, 0.88) 100%);
+}
+.dungeon-scene.theme-void .dungeon-pillars {
+  background: radial-gradient(ellipse at 50% 42%, rgba(255, 42, 109, 0.06) 0%, rgba(10, 4, 22, 0.32) 58%, rgba(4, 2, 10, 0.84) 100%);
+}
+.dungeon-scene.theme-human-city .dungeon-floor,
+.dungeon-scene.theme-final-lee .dungeon-floor,
+.dungeon-scene.theme-void .dungeon-floor {
+  background: linear-gradient(180deg, transparent 0%, rgba(5, 4, 10, 0.78) 100%);
+  border-top: none;
+}
+
+/* 終焉「CodeName:Lee」王座殿專屬動態特效（星盤旋轉、電路流動、火盆搖曳、鎖界震波與緋金餘燼） */
+#lee-fx-layer {
+  position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  display: none; overflow: hidden;
+}
+.dungeon-scene.theme-final-lee #lee-fx-layer { display: block; }
+#lee-fx-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0.88; mix-blend-mode: screen;
+}
+.lee-godrays {
+  position: absolute; inset: -10% -5% 18% -5%; pointer-events: none;
+  background:
+    linear-gradient(112deg, transparent 14%, rgba(225, 29, 72, 0.09) 22%, rgba(251, 191, 36, 0.05) 26%, transparent 34%),
+    linear-gradient(112deg, transparent 54%, rgba(244, 63, 94, 0.08) 62%, rgba(253, 230, 138, 0.05) 66%, transparent 74%);
+  opacity: 0.78;
+  animation: leeRaysDrift 7.5s ease-in-out infinite alternate;
+}
+.dungeon-scene.theme-final-lee.lee-phase2 .lee-godrays {
+  background:
+    linear-gradient(112deg, transparent 14%, rgba(244, 63, 94, 0.16) 22%, rgba(251, 191, 36, 0.09) 26%, transparent 34%),
+    linear-gradient(112deg, transparent 54%, rgba(225, 29, 72, 0.15) 62%, rgba(253, 230, 138, 0.08) 66%, transparent 74%);
+  animation-duration: 4.5s;
+}
+@keyframes leeRaysDrift {
+  0%   { opacity: 0.55; transform: translate3d(-1.2%, 0, 0); }
+  100% { opacity: 0.96; transform: translate3d(1.2%, 0, 0); }
+}
+.dungeon-bg-svg-lee .lee-eclipse-halo {
+  transform-box: view-box; transform-origin: 800px 255px;
+  animation: leeEclipseBreath 6.2s ease-in-out infinite;
+}
+.dungeon-scene.theme-final-lee.lee-phase2 .dungeon-bg-svg-lee .lee-eclipse-halo {
+  animation-duration: 3.1s;
+}
+@keyframes leeEclipseBreath {
+  0%, 100% { opacity: 0.78; transform: scale(0.96); }
+  50%      { opacity: 1; transform: scale(1.06); }
+}
+.dungeon-bg-svg-lee .lee-ring-outer,
+.dungeon-bg-svg-lee .lee-ring-mid,
+.dungeon-bg-svg-lee .lee-ring-inner,
+.dungeon-bg-svg-lee .lee-keyhole-core {
+  transform-box: view-box; transform-origin: 800px 278px;
+}
+.dungeon-bg-svg-lee .lee-ring-outer { animation: leeSpinCW 42s linear infinite; }
+.dungeon-bg-svg-lee .lee-ring-mid   { animation: leeSpinCCW 28s linear infinite; }
+.dungeon-bg-svg-lee .lee-ring-inner { animation: leeSpinCW 34s linear infinite; }
+.dungeon-bg-svg-lee .lee-keyhole-core { animation: leeCorePulse 3.2s ease-in-out infinite; }
+.dungeon-scene.theme-final-lee.lee-phase2 .dungeon-bg-svg-lee .lee-ring-outer { animation-duration: 18s; }
+.dungeon-scene.theme-final-lee.lee-phase2 .dungeon-bg-svg-lee .lee-ring-mid   { animation-duration: 12s; }
+.dungeon-scene.theme-final-lee.lee-phase2 .dungeon-bg-svg-lee .lee-ring-inner { animation-duration: 15s; }
+.dungeon-scene.theme-final-lee.lee-phase2 .dungeon-bg-svg-lee .lee-keyhole-core { animation-duration: 1.5s; }
+@keyframes leeSpinCW  { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes leeSpinCCW { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+@keyframes leeCorePulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(244, 63, 94, 0.55)); }
+  50%      { transform: scale(1.08); filter: drop-shadow(0 0 16px rgba(253, 224, 71, 0.85)); }
+}
+.dungeon-bg-svg-lee .lee-circuit-flow {
+  stroke-dasharray: 26 58;
+  animation: leeCircuitFlow 4.2s linear infinite;
+}
+.dungeon-scene.theme-final-lee.lee-phase2 .dungeon-bg-svg-lee .lee-circuit-flow {
+  animation-duration: 2.0s;
+}
+@keyframes leeCircuitFlow {
+  from { stroke-dashoffset: 84; }
+  to   { stroke-dashoffset: 0; }
+}
+.dungeon-bg-svg-lee .lee-brazier-flame {
+  transform-box: fill-box; transform-origin: 50% 92%;
+  animation: leeFlameFlicker 1.25s ease-in-out infinite alternate;
+}
+.dungeon-bg-svg-lee .lee-brazier-flame.b-right { animation-delay: -0.55s; }
+@keyframes leeFlameFlicker {
+  0%   { transform: scale(0.95, 0.94) skewX(-2deg); }
+  50%  { transform: scale(1.04, 1.08) skewX(2deg); }
+  100% { transform: scale(0.98, 1.03) skewX(-1.5deg); }
+}
+.dungeon-bg-svg-lee .lee-brazier-halo {
+  animation: leeHaloFlicker 2.4s ease-in-out infinite alternate;
+}
+@keyframes leeHaloFlicker {
+  0%   { opacity: 0.78; }
+  100% { opacity: 1; }
+}
+html.android-low-power .dungeon-bg-svg-lee .lee-ring-outer,
+html.android-low-power .dungeon-bg-svg-lee .lee-ring-mid,
+html.android-low-power .dungeon-bg-svg-lee .lee-ring-inner,
+html.android-low-power .dungeon-bg-svg-lee .lee-circuit-flow,
+html.android-low-power .lee-godrays { animation: none; }
+
+/* 第一章變體「人類之都」進場章節橫幅色調 */
+#act-intro.human-city-act {
+  color: #fde68a;
+  background: radial-gradient(ellipse at 50% 62%, #4a2e45 0%, #1d1527 42%, #09070f 78%);
+}
+#act-intro.human-city-act .act-intro-frame {
+  border-color: rgba(251, 191, 36, 0.82);
+  box-shadow: 0 0 36px rgba(217, 119, 6, 0.32), inset 0 0 24px rgba(168, 85, 247, 0.16);
+}
+
+/* 終幕／原初之王 異次元動態雜訊與錯誤視窗層（位於背景與戰鬥角色之間，不遮擋互動） */
+#void-fx-layer {
+  position: absolute; inset: 0; pointer-events: none; z-index: 3;
+  overflow: hidden; display: none;
+}
+.dungeon-scene.theme-void #void-fx-layer { display: block; }
+#void-noise-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0.72; mix-blend-mode: screen; pointer-events: none;
+}
+.void-scanline-layer {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, rgba(255, 42, 109, 0.06), transparent 18%, transparent 82%, rgba(0, 240, 255, 0.06));
+  animation: voidScanShift 6s linear infinite;
+}
+@keyframes voidScanShift {
+  0%   { background-position: 0 0, 0 0; }
+  100% { background-position: 0 36px, 0 0; }
+}
+#void-glitch-windows {
+  position: absolute; inset: 46px 12px 175px 12px; pointer-events: none; overflow: hidden;
+}
+.void-glitch-win {
+  position: absolute;
+  width: clamp(168px, 23vw, 272px);
+  background: rgba(11, 6, 22, 0.78);
+  border: 1.5px solid rgba(255, 42, 109, 0.78);
+  box-shadow: 0 0 18px rgba(255, 42, 109, 0.34), -3px 0 0 rgba(0, 240, 255, 0.45), 3px 0 0 rgba(255, 42, 109, 0.45);
+  border-radius: 4px;
+  font-family: Consolas, "Courier New", monospace;
+  color: #f8fafc;
+  opacity: 0;
+  animation: voidErrPopup 3.2s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+  backdrop-filter: blur(2px);
+}
+.void-glitch-win.tone-cyan {
+  border-color: rgba(0, 240, 255, 0.76);
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.32), 2px 0 0 rgba(255, 42, 109, 0.48);
+}
+.void-gw-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 3px 7px; font-size: clamp(0.6rem, 1.1vw, 0.72rem); font-weight: 900;
+  background: linear-gradient(90deg, rgba(255, 42, 109, 0.78), rgba(76, 12, 54, 0.85));
+  color: #fff1f5; letter-spacing: 0.04em;
+}
+.void-glitch-win.tone-cyan .void-gw-bar {
+  background: linear-gradient(90deg, rgba(14, 116, 144, 0.84), rgba(30, 27, 75, 0.88));
+  color: #ecfeff;
+}
+.void-gw-body {
+  padding: 6px 8px; font-size: clamp(0.58rem, 1.05vw, 0.7rem); line-height: 1.42;
+  color: #cbd5e1; white-space: pre-line; word-break: break-all;
+}
+.void-gw-body b { color: #ff85a2; }
+.void-glitch-win.tone-cyan .void-gw-body b { color: #67e8f9; }
+@keyframes voidErrPopup {
+  0%   { opacity: 0; transform: scale(0.86) skewX(-8deg) translateY(8px); }
+  9%   { opacity: 0.88; transform: scale(1.02) skewX(3deg) translateY(0); }
+  14%  { opacity: 0.78; transform: scale(1) skewX(0deg); }
+  48%  { opacity: 0.76; transform: translate(0, 0); }
+  51%  { opacity: 0.42; transform: translate(-4px, 1px) skewX(-6deg); }
+  55%  { opacity: 0.82; transform: translate(3px, -1px) skewX(2deg); }
+  84%  { opacity: 0.72; transform: translate(0, 0); }
+  92%  { opacity: 0.35; transform: translate(5px, -2px) skewX(10deg); }
+  100% { opacity: 0; transform: scaleY(0.15) translateX(-14px); }
+}
+@media (max-height: 540px) {
+  #void-glitch-windows { inset: 34px 8px 128px 8px; }
+  .void-glitch-win { width: clamp(138px, 24vw, 200px); }
+  .void-gw-bar { padding: 2px 5px; font-size: 0.56rem; }
+  .void-gw-body { padding: 4px 6px; font-size: 0.54rem; line-height: 1.3; }
+}
+html.android-low-power .dungeon-scene.theme-void > .dungeon-bg-svg-void,
+html.android-low-power .void-scanline-layer { animation: none; }
+
+/* 3 敵人編隊全解析度防重疊排版（適用人類之都強怪與群怪菁英） */
+#battle-stage.has-multi-3 {
+  padding-left: clamp(54px, 7vw, 118px);
+  padding-right: clamp(72px, 7.5vw, 134px);
+}
+.enemies-wrap.multi-3 {
+  gap: clamp(4px, 1.6vw, 24px);
+  max-width: 72%;
+  justify-content: flex-end;
+}
+.enemies-wrap.multi-3 .enemy-unit {
+  padding: 6px 6px; min-width: 0; flex: 0 1 auto;
+}
+.enemies-wrap.multi-3 .enemy-unit > svg {
+  max-height: clamp(64px, 18vh, 114px);
+  max-width: clamp(58px, 14vw, 108px);
+  width: auto;
+}
+.enemies-wrap.multi-3 .unit-hp-wrap {
+  width: clamp(72px, 14vw, 116px);
+}
+.enemies-wrap.multi-3 .unit-name {
+  font-size: clamp(0.64rem, 1.3vw, 0.84rem);
+  max-width: clamp(78px, 15vw, 128px);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.enemies-wrap.multi-3 .enemy-intent {
+  font-size: clamp(0.68rem, 1.35vw, 0.88rem);
+}
+@media (max-height: 540px) {
+  #battle-stage.has-multi-3 {
+    padding-left: max(58px, var(--safe-l));
+    padding-right: max(92px, var(--safe-r));
+  }
+  .enemies-wrap.multi-3 { gap: clamp(2px, 1vw, 10px); max-width: 74%; }
+  .enemies-wrap.multi-3 .enemy-unit { padding: 2px 3px; }
+  .enemies-wrap.multi-3 .enemy-unit > svg { max-height: clamp(52px, 18vh, 78px); max-width: clamp(48px, 12vw, 76px); }
+  .enemies-wrap.multi-3 .unit-hp-wrap { width: clamp(62px, 12vw, 88px); }
+}
+@media (max-width: 640px) {
+  #battle-stage.has-multi-3 {
+    padding-left: max(6px, var(--safe-l));
+    padding-right: max(6px, var(--safe-r));
+    gap: 4px;
+  }
+  #battle-stage.has-multi-3 .hero-side { flex: 0 0 auto; max-width: 96px; gap: 2px; }
+  #battle-stage.has-multi-3 .hero-unit { max-width: 96px; }
+  #battle-stage.has-multi-3 .hero-mech-bar { gap: 3px; transform: scale(0.76); transform-origin: bottom center; margin-bottom: 2px; }
+  #battle-stage.has-multi-3 .mech-pip { padding: 1px 5px; font-size: 0.66rem; }
+  #battle-stage.has-multi-3 #hero-sprite svg { max-height: 62px; max-width: 64px; }
+  #battle-stage.has-multi-3 .hero-unit .unit-hp-wrap { width: 76px; }
+  .enemies-wrap.multi-3 {
+    flex: 1 1 0; min-width: 0; max-width: none;
+    gap: 3px; justify-content: space-evenly;
+  }
+  .enemies-wrap.multi-3 .enemy-unit {
+    flex: 1 1 0; min-width: 0; max-width: 33.3%;
+    padding: 2px 1px;
+  }
+  .enemies-wrap.multi-3 .enemy-unit > svg { max-height: 54px; max-width: 50px; }
+  .enemies-wrap.multi-3 .unit-hp-wrap { width: 100%; max-width: 66px; }
+  .enemies-wrap.multi-3 .unit-name { font-size: 0.58rem; max-width: 100%; }
+  .enemies-wrap.multi-3 .enemy-intent {
+    font-size: 0.62rem; line-height: 1.1; white-space: normal;
+    text-align: center; flex-wrap: wrap; justify-content: center; max-width: 100%;
+  }
+  .enemies-wrap.multi-3 .intent-svg { width: 17px; height: 17px; }
+}
+@media (max-width: 520px) {
+  .battle-stage { padding-left: max(12px, var(--safe-l)); padding-right: max(12px, var(--safe-r)); }
+  #sts-topbar .tb-left, #sts-topbar .tb-center, #sts-topbar .tb-right { gap: 4px; }
+  #sts-topbar .tb-stat { font-size: 0.7rem; gap: 2px; white-space: nowrap; }
+  #tb-hero-name { max-width: 56px; overflow: hidden; text-overflow: ellipsis; }
+}
+/* 沉睡意圖樣式 */
+.enemy-intent.intent-sleep { color: #a5b4fc; text-shadow: 0 2px 8px rgba(99, 102, 241, 0.72); }
 )CSS";
 }
 
@@ -4207,7 +4687,7 @@ void writeHTMLBody(std::ofstream& out) {
     <button class="home-menu-btn" onclick="openHomeStats()">🏆 遊玩紀錄</button>
     <button class="home-menu-btn" onclick="openSettingsModal()">⚙️ 遊戲設定</button>
   </nav>
-  <div class="home-version">CRYPTO SPIRE · v1.3.0</div>
+  <div class="home-version">CRYPTO SPIRE · v1.4.0 beta</div>
 </section>
 
 <dialog id="beta-info-dialog" class="beta-info-dialog">
@@ -4318,6 +4798,15 @@ void writeHTMLBody(std::ofstream& out) {
 <section id="scr-combat" class="screen">
   <div class="dungeon-scene">
     <div class="dungeon-pillars"></div>
+    <div id="void-fx-layer" aria-hidden="true">
+      <canvas id="void-noise-canvas"></canvas>
+      <div class="void-scanline-layer"></div>
+      <div id="void-glitch-windows"></div>
+    </div>
+    <div id="lee-fx-layer" aria-hidden="true">
+      <canvas id="lee-fx-canvas"></canvas>
+      <div class="lee-godrays"></div>
+    </div>
     <div class="dungeon-floor"></div>
 
     <div id="drag-drop-zone">拖曳到此處放開即可打出卡牌</div>
@@ -5064,6 +5553,250 @@ function getEnemySpriteSVG(art, includeLeePortrait = true) {
       <polygon points="95,22 148,54 148,136 95,168 42,136 42,54" fill="url(#sgDdosBody)" stroke="#fb923c" stroke-width="4"/>
       <polygon points="95,44 128,66 128,124 95,146 62,124 62,66" fill="#1c0a0a" stroke="#fde047" stroke-width="2.4"/>
       <path d="M98 56 L78 98 H96 L88 134 L116 88 H98 Z" fill="#fde047" stroke="#f97316" stroke-width="2"/>
+    </svg>`;
+  }
+  // ==================== 第一幕變體「人類之都」原創敵人立繪 ====================
+  if (art === 'hc_pickpocket') {
+    return `<svg width="116" height="122" viewBox="0 0 120 126">
+      <ellipse cx="60" cy="115" rx="38" ry="8" fill="rgba(0,0,0,0.62)"/>
+      <path d="M32 108 L40 52 Q60 36 80 52 L88 108 Z" fill="#312e4a" stroke="#141122" stroke-width="3"/>
+      <path d="M34 48 Q60 12 86 48 L74 56 H46 Z" fill="#4c1d3d" stroke="#180814" stroke-width="2.6"/>
+      <rect x="44" y="42" width="32" height="14" rx="5" fill="#18121f"/>
+      <circle cx="53" cy="49" r="3" fill="#fde047"/><circle cx="67" cy="49" r="3" fill="#fde047"/>
+      <path d="M22 86 L46 66 L50 73 L28 93 Z" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+      <circle cx="88" cy="86" r="12" fill="#b45309" stroke="#fde047" stroke-width="2.2"/>
+      <text x="88" y="90" text-anchor="middle" font-size="12" font-weight="900" fill="#fef08a">$</text>
+    </svg>`;
+  }
+  if (art === 'hc_crier') {
+    return `<svg width="116" height="122" viewBox="0 0 120 126">
+      <ellipse cx="60" cy="115" rx="38" ry="8" fill="rgba(0,0,0,0.6)"/>
+      <path d="M34 108 L42 54 H78 L86 108 Z" fill="#7c2d12" stroke="#270e07" stroke-width="3"/>
+      <circle cx="60" cy="36" r="17" fill="#fde6c4" stroke="#3b1d12" stroke-width="2.6"/>
+      <path d="M36 28 Q60 10 84 28 Z" fill="#991b1b" stroke="#facc15" stroke-width="2"/>
+      <circle cx="54" cy="36" r="2.6" fill="#0f172a"/><circle cx="66" cy="36" r="2.6" fill="#0f172a"/>
+      <path d="M16 58 L46 68 L44 76 L14 82 Z" fill="#eab308" stroke="#713f12" stroke-width="2.4"/>
+      <path d="M12 52 Q4 70 12 88 M6 58 Q0 70 6 82" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>`;
+  }
+  if (art === 'hc_guard') {
+    return `<svg width="122" height="128" viewBox="0 0 126 132">
+      <ellipse cx="63" cy="120" rx="42" ry="9" fill="rgba(0,0,0,0.65)"/>
+      <rect x="42" y="48" width="42" height="64" rx="8" fill="#475569" stroke="#0f172a" stroke-width="3"/>
+      <path d="M44 46 C44 20 82 20 82 46 Z" fill="#64748b" stroke="#0f172a" stroke-width="3"/>
+      <rect x="50" y="34" width="26" height="7" rx="2" fill="#090d16"/><circle cx="57" cy="37.5" r="2" fill="#facc15"/><circle cx="69" cy="37.5" r="2" fill="#facc15"/>
+      <path d="M22 52 L44 46 V92 L33 106 L22 92 Z" fill="#1e3a5f" stroke="#eab308" stroke-width="2.8"/>
+      <line x1="94" y1="14" x2="94" y2="112" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+      <polygon points="94,8 106,30 94,36 82,30" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+    </svg>`;
+  }
+  if (art === 'hc_pigeon') {
+    return `<svg width="110" height="98" viewBox="0 0 116 102">
+      <ellipse cx="58" cy="92" rx="34" ry="7" fill="rgba(0,0,0,0.52)"/>
+      <path d="M18 46 Q40 16 62 42 Q82 14 102 44 L80 58 Q60 76 36 60 Z" fill="#94a3b8" stroke="#1e293b" stroke-width="2.8"/>
+      <circle cx="48" cy="40" r="14" fill="#cbd5e1" stroke="#1e293b" stroke-width="2.6"/>
+      <polygon points="34,40 20,44 35,48" fill="#f59e0b" stroke="#78350f" stroke-width="1.8"/>
+      <circle cx="44" cy="38" r="3" fill="#dc2626"/>
+      <rect x="50" y="58" width="22" height="14" rx="2" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+      <path d="M50 58 L61 66 L72 58" fill="none" stroke="#dc2626" stroke-width="2"/>
+    </svg>`;
+  }
+  if (art === 'hc_taxman') {
+    return `<svg width="120" height="126" viewBox="0 0 124 130">
+      <ellipse cx="62" cy="118" rx="40" ry="8" fill="rgba(0,0,0,0.62)"/>
+      <path d="M30 112 L40 50 H84 L94 112 Z" fill="#3f1d45" stroke="#19091c" stroke-width="3"/>
+      <circle cx="62" cy="36" r="16" fill="#f5d0a9" stroke="#3b1d12" stroke-width="2.4"/>
+      <rect x="44" y="14" width="36" height="14" rx="3" fill="#1e1b4b" stroke="#eab308" stroke-width="2.2"/>
+      <rect x="36" y="25" width="52" height="5" rx="2" fill="#1e1b4b"/>
+      <circle cx="56" cy="37" r="4" fill="none" stroke="#eab308" stroke-width="2"/><circle cx="68" cy="37" r="4" fill="none" stroke="#eab308" stroke-width="2"/>
+      <rect x="20" y="62" width="26" height="32" rx="3" fill="#fef3c7" stroke="#92400e" stroke-width="2.2"/>
+      <path d="M25 71 H41 M25 79 H41 M25 87 H37" stroke="#78350f" stroke-width="2"/>
+    </svg>`;
+  }
+  if (art === 'hc_knight') {
+    return `<svg width="134" height="142" viewBox="0 0 140 148">
+      <ellipse cx="70" cy="136" rx="48" ry="9" fill="rgba(0,0,0,0.68)"/>
+      <path d="M34 128 L42 54 H98 L106 128 Z" fill="#cbd5e1" stroke="#1e293b" stroke-width="3.4"/>
+      <path d="M52 54 H88 L82 118 H58 Z" fill="#991b1b" stroke="#eab308" stroke-width="2.4"/>
+      <path d="M70 64 V104 M58 78 H82" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+      <path d="M46 52 L50 22 L70 14 L90 22 L94 52 Z" fill="#94a3b8" stroke="#0f172a" stroke-width="3"/>
+      <rect x="55" y="34" width="30" height="7" rx="2" fill="#090d16"/><rect x="61" y="36" width="18" height="3" fill="#38bdf8"/>
+      <path d="M18 44 L36 32 L40 112 L22 104 Z" fill="#e2e8f0" stroke="#eab308" stroke-width="2.8"/>
+      <path d="M104 20 L114 20 L110 112 L100 112 Z" fill="#f8fafc" stroke="#475569" stroke-width="2.4"/>
+    </svg>`;
+  }
+  if (art === 'hc_phisher') {
+    return `<svg width="124" height="136" viewBox="0 0 128 140">
+      <ellipse cx="64" cy="128" rx="40" ry="8" fill="rgba(0,0,0,0.62)"/>
+      <path d="M26 120 L40 50 Q64 38 88 50 L102 120 Z" fill="#1e1b4b" stroke="#a855f7" stroke-width="2.8"/>
+      <ellipse cx="64" cy="40" rx="20" ry="24" fill="#f8fafc" stroke="#4c1d95" stroke-width="2.8"/>
+      <path d="M48 34 Q56 28 60 36 M68 36 Q72 28 80 34" stroke="#1e1b4b" stroke-width="2.8" fill="none"/>
+      <path d="M52 50 Q64 60 76 50" stroke="#dc2626" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M16 74 Q36 52 52 72" stroke="#eab308" stroke-width="3" fill="none"/>
+      <path d="M16 74 L12 96 Q20 104 24 94" stroke="#38bdf8" stroke-width="2.6" fill="none"/>
+    </svg>`;
+  }
+  if (art === 'hc_alchemist') {
+    return `<svg width="126" height="134" viewBox="0 0 130 138">
+      <ellipse cx="65" cy="126" rx="42" ry="8" fill="rgba(0,0,0,0.62)"/>
+      <path d="M28 118 L42 50 H88 L102 118 Z" fill="#14532d" stroke="#052e16" stroke-width="3"/>
+      <path d="M42 48 Q65 14 88 48 Z" fill="#166534" stroke="#4ade80" stroke-width="2.4"/>
+      <circle cx="56" cy="40" r="6" fill="#090d16" stroke="#eab308" stroke-width="2.2"/><circle cx="74" cy="40" r="6" fill="#090d16" stroke="#eab308" stroke-width="2.2"/>
+      <circle cx="56" cy="40" r="2.5" fill="#4ade80"/><circle cx="74" cy="40" r="2.5" fill="#4ade80"/>
+      <path d="M18 92 C14 76 28 68 32 68 L34 56 H42 L44 68 C48 68 60 76 56 92 Z" fill="#22c55e" stroke="#bbf7d0" stroke-width="2.4"/>
+      <circle cx="96" cy="84" r="14" fill="#9333ea" stroke="#e9d5ff" stroke-width="2.4"/>
+    </svg>`;
+  }
+  if (art === 'hc_bell') {
+    return `<svg width="130" height="140" viewBox="0 0 134 144">
+      <ellipse cx="67" cy="132" rx="44" ry="9" fill="rgba(0,0,0,0.66)"/>
+      <path d="M32 124 L42 56 H92 L102 124 Z" fill="#292524" stroke="#a16207" stroke-width="3"/>
+      <path d="M40 60 C40 20 94 20 94 60 L102 76 H32 Z" fill="#ca8a04" stroke="#fef08a" stroke-width="3"/>
+      <circle cx="67" cy="78" r="8" fill="#451a03" stroke="#fde047" stroke-width="2"/>
+      <circle cx="56" cy="46" r="4" fill="#ef4444"/><circle cx="78" cy="46" r="4" fill="#ef4444"/>
+      <path d="M22 42 Q12 58 22 74 M112 42 Q122 58 112 74" fill="none" stroke="#fde047" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>`;
+  }
+  if (art === 'hc_thug') {
+    return `<svg width="120" height="128" viewBox="0 0 124 132">
+      <ellipse cx="62" cy="120" rx="40" ry="8" fill="rgba(0,0,0,0.64)"/>
+      <path d="M32 114 L38 50 H86 L92 114 Z" fill="#44403c" stroke="#1c1917" stroke-width="3.2"/>
+      <circle cx="62" cy="36" r="17" fill="#d6a57c" stroke="#292524" stroke-width="2.6"/>
+      <rect x="44" y="34" width="36" height="14" rx="4" fill="#7f1d1d"/>
+      <circle cx="55" cy="31" r="2.6" fill="#0f172a"/><circle cx="69" cy="31" r="2.6" fill="#0f172a"/>
+      <path d="M88 30 L114 20 L106 86 L92 84 Z" fill="#78350f" stroke="#fbbf24" stroke-width="2.6"/>
+      <circle cx="104" cy="32" r="4" fill="#e2e8f0"/><circle cx="100" cy="44" r="4" fill="#e2e8f0"/>
+    </svg>`;
+  }
+  if (art === 'hc_sniper') {
+    return `<svg width="124" height="130" viewBox="0 0 128 134">
+      <ellipse cx="64" cy="122" rx="40" ry="8" fill="rgba(0,0,0,0.62)"/>
+      <path d="M36 116 L46 52 H84 L94 116 Z" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+      <path d="M44 46 L64 14 L84 46 Z" fill="#334155" stroke="#38bdf8" stroke-width="2.4"/>
+      <circle cx="64" cy="36" r="6" fill="#ef4444" stroke="#fef08a" stroke-width="2"/>
+      <line x1="16" y1="68" x2="72" y2="68" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>
+      <path d="M30 42 Q12 68 30 94" fill="none" stroke="#eab308" stroke-width="4" stroke-linecap="round"/>
+      <line x1="30" y1="42" x2="56" y2="68" stroke="#e2e8f0" stroke-width="1.6"/>
+      <line x1="30" y1="94" x2="56" y2="68" stroke="#e2e8f0" stroke-width="1.6"/>
+    </svg>`;
+  }
+  if (art === 'hc_carriage') {
+    return `<svg width="144" height="128" viewBox="0 0 148 132">
+      <ellipse cx="74" cy="120" rx="58" ry="9" fill="rgba(0,0,0,0.7)"/>
+      <rect x="20" y="34" width="108" height="66" rx="8" fill="#334155" stroke="#eab308" stroke-width="3.6"/>
+      <rect x="30" y="44" width="88" height="46" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+      <rect x="52" y="54" width="44" height="18" rx="3" fill="#090d16" stroke="#f97316" stroke-width="2"/>
+      <circle cx="64" cy="63" r="4" fill="#fde047"/><circle cx="84" cy="63" r="4" fill="#fde047"/>
+      <circle cx="42" cy="106" r="16" fill="#451a03" stroke="#eab308" stroke-width="3.5"/><circle cx="42" cy="106" r="5" fill="#fde047"/>
+      <circle cx="106" cy="106" r="16" fill="#451a03" stroke="#eab308" stroke-width="3.5"/><circle cx="106" cy="106" r="5" fill="#fde047"/>
+    </svg>`;
+  }
+  if (art === 'hc_council_tax' || art === 'hc_council_judge' || art === 'hc_council_herald') {
+    const robe = art === 'hc_council_judge' ? '#7f1d1d' : (art === 'hc_council_tax' ? '#1e3a5f' : '#4c1d95');
+    const trim = art === 'hc_council_judge' ? '#fde047' : (art === 'hc_council_tax' ? '#38bdf8' : '#f0abfc');
+    const sym = art === 'hc_council_judge' ? '⚖️' : (art === 'hc_council_tax' ? '💰' : '📯');
+    return `<svg width="114" height="132" viewBox="0 0 118 136">
+      <ellipse cx="59" cy="124" rx="36" ry="8" fill="rgba(0,0,0,0.65)"/>
+      <path d="M24 118 L36 48 Q59 36 82 48 L94 118 Z" fill="${robe}" stroke="${trim}" stroke-width="3"/>
+      <ellipse cx="59" cy="36" rx="18" ry="20" fill="#f8fafc" stroke="${trim}" stroke-width="2.6"/>
+      <polygon points="41,24 59,6 77,24" fill="${robe}" stroke="${trim}" stroke-width="2.4"/>
+      <circle cx="52" cy="36" r="3" fill="#090d16"/><circle cx="66" cy="36" r="3" fill="#090d16"/>
+      <circle cx="59" cy="78" r="15" fill="rgba(15,23,42,0.75)" stroke="${trim}" stroke-width="2.2"/>
+      <text x="59" y="84" text-anchor="middle" font-size="16">${sym}</text>
+    </svg>`;
+  }
+  if (art === 'hc_sentinel') {
+    return `<svg width="146" height="158" viewBox="0 0 150 162">
+      <defs><radialGradient id="sgClockGlow" cx="50%" cy="44%" r="52%"><stop offset="0%" stop-color="#fde047" stop-opacity="0.72"/><stop offset="100%" stop-color="#78350f" stop-opacity="0"/></radialGradient></defs>
+      <ellipse cx="75" cy="150" rx="52" ry="10" fill="rgba(0,0,0,0.7)"/>
+      <circle cx="75" cy="70" r="64" fill="url(#sgClockGlow)"/>
+      <polygon points="75,8 122,42 114,138 75,152 36,138 28,42" fill="#292524" stroke="#eab308" stroke-width="4"/>
+      <circle cx="75" cy="70" r="34" fill="#0f172a" stroke="#fde047" stroke-width="3.6"/>
+      <circle cx="75" cy="70" r="27" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="4 5"/>
+      <path d="M75 46 V70 L94 78" stroke="#fef08a" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+      <line x1="75" y1="104" x2="75" y2="140" stroke="#eab308" stroke-width="4"/>
+      <circle cx="75" cy="138" r="10" fill="#f59e0b" stroke="#fef08a" stroke-width="2.4"/>
+    </svg>`;
+  }
+  if (art === 'hc_puppeteer') {
+    return `<svg width="144" height="156" viewBox="0 0 148 160">
+      <ellipse cx="74" cy="148" rx="48" ry="10" fill="rgba(0,0,0,0.68)"/>
+      <line x1="22" y1="30" x2="126" y2="30" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
+      <line x1="74" y1="12" x2="74" y2="48" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
+      <g stroke="#fde047" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.8">
+        <line x1="30" y1="30" x2="36" y2="112"/><line x1="118" y1="30" x2="112" y2="112"/>
+      </g>
+      <path d="M36 140 L48 56 Q74 44 100 56 L112 140 Z" fill="#581c87" stroke="#facc15" stroke-width="3.2"/>
+      <ellipse cx="74" cy="48" rx="22" ry="24" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+      <path d="M60 44 L68 48 L60 52 M88 44 L80 48 L88 52" stroke="#991b1b" stroke-width="2.6" fill="none"/>
+      <path d="M62 60 Q74 68 86 60" stroke="#7c2d12" stroke-width="2.6" fill="none"/>
+    </svg>`;
+  }
+  if (art === 'hc_puppet') {
+    return `<svg width="96" height="108" viewBox="0 0 100 112">
+      <ellipse cx="50" cy="102" rx="28" ry="7" fill="rgba(0,0,0,0.58)"/>
+      <path d="M34 96 L40 50 H60 L66 96 Z" fill="#78350f" stroke="#fde047" stroke-width="2.5"/>
+      <circle cx="50" cy="34" r="15" fill="#fef3c7" stroke="#92400e" stroke-width="2.5"/>
+      <circle cx="44" cy="33" r="3" fill="#dc2626"/><circle cx="56" cy="33" r="3" fill="#dc2626"/>
+      <path d="M24 58 L40 54 M76 58 L60 54" stroke="#eab308" stroke-width="4" stroke-linecap="round"/>
+    </svg>`;
+  }
+  if (art === 'hc_boss_inquisitor') {
+    return `<svg width="186" height="196" viewBox="0 0 190 198">
+      <defs>
+        <radialGradient id="sgInqAura" cx="50%" cy="42%" r="52%"><stop offset="0%" stop-color="#fde047" stop-opacity="0.55"/><stop offset="55%" stop-color="#991b1b" stop-opacity="0.28"/><stop offset="100%" stop-color="#09070f" stop-opacity="0"/></radialGradient>
+        <linearGradient id="sgInqRobe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#991b1b"/><stop offset="55%" stop-color="#450a0a"/><stop offset="100%" stop-color="#140406"/></linearGradient>
+      </defs>
+      <ellipse cx="95" cy="184" rx="72" ry="12" fill="rgba(0,0,0,0.74)"/>
+      <circle cx="95" cy="86" r="78" fill="url(#sgInqAura)"/>
+      <path d="M34 176 L54 68 Q95 50 136 68 L156 176 Z" fill="url(#sgInqRobe)" stroke="#eab308" stroke-width="4"/>
+      <polygon points="95,12 122,48 112,72 78,72 68,48" fill="#fef3c7" stroke="#eab308" stroke-width="3.2"/>
+      <rect x="76" y="46" width="38" height="12" rx="4" fill="#090d16"/>
+      <circle cx="86" cy="52" r="3.5" fill="#fde047"/><circle cx="104" cy="52" r="3.5" fill="#fde047"/>
+      <!-- 律法黃金天平 -->
+      <line x1="28" y1="104" x2="162" y2="104" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+      <path d="M36 104 L24 134 H48 Z M154 104 L142 134 H166 Z" fill="rgba(250,204,21,0.32)" stroke="#fde047" stroke-width="2.5"/>
+    </svg>`;
+  }
+  if (art === 'hc_boss_automaton') {
+    return `<svg width="190" height="196" viewBox="0 0 194 198">
+      <defs>
+        <linearGradient id="sgAutoBrass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f59e0b"/><stop offset="50%" stop-color="#92400e"/><stop offset="100%" stop-color="#291506"/></linearGradient>
+        <radialGradient id="sgAutoCore" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#67e8f9"/><stop offset="60%" stop-color="#0284c7"/><stop offset="100%" stop-color="#082f49" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="97" cy="184" rx="76" ry="12" fill="rgba(0,0,0,0.75)"/>
+      <!-- 巨型發條齒輪雙翼 -->
+      <circle cx="42" cy="84" r="34" fill="none" stroke="#d97706" stroke-width="6" stroke-dasharray="10 7"/>
+      <circle cx="152" cy="84" r="34" fill="none" stroke="#d97706" stroke-width="6" stroke-dasharray="10 7"/>
+      <polygon points="97,18 148,54 156,142 97,176 38,142 46,54" fill="url(#sgAutoBrass)" stroke="#fef08a" stroke-width="4"/>
+      <circle cx="97" cy="96" r="34" fill="url(#sgAutoCore)"/>
+      <circle cx="97" cy="96" r="22" fill="#090d16" stroke="#38bdf8" stroke-width="3.5"/>
+      <path d="M97 78 V96 L112 104" stroke="#67e8f9" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <polygon points="62,48 80,62 62,68" fill="#ef4444"/><polygon points="132,48 114,62 132,68" fill="#ef4444"/>
+    </svg>`;
+  }
+  if (art === 'hc_boss_twin_sun') {
+    return `<svg width="166" height="178" viewBox="0 0 170 182">
+      <defs><radialGradient id="sgSun" cx="50%" cy="38%" r="52%"><stop offset="0%" stop-color="#fef08a" stop-opacity="0.72"/><stop offset="100%" stop-color="#b45309" stop-opacity="0"/></radialGradient></defs>
+      <ellipse cx="85" cy="170" rx="58" ry="10" fill="rgba(0,0,0,0.72)"/>
+      <circle cx="85" cy="64" r="64" fill="url(#sgSun)"/>
+      <circle cx="85" cy="58" r="38" fill="none" stroke="#fde047" stroke-width="3" stroke-dasharray="8 6"/>
+      <path d="M40 162 L54 68 H116 L130 162 Z" fill="#b45309" stroke="#fef08a" stroke-width="3.5"/>
+      <polygon points="85,18 106,50 85,78 64,50" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+      <circle cx="77" cy="48" r="3.5" fill="#dc2626"/><circle cx="93" cy="48" r="3.5" fill="#dc2626"/>
+      <path d="M120 30 L146 20 L132 142 L116 142 Z" fill="#fef08a" stroke="#d97706" stroke-width="3"/>
+    </svg>`;
+  }
+  if (art === 'hc_boss_twin_moon') {
+    return `<svg width="166" height="178" viewBox="0 0 170 182">
+      <defs><radialGradient id="sgMoon" cx="50%" cy="38%" r="52%"><stop offset="0%" stop-color="#c084fc" stop-opacity="0.68"/><stop offset="100%" stop-color="#1e1b4b" stop-opacity="0"/></radialGradient></defs>
+      <ellipse cx="85" cy="170" rx="58" ry="10" fill="rgba(0,0,0,0.72)"/>
+      <circle cx="85" cy="64" r="64" fill="url(#sgMoon)"/>
+      <path d="M114 26 A36 36 0 1 0 114 96 A28 28 0 1 1 114 26 Z" fill="#e9d5ff" stroke="#a855f7" stroke-width="2.5"/>
+      <path d="M40 162 L54 68 H116 L130 162 Z" fill="#312e81" stroke="#c084fc" stroke-width="3.5"/>
+      <ellipse cx="85" cy="54" rx="20" ry="24" fill="#1e1b4b" stroke="#e9d5ff" stroke-width="3"/>
+      <circle cx="77" cy="52" r="3.5" fill="#38bdf8"/><circle cx="93" cy="52" r="3.5" fill="#38bdf8"/>
+      <circle cx="34" cy="88" r="14" fill="#6366f1" stroke="#e9d5ff" stroke-width="2.6"/>
     </svg>`;
   }
   if (art === 'black_poodle') {
@@ -6300,17 +7033,870 @@ function getDungeonSceneSVG() {
   </svg>`;
 }
 
+// ==================== 手繪「人類之都」暮色城邦背景 SVG（延續遊戲原版幾何向量風格） ====================
+function getHumanCitySceneSVG(sfx = '0') {
+  const id = name => `hc_${name}_${sfx}`;
+  return `<svg class="dungeon-bg-svg-hc" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="${id('Sky')}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#111524"/>
+        <stop offset="52%" stop-color="#221e30"/>
+        <stop offset="86%" stop-color="#3c2a32"/>
+        <stop offset="100%" stop-color="#261b21"/>
+      </linearGradient>
+      <radialGradient id="${id('MoonHalo')}" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="rgba(250,232,188,0.34)"/>
+        <stop offset="48%" stop-color="rgba(180,162,216,0.11)"/>
+        <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+      </radialGradient>
+      <linearGradient id="${id('Tower')}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#3e3647"/>
+        <stop offset="52%" stop-color="#292330"/>
+        <stop offset="100%" stop-color="#15121a"/>
+      </linearGradient>
+      <linearGradient id="${id('Wall')}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#352a29"/>
+        <stop offset="58%" stop-color="#251d1c"/>
+        <stop offset="100%" stop-color="#141010"/>
+      </linearGradient>
+      <linearGradient id="${id('Roof')}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#282f44"/>
+        <stop offset="100%" stop-color="#141724"/>
+      </linearGradient>
+      <linearGradient id="${id('Rampart')}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#302b38"/>
+        <stop offset="100%" stop-color="#191620"/>
+      </linearGradient>
+      <linearGradient id="${id('Floor')}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#363742"/>
+        <stop offset="46%" stop-color="#23242d"/>
+        <stop offset="100%" stop-color="#121318"/>
+      </linearGradient>
+      <radialGradient id="${id('ClockGlow')}" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fef3c7"/>
+        <stop offset="68%" stop-color="#df9e3a"/>
+        <stop offset="100%" stop-color="#7c4a15"/>
+      </radialGradient>
+      <radialGradient id="${id('LampGlow')}" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="rgba(251,182,76,0.46)"/>
+        <stop offset="45%" stop-color="rgba(217,128,38,0.18)"/>
+        <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+      </radialGradient>
+      <radialGradient id="${id('FloorGlow')}" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="rgba(245,176,72,0.24)"/>
+        <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+      </radialGradient>
+    </defs>
+
+    <!-- 暮色天際與彎月星塵 -->
+    <rect width="1600" height="620" fill="url(#${id('Sky')})"/>
+    <circle cx="1164" cy="116" r="144" fill="url(#${id('MoonHalo')})"/>
+    <path d="M1178 86 A34 34 0 1 0 1178 146 A25 25 0 1 1 1178 86 Z" fill="#f7e9c6" opacity="0.92"/>
+    <g fill="#f6e7c8" opacity="0.5">
+      <circle cx="315" cy="74" r="2.2"/><circle cx="448" cy="112" r="1.6"/><circle cx="565" cy="64" r="2"/>
+      <circle cx="662" cy="108" r="1.5"/><circle cx="962" cy="72" r="2.1"/><circle cx="1055" cy="128" r="1.6"/>
+      <circle cx="1286" cy="86" r="1.8"/><circle cx="1012" cy="182" r="1.4"/><circle cx="496" cy="166" r="1.5"/>
+    </g>
+    <!-- 幾何薄雲帶 -->
+    <g fill="#2d253c" opacity="0.44">
+      <path d="M220 182 Q360 154 520 176 Q610 188 700 174 V206 H220 Z"/>
+      <path d="M910 162 Q1080 134 1255 158 Q1335 170 1420 152 V190 H910 Z"/>
+    </g>
+
+    <!-- 遠景王城剪影（尖塔、箭樓與山牆） -->
+    <g fill="#171624" opacity="0.92">
+      <polygon points="325,380 358,215 391,380"/>
+      <rect x="330" y="375" width="56" height="235"/>
+      <polygon points="415,410 465,310 515,410"/>
+      <rect x="422" y="405" width="88" height="205"/>
+      <polygon points="1082,405 1134,302 1186,405"/>
+      <rect x="1090" y="400" width="88" height="210"/>
+      <polygon points="1205,372 1240,196 1275,372"/>
+      <rect x="1212" y="368" width="56" height="242"/>
+      <!-- 遠方城牆垛口 -->
+      <path d="M250 470 H272 V454 H296 V470 H322 V454 H346 V470 H540 V610 H250 Z"/>
+      <path d="M1060 470 H1252 V454 H1276 V470 H1302 V454 H1328 V470 H1355 V610 H1060 Z"/>
+    </g>
+
+    <!-- 中景大教堂側翼與哥德尖窗 -->
+    <g>
+      <polygon points="500,320 582,215 664,320" fill="#1e1c2a" stroke="#110f18" stroke-width="4"/>
+      <rect x="506" y="318" width="152" height="292" fill="#231f2d" stroke="#110f18" stroke-width="4"/>
+      <polygon points="936,320 1018,215 1100,320" fill="#1e1c2a" stroke="#110f18" stroke-width="4"/>
+      <rect x="942" y="318" width="152" height="292" fill="#231f2d" stroke="#110f18" stroke-width="4"/>
+      <!-- 彩繪尖窗微光 -->
+      <g fill="#d99a3a" opacity="0.36" stroke="#120f17" stroke-width="3">
+        <path d="M558 430 V356 Q582 328 606 356 V430 Z"/>
+        <path d="M994 430 V356 Q1018 328 1042 356 V430 Z"/>
+      </g>
+      <g stroke="#14111a" stroke-width="2.4" opacity="0.72">
+        <line x1="582" y1="336" x2="582" y2="430"/><line x1="558" y1="385" x2="606" y2="385"/>
+        <line x1="1018" y1="336" x2="1018" y2="430"/><line x1="994" y1="385" x2="1042" y2="385"/>
+      </g>
+    </g>
+
+    <!-- 廣場中景石造拱廊（分隔遠景並襯托戰鬥角色） -->
+    <g>
+      <rect x="245" y="438" width="1110" height="172" fill="url(#${id('Rampart')})" stroke="#110f17" stroke-width="4"/>
+      <rect x="240" y="428" width="1120" height="16" fill="#3a3342" stroke="#110f17" stroke-width="3"/>
+      <!-- 六座哥德拱門陰影 -->
+      <g fill="#121018" stroke="#1c1824" stroke-width="3">
+        <path d="M292 608 V502 Q334 456 376 502 V608 Z"/>
+        <path d="M412 608 V502 Q454 456 496 502 V608 Z"/>
+        <path d="M532 608 V502 Q574 456 616 502 V608 Z"/>
+        <path d="M984 608 V502 Q1026 456 1068 502 V608 Z"/>
+        <path d="M1104 608 V502 Q1146 456 1188 502 V608 Z"/>
+        <path d="M1224 608 V502 Q1266 456 1308 502 V608 Z"/>
+      </g>
+    </g>
+
+    <!-- 中央地標：王城大鐘樓（呼應密文迴廊中央石碑構圖） -->
+    <g>
+      <!-- 尖頂與避雷針 -->
+      <line x1="800" y1="24" x2="800" y2="76" stroke="#c8a962" stroke-width="4"/>
+      <line x1="788" y1="42" x2="812" y2="42" stroke="#c8a962" stroke-width="3"/>
+      <polygon points="800,66 868,164 732,164" fill="url(#${id('Roof')})" stroke="#110f17" stroke-width="4"/>
+      <polygon points="800,66 868,164 800,164" fill="rgba(0,0,0,0.28)"/>
+      <!-- 塔身與陰影面 -->
+      <rect x="716" y="164" width="168" height="444" fill="url(#${id('Tower')})" stroke="#110f17" stroke-width="5"/>
+      <rect x="800" y="164" width="84" height="444" fill="rgba(0,0,0,0.24)"/>
+      <!-- 鐘樓簷飾與磚石縫線 -->
+      <rect x="704" y="158" width="192" height="14" rx="2" fill="#463e4e" stroke="#110f17" stroke-width="3"/>
+      <rect x="708" y="346" width="184" height="12" rx="2" fill="#3f3747" stroke="#110f17" stroke-width="3"/>
+      <g stroke="rgba(12,10,16,0.52)" stroke-width="2.5" fill="none">
+        <path d="M718 220 H882 M718 292 H882 M718 412 H882 M718 476 H882 M718 542 H882"/>
+        <path d="M760 358 V412 M840 358 V412 M742 412 V476 M858 412 V476"/>
+      </g>
+      <!-- 發光王城大鐘面 -->
+      <circle cx="800" cy="254" r="56" fill="#2c241d" stroke="#b9934c" stroke-width="5"/>
+      <circle cx="800" cy="254" r="48" fill="url(#${id('ClockGlow')})" opacity="0.9" stroke="#1c1612" stroke-width="2.5"/>
+      <g stroke="#291c10" stroke-width="3" stroke-linecap="round">
+        <line x1="800" y1="212" x2="800" y2="222"/><line x1="800" y1="286" x2="800" y2="296"/>
+        <line x1="758" y1="254" x2="768" y2="254"/><line x1="832" y1="254" x2="842" y2="254"/>
+        <line x1="771" y1="225" x2="777" y2="231"/><line x1="829" y1="225" x2="823" y2="231"/>
+        <line x1="771" y1="283" x2="777" y2="277"/><line x1="829" y1="283" x2="823" y2="277"/>
+        <!-- 指針（近午夜 11:55） -->
+        <line x1="800" y1="254" x2="791" y2="224" stroke-width="4.5"/>
+        <line x1="800" y1="254" x2="800" y2="218" stroke-width="3"/>
+      </g>
+      <circle cx="800" cy="254" r="5" fill="#1e150c"/>
+      <!-- 鐘樓下層城門拱洞與鐵柵 -->
+      <path d="M754 608 V482 Q800 434 846 482 V608 Z" fill="#100e14" stroke="#1d1823" stroke-width="4"/>
+      <g stroke="#342f3d" stroke-width="3">
+        <line x1="774" y1="466" x2="774" y2="608"/><line x1="800" y1="456" x2="800" y2="608"/><line x1="826" y1="466" x2="826" y2="608"/>
+        <line x1="756" y1="518" x2="844" y2="518"/><line x1="756" y1="564" x2="844" y2="564"/>
+      </g>
+      <!-- 城門上方密碼菱紋 -->
+      <path d="M780 392 L800 374 L820 392 L800 410 Z" fill="none" stroke="rgba(216,178,94,0.48)" stroke-width="3"/>
+    </g>
+
+    <!-- 左右前景：中世紀木構商會屋舍（與密文迴廊左右石牆同樣的視覺框景） -->
+    <g>
+      <!-- 左側屋舍 -->
+      <polygon points="0,42 292,162 262,190 0,98" fill="url(#${id('Roof')})" stroke="#0f0e14" stroke-width="4"/>
+      <path d="M0 98 H258 L248 610 H0 Z" fill="url(#${id('Wall')})" stroke="#0f0e14" stroke-width="4"/>
+      <g stroke="#130f10" stroke-width="5" fill="none">
+        <line x1="0" y1="242" x2="255" y2="242"/><line x1="0" y1="392" x2="252" y2="392"/><line x1="0" y1="504" x2="249" y2="504"/>
+        <line x1="122" y1="98" x2="122" y2="392"/><line x1="234" y1="152" x2="234" y2="610"/>
+        <line x1="122" y1="242" x2="234" y2="392"/><line x1="122" y1="392" x2="234" y2="242"/>
+      </g>
+      <!-- 左側暖光格子窗 -->
+      <g>
+        <rect x="44" y="156" width="52" height="64" rx="3" fill="#d97706" opacity="0.68" stroke="#130f10" stroke-width="4"/>
+        <rect x="44" y="282" width="54" height="72" rx="3" fill="#f59e0b" opacity="0.72" stroke="#130f10" stroke-width="4"/>
+        <rect x="150" y="282" width="52" height="64" rx="3" fill="#b45309" opacity="0.56" stroke="#130f10" stroke-width="4"/>
+        <g stroke="#1a1412" stroke-width="3">
+          <line x1="70" y1="156" x2="70" y2="220"/><line x1="44" y1="188" x2="96" y2="188"/>
+          <line x1="71" y1="282" x2="71" y2="354"/><line x1="44" y1="318" x2="98" y2="318"/>
+          <line x1="176" y1="282" x2="176" y2="346"/><line x1="150" y1="314" x2="202" y2="314"/>
+        </g>
+      </g>
+      <!-- 左側城邦旗幟 -->
+      <path d="M214 398 H258 V492 L236 474 L214 492 Z" fill="#6d1d2c" stroke="#d4a84f" stroke-width="3"/>
+      <polygon points="236,422 246,438 236,454 226,438" fill="#e6be6a"/>
+
+      <!-- 右側屋舍 -->
+      <polygon points="1600,42 1308,162 1338,190 1600,98" fill="url(#${id('Roof')})" stroke="#0f0e14" stroke-width="4"/>
+      <path d="M1600 98 H1342 L1352 610 H1600 Z" fill="url(#${id('Wall')})" stroke="#0f0e14" stroke-width="4"/>
+      <g stroke="#130f10" stroke-width="5" fill="none">
+        <line x1="1345" y1="242" x2="1600" y2="242"/><line x1="1348" y1="392" x2="1600" y2="392"/><line x1="1351" y1="504" x2="1600" y2="504"/>
+        <line x1="1478" y1="98" x2="1478" y2="392"/><line x1="1366" y1="152" x2="1366" y2="610"/>
+        <line x1="1478" y1="242" x2="1366" y2="392"/><line x1="1478" y1="392" x2="1366" y2="242"/>
+      </g>
+      <!-- 右側暖光格子窗 -->
+      <g>
+        <rect x="1504" y="156" width="52" height="64" rx="3" fill="#d97706" opacity="0.68" stroke="#130f10" stroke-width="4"/>
+        <rect x="1502" y="282" width="54" height="72" rx="3" fill="#f59e0b" opacity="0.72" stroke="#130f10" stroke-width="4"/>
+        <rect x="1398" y="282" width="52" height="64" rx="3" fill="#b45309" opacity="0.56" stroke="#130f10" stroke-width="4"/>
+        <g stroke="#1a1412" stroke-width="3">
+          <line x1="1530" y1="156" x2="1530" y2="220"/><line x1="1504" y1="188" x2="1556" y2="188"/>
+          <line x1="1529" y1="282" x2="1529" y2="354"/><line x1="1502" y1="318" x2="1556" y2="318"/>
+          <line x1="1424" y1="282" x2="1424" y2="346"/><line x1="1398" y1="314" x2="1450" y2="314"/>
+        </g>
+      </g>
+      <!-- 右側城邦旗幟 -->
+      <path d="M1342 398 H1386 V492 L1364 474 L1342 492 Z" fill="#6d1d2c" stroke="#d4a84f" stroke-width="3"/>
+      <polygon points="1364,422 1374,438 1364,454 1354,438" fill="#e6be6a"/>
+    </g>
+
+    <!-- 兩側鍛鐵路燈與暖橘光暈（與原版火把對稱補光） -->
+    <circle cx="352" cy="356" r="235" fill="url(#${id('LampGlow')})"/>
+    <circle cx="1248" cy="356" r="235" fill="url(#${id('LampGlow')})"/>
+    <g transform="translate(342,324)">
+      <rect x="6" y="48" width="8" height="236" fill="#27242b" stroke="#0f0e13" stroke-width="2.5"/>
+      <rect x="0" y="266" width="20" height="18" rx="2" fill="#322e38" stroke="#0f0e13" stroke-width="2.5"/>
+      <polygon points="10,4 22,16 -2,16" fill="#3a3542" stroke="#0f0e13" stroke-width="2"/>
+      <polygon points="0,16 20,16 17,44 3,44" fill="#f59e0b" stroke="#1a1410" stroke-width="2.5"/>
+      <polygon points="4,20 16,20 14,40 6,40" fill="#fef08a" opacity="0.88"/>
+      <rect x="2" y="44" width="16" height="6" fill="#3a3542" stroke="#0f0e13" stroke-width="2"/>
+    </g>
+    <g transform="translate(1238,324)">
+      <rect x="6" y="48" width="8" height="236" fill="#27242b" stroke="#0f0e13" stroke-width="2.5"/>
+      <rect x="0" y="266" width="20" height="18" rx="2" fill="#322e38" stroke="#0f0e13" stroke-width="2.5"/>
+      <polygon points="10,4 22,16 -2,16" fill="#3a3542" stroke="#0f0e13" stroke-width="2"/>
+      <polygon points="0,16 20,16 17,44 3,44" fill="#f59e0b" stroke="#1a1410" stroke-width="2.5"/>
+      <polygon points="4,20 16,20 14,40 6,40" fill="#fef08a" opacity="0.88"/>
+      <rect x="2" y="44" width="16" height="6" fill="#3a3542" stroke="#0f0e13" stroke-width="2"/>
+    </g>
+
+    <!-- 透視城邦石磚廣場地面 -->
+    <rect x="0" y="605" width="1600" height="295" fill="url(#${id('Floor')})"/>
+    <ellipse cx="352" cy="642" rx="190" ry="38" fill="url(#${id('FloorGlow')})"/>
+    <ellipse cx="1248" cy="642" rx="190" ry="38" fill="url(#${id('FloorGlow')})"/>
+    <line x1="0" y1="607" x2="1600" y2="607" stroke="#0c0c12" stroke-width="6"/>
+    <g stroke="rgba(8,8,14,0.56)" stroke-width="3" fill="none">
+      <path d="M0 656 H1600 M0 718 H1600 M0 794 H1600"/>
+      <path d="M170 607 L85 900 M395 607 L330 900 M625 607 L592 900 M800 607 L800 900 M975 607 L1008 900 M1205 607 L1270 900 M1430 607 L1515 900"/>
+      <path d="M282 656 L254 718 M512 718 L492 794 M712 656 L706 718 M888 656 L894 718 M1088 718 L1108 794 M1318 656 L1346 718"/>
+    </g>
+
+    <!-- 飄浮暖金燈火微塵 -->
+    <g fill="#eab308" opacity="0.42">
+      <circle cx="310" cy="276" r="2.2"/><circle cx="395" cy="312" r="1.8"/><circle cx="1205" cy="284" r="2.2"/><circle cx="1290" cy="318" r="1.7"/>
+      <circle cx="728" cy="268" r="1.8" fill="#fde68a"/><circle cx="878" cy="316" r="1.6" fill="#fde68a"/>
+    </g>
+  </svg>`;
+}
+
+// ==================== 手繪「終幕：???」異次元次元裂縫背景 SVG（銜接王條悟出場撕裂動畫） ====================
+function getVoidDimensionSceneSVG(sfx = '0') {
+  const id = name => `vd_${name}_${sfx}`;
+  return `<svg class="dungeon-bg-svg-void" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="${id('Sky')}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#06030d"/>
+        <stop offset="48%" stop-color="#140724"/>
+        <stop offset="86%" stop-color="#220933"/>
+        <stop offset="100%" stop-color="#12051d"/>
+      </linearGradient>
+      <radialGradient id="${id('RiftBloom')}" cx="50%" cy="46%" r="48%">
+        <stop offset="0%" stop-color="rgba(255,42,109,0.44)"/>
+        <stop offset="36%" stop-color="rgba(0,240,255,0.20)"/>
+        <stop offset="72%" stop-color="rgba(88,28,135,0.12)"/>
+        <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+      </radialGradient>
+      <linearGradient id="${id('RiftCore')}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#67e8f9"/>
+        <stop offset="42%" stop-color="#fff5f8"/>
+        <stop offset="78%" stop-color="#ff2a6d"/>
+        <stop offset="100%" stop-color="#a21caf"/>
+      </linearGradient>
+      <linearGradient id="${id('Shard')}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#2b1e3d"/>
+        <stop offset="55%" stop-color="#1a1127"/>
+        <stop offset="100%" stop-color="#0b0612"/>
+      </linearGradient>
+      <linearGradient id="${id('Floor')}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1e132e"/>
+        <stop offset="48%" stop-color="#120b1e"/>
+        <stop offset="100%" stop-color="#06030b"/>
+      </linearGradient>
+      <radialGradient id="${id('FloorRift')}" cx="50%" cy="15%" r="55%">
+        <stop offset="0%" stop-color="rgba(255,42,109,0.34)"/>
+        <stop offset="45%" stop-color="rgba(0,240,255,0.14)"/>
+        <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+      </radialGradient>
+    </defs>
+
+    <!-- 異次元虛空天幕與中央次元光暈 -->
+    <rect width="1600" height="620" fill="url(#${id('Sky')})"/>
+    <ellipse cx="800" cy="310" rx="640" ry="340" fill="url(#${id('RiftBloom')})"/>
+
+    <!-- 遠景崩解幾何空間網格（錯位雙色線條） -->
+    <g fill="none" stroke-width="1.8" opacity="0.22">
+      <circle cx="800" cy="300" r="245" stroke="#00f0ff" stroke-dasharray="42 18 14 22"/>
+      <circle cx="800" cy="300" r="325" stroke="#ff2a6d" stroke-dasharray="64 26 12 18"/>
+      <circle cx="800" cy="300" r="420" stroke="#a855f7" stroke-dasharray="28 34"/>
+      <polygon points="800,56 1044,300 800,544 556,300" stroke="#67e8f9" opacity="0.5"/>
+      <polygon points="800,96 1004,300 800,504 596,300" stroke="#ff2a6d" opacity="0.45"/>
+    </g>
+
+    <!-- 遠方失重漂浮尖塔碎塊（被吸入裂縫的殘破神殿與拱柱） -->
+    <g fill="#150d24" stroke="#080410" stroke-width="3.5" opacity="0.92">
+      <polygon points="285,155 348,132 372,415 304,432"/>
+      <polygon points="435,235 498,218 518,468 456,482"/>
+      <polygon points="1102,216 1166,236 1144,480 1084,464"/>
+      <polygon points="1248,130 1316,154 1296,430 1228,412"/>
+      <!-- 斷裂拱橋懸浮碎片 -->
+      <path d="M362 248 Q418 198 462 232 L456 276 Q415 246 368 286 Z"/>
+      <path d="M1138 232 Q1185 196 1238 246 L1230 286 Q1185 246 1144 276 Z"/>
+    </g>
+
+    <!-- 左右前景：被次元撕裂傾斜的巨型黑曜石柱殘骸（維持原版對稱框景） -->
+    <g>
+      <path d="M0 0 H248 L216 175 L262 285 L224 440 L254 610 H0 Z" fill="url(#${id('Shard')})" stroke="#08040f" stroke-width="4.5"/>
+      <path d="M248 0 L216 175 L262 285 L224 440 L254 610" fill="none" stroke="#00f0ff" stroke-width="2.5" opacity="0.65"/>
+      <g stroke="rgba(6,3,12,0.65)" stroke-width="3" fill="none">
+        <path d="M0 132 H224 M0 264 H254 M0 398 H232 M0 518 H242"/>
+        <path d="M112 132 L102 264 M168 264 L178 398 M96 398 L88 518"/>
+      </g>
+      <!-- 右側殘骸柱 -->
+      <path d="M1600 0 H1352 L1384 175 L1338 285 L1376 440 L1346 610 H1600 Z" fill="url(#${id('Shard')})" stroke="#08040f" stroke-width="4.5"/>
+      <path d="M1352 0 L1384 175 L1338 285 L1376 440 L1346 610" fill="none" stroke="#ff2a6d" stroke-width="2.5" opacity="0.7"/>
+      <g stroke="rgba(6,3,12,0.65)" stroke-width="3" fill="none">
+        <path d="M1376 132 H1600 M1346 264 H1600 M1368 398 H1600 M1358 518 H1600"/>
+        <path d="M1488 132 L1498 264 M1432 264 L1422 398 M1504 398 L1512 518"/>
+      </g>
+    </g>
+
+    <!-- 中央核心：縱貫天地的幾何次元裂縫（與王條悟出場 .wang-rift-crack 鋸齒輪廓完全銜接） -->
+    <g>
+      <!-- 外層青色色差撕裂影 -->
+      <polygon points="782,0 822,68 742,148 844,232 716,320 858,412 746,506 812,608 758,608 706,506 802,412 678,320 792,232 706,148 776,68 752,0" fill="#00f0ff" opacity="0.22"/>
+      <!-- 外層洋紅／緋紅撕裂影 -->
+      <polygon points="818,0 856,68 784,148 886,232 764,320 906,412 798,506 854,608 800,608 752,506 850,412 728,320 842,232 752,148 824,68 796,0" fill="#ff2a6d" opacity="0.28"/>
+      <!-- 裂縫主體（深暗虛空內核＋白青紅高光裂口） -->
+      <polygon points="798,0 834,68 764,148 862,232 744,320 878,412 772,506 828,608 782,608 732,506 828,412 706,320 818,232 732,148 802,68 778,0" fill="#090312" stroke="#ff2a6d" stroke-width="3"/>
+      <polygon points="800,0 818,68 778,148 838,232 766,320 844,412 782,506 812,608 796,608 766,506 822,412 748,320 812,232 764,148 802,68 790,0" fill="url(#${id('RiftCore')})" opacity="0.88"/>
+      <!-- 裂縫旁浮空碎石幾何菱片 -->
+      <polygon points="620,164 654,194 624,234 596,196" fill="url(#${id('Shard')})" stroke="#67e8f9" stroke-width="2"/>
+      <polygon points="978,158 1010,196 974,232 948,192" fill="url(#${id('Shard')})" stroke="#ff2a6d" stroke-width="2"/>
+      <polygon points="564,378 594,404 568,442 544,408" fill="url(#${id('Shard')})" stroke="#67e8f9" stroke-width="2"/>
+      <polygon points="1038,374 1064,406 1034,444 1008,408" fill="url(#${id('Shard')})" stroke="#ff2a6d" stroke-width="2"/>
+    </g>
+
+    <!-- 漂浮色差故障幾何塊（靜態底層呼應即時 Canvas 雜訊） -->
+    <g opacity="0.46">
+      <rect x="305" y="182" width="58" height="4" fill="#00f0ff"/>
+      <rect x="330" y="190" width="38" height="3" fill="#ff2a6d"/>
+      <rect x="1218" y="218" width="64" height="4" fill="#ff2a6d"/>
+      <rect x="1238" y="226" width="42" height="3" fill="#00f0ff"/>
+      <rect x="652" y="122" width="44" height="3" fill="#67e8f9"/>
+      <rect x="912" y="476" width="52" height="3" fill="#ff2a6d"/>
+    </g>
+
+    <!-- 透視裂解異次元地面 -->
+    <rect x="0" y="605" width="1600" height="295" fill="url(#${id('Floor')})"/>
+    <ellipse cx="800" cy="635" rx="460" ry="72" fill="url(#${id('FloorRift')})"/>
+    <line x1="0" y1="607" x2="1600" y2="607" stroke="#2d1244" stroke-width="5"/>
+    <line x1="620" y1="607" x2="980" y2="607" stroke="#ff2a6d" stroke-width="3" opacity="0.72"/>
+    <!-- 透視數位格線 -->
+    <g stroke="rgba(168,85,247,0.28)" stroke-width="2.4" fill="none">
+      <path d="M0 658 H1600 M0 722 H1600 M0 802 H1600"/>
+      <path d="M180 607 L70 900 M400 607 L320 900 M615 607 L575 900 M800 607 L800 900 M985 607 L1025 900 M1200 607 L1280 900 M1420 607 L1530 900"/>
+    </g>
+    <!-- 從裂縫延伸至地面的發光青紅地裂 -->
+    <g fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.72">
+      <path d="M786 607 L720 652 L650 676 L545 734 L468 762" stroke="#00f0ff"/>
+      <path d="M814 607 L888 656 L962 684 L1068 742 L1145 772" stroke="#ff2a6d"/>
+      <path d="M800 607 L788 688 L818 764 L792 854" stroke="#f472b6" opacity="0.58"/>
+    </g>
+
+    <!-- 虛空星點微塵 -->
+    <g opacity="0.62">
+      <circle cx="348" cy="272" r="2.2" fill="#67e8f9"/><circle cx="486" cy="148" r="2" fill="#ff2a6d"/>
+      <circle cx="668" cy="296" r="2.4" fill="#00f0ff"/><circle cx="932" cy="284" r="2.4" fill="#ff2a6d"/>
+      <circle cx="1114" cy="144" r="2" fill="#67e8f9"/><circle cx="1248" cy="288" r="2.2" fill="#ff2a6d"/>
+    </g>
+  </svg>`;
+}
+
+// ==================== 手繪「終焉 CodeName:Lee」專屬戰鬥場景：尖塔之巔・密文王座殿 SVG ====================
+function getFinalLeeSceneSVG(sfx = '0') {
+  const id = name => `lee_${name}_${sfx}`;
+  return `<svg class="dungeon-bg-svg-lee" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="${id('Sky')}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0b0509"/>
+        <stop offset="50%" stop-color="#1d0b14"/>
+        <stop offset="88%" stop-color="#31111a"/>
+        <stop offset="100%" stop-color="#1a090e"/>
+      </linearGradient>
+      <radialGradient id="${id('Eclipse')}" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="rgba(225,29,72,0.42)"/>
+        <stop offset="46%" stop-color="rgba(217,119,6,0.18)"/>
+        <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+      </radialGradient>
+      <linearGradient id="${id('Pillar')}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#2c1d24"/>
+        <stop offset="55%" stop-color="#1b1116"/>
+        <stop offset="100%" stop-color="#0e080b"/>
+      </linearGradient>
+      <linearGradient id="${id('Glass')}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#be123c" stop-opacity="0.58"/>
+        <stop offset="55%" stop-color="#9f1239" stop-opacity="0.42"/>
+        <stop offset="100%" stop-color="#d97706" stop-opacity="0.34"/>
+      </linearGradient>
+      <linearGradient id="${id('ThroneWall')}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#24151c"/>
+        <stop offset="100%" stop-color="#12090d"/>
+      </linearGradient>
+      <linearGradient id="${id('Floor')}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#281b21"/>
+        <stop offset="48%" stop-color="#181014"/>
+        <stop offset="100%" stop-color="#0a0608"/>
+      </linearGradient>
+      <radialGradient id="${id('BrazierGlow')}" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="rgba(244,63,94,0.44)"/>
+        <stop offset="42%" stop-color="rgba(245,158,11,0.20)"/>
+        <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+      </radialGradient>
+      <radialGradient id="${id('FloorBrazier')}" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="rgba(245,158,11,0.22)"/>
+        <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+      </radialGradient>
+    </defs>
+
+    <!-- 尖塔之巔緋紅蝕月夜幕 -->
+    <rect width="1600" height="620" fill="url(#${id('Sky')})"/>
+    <circle class="lee-eclipse-halo" cx="800" cy="255" r="390" fill="url(#${id('Eclipse')})"/>
+
+    <!-- 後景哥德大殿高牆與四扇緋紅彩繪尖窗 -->
+    <rect x="220" y="95" width="1160" height="515" fill="url(#${id('ThroneWall')})" stroke="#0a0508" stroke-width="5"/>
+    <rect x="215" y="88" width="1170" height="18" fill="#36222a" stroke="#0a0508" stroke-width="4"/>
+    <g stroke="#0e070a" stroke-width="3.5">
+      <path d="M312 480 V206 Q362 142 412 206 V480 Z" fill="url(#${id('Glass')})"/>
+      <path d="M472 480 V222 Q518 164 564 222 V480 Z" fill="url(#${id('Glass')})"/>
+      <path d="M1036 480 V222 Q1082 164 1128 222 V480 Z" fill="url(#${id('Glass')})"/>
+      <path d="M1188 480 V206 Q1238 142 1288 206 V480 Z" fill="url(#${id('Glass')})"/>
+    </g>
+    <!-- 尖窗幾何鉛條格紋 -->
+    <g stroke="#14090e" stroke-width="2.5" opacity="0.82">
+      <line x1="362" y1="158" x2="362" y2="480"/><line x1="312" y1="286" x2="412" y2="286"/><line x1="312" y1="382" x2="412" y2="382"/>
+      <line x1="518" y1="176" x2="518" y2="480"/><line x1="472" y1="296" x2="564" y2="296"/><line x1="472" y1="388" x2="564" y2="388"/>
+      <line x1="1082" y1="176" x2="1082" y2="480"/><line x1="1036" y1="296" x2="1128" y2="296"/><line x1="1036" y1="388" x2="1128" y2="388"/>
+      <line x1="1238" y1="158" x2="1238" y2="480"/><line x1="1188" y1="286" x2="1288" y2="286"/><line x1="1188" y1="382" x2="1288" y2="382"/>
+    </g>
+
+    <!-- 中央王座殿拱門與「三重密鑰鎖界」巨型幾何星盤 -->
+    <g>
+      <path d="M625 608 V215 Q800 62 975 215 V608 Z" fill="#13090e" stroke="#4a2b34" stroke-width="6"/>
+      <path d="M648 608 V228 Q800 94 952 228 V608 Z" fill="#0d060a" stroke="#b98b3c" stroke-width="2.5" opacity="0.82"/>
+      <!-- 三重加密鎖界星盤（呼應 3DES 與終焉鎖界，多層反向緩慢旋轉） -->
+      <g fill="none" stroke-linecap="round">
+        <g class="lee-ring-outer">
+          <circle cx="800" cy="278" r="134" stroke="#b98b3c" stroke-width="3.5" opacity="0.76"/>
+          <g stroke="#e6be6a" stroke-width="2.6" opacity="0.72">
+            <line x1="800" y1="138" x2="800" y2="152"/><line x1="800" y1="404" x2="800" y2="418"/>
+            <line x1="660" y1="278" x2="674" y2="278"/><line x1="926" y1="278" x2="940" y2="278"/>
+            <line x1="702" y1="180" x2="712" y2="190"/><line x1="888" y1="366" x2="898" y2="376"/>
+            <line x1="898" y1="180" x2="888" y2="190"/><line x1="712" y1="366" x2="702" y2="376"/>
+          </g>
+        </g>
+        <g class="lee-ring-mid">
+          <circle cx="800" cy="278" r="112" stroke="#e11d48" stroke-width="2.6" stroke-dasharray="18 10" opacity="0.82"/>
+          <polygon points="800,402 908,216 692,216" stroke="#f43f5e" stroke-width="2.4" opacity="0.62"/>
+        </g>
+        <g class="lee-ring-inner">
+          <circle cx="800" cy="278" r="78" stroke="#e6be6a" stroke-width="2.6" opacity="0.74"/>
+          <polygon points="800,154 908,340 692,340" stroke="#e6be6a" stroke-width="2.4" opacity="0.58"/>
+        </g>
+        <!-- 中央終焉鎖孔徽章（脈動核心） -->
+        <g class="lee-keyhole-core">
+          <polygon points="800,236 834,278 800,320 766,278" fill="#2c0d18" stroke="#fde68a" stroke-width="3"/>
+          <circle cx="800" cy="272" r="9" fill="#f43f5e" stroke="#fef08a" stroke-width="2"/>
+          <polygon points="795,280 805,280 808,298 792,298" fill="#fde68a"/>
+        </g>
+      </g>
+      <!-- 王座高台階與黑曜石王座剪影 -->
+      <rect x="688" y="552" width="224" height="56" fill="#23141b" stroke="#0b0608" stroke-width="4"/>
+      <rect x="720" y="520" width="160" height="34" fill="#2d1a23" stroke="#0b0608" stroke-width="3.5"/>
+      <polygon points="752,520 762,404 800,378 838,404 848,520" fill="#1c0f16" stroke="#b98b3c" stroke-width="3"/>
+      <line x1="800" y1="398" x2="800" y2="514" stroke="#e11d48" stroke-width="2.4" opacity="0.62"/>
+    </g>
+
+    <!-- 左右前景：刻有黃金密文迴路的巨型黑曜石王座柱 -->
+    <g>
+      <!-- 左柱 -->
+      <path d="M0 0 H248 L236 610 H0 Z" fill="url(#${id('Pillar')})" stroke="#090507" stroke-width="5"/>
+      <g stroke="rgba(8,4,6,0.62)" stroke-width="3" fill="none">
+        <path d="M0 120 H246 M0 245 H244 M0 370 H242 M0 495 H238"/>
+        <path d="M124 0 V120 M176 120 V245 M96 245 V370 M164 370 V495"/>
+      </g>
+      <!-- 左柱黃金密文電路紋（含能量脈流） -->
+      <g fill="none" stroke="#d4a84f" stroke-width="2.6" opacity="0.58">
+        <path d="M196 36 V168 L162 202 V338 L196 372 V540"/>
+        <path class="lee-circuit-flow" d="M196 36 V168 L162 202 V338 L196 372 V540" stroke="#fde047" stroke-width="3.2" opacity="0.95"/>
+        <circle cx="196" cy="36" r="5" fill="#f43f5e"/><circle cx="162" cy="270" r="5" fill="#fde68a"/>
+        <polygon points="196,536 206,550 196,564 186,550" fill="#d4a84f"/>
+      </g>
+      <!-- 左側皇室黑紅旗幟 -->
+      <path d="M210 154 H268 V338 L239 306 L210 338 Z" fill="#7f1d1d" stroke="#d4a84f" stroke-width="3.2"/>
+      <polygon points="239,198 253,222 239,246 225,222" fill="none" stroke="#fde68a" stroke-width="2.6"/>
+
+      <!-- 右柱 -->
+      <path d="M1600 0 H1352 L1364 610 H1600 Z" fill="url(#${id('Pillar')})" stroke="#090507" stroke-width="5"/>
+      <g stroke="rgba(8,4,6,0.62)" stroke-width="3" fill="none">
+        <path d="M1354 120 H1600 M1356 245 H1600 M1358 370 H1600 M1362 495 H1600"/>
+        <path d="M1476 0 V120 M1424 120 V245 M1504 245 V370 M1436 370 V495"/>
+      </g>
+      <!-- 右柱黃金密文電路紋（含能量脈流） -->
+      <g fill="none" stroke="#d4a84f" stroke-width="2.6" opacity="0.58">
+        <path d="M1404 36 V168 L1438 202 V338 L1404 372 V540"/>
+        <path class="lee-circuit-flow" d="M1404 36 V168 L1438 202 V338 L1404 372 V540" stroke="#fde047" stroke-width="3.2" opacity="0.95"/>
+        <circle cx="1404" cy="36" r="5" fill="#f43f5e"/><circle cx="1438" cy="270" r="5" fill="#fde68a"/>
+        <polygon points="1404,536 1414,550 1404,564 1394,550" fill="#d4a84f"/>
+      </g>
+      <!-- 右側皇室黑紅旗幟 -->
+      <path d="M1332 154 H1390 V338 L1361 306 L1332 338 Z" fill="#7f1d1d" stroke="#d4a84f" stroke-width="3.2"/>
+      <polygon points="1361,198 1375,222 1361,246 1347,222" fill="none" stroke="#fde68a" stroke-width="2.6"/>
+    </g>
+
+    <!-- 兩側終焉祭壇火盆與緋金光暈（動態火舌搖曳） -->
+    <circle class="lee-brazier-halo" cx="372" cy="378" r="245" fill="url(#${id('BrazierGlow')})"/>
+    <circle class="lee-brazier-halo" cx="1228" cy="378" r="245" fill="url(#${id('BrazierGlow')})"/>
+    <g transform="translate(348,370)">
+      <g class="lee-brazier-flame">
+        <path d="M24 -28 C44 -4 44 20 24 32 C4 20 4 -4 24 -28 Z" fill="#e11d48"/>
+        <path d="M24 -12 C36 4 36 20 24 30 C12 20 12 4 24 -12 Z" fill="#f59e0b"/>
+        <path d="M24 2 C30 12 30 22 24 28 C18 22 18 12 24 2 Z" fill="#fef08a"/>
+      </g>
+      <polygon points="0,28 48,28 38,54 10,54" fill="#2d1d24" stroke="#b98b3c" stroke-width="3"/>
+      <rect x="18" y="54" width="12" height="162" fill="#22161c" stroke="#0b0608" stroke-width="2.5"/>
+      <polygon points="4,216 44,216 48,236 0,236" fill="#2d1d24" stroke="#0b0608" stroke-width="3"/>
+    </g>
+    <g transform="translate(1204,370)">
+      <g class="lee-brazier-flame b-right">
+        <path d="M24 -28 C44 -4 44 20 24 32 C4 20 4 -4 24 -28 Z" fill="#e11d48"/>
+        <path d="M24 -12 C36 4 36 20 24 30 C12 20 12 4 24 -12 Z" fill="#f59e0b"/>
+        <path d="M24 2 C30 12 30 22 24 28 C18 22 18 12 24 2 Z" fill="#fef08a"/>
+      </g>
+      <polygon points="0,28 48,28 38,54 10,54" fill="#2d1d24" stroke="#b98b3c" stroke-width="3"/>
+      <rect x="18" y="54" width="12" height="162" fill="#22161c" stroke="#0b0608" stroke-width="2.5"/>
+      <polygon points="4,216 44,216 48,236 0,236" fill="#2d1d24" stroke="#0b0608" stroke-width="3"/>
+    </g>
+
+    <!-- 黑曜石與金線鑲嵌透視王座地磚 -->
+    <rect x="0" y="605" width="1600" height="295" fill="url(#${id('Floor')})"/>
+    <ellipse cx="372" cy="642" rx="205" ry="42" fill="url(#${id('FloorBrazier')})"/>
+    <ellipse cx="1228" cy="642" rx="205" ry="42" fill="url(#${id('FloorBrazier')})"/>
+    <line x1="0" y1="607" x2="1600" y2="607" stroke="#0a0507" stroke-width="6"/>
+    <g stroke="rgba(10,5,8,0.62)" stroke-width="3" fill="none">
+      <path d="M0 660 H1600 M0 726 H1600 M0 806 H1600"/>
+      <path d="M175 607 L80 900 M400 607 L330 900 M625 607 L590 900 M800 607 L800 900 M975 607 L1010 900 M1200 607 L1270 900 M1425 607 L1520 900"/>
+    </g>
+    <!-- 地面黃金密文鑲線 -->
+    <g stroke="rgba(212,168,79,0.28)" stroke-width="2.4" fill="none">
+      <path d="M512 660 H1088 M442 726 H1158"/>
+      <path d="M625 607 L590 900 M975 607 L1010 900"/>
+      <polygon points="800,668 852,726 800,784 748,726"/>
+    </g>
+
+    <!-- 漂浮緋金灰燼光點 -->
+    <g opacity="0.54">
+      <circle cx="332" cy="290" r="2.4" fill="#fbbf24"/><circle cx="420" cy="318" r="2" fill="#f43f5e"/>
+      <circle cx="678" cy="235" r="1.8" fill="#fde68a"/><circle cx="924" cy="242" r="1.8" fill="#fde68a"/>
+      <circle cx="1182" cy="312" r="2" fill="#f43f5e"/><circle cx="1268" cy="282" r="2.4" fill="#fbbf24"/>
+    </g>
+  </svg>`;
+}
+
+let voidFxRaf = 0;
+let voidFxPopupTimer = 0;
+let leeFxRaf = 0;
+
 function injectDungeonBackdrops() {
   const svg = getDungeonSceneSVG();
-  document.querySelectorAll('.dungeon-scene').forEach(sc => {
+  document.querySelectorAll('.dungeon-scene').forEach((sc, idx) => {
     if (!sc.querySelector('.dungeon-bg-svg')) {
       sc.insertAdjacentHTML('afterbegin', svg);
+    }
+    if (!sc.querySelector('.dungeon-bg-svg-hc')) {
+      sc.insertAdjacentHTML('afterbegin', getHumanCitySceneSVG(String(idx)));
+    }
+    if (!sc.querySelector('.dungeon-bg-svg-void')) {
+      sc.insertAdjacentHTML('afterbegin', getVoidDimensionSceneSVG(String(idx)));
+    }
+    if (!sc.querySelector('.dungeon-bg-svg-lee')) {
+      sc.insertAdjacentHTML('afterbegin', getFinalLeeSceneSVG(String(idx)));
     }
   });
 }
 
+function getActiveSceneTheme() {
+  if (!G) return 'corridor';
+  if (G.act === 3 || (G.combat && G.combat.kind === 'primordial_boss')) return 'void';
+  if (G.combat && (G.combat.kind === 'final_boss' || (Array.isArray(G.combat.enemies) && G.combat.enemies.some(e => e.id === 'en_final_boss')))) return 'final-lee';
+  if (G.act === 1 && G.act1Variant === 'human_city') return 'human-city';
+  return 'corridor';
+}
+
+function syncDungeonBackdrops() {
+  const theme = getActiveSceneTheme();
+  const isLeePhase2 = theme === 'final-lee' && !!(G && G.combat && Array.isArray(G.combat.enemies) && G.combat.enemies.some(e => e.art === 'boss_final_awakened'));
+  document.querySelectorAll('.dungeon-scene').forEach(sc => {
+    sc.classList.toggle('theme-human-city', theme === 'human-city');
+    sc.classList.toggle('theme-void', theme === 'void');
+    sc.classList.toggle('theme-final-lee', theme === 'final-lee');
+    sc.classList.toggle('lee-phase2', isLeePhase2);
+  });
+  if (theme === 'void' && currentScreenId === 'scr-combat') startVoidCombatFx();
+  else stopVoidCombatFx();
+  if (theme === 'final-lee' && currentScreenId === 'scr-combat') startLeeCombatFx();
+  else stopLeeCombatFx();
+}
+
+function stopLeeCombatFx() {
+  if (leeFxRaf) { cancelAnimationFrame(leeFxRaf); leeFxRaf = 0; }
+}
+
+function startLeeCombatFx() {
+  const layer = document.getElementById('lee-fx-layer');
+  const canvas = document.getElementById('lee-fx-canvas');
+  if (!layer || !canvas) return;
+  if (leeFxRaf) return;
+
+  const ctx = canvas.getContext('2d');
+  const lowPower = document.documentElement.classList.contains('android-low-power')
+    || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const GLYPHS = ['3DES', 'KEY', 'LOCK', 'E-D-E', '◇', '0xEE', 'FIN', 'K1·K2·K3'];
+  const maxEmbers = lowPower ? 20 : 52;
+  const embers = Array.from({ length: maxEmbers }, (_, i) => ({
+    x: Math.random(),
+    y: Math.random(),
+    vy: 0.0012 + Math.random() * 0.0026,
+    phase: Math.random() * Math.PI * 2,
+    amp: 0.003 + Math.random() * 0.006,
+    size: 1.2 + Math.random() * 2.4,
+    crimson: i % 3 === 0,
+    alpha: 0.32 + Math.random() * 0.56
+  }));
+  const runeCnt = lowPower ? 4 : 10;
+  const runes = Array.from({ length: runeCnt }, () => ({
+    x: 0.06 + Math.random() * 0.88,
+    y: Math.random(),
+    vy: 0.0005 + Math.random() * 0.0009,
+    txt: GLYPHS[Math.floor(Math.random() * GLYPHS.length)],
+    alpha: 0.14 + Math.random() * 0.18
+  }));
+  const waves = [{ r: 0.06, a: 0.55 }];
+  let lastDraw = 0;
+  let lastWave = performance.now();
+  const frameInterval = lowPower ? 100 : 40;
+
+  const drawFrame = (now) => {
+    if (getActiveSceneTheme() !== 'final-lee' || currentScreenId !== 'scr-combat') {
+      stopLeeCombatFx();
+      return;
+    }
+    leeFxRaf = requestAnimationFrame(drawFrame);
+    if (now - lastDraw < frameInterval) return;
+    lastDraw = now;
+
+    const w = Math.max(1, Math.floor(layer.clientWidth * 0.65));
+    const h = Math.max(1, Math.floor(layer.clientHeight * 0.65));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    ctx.clearRect(0, 0, w, h);
+
+    const p2 = !!(G && G.combat && Array.isArray(G.combat.enemies) && G.combat.enemies.some(e => e.art === 'boss_final_awakened'));
+    const speedMul = p2 ? 1.65 : 1.0;
+    const activeEmbers = p2 ? maxEmbers : Math.floor(maxEmbers * 0.68);
+    const wavePeriod = p2 ? 2300 : 4100;
+
+    if (now - lastWave >= wavePeriod) {
+      lastWave = now;
+      waves.push({ r: 0.03, a: p2 ? 0.68 : 0.46 });
+    }
+
+    // 1. 終焉鎖界震波（從中央鎖孔星盤向外擴散的幾何圓環＋菱形波）
+    const cx = w * 0.5, cy = h * 0.31;
+    const maxR = Math.hypot(w, h) * 0.52;
+    for (let i = waves.length - 1; i >= 0; i--) {
+      const wv = waves[i];
+      wv.r += (p2 ? 0.011 : 0.0075);
+      wv.a *= 0.965;
+      if (wv.r > 1.05 || wv.a < 0.02) { waves.splice(i, 1); continue; }
+      const rad = wv.r * maxR;
+      ctx.save();
+      ctx.strokeStyle = p2 ? `rgba(244,63,94,${wv.a.toFixed(3)})` : `rgba(230,190,106,${wv.a.toFixed(3)})`;
+      ctx.lineWidth = p2 ? 1.9 : 1.4;
+      ctx.beginPath();
+      ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+      ctx.stroke();
+      // 內層幾何菱形鎖界波紋
+      const dr = rad * 0.78;
+      ctx.strokeStyle = `rgba(253,224,71,${(wv.a * 0.72).toFixed(3)})`;
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - dr); ctx.lineTo(cx + dr, cy);
+      ctx.lineTo(cx, cy + dr); ctx.lineTo(cx - dr, cy);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 2. 緩慢升騰的密文聖紋符碼（區別於王條悟的故障錯誤代碼，展現絕對加密威壓）
+    ctx.font = 'bold 10px Consolas, monospace';
+    for (const rn of runes) {
+      rn.y -= rn.vy * speedMul;
+      if (rn.y < -0.05) {
+        rn.y = 1.02;
+        rn.x = 0.06 + Math.random() * 0.88;
+        rn.txt = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+      }
+      const a = rn.alpha * (p2 ? 1.35 : 1.0);
+      ctx.fillStyle = p2 ? `rgba(251,113,133,${Math.min(0.45, a).toFixed(3)})` : `rgba(230,190,106,${a.toFixed(3)})`;
+      ctx.fillText(rn.txt, rn.x * w, rn.y * h);
+    }
+
+    // 3. 飄浮緋金火盆餘燼與灰燼火花
+    for (let i = 0; i < activeEmbers; i++) {
+      const em = embers[i];
+      em.y -= em.vy * speedMul;
+      em.phase += 0.06 * speedMul;
+      if (em.y < -0.04) {
+        em.y = 0.98 + Math.random() * 0.08;
+        // 偏向左右火盆與下方地磚升起
+        em.x = Math.random() < 0.55
+          ? (Math.random() < 0.5 ? 0.16 + Math.random() * 0.16 : 0.68 + Math.random() * 0.16)
+          : Math.random();
+      }
+      const px = (em.x + Math.sin(em.phase) * em.amp) * w;
+      const py = em.y * h;
+      const r = em.size * (p2 ? 1.18 : 1.0);
+      const col = (em.crimson || (p2 && i % 2 === 0))
+        ? `rgba(244,63,94,${em.alpha.toFixed(3)})`
+        : `rgba(251,191,36,${em.alpha.toFixed(3)})`;
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.arc(px, py, r, 0, Math.PI * 2);
+      ctx.fill();
+      if (r > 1.8) {
+        ctx.fillStyle = `rgba(254,240,138,${(em.alpha * 0.72).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(px, py, r * 0.45, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  };
+  leeFxRaf = requestAnimationFrame(drawFrame);
+}
+
+function stopVoidCombatFx() {
+  if (voidFxRaf) { cancelAnimationFrame(voidFxRaf); voidFxRaf = 0; }
+  if (voidFxPopupTimer) { clearTimeout(voidFxPopupTimer); voidFxPopupTimer = 0; }
+  const host = document.getElementById('void-glitch-windows');
+  if (host) host.innerHTML = '';
+}
+
+function startVoidCombatFx() {
+  const layer = document.getElementById('void-fx-layer');
+  const canvas = document.getElementById('void-noise-canvas');
+  const winHost = document.getElementById('void-glitch-windows');
+  if (!layer || !canvas || !winHost) return;
+  if (voidFxRaf) return;
+
+  const ctx = canvas.getContext('2d');
+  const lowPower = document.documentElement.classList.contains('android-low-power')
+    || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const HEX = '0123456789ABCDEF';
+  const rHex = (n) => Array.from({ length: n }, () => HEX[Math.floor(Math.random() * 16)]).join('');
+  let lastDraw = 0;
+  const frameInterval = lowPower ? 140 : 48;
+
+  const drawFrame = (now) => {
+    if (getActiveSceneTheme() !== 'void' || currentScreenId !== 'scr-combat') {
+      stopVoidCombatFx();
+      return;
+    }
+    voidFxRaf = requestAnimationFrame(drawFrame);
+    if (now - lastDraw < frameInterval) return;
+    lastDraw = now;
+    const w = Math.max(1, Math.floor(layer.clientWidth * 0.5));
+    const h = Math.max(1, Math.floor(layer.clientHeight * 0.5));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    ctx.clearRect(0, 0, w, h);
+
+    // 細緻異次元噪點微粒
+    const dotCount = lowPower ? 26 : 65;
+    for (let i = 0; i < dotCount; i++) {
+      const x = Math.random() * w;
+      const y = Math.random() * h;
+      const bw = 1 + Math.random() * 4;
+      const bh = 1 + Math.random() * 1.8;
+      ctx.fillStyle = Math.random() < 0.45 ? 'rgba(255,42,109,0.28)' : (Math.random() < 0.78 ? 'rgba(0,240,255,0.26)' : 'rgba(255,255,255,0.22)');
+      ctx.fillRect(x, y, bw, bh);
+    }
+
+    // 隨機橫向色差撕裂條紋
+    if (Math.random() < (lowPower ? 0.22 : 0.45)) {
+      const bars = 1 + Math.floor(Math.random() * 3);
+      for (let b = 0; b < bars; b++) {
+        const y = Math.random() * h * 0.85;
+        const bh = 1 + Math.random() * 3.5;
+        const segX = Math.random() * w * 0.6;
+        const segW = w * (0.2 + Math.random() * 0.55);
+        ctx.fillStyle = b % 2 === 0 ? 'rgba(255,42,109,0.22)' : 'rgba(0,240,255,0.22)';
+        ctx.fillRect(segX, y, segW, bh);
+      }
+    }
+
+    // 虛空裂縫十六進位漂浮碎片
+    ctx.font = 'bold 9px monospace';
+    const glyphCnt = lowPower ? 3 : 8;
+    for (let g = 0; g < glyphCnt; g++) {
+      ctx.fillStyle = g % 2 === 0 ? 'rgba(103,232,249,0.34)' : 'rgba(255,133,162,0.34)';
+      ctx.fillText('0x' + rHex(2), Math.random() * w, Math.random() * h * 0.72);
+    }
+  };
+  voidFxRaf = requestAnimationFrame(drawFrame);
+
+  const ERR_TEMPLATES = [
+    () => ({ title: '⚠ SYSTEM_FAULT.EXE', body: `<b>ERR_0x${rHex(6)}</b>\nREALITY_PAGE_FAULT\nADDR: 0x00000666`, cyan: false }),
+    () => ({ title: '⛔ KERNEL_PANIC', body: `<b>SEGFAULT :: SECTOR_0</b>\nNULL_SOVEREIGN_DEREF\nPID 666 [CORRUPTED]`, cyan: true }),
+    () => ({ title: '⚠ TIMELINE_DESYNC', body: `<b>0x${rHex(4)}_${rHex(4)}</b>\nWORLD_THREAD_DEADLOCK\nRETRY: IMPOSSIBLE`, cyan: false }),
+    () => ({ title: '✖ MEM_OVERRIDE', body: `<b>STACK_OVERFLOW</b>\nDIM_RIFT_INTEGRITY: 0%\nSEED: 0x${rHex(8)}`, cyan: true }),
+    () => ({ title: '⚠ ACCESS_VIOLATION', body: `<b>0xDEAD_${rHex(4)}</b>\nNO_EXIT_DESCRIPTOR\nSOVEREIGN_OVERRIDE`, cyan: false })
+  ];
+  const SAFE_SLOTS = [
+    { left: '4%',  top: '4%' },
+    { left: '37%', top: '3%' },
+    { left: '70%', top: '5%' },
+    { left: '28%', top: '26%' },
+    { left: '54%', top: '22%' }
+  ];
+  let lastSlot = -1;
+  const spawnWindow = () => {
+    if (getActiveSceneTheme() !== 'void' || currentScreenId !== 'scr-combat') return;
+    if (winHost.children.length < 2) {
+      let slotIdx = Math.floor(Math.random() * SAFE_SLOTS.length);
+      if (slotIdx === lastSlot) slotIdx = (slotIdx + 1) % SAFE_SLOTS.length;
+      lastSlot = slotIdx;
+      const slot = SAFE_SLOTS[slotIdx];
+      const tpl = ERR_TEMPLATES[Math.floor(Math.random() * ERR_TEMPLATES.length)]();
+      const box = document.createElement('div');
+      box.className = 'void-glitch-win' + (tpl.cyan ? ' tone-cyan' : '');
+      box.style.left = slot.left;
+      box.style.top = slot.top;
+      box.innerHTML = `<div class="void-gw-bar"><span>${tpl.title}</span><span>✕</span></div><div class="void-gw-body">${tpl.body}</div>`;
+      winHost.appendChild(box);
+      setTimeout(() => box.remove(), 3300);
+    }
+    voidFxPopupTimer = setTimeout(spawnWindow, (lowPower ? 3600 : 2200) + Math.random() * 2400);
+  };
+  voidFxPopupTimer = setTimeout(spawnWindow, 900);
+}
+
 // ==================== 敵人無外框意圖專用 SVG ====================
 function getIntentSVG(it) {
+  if (it.cat === 'sleep') {
+    return `<svg class="intent-svg" viewBox="0 0 36 36">
+      <circle cx="18" cy="18" r="15" fill="#1e1b4b" stroke="#818cf8" stroke-width="2"/>
+      <text x="11" y="25" font-size="14" font-weight="900" fill="#c7d2fe" font-family="sans-serif">Z</text>
+      <text x="20" y="17" font-size="10" font-weight="900" fill="#a5b4fc" font-family="sans-serif">z</text>
+      <text x="25" y="12" font-size="7.5" font-weight="900" fill="#e0e7ff" font-family="sans-serif">z</text>
+    </svg>`;
+  }
   if (it.cat === 'core_burst' || it.coreInitial) {
     return `<svg class="intent-svg" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="#263558" stroke="#7dd3fc" stroke-width="2"/><path d="m20 5-10 14h8l-3 12 12-16h-8z" fill="#fde895"/></svg>`;
   }
@@ -6618,6 +8204,51 @@ function getEventCGSVG(evId) {
       <ellipse cx="170" cy="238" rx="84" ry="14" fill="rgba(56,189,248,0.2)" stroke="#7dd3fc" stroke-width="2"/>
     </svg>`;
   }
+  if (evId && evId.startsWith('ev_hc_')) {
+    const hcVisuals = {
+      ev_hc_fountain:        { c1: '#38bdf8', c2: '#1e3a5f', ico: '⛲', sub: 'FOUNTAIN' },
+      ev_hc_tavern:          { c1: '#f59e0b', c2: '#7c2d12', ico: '🍺', sub: 'TAVERN' },
+      ev_hc_clocktower:      { c1: '#eab308', c2: '#422006', ico: '🕰️', sub: 'CLOCKTOWER' },
+      ev_hc_market:          { c1: '#fb923c', c2: '#5c2614', ico: '🎪', sub: 'MARKET' },
+      ev_hc_cathedral:       { c1: '#e9d5ff', c2: '#4c1d95', ico: '⛪', sub: 'CATHEDRAL' },
+      ev_hc_theater:         { c1: '#f43f5e', c2: '#4c0519', ico: '🎭', sub: 'THEATER' },
+      ev_hc_foundry:         { c1: '#f97316', c2: '#431407', ico: '🔥', sub: 'FOUNDRY' },
+      ev_hc_alley_duel:      { c1: '#94a3b8', c2: '#1e293b', ico: '⚔️', sub: 'ALLEY' },
+      ev_hc_apothecary:      { c1: '#34d399', c2: '#064e3b', ico: '⚗️', sub: 'APOTHECARY' },
+      ev_hc_bazaar_mirror:   { c1: '#c084fc', c2: '#3b0764', ico: '🔮', sub: 'MIRROR' },
+      ev_hc_beggar:          { c1: '#fcd34d', c2: '#3f2e18', ico: '🪕', sub: 'BARD' },
+      ev_hc_archives:        { c1: '#fde68a', c2: '#451a03', ico: '📜', sub: 'ARCHIVES' },
+      ev_hc_sewer_gate:      { c1: '#fb7185', c2: '#310a1e', ico: '🚪', sub: 'ABYSS GATE' },
+      ev_hc_guild_trial:     { c1: '#ef4444', c2: '#450a0a', ico: '🩸', sub: 'GUILD' },
+      ev_hc_noble_banquet:   { c1: '#facc15', c2: '#4c1d3d', ico: '🍷', sub: 'BANQUET' },
+      ev_hc_street_chemist:  { c1: '#fb923c', c2: '#431407', ico: '💉', sub: 'CHEMIST' },
+      ev_hc_bell_foundry:    { c1: '#e2e8f0', c2: '#334155', ico: '👻', sub: 'SANCTUM' },
+      ev_hc_night_guild:     { c1: '#dc2626', c2: '#2b0710', ico: '🌙', sub: 'CRIMSON' },
+      ev_hc_forbidden_vault: { c1: '#e879f9', c2: '#2e1065', ico: '📕', sub: 'VAULT' },
+      ev_hc_plaza_statue:    { c1: '#fde047', c2: '#334155', ico: '🗽', sub: 'STATUE' },
+      ev_hc_moss_cellar:     { c1: '#a855f7', c2: '#14532d', ico: '🍄', sub: 'CELLAR' }
+    };
+    const v = hcVisuals[evId] || { c1: '#f59e0b', c2: '#312e4a', ico: '🏰', sub: 'CAPITAL' };
+    return `<svg viewBox="0 0 340 270" width="100%" height="100%">
+      <defs>
+        <radialGradient id="cgHcGlow" cx="50%" cy="46%" r="58%">
+          <stop offset="0%" stop-color="${v.c1}" stop-opacity="0.55"/>
+          <stop offset="56%" stop-color="${v.c2}" stop-opacity="0.45"/>
+          <stop offset="100%" stop-color="#0b0812"/>
+        </radialGradient>
+      </defs>
+      <rect width="340" height="270" fill="#0d0914"/>
+      <rect width="340" height="270" fill="url(#cgHcGlow)"/>
+      <!-- 哥德拱廊與城邦尖塔剪影 -->
+      <path d="M0 206 H340 V270 H0 Z" fill="#181221" stroke="${v.c1}" stroke-opacity="0.35" stroke-width="2"/>
+      <path d="M24 206 V86 Q60 44 96 86 V206 M244 206 V86 Q280 44 316 86 V206" fill="#140f1d" stroke="${v.c1}" stroke-opacity="0.4" stroke-width="2.5"/>
+      <path d="M116 206 V68 L170 22 L224 68 V206 Z" fill="#171124" stroke="${v.c1}" stroke-width="3" stroke-opacity="0.7"/>
+      <circle cx="170" cy="126" r="46" fill="rgba(12,8,20,0.78)" stroke="${v.c1}" stroke-width="3"/>
+      <circle cx="170" cy="126" r="36" fill="none" stroke="${v.c1}" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="170" y="144" text-anchor="middle" font-size="44">${v.ico}</text>
+      <text x="170" y="242" text-anchor="middle" font-size="11" font-weight="900" letter-spacing="4" fill="${v.c1}" opacity="0.72" font-family="serif">${v.sub}</text>
+    </svg>`;
+  }
   // ev_shadow_duel
   return `<svg viewBox="0 0 340 270" width="100%" height="100%">
     <defs>
@@ -6651,11 +8282,20 @@ const SEALED_HERO = 'AES';
 const SEALED_HERO_MESSAGE = 'AES 矩陣師目前處於封印，開放時間待定。';
 const HAND_LIMIT = 10;
 const ACT_NAMES = { 1: '密文迴廊', 2: '終焉', 3: '???' };
+const ACT1_CORRIDOR_BOSSES = ['en_boss', 'en_boss_mitm', 'en_boss_ddos'];
+const ACT1_HUMAN_CITY_BOSSES = ['en_hc_boss_inquisitor', 'en_hc_boss_automaton', 'en_hc_boss_twin_sun'];
+const ALL_ACT1_BOSSES = [...ACT1_CORRIDOR_BOSSES, ...ACT1_HUMAN_CITY_BOSSES];
+function getActDisplayName(act = (G ? G.act : 1)) {
+  if (act === 1) return (G && G.act1Variant === 'human_city') ? '人類之都' : '密文迴廊';
+  return ACT_NAMES[act] || '密文迴廊';
+}
 const UNKNOWN_ROOM_WEIGHTS = { enemy: 10, treasure: 2, shop: 3 };
 const EVENT_MIN_FLOOR = {
   ev_black_poodle: 4, ev_face_fear: 8,
   ev_oracle: 4, ev_shrine: 4, ev_shadow_duel: 5,
-  ev_council_ghosts: 5, ev_vampires: 5, ev_cursed_tome: 5, ev_sensory_stone: 4
+  ev_council_ghosts: 5, ev_vampires: 5, ev_cursed_tome: 5, ev_sensory_stone: 4,
+  ev_hc_sewer_gate: 8, ev_hc_archives: 4, ev_hc_bazaar_mirror: 4, ev_hc_alley_duel: 5,
+  ev_hc_bell_foundry: 5, ev_hc_night_guild: 5, ev_hc_forbidden_vault: 5, ev_hc_plaza_statue: 4
 };
 const ASCENSION_RULES = {
   1: { name: '進階之災', desc: '每場戰鬥開始時，在抽牌堆塞入 1 張詛咒牌【進階之災】，地圖上的精英房間增加。' },
@@ -6935,6 +8575,7 @@ function showScreen(id) {
     targetEl.classList.add('active');
   }
   if (typeof updateFullscreenUI === 'function') updateFullscreenUI();
+  if (typeof syncDungeonBackdrops === 'function') syncDungeonBackdrops();
   if (typeof syncBgmForScreen === 'function') syncBgmForScreen(id);
   if (id === 'scr-home' && typeof refreshHomeSplash === 'function') refreshHomeSplash();
   if (id === 'scr-shop' && typeof fitShopCarpet === 'function') requestAnimationFrame(fitShopCarpet);
@@ -6977,6 +8618,7 @@ function saveFloorSnapshot(phase, roomData = null) {
     wangPotionSlots: G.wangPotionSlots || 0,
     bathVisits: G.bathVisits || 0,
     act: G.act || 1,
+    act1Variant: G.act1Variant || 'corridor',
     act1BossId: G.act1BossId || 'en_boss',
     act1Boss2Id: G.act1Boss2Id || 'en_boss_mitm',
     incenseCount: G.incenseCount || 0,
@@ -7085,8 +8727,9 @@ function loadSavedGame() {
       wangWepDebt: !!snap.wangWepDebt,
       bathVisits: snap.bathVisits || 0,
       act: snap.act || 1,
+      act1Variant: snap.act1Variant || 'corridor',
       act1BossId: snap.act1BossId || 'en_boss',
-      act1Boss2Id: snap.act1Boss2Id || ['en_boss', 'en_boss_mitm', 'en_boss_ddos'].find(x => x !== (snap.act1BossId || 'en_boss')),
+      act1Boss2Id: snap.act1Boss2Id || (snap.act1Variant === 'human_city' ? ACT1_HUMAN_CITY_BOSSES : ACT1_CORRIDOR_BOSSES).find(x => x !== (snap.act1BossId || 'en_boss')),
       incenseCount: snap.incenseCount || 0,
       lamentCharges: snap.lamentCharges || 0,
       map: restoreRunMap(snap),
@@ -7364,9 +9007,9 @@ function refreshBgmVolume(smooth = false) {
 function getBossBgmTrackKey(combat) {
   const primary = combat && combat.enemies && combat.enemies[0];
   if (!primary) return 'boss_lee';
-  if (primary.id === 'en_boss') return 'boss_colossus';
-  if (primary.id === 'en_boss_mitm') return 'boss_mitm';
-  if (primary.id === 'en_boss_ddos') return 'boss_ddos';
+  if (primary.id === 'en_boss' || primary.id === 'en_hc_boss_automaton') return 'boss_colossus';
+  if (primary.id === 'en_boss_mitm' || primary.id === 'en_hc_boss_twin_sun' || primary.id === 'en_hc_boss_twin_moon') return 'boss_mitm';
+  if (primary.id === 'en_boss_ddos' || primary.id === 'en_hc_boss_inquisitor') return 'boss_ddos';
   if (primary.id === 'en_final_boss') return 'boss_lee';
   if (primary.id === 'en_primordial_wang') return 'boss_wang';
   return 'elite';
@@ -7381,7 +9024,10 @@ function getDesiredBgmKeyForScreen(screenId) {
     }
     if (G.combat.kind === 'elite') {
       if (G.combat.enemies && G.combat.enemies.some(e => e.id === 'en_black_poodle')) return 'elite_poodle';
-      return (G.act === 2) ? 'normal' : 'elite';
+      if (G.combat.enemies && G.combat.enemies.some(e => e.id === 'en_kpa')) {
+        return G.combat.kpaBgmStarted ? 'elite' : null;
+      }
+      return (G.act === 2 || G.act === 3) ? 'normal' : 'elite';
     }
     return 'battle';
   }
@@ -7615,7 +9261,7 @@ function getActiveDreadDominion() {
     return {
       id: 'dread_ending',
       name: '終幕的壓迫',
-      desc: '結局模式終幕：面對強化 1.25 倍血量的雙首領夾擊與原初之王的最終考驗。'
+      desc: '結局模式終幕：完成最後的整補，直面原初之王的最終考驗。'
     };
   }
   if (G.act === 2) {
@@ -7637,6 +9283,27 @@ function getActiveDreadDominion() {
       id: 'dread_mitm',
       name: '中間人幻影的支配',
       desc: '第一幕非首領戰：敵人開場獲得 1 層人工製品，第 3 回合玩家獲得 2 層脆弱與 2 層虛弱。'
+    };
+  }
+  if (G.act1Boss2Id === 'en_hc_boss_inquisitor') {
+    return {
+      id: 'dread_inquisitor',
+      name: '大教堂審判官的支配',
+      desc: '第一幕非首領戰：敵人開場獲得 10 點格擋，第 3 回合往抽牌堆塞入 2 張「竄改封包」並施加 1 層虛弱。'
+    };
+  }
+  if (G.act1Boss2Id === 'en_hc_boss_automaton') {
+    return {
+      id: 'dread_automaton',
+      name: '皇城鐘錶巨龍的支配',
+      desc: '第一幕非首領戰：敵人開場獲得 +1 力量與 6 點格擋，偶數回合往抽牌堆塞入「WEP 雜訊」。'
+    };
+  }
+  if (G.act1Boss2Id === 'en_hc_boss_twin_sun') {
+    return {
+      id: 'dread_twins',
+      name: '王城雙子星的支配',
+      desc: '第一幕非首領戰：敵人開場獲得 1 層人工製品，第 3 回合施加 2 層易傷並往手牌塞入「干擾雜波」。'
     };
   }
   return {
@@ -8025,10 +9692,32 @@ const ENEMY_SKILL_SUMMARY = {
   sentry:     '行動循環：厚重格擋 → 重擊 → 抽牌堆塞入「WEP 雜訊」＋2 層脆弱。',
   wraith:     '行動循環：施加 1 層虛弱＋1 層易傷＋2 層侵蝕 → 攻擊 → 強化 +3 力量。',
   golem:      '開場自帶 1 層人工製品；循環：格擋 → 攻擊 → 強化 +2 力量 → 重擊。',
-  kpa:        '精英循環：攻擊 → 強化 +3 力量 → 高傷 2 連擊 → 格擋。',
+  kpa:        '【刻印】玩家每打出 1 張牌，明文獵手受到傷害 +10%（回合結束清零）。第 1 回合沉睡不動，第 2 回合甦醒 +10 力量並啟動戰鬥音樂，第 3 回合起每回合發動重擊。',
   cpa:        '雙體精英（2 隻同時登場，意圖每回合錯開）：甲為「攻擊 → 格擋 → 密文神諭」，乙為「密文神諭 → 攻擊 → 格擋」；密文神諭會往手牌塞入「竄改封包」並施加 1 層脆弱。',
   nemesis:    '精英 3 回合節奏：攻擊 → 進入 1 層無實體（0 傷害）→ 無實體期間交替發動重擊或「虛空雜波（抽牌堆塞干擾雜波＋1 虛弱）」。',
-  black_poodle: '好戰：受到攻擊時獲得 1 點力量。首回合低吼，之後交替二連擊並獲得 1 力量，以及重擊並獲得 2 力量。',
+  black_poodle: '好戰：受到攻擊時獲得 1 點力量。首回合發動「低吼・猛撲」（1 層虛弱＋1 層脆弱＋2 連擊＋力量 +1），之後交替重擊 (+2 力量) 與二連擊 (+1 力量)。',
+  hc_pickpocket: '循環：攻擊 → 偷取 8 金幣並格擋（擊殺全額奪回）→ 強化攻擊。',
+  hc_crier:      '循環：棄牌堆塞「干擾雜波」＋1 虛弱 → 攻擊 → 全體友軍 +1 力量並自得格擋。',
+  hc_guard:      '循環：舉盾格擋 → 攻擊 → 重擊。',
+  hc_pigeon:     '循環：高速 2 連擊 → 力量 +2 → 2 連擊。',
+  hc_taxman:     '循環：攻擊 → 施加 1 層脆弱並塞「竄改封包」至棄牌堆 → 格擋。',
+  hc_knight:     '【明文鋼鎧】每回合首次受攻擊時獲 3 格擋。循環：鐵壁格擋 → 重擊 → 力量 +2 並格擋。',
+  hc_phisher:    '循環：抽牌堆塞「竄改封包」＋1 虛弱＋1 易傷 → 2 連擊 → 格擋。',
+  hc_alchemist:  '循環：施加 2 層脆弱與 2 層侵蝕 → 攻擊 → 全體友軍 +1 力量。',
+  hc_bell:       '開場自帶 1 層人工製品。循環：手牌塞「干擾雜波」＋1 虛弱 → 重擊 → 格擋。',
+  hc_thug:       '循環：2 連擊 → 力量 +2 → 重擊。',
+  hc_sniper:     '循環：瞄準（格擋＋力量 +1）→ 狙擊重擊 → 施加 2 層易傷。',
+  hc_carriage:   '循環：厚重格擋 → 衝撞重擊 → 抽牌堆塞「WEP 雜訊」＋2 層脆弱。',
+  hc_council_tax:    '【市集三議會・同盟誓約】任一議員陣亡時，存活議員 +1 力量與 +6 格擋。循環：攻擊 → 2 層脆弱＋竄改封包 → 2 連擊。',
+  hc_council_judge:  '【市集三議會・同盟誓約】任一議員陣亡時，存活議員 +1 力量與 +6 格擋。循環：全體友軍 +6 格擋 → 重擊 → 施加 2 層易傷。',
+  hc_council_herald: '【市集三議會・同盟誓約】任一議員陣亡時，存活議員 +1 力量與 +6 格擋。循環：全體友軍 +1 力量 → 抽牌堆塞「干擾雜波」＋1 虛弱 → 攻擊。',
+  hc_sentinel:       '【鐘擺回響】每回合結束被動 +1 力量；奇數回合高鳴 3 連擊並獲格擋，偶數回合沉響重擊。擊破其格擋可中斷本回合力量成長並施加 1 層易傷！',
+  hc_puppeteer:      '【殘絲傀儡】循環：抽牌堆塞「干擾雜波」＋1 虛弱 → 2 連擊 → 格擋＋1 力量。生命歸零後分裂召喚 2 隻「失控木偶」（首回合眩暈）。',
+  hc_puppet:         '由黃金偶劇師斷線釋放，登場首回合眩暈，之後每回合攻擊並自增 +1 力量。',
+  hc_boss_inquisitor: '【明文天秤】開場 1 層人工製品。單回合出牌超過 4 張時，每多打 1 張使審判官獲 3 格擋；若擊破其格擋將觸發【法典動搖】施加 1 層虛弱（每回合限 1 次）。循環：公開審訊 → 重擊 → 格擋＋1 力量 → 3 連擊。',
+  hc_boss_automaton:  '【過載齒輪】每行動充能 +1；循環 2 連擊 → 格擋＋WEP 雜訊 → +1 力量＋2 脆弱，充能滿 3 層時施放毀滅重擊「鐘塔大崩鳴」，隨後歸零並自陷 2 層易傷！',
+  hc_boss_twin_sun:   '【王城雙子星・日蝕共鳴】與永夜策士並肩作戰，任一方陣亡時存活方清除負面並獲 +2 力量與 14 格擋。循環：烈日二連斬 → 格擋＋1 力量 → 烈日重擊。',
+  hc_boss_twin_moon:  '【王城雙子星・日蝕共鳴】開場 1 層人工製品。循環：全體格擋＋竄改封包 → 月蝕低語（虛弱＋脆弱）→ 星芒二連擊＋全體力量 +1。',
   lee_left:   '從左側包夾。先替同伴加格擋，再施以重擊或封包干擾。兩手都在場時，從背後打來的攻擊傷害增加 50%。',
   lee_right:  '從右側包夾。用快速連擊和逐步強化施壓。用指定目標的牌或藥水可切換朝向。',
   boss:       '首回合對自己啟動暴力破解並獲得力量，之後反覆重擊並增加力量。自戰鬥開始累計受到足夠生命傷害後清空力量並眩暈一回合，再循環強制整理、重擊、二連擊後力量＋2。',
@@ -9323,7 +11012,8 @@ function embarkGame() {
   const runDread = runEnding || !!(dreadEnabled && isDreadUnlocked(previewHeroId));
   const runAsc = runDread ? MAX_ASCENSION_LEVEL : selectedAscension;
   const startHp = (runAsc >= 3) ? Math.max(1, Math.round(baseHero.maxHp * 0.80)) : baseHero.maxHp;
-  const bossPool = shuffle(['en_boss', 'en_boss_mitm', 'en_boss_ddos']);
+  const act1Variant = Math.random() < 0.5 ? 'human_city' : 'corridor';
+  const bossPool = shuffle(act1Variant === 'human_city' ? ACT1_HUMAN_CITY_BOSSES : ACT1_CORRIDOR_BOSSES);
   const chosenBossId = bossPool[0];
   const chosenBoss2Id = bossPool[1];
   G = {
@@ -9333,6 +11023,7 @@ function embarkGame() {
     gold: baseHero.gold,
     floor: 0,
     act: 1,
+    act1Variant,
     act1BossId: chosenBossId,
     act1Boss2Id: chosenBoss2Id,
     deck: baseHero.starterDeck.map(id => cloneCard(id)),
@@ -9774,19 +11465,15 @@ function buildHiddenTrialMap() {
 
 function buildFinalEndingMap() {
   const nodes = {
-    '1-2': { id: '1-2', floor: 1, col: 2, type: 'rest', visited: false, next: ['2-2'], jx: 0, jy: 0 },
-    '2-2': { id: '2-2', floor: 2, col: 2, type: 'elite', visited: false, next: ['3-2'], jx: 0, jy: 0 },
-    '3-2': { id: '3-2', floor: 3, col: 2, type: 'shop', visited: false, next: ['4-2'], jx: 0, jy: 0 },
-    '4-2': { id: '4-2', floor: 4, col: 2, type: 'rest', visited: false, next: ['5-2'], jx: 0, jy: 0 },
-    '5-2': { id: '5-2', floor: 5, col: 2, type: 'primordial_boss', visited: false, next: [], jx: 0, jy: 0 }
+    '1-2': { id: '1-2', floor: 1, col: 2, type: 'shop', visited: false, next: ['2-2'], jx: 0, jy: 0 },
+    '2-2': { id: '2-2', floor: 2, col: 2, type: 'rest', visited: false, next: ['3-2'], jx: 0, jy: 0 },
+    '3-2': { id: '3-2', floor: 3, col: 2, type: 'primordial_boss', visited: false, next: [], jx: 0, jy: 0 }
   };
   const edges = [
     { from: '1-2', to: '2-2' },
-    { from: '2-2', to: '3-2' },
-    { from: '3-2', to: '4-2' },
-    { from: '4-2', to: '5-2' }
+    { from: '2-2', to: '3-2' }
   ];
-  return { totalFloors: 5, nodes, edges, isHiddenAct: true, isFinalAct: true };
+  return { totalFloors: 3, nodes, edges, isHiddenAct: true, isFinalAct: true };
 }
 
 function shouldExtendTrialMap(snap) {
@@ -9841,7 +11528,7 @@ function enterFinalEndingAct() {
   G.floor = 0;
   G.currentNodeId = null;
   G.combat = null;
-  G.act3BossPair = shuffle(['en_boss', 'en_boss_mitm', 'en_boss_ddos']).slice(0, 2);
+  G.act3BossPair = null;
   G.map = buildFinalEndingMap();
   const healAmt = Math.round(G.maxHp * 0.80);
   G.hp = Math.min(G.maxHp, G.hp + healAmt);
@@ -10087,10 +11774,10 @@ function renderParchmentMap(canvasId, wrapId, interactive) {
   canvas.classList.toggle('wide-map', M.columns === 7);
   canvas.style.height = totalH + 'px';
   canvas.innerHTML = M.isFinalAct
-    ? `<div class="map-act2-banner" style="border-color:rgba(255,42,109,0.7);color:#ffe4ec;">終幕：???　火堆 → 雙首領夾擊 → 商人 → 火堆 → ???</div>`
+    ? `<div class="map-act2-banner" style="border-color:rgba(255,42,109,0.7);color:#ffe4ec;">終幕：???　商人 → 火堆 → ???</div>`
     : M.isHiddenAct
     ? `<div class="map-act2-banner">終焉　商人 → 火堆 → ${M.totalFloors === 4 ? 'Lee 的雙手 → ' : ''}CodeName:Lee</div>`
-    : '';
+    : `<div class="map-act2-banner" style="${G.act1Variant === 'human_city' ? 'border-color:rgba(251,191,36,0.68);color:#fde68a;' : ''}">第一章：${getActDisplayName(1)}</div>`;
 
   const colX = M.columns ? c => 15 + c * 77 / (M.columns - 1) : c => 14 + c * 18;
   const floorY = f => totalH - 65 - (f - 1) * rowH;
@@ -10156,10 +11843,10 @@ function renderParchmentMap(canvasId, wrapId, interactive) {
       btn.innerHTML = `<span class="map-boss-caption" style="color:#ff85a2;">???</span><span class="map-boss-icons"><span class="map-wang-glitched"><img src="${WANG_FORM1_PORTRAIT}" alt="???"></span></span>${nd.visited ? '<span class="map-visited-mark">✓</span>' : ''}`;
     } else if (isBossNode) {
       const bossId = nd.type === 'final_boss' ? 'en_final_boss' : (G.act1BossId || 'en_boss');
-      const bTmpl = getEnemyTmpl(bossId);
-      const capName = bTmpl ? bTmpl.name : '最終首領';
+      const bossDisplayName = id => id === 'en_hc_boss_twin_sun' ? '王城雙子星' : (getEnemyTmpl(id)?.name || '最終首領');
+      const capName = bossDisplayName(bossId);
       const secondBoss = nd.type === 'boss' && G.ascension >= 5 ? G.act1Boss2Id : null;
-      const capSuffix = secondBoss ? ' ＋ ' + getEnemyTmpl(secondBoss).name : '';
+      const capSuffix = secondBoss ? ' ＋ ' + bossDisplayName(secondBoss) : '';
       if (secondBoss) btn.classList.add('double-boss-node');
       btn.innerHTML = `<span class="map-boss-caption">${capName}${capSuffix}</span><span class="map-boss-icons">${getBossMapIconSVG(bossId)}${secondBoss ? getBossMapIconSVG(secondBoss) : ''}</span>${nd.visited ? '<span class="map-visited-mark">✓</span>' : ''}`;
     } else {
@@ -10246,7 +11933,8 @@ function openMainMap(doSave = true) {
 async function playActIntro(act = 1, token = actionToken) {
   const intro = document.getElementById('act-intro');
   document.getElementById('act-intro-chapter').textContent = act === 3 ? '終幕' : (act === 2 ? '第二章' : '第一章');
-  document.getElementById('act-intro-name').textContent = ACT_NAMES[act];
+  document.getElementById('act-intro-name').textContent = getActDisplayName(act);
+  intro.classList.toggle('human-city-act', act === 1 && !!(G && G.act1Variant === 'human_city'));
   intro.classList.toggle('ending-act', act === 2);
   intro.classList.toggle('final-ending-act', act === 3);
   intro.classList.add('show');
@@ -10459,7 +12147,11 @@ function enterMapNode(nodeId) {
     saveFloorSnapshot('chest', chestData);
     openChestRoom(chestData, false);
   } else {
-    const eligible = GAME_DATA.events.filter(e => G.floor >= (EVENT_MIN_FLOOR[e.id] || 1));
+    const isHumanCity = !!(G && G.act === 1 && G.act1Variant === 'human_city');
+    const actEvents = GAME_DATA.events.filter(e =>
+      e.id === 'ev_black_poodle' || (isHumanCity ? e.id.startsWith('ev_hc_') : !e.id.startsWith('ev_hc_'))
+    );
+    const eligible = actEvents.filter(e => G.floor >= (EVENT_MIN_FLOOR[e.id] || 1));
     let pool = eligible.filter(e => !G.usedEvents.includes(e.id));
     if (pool.length === 0) pool = eligible;
     const weighted = pool.flatMap(event => event.id === 'ev_black_poodle' && !G.relics.includes('rel_black_poodle')
@@ -10495,17 +12187,27 @@ function createEncounterRoomData(kind, bossPhase = 1, forcedEnemy = null) {
   const makeEnemy = (id, scale) => {
     const t = getEnemyTmpl(id);
     const hpMul = asc4 ? ((kind === 'elite' || kind === 'boss' || kind === 'final_boss') ? 1.18 : 1.15) : 1;
-    const hp = (G.lamentCharges > 0) ? 1 : (id === 'en_boss_mitm' ? (asc4 ? 135 : 120) : Math.round(t.baseHp * scale * hpMul));
+    let hp;
+    if (G.lamentCharges > 0) hp = 1;
+    else if (id === 'en_kpa') hp = asc4 ? 112 : 100;
+    else if (id === 'en_boss_mitm') hp = asc4 ? 135 : 120;
+    else if (id === 'en_hc_boss_inquisitor') hp = asc4 ? 188 : 152;
+    else if (id === 'en_hc_boss_automaton') hp = asc4 ? 200 : 162;
+    else hp = Math.round(t.baseHp * scale * hpMul);
     const baseAtkScaled = Math.round(t.baseAtk * (0.94 + ratio * 0.28));
-    const atk = asc4 ? Math.max(baseAtkScaled + 1, Math.round(baseAtkScaled * 1.15)) : baseAtkScaled;
+    let atk = asc4 ? Math.max(baseAtkScaled + 1, Math.round(baseAtkScaled * 1.15)) : baseAtkScaled;
+    if (id === 'en_kpa') atk = asc4 ? 15 : 14;
+    else if (id === 'en_boss') atk = asc4 ? 19 : t.baseAtk;
     return {
       ...t,
       uid: Math.random().toString(36).slice(2),
       hp, maxHp: Math.max(hp, 1),
-      atk: id === 'en_boss' ? (asc4 ? 19 : t.baseAtk) : atk,
+      atk,
       blkBase: Math.round(t.baseBlk * scale),
       block: 0, vuln: 0, weak: 0, poison: 0, str: 0,
       artifact: t.initArtifact || 0, intangible: 0,
+      hasImprint: id === 'en_kpa', imprint: 0,
+      clockCharge: id === 'en_hc_boss_automaton' ? 0 : undefined,
       turn: 0, intent: null
     };
   };
@@ -10528,10 +12230,11 @@ function createEncounterRoomData(kind, bossPhase = 1, forcedEnemy = null) {
   } else if (kind === 'elite' && G.act === 3) {
     const pair = (Array.isArray(G.act3BossPair) && G.act3BossPair.length === 2)
       ? G.act3BossPair
-      : shuffle(['en_boss', 'en_boss_mitm', 'en_boss_ddos']).slice(0, 2);
+      : shuffle(ALL_ACT1_BOSSES).slice(0, 2);
     const makeAct3Boss = (id, flank) => {
       const e = makeEnemy(id, 1);
-      const scaledHp = (G.lamentCharges > 0) ? 1 : Math.round(e.maxHp * 1.25);
+      const baseSolo = id === 'en_hc_boss_twin_sun' ? Math.round((asc4 ? 171 : 145)) : e.maxHp;
+      const scaledHp = (G.lamentCharges > 0) ? 1 : Math.round(baseSolo * 1.25);
       return { ...e, hp: scaledHp, maxHp: Math.max(scaledHp, 1), flank };
     };
     enemies = [makeAct3Boss(pair[0], 'left'), makeAct3Boss(pair[1], 'right')];
@@ -10541,42 +12244,74 @@ function createEncounterRoomData(kind, bossPhase = 1, forcedEnemy = null) {
       { ...makeEnemy('en_lee_right', 1), flank: 'right' }
     ];
   } else if (kind === 'boss') {
-    const bossPool = ['en_boss', 'en_boss_mitm', 'en_boss_ddos'];
+    const bossPool = (G.act1Variant === 'human_city') ? ACT1_HUMAN_CITY_BOSSES : ACT1_CORRIDOR_BOSSES;
     let bid;
     if (bossPhase === 2) {
       bid = (G.act1Boss2Id && G.act1Boss2Id !== G.act1BossId && getEnemyTmpl(G.act1Boss2Id))
         ? G.act1Boss2Id
-        : bossPool.find(id => id !== (G.act1BossId || 'en_boss'));
+        : bossPool.find(id => id !== (G.act1BossId || bossPool[0]));
     } else {
       bid = (G.act1BossId && getEnemyTmpl(G.act1BossId))
         ? G.act1BossId
         : bossPool[Math.floor(Math.random() * bossPool.length)];
     }
-    enemies = [makeEnemy(bid, 1)];
-  } else if (kind === 'elite') {
-    // 隱藏規則：3 精英（明文獵手 / 神諭魔像 / 虛影密使），下次必不重複！
-    const elitePool = ['en_kpa', 'en_cpa', 'en_nemesis'];
-    const candidates = (G.lastEliteId && elitePool.includes(G.lastEliteId))
-      ? elitePool.filter(id => id !== G.lastEliteId)
-      : elitePool;
-    const picked = candidates[Math.floor(Math.random() * candidates.length)];
-    G.lastEliteId = picked;
-    const eliteScale = 0.96 + ratio * 0.24;
-    if (picked === 'en_cpa') {
-      const eA = makeEnemy('en_cpa', eliteScale);
-      const eB = makeEnemy('en_cpa', eliteScale);
-      eA.name = '神諭魔像・甲';
-      eA.cpaRole = 'a';
-      eB.name = '神諭魔像・乙';
-      eB.cpaRole = 'b';
-      enemies = [eA, eB];
+    if (bid === 'en_hc_boss_twin_sun') {
+      enemies = [makeEnemy('en_hc_boss_twin_sun', 1), makeEnemy('en_hc_boss_twin_moon', 1)];
     } else {
-      enemies = [makeEnemy(picked, eliteScale)];
+      enemies = [makeEnemy(bid, 1)];
+    }
+  } else if (kind === 'elite') {
+    const isHumanCity = (G.act === 1 && G.act1Variant === 'human_city');
+    const eliteScale = 0.96 + ratio * 0.24;
+    if (isHumanCity) {
+      const elitePool = ['hc_council', 'en_hc_sentinel', 'en_hc_puppeteer'];
+      const candidates = (G.lastEliteId && elitePool.includes(G.lastEliteId))
+        ? elitePool.filter(id => id !== G.lastEliteId)
+        : elitePool;
+      const picked = candidates[Math.floor(Math.random() * candidates.length)];
+      G.lastEliteId = picked;
+      if (picked === 'hc_council') {
+        enemies = [
+          makeEnemy('en_hc_council_tax', eliteScale),
+          makeEnemy('en_hc_council_judge', eliteScale),
+          makeEnemy('en_hc_council_herald', eliteScale)
+        ];
+      } else {
+        enemies = [makeEnemy(picked, eliteScale)];
+      }
+    } else {
+      // 密文迴廊：3 精英（明文獵手 / 神諭魔像 / 虛影密使），下次必不重複！
+      const elitePool = ['en_kpa', 'en_cpa', 'en_nemesis'];
+      const candidates = (G.lastEliteId && elitePool.includes(G.lastEliteId))
+        ? elitePool.filter(id => id !== G.lastEliteId)
+        : elitePool;
+      const picked = candidates[Math.floor(Math.random() * candidates.length)];
+      G.lastEliteId = picked;
+      if (picked === 'en_cpa') {
+        const eA = makeEnemy('en_cpa', eliteScale);
+        const eB = makeEnemy('en_cpa', eliteScale);
+        eA.name = '神諭魔像・甲';
+        eA.cpaRole = 'a';
+        eB.name = '神諭魔像・乙';
+        eB.cpaRole = 'b';
+        enemies = [eA, eB];
+      } else {
+        enemies = [makeEnemy(picked, eliteScale)];
+      }
     }
   } else {
+    const isHumanCity = (G.act === 1 && G.act1Variant === 'human_city');
     // 隱藏規則：前 3 場普通戰為弱怪池 (Easy Pool)，第 4 場起變為強怪池 (Hard Pool)！
     if (G.normalFightCount < 3) {
-      const easyEncounters = [
+      const easyEncounters = isHumanCity ? [
+        { key: 'hc_e1', list: [['en_hc_pickpocket', 0.92], ['en_hc_crier', 0.88]] },
+        { key: 'hc_e2', list: [['en_hc_guard', 1.05]] },
+        { key: 'hc_e3', list: [['en_hc_pigeon', 0.95], ['en_hc_pigeon', 0.90]] },
+        { key: 'hc_e4', list: [['en_hc_taxman', 1.06]] },
+        { key: 'hc_e5', list: [['en_hc_pickpocket', 0.94], ['en_hc_pigeon', 0.86]] },
+        { key: 'hc_e6', list: [['en_hc_guard', 0.90], ['en_hc_crier', 0.85]] },
+        { key: 'hc_e7', list: [['en_hc_taxman', 0.92], ['en_hc_pigeon', 0.88]] }
+      ] : [
         { key: 'e1', list: [['en_sniff', 0.92], ['en_mod', 0.85]] },
         { key: 'e2', list: [['en_cto', 1.05]] },
         { key: 'e3', list: [['en_sniff', 0.95], ['en_sniff', 0.9]] },
@@ -10590,7 +12325,17 @@ function createEncounterRoomData(kind, bossPhase = 1, forcedEnemy = null) {
       G.lastEasyKey = chosen.key;
       enemies = chosen.list.map(([id, sc]) => makeEnemy(id, sc));
     } else {
-      const hardEncounters = [
+      const hardEncounters = isHumanCity ? [
+        { key: 'hc_h1', list: [['en_hc_thug', 0.72], ['en_hc_pickpocket', 0.80], ['en_hc_crier', 0.80]] },
+        { key: 'hc_h2', list: [['en_hc_pigeon', 0.90], ['en_hc_pigeon', 0.90], ['en_hc_taxman', 0.88]] },
+        { key: 'hc_h3', list: [['en_hc_knight', 1.00]] },
+        { key: 'hc_h4', list: [['en_hc_phisher', 0.92], ['en_hc_thug', 0.85]] },
+        { key: 'hc_h5', list: [['en_hc_alchemist', 0.90], ['en_hc_guard', 0.88]] },
+        { key: 'hc_h6', list: [['en_hc_bell', 0.94], ['en_hc_crier', 0.84]] },
+        { key: 'hc_h7', list: [['en_hc_sniper', 0.90], ['en_hc_guard', 0.92]] },
+        { key: 'hc_h8', list: [['en_hc_carriage', 1.02]] },
+        { key: 'hc_h9', list: [['en_hc_sniper', 0.78], ['en_hc_pigeon', 0.88], ['en_hc_pickpocket', 0.82]] }
+      ] : [
         { key: 'h1', list: [['en_jam', 1.0], ['en_sniff', 0.9]] },
         { key: 'h2', list: [['en_forge', 1.08]] },
         { key: 'h3', list: [['en_cca', 0.98], ['en_mod', 0.92]] },
@@ -10647,8 +12392,15 @@ function rollEnemyIntent(e) {
   });
 
   if (e.behavior === 'black_poodle') {
-    if (step === 1) e.intent = mkDebuff({ skillName: '低吼', weak: 1, frail: 1, tip: '施加 1 層虛弱與 1 層脆弱。' });
-    else e.intent = { ...(step % 2 === 0 ? mkAtk(e.atk, 2) : mkAtk(e.atk + 6)), buffStr: step % 2 === 0 ? 1 : 2 };
+    if (step === 1) {
+      e.intent = {
+        ...mkAtk(e.atk, 2), buffStr: 1, weak: 1, frail: 1, poodleRoar: true,
+        skillName: '低吼・猛撲',
+        tip: '【低吼】施加 1 層虛弱與 1 層脆弱（僅首回合一次），同時發動 2 連擊並獲得 +1 力量！'
+      };
+    } else {
+      e.intent = { ...(step % 2 === 0 ? mkAtk(e.atk + 6) : mkAtk(e.atk, 2)), buffStr: step % 2 === 0 ? 2 : 1 };
+    }
     return;
   }
   if (e.behavior === 'lee_left') {
@@ -10853,11 +12605,163 @@ function rollEnemyIntent(e) {
     else if (Math.floor(step / 3) % 2 === 1) e.intent = mkAtk(e.atk + 2);
     else e.intent = mkDebuff({ skillName: '虛空雜波', status: 'st_daze', statusDest: 'draw', weak: 1, tip: '塞入「干擾雜波」（虛無）至抽牌堆，並施加 1 層虛弱' });
   } else if (e.behavior === 'kpa') {
-    const m = step % 4;
+    // 重做明文獵手：T1 沉睡不動 → T2 甦醒 +10 力量（此時開啟 BGM）→ T3 起每回合重擊
+    if (step === 1) {
+      e.intent = {
+        cat: 'sleep', dmg: 0, hits: 0, blk: 0, buffStr: 0, buffIntangible: 0,
+        icon: '💤', label: '沉睡', skillName: '沉睡',
+        tip: '正在沉睡，本回合什麼也不做。把握時間強化或透過【刻印】疊加增傷！'
+      };
+    } else if (step === 2) {
+      e.intent = {
+        ...mkBuff(10), skillName: '獵手甦醒', label: '力量 +10', kpaWakeBgm: true,
+        tip: '甦醒並獲得 +10 力量！下回合起每回合都將發動毀滅重擊。'
+      };
+    } else {
+      e.intent = mkAtk(e.atk, 1, true);
+    }
+  } else if (e.behavior === 'hc_pickpocket') {
+    const m = step % 3;
     if (m === 1) e.intent = mkAtk(e.atk);
-    else if (m === 2) e.intent = mkBuff(3);
-    else if (m === 3) e.intent = mkAtk(Math.floor(e.atk * 0.72), 2);
+    else if (m === 2) e.intent = { ...mkDef(e.blkBase), stealGold: 8, label: `${e.blkBase} · 竊金`, tip: `獲得 ${e.blkBase} 點格擋並偷走 8 金幣（擊殺可全額奪回）` };
+    else e.intent = mkAtk(e.atk + 2);
+  } else if (e.behavior === 'hc_crier') {
+    const m = step % 3;
+    if (m === 1) e.intent = mkDebuff({ skillName: '虛假廣播', status: 'st_daze', statusDest: 'discard', weak: 1, tip: '塞入「干擾雜波」至棄牌堆並施加 1 層虛弱' });
+    else if (m === 2) e.intent = mkAtk(e.atk);
+    else e.intent = { ...mkBuff(0), allAllyStr: 1, blk: e.blkBase, label: `全體力+1 · 盾${e.blkBase}`, skillName: '煽動鼓噪', tip: `全體敵人力量 +1，自身獲得 ${e.blkBase} 點格擋` };
+  } else if (e.behavior === 'hc_guard') {
+    const m = step % 3;
+    if (m === 1) e.intent = mkDef(e.blkBase);
+    else if (m === 2) e.intent = mkAtk(e.atk);
+    else e.intent = mkAtk(e.atk + 2);
+  } else if (e.behavior === 'hc_pigeon') {
+    const m = step % 3;
+    if (m === 2) e.intent = mkBuff(2);
+    else e.intent = mkAtk(Math.max(3, Math.floor(e.atk * 0.9)), 2);
+  } else if (e.behavior === 'hc_taxman') {
+    const m = step % 3;
+    if (m === 1) e.intent = mkAtk(e.atk);
+    else if (m === 2) e.intent = mkDebuff({ skillName: '苛稅徵收', status: 'st_corrupt', statusDest: 'discard', frail: 1, tip: '施加 1 層脆弱，並將「竄改封包」放入棄牌堆' });
     else e.intent = mkDef(e.blkBase);
+  } else if (e.behavior === 'hc_knight') {
+    const m = step % 3;
+    if (m === 1) e.intent = mkDef(e.blkBase);
+    else if (m === 2) e.intent = mkAtk(e.atk + 2, 1, true);
+    else e.intent = { ...mkBuff(2), blk: Math.max(6, Math.round(e.blkBase * 0.6)), label: `力+2 · 盾${Math.max(6, Math.round(e.blkBase * 0.6))}`, skillName: '誓盾舉鋒' };
+  } else if (e.behavior === 'hc_phisher') {
+    const m = step % 3;
+    if (m === 1) e.intent = mkDebuff({ skillName: '社交工程', status: 'st_corrupt', statusDest: 'draw', weak: 1, vuln: 1, tip: '塞入「竄改封包」至抽牌堆，並施加 1 層虛弱與 1 層易傷' });
+    else if (m === 2) e.intent = mkAtk(Math.max(5, Math.floor(e.atk * 0.62)), 2);
+    else e.intent = mkDef(e.blkBase);
+  } else if (e.behavior === 'hc_alchemist') {
+    const m = step % 3;
+    if (m === 1) e.intent = mkDebuff({ skillName: '腐蝕試劑', frail: 2, poison: 2, tip: '施加 2 層脆弱與 2 層侵蝕' });
+    else if (m === 2) e.intent = mkAtk(e.atk);
+    else e.intent = { ...mkBuff(0), allAllyStr: 1, label: '全體力量 +1', skillName: '秘藥蒸騰', tip: '全體敵人力量 +1' };
+  } else if (e.behavior === 'hc_bell') {
+    const m = step % 3;
+    if (m === 1) e.intent = mkDebuff({ skillName: '午夜鐘鳴', status: 'st_daze', statusDest: 'hand', weak: 1, tip: '往手牌塞入「干擾雜波」並施加 1 層虛弱' });
+    else if (m === 2) e.intent = mkAtk(e.atk + 2, 1, true);
+    else e.intent = mkDef(e.blkBase);
+  } else if (e.behavior === 'hc_thug') {
+    const m = step % 3;
+    if (m === 1) e.intent = mkAtk(Math.max(4, Math.floor(e.atk * 0.56)), 2);
+    else if (m === 2) e.intent = mkBuff(2);
+    else e.intent = mkAtk(e.atk + 2);
+  } else if (e.behavior === 'hc_sniper') {
+    const m = step % 3;
+    if (m === 1) e.intent = { ...mkBuff(1), blk: e.blkBase, label: `瞄準 +1力 ${e.blkBase}盾`, skillName: '高塔瞄準' };
+    else if (m === 2) e.intent = mkAtk(e.atk + 2, 1, true);
+    else e.intent = mkDebuff({ skillName: '標記射擊', vuln: 2, tip: '施加 2 層易傷' });
+  } else if (e.behavior === 'hc_carriage') {
+    const m = step % 3;
+    if (m === 1) e.intent = mkDef(e.blkBase);
+    else if (m === 2) e.intent = mkAtk(e.atk + 2, 1, true);
+    else e.intent = mkDebuff({ skillName: '路障封鎖', status: 'st_wep', statusDest: 'draw', frail: 2, tip: '往抽牌堆塞入「WEP 雜訊」並施加 2 層脆弱' });
+  } else if (e.behavior === 'hc_council_tax') {
+    const m = step % 3;
+    if (m === 1) e.intent = mkAtk(e.atk);
+    else if (m === 2) e.intent = mkDebuff({ skillName: '重稅查封', status: 'st_corrupt', statusDest: 'discard', frail: 2, tip: '施加 2 層脆弱並塞入「竄改封包」至棄牌堆' });
+    else e.intent = mkAtk(Math.max(4, Math.floor(e.atk * 0.6)), 2);
+  } else if (e.behavior === 'hc_council_judge') {
+    const m = step % 3;
+    if (m === 1) e.intent = { ...mkDef(e.blkBase), allAllyBlock: 6, label: `全體護陣 +6`, tip: '全體存活議員獲得 6 點格擋' };
+    else if (m === 2) e.intent = mkAtk(e.atk + 1, 1, true);
+    else e.intent = mkDebuff({ skillName: '定罪宣告', vuln: 2, tip: '施加 2 層易傷' });
+  } else if (e.behavior === 'hc_council_herald') {
+    const m = step % 3;
+    if (m === 1) e.intent = { ...mkBuff(0), allAllyStr: 1, label: '議會鼓舞 +1', skillName: '議會鼓舞', tip: '全體存活議員獲得 +1 力量' };
+    else if (m === 2) e.intent = mkDebuff({ skillName: '謠言擴散', status: 'st_daze', statusDest: 'draw', weak: 1, tip: '往抽牌堆塞入「干擾雜波」並施加 1 層虛弱' });
+    else e.intent = mkAtk(e.atk);
+  } else if (e.behavior === 'hc_sentinel') {
+    const hard = G.ascension >= 4;
+    if (step % 2 === 1) {
+      const blkAmt = hard ? 12 : 10;
+      e.intent = { ...mkAtk(hard ? 4 : 3, 3), blk: blkAmt, skillName: '高鳴三連擊', tip: `發動 3 連擊並獲得 ${blkAmt} 點格擋；若擊破其格擋將中斷力量成長並使其易傷！` };
+    } else {
+      e.intent = { ...mkAtk(hard ? 15 : 12, 1, true), skillName: '沉響重擊', tip: '蓄力重擊！回合結束時若未被破盾則力量 +1。' };
+    }
+  } else if (e.behavior === 'hc_puppeteer') {
+    const hard = G.ascension >= 4;
+    const m = step % 3;
+    if (m === 1) e.intent = mkDebuff({ skillName: '牽絲干擾', status: 'st_daze', statusDest: 'draw', weak: 1, tip: '往抽牌堆塞入「干擾雜波」並施加 1 層虛弱' });
+    else if (m === 2) e.intent = mkAtk(hard ? 7 : 6, 2);
+    else e.intent = { ...mkBuff(1), blk: e.blkBase, label: `絲網 +1力 ${e.blkBase}盾`, skillName: '絲網重塑' };
+  } else if (e.behavior === 'hc_puppet') {
+    e.intent = { ...mkAtk(e.atk, 1), buffStr: 1 };
+  } else if (e.behavior === 'hc_boss_inquisitor') {
+    const hard = G.ascension >= 4;
+    const m = (step - 1) % 4;
+    if (m === 0) {
+      const corruptList = hard ? ['st_corrupt', 'st_corrupt'] : ['st_corrupt'];
+      e.intent = {
+        ...mkDebuff({ skillName: '公開審訊', weak: 1, frail: hard ? 2 : 1, tip: `施加 1 層虛弱與 ${hard ? 2 : 1} 層脆弱，並往棄牌堆塞入 ${corruptList.length} 張「竄改封包」` }),
+        statusList: corruptList, statusDest: 'discard', label: '公開審訊'
+      };
+    }
+    else if (m === 1) e.intent = mkAtk(hard ? 21 : 16, 1, true);
+    else if (m === 2) e.intent = { ...mkBuff(1), blk: hard ? 17 : 13, label: `律法威儀 +1力 ${hard ? 17 : 13}盾`, skillName: '律法威儀', tip: `獲得 +1 力量與 ${hard ? 17 : 13} 點格擋（擊破其格擋可觸發法典動搖施加 1 層虛弱！）` };
+    else e.intent = mkAtk(hard ? 7 : 5, 3);
+  } else if (e.behavior === 'hc_boss_automaton') {
+    const hard = G.ascension >= 4;
+    const charge = e.clockCharge || 0;
+    if (charge >= 3) {
+      e.intent = {
+        ...mkAtk(hard ? 34 : 28, 1, true), skillName: '鐘塔大崩鳴', automatonDischarge: true,
+        tip: `過載釋放毀滅重擊（${hard ? 34 : 28} 基礎傷害）！隨後充能歸零並自陷 2 層易傷。`
+      };
+    } else if (charge === 0) {
+      e.intent = { ...mkAtk(hard ? 9 : 7, 2), clockGain: 1 };
+    } else if (charge === 1) {
+      const wepList = hard ? ['st_wep', 'st_wep'] : ['st_wep'];
+      e.intent = {
+        ...mkDebuff({ skillName: '蒸汽封鎖', tip: `獲得 ${hard ? 18 : 15} 點格擋，往抽牌堆塞入 ${wepList.length} 張「WEP 雜訊」，發條充能 +1` }),
+        blk: hard ? 18 : 15, statusList: wepList, statusDest: 'draw', clockGain: 1,
+        label: `盾${hard ? 18 : 15} · 雜訊×${wepList.length}`
+      };
+    } else {
+      const strGain = hard ? 2 : 1;
+      e.intent = {
+        ...mkDebuff({ skillName: '發條超壓', frail: 2, tip: `獲得 +${strGain} 力量、施加 2 層脆弱，發條充能滿層（下回合釋放鐘塔大崩鳴！）` }),
+        buffStr: strGain, clockGain: 1, label: `力量 +${strGain} · 脆弱 +2`
+      };
+    }
+  } else if (e.behavior === 'hc_boss_twin_sun') {
+    const hard = G.ascension >= 4;
+    const m = (step - 1) % 3;
+    if (m === 0) e.intent = mkAtk(hard ? 8 : 7, 2);
+    else if (m === 1) e.intent = { ...mkBuff(e._eclipseAwakened ? 2 : 1), blk: hard ? 12 : 10, label: `曜日蓄鋒 +${e._eclipseAwakened ? 2 : 1}力`, skillName: '曜日蓄鋒' };
+    else e.intent = mkAtk(hard ? 19 : 16, 1, true);
+  } else if (e.behavior === 'hc_boss_twin_moon') {
+    const hard = G.ascension >= 4;
+    const m = (step - 1) % 3;
+    if (m === 0) e.intent = {
+      ...mkDebuff({ skillName: '月幕結界', status: 'st_corrupt', statusDest: 'discard', tip: `全體友軍獲得 ${hard ? 10 : 8} 格擋，並塞入「竄改封包」至棄牌堆` }),
+      allAllyBlock: hard ? 10 : 8, label: `全體盾+${hard ? 10 : 8}`
+    };
+    else if (m === 1) e.intent = mkDebuff({ skillName: '月蝕低語', weak: 1, frail: 1, tip: '施加 1 層虛弱與 1 層脆弱' });
+    else e.intent = { ...mkAtk(hard ? 6 : 5, 2), allAllyStr: 1 };
   } else { // cpa（雙體神諭魔像：甲/乙錯位 3 回合循環，每回合必為不同意圖）
     const m = step % 3;
     const cpaDebuff = () => mkDebuff({ skillName: '密文神諭', status: 'st_corrupt', statusDest: 'hand', frail: 1, tip: '塞入「竄改封包」至手牌，並施加 1 層脆弱' });
@@ -10929,13 +12833,22 @@ async function startCombatFromSnapshot(roomData) {
       e.hp += bonusHp;
       e.blkBase += 1;
     }
+    if (e.id === 'en_kpa') {
+      e.hasImprint = true;
+      e.imprint = 0;
+    }
+    if (e.id === 'en_hc_boss_automaton') {
+      e.clockCharge = 0;
+    }
     if (e.id === 'en_final_boss') {
       e.invincibleCap = Math.floor(e.maxHp / 5);
       e.invincibleLeft = e.invincibleCap;
     }
     if (act1Dread) {
       if (act1Dread.id === 'dread_colossus') e.str += 2;
-      else if (act1Dread.id === 'dread_mitm') e.artifact += 1;
+      else if (act1Dread.id === 'dread_mitm' || act1Dread.id === 'dread_twins') e.artifact += 1;
+      else if (act1Dread.id === 'dread_inquisitor') e.block += 10;
+      else if (act1Dread.id === 'dread_automaton') { e.str += 1; e.block += 6; }
     }
     rollEnemyIntent(e);
   });
@@ -10989,6 +12902,7 @@ async function startCombatFromSnapshot(roomData) {
     kind: roomData.kind,
     bossPhase: roomData.bossPhase || (roomData.kind === 'boss' ? 1 : 0),
     bossBgmStarted: false,
+    kpaBgmStarted: false,
     combatSeed, shuffleRng, combatRng,
     enemies,
     pet: G.relics.includes('rel_black_poodle') ? { hp: 6, maxHp: 6, damage: 6 + Math.floor(combatRng() * 2) } : null,
@@ -11022,9 +12936,11 @@ async function startCombatFromSnapshot(roomData) {
     pendingCardDraw: 0, nextTurnExtraDraw: 0, nextTurnExtraEnergy: 0, inTurnEnd: false
   };
 
-  // Boss 戰於我方首回合先行預載對應音軌，待敵方第 1 回合（或王條悟型態 2 變身）正式響起
+  // Boss 戰與明文獵手先行預載對應音軌，待甦醒／開戰時無縫響起
   if (roomData.kind === 'boss' || roomData.kind === 'final_boss' || roomData.kind === 'primordial_boss') {
     getOrCreateBgmAudio(getBossBgmTrackKey(G.combat));
+  } else if (roomData.kind === 'elite' && enemies.some(e => e.id === 'en_kpa')) {
+    getOrCreateBgmAudio('elite');
   }
   const endBtnInit = document.getElementById('btn-end-turn');
   if (endBtnInit) endBtnInit.disabled = true;
@@ -11070,8 +12986,10 @@ async function startCombatFromSnapshot(roomData) {
   if (act1Dread) {
     const hEl = document.getElementById('hero-unit');
     if (act1Dread.id === 'dread_colossus') popUnitText(hEl, '👁️ 支配：敵全體力量 +2', '#f0abfc');
-    else if (act1Dread.id === 'dread_mitm') popUnitText(hEl, '👁️ 支配：敵全體人工製品 +1', '#f0abfc');
-    else popUnitText(hEl, '👁️ 洪流核心的支配生效中', '#f0abfc');
+    else if (act1Dread.id === 'dread_mitm' || act1Dread.id === 'dread_twins') popUnitText(hEl, '👁️ 支配：敵全體人工製品 +1', '#f0abfc');
+    else if (act1Dread.id === 'dread_inquisitor') popUnitText(hEl, '👁️ 支配：敵全體格擋 +10', '#f0abfc');
+    else if (act1Dread.id === 'dread_automaton') popUnitText(hEl, '👁️ 支配：敵全體 +1力 +6盾', '#f0abfc');
+    else popUnitText(hEl, `👁️ ${act1Dread.name}生效中`, '#f0abfc');
   } else if (act2Dread) {
     const dreadMsg = roomData.kind === 'elite' ? '敵人強化，雙手同步夾擊！' : '敵人生命、攻擊、格擋強化！';
     popUnitText(document.getElementById('hero-unit'), `👁️ Lee 的支配：${dreadMsg}`, '#f0abfc');
@@ -12118,6 +14036,10 @@ function weakEnemyDamageMultiplier(enemy, combat) {
   return enemy?.weak > 0 ? 1 + combat.powerTdesExploitWeakness * 0.5 : 1;
 }
 
+function imprintEnemyDamageMultiplier(enemy) {
+  return (enemy && enemy.hasImprint && (enemy.imprint || 0) > 0) ? (1 + enemy.imprint * 0.10) : 1;
+}
+
 function calcDmg(raw, target) {
   const C = G.combat;
   let d = raw + C.bonusStr;
@@ -12127,7 +14049,7 @@ function calcDmg(raw, target) {
   if (G.hero.id === 'DES' && C.desStance === 'L') d += 2;
   d += C.nextAtkBonus;
   if (G.relics.includes('rel_pen_nib') && ((C.atkCounter || 0) % 8 === 7)) d *= 2;
-  return effectiveAttackDamage(d * weakEnemyDamageMultiplier(target, C), C.weak, target?.vuln, target?.intangible);
+  return effectiveAttackDamage(d * weakEnemyDamageMultiplier(target, C) * imprintEnemyDamageMultiplier(target), C.weak, target?.vuln, target?.intangible);
 }
 
 function calcCardBlk(card) {
@@ -12223,7 +14145,29 @@ const ENEMY_TRAIT_INFO = {
   sentry: { title: '厚重鐵壁', icon: '🗿', desc: '擁有高額 <span class="hl-y">格擋</span> 與重擊，會在 <span class="hl-b">抽牌堆</span> 塞入 <span class="hl-r">WEP 雜訊</span> 並施加 <span class="hl-y">脆弱</span>。' },
   wraith:  { title: '時序滲透', icon: '👻', desc: '會施加 <span class="hl-y">虛弱</span>、<span class="hl-y">易傷</span> 和 <span class="hl-y">侵蝕</span>，每次強化再獲得 <span class="hl-b">3 點力量</span>。' },
   golem:   { title: '校驗外殼', icon: '⚙️', desc: '開場自帶 <span class="hl-b">1 層人工製品</span>，能抵禦首次負面狀態，並以厚重格擋與強化壓迫對手。' },
-  kpa:     { title: '明文獵手', icon: '👹', desc: '強悍精英！不斷累積 <span class="hl-y">力量</span> 並施展高爆發連擊。' },
+  kpa:     { title: '沉睡獵手・刻印', icon: '💤', desc: '自帶【<span class="hl-r">刻印</span>】：你本回合每打出 1 張牌，其受到的傷害 <span class="hl-b">+10%</span>（回合結束清零）。第 1 回合沉睡，第 2 回合甦醒 <span class="hl-y">+10 力量</span>，第 3 回合起每回合重擊！' },
+  hc_pickpocket: { title: '街巷竊賊', icon: '💰', desc: '會偷走你的金幣並架盾，擊殺後可全額奪回失金。' },
+  hc_crier:      { title: '流言鼓噪', icon: '📯', desc: '塞入 <span class="hl-r">干擾雜波</span> 與 <span class="hl-y">虛弱</span>，並為全體友軍鼓舞力量。' },
+  hc_guard:      { title: '城門戍衛', icon: '🛡️', desc: '攻守均衡的城邦衛兵，先舉盾再連番突刺。' },
+  hc_pigeon:     { title: '明文信使', icon: '🕊️', desc: '血量偏低但能打出快速 2 連擊並強化自身力量。' },
+  hc_taxman:     { title: '城邦苛稅', icon: '📜', desc: '會施加 <span class="hl-y">脆弱</span> 並將 <span class="hl-r">竄改封包</span> 塞入棄牌堆。' },
+  hc_knight:     { title: '明文鋼鎧', icon: '⚔️', desc: '每回合首次受到攻擊時獲得 <span class="hl-b">3</span> 點格擋，擅長重盾反擊。' },
+  hc_phisher:    { title: '社交工程', icon: '🎭', desc: '往抽牌堆塞入 <span class="hl-r">竄改封包</span> 並施加虛弱與易傷，接著施展 2 連擊。' },
+  hc_alchemist:  { title: '腐蝕試劑', icon: '⚗️', desc: '施加脆弱與侵蝕，並為全體友軍施加 <span class="hl-y">+1 力量</span>。' },
+  hc_bell:       { title: '午夜鐘鳴', icon: '🔔', desc: '開場自帶 <span class="hl-b">1 層人工製品</span>，會往手牌塞入干擾雜波並施加虛弱。' },
+  hc_thug:       { title: '暗巷突襲', icon: '🏏', desc: '以高速 2 連擊、力量強化與重擊交替壓迫。' },
+  hc_sniper:     { title: '高塔狙擊', icon: '🏹', desc: '蓄力瞄準獲得格擋與力量後發動高傷狙擊，並附加 2 層易傷。' },
+  hc_carriage:   { title: '重裝押運', icon: '🛞', desc: '厚重格擋與重擊交替，並塞入 <span class="hl-r">WEP 雜訊</span> 與脆弱。' },
+  hc_council_tax:    { title: '同盟誓約', icon: '🤝', desc: '市集三議會成員！任一議員倒下時，存活議員立即獲得 <span class="hl-y">+1 力量</span> 與 <span class="hl-b">+6 格擋</span>。' },
+  hc_council_judge:  { title: '同盟誓約', icon: '🤝', desc: '市集三議會成員！會替全體議員施加格擋、發動重擊與定罪易傷；同伴倒下時自身強化。' },
+  hc_council_herald: { title: '同盟誓約', icon: '🤝', desc: '市集三議會成員！會鼓舞全體力量並塞入干擾雜波；同伴倒下時自身強化。' },
+  hc_sentinel:       { title: '鐘擺回響', icon: '🕰️', desc: '每回合結束被動獲得 <span class="hl-y">+1 力量</span>！奇數回合高鳴 3 連擊並獲格擋，若你擊破其格擋可中斷本回合力量成長並施加 <span class="hl-r">1 層易傷</span>！' },
+  hc_puppeteer:      { title: '殘絲傀儡', icon: '🧵', desc: '本體生命歸零時，將斷線釋放 <span class="hl-y">2 隻「失控木偶」</span>（登場首回合眩暈），請預留清場手段！' },
+  hc_puppet:         { title: '失控木偶', icon: '🪆', desc: '登場首回合眩暈，之後每回合發動攻擊並自增 <span class="hl-y">+1 力量</span>。' },
+  hc_boss_inquisitor: { title: '明文天秤', icon: '⚖️', desc: '開場 1 層人工製品。你本回合打出<span class="hl-b">前 4 張牌</span>不受懲罰；第 <span class="hl-y">5 張起</span>每張使其獲 3 格擋。若擊破其格擋將觸發【<span class="hl-r">法典動搖</span>】施加 1 層虛弱（每回合限 1 次）！' },
+  hc_boss_automaton:  { title: '過載齒輪', icon: '⚙️', desc: '每回合累積 1 層發條充能；充能滿 3 層時釋放毀滅重擊「<span class="hl-r">鐘塔大崩鳴</span>」，隨後歸零並陷入 <span class="hl-b">2 層易傷</span>！' },
+  hc_boss_twin_sun:   { title: '日蝕共鳴', icon: '☀️', desc: '王城雙子星主攻手！與永夜策士並肩作戰，任一方陣亡時存活方將觸發【<span class="hl-y">日蝕覺醒</span>】清除負面並獲 +2 力量與 +14 格擋！' },
+  hc_boss_twin_moon:  { title: '日蝕共鳴', icon: '🌙', desc: '王城雙子星策士！開場 1 層人工製品，擅長全體格擋、全體加攻與虛弱脆弱干擾；同伴陣亡時觸發【<span class="hl-y">日蝕覺醒</span>】！' },
   cpa:     { title: '雙體神諭', icon: '📡', desc: '成對登場的精英魔像！甲乙兩體每回合維持 <span class="hl-y">不同意圖</span> 交錯夾擊，會往 <span class="hl-b">手牌</span> 塞入 <span class="hl-r">竄改封包</span> 並施加 <span class="hl-y">脆弱</span>，優先擊破其中一體或善用群傷可大幅降低壓力。' },
   nemesis:    { title: '相位虛影', icon: '👻', desc: '強悍精英！每 3 回合進入一次 <span class="hl-b">無實體</span> 狀態（受到所有傷害降為 <span class="hl-b">1</span>），請把握實體回合輸出！' },
   lee_left:   { title: '終焉左翼', icon: '🤚', desc: '會替右側同伴施加格擋、施放重擊並塞入 <span class="hl-r">干擾雜波</span> 與 <span class="hl-y">虛弱</span>；兩手皆在場時，從背後發動的攻擊傷害 <span class="hl-r">+50%</span>。' },
@@ -12322,23 +14266,35 @@ function showEnemyHoverInfo(e, unitEl) {
   if (it.cat === 'attack') {
     const dmgText = `<span class="hl-b">${formatEnemyAttackHits(getEnemyAttackHits(e, C))}</span>`;
     const strengthGain = getEnemyAttackStrengthGain(e);
+    const extras = [];
+    if (it.poodleRoar) extras.push('同時【低吼】施加 1 層虛弱與 1 層脆弱（僅首回合一次）');
+    if (it.blk > 0) extras.push(`獲得 ${it.blk} 點格擋`);
+    if (strengthGain) extras.push(`攻擊後獲得 ${strengthGain} 點力量`);
+    if (it.allAllyStr) extras.push(`使全體敵人力量 +${it.allAllyStr}`);
+    if (it.automatonDischarge) extras.push('釋放後充能歸零並自陷 2 層易傷');
     cards.push({
-      title: it.nuke ? '毀滅攻勢' : '攻勢',
+      title: it.skillName || (it.nuke ? '毀滅攻勢' : '攻勢'),
       icon: it.icon,
-      body: `這名敵人將要 <span class="hl-y">攻擊</span> 造成 ${dmgText} 點傷害${strengthGain ? `，攻擊後獲得 ${strengthGain} 點力量` : ''}。`
+      body: `這名敵人將要 <span class="hl-y">攻擊</span> 造成 ${dmgText} 點傷害${extras.length ? `，並${extras.join('、')}` : ''}。`
     });
+  } else if (it.cat === 'sleep') {
+    cards.push({ title: '沉睡', icon: '💤', body: it.tip || '正在沉睡，本回合什麼也不做。' });
   } else if (it.cat === 'defend') {
     cards.push({
       title: '防禦',
       icon: '🛡️',
-      body: `獲得 <span class="hl-b">${it.blk}</span> 點格擋${it.allyBlock && getFlankPartner(e, C) ? `，並給同伴 <span class="hl-b">${it.allyBlock}</span> 點格擋` : ''}。`
+      body: it.allAllyBlock
+        ? `使全體存活友軍獲得 <span class="hl-b">${it.allAllyBlock}</span> 點格擋。`
+        : (it.tip || `獲得 <span class="hl-b">${it.blk}</span> 點格擋${it.allyBlock && getFlankPartner(e, C) ? `，並給同伴 <span class="hl-b">${it.allyBlock}</span> 點格擋` : ''}。`)
     });
   } else if (it.cat === 'core_burst' || it.coreInitial || (it.cat === 'buff' && it.skillName === '終焉覺醒')) {
     cards.push({ title: it.skillName, icon: it.icon, body: it.tip });
   } else if (it.cat === 'buff') {
-    const detail = it.buffIntangible > 0
-      ? `進入 <span class="hl-b">無實體</span> 狀態 ${it.buffIntangible} 回合（受到的所有傷害降為 1）`
-      : `強化自身力量 <span class="hl-b">+${it.bruteForce || it.buffStr}</span>`;
+    const detail = it.allAllyStr
+      ? `使全體存活友軍力量 <span class="hl-b">+${it.allAllyStr}</span>`
+      : (it.buffIntangible > 0
+          ? `進入 <span class="hl-b">無實體</span> 狀態 ${it.buffIntangible} 回合（受到的所有傷害降為 1）`
+          : `強化自身力量 <span class="hl-b">+${it.bruteForce || it.buffStr}</span>`);
     const block = it.blk > 0 ? `並獲得 <span class="hl-b">${it.blk}</span> 點格擋` : '';
     cards.push({ title: it.skillName || '強化', icon: it.icon, body: `這名敵人將要 <span class="hl-y">強化</span>：${detail}${block}` });
   } else if (it.cat === 'stun') {
@@ -12355,6 +14311,11 @@ function showEnemyHoverInfo(e, unitEl) {
   if (tr) cards.push({ title: `${e.name} · ${tr.title}`, icon: tr.icon, body: tr.desc });
 
   // 卡片 3+：敵人目前身上的狀態效果
+  if (e.hasImprint) cards.push({ title: `刻印 (+${(e.imprint || 0) * 10}%)`, icon: '🎯', body: `你本回合每打出 1 張牌，此敵人受到的傷害增加 <span class="hl-b">10%</span>（目前 <span class="hl-r">+${(e.imprint || 0) * 10}%</span>，回合結束後清零）。` });
+  if (e.behavior === 'hc_boss_inquisitor') {
+    cards.push({ title: `明文天秤 (${Math.min(4, C.playedThisTurn)}/4)`, icon: '⚖️', body: '本回合前 <span class="hl-b">4</span> 張牌不受限制；第 <span class="hl-y">5</span> 張起每打 1 張牌，審判官獲得 <span class="hl-b">3</span> 點格擋。擊破審判官格擋可觸發【法典動搖】施加 <span class="hl-r">1 層虛弱</span>（每回合限 1 次）。' });
+  }
+  if (typeof e.clockCharge === 'number') cards.push({ title: `發條充能 (${e.clockCharge}/3)`, icon: '⚙️', body: `充能達到 <span class="hl-b">3/3</span> 時，下回合必釋放毀滅重擊「鐘塔大崩鳴」，隨後歸零並自陷 2 層易傷。` });
   if (e.intangible > 0) cards.push({ title: '無實體', icon: '👻', body: `當前回合受到的所有傷害均降為 <span class="hl-b">1</span>（剩餘 <span class="hl-b">${e.intangible}</span> 回合，回合結束減少 1 層）。` });
   if (e.artifact > 0) cards.push({ title: '人工製品', icon: '⚙️', body: `可抵禦接下來 <span class="hl-b">${e.artifact}</span> 次負面狀態。` });
   if (e.vuln > 0) cards.push({ title: '易傷', icon: '💥', body: `受到的攻擊傷害增加 <span class="hl-b">50%</span>（剩餘 <span class="hl-b">${e.vuln}</span> 回合）。` });
@@ -12402,7 +14363,16 @@ function getStatusIconSVG(key) {
     power_draw: `<rect x="4.5" y="6" width="9.5" height="13" rx="1.6" fill="#7e22ce" stroke="#e9d5ff" stroke-width="1.3" transform="rotate(-10 9 12)"/><rect x="10" y="5" width="9.5" height="13" rx="1.6" fill="#a855f7" stroke="#fae8ff" stroke-width="1.4" transform="rotate(8 14 12)"/>`,
     power_mana: `<path d="M12 2.8 C12 2.8 18.8 10.6 18.8 14.8 A6.8 6.8 0 0 1 5.2 14.8 C5.2 10.6 12 2.8 12 2.8 Z" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.5"/><circle cx="10.2" cy="14.5" r="1.8" fill="#bae6fd"/>`,
     power_arch: `<rect x="4" y="4" width="6.8" height="6.8" rx="1.4" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.2"/><rect x="13.2" y="4" width="6.8" height="6.8" rx="1.4" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.2"/><rect x="4" y="13.2" width="6.8" height="6.8" rx="1.4" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.2"/><rect x="13.2" y="13.2" width="6.8" height="6.8" rx="1.4" fill="#7dd3fc" stroke="#e0f2fe" stroke-width="1.2"/>`,
-    invincible: `<polygon points="12,2.2 20.5,6.8 20.5,16.8 12,21.8 3.5,16.8 3.5,6.8" fill="#7c2d12" stroke="#f0d788" stroke-width="1.6"/><path d="M12 6.2 L16.2 8.8 V14.2 L12 17 L7.8 14.2 V8.8 Z" fill="#d97706" stroke="#fef3c7" stroke-width="1.2"/>`
+    invincible: `<polygon points="12,2.2 20.5,6.8 20.5,16.8 12,21.8 3.5,16.8 3.5,6.8" fill="#7c2d12" stroke="#f0d788" stroke-width="1.6"/><path d="M12 6.2 L16.2 8.8 V14.2 L12 17 L7.8 14.2 V8.8 Z" fill="#d97706" stroke="#fef3c7" stroke-width="1.2"/>`,
+    imprint: `<circle cx="12" cy="12" r="8.2" fill="#4c0519" stroke="#fb7185" stroke-width="1.7"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fde047" stroke-width="1.6"/><circle cx="12" cy="12" r="1.7" fill="#fef08a"/><path d="M12 1.8 V5.6 M12 18.4 V22.2 M1.8 12 H5.6 M18.4 12 H22.2" stroke="#fda4af" stroke-width="1.7" stroke-linecap="round"/>`,
+    hc_armor: `<path d="M12 2.4 L19.8 5.6 V12.4 C19.8 17 16.2 20.4 12 22 C7.8 20.4 4.2 17 4.2 12.4 V5.6 Z" fill="#475569" stroke="#fde68a" stroke-width="1.7"/><path d="M12 5 V19 M6.5 10.2 H17.5" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round"/>`,
+    stolen: `<circle cx="12" cy="13.5" r="7" fill="#b45309" stroke="#fde047" stroke-width="1.6"/><path d="M8.5 6.8 L10.4 4 H13.6 L15.5 6.8 Z" fill="#d97706" stroke="#fef08a" stroke-width="1.2"/><text x="12" y="16.8" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fef08a">$</text>`,
+    council: `<path d="M3.5 17.5 L5.5 7.5 L9.5 12 L12 5.5 L14.5 12 L18.5 7.5 L20.5 17.5 Z" fill="#d97706" stroke="#fef08a" stroke-width="1.5" stroke-linejoin="round"/><rect x="4.5" y="17.5" width="15" height="2.8" rx="1" fill="#fde047"/>`,
+    pendulum: `<path d="M12 3.5 C8.2 3.5 6.2 6.8 6.2 11.4 L4.5 16.5 H19.5 L17.8 11.4 C17.8 6.8 15.8 3.5 12 3.5 Z" fill="#ca8a04" stroke="#fef08a" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="19" r="2.2" fill="#fde047"/>`,
+    puppet_split: `<path d="M4.5 5.5 H19.5 M12 3 V8.5" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/><path d="M6.5 6 L8 18.5 M17.5 6 L16 18.5 M12 8.5 L12 16" stroke="#c084fc" stroke-width="1.4" stroke-dasharray="2 1.5"/><circle cx="8" cy="19" r="2.3" fill="#e879f9"/><circle cx="16" cy="19" r="2.3" fill="#e879f9"/>`,
+    inquisitor: `<path d="M12 3.5 V19.5 M7.5 19.5 H16.5 M4.5 7.5 H19.5" stroke="#fde047" stroke-width="1.8" stroke-linecap="round"/><path d="M4.5 7.5 L2.5 13.5 H6.5 Z M19.5 7.5 L17.5 13.5 H21.5 Z" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.1" stroke-linejoin="round"/>`,
+    clock_charge: `<circle cx="12" cy="12" r="8.4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/><path d="M12 6.2 V12 L16.2 14.4" fill="none" stroke="#fde047" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.4" fill="#7dd3fc"/>`,
+    eclipse: `<circle cx="10.2" cy="12" r="6.8" fill="#f59e0b" stroke="#fef08a" stroke-width="1.4"/><path d="M14.2 5.4 A6.8 6.8 0 1 1 14.2 18.6 A5.2 5.2 0 1 0 14.2 5.4 Z" fill="#a78bfa" stroke="#ede9fe" stroke-width="1.2"/>`
   };
   return `<svg class="sb-svg" viewBox="0 0 24 24" aria-hidden="true">${icons[key] || icons.artifact}</svg>`;
 }
@@ -12483,24 +14453,41 @@ function allEnemiesDefeated(enemies) {
 
 function hitEnemy(e, dmg, ignoreBlock = false, isAttack = false, includesWeakBonus = false) {
   if (!e || e.hp <= 0) return;
+  const el = document.getElementById('enemy-' + e.uid);
   if (isAttack && e.behavior === 'black_poodle' && dmg > 0) {
     e.str++;
-    popUnitText(document.getElementById('enemy-' + e.uid), '好戰 · 力量 +1', '#fbbf24');
+    popUnitText(el, '好戰 · 力量 +1', '#fbbf24');
   }
-  let rem = includesWeakBonus ? dmg : Math.floor(dmg * weakEnemyDamageMultiplier(e, G.combat));
+  if (isAttack && e.behavior === 'hc_knight' && !e._armorTriggeredThisTurn && dmg > 0) {
+    e._armorTriggeredThisTurn = true;
+    e.block += 3;
+    popUnitText(el, '🛡️ 明文鋼鎧 +3盾', '#38bdf8');
+  }
+  let rem = includesWeakBonus ? dmg : Math.floor(dmg * weakEnemyDamageMultiplier(e, G.combat) * imprintEnemyDamageMultiplier(e));
   if (e.intangible > 0 && rem > 1) rem = 1;
   if (!ignoreBlock && e.block > 0) {
     const abs = Math.min(e.block, rem);
     e.block -= abs; rem -= abs;
     const C = G.combat;
-    if (e.block === 0 && C && !C.cipherWedgeUsed && G.relics.includes('rel_cipher_wedge')) {
-      C.cipherWedgeUsed = true;
-      C.energy += 1;
-      C.pendingCardDraw += 1;
-      popUnitText(document.getElementById('hero-unit'), '🧩 破陣 +1能 +1牌', '#fbbf24');
+    if (e.block === 0) {
+      if (e.behavior === 'hc_sentinel' && !e._pendulumBroken) {
+        e._pendulumBroken = true;
+        applyEnemyDebuff(e, 'vuln', 1);
+        popUnitText(el, '🔔 破盾失衡！易傷 +1', '#fbbf24');
+      }
+      if (e.behavior === 'hc_boss_inquisitor' && !e._inquisitorBrokenThisTurn) {
+        e._inquisitorBrokenThisTurn = true;
+        applyEnemyDebuff(e, 'weak', 1);
+        popUnitText(el, '⚖️ 法典動搖！虛弱 +1', '#f0abfc');
+      }
+      if (C && !C.cipherWedgeUsed && G.relics.includes('rel_cipher_wedge')) {
+        C.cipherWedgeUsed = true;
+        C.energy += 1;
+        C.pendingCardDraw += 1;
+        popUnitText(document.getElementById('hero-unit'), '🧩 破陣 +1能 +1牌', '#fbbf24');
+      }
     }
   }
-  const el = document.getElementById('enemy-' + e.uid);
   spawnSlashVFX(el, ignoreBlock ? '#38bdf8' : '#fde047');
   if (rem > 0 && e.invincibleCap > 0) {
     const capLeft = Math.max(0, e.invincibleLeft || 0);
@@ -12521,6 +14508,58 @@ function hitEnemy(e, dmg, ignoreBlock = false, isAttack = false, includesWeakBon
   if (rem > 0) {
     const hpBefore = e.hp;
     e.hp = Math.max(0, e.hp - rem);
+    if (e.hp === 0 && hpBefore > 0) {
+      const C = G.combat;
+      if (e.stolenGold > 0) {
+        G.gold += e.stolenGold;
+        popUnitText(el, `💰 奪回 ${e.stolenGold}G`, '#fde047');
+        e.stolenGold = 0;
+        updateTopBar();
+      }
+      if (C && e.id && e.id.startsWith('en_hc_council_')) {
+        C.enemies.forEach(other => {
+          if (other !== e && other.hp > 0 && other.id && other.id.startsWith('en_hc_council_')) {
+            other.str += 1;
+            other.block += 6;
+            popUnitText(document.getElementById('enemy-' + other.uid), '🤝 同盟誓約 +1力 +6盾', '#fbbf24');
+          }
+        });
+      }
+      if (C && e.behavior === 'hc_puppeteer' && !e._splitTriggered) {
+        e._splitTriggered = true;
+        const hard = (G.ascension || 0) >= 4;
+        const pTmpl = getEnemyTmpl('en_hc_puppet');
+        if (pTmpl) {
+          markEnemiesSeen(['en_hc_puppet']);
+          for (let k = 0; k < 2; k++) {
+            const pHp = hard ? 20 : 17;
+            C.enemies.push({
+              ...pTmpl,
+              uid: Math.random().toString(36).slice(2),
+              name: k === 0 ? '失控木偶・甲' : '失控木偶・乙',
+              hp: pHp, maxHp: pHp,
+              atk: hard ? 7 : 6, blkBase: 0,
+              block: 0, vuln: 0, weak: 0, poison: 0, str: 0,
+              artifact: 0, intangible: 0, turn: 0,
+              intent: { cat: 'stun', label: '剛斷線・眩暈', icon: '💫', tip: '剛從偶劇師斷線釋放，本回合無法行動。' }
+            });
+          }
+          popUnitText(el, '🧵 斷線釋放！失控木偶 ×2', '#fde047');
+        }
+      }
+      if (C && (e.id === 'en_hc_boss_twin_sun' || e.id === 'en_hc_boss_twin_moon')) {
+        C.enemies.forEach(other => {
+          if (other !== e && other.hp > 0 && !other._eclipseAwakened &&
+              (other.id === 'en_hc_boss_twin_sun' || other.id === 'en_hc_boss_twin_moon')) {
+            other._eclipseAwakened = true;
+            other.weak = other.vuln = other.poison = 0;
+            other.str += 2;
+            other.block += 14;
+            popUnitText(document.getElementById('enemy-' + other.uid), '🌗 日蝕覺醒！+2力 +14盾', '#f472b6');
+          }
+        });
+      }
+    }
     if (e.hp === 0 && e.behavior === 'boss_ddos') {
       const C = G.combat;
       e.block = e.weak = e.vuln = e.poison = 0;
@@ -12662,6 +14701,23 @@ async function triggerAes(stepIdx, token) {
   }
 }
 
+function onPlayerCardPlayedEnemies(C, card) {
+  if (!C || !Array.isArray(C.enemies)) return;
+  C.enemies.forEach(e => {
+    if (!e || e.hp <= 0) return;
+    if (e.hasImprint) {
+      e.imprint = (e.imprint || 0) + 1;
+    }
+    if (e.behavior === 'hc_boss_inquisitor') {
+      if (C.playedThisTurn >= 5) {
+        const eEl = document.getElementById('enemy-' + e.uid);
+        e.block += 3;
+        popUnitText(eEl, '⚖️ 明文天秤 +3盾', '#38bdf8');
+      }
+    }
+  });
+}
+
 async function playCard(handIdx, targetIdx, dropX, dropY) {
   if (isBusy || !G || !G.combat) return;
   const C = G.combat;
@@ -12683,6 +14739,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
   if (card.type === 'status') {
     count3DesCard(C);
     exhaustCard(card, true, dropX, dropY);
+    onPlayerCardPlayedEnemies(C, card);
     renderCombat();
     if (C.pendingCardDraw > 0) {
       const stDraw = C.pendingCardDraw;
@@ -13090,6 +15147,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
     else if (card.type === 'skill') setDesStance('L');
   }
   count3DesCard(C);
+  onPlayerCardPlayedEnemies(C, card);
 
   // 遺物：匯流排殘影（打出能力牌時隨機 1 張 >0 費手牌本回合變 0 費）& 快捷索引環（首張能力或消耗牌抽 1）
   if (card.type === 'power' && G.relics.includes('rel_mummified_bus') && C.hand.length > 0) {
@@ -13330,6 +15388,9 @@ async function endPlayerTurn() {
     damageRandomEnemy(C, C.pet.damage, true);
     renderCombat();
   }
+  // 回合結束後，清零明文獵手的「刻印」層數
+  C.enemies.forEach(e => { if (e && e.hasImprint) e.imprint = 0; });
+  renderCombat();
   if (allEnemiesDefeated(C.enemies)) {
     isBusy = false;
     winCombat();
@@ -13396,11 +15457,35 @@ async function endPlayerTurn() {
     }
     if (it.coreGrowth) e.coreProtocol += it.coreGrowth;
 
-    if (it.cat === 'attack') {
+    if (it.cat === 'sleep') {
+      popUnitText(eEl, '💤 沉睡中...', '#a5b4fc');
+      await animSleep(340);
+    } else if (it.cat === 'attack') {
       if (e.id === 'en_primordial_wang' && it.skillName) {
         const sub = it.wangFinalBarrage ? '承受住最終 15 連擊即獲勝！' : formatEnemyAttackHits(getEnemyAttackHits(e, C));
         const ok = await playWangSkillCutin(it.skillName, sub, token);
         if (!ok) return;
+      }
+      if (it.poodleRoar) {
+        const roarParts = [];
+        let roarBlk = 0;
+        if (applyPlayerDebuff(C, 'weak', it.weak || 1)) roarParts.push(`虛弱 +${it.weak || 1}`); else roarBlk++;
+        if (applyPlayerDebuff(C, 'frail', it.frail || 1)) roarParts.push(`脆弱 +${it.frail || 1}`); else roarBlk++;
+        if (roarParts.length > 0 && !C.rollbackUsed && G.relics.includes('rel_rollback_index')) {
+          C.rollbackUsed = true;
+          C.nextTurnExtraEnergy += 1;
+          C.nextTurnExtraDraw += 1;
+          popUnitText(hEl, '⏪ 下回 +1能 +1牌', '#fbbf24');
+        }
+        if (roarBlk > 0 && roarParts.length === 0) {
+          showHeroEffectAnim('低吼', `人工製品抵禦${roarBlk > 1 ? ` ×${roarBlk}` : ''}！`, 'block');
+        } else {
+          if (roarBlk > 0) roarParts.unshift(`抵禦×${roarBlk}`);
+          showHeroEffectAnim('低吼', roarParts.join(' · '), 'debuff');
+        }
+        renderCombat();
+        await animSleep(420);
+        if (token !== actionToken) return;
       }
       const leeAttack = e.id === 'en_final_boss' ? beginLeeAttackAnimation(it.nuke, hEl) : null;
       const hits = getEnemyAttackHits(e, C);
@@ -13482,14 +15567,55 @@ async function endPlayerTurn() {
         e.str += gainedStrength;
         popUnitText(eEl, '力量 +' + gainedStrength, '#fbbf24');
       }
+      if (it.blk && e.hp > 0) {
+        e.block += it.blk;
+        pulseAura(eEl, 'aura-pulse-blue');
+        popUnitText(eEl, `+${it.blk}盾`, '#38bdf8');
+      }
+      if (it.allAllyStr && e.hp > 0) {
+        C.enemies.forEach(ally => {
+          if (ally.hp > 0) {
+            ally.str += it.allAllyStr;
+            popUnitText(document.getElementById('enemy-' + ally.uid), `力量 +${it.allAllyStr}`, '#fbbf24');
+          }
+        });
+      }
+      if (it.clockGain && e.hp > 0) {
+        e.clockCharge = Math.min(3, (e.clockCharge || 0) + it.clockGain);
+      }
+      if (it.automatonDischarge && e.hp > 0) {
+        e.clockCharge = 0;
+        e.vuln = (e.vuln || 0) + 2;
+        popUnitText(eEl, '♨️ 過熱散熱 · 易傷 +2', '#fb923c');
+      }
     } else if (it.cat === 'stun') {
-      e.colossusNextTurn = e.turn + 1;
+      if (e.behavior === 'boss') e.colossusNextTurn = e.turn + 1;
       popUnitText(eEl, '眩暈', '#f0d788');
       await animSleep(380);
     } else if (it.cat === 'defend') {
-      e.block += it.blk;
-      pulseAura(eEl, 'aura-pulse-blue');
-      popUnitText(eEl, `+${it.blk}盾`, '#38bdf8');
+      if (it.allAllyBlock) {
+        C.enemies.forEach(ally => {
+          if (ally.hp > 0) {
+            ally.block += it.allAllyBlock;
+            const aEl = document.getElementById('enemy-' + ally.uid);
+            pulseAura(aEl, 'aura-pulse-blue');
+            popUnitText(aEl, `+${it.allAllyBlock}盾`, '#38bdf8');
+          }
+        });
+      } else {
+        e.block += it.blk;
+        pulseAura(eEl, 'aura-pulse-blue');
+        popUnitText(eEl, `+${it.blk}盾`, '#38bdf8');
+      }
+      if (it.stealGold) {
+        const stolen = Math.min(G.gold, it.stealGold);
+        if (stolen > 0) {
+          G.gold -= stolen;
+          e.stolenGold = (e.stolenGold || 0) + stolen;
+          updateTopBar();
+          popUnitText(eEl, `💰 竊走 ${stolen}G`, '#fde047');
+        }
+      }
       const partner = it.allyBlock && getFlankPartner(e, C);
       if (partner) {
         partner.block += it.allyBlock;
@@ -13498,6 +15624,10 @@ async function endPlayerTurn() {
       renderCombat();
       await animSleep(230);
     } else if (it.cat === 'buff') {
+      if (it.kpaWakeBgm && !C.kpaBgmStarted) {
+        C.kpaBgmStarted = true;
+        syncBgmForScreen('scr-combat');
+      }
       if (e.id === 'en_primordial_wang' && it.skillName) {
         const ok = await playWangSkillCutin(it.skillName, `力量 +${it.buffStr}`, token);
         if (!ok) return;
@@ -13527,6 +15657,14 @@ async function endPlayerTurn() {
         e.str += e.bruteForce;
       }
       if (it.buffStr) e.str += it.buffStr;
+      if (it.allAllyStr) {
+        C.enemies.forEach(ally => {
+          if (ally.hp > 0) {
+            ally.str += it.allAllyStr;
+            if (ally !== e) popUnitText(document.getElementById('enemy-' + ally.uid), `力量 +${it.allAllyStr}`, '#fbbf24');
+          }
+        });
+      }
       if (it.blk) e.block += it.blk;
       if (it.buffIntangible) {
         e.intangible = (e.intangible || 0) + it.buffIntangible;
@@ -13534,7 +15672,8 @@ async function endPlayerTurn() {
       }
       pulseAura(eEl, it.buffIntangible ? 'aura-pulse-purple' : 'aura-pulse-gold');
       const popMsg = it.coreInitial ? '核心協議 ' + it.coreInitial : it.bruteForce ? `暴力破解 · 力量 +${it.bruteForce}` : it.buffIntangible ? '👻 無實體!'
-        : (it.skillName === '終焉覺醒' ? `👑 力量+${it.buffStr} 盾+${it.blk}` : `力量+${it.buffStr}`);
+        : it.allAllyStr ? `全體力量+${it.allAllyStr}${it.blk ? ` 盾+${it.blk}` : ''}`
+        : (it.skillName === '終焉覺醒' ? `👑 力量+${it.buffStr} 盾+${it.blk}` : `力量+${it.buffStr}${it.blk ? ` 盾+${it.blk}` : ''}`);
       popUnitText(eEl, popMsg, it.buffIntangible ? '#e2e8f0' : '#fbbf24');
       renderCombat();
       await animSleep(320);
@@ -13544,11 +15683,27 @@ async function endPlayerTurn() {
         ? it.statusList
         : (it.status ? [it.status] : []);
       if (it.buffStr) e.str += it.buffStr;
+      if (it.blk) {
+        e.block += it.blk;
+        popUnitText(eEl, `+${it.blk}盾`, '#38bdf8');
+      }
+      if (it.allAllyBlock) {
+        C.enemies.forEach(ally => {
+          if (ally.hp > 0) {
+            ally.block += it.allAllyBlock;
+            popUnitText(document.getElementById('enemy-' + ally.uid), `+${it.allAllyBlock}盾`, '#38bdf8');
+          }
+        });
+      }
+      if (it.clockGain) {
+        e.clockCharge = Math.min(3, (e.clockCharge || 0) + it.clockGain);
+      }
       const statusCardName = [...new Set(statusList)].map(id => GAME_DATA.cards[id]?.name || '').filter(Boolean).join('、');
       if (it.specialLeeChallenger) {
         const ok = await playLeeTransformation(skillName, token);
         if (!ok) return;
         e.art = 'boss_final_awakened';
+        if (typeof syncDungeonBackdrops === 'function') syncDungeonBackdrops();
         eEl?.classList.add('lee-awakened');
       }
       if (eEl) pulseAura(eEl, 'aura-pulse-purple');
@@ -13602,7 +15757,14 @@ async function endPlayerTurn() {
       }
     }
 
-    if (e.vuln > 0) e.vuln--;
+    if (e.behavior === 'hc_sentinel' && e.hp > 0) {
+      if (!e._pendulumBroken) {
+        e.str += 1;
+        popUnitText(eEl, '🔔 鐘擺回響 力量 +1', '#fbbf24');
+      }
+      e._pendulumBroken = false;
+    }
+    if (e.vuln > 0 && !it.automatonDischarge) e.vuln--;
     if (e.weak > 0) e.weak--;
     if (!gainedIntangible && e.intangible > 0) e.intangible--;
     if (e.intent.cat !== 'stun' || it.cat === 'stun') rollEnemyIntent(e);
@@ -13612,7 +15774,11 @@ async function endPlayerTurn() {
   if (C.enemyTurnVuln > 0 && C.vuln > 0) C.vuln--;
   C.enemyTurnVuln = null;
   if (C.intangible > 0) C.intangible--;
-  C.enemies.forEach(e => { if (e.invincibleCap > 0) e.invincibleLeft = e.invincibleCap; });
+  C.enemies.forEach(e => {
+    if (e.invincibleCap > 0) e.invincibleLeft = e.invincibleCap;
+    e._armorTriggeredThisTurn = false;
+    e._inquisitorBrokenThisTurn = false;
+  });
 
   if (allEnemiesDefeated(C.enemies)) { isBusy = false; winCombat(); return; }
 
@@ -13744,6 +15910,24 @@ async function endPlayerTurn() {
         await animSleep(540);
         if (token !== actionToken) return;
       }
+    } else if (dom && dom.id === 'dread_inquisitor' && C.turnNum === 3) {
+      const applied = applyPlayerDebuff(C, 'weak', 1);
+      showHeroEffectAnim(dom.name, applied ? '虛弱 +1 · 塞入 竄改封包 ×2' : '人工製品抵禦 · 塞入 竄改封包 ×2', 'debuff');
+      renderCombat();
+      await injectStatusCard('st_corrupt', 'draw', null, token);
+      if (token !== actionToken) return;
+      await injectStatusCard('st_corrupt', 'draw', null, token);
+      if (token !== actionToken) return;
+    } else if (dom && dom.id === 'dread_automaton' && C.turnNum % 2 === 0) {
+      showHeroEffectAnim(dom.name, '塞入 WEP 雜訊 至抽牌堆', 'debuff');
+      await injectStatusCard('st_wep', 'draw', null, token);
+      if (token !== actionToken) return;
+    } else if (dom && dom.id === 'dread_twins' && C.turnNum === 3) {
+      const applied = applyPlayerDebuff(C, 'vuln', 2);
+      showHeroEffectAnim(dom.name, applied ? '易傷 +2 · 塞入 干擾雜波' : '人工製品抵禦 · 塞入 干擾雜波', applied ? 'vuln' : 'debuff');
+      renderCombat();
+      await injectStatusCard('st_daze', 'hand', null, token);
+      if (token !== actionToken) return;
     }
   }
 
@@ -14062,6 +16246,10 @@ function renderCombat() {
 
   // 敵人 DOM 原地復用（僅開戰或切換敵群時重建 SVG，避免每次受擊重繪精靈圖）
   const ew = document.getElementById('enemies-wrap');
+  const stageEl = document.getElementById('battle-stage');
+  const hasMulti3 = !C.facingFlank && C.enemies.length >= 3;
+  if (ew) ew.classList.toggle('multi-3', hasMulti3);
+  if (stageEl) stageEl.classList.toggle('has-multi-3', hasMulti3);
   const enemyIdsKey = C.enemies.map(e => e.uid).join(',');
   if (ew.dataset.uids !== enemyIdsKey) {
     ew.dataset.uids = enemyIdsKey;
@@ -14149,13 +16337,19 @@ function renderCombat() {
     if (e.intent.cat === 'attack') {
       const strengthGain = getEnemyAttackStrengthGain(e);
       const dmgTxt = formatEnemyAttackHits(getEnemyAttackHits(e, C));
-      const skillPrefix = (e.id === 'en_primordial_wang' && e.intent.skillName) ? `${e.intent.skillName} ` : '';
-      intentLabel = skillPrefix + dmgTxt + (strengthGain ? ' · 力量 +' + strengthGain : '');
+      const skillPrefix = ((e.id === 'en_primordial_wang' || e.intent.automatonDischarge) && e.intent.skillName) ? `${e.intent.skillName} ` : '';
+      intentLabel = skillPrefix + dmgTxt
+        + (e.intent.poodleRoar ? ' · 低吼' : '')
+        + (e.intent.blk ? ` · 盾+${e.intent.blk}` : '')
+        + (strengthGain ? ' · 力量 +' + strengthGain : '')
+        + (e.intent.allAllyStr ? ` · 全體力+${e.intent.allAllyStr}` : '');
+    } else if (e.intent.cat === 'sleep') {
+      intentLabel = e.intent.label || '沉睡';
     } else if (e.intent.cat === 'buff') {
       intentLabel = e.intent.buffIntangible > 0 ? '無實體'
         : (e.intent.label || `+${e.intent.buffStr}`);
     } else if (e.intent.cat === 'debuff') {
-      intentLabel = e.intent.specialLeeChallenger ? '挑戰者' : (e.intent.buffStr ? e.intent.label : e.intent.forcedSort ? e.intent.skillName : '');
+      intentLabel = e.intent.specialLeeChallenger ? '挑戰者' : (e.intent.label && e.intent.label !== '干擾' ? e.intent.label : e.intent.forcedSort ? e.intent.skillName : '');
     }
     if (e.intent.gainIntangible) intentLabel += ' · 無實體 +1';
     if (e.intent.coreGrowth) intentLabel += (intentLabel ? ' · ' : '') + `核心 +${e.intent.coreGrowth}`;
@@ -14185,12 +16379,14 @@ function renderCombat() {
 
     const backAtk = isBackAttack(e, C);
     const bruteRemaining = Number.isFinite(e.bruteDamage) ? e.bruteThreshold - e.bruteDamage : null;
-    const ebSig = `${bruteRemaining}|${e.coreProtocol ?? ''}|${burstCountdown}|${backAtk ? 1 : 0}|${e.intangible}|${e.artifact}|${e.vuln}|${e.weak}|${e.poison}|${e.str}|${e.bruteForce || 0}|${e.invincibleCap > 0 ? e.invincibleLeft : -1}`;
+    const inqScaleCount = e.behavior === 'hc_boss_inquisitor' ? C.playedThisTurn : -1;
+    const ebSig = `${bruteRemaining}|${e.coreProtocol ?? ''}|${burstCountdown}|${backAtk ? 1 : 0}|${e.intangible}|${e.artifact}|${e.vuln}|${e.weak}|${e.poison}|${e.str}|${e.bruteForce || 0}|${e.invincibleCap > 0 ? e.invincibleLeft : -1}|${e.hasImprint ? (e.imprint || 0) : -1}|${e.stolenGold || 0}|${e._pendulumBroken ? 1 : 0}|${e._eclipseAwakened ? 1 : 0}|${e.clockCharge ?? -1}|${inqScaleCount}|${e._inquisitorBrokenThisTurn ? 1 : 0}`;
     if (eb && eb.dataset.sig !== ebSig) {
       eb.dataset.sig = ebSig;
       eb.innerHTML = '';
       const ebFrag = document.createDocumentFragment();
       if (backAtk) ebFrag.appendChild(createStatusBadge('mb-vuln', 'back_attack', '+50%', '背襲', '↔', '此敵人從背後攻擊，傷害提高 50%。'));
+      if (e.hasImprint) ebFrag.appendChild(createStatusBadge('mb-vuln', 'imprint', `${(e.imprint || 0) * 10}%`, '刻印', '🎯', `你本回合每打出 1 張牌，明文獵手受到的傷害增加 <span class="hl-b">10%</span>（目前 <span class="hl-r">+${(e.imprint || 0) * 10}%</span>，回合結束後清零）。`));
       if (e.invincibleCap > 0) ebFrag.appendChild(createStatusBadge('mb-mech', 'invincible', `${Math.max(0, e.invincibleLeft)}`, '終焉鎖界', '🛡️', `此敵人每回合最多承受 <span class="hl-b">${e.invincibleCap}</span> 點生命傷害（本回合剩餘 <span class="hl-y">${Math.max(0, e.invincibleLeft)}</span> 點）。`));
       if (e.intangible > 0) ebFrag.appendChild(createStatusBadge('mb-ghost', 'intangible', `${e.intangible}`, '無實體', '👻', `此敵人當前回合受到的所有傷害均降為 <span class="hl-b">1</span>（剩餘 <span class="hl-b">${e.intangible}</span> 回合，回合結束減少 1 層）。`));
       if (e.artifact > 0) ebFrag.appendChild(createStatusBadge('mb-mech', 'artifact', `${e.artifact}`, '人工製品', '⚙️', `此敵人可抵禦接下來 <span class="hl-b">${e.artifact}</span> 次負面狀態。`));
@@ -14202,6 +16398,14 @@ function renderCombat() {
       if (e.coreProtocol !== undefined) ebFrag.appendChild(createStatusBadge('mb-mech', 'core_protocol', String(e.coreProtocol), '核心協議', '🌩️',
         burstCountdown ? `核心處於無敵狀態，還有 ${burstCountdown} 個敵方回合自爆。` : '生命歸零後進入無敵，在第二個敵方回合依此數值造成自爆傷害。'));
       if (e.behavior === 'black_poodle') ebFrag.appendChild(createStatusBadge('mb-mech', 'pugnacious', '', '好戰', '🐾', '每次受到攻擊時，獲得 1 點力量。'));
+      if (e.behavior === 'hc_knight') ebFrag.appendChild(createStatusBadge('mb-mech', 'hc_armor', '+3', '明文鋼鎧', '🛡️', '每回合首次受到攻擊時獲得 3 點格擋。'));
+      if (e.stolenGold > 0) ebFrag.appendChild(createStatusBadge('mb-mech', 'stolen', `${e.stolenGold}G`, '竊金', '💰', `已偷走你的 ${e.stolenGold} 金幣，擊殺即可全額奪回！`));
+      if (e.id && e.id.startsWith('en_hc_council_')) ebFrag.appendChild(createStatusBadge('mb-mech', 'council', '誓約', '同盟誓約', '🤝', '任一議員陣亡時，其餘存活議員立即獲得 +1 力量與 6 點格擋。'));
+      if (e.behavior === 'hc_sentinel') ebFrag.appendChild(createStatusBadge('mb-mech', 'pendulum', e._pendulumBroken ? '失衡' : '+1力', '鐘擺回響', '🔔', e._pendulumBroken ? '格擋已被擊破！本回合結束不會獲得被動力量。' : '回合結束時被動力量 +1；擊破其格擋可中斷本次成長並施加 1 層易傷！'));
+      if (e.behavior === 'hc_puppeteer') ebFrag.appendChild(createStatusBadge('mb-mech', 'puppet_split', '×2', '殘絲傀儡', '🧵', '生命歸零時將分裂召喚 2 隻「失控木偶」（首回合眩暈）。'));
+      if (e.behavior === 'hc_boss_inquisitor') ebFrag.appendChild(createStatusBadge('mb-mech', 'inquisitor', inqScaleCount >= 4 ? '滿額' : `${inqScaleCount}/4`, '明文天秤', '⚖️', '本回合前 4 張牌不受影響；第 5 張起每張使審判官獲 3 格擋。擊破審判官格擋可觸發【法典動搖】施加 1 層虛弱（每回合限 1 次）。'));
+      if (typeof e.clockCharge === 'number') ebFrag.appendChild(createStatusBadge('mb-mech', 'clock_charge', `${e.clockCharge}/3`, '發條充能', '⚙️', '每次行動 +1 充能；滿 3 層時下回合釋放毀滅重擊「鐘塔大崩鳴」，隨後歸零並自陷 2 層易傷。'));
+      if (e.id === 'en_hc_boss_twin_sun' || e.id === 'en_hc_boss_twin_moon') ebFrag.appendChild(createStatusBadge('mb-mech', 'eclipse', e._eclipseAwakened ? '覺醒' : '雙子', '日蝕共鳴', '🌗', e._eclipseAwakened ? '已觸發日蝕覺醒！' : '同伴陣亡時清除負面並獲得 +2 力量與 14 點格擋。'));
       if (e.str) ebFrag.appendChild(createStatusBadge('mb-mech', 'str', e.str > 0 ? `+${e.str}` : String(e.str), '力量', '💪', strengthDescription(e.str)));
       eb.appendChild(ebFrag);
     }
@@ -15491,6 +17695,7 @@ const EVENT_ACTION_CARD_PREVIEW = {
   get_sig_heal: 'uni_c_sig',
   get_rsa_9:    'uni_r_rsa',
   swap_pad:     'uni_c_pad',
+  hc_guild_supply: 'uni_c_pad',
   ghost_accept: 'evc_apparition',
   vamp_accept:  'evc_bite',
   vamp_sample:  'evc_bite',
@@ -15500,6 +17705,7 @@ const EVENT_ACTION_CARD_PREVIEW = {
 const EVENT_ACTION_RELIC_PREVIEW = {
   get_bloodkey:    'rel_bloodkey',
   get_mirror:      'rel_mirror',
+  hc_mirror_relic: 'rel_mirror',
   get_cipher_tome: 'rel_cipher_tome',
   gi_take_hp:      'rel_golden_idol',
   gi_take_maxhp:   'rel_golden_idol',
@@ -15522,19 +17728,29 @@ const EVENT_CURSE_BY_ACTION = {
   get_rsa_9: 'cur_residual_load',
   bf_box: 'cur_residual_load',
   serp_gold: 'cur_latency',
+  hc_foundry_steal: 'cur_latency',
   mush_eat: 'cur_integrity_break',
+  hc_cellar_drink: 'cur_integrity_break',
   fear_leave: 'cur_weakling_proof'
 };
-const EVENT_GOLD_COSTS = { upgrade_2: 30, forge_pick_45: 45, buy_relic_75: 75, transform_40: 40, serp_remove: 50, stone_mask: 60 };
-const EVENT_HP_COSTS = { get_bloodkey: 8, get_otp: 6, get_cipher_tome: 5, get_rsa_9: 9, gi_take_hp: 12, ghost_potion: 7, vamp_sample: 6, tome_necro: 14, tome_ench: 9, mush_stomp: 10, stone_dagger: 7 };
+const EVENT_GOLD_COSTS = {
+  upgrade_2: 30, forge_pick_45: 45, buy_relic_75: 75, transform_40: 40, serp_remove: 50, stone_mask: 60,
+  hc_fountain_wish: 25, hc_tavern_gamble: 35, hc_apoth_heal: 40, hc_mirror_relic: 45, hc_beggar_remove: 45
+};
+const EVENT_HP_COSTS = {
+  get_bloodkey: 8, get_otp: 6, get_cipher_tome: 5, get_rsa_9: 9, gi_take_hp: 12, ghost_potion: 7,
+  vamp_sample: 6, tome_necro: 14, tome_ench: 9, mush_stomp: 10, stone_dagger: 7,
+  hc_fountain_grab: 6, hc_foundry_forge: 6, hc_apoth_brew: 7, hc_mirror_dup: 7, hc_banquet_toast: 6
+};
 
 function eventUnavailable(act) {
   if (G.gold < (EVENT_GOLD_COSTS[act] || 0)) return '金幣不足';
   if (G.hp <= (EVENT_HP_COSTS[act] || 0)) return '生命值不足';
-  if (['upgrade_2', 'forge_pick_45', 'lw_upgrade'].includes(act) &&
+  if (['upgrade_2', 'forge_pick_45', 'lw_upgrade', 'hc_foundry_forge'].includes(act) &&
       !G.deck.some(card => !card.upgraded && card.type !== 'status' && card.type !== 'curse')) return '沒有可升級的牌';
-  if (['transform_40', 'remove_card', 'swap_pad', 'serp_remove', 'lw_transform', 'jax_transform2'].includes(act) &&
+  if (['transform_40', 'remove_card', 'swap_pad', 'serp_remove', 'lw_transform', 'jax_transform2', 'hc_market_sell', 'hc_beggar_remove'].includes(act) &&
       !G.deck.some(card => !card.eternal && card.type !== 'status')) return '沒有可選的牌';
+  if (act === 'hc_mirror_dup' && !G.deck.some(card => card.type !== 'status' && card.type !== 'curse')) return '沒有可複製的牌';
   return '';
 }
 
@@ -16202,6 +18418,141 @@ function runEventAction(act) {
       msg = got ? `花費 60 金幣，獲得遺物【${got.icon} ${got.name}】！` : '花費 60 金幣，但協定已完整。';
       if (got) { grantRelic(got.id); }
     }
+  } else if (act === 'hc_fountain_wish') {
+    G.gold -= EVENT_GOLD_COSTS[act];
+    const p = rollPotionByRarity();
+    const gotP = p && addPotionToBelt(p.id);
+    const upPool = shuffle(G.deck.filter(c => !c.upgraded && c.type !== 'status' && c.type !== 'curse'), rng);
+    if (upPool.length > 0) {
+      const before = { ...upPool[0] };
+      upgradeCardObj(upPool[0]);
+      upgradePairs.push({ before, after: upPool[0] });
+      previewCards.push(upPool[0]);
+    }
+    msg = `投下 25 金幣許願：${gotP ? `獲得藥水【${p.name}】` : '藥水欄已滿'}${upPool.length > 0 ? `，並隨機升級了【${upPool[0].name}】！` : '。'}`;
+  } else if (act === 'hc_fountain_drink' || act === 'hc_cathedral_heal' || act === 'hc_cellar_drink') {
+    const pct = act === 'hc_fountain_drink' ? 0.22 : (act === 'hc_cathedral_heal' ? 0.25 : 0.28);
+    const healAmt = Math.max(1, Math.round(G.maxHp * pct));
+    G.hp = Math.min(G.maxHp, G.hp + healAmt);
+    msg = `恢復了 ${healAmt} 點生命！`;
+  } else if (act === 'hc_fountain_grab') {
+    G.hp -= EVENT_HP_COSTS[act];
+    const gAmt = applyAscGoldGain(55 + mirrorBonus);
+    G.gold += gAmt;
+    msg = `失去 6 生命，從噴泉池底撈出 ${gAmt} 金幣！`;
+  } else if (act === 'hc_tavern_rest') {
+    const restored = Math.min(14, G.maxHp - G.hp);
+    G.hp += restored;
+    msg = `在明文酒館稍作歇息，回復了 ${restored} 點生命！`;
+  } else if (act === 'hc_tavern_gamble') {
+    G.gold -= EVENT_GOLD_COSTS[act];
+    const got = rollRelicByRarity({ common: 55, uncommon: 40, rare: 5 }, rng);
+    if (got) { grantRelic(got.id); msg = `花費 35 金幣擲骰獲勝，贏得遺物【${got.icon} ${got.name}】！`; }
+    else { G.gold += 70; msg = '花費 35 金幣擲骰獲勝，改得 70 金幣彩金！'; }
+  } else if (act === 'hc_tavern_card') {
+    const heroPool = availableCardTemplates().filter(c => c.hero === G.hero.id && ['common', 'uncommon', 'rare'].includes(c.rarity));
+    const picks = shuffle(heroPool, rng).slice(0, 3).map(c => cloneCard(c.id));
+    markCardsSeen(picks.map(c => c.id));
+    openCustomCardModal('🍺 從 3 張街頭情報卡牌挑選 1 張加入牌組', picks, picked => {
+      addCardToDeck(picked);
+      closeCardModal();
+      spawnCardToDeckFly(picked);
+      showEventResult(`交換情報成功，將【${picked.name}】加入牌組！`, [picked]);
+    }, false, true);
+    return;
+  } else if (act === 'hc_clock_gold' || act === 'hc_archives_gold') {
+    const baseG = act === 'hc_clock_gold' ? 65 : 60;
+    const gAmt = applyAscGoldGain(baseG + mirrorBonus);
+    G.gold += gAmt;
+    msg = `搜羅整理後獲得了 ${gAmt} 金幣！`;
+  } else if (act === 'hc_clock_rest') {
+    const restored = Math.min(10, G.maxHp - G.hp);
+    G.hp += restored;
+    const upPool = shuffle(G.deck.filter(c => !c.upgraded && c.type !== 'status' && c.type !== 'curse'), rng);
+    if (upPool.length > 0) {
+      const before = { ...upPool[0] };
+      upgradeCardObj(upPool[0]);
+      upgradePairs.push({ before, after: upPool[0] });
+      previewCards.push(upPool[0]);
+    }
+    msg = `在鐘樓靜坐回復 ${restored} 點生命${upPool.length > 0 ? `，並隨機升級了【${upPool[0].name}】！` : '！'}`;
+  } else if (act === 'hc_market_sell') {
+    openRemoveCardModal(() => {
+      const gAmt = applyAscGoldGain(25 + mirrorBonus);
+      G.gold += gAmt;
+      showEventResult(`在黃昏市集典當 1 張舊牌，永久移除並獲得 ${gAmt} 金幣！`);
+    }, false);
+    return;
+  } else if (act === 'hc_foundry_forge') {
+    const list = G.deck.filter(c => !c.upgraded && c.type !== 'status' && c.type !== 'curse');
+    openCustomCardModal('🔥 選擇 1 張牌於鑄幣廠鍛造升級（失去 6 生命）', list, async c => {
+      const beforeSnap = Object.assign({}, c);
+      G.hp = Math.max(1, G.hp - EVENT_HP_COSTS[act]);
+      upgradeCardObj(c);
+      closeCardModal();
+      await playCardUpgradeAnim([{ before: beforeSnap, after: c }], '🔥 王家鑄幣廠鍛造！');
+      showEventResult(`失去 6 生命，於鑄幣廠鍛造升級了【${c.name}】！`, [c]);
+    }, false, false);
+    return;
+  } else if (act === 'hc_foundry_steal') {
+    const gAmt = applyAscGoldGain(130 + mirrorBonus);
+    G.gold += gAmt;
+    msg = `暗中夾帶出價值 ${gAmt} 金幣的金錠！`;
+  } else if (act === 'hc_apoth_brew') {
+    G.hp -= EVENT_HP_COSTS[act];
+    const gotNames = [];
+    for (let k = 0; k < 2; k++) {
+      const p = rollPotionByRarity();
+      if (p && addPotionToBelt(p.id)) gotNames.push(`【${p.name}】`);
+    }
+    msg = gotNames.length > 0
+      ? `失去 7 生命試飲實驗藥劑，獲得 ${gotNames.join('、')}！`
+      : '失去 7 生命，但藥水欄已滿。';
+  } else if (act === 'hc_apoth_heal') {
+    G.gold -= EVENT_GOLD_COSTS[act];
+    const healAmt = Math.max(1, Math.round(G.maxHp * 0.32));
+    G.hp = Math.min(G.maxHp, G.hp + healAmt);
+    msg = `花費 40 金幣飲用淨化草藥，回復了 ${healAmt} 點生命！`;
+  } else if (act === 'hc_mirror_dup') {
+    const dupPool = G.deck.filter(c => c.type !== 'status' && c.type !== 'curse');
+    openCustomCardModal('🔮 選擇 1 張卡牌複製加入牌組（失去 7 生命）', dupPool, picked => {
+      G.hp = Math.max(1, G.hp - EVENT_HP_COSTS[act]);
+      const copy = cloneCard(picked.id);
+      if (picked.upgraded) upgradeCardObj(copy);
+      addCardToDeck(copy);
+      closeCardModal();
+      spawnCardToDeckFly(copy);
+      showEventResult(`失去 7 生命，從水晶銀鏡複製了【${copy.name}】加入牌組！`, [copy]);
+    }, false, false);
+    return;
+  } else if (act === 'hc_mirror_relic') {
+    G.gold -= EVENT_GOLD_COSTS[act];
+    if (!G.relics.includes('rel_mirror')) {
+      grantRelic('rel_mirror');
+      msg = '花費 45 金幣購入事件遺物【🪞 魔鏡雜湊】！';
+    } else {
+      const got = rollRelicByRarity({ common: 30, uncommon: 50, rare: 20 }, rng);
+      if (got) { grantRelic(got.id); msg = `花費 45 金幣獲得遺物【${got.icon} ${got.name}】！`; }
+      else msg = '花費 45 金幣，但魔鏡已經滿載。';
+    }
+  } else if (act === 'hc_beggar_remove') {
+    openRemoveCardModal(() => {
+      G.gold -= EVENT_GOLD_COSTS[act];
+      showEventResult('施捨 45 金幣給盲眼詩人，從牌組中永久移除了 1 張牌！');
+    }, false);
+    return;
+  } else if (act === 'hc_guild_supply') {
+    const restored = Math.min(10, G.maxHp - G.hp);
+    G.hp += restored;
+    const c = addCardToDeck(cloneCard('uni_c_pad'));
+    markCardsSeen(['uni_c_pad']);
+    previewCards.push(c);
+    msg = `領取公會急難補給：回復 ${restored} 點生命，並獲得無色卡【${c.name}】！`;
+  } else if (act === 'hc_banquet_toast') {
+    G.hp -= EVENT_HP_COSTS[act];
+    G.maxHp += 6;
+    G.hp = Math.min(G.maxHp, G.hp + 6);
+    msg = '舉杯共飲紅酒（失去 6 生命），最大生命永久 +6！';
   }
 
   const curseId = EVENT_CURSE_BY_ACTION[act];
@@ -16772,7 +19123,7 @@ int main() {
         << "<meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n"
         << "<meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\">\n"
         << "<meta name=\"theme-color\" content=\"#0a0d14\">\n"
-        << "<title>Crypto Spire · 密碼學尖塔 v1.3.0</title>\n"
+        << "<title>Crypto Spire · 密碼學尖塔 v1.4.0 beta</title>\n"
         << "<style>\n";
     writeCSS(out);
     out << "</style>\n"
