@@ -3421,7 +3421,7 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
     <button class="home-menu-btn" onclick="openHomeStats()">🏆 遊玩紀錄</button>
     <button class="home-menu-btn" onclick="openSettingsModal()">⚙️ 遊戲設定</button>
   </nav>
-  <div class="home-version">CRYPTO SPIRE · v1.4.0 beta</div>
+  <div class="home-version">CRYPTO SPIRE · v1.4.0</div>
 </section>
 
 <dialog id="beta-info-dialog" class="beta-info-dialog">
@@ -3931,9 +3931,9 @@ const GAME_DATA = {
     "des_r_final_flip":{"id":"des_r_final_flip","name":"逆位終式","hero":"DES","type":"attack","rarity":"rare","art":"des_r_final_flip","cost":2,"damage":10,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":true,"exhaust":false,"ethereal":false,"eternal":false,"special":"des_reversal","desc":"對全體造成 10 點傷害。處於 R 態時，下張攻擊傷害 +4 並切至 L 態；否則切至 R 態。"},
     "des_r_parity_guard":{"id":"des_r_parity_guard","name":"終輪護陣","hero":"DES","type":"power","rarity":"rare","art":"des_r_parity_guard","cost":2,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"power_des_parity","desc":"每回合最多保留 16 點格擋。第二次換位時獲得 7 點格擋。"},
     "des_r_split_chain":{"id":"des_r_split_chain","name":"交錯八位","hero":"DES","type":"attack","rarity":"rare","art":"des_r_split_chain","cost":2,"damage":4,"hits":3,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":1,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"des_link_chain","desc":"造成 4 點傷害 3 次，給予 1 層虛弱並切至 L 態。本回合已換位至少兩次時，每擊追加 2 點傷害。"},
-    "tdes_enc":{"id":"tdes_enc","name":"加密打擊 (E)","hero":"3DES","type":"attack","rarity":"starter","art":"tdes_enc","cost":1,"damage":6,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"tdes_e","desc":"造成 6 點傷害。"},
+    "tdes_enc":{"id":"tdes_enc","name":"加密打擊 (E)","hero":"3DES","type":"attack","rarity":"starter","art":"tdes_enc","cost":1,"damage":7,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":true,"eternal":false,"special":"tdes_e","desc":"造成 7 點傷害。虛無。"},
     "tdes_dec":{"id":"tdes_dec","name":"解密防禦 (D)","hero":"3DES","type":"skill","rarity":"starter","art":"tdes_dec","cost":1,"damage":0,"hits":0,"block":5,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"tdes_d","desc":"獲得 5 點格擋。"},
-    "tdes_ede":{"id":"tdes_ede","name":"E-D-E 轉換","hero":"3DES","type":"attack","rarity":"starter","art":"tdes_ede","cost":1,"damage":4,"hits":1,"block":4,"draw":1,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"tdes_e","desc":"造成 4 點傷害，獲得 4 點格擋，抽 1 張牌。"},
+    "tdes_ede":{"id":"tdes_ede","name":"E-D-E 轉換","hero":"3DES","type":"attack","rarity":"starter","art":"tdes_ede","cost":1,"damage":0,"hits":1,"block":0,"draw":1,"energyGain":0,"vuln":1,"weak":1,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"tdes_ede_slam","desc":"給予 1 層易傷與 1 層虛弱，造成目前格擋 75% 傷害，抽 1 張牌。"},
     "tdes_k2":{"id":"tdes_k2","name":"雙金鑰同步","hero":"3DES","type":"skill","rarity":"starter","art":"tdes_k2","cost":0,"damage":0,"hits":0,"block":0,"draw":1,"energyGain":1,"vuln":0,"weak":0,"aoe":false,"exhaust":true,"ethereal":true,"eternal":false,"special":"tdes_e","desc":"獲得 1 點能量，抽 1 張牌。虛無。消耗。"},
     "tdes_c_bash":{"id":"tdes_c_bash","name":"重鎧壓擊","hero":"3DES","type":"attack","rarity":"common","art":"tdes_c_bash","cost":1,"damage":7,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":1,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"tdes_e","desc":"造成 7 點傷害，給予 1 層虛弱。"},
     "tdes_c_guard":{"id":"tdes_c_guard","name":"雙層虛壁","hero":"3DES","type":"skill","rarity":"common","art":"tdes_c_guard","cost":1,"damage":0,"hits":0,"block":8,"draw":1,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":true,"eternal":false,"special":"tdes_d","desc":"獲得 8 點格擋，抽 1 張牌。"},
@@ -7709,7 +7709,8 @@ function upgradeCardObj(c) {
     des_r_mirror:     { cost: -1 },
     des_r_overdrive:  { cost: -1 },
     des_r_blade_form: { cost: -1 },
-    tdes_ede:         { dmg: 2, blk: 2 },
+    tdes_enc:         { dmg: 3 },
+    tdes_ede:         { weak: 1, draw: 1 },
     tdes_u_pgp:       { cost: -1 },
     tdes_u_cbc:       { cost: -1 },
     tdes_u_void_armor:{ cost: -1 },
@@ -13295,6 +13296,7 @@ function calcCardRawDmg(card, target = null) {
   if (card.special === 'scale_exhaust') return card.damage + C.exhaustPile.length * (card.upgraded ? 5 : 3);
   if (card.special === 'scale_draw_pile') return card.damage + (C.drawPile ? C.drawPile.length : 0);
   if (card.special === 'dmg_eq_blk') return C.block;
+  if (card.special === 'tdes_ede_slam') return Math.floor(C.block * 0.75);
   if (card.special === 'aes_4_scale') return card.damage + C.aesSteps.filter(Boolean).length * 3;
   if (card.special === 'des_ambush') return card.damage + ((target && target.vuln > 0) ? 5 : 0);
   if (card.special === 'des_execute') return (target && target.maxHp && target.hp <= target.maxHp / 2) ? card.damage * 2 : card.damage;
@@ -13418,6 +13420,15 @@ function formatCardDescDynamic(card, target, liveMode) {
     if (card.special === 'dmg_eq_blk') {
       const fin = calcDmg(C.block, target);
       text += `（目前 ${formatNumSpan(fin, C.block)} 傷害）`;
+    } else if (card.special === 'tdes_ede_slam') {
+      const raw = Math.floor(C.block * 0.75);
+      const simTarget = target ? {
+        ...target,
+        vuln: (target.vuln || 0) + (target.artifact > 0 ? 0 : card.vuln),
+        weak: (target.weak || 0) + (target.artifact > (card.vuln > 0 ? 1 : 0) ? 0 : card.weak)
+      } : null;
+      const fin = calcDmg(raw, simTarget);
+      text += `（目前 ${formatNumSpan(fin, raw)} 傷害）`;
     } else if (card.special === 'tdes_soul_pyre' || card.special === 'tdes_corrupt_strike') {
       const fin = calcDmg(card.damage, target);
       text = text.replace(/(\d+)(\s*點?傷害)/, `${formatNumSpan(fin, card.damage)}$2`);
@@ -14111,6 +14122,21 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
     popUnitText(document.getElementById('hero-unit'), message, '#e879f9');
   }
 
+  const debuffsBeforeAttack = card.special === 'tdes_ede_slam';
+  const applyCardDebuffs = () => {
+    const debuffTargets = card.aoe ? C.enemies.filter(isEnemyTargetable) : (target ? [target] : []);
+    if (card.vuln > 0) {
+      debuffTargets.forEach(t => { if (isEnemyTargetable(t)) applyEnemyDebuff(t, 'vuln', card.vuln); });
+    }
+    if (card.weak > 0) {
+      debuffTargets.forEach(t => { if (isEnemyTargetable(t)) applyEnemyDebuff(t, 'weak', card.weak); });
+    }
+    if (card.poison > 0) {
+      debuffTargets.forEach(t => { if (isEnemyTargetable(t)) applyEnemyDebuff(t, 'poison', card.poison); });
+    }
+  };
+  if (debuffsBeforeAttack) applyCardDebuffs();
+
   let ritualKilled = false;
   if (card.type === 'attack') {
     const heroEl = document.getElementById('hero-unit');
@@ -14192,16 +14218,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
 
   if (card.energyGain > 0) C.energy += card.energyGain;
 
-  const debuffTargets = card.aoe ? C.enemies.filter(isEnemyTargetable) : (target ? [target] : []);
-  if (card.vuln > 0) {
-    debuffTargets.forEach(t => { if (isEnemyTargetable(t)) applyEnemyDebuff(t, 'vuln', card.vuln); });
-  }
-  if (card.weak > 0) {
-    debuffTargets.forEach(t => { if (isEnemyTargetable(t)) applyEnemyDebuff(t, 'weak', card.weak); });
-  }
-  if (card.poison > 0) {
-    debuffTargets.forEach(t => { if (isEnemyTargetable(t)) applyEnemyDebuff(t, 'poison', card.poison); });
-  }
+  if (!debuffsBeforeAttack) applyCardDebuffs();
 
   let aesTriggered = [];
   let pendingInject = null;

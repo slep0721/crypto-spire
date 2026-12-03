@@ -285,12 +285,12 @@ std::vector<Card> buildCards() {
 
         // ==================== 3DES 堡壘（4 初始 + 18 白 + 18 藍 + 10 金 = 50 張） ====================
         // 初始卡牌
-        {"tdes_enc","加密打擊 (E)","3DES","attack","starter","tdes_enc",1, 6,1,0, 0,0,0,0, false,false,"tdes_e",
-         "造成 6 點傷害。"},
+        {"tdes_enc","加密打擊 (E)","3DES","attack","starter","tdes_enc",1, 7,1,0, 0,0,0,0, false,false,"tdes_e",
+         "造成 7 點傷害。虛無。", true},
         {"tdes_dec","解密防禦 (D)","3DES","skill","starter","tdes_dec",1, 0,0,5, 0,0,0,0, false,false,"tdes_d",
          "獲得 5 點格擋。"},
-        {"tdes_ede","E-D-E 轉換","3DES","attack","starter","tdes_ede",1, 4,1,4, 1,0,0,0, false,false,"tdes_e",
-         "造成 4 點傷害，獲得 4 點格擋，抽 1 張牌。"},
+        {"tdes_ede","E-D-E 轉換","3DES","attack","starter","tdes_ede",1, 0,1,0, 1,0,1,1, false,false,"tdes_ede_slam",
+         "給予 1 層易傷與 1 層虛弱，造成目前格擋 75% 傷害，抽 1 張牌。"},
         {"tdes_k2","雙金鑰同步","3DES","skill","starter","tdes_k2",0, 0,0,0, 1,1,0,0, false,true,"tdes_e",
          "獲得 1 點能量，抽 1 張牌。虛無。消耗。", true},
         // 白卡 Common (10 張)
@@ -4608,7 +4608,7 @@ void writeHTMLBody(std::ofstream& out) {
     <button class="home-menu-btn" onclick="openHomeStats()">🏆 遊玩紀錄</button>
     <button class="home-menu-btn" onclick="openSettingsModal()">⚙️ 遊戲設定</button>
   </nav>
-  <div class="home-version">CRYPTO SPIRE · v1.4.0 beta</div>
+  <div class="home-version">CRYPTO SPIRE · v1.4.0</div>
 </section>
 
 <dialog id="beta-info-dialog" class="beta-info-dialog">
@@ -8507,7 +8507,8 @@ function upgradeCardObj(c) {
     des_r_mirror:     { cost: -1 },
     des_r_overdrive:  { cost: -1 },
     des_r_blade_form: { cost: -1 },
-    tdes_ede:         { dmg: 2, blk: 2 },
+    tdes_enc:         { dmg: 3 },
+    tdes_ede:         { weak: 1, draw: 1 },
     tdes_u_pgp:       { cost: -1 },
     tdes_u_cbc:       { cost: -1 },
     tdes_u_void_armor:{ cost: -1 },
@@ -14093,6 +14094,7 @@ function calcCardRawDmg(card, target = null) {
   if (card.special === 'scale_exhaust') return card.damage + C.exhaustPile.length * (card.upgraded ? 5 : 3);
   if (card.special === 'scale_draw_pile') return card.damage + (C.drawPile ? C.drawPile.length : 0);
   if (card.special === 'dmg_eq_blk') return C.block;
+  if (card.special === 'tdes_ede_slam') return Math.floor(C.block * 0.75);
   if (card.special === 'aes_4_scale') return card.damage + C.aesSteps.filter(Boolean).length * 3;
   if (card.special === 'des_ambush') return card.damage + ((target && target.vuln > 0) ? 5 : 0);
   if (card.special === 'des_execute') return (target && target.maxHp && target.hp <= target.maxHp / 2) ? card.damage * 2 : card.damage;
@@ -14216,6 +14218,15 @@ function formatCardDescDynamic(card, target, liveMode) {
     if (card.special === 'dmg_eq_blk') {
       const fin = calcDmg(C.block, target);
       text += `（目前 ${formatNumSpan(fin, C.block)} 傷害）`;
+    } else if (card.special === 'tdes_ede_slam') {
+      const raw = Math.floor(C.block * 0.75);
+      const simTarget = target ? {
+        ...target,
+        vuln: (target.vuln || 0) + (target.artifact > 0 ? 0 : card.vuln),
+        weak: (target.weak || 0) + (target.artifact > (card.vuln > 0 ? 1 : 0) ? 0 : card.weak)
+      } : null;
+      const fin = calcDmg(raw, simTarget);
+      text += `（目前 ${formatNumSpan(fin, raw)} 傷害）`;
     } else if (card.special === 'tdes_soul_pyre' || card.special === 'tdes_corrupt_strike') {
       const fin = calcDmg(card.damage, target);
       text = text.replace(/(\d+)(\s*點?傷害)/, `${formatNumSpan(fin, card.damage)}$2`);
@@ -14909,6 +14920,21 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
     popUnitText(document.getElementById('hero-unit'), message, '#e879f9');
   }
 
+  const debuffsBeforeAttack = card.special === 'tdes_ede_slam';
+  const applyCardDebuffs = () => {
+    const debuffTargets = card.aoe ? C.enemies.filter(isEnemyTargetable) : (target ? [target] : []);
+    if (card.vuln > 0) {
+      debuffTargets.forEach(t => { if (isEnemyTargetable(t)) applyEnemyDebuff(t, 'vuln', card.vuln); });
+    }
+    if (card.weak > 0) {
+      debuffTargets.forEach(t => { if (isEnemyTargetable(t)) applyEnemyDebuff(t, 'weak', card.weak); });
+    }
+    if (card.poison > 0) {
+      debuffTargets.forEach(t => { if (isEnemyTargetable(t)) applyEnemyDebuff(t, 'poison', card.poison); });
+    }
+  };
+  if (debuffsBeforeAttack) applyCardDebuffs();
+
   let ritualKilled = false;
   if (card.type === 'attack') {
     const heroEl = document.getElementById('hero-unit');
@@ -14990,16 +15016,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
 
   if (card.energyGain > 0) C.energy += card.energyGain;
 
-  const debuffTargets = card.aoe ? C.enemies.filter(isEnemyTargetable) : (target ? [target] : []);
-  if (card.vuln > 0) {
-    debuffTargets.forEach(t => { if (isEnemyTargetable(t)) applyEnemyDebuff(t, 'vuln', card.vuln); });
-  }
-  if (card.weak > 0) {
-    debuffTargets.forEach(t => { if (isEnemyTargetable(t)) applyEnemyDebuff(t, 'weak', card.weak); });
-  }
-  if (card.poison > 0) {
-    debuffTargets.forEach(t => { if (isEnemyTargetable(t)) applyEnemyDebuff(t, 'poison', card.poison); });
-  }
+  if (!debuffsBeforeAttack) applyCardDebuffs();
 
   let aesTriggered = [];
   let pendingInject = null;
