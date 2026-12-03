@@ -2083,23 +2083,30 @@ body.fast-mode .lee-cutin-portrait { animation-duration: 0.78s; }
   22% { transform: translate3d(-12px, 0, 0); }
   58% { transform: translate3d(9px, 0, 0); }
 }
-.aura-pulse-blue { animation: auraBlue 0.42s ease; }
-@keyframes auraBlue {
-  0%   { transform: scale3d(1, 1, 1); box-shadow: 0 0 0 0 rgba(98,176,198,0); }
-  45%  { transform: scale3d(1.03, 1.03, 1); box-shadow: 0 0 24px 4px rgba(98,176,198,0.55); }
-  100% { transform: scale3d(1, 1, 1); box-shadow: 0 0 0 0 rgba(98,176,198,0); }
+.hero-unit::after, .enemy-unit::after {
+  content: ''; position: absolute; inset: -4px; border-radius: inherit; pointer-events: none;
+  opacity: 0; will-change: transform, opacity;
 }
-.aura-pulse-gold { animation: auraGold 0.42s ease; }
-@keyframes auraGold {
-  0%   { transform: scale3d(1, 1, 1); box-shadow: 0 0 0 0 rgba(216,181,102,0); }
-  45%  { transform: scale3d(1.03, 1.03, 1); box-shadow: 0 0 24px 4px rgba(216,181,102,0.58); }
-  100% { transform: scale3d(1, 1, 1); box-shadow: 0 0 0 0 rgba(216,181,102,0); }
+.aura-pulse-blue::after {
+  box-shadow: 0 0 24px 4px rgba(98,176,198,0.62);
+  animation: auraGlowFade 0.42s ease;
 }
-.aura-pulse-purple { animation: auraPurple 0.42s ease; }
-@keyframes auraPurple {
-  0%   { transform: scale3d(1, 1, 1); box-shadow: 0 0 0 0 rgba(176,124,209,0); }
-  45%  { transform: scale3d(1.03, 1.03, 1); box-shadow: 0 0 24px 4px rgba(176,124,209,0.55); }
-  100% { transform: scale3d(1, 1, 1); box-shadow: 0 0 0 0 rgba(176,124,209,0); }
+.aura-pulse-gold::after {
+  box-shadow: 0 0 24px 4px rgba(216,181,102,0.65);
+  animation: auraGlowFade 0.42s ease;
+}
+.aura-pulse-purple::after {
+  box-shadow: 0 0 24px 4px rgba(176,124,209,0.62);
+  animation: auraGlowFade 0.42s ease;
+}
+.aura-pulse-blue, .aura-pulse-gold, .aura-pulse-purple { animation: auraScalePulse 0.42s ease; }
+@keyframes auraScalePulse {
+  0%, 100% { transform: scale3d(1, 1, 1); }
+  45%      { transform: scale3d(1.03, 1.03, 1); }
+}
+@keyframes auraGlowFade {
+  0%, 100% { opacity: 0; transform: scale3d(0.96, 0.96, 1); }
+  45%      { opacity: 1; transform: scale3d(1.02, 1.02, 1); }
 }
 
 /* 斬擊特效 */
@@ -2937,65 +2944,46 @@ body.fast-mode #turn-banner.play {
 .exhaust-card-shell {
   position: relative; border-radius: 9px; overflow: hidden;
   transform-origin: center center;
-  animation: exhaustCharDissolve 0.8s cubic-bezier(0.22, 0.85, 0.36, 1) forwards;
+  will-change: transform, opacity;
+  contain: layout style paint;
+  animation: exhaustCharDissolve 0.78s cubic-bezier(0.22, 0.85, 0.36, 1) forwards;
 }
-.exhaust-card-shell .sts-card { margin: 0 !important; transform: none !important; box-shadow: 0 0 24px rgba(217, 114, 42, 0.8); }
-.exhaust-ember-wrap.is-ethereal .exhaust-card-shell .sts-card { box-shadow: 0 0 26px rgba(176, 124, 209, 0.85); }
+.exhaust-card-shell .sts-card { margin: 0 !important; transform: none !important; box-shadow: 0 0 20px rgba(217, 114, 42, 0.75); }
+.exhaust-ember-wrap.is-ethereal .exhaust-card-shell .sts-card { box-shadow: 0 0 22px rgba(176, 124, 209, 0.8); }
 .exhaust-burn-overlay {
-  position: absolute; inset: 0; pointer-events: none; z-index: 5;
+  position: absolute; left: 0; right: 0; top: 0; height: 240%; pointer-events: none; z-index: 5;
   background: linear-gradient(0deg,
     rgba(28, 25, 23, 0.96) 0%,
-    rgba(168, 34, 28, 0.92) 26%,
-    rgba(224, 118, 38, 0.94) 46%,
-    rgba(247, 224, 146, 0.94) 54%,
+    rgba(168, 34, 28, 0.88) 26%,
+    rgba(224, 118, 38, 0.86) 46%,
+    rgba(247, 224, 146, 0.84) 54%,
     transparent 66%);
-  background-size: 100% 240%;
-  background-position: 0% 0%;
-  mix-blend-mode: screen;
-  animation: exhaustFlameSweep 0.76s ease-in forwards;
+  will-change: transform, opacity;
+  animation: exhaustFlameSweep 0.74s ease-in forwards;
 }
 .exhaust-ember-wrap.is-ethereal .exhaust-burn-overlay {
   background: linear-gradient(0deg,
     rgba(30, 16, 46, 0.96) 0%,
-    rgba(130, 54, 184, 0.92) 26%,
-    rgba(204, 126, 224, 0.94) 46%,
-    rgba(247, 224, 146, 0.94) 54%,
+    rgba(130, 54, 184, 0.88) 26%,
+    rgba(204, 126, 224, 0.86) 46%,
+    rgba(247, 224, 146, 0.84) 54%,
     transparent 66%);
-  background-size: 100% 240%;
 }
 @keyframes exhaustCharDissolve {
-  0%   { opacity: 1; transform: scale3d(1,1,1) translate3d(0,0,0) rotate(0deg); clip-path: inset(0 0 0 0); }
-  18%  { opacity: 1; transform: scale3d(1.06,1.06,1) translate3d(0,-6px,0) rotate(-1.8deg); clip-path: inset(0 0 4% 0); }
-  45%  { opacity: 0.96; transform: scale3d(1.01,1.01,1) translate3d(0,-16px,0) rotate(1.6deg); clip-path: inset(0 0 38% 0); }
-  74%  { opacity: 0.65; transform: scale3d(0.92,0.92,1) translate3d(0,-30px,0) rotate(-2.4deg); clip-path: inset(0 0 78% 0); }
-  100% { opacity: 0; transform: scale3d(0.82,0.82,1) translate3d(0,-46px,0) rotate(3deg); clip-path: inset(0 0 100% 0); }
+  0%   { opacity: 1; transform: scale3d(1,1,1) translate3d(0,0,0) rotate(0deg); }
+  20%  { opacity: 1; transform: scale3d(1.05,1.05,1) translate3d(0,-6px,0) rotate(-1.6deg); }
+  55%  { opacity: 0.78; transform: scale3d(0.96,0.92,1) translate3d(0,-20px,0) rotate(1.4deg); }
+  100% { opacity: 0; transform: scale3d(0.76,0.68,1) translate3d(0,-48px,0) rotate(2.8deg); }
 }
 @keyframes exhaustFlameSweep {
-  0%   { background-position: 0% 0%; opacity: 0; }
-  16%  { opacity: 1; }
-  75%  { background-position: 0% 100%; opacity: 0.95; }
-  100% { background-position: 0% 120%; opacity: 0; }
+  0%   { transform: translate3d(0, 0%, 0); opacity: 0; }
+  16%  { opacity: 0.92; }
+  75%  { transform: translate3d(0, -48%, 0); opacity: 0.95; }
+  100% { transform: translate3d(0, -60%, 0); opacity: 0; }
 }
-.ember-spark {
-  position: fixed; pointer-events: none; z-index: 92; border-radius: 50%;
-  animation: emberDrift var(--dur, 0.85s) cubic-bezier(0.16, 0.82, 0.32, 1) forwards;
-}
-.ash-flake {
-  position: fixed; pointer-events: none; z-index: 91; border-radius: 2px;
-  background: linear-gradient(135deg, #292524, #57534e);
-  border: 1px solid rgba(217, 134, 64, 0.72);
-  animation: ashDrift var(--dur, 0.92s) ease-out forwards;
-}
-@keyframes emberDrift {
-  0%   { opacity: 0; transform: translate3d(0, 0, 0) scale3d(0.5,0.5,1); }
-  15%  { opacity: 1; transform: translate3d(calc(var(--dx) * 0.16), calc(var(--dy) * 0.16), 0) scale3d(1.2,1.2,1); }
-  75%  { opacity: 0.88; transform: translate3d(calc(var(--dx) * 0.82), calc(var(--dy) * 0.82), 0) scale3d(0.75,0.75,1); }
-  100% { opacity: 0; transform: translate3d(var(--dx), var(--dy), 0) scale3d(0.15,0.15,1); }
-}
-@keyframes ashDrift {
-  0%   { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg) scale3d(0.6,0.6,1); }
-  18%  { opacity: 0.92; }
-  100% { opacity: 0; transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--rot, 140deg)) scale3d(0.2,0.2,1); }
+#exhaust-fx-canvas {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 92; contain: strict; transform: translateZ(0);
 }
 /* 卡牌底部詞條（消耗／虛無：暗古金色） */
 .card-kw-line {
@@ -3792,15 +3780,20 @@ html.android-low-power :is(.map-node.reachable, #chest-stage-btn) {
 .stone-btn.stone-sealed { filter: saturate(.45); opacity: .72; cursor: not-allowed; }
 .home-menu-btn:disabled { opacity: .65; cursor: not-allowed; }
 .enemy-unit.lee-awakened > .lee-combat-art {
-  filter: drop-shadow(0 0 8px #ff524da0) drop-shadow(0 0 18px #a71963bf);
+  filter: drop-shadow(0 0 10px #ff524db8);
+}
+.enemy-unit.lee-awakened > .lee-combat-art::before {
+  content: ''; position: absolute; inset: -14%; border-radius: 50%; pointer-events: none; z-index: -1;
+  background: radial-gradient(ellipse at 50% 54%, rgba(255, 82, 77, 0.42) 0%, rgba(167, 25, 99, 0.28) 46%, transparent 74%);
+  will-change: transform, opacity;
   animation: leeAuraBreath 2.6s ease-in-out infinite;
 }
-html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art {
-  filter: drop-shadow(0 0 10px #ff524db8);
-  animation: none;
+html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art::before {
+  animation: none; opacity: 0.72;
 }
 @keyframes leeAuraBreath {
-  50% { filter: drop-shadow(0 0 12px #ff8259dd) drop-shadow(0 0 26px #c6246988); }
+  0%, 100% { opacity: 0.62; transform: scale3d(0.95, 0.95, 1); }
+  50%      { opacity: 1;    transform: scale3d(1.08, 1.08, 1); }
 }
 
 .lee-cinematic {
@@ -3820,14 +3813,19 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art {
 }
 .lee-transform-old {
   height: min(61vh, 450px);
+  filter: drop-shadow(0 0 18px #bd225b);
+  will-change: transform, opacity;
   animation: leeOldForm var(--lee-duration) both;
 }
 .lee-transform-new {
   height: min(81vh, 710px);
+  filter: drop-shadow(0 0 20px #ff667d);
+  will-change: transform, opacity;
   animation: leeNewForm var(--lee-duration) both;
 }
 .lee-transform-sigil, .lee-transform-wave, .lee-transform-surge, .lee-transform-embers {
   position: absolute; top: 48%; left: 50%; translate: -50% -50%; aspect-ratio: 1;
+  will-change: transform, opacity;
 }
 .lee-transform-sigil {
   width: min(62vw, 70vh); border: 1px solid #f273a5a8; border-radius: 50%;
@@ -3868,15 +3866,15 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art {
 
 @keyframes leeCinemaEnvelope { 0%, 100% { opacity: 0; } 8%, 91% { opacity: 1; } }
 @keyframes leeOldForm {
-  0% { opacity: 0; transform: scale(.9); }
-  14% { opacity: 1; transform: scale(1); }
-  45% { opacity: 1; transform: scale(1.07); filter: drop-shadow(0 0 24px #bd225b); }
-  52%, 100% { opacity: 0; transform: scale(1.11); }
+  0% { opacity: 0; transform: scale3d(.9,.9,1); }
+  14% { opacity: 1; transform: scale3d(1,1,1); }
+  45% { opacity: 1; transform: scale3d(1.07,1.07,1); }
+  52%, 100% { opacity: 0; transform: scale3d(1.11,1.11,1); }
 }
 @keyframes leeNewForm {
-  0%, 43% { opacity: 0; transform: scale(.93); }
-  53% { opacity: 1; transform: scale(1.04); filter: drop-shadow(0 0 25px #ff667d) saturate(1.25); }
-  100% { opacity: 1; transform: scale(1.09); filter: drop-shadow(0 0 13px #ed3562); }
+  0%, 43% { opacity: 0; transform: scale3d(.93,.93,1); }
+  53% { opacity: 1; transform: scale3d(1.04,1.04,1); }
+  100% { opacity: 1; transform: scale3d(1.09,1.09,1); }
 }
 @keyframes leeSigilRise {
   0% { opacity: 0; transform: scale(.65) rotate(-25deg); }
@@ -4142,26 +4140,30 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art {
   position: absolute; top: 50%; left: 50%; border-radius: 50%; pointer-events: none;
 }
 .wang-primordial-ring-outer {
-  width: 218px; height: 218px; transform: translate(-50%, -50%);
+  width: 218px; height: 218px; transform: translate3d(-50%, -50%, 0);
   border: 1.5px solid rgba(255, 62, 118, 0.62);
-  box-shadow: 0 0 32px rgba(255, 34, 98, 0.5), inset 0 0 32px rgba(0, 240, 255, 0.25);
+  box-shadow: 0 0 28px rgba(255, 34, 98, 0.48), inset 0 0 28px rgba(0, 240, 255, 0.24);
   background: repeating-conic-gradient(from 0deg, rgba(255, 86, 130, 0.25) 0deg 2deg, transparent 2deg 18deg);
   mask-image: radial-gradient(circle, transparent 58%, #000 66%, #000 78%, transparent 82%);
+  will-change: transform;
   animation: wangRingSpin 16s linear infinite;
 }
 .wang-primordial-ring-inner {
-  width: 174px; height: 174px; transform: translate(-50%, -50%);
+  width: 174px; height: 174px; transform: translate3d(-50%, -50%, 0);
   border: 1px dashed rgba(56, 232, 255, 0.58);
-  box-shadow: 0 0 22px rgba(56, 232, 255, 0.34);
+  box-shadow: 0 0 20px rgba(56, 232, 255, 0.34);
+  will-change: transform;
   animation: wangRingSpinRev 11s linear infinite;
 }
 .wang-primordial-glow {
-  position: absolute; inset: -12px; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(ellipse at 50% 48%, rgba(255, 45, 98, 0.42) 0%, rgba(128, 22, 178, 0.26) 44%, transparent 74%);
-  filter: blur(8px); animation: wangGlowPulse 2.4s ease-in-out infinite;
+  position: absolute; inset: -16px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 48%, rgba(255, 45, 98, 0.44) 0%, rgba(128, 22, 178, 0.26) 44%, transparent 74%);
+  will-change: transform, opacity;
+  animation: wangGlowPulse 2.4s ease-in-out infinite;
 }
 .wang-primordial-portrait {
   position: relative; width: 158px; height: 214px; z-index: 3;
+  will-change: transform;
   animation: wangFloat 3.4s ease-in-out infinite;
 }
 .wang-primordial-portrait img {
@@ -4169,47 +4171,44 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art {
 }
 .wang-primordial-main {
   z-index: 3;
-  filter: drop-shadow(0 0 10px rgba(255, 48, 104, 0.88)) drop-shadow(0 0 24px rgba(145, 32, 220, 0.74)) drop-shadow(0 0 6px rgba(0, 240, 255, 0.58));
-  animation: wangMainBreath 2.4s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(255, 48, 104, 0.85)) drop-shadow(0 0 20px rgba(145, 32, 220, 0.65));
 }
 .wang-primordial-glitch-r {
-  z-index: 2; opacity: 0.62; mix-blend-mode: screen;
-  filter: drop-shadow(-4px 0 0 #ff1e56) contrast(1.5) saturate(2.3) hue-rotate(-14deg);
+  z-index: 2; opacity: 0;
+  filter: saturate(2.1) hue-rotate(-14deg);
+  will-change: transform, opacity;
   animation: wangGlitchSliceR 2.6s steps(1) infinite;
 }
 .wang-primordial-glitch-c {
-  z-index: 2; opacity: 0.58; mix-blend-mode: screen;
-  filter: drop-shadow(4px 0 0 #00f0ff) contrast(1.4) saturate(2.1) hue-rotate(155deg);
+  z-index: 2; opacity: 0;
+  filter: saturate(2.0) hue-rotate(155deg);
+  will-change: transform, opacity;
   animation: wangGlitchSliceC 3.1s steps(1) infinite;
 }
 .wang-primordial-canvas {
   position: absolute; inset: -24px -38px; width: calc(100% + 76px); height: calc(100% + 48px);
-  z-index: 4; pointer-events: none;
+  z-index: 4; pointer-events: none; transform: translateZ(0);
 }
-@keyframes wangRingSpin { to { transform: translate(-50%, -50%) rotate(360deg); } }
-@keyframes wangRingSpinRev { to { transform: translate(-50%, -50%) rotate(-360deg); } }
-@keyframes wangGlowPulse { 0%, 100% { transform: scale(0.96); opacity: 0.78; } 50% { transform: scale(1.08); opacity: 1; } }
-@keyframes wangFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-@keyframes wangMainBreath {
-  0%, 100% { filter: drop-shadow(0 0 10px rgba(255, 48, 104, 0.88)) drop-shadow(0 0 24px rgba(145, 32, 220, 0.74)) drop-shadow(0 0 6px rgba(0, 240, 255, 0.58)); }
-  50% { filter: drop-shadow(0 0 16px rgba(255, 70, 128, 1)) drop-shadow(0 0 34px rgba(190, 32, 255, 0.9)) drop-shadow(0 0 10px rgba(0, 240, 255, 0.82)); }
-}
+@keyframes wangRingSpin { to { transform: translate3d(-50%, -50%, 0) rotate(360deg); } }
+@keyframes wangRingSpinRev { to { transform: translate3d(-50%, -50%, 0) rotate(-360deg); } }
+@keyframes wangGlowPulse { 0%, 100% { transform: scale3d(0.96, 0.96, 1); opacity: 0.72; } 50% { transform: scale3d(1.08, 1.08, 1); opacity: 1; } }
+@keyframes wangFloat { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -6px, 0); } }
 @keyframes wangGlitchSliceR {
-  0%, 72%, 100% { clip-path: inset(100% 0 0 0); transform: translate(0, 0); }
-  74% { clip-path: inset(12% 0 62% 0); transform: translate(-7px, -1px); }
-  77% { clip-path: inset(56% 0 18% 0); transform: translate(6px, 1px); }
-  80% { clip-path: inset(28% 0 46% 0); transform: translate(-5px, 0); }
-  83% { clip-path: inset(100% 0 0 0); transform: translate(0, 0); }
-  91% { clip-path: inset(8% 0 74% 0); transform: translate(-8px, 0); }
-  94% { clip-path: inset(68% 0 10% 0); transform: translate(7px, -1px); }
+  0%, 72%, 100% { opacity: 0; transform: translate3d(0, 0, 0); }
+  74% { opacity: 0.56; clip-path: inset(12% 0 62% 0); transform: translate3d(-7px, -1px, 0); }
+  77% { opacity: 0.56; clip-path: inset(56% 0 18% 0); transform: translate3d(6px, 1px, 0); }
+  80% { opacity: 0.52; clip-path: inset(28% 0 46% 0); transform: translate3d(-5px, 0, 0); }
+  83% { opacity: 0; transform: translate3d(0, 0, 0); }
+  91% { opacity: 0.56; clip-path: inset(8% 0 74% 0); transform: translate3d(-8px, 0, 0); }
+  94% { opacity: 0.52; clip-path: inset(68% 0 10% 0); transform: translate3d(7px, -1px, 0); }
 }
 @keyframes wangGlitchSliceC {
-  0%, 66%, 100% { clip-path: inset(100% 0 0 0); transform: translate(0, 0); }
-  68% { clip-path: inset(38% 0 36% 0); transform: translate(7px, 1px); }
-  71% { clip-path: inset(16% 0 66% 0); transform: translate(-6px, -1px); }
-  74% { clip-path: inset(100% 0 0 0); transform: translate(0, 0); }
-  86% { clip-path: inset(48% 0 24% 0); transform: translate(8px, 0); }
-  89% { clip-path: inset(22% 0 58% 0); transform: translate(-5px, 1px); }
+  0%, 66%, 100% { opacity: 0; transform: translate3d(0, 0, 0); }
+  68% { opacity: 0.54; clip-path: inset(38% 0 36% 0); transform: translate3d(7px, 1px, 0); }
+  71% { opacity: 0.54; clip-path: inset(16% 0 66% 0); transform: translate3d(-6px, -1px, 0); }
+  74% { opacity: 0; transform: translate3d(0, 0, 0); }
+  86% { opacity: 0.54; clip-path: inset(48% 0 24% 0); transform: translate3d(8px, 0, 0); }
+  89% { opacity: 0.50; clip-path: inset(22% 0 58% 0); transform: translate3d(-5px, 1px, 0); }
 }
 @keyframes wangTextJitter {
   0%, 88%, 100% { transform: translate(0, 0); }
@@ -4245,14 +4244,16 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art {
 }
 .wang-intro-overlay.phase-reveal { background: transparent; }
 .wang-rift-crack {
-  position: absolute; top: -4%; bottom: -4%; left: 50%; width: 4px;
-  transform: translateX(-50%);
+  position: absolute; top: -4%; bottom: -4%; left: 50%; width: min(56vw, 440px);
+  transform: translate3d(-50%, 0, 0) scaleX(0.012);
+  transform-origin: center center;
   background: linear-gradient(180deg, transparent, #67e8f9 14%, #ffffff 50%, #ff2a6d 86%, transparent);
-  box-shadow: 0 0 26px #fff, 0 0 65px #ff2a6d, 0 0 110px #00f0ff;
+  box-shadow: 0 0 26px #fff, 0 0 60px #ff2a6d, 0 0 96px #00f0ff;
   clip-path: polygon(45% 0%, 62% 10%, 32% 22%, 70% 35%, 24% 49%, 76% 64%, 34% 79%, 58% 92%, 44% 100%, 38% 92%, 22% 79%, 62% 64%, 14% 49%, 58% 35%, 20% 22%, 48% 10%, 38% 0%);
-  transition: width 2.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+  will-change: transform, opacity;
+  transition: transform 2.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
 }
-.wang-intro-overlay.rift-open .wang-rift-crack { width: min(56vw, 440px); }
+.wang-intro-overlay.rift-open .wang-rift-crack { transform: translate3d(-50%, 0, 0) scaleX(1); }
 .wang-rift-void {
   position: absolute; inset: 0; pointer-events: none; opacity: 0;
   background: radial-gradient(circle at 50% 50%, rgba(255, 42, 109, 0.25), rgba(0, 240, 255, 0.12) 38%, transparent 70%);
@@ -4380,39 +4381,40 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art {
 /* 終幕／原初之王 異次元動態雜訊與錯誤視窗層（位於背景與戰鬥角色之間，不遮擋互動） */
 #void-fx-layer {
   position: absolute; inset: 0; pointer-events: none; z-index: 3;
-  overflow: hidden; display: none;
+  overflow: hidden; display: none; contain: strict; transform: translateZ(0);
 }
 .dungeon-scene.theme-void #void-fx-layer { display: block; }
 #void-noise-canvas {
   position: absolute; inset: 0; width: 100%; height: 100%;
-  opacity: 0.72; mix-blend-mode: screen; pointer-events: none;
+  opacity: 0.78; pointer-events: none; transform: translateZ(0);
 }
 .void-scanline-layer {
-  position: absolute; inset: 0; pointer-events: none;
+  position: absolute; inset: -36px 0 0 0; pointer-events: none;
   background:
     repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px),
     linear-gradient(90deg, rgba(255, 42, 109, 0.06), transparent 18%, transparent 82%, rgba(0, 240, 255, 0.06));
+  will-change: transform;
   animation: voidScanShift 6s linear infinite;
 }
 @keyframes voidScanShift {
-  0%   { background-position: 0 0, 0 0; }
-  100% { background-position: 0 36px, 0 0; }
+  0%   { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(0, 36px, 0); }
 }
 #void-glitch-windows {
-  position: absolute; inset: 46px 12px 175px 12px; pointer-events: none; overflow: hidden;
+  position: absolute; inset: 46px 12px 175px 12px; pointer-events: none; overflow: hidden; contain: layout style;
 }
 .void-glitch-win {
   position: absolute;
   width: clamp(168px, 23vw, 272px);
-  background: rgba(11, 6, 22, 0.78);
+  background: rgba(11, 6, 22, 0.88);
   border: 1.5px solid rgba(255, 42, 109, 0.78);
   box-shadow: 0 0 18px rgba(255, 42, 109, 0.34), -3px 0 0 rgba(0, 240, 255, 0.45), 3px 0 0 rgba(255, 42, 109, 0.45);
   border-radius: 4px;
   font-family: Consolas, "Courier New", monospace;
   color: #f8fafc;
   opacity: 0;
+  will-change: transform, opacity;
   animation: voidErrPopup 3.2s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
-  backdrop-filter: blur(2px);
 }
 .void-glitch-win.tone-cyan {
   border-color: rgba(0, 240, 255, 0.76);
@@ -11754,15 +11756,29 @@ async function playAct3LeeFarewell() {
     };
 
     await new Promise(resolve => {
+      let cachedSr = null, cachedLr = null;
+      const updateBounds = () => {
+        const m = syncCanvasMetrics();
+        cachedSr = m.sr;
+        const rawLr = leeImg.getBoundingClientRect();
+        cachedLr = (rawLr.width > 4 && rawLr.height > 4) ? rawLr : leeEl.getBoundingClientRect();
+      };
+      updateBounds();
+      const onWinResize = () => updateBounds();
+      window.addEventListener('resize', onWinResize);
+      let lastT = performance.now();
+      const glyphs = buildWangAuraGlyphs();
+
       function tick(now) {
-        if (token !== actionToken) { resolve(); return; }
+        if (token !== actionToken) { window.removeEventListener('resize', onWinResize); resolve(); return; }
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastT) * 0.001));
+        lastT = now;
+        const fScale = dt * 60;
         const elapsed = now - tStart;
         const p = Math.min(1, elapsed / durMs);
-        const { sr, cssW, cssH } = syncCanvasMetrics();
-        lctx.clearRect(0, 0, cssW, cssH);
+        lctx.clearRect(0, 0, lastCssW, lastCssH);
 
-        const rawLr = leeImg.getBoundingClientRect();
-        const lr = (rawLr.width > 4 && rawLr.height > 4) ? rawLr : leeEl.getBoundingClientRect();
+        const sr = cachedSr, lr = cachedLr;
         const cx = lr.left - sr.left + lr.width / 2;
         const topY = lr.top - sr.top;
         const botY = topY + lr.height;
@@ -11772,42 +11788,42 @@ async function playAct3LeeFarewell() {
         leeScan.style.setProperty('--lee-scan-y', Math.min(102, p * 105).toFixed(1) + '%');
         leeScan.style.opacity = p < 0.96 ? '1' : '0';
         leeHalo.style.opacity = String(Math.max(0, 1 - p * 1.15));
-        leeHalo.style.transform = `scale(${(1 + p * 0.36).toFixed(2)})`;
+        leeHalo.style.transform = `scale3d(${(1 + p * 0.36).toFixed(2)},${(1 + p * 0.36).toFixed(2)},1)`;
 
-        if (p < 0.95 && lr.width > 0 && lr.height > 0) {
+        if (p < 0.95 && lr.width > 0 && lr.height > 0 && particles.length < 180) {
           const curY = botY - p * (botY - topY);
           const halfW = lr.width * (p < 0.65 ? 0.44 : 0.26);
           const scale = Math.max(0.65, Math.min(1.15, lr.height / 240));
-          for (let k = 0; k < 6; k++) {
+          const spawnN = Math.max(2, Math.round(5 * fScale));
+          for (let k = 0; k < spawnN; k++) {
+            const ci = Math.random() < 0.55 ? 2 : (Math.random() < 0.8 ? 1 : 0);
             particles.push({
               x: cx + (Math.random() - 0.5) * halfW * 2,
               y: curY + (Math.random() - 0.5) * 14 * scale,
-              vx: (Math.random() - 0.5) * 1.2 * scale,
-              vy: -(0.8 + Math.random() * 2.1) * scale,
+              vx: (Math.random() - 0.5) * 72 * scale,
+              vy: -(48 + Math.random() * 126) * scale,
               life: 1,
-              decay: 0.011 + Math.random() * 0.014,
+              decay: 0.66 + Math.random() * 0.84,
               sz: (2 + Math.random() * 4.5) * scale,
-              glyph: Math.random() < 0.36 ? HEX[Math.floor(Math.random() * 16)] : null,
-              col: Math.random() < 0.55 ? '#fde047' : (Math.random() < 0.8 ? '#f472b6' : '#67e8f9')
+              gSpr: Math.random() < 0.36 ? glyphs[ci][(Math.random() * glyphs[ci].length) | 0] : null,
+              col: ci === 2 ? '#fde047' : (ci === 1 ? '#f472b6' : '#67e8f9')
             });
           }
         }
-        const glyphPx = Math.max(9, Math.round(Math.min(12, Math.max(9, lr.height * 0.045))));
-        lctx.font = `bold ${glyphPx}px monospace`;
         for (let i = particles.length - 1; i >= 0; i--) {
           const pt = particles[i];
-          pt.x += pt.vx; pt.y += pt.vy; pt.life -= pt.decay;
-          if (pt.life <= 0) { particles.splice(i, 1); continue; }
+          pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.life -= pt.decay * dt;
+          if (pt.life <= 0) { particles[i] = particles[particles.length - 1]; particles.pop(); continue; }
           lctx.globalAlpha = pt.life;
-          lctx.fillStyle = pt.col;
-          if (pt.glyph) lctx.fillText(pt.glyph, pt.x, pt.y);
-          else lctx.fillRect(pt.x, pt.y, pt.sz, pt.sz);
+          if (pt.gSpr) lctx.drawImage(pt.gSpr, pt.x, pt.y);
+          else { lctx.fillStyle = pt.col; lctx.fillRect(pt.x, pt.y, pt.sz, pt.sz); }
         }
         lctx.globalAlpha = 1;
 
         if (elapsed < durMs + 750 || particles.length > 0) {
           rafId = requestAnimationFrame(tick);
         } else {
+          window.removeEventListener('resize', onWinResize);
           resolve();
         }
       }
@@ -12902,6 +12918,7 @@ async function startCombatFromSnapshot(roomData) {
   const token = ++actionToken;
   isBusy = true;
   cancelCardDrag();
+  if (typeof ensureExhaustFxCanvas === 'function') { ensureExhaustFxCanvas(); getExhaustFxSprites(); }
 
   const enemies = deepClone(roomData.enemies);
   markEnemiesSeen(enemies.map(e => e.id));
@@ -13197,13 +13214,103 @@ function spawnDiscardFly(startX, startY) {
   }, 310);
 }
 
+let exhaustFxCanvas = null, exhaustFxCtx = null, exhaustFxRaf = 0, exhaustFxSprites = null;
+const exhaustFxParticles = [];
+let exhaustFxLastTs = 0, exhaustPulseTimer = 0;
+
+function getExhaustFxSprites() {
+  if (exhaustFxSprites) return exhaustFxSprites;
+  const mkOrb = (c0, c1) => {
+    const c = document.createElement('canvas'); c.width = 24; c.height = 24;
+    const g = c.getContext('2d');
+    const grd = g.createRadialGradient(12, 12, 1, 12, 12, 11);
+    grd.addColorStop(0, c0); grd.addColorStop(0.45, c1); grd.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = grd; g.fillRect(0, 0, 24, 24);
+    return c;
+  };
+  exhaustFxSprites = {
+    fire: [mkOrb('#fef08a', '#fbbf24'), mkOrb('#fde047', '#fb923c'), mkOrb('#fdba74', '#ef4444')],
+    eth:  [mkOrb('#fef08a', '#f0abfc'), mkOrb('#f5d0fe', '#c084fc'), mkOrb('#e879f9', '#fb923c')]
+  };
+  return exhaustFxSprites;
+}
+
+function ensureExhaustFxCanvas() {
+  if (!exhaustFxCanvas || !exhaustFxCanvas.isConnected) {
+    exhaustFxCanvas = document.createElement('canvas');
+    exhaustFxCanvas.id = 'exhaust-fx-canvas';
+    document.body.appendChild(exhaustFxCanvas);
+    exhaustFxCtx = exhaustFxCanvas.getContext('2d', { alpha: true });
+  }
+  const lowPower = document.documentElement.classList.contains('android-low-power');
+  const vw = Math.max(1, window.innerWidth), vh = Math.max(1, window.innerHeight);
+  const maxW = lowPower ? 540 : 960;
+  const scale = Math.min(1, maxW / vw);
+  const cw = Math.max(1, Math.round(vw * scale)), ch = Math.max(1, Math.round(vh * scale));
+  if (exhaustFxCanvas.width !== cw || exhaustFxCanvas.height !== ch) {
+    exhaustFxCanvas.width = cw; exhaustFxCanvas.height = ch;
+  }
+  return { scale, cw, ch };
+}
+
+function stepExhaustFxLoop(now) {
+  if (exhaustFxParticles.length === 0 || !exhaustFxCanvas || !exhaustFxCanvas.isConnected) {
+    if (exhaustFxCtx && exhaustFxCanvas) exhaustFxCtx.clearRect(0, 0, exhaustFxCanvas.width, exhaustFxCanvas.height);
+    exhaustFxRaf = 0;
+    return;
+  }
+  exhaustFxRaf = requestAnimationFrame(stepExhaustFxLoop);
+  const dt = Math.min(0.05, Math.max(0.001, (now - exhaustFxLastTs) * 0.001));
+  exhaustFxLastTs = now;
+  const { scale, cw, ch } = ensureExhaustFxCanvas();
+  const ctx = exhaustFxCtx;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, cw, ch);
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+
+  for (let i = exhaustFxParticles.length - 1; i >= 0; i--) {
+    const p = exhaustFxParticles[i];
+    if (p.delay > 0) { p.delay -= dt; continue; }
+    p.age += dt;
+    if (p.age >= p.dur) {
+      exhaustFxParticles[i] = exhaustFxParticles[exhaustFxParticles.length - 1];
+      exhaustFxParticles.pop();
+      continue;
+    }
+    const t = p.age / p.dur;
+    const ease = 1 - Math.pow(1 - t, 2.4);
+    const x = p.x0 + p.dx * ease;
+    const y = p.y0 + p.dy * ease;
+    const alpha = t < 0.15 ? (t / 0.15) : (1 - (t - 0.15) / 0.85);
+    if (p.kind === 0) {
+      const sz = p.sz * (1.15 - 0.85 * t);
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(p.spr, x - sz, y - sz, sz * 2, sz * 2);
+    } else {
+      ctx.globalAlpha = alpha * 0.88;
+      ctx.fillStyle = p.isEth ? '#c084fc' : '#a8a29e';
+      const w = p.w * (1 - 0.55 * t), h = p.h * (1 - 0.55 * t);
+      ctx.fillRect(x - w * 0.5, y - h * 0.5, w, h);
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+
 function spawnExhaustEmberVFX(card, startX, startY, delayMs = 0) {
-  const cx = Math.max(90, Math.min(window.innerWidth - 90, startX || (window.innerWidth * 0.5)));
-  const cy = Math.max(120, Math.min(window.innerHeight - 130, startY || (window.innerHeight * 0.58)));
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const cx = Math.max(90, Math.min(vw - 90, startX || (vw * 0.5)));
+  const cy = Math.max(120, Math.min(vh - 130, startY || (vh * 0.58)));
   const isEth = !!(card && card.ethereal);
+  const lowPower = document.documentElement.classList.contains('android-low-power');
 
   const run = () => {
-    // 1. 實體卡牌由下往上焦化焚毀
+    // 先讀取按鈕位置再寫入 DOM，完全避免強制同步佈局重排（Forced Reflow）
+    const exBtn = document.getElementById('btn-exhaust-pile');
+    const exRect = exBtn ? exBtn.getBoundingClientRect() : { left: vw - 50, top: vh - 130, width: 48, height: 48 };
+    const exX = exRect.left + exRect.width * 0.5;
+    const exY = exRect.top + exRect.height * 0.5;
+
+    // 1. 實體卡牌由下往上焦化焚毀（純 GPU transform/opacity，零 layout/paint 凍結）
     const wrap = document.createElement('div');
     wrap.className = 'exhaust-ember-wrap' + (isEth ? ' is-ethereal' : '');
     wrap.style.left = cx + 'px';
@@ -13219,65 +13326,49 @@ function spawnExhaustEmberVFX(card, startX, startY, delayMs = 0) {
     wrap.appendChild(shell);
     document.body.appendChild(wrap);
 
-    // 2. 產生飄散餘燼火星與焦灰碎片（部分餘燼匯聚飛向消耗堆）
-    const exBtn = document.getElementById('btn-exhaust-pile');
-    const exRect = exBtn ? exBtn.getBoundingClientRect() : { left: window.innerWidth - 50, top: window.innerHeight - 130, width: 48, height: 48 };
-    const exX = exRect.left + exRect.width / 2;
-    const exY = exRect.top + exRect.height / 2;
-    const colors = isEth
-      ? ['#fef08a', '#f0abfc', '#c084fc', '#e879f9', '#fb923c']
-      : ['#fef08a', '#fbbf24', '#fb923c', '#f97316', '#ef4444'];
-
-    const sparks = [];
-    for (let i = 0; i < 20; i++) {
-      const sp = document.createElement('div');
-      sp.className = 'ember-spark';
-      const sz = 3 + Math.random() * 5.2;
-      const ox = cx + (Math.random() - 0.5) * 116;
-      const oy = cy + (Math.random() - 0.35) * 140;
-      const col = colors[i % colors.length];
-      sp.style.width = sz + 'px';
-      sp.style.height = sz + 'px';
-      sp.style.left = ox + 'px';
-      sp.style.top = oy + 'px';
-      sp.style.background = col;
-      sp.style.boxShadow = `0 0 ${Math.round(sz * 2.2)}px ${col}`;
-      // 前 5 顆餘燼朝消耗堆飄去，其餘向上飄散化作星火
-      const toPile = (i < 5);
-      const dx = toPile ? (exX - ox + (Math.random() - 0.5) * 24) : ((Math.random() - 0.5) * 150);
-      const dy = toPile ? (exY - oy + (Math.random() - 0.5) * 24) : (-(75 + Math.random() * 145));
-      const dur = toPile ? (0.62 + Math.random() * 0.2) : (0.72 + Math.random() * 0.38);
-      sp.style.setProperty('--dx', dx.toFixed(1) + 'px');
-      sp.style.setProperty('--dy', dy.toFixed(1) + 'px');
-      sp.style.setProperty('--dur', dur.toFixed(2) + 's');
-      sp.style.animationDelay = (Math.random() * 0.24).toFixed(2) + 's';
-      document.body.appendChild(sp);
-      sparks.push(sp);
+    // 2. 餘燼火星與焦灰交由單一離屏貼圖 GPU Canvas 繪製（零額外 DOM 節點與 box-shadow）
+    const sprSet = isEth ? getExhaustFxSprites().eth : getExhaustFxSprites().fire;
+    const sparkN = lowPower ? 12 : 18;
+    const ashN = lowPower ? 4 : 6;
+    if (exhaustFxParticles.length < 180) {
+      for (let i = 0; i < sparkN; i++) {
+        const ox = cx + (Math.random() - 0.5) * 116;
+        const oy = cy + (Math.random() - 0.35) * 140;
+        const toPile = (i < 5);
+        exhaustFxParticles.push({
+          kind: 0,
+          x0: ox, y0: oy,
+          dx: toPile ? (exX - ox + (Math.random() - 0.5) * 24) : ((Math.random() - 0.5) * 150),
+          dy: toPile ? (exY - oy + (Math.random() - 0.5) * 24) : (-(75 + Math.random() * 145)),
+          sz: 5 + Math.random() * 6,
+          dur: toPile ? (0.62 + Math.random() * 0.2) : (0.72 + Math.random() * 0.36),
+          age: 0, delay: Math.random() * 0.22,
+          spr: sprSet[i % sprSet.length], isEth
+        });
+      }
+      for (let i = 0; i < ashN; i++) {
+        exhaustFxParticles.push({
+          kind: 1,
+          x0: cx + (Math.random() - 0.5) * 110,
+          y0: cy + (Math.random() - 0.3) * 130,
+          dx: (Math.random() - 0.5) * 140,
+          dy: -(55 + Math.random() * 115),
+          w: 4 + Math.random() * 5, h: 3 + Math.random() * 4,
+          dur: 0.78 + Math.random() * 0.3,
+          age: 0, delay: 0.08 + Math.random() * 0.22, isEth
+        });
+      }
     }
-    for (let i = 0; i < 7; i++) {
-      const ash = document.createElement('div');
-      ash.className = 'ash-flake';
-      const w = 4 + Math.random() * 6;
-      const h = 3 + Math.random() * 4.5;
-      ash.style.width = w + 'px';
-      ash.style.height = h + 'px';
-      ash.style.left = (cx + (Math.random() - 0.5) * 110) + 'px';
-      ash.style.top = (cy + (Math.random() - 0.3) * 130) + 'px';
-      if (isEth) ash.style.borderColor = 'rgba(216, 180, 254, 0.75)';
-      ash.style.setProperty('--dx', ((Math.random() - 0.5) * 140).toFixed(1) + 'px');
-      ash.style.setProperty('--dy', (-(55 + Math.random() * 115)).toFixed(1) + 'px');
-      ash.style.setProperty('--rot', ((Math.random() > 0.5 ? 1 : -1) * (90 + Math.random() * 180)).toFixed(0) + 'deg');
-      ash.style.setProperty('--dur', (0.78 + Math.random() * 0.32).toFixed(2) + 's');
-      ash.style.animationDelay = (0.1 + Math.random() * 0.25).toFixed(2) + 's';
-      document.body.appendChild(ash);
-      sparks.push(ash);
+    ensureExhaustFxCanvas();
+    if (!exhaustFxRaf) {
+      exhaustFxLastTs = performance.now();
+      exhaustFxRaf = requestAnimationFrame(stepExhaustFxLoop);
     }
 
-    setTimeout(() => pulseExhaustBtn(), 560);
-    setTimeout(() => {
-      wrap.remove();
-      sparks.forEach(s => s.remove());
-    }, 1220);
+    if (!exhaustPulseTimer) {
+      exhaustPulseTimer = setTimeout(() => { exhaustPulseTimer = 0; pulseExhaustBtn(); }, 540);
+    }
+    setTimeout(() => { wrap.remove(); }, 860);
   };
 
   if (delayMs > 0) setTimeout(run, delayMs);
@@ -13287,7 +13378,8 @@ function spawnExhaustEmberVFX(card, startX, startY, delayMs = 0) {
 function pulseExhaustBtn() {
   const exBtn = document.getElementById('btn-exhaust-pile');
   if (!exBtn) return;
-  exBtn.classList.remove('pulse'); void exBtn.offsetWidth; exBtn.classList.add('pulse');
+  exBtn.classList.remove('pulse');
+  requestAnimationFrame(() => { if (exBtn.isConnected) exBtn.classList.add('pulse'); });
 }
 
 // 統一消耗入口：所有手動消耗、狀態清除、回合末虛無消耗皆經由此處觸發烈焰餘燼動畫與 3DES 連動！
@@ -13416,11 +13508,13 @@ async function playLeeSkillCutin(title, sub, token = actionToken) {
   return token === actionToken;
 }
 
+const WANG_STATIC_GRAYS = ['#9696a0', '#b4b4be', '#d2d2dc', '#ebebfa'];
 function drawWangStaticFrame(canvas, ctx, intensity, darkVeil = true) {
+  const lowPower = document.documentElement.classList.contains('android-low-power');
   const w = Math.max(1, window.innerWidth);
   const h = Math.max(1, window.innerHeight);
-  const dw = Math.min(w, 640);
-  const dh = Math.min(h, 360);
+  const dw = Math.min(w, lowPower ? 420 : 560);
+  const dh = Math.min(h, lowPower ? 240 : 315);
   if (canvas.width !== dw || canvas.height !== dh) {
     canvas.width = dw;
     canvas.height = dh;
@@ -13428,10 +13522,14 @@ function drawWangStaticFrame(canvas, ctx, intensity, darkVeil = true) {
   canvas.style.opacity = String(Math.max(0, Math.min(1, intensity)));
   ctx.clearRect(0, 0, dw, dh);
   if (darkVeil && intensity > 0.52) {
-    ctx.fillStyle = `rgba(9, 5, 16, ${Math.min(0.98, (intensity - 0.52) * 2.15)})`;
+    ctx.fillStyle = '#090510';
+    ctx.globalAlpha = Math.min(0.98, (intensity - 0.52) * 2.15);
     ctx.fillRect(0, 0, dw, dh);
   }
-  const blocks = Math.floor(90 + intensity * 660);
+  const blocks = Math.floor(lowPower ? (65 + intensity * 210) : (85 + intensity * 360));
+  const grayAlpha = 0.18 + intensity * 0.76;
+  const pinkAlpha = 0.25 + intensity * 0.65;
+  const cyanAlpha = 0.22 + intensity * 0.62;
   for (let i = 0; i < blocks; i++) {
     const bw = 4 + Math.random() * (24 + intensity * 72);
     const bh = 2 + Math.random() * (5 + intensity * 14);
@@ -13439,22 +13537,26 @@ function drawWangStaticFrame(canvas, ctx, intensity, darkVeil = true) {
     const by = Math.random() * dh;
     const r = Math.random();
     if (r < 0.64) {
-      const g = Math.floor(140 + Math.random() * 115);
-      ctx.fillStyle = `rgba(${g},${g},${Math.min(255, g + 10)},${0.18 + intensity * 0.78})`;
+      ctx.fillStyle = WANG_STATIC_GRAYS[(Math.random() * 4) | 0];
+      ctx.globalAlpha = grayAlpha;
     } else if (r < 0.83) {
-      ctx.fillStyle = `rgba(255,30,86,${0.25 + intensity * 0.65})`;
+      ctx.fillStyle = '#ff1e56';
+      ctx.globalAlpha = pinkAlpha;
     } else {
-      ctx.fillStyle = `rgba(0,240,255,${0.22 + intensity * 0.62})`;
+      ctx.fillStyle = '#00f0ff';
+      ctx.globalAlpha = cyanAlpha;
     }
     ctx.fillRect(bx, by, bw, bh);
   }
   if (intensity > 0.35) {
-    const tears = Math.floor(intensity * 10);
+    const tears = Math.floor(intensity * (lowPower ? 6 : 9));
     for (let t = 0; t < tears; t++) {
-      ctx.fillStyle = t % 2 === 0 ? `rgba(255,42,109,${intensity * 0.45})` : `rgba(0,240,255,${intensity * 0.4})`;
+      ctx.fillStyle = (t & 1) === 0 ? '#ff2a6d' : '#00f0ff';
+      ctx.globalAlpha = (t & 1) === 0 ? intensity * 0.45 : intensity * 0.4;
       ctx.fillRect(0, Math.random() * dh, dw, 1 + Math.random() * 4);
     }
   }
+  ctx.globalAlpha = 1;
 }
 
 function animateWangStaticRamp(canvas, fromVal, toVal, durationMs, token) {
@@ -13796,7 +13898,8 @@ function popUnitText(el, txt, color) {
 
 function pulseAura(el, cls) {
   if (!el) return;
-  el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+  el.classList.remove(cls);
+  requestAnimationFrame(() => { if (el.isConnected) el.classList.add(cls); });
 }
 
 function showHeroEffectAnim(skillName, subText, tone = 'debuff') {
@@ -19158,7 +19261,10 @@ function updateFullscreenUI() {
   const st = document.getElementById('btn-set-fs');
   const bn = document.getElementById('fs-mobile-banner');
   const nativeApk = isNativeApkEnv();
-  document.documentElement.classList.toggle('android-low-power', nativeApk || /Android/i.test(navigator.userAgent));
+  const ua = navigator.userAgent || '';
+  const isMobileLowPower = nativeApk || /Android|iPhone|iPad|iPod|Mobile/i.test(ua)
+    || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) <= 920);
+  document.documentElement.classList.toggle('android-low-power', isMobileLowPower);
   if (nativeApk) {
     document.documentElement.classList.add('is-native-apk');
     if (fl) fl.classList.add('hide');
