@@ -16,7 +16,7 @@
 |---|---|
 | 🌐 **網頁版（免安裝）** | [https://slep0721.github.io/crypto-spire/](https://slep0721.github.io/crypto-spire/) |
 | 🪟 **Windows 獨立執行版** | [下載 v1.4.1 beta (`CryptoSpire-v1.4.1-beta-Windows.zip`)](https://github.com/slep0721/crypto-spire/releases/tag/v1.4.1-beta) — 解壓後雙擊 `CryptoSpire.exe` 即可遊玩 |
-| 📱 **Android 手機版** | [下載 v1.4.0 (`CryptoSpire-v1.4.0.apk`)](https://github.com/slep0721/crypto-spire/releases/tag/v1.4.0) |
+| 📱 **Android 手機版** | [下載 v1.4.1 beta (`CryptoSpire-v1.4.1-beta.apk`)](https://github.com/slep0721/crypto-spire/releases/tag/v1.4.1-beta) |
 
 ---
 
