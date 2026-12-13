@@ -31,7 +31,6 @@
 - `trailer.html` / `media/`：1080p 60fps 官方宣傳片線上播放頁與宣傳素材。
 - `crypto_spire_gen.cpp`：C++17 遊戲產生器原始碼。
 - `windows/Launcher.cs`：Windows 遊戲視窗參考原始碼。
-- [恐懼模式首領數值](恐懼模式-Boss數值.md)
 
 ```bash
 g++ -std=c++17 -O2 -finput-charset=UTF-8 -fexec-charset=UTF-8 crypto_spire_gen.cpp -o crypto_spire_gen.exe
