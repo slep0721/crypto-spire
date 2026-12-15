@@ -6,7 +6,7 @@
 
 [![Crypto Spire 官方宣傳影片 (1080p 60fps)](media/trailer-poster.jpg)](https://slep0721.github.io/crypto-spire/trailer.html)
 
-> ▶ **[線上立即觀看 1080p 60fps 高畫質宣傳片](https://slep0721.github.io/crypto-spire/trailer.html)** ｜ 📥 **[直接檢視 / 下載 MP4 檔案](https://github.com/slep0721/crypto-spire/releases/download/v1.4.1-beta/CryptoSpire-Trailer-1080p.mp4)**
+> ▶ **[線上立即觀看 1080p 60fps 高畫質宣傳片](https://slep0721.github.io/crypto-spire/trailer.html)** ｜ 📥 **[直接檢視 / 下載 MP4 檔案](https://github.com/slep0721/crypto-spire/releases/download/v1.4.1/CryptoSpire-Trailer-1080p.mp4)**
 
 ---
 
@@ -15,8 +15,8 @@
 | 平台 | 連結與說明 |
 |---|---|
 | 🌐 **網頁版（免安裝）** | [https://slep0721.github.io/crypto-spire/](https://slep0721.github.io/crypto-spire/) |
-| 🪟 **Windows 獨立執行版** | [下載 v1.4.1 beta (`CryptoSpire-v1.4.1-beta-Windows.zip`)](https://github.com/slep0721/crypto-spire/releases/tag/v1.4.1-beta) — 解壓後雙擊 `CryptoSpire.exe` 即可遊玩 |
-| 📱 **Android 手機版** | [下載 v1.4.1 beta (`CryptoSpire-v1.4.1-beta.apk`)](https://github.com/slep0721/crypto-spire/releases/tag/v1.4.1-beta) |
+| 🪟 **Windows 獨立執行版** | [下載 v1.4.1 (`CryptoSpire-v1.4.1-Windows.zip`)](https://github.com/slep0721/crypto-spire/releases/tag/v1.4.1) — 解壓後雙擊 `CryptoSpire.exe` 即可遊玩 |
+| 📱 **Android 手機版** | [下載 v1.4.1 (`CryptoSpire-v1.4.1.apk`)](https://github.com/slep0721/crypto-spire/releases/tag/v1.4.1) |
 
 ---
 

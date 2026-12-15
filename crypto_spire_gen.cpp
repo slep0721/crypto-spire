@@ -1792,6 +1792,169 @@ body.fast-mode .screen.active { animation-duration: 0.11s; }
   cursor: pointer; transition: background 0.15s, border-color 0.15s;
 }
 .tower-skip-btn:hover { background: rgba(190, 18, 60, 0.72); border-color: #fde047; }
+/* ==================== 謝幕表（淡出戰鬥→實機截圖輪播背景→專屬鋼琴配樂→完整捲動名單→最終淡出＋略過） ==================== */
+#credits-overlay {
+  position: fixed; inset: 0; z-index: 9998; display: none; overflow: hidden;
+  background: #020307;
+  opacity: 0; transition: opacity 0.95s ease;
+  user-select: none; -webkit-user-select: none;
+}
+#credits-overlay.open { display: block; opacity: 1; }
+#credits-overlay.closing { opacity: 0; transition: opacity 0.65s ease; }
+#credits-overlay.fast-close { opacity: 0; transition: opacity 0.28s ease; }
+#credits-bg-wrap {
+  position: absolute; inset: 0; overflow: hidden; z-index: 0;
+  opacity: 0; transition: opacity 1.4s ease;
+}
+#credits-bg-wrap.show { opacity: 1; }
+#credits-bg-wrap.dim-out { opacity: 0; transition: opacity 3.2s ease; }
+.credits-bg-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  opacity: 0; transform: scale(1.04);
+  filter: saturate(0.84) brightness(0.72) contrast(1.04);
+  transition: opacity 2.6s ease-in-out, transform 17s linear;
+  will-change: opacity, transform;
+}
+.credits-bg-img.active {
+  opacity: 1;
+}
+#credits-scrim {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(8, 7, 18, 0.56) 0%, rgba(4, 5, 12, 0.78) 62%, rgba(2, 3, 7, 0.93) 100%);
+}
+#credits-overlay::before, #credits-overlay::after {
+  content: ''; position: absolute; left: 0; right: 0; height: 17vh; pointer-events: none; z-index: 3;
+}
+#credits-overlay::before { top: 0; background: linear-gradient(to bottom, #020307 0%, rgba(2,3,7,0.92) 48%, rgba(2,3,7,0) 100%); }
+#credits-overlay::after { bottom: 0; background: linear-gradient(to top, #020307 0%, rgba(2,3,7,0.92) 48%, rgba(2,3,7,0) 100%); }
+#credits-stage {
+  position: absolute; inset: 0; overflow: hidden; z-index: 2;
+}
+#credits-track {
+  position: absolute; left: 50%; top: 0; width: min(740px, 88vw);
+  transform: translate3d(-50%, 100vh, 0);
+  text-align: center; will-change: transform; padding-bottom: 14vh;
+}
+.cr-eyebrow {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: clamp(0.74rem, 1.75vmin, 0.92rem); letter-spacing: 0.3em;
+  color: #cbd5e1; text-transform: uppercase; margin-bottom: 12px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+.cr-heading {
+  font-family: var(--sts-serif); font-size: clamp(1.75rem, 5vmin, 2.85rem);
+  font-weight: 900; letter-spacing: 0.18em; color: #f3d98b;
+  text-shadow: 0 0 26px rgba(243, 217, 139, 0.42), 0 3px 14px #000;
+  margin: 0;
+}
+.cr-tagline {
+  margin-top: 12px; font-family: var(--sts-serif);
+  font-size: clamp(0.95rem, 2.3vmin, 1.24rem); font-weight: 700;
+  color: #f1f5f9; letter-spacing: 0.12em;
+  text-shadow: 0 2px 10px #000;
+}
+.cr-disclaimer {
+  margin-top: 8px; font-size: clamp(0.76rem, 1.75vmin, 0.92rem);
+  color: #94a3b8; font-weight: 600;
+  text-shadow: 0 2px 8px #000;
+}
+.cr-rule {
+  width: 112px; height: 2px; margin: 22px auto 44px;
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+}
+.cr-section {
+  margin: clamp(54px, 9.5vh, 84px) 0 0;
+}
+.cr-sec-en {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: clamp(0.68rem, 1.5vmin, 0.82rem); letter-spacing: 0.26em;
+  color: #f59e0b; text-transform: uppercase; margin-bottom: 6px;
+  text-shadow: 0 2px 8px #000;
+}
+.cr-sec-title {
+  font-family: var(--sts-serif); font-size: clamp(1.22rem, 3.3vmin, 1.78rem);
+  font-weight: 900; letter-spacing: 0.14em; color: #f3d98b;
+  margin: 0 0 14px; text-shadow: 0 2px 12px #000;
+}
+.cr-sec-line {
+  width: 64px; height: 1.5px; margin: 0 auto 28px;
+  background: linear-gradient(90deg, transparent, rgba(243, 217, 139, 0.7), transparent);
+}
+.cr-entry {
+  margin: clamp(22px, 4.2vh, 36px) 0;
+  padding: 0 10px;
+}
+.cr-name {
+  font-family: var(--sts-serif); font-size: clamp(1.08rem, 2.85vmin, 1.5rem);
+  font-weight: 900; color: #f8fafc; letter-spacing: 0.06em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+}
+.cr-role {
+  margin-top: 7px; font-size: clamp(0.84rem, 2.05vmin, 1.04rem);
+  color: #e2e8f0; line-height: 1.62; font-weight: 600;
+  text-shadow: 0 2px 9px rgba(0, 0, 0, 0.95);
+}
+.cr-note {
+  margin: clamp(16px, 3vh, 26px) auto; max-width: 640px; padding: 0 12px;
+  font-size: clamp(0.84rem, 2.05vmin, 1.02rem); line-height: 1.72;
+  color: #e2e8f0; font-weight: 600;
+  text-shadow: 0 2px 9px rgba(0, 0, 0, 0.95);
+}
+.cr-interlude {
+  margin: clamp(56px, 10vh, 88px) auto clamp(34px, 6vh, 52px);
+  max-width: 620px; padding: 14px 18px;
+  border-top: 1px solid rgba(243, 217, 139, 0.35);
+  border-bottom: 1px solid rgba(243, 217, 139, 0.35);
+  font-size: clamp(0.82rem, 1.95vmin, 0.98rem); line-height: 1.7;
+  color: #fde68a; font-weight: 700; letter-spacing: 0.04em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+}
+.cr-pasta {
+  margin: clamp(46px, 8vh, 72px) auto; max-width: 660px; padding: 0 14px;
+  text-align: center;
+}
+.cr-pasta-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: clamp(0.7rem, 1.55vmin, 0.84rem); letter-spacing: 0.22em;
+  color: #f59e0b; margin-bottom: 12px;
+  text-shadow: 0 2px 8px #000;
+}
+.cr-pasta-body {
+  font-size: clamp(0.84rem, 2vmin, 1.02rem); line-height: 1.82;
+  color: #e2e8f0; font-weight: 600; white-space: pre-line;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+}
+.cr-spacer {
+  height: clamp(46vh, 56vh, 62vh);
+}
+#credits-finale {
+  padding: 28px 14px;
+  font-family: var(--sts-serif); font-size: clamp(1.42rem, 4.5vmin, 2.55rem);
+  font-weight: 900; letter-spacing: 0.14em; color: #fef3c7;
+  text-shadow: 0 0 32px rgba(251, 191, 36, 0.62), 0 3px 16px #000;
+  opacity: 1; transform: scale(1);
+  transition: opacity 3.8s ease, transform 3.8s ease;
+}
+#credits-finale.fading-out {
+  opacity: 0; transform: scale(0.965);
+}
+#credits-skip-btn {
+  position: fixed; right: max(18px, var(--safe-r)); bottom: max(18px, var(--safe-b)); z-index: 10;
+  padding: 8px 18px; border-radius: 999px;
+  border: 1.5px solid rgba(254, 243, 199, 0.45);
+  background: rgba(15, 23, 42, 0.78); color: #fef3c7;
+  font-size: clamp(0.78rem, 1.9vmin, 0.9rem); font-weight: 800; letter-spacing: 0.04em;
+  cursor: pointer; backdrop-filter: blur(6px);
+  transition: background 0.16s, border-color 0.16s, transform 0.12s;
+}
+#credits-skip-btn:hover { background: rgba(180, 59, 46, 0.82); border-color: #fde047; }
+#credits-skip-btn:active { transform: scale(0.96); }
+@media (max-height: 460px) {
+  #credits-finale { padding: 10px 12px; font-size: clamp(1.12rem, 6.2vh, 1.85rem); }
+  #credits-skip-btn { padding: 5px 12px; right: max(12px, var(--safe-r)); bottom: max(10px, var(--safe-b)); font-size: 0.76rem; }
+}
 #tower-hero.tower-strike { animation: towerHeroStrike 0.36s ease-out; }
 #tower-lee.tower-hit-guard { animation: towerLeeGuard 0.32s ease-out; }
 .tower-scene.knockdown #tower-hero { animation: towerHeroFalls 1.25s forwards; }
@@ -2624,6 +2787,11 @@ body.fast-mode .lee-cutin-portrait { animation-duration: 0.78s; }
   display: flex; align-items: center; gap: 7px; margin-bottom: 6px;
   text-shadow: 0 1px 4px #000;
 }
+.sts-tip-ico {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; flex-shrink: 0;
+}
+.sts-tip-ico .sb-svg { width: 19px; height: 19px; display: block; }
 .sts-tip-body {
   font-size: 0.9rem; line-height: 1.52; color: var(--sts-ivory); font-weight: 600;
   text-shadow: 0 1px 3px #000;
@@ -4954,7 +5122,7 @@ void writeHTMLBody(std::ofstream& out) {
     <button class="home-menu-btn" onclick="openHomeStats()">🏆 遊玩紀錄</button>
     <button class="home-menu-btn" onclick="openSettingsModal()">⚙️ 遊戲設定</button>
   </nav>
-  <div class="home-version">CRYPTO SPIRE · v1.4.1 beta</div>
+  <div class="home-version">CRYPTO SPIRE · v1.4.1</div>
 </section>
 
 <dialog id="beta-info-dialog" class="beta-info-dialog">
@@ -5285,6 +5453,148 @@ void writeHTMLBody(std::ofstream& out) {
     <button class="tower-skip-btn" id="tower-skip-btn" onclick="skipTowerEpilogue()">略過演出 ⏭</button>
   </div>
 </section>
+
+<!-- 捲動式謝幕表（實機截圖輪播背景＋專屬鋼琴配樂＋完整開發紀事與感謝名單，最後停在「還有 正在玩這遊戲的你。」並緩慢淡出） -->
+<div id="credits-overlay" role="dialog" aria-modal="true" aria-label="特別感謝謝幕表">
+  <div id="credits-bg-wrap" aria-hidden="true">
+    <img id="credits-bg-a" class="credits-bg-img" alt="">
+    <img id="credits-bg-b" class="credits-bg-img" alt="">
+  </div>
+  <div id="credits-scrim" aria-hidden="true"></div>
+  <div id="credits-stage">
+    <div id="credits-track">
+      <div class="cr-eyebrow">CRYPTO SPIRE · 密碼學尖塔</div>
+      <h2 class="cr-heading">特別感謝名單</h2>
+      <div class="cr-tagline">以密碼學為刃，迎接重重挑戰</div>
+      <div class="cr-disclaimer">（遊戲內容如與真實人物相同純屬巧合）</div>
+      <div class="cr-rule"></div>
+
+      <div class="cr-entry">
+        <div class="cr-name">某匿名張同學</div>
+        <div class="cr-role">負責了 playtest</div>
+      </div>
+      <div class="cr-entry">
+        <div class="cr-name">某匿名劉同學</div>
+        <div class="cr-role">負責嘴砲，然後玩一堆 AI slop</div>
+      </div>
+      <div class="cr-entry">
+        <div class="cr-name">某匿名涂老爸</div>
+        <div class="cr-role">負責講幹話跟提供美術素材（未徵由本人同意）←這是玩笑話</div>
+      </div>
+      <div class="cr-entry">
+        <div class="cr-name">某匿名林同學</div>
+        <div class="cr-role">負責提供美術素材</div>
+      </div>
+      <div class="cr-entry">
+        <div class="cr-name">某匿名王教授</div>
+        <div class="cr-role">負責配音</div>
+      </div>
+      <div class="cr-entry">
+        <div class="cr-name">某匿名李教授</div>
+        <div class="cr-role">負責推薦 YouTube 頻道提供我語音訓練集</div>
+      </div>
+
+      <div class="cr-interlude">
+        ♫ 正經的感謝名單到這邊其實就沒了 ♫<br>
+        想繼續聽完這首鋼琴完整版的話，下面幫你湊了幾篇複製文配著看<br>
+        （隨時都可以點右下角略過謝幕）
+      </div>
+
+      <div class="cr-pasta">
+        <div class="cr-pasta-tag">BONUS TRACK 01 · 電子學防身術</div>
+        <div class="cr-pasta-body">剛剛走在路上有人拿美工刀捅我
+我拿電子學擋了下來
+笑死
+他連第五章都沒捅進
+因為理想放大器輸入是高阻抗，根本插不進來。</div>
+      </div>
+
+      <div class="cr-pasta">
+        <div class="cr-pasta-tag">BONUS TRACK 02 · 漂亮 電機所你問我</div>
+        <div class="cr-pasta-body">漂亮 電機所你問我
+我跟你講 你比問一百個 Dcard 學長都準
+電機所來 我先給你來齁
+
+電機所 頂規先給你來一套 台大電機
+A先給你來一套 大三暑假就開始排隊了
+這個超級難上 記得加專題加競賽先來一份
+
+然後這個你 如果推甄怕不夠穩的話
+再去旁邊 台科電機 自己路線找一下啦
+公館走過去五分鐘 路線自己找一下
+
+然後這個 你以為結束了 還沒有 還有這招
+清大電機 陽明交大電機 新竹的 這兩家也穩到不行
+台聯大一次報好報滿
+
+這個你再不喜歡 沒關係 再往南走
+成大電機 不用多說包C的 南科實習直接點起來
+
+再不行 再往下走 都是同一條路 國道一號
+中興 中正 中山電機 專題加推薦信 過癮 嘎嘣脆
+
+還要是不是 還要是不是 還要去考電機技師啦
+學校那麼多 tmd 先上一間再來講</div>
+      </div>
+
+      <div class="cr-pasta">
+        <div class="cr-pasta-tag">BONUS TRACK 03 · 拳布</div>
+        <div class="cr-pasta-body">上個月栞那和我賭石頭剪刀布三局兩勝，
+我輸了就要給她做三個月蛋包飯，
+我連出了三次剪刀。
+輸掉了，栞那問我是不是故意輸給她的，我搖頭說不是。
+栞那疑惑，我跟她說我沒辦法出其他的，
+因為你就是我的拳布。</div>
+      </div>
+
+      <div class="cr-pasta">
+        <div class="cr-pasta-tag">BONUS TRACK 04 · 存在且唯一</div>
+        <div class="cr-pasta-body">台大數學系學霸王同學，這學期心血來潮跑去修電機系的「工程數學」。
+
+他原本以為，這是一場跨領域的真理碰撞。結果第一堂課，電機系教授就在黑板上寫下：
+
+ℒ{ δ(t) } = 1
+
+然後順手寫了一整排拉普拉斯轉換表跟傅立葉轉換表，拍拍手說：「好，這就是我們今天要用的工具，大家回去算習題。」
+
+王同學當場坐不住了，舉起手，語重心長地說：
+「老師，狄拉克 δ 函數在嚴格的黎曼積分意義下根本不是函數，它是緩慢增長廣義函數（tempered distribution），作用在測試函數 φ ∈ 𝒮(ℝ) 上才定義為 ⟨δ, φ⟩ = φ(0)。而且雙邊拉普拉斯轉換 ∫{-∞}^{∞} f(t) e^{-st} dt 要收斂，它的收斂橫座標（ROC）必須在 Re(s) 軸上滿足特定的存在性條件，您這樣直接寫等於 1，沒有交代積分交換的理由，也沒有證明唯一性，這樣邏輯上是不是太跳躍了？」
+
+教室安靜了三秒。
+
+教授推了推眼鏡，看著王同學，沉默了一下說：「同學，我們電機系算電路響應，δ(t) 就是一個瞬間單位脈衝，算出來跟示波器對得起來就好了……」
+
+王同學搖了搖頭，露出一種「你怎麼連這個都不懂」的悲憫眼神，嘆了口氣說：
+「老師，我發現您好像不太會證明耶。如果連基底理論跟收斂性都不證，那我們怎麼知道算出來的解在 L²(ℝ) 或 Sobolev 空間裡是不是真的存在且唯一？萬一遇到邊界條件不平滑、或者 Fourier 級數在跳躍點只收斂到中點 (f(x⁺) + f(x⁻)) / 2 呢？」
+
+這時，全班五十幾個電機系同學，緩緩地把頭轉過來。
+
+有人停下了正在抄筆記的手，有人手裡的原子筆定格在半空中，還有人原本在偷滑手機，也默默抬起頭。
+
+沒有人反駁他，也沒有人跟他辯論。
+大家只是用一種「這個人是不是走錯教室了」、「他平常是不是都吃純數學長大的」、「好可憐，他好像不知道期中考只要會套公式跟畫極零點圖就會過了」的眼神，安靜地看著他。
+
+連坐在旁邊平常最愛問問題的電機系大神，都默默把椅子往旁邊挪了十公分，彷彿怕沾染到什麼「嚴謹性」的氣息。
+
+王同學看著黑板上那行乾淨俐落的：
+Y(s) = H(s)X(s)
+
+突然覺得好孤單。
+他花了四年學測度論、泛函分析、收斂定理，只為了在這個教室裡，守護最後一絲證明的尊嚴；卻發現沒有人需要他守護，甚至連教授都在心裡默默想：「拜託你不要再舉手了，我這學期進度還趕不完……」
+
+下課鐘響了，大家收拾書包準備去吃飯、寫 Lab、調電路。
+王同學一個人坐在原位，看著黑板上的 δ(t)，第一次懷疑：
+
+如果一個公式不用證明就能讓訊號通過濾波器，
+那「存在且唯一」，到底算不算一種幸福？</div>
+      </div>
+
+      <div class="cr-spacer" aria-hidden="true"></div>
+      <div id="credits-finale">還有 正在玩這遊戲的你。</div>
+    </div>
+  </div>
+  <button id="credits-skip-btn" type="button" onclick="skipCreditsRoll()">略過謝幕 ⏭</button>
+</div>
 
 <!-- 通用卡牌彈窗 (含火堆鍛造確認預覽 + 下標升級變化開關) -->
 <div class="modal-bg" id="card-modal" onclick="if(event.target===this && !modalMandatory)closeCardModal()">
@@ -9400,7 +9710,9 @@ const BGM_TRACKS = {
   boss_inquisitor: { src: 'assets/bgm/bgm_boss_inquisitor.mp3', gain: 0.58, restartOnSwitch: true  },
   boss_twins:      { src: 'assets/bgm/bgm_boss_twins.mp3',      gain: 0.56, restartOnSwitch: true  },
   boss_lee:        { src: 'assets/bgm/bgm_boss_lee.mp3',        gain: 0.59, restartOnSwitch: true  },
-  boss_wang:       { src: 'assets/bgm/bgm_boss_wang.mp3',       gain: 0.82, restartOnSwitch: true  }
+  boss_wang:       { src: 'assets/bgm/bgm_boss_wang.mp3',       gain: 0.82, restartOnSwitch: true  },
+  // - credits (bgm_credits.m4a): mastered RMS -17.30 dB (P75 -15.72 dB) -> gain 0.94 (-0.54 dB) => -17.84 dB (P75 -16.26 dB)
+  credits:         { src: 'assets/bgm/bgm_credits.m4a',         gain: 0.94, restartOnSwitch: true, loop: false }
 };
 const bgmAudioPool = {};
 let bgmVolume = 0.7;
@@ -9451,7 +9763,7 @@ function getOrCreateBgmAudio(key) {
   if (!t || !t.src) return null;
   if (!bgmAudioPool[rk]) {
     const a = new Audio(t.src);
-    a.loop = true;
+    a.loop = (t.loop !== false);
     a.preload = 'auto';
     a.volume = 0;
     bgmAudioPool[rk] = a;
@@ -9841,6 +10153,7 @@ function playWangVoice(key) {
   audio.onerror = onDone;
   try {
     const p = audio.play();
+    audio._lastPlayPromise = p || null;
     if (p && typeof p.catch === 'function') {
       p.catch((err) => {
         if (wangVoiceCurrent === audio) {
@@ -9857,9 +10170,58 @@ function playWangVoice(key) {
       });
     }
   } catch (e) {
+    audio._lastPlayPromise = null;
     onDone();
   }
   return audio;
+}
+
+function playWangVoiceAndWait(key, fallbackMs = 5000, postPauseMs = 400, token = null) {
+  return new Promise((resolve) => {
+    let settled = false;
+    let postTimer = 0;
+    let guardTimer = 0;
+    const audio = (typeof playWangVoice === 'function') ? playWangVoice(key) : null;
+    const cleanup = () => {
+      if (postTimer) { clearTimeout(postTimer); postTimer = 0; }
+      if (guardTimer) { clearTimeout(guardTimer); guardTimer = 0; }
+      if (audio) {
+        audio.removeEventListener('ended', onAudioEnded);
+        audio.removeEventListener('error', onAudioFailed);
+      }
+    };
+    const finish = (withPost = true) => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      if (token !== null && token !== actionToken) { resolve(false); return; }
+      if (withPost && postPauseMs > 0) {
+        postTimer = setTimeout(() => resolve(token === null || token === actionToken), postPauseMs);
+      } else {
+        resolve(true);
+      }
+    };
+    if (!audio) {
+      guardTimer = setTimeout(() => finish(true), Math.max(0, fallbackMs));
+      return;
+    }
+    const onAudioEnded = () => finish(true);
+    const onAudioFailed = () => {
+      if (settled) return;
+      cleanup();
+      guardTimer = setTimeout(() => finish(true), Math.max(0, fallbackMs));
+    };
+    audio.addEventListener('ended', onAudioEnded, { once: true });
+    audio.addEventListener('error', onAudioFailed, { once: true });
+    const playPromise = audio._lastPlayPromise;
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => onAudioFailed());
+    }
+    const durMs = (Number.isFinite(audio.duration) && audio.duration > 0)
+      ? Math.ceil(audio.duration * 1000) + 1200
+      : fallbackMs + 2400;
+    guardTimer = setTimeout(() => finish(true), Math.max(fallbackMs + 1500, durMs));
+  });
 }
 
 // ==================== 設定選單 ====================
@@ -10125,6 +10487,9 @@ function getAscensionSummaryText(lvl) {
     lines.push(G.endingMode
       ? `🌌 結局模式：含恐懼模式與 A0～A5 全部負面增益，擊敗第二幕終焉「CodeName:Lee」後開啟終幕「???」。`
       : `👁️ 恐懼模式：含 A0～A5 全部規則`);
+    if (G.endingMode) {
+      lines.push('【？？？的支配】：與終幕「原初之王」決戰前的所有戰鬥，普通敵人與菁英開場獲得 1 層「安全碼」，首領獲得 2 層（日月雙子星各 1 層、終焉「CodeName:Lee」為 1 層）。');
+    }
     if (G.act === 2) lines.push('終焉覺醒另施加 1 層脆弱和 1 層易傷。Lee 每次覺醒獲得 1 層人工製品，偶數次覺醒清除自身負面效果。');
     if (dom) lines.push(`【${dom.name}】：${dom.desc}`);
   }
@@ -10520,7 +10885,7 @@ const ENEMY_SKILL_SUMMARY = {
   boss_mitm:  '開場 1 層人工製品。重擊 → 棄牌堆塞干擾雜波並獲得力量 → 二連擊，偶數回合同時獲得 1 層無實體。',
   boss_ddos:  '首回合啟動核心協議，之後循環洪流淹沒、三連擊、格擋、力量 +2，且每個行動增加核心數值。生命歸零後進入無敵，在第二個敵方回合自爆。',
   final_boss: '【終焉首領｜終焉「CodeName:Lee」】：開場 2 層人工製品與終焉鎖界（每回合最多承受最大生命五分之一的生命傷害，無條件捨去）。第 1 回合施放「你才是挑戰者」往棄牌堆塞入全狀態牌並施加 99 虛弱與 99 易傷；隨後循環：3 連斬 → 終焉審判重擊 → 終焉覺醒（+2 力量與格擋）。',
-  boss_primordial_wang: '【終幕最終首領｜原初之王:王條悟】：開場自帶 6 層「安全碼」（受傷時降為 1 並消耗 1 層）與每回合限傷最大生命 1/5（133 點）；進場先手施放「你才是挑戰者+」（99 層易傷、99 層虛弱、99 層脆弱）。循環 3 次「離散之拳 45 → Rock\'n\'Roll 3×15 → 讓氣氛更加熱鬧一點吧!(力量+1、玩家易傷+1)」，若仍存活則施放「一切都結束了」(力量+99) 後接 15 連擊，撐過即勝。'
+  boss_primordial_wang: '【終幕最終首領｜原初之王:王條悟】：開場自帶 6 層「安全碼」（受傷時降為 1 並消耗 1 層）與每回合限傷最大生命 1/5（133 點）；進場先手施放「你才是挑戰者+」（99 層易傷、99 層虛弱、99 層脆弱）。循環 3 次「離散之拳 45 → Rock\'n\'Roll 3×15 → 讓氣氛更加熱鬧一點吧!(力量+2、玩家易傷+1)」，若仍存活則施放「一切都結束了」(力量+99) 後接 15 連擊，撐過即勝。'
 };
 const RELIC_RAR_ZH = {
   starter: '初始遺物', common: '普通遺物', uncommon: '罕見遺物',
@@ -12775,7 +13140,211 @@ function finishFirstAct() {
   playTowerKnockdown();
 }
 
+const CREDITS_BG_IMAGES = [
+  'assets/credits/cr_01.jpg',
+  'assets/credits/cr_02.jpg',
+  'assets/credits/cr_03.jpg',
+  'assets/credits/cr_04.jpg',
+  'assets/credits/cr_05.jpg',
+  'assets/credits/cr_06.jpg',
+  'assets/credits/cr_07.jpg',
+  'assets/credits/cr_08.jpg'
+];
+const CREDITS_MUSIC_SEC = 133.5; // 對齊 bgm_credits.m4a（2:14.3 鋼琴曲完整尾韻）
+let creditsActiveCancel = null;
+
+function skipCreditsRoll(immediate = false) {
+  if (typeof creditsActiveCancel === 'function') {
+    const fn = creditsActiveCancel;
+    creditsActiveCancel = null;
+    fn(immediate);
+  }
+}
+
+function playCreditsRoll(opts = {}) {
+  const overlay = document.getElementById('credits-overlay');
+  const bgWrap  = document.getElementById('credits-bg-wrap');
+  const bgA     = document.getElementById('credits-bg-a');
+  const bgB     = document.getElementById('credits-bg-b');
+  const track   = document.getElementById('credits-track');
+  const finale  = document.getElementById('credits-finale');
+  if (!overlay || !track || !finale) return Promise.resolve({ skipped: false, completed: true });
+
+  // 清除任何先前未結束的謝幕狀態
+  skipCreditsRoll(true);
+
+  const token = (opts.token !== undefined) ? opts.token : actionToken;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const speedScale = (typeof opts.speedScale === 'number' && opts.speedScale > 0) ? opts.speedScale : 1;
+  const prevBgmKey = (typeof bgmCurrentKey !== 'undefined') ? bgmCurrentKey : null;
+
+  // 預載輪播背景截圖
+  CREDITS_BG_IMAGES.forEach(src => { const im = new Image(); im.src = src; });
+
+  return new Promise((resolve) => {
+    let settled = false;
+    let rafId = 0;
+    let timerId = 0;
+    let curSlideIdx = -1;
+    let frontSlot = 0; // 0 -> bgA, 1 -> bgB
+
+    const setBackdropSlide = (idx) => {
+      if (!bgA || !bgB || idx === curSlideIdx || idx < 0 || idx >= CREDITS_BG_IMAGES.length) return;
+      curSlideIdx = idx;
+      const incoming = frontSlot === 0 ? bgA : bgB;
+      const outgoing = frontSlot === 0 ? bgB : bgA;
+      frontSlot = 1 - frontSlot;
+      const panDir = (idx % 2 === 0) ? 1 : -1;
+      incoming.style.transition = 'none';
+      incoming.style.transform = `scale(1.03) translate3d(${panDir * -1.4}%, 0, 0)`;
+      incoming.src = CREDITS_BG_IMAGES[idx];
+      void incoming.offsetWidth;
+      incoming.style.transition = 'opacity 2.6s ease-in-out, transform 17s linear';
+      incoming.classList.add('active');
+      if (!reduced) {
+        incoming.style.transform = `scale(1.10) translate3d(${panDir * 1.4}%, -0.8%, 0)`;
+      }
+      outgoing.classList.remove('active');
+    };
+
+    const finish = (result, immediate = false) => {
+      if (settled) return;
+      settled = true;
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      if (timerId) { clearTimeout(timerId); timerId = 0; }
+      window.removeEventListener('keydown', onKeyDown, true);
+      creditsActiveCancel = null;
+      if (typeof stopBgmSmooth === 'function' && bgmCurrentKey === 'credits') {
+        stopBgmSmooth();
+      }
+      const resetDom = () => {
+        overlay.classList.remove('open', 'closing', 'fast-close');
+        overlay.style.display = 'none';
+        overlay.dataset.phase = 'idle';
+        finale.classList.remove('fading-out');
+        if (bgWrap) bgWrap.classList.remove('show', 'dim-out');
+        if (bgA) bgA.classList.remove('active');
+        if (bgB) bgB.classList.remove('active');
+        if (opts.mode === 'lee' && prevBgmKey && typeof switchBgmTrack === 'function' && token === actionToken) {
+          switchBgmTrack(prevBgmKey);
+        }
+        resolve(result);
+      };
+      if (immediate) { resetDom(); return; }
+      overlay.classList.add(result.skipped ? 'fast-close' : 'closing');
+      setTimeout(resetDom, result.skipped ? 290 : 680);
+    };
+
+    const onKeyDown = (ev) => {
+      if (ev.key === 'Escape' || ev.key === ' ' || ev.code === 'Space') {
+        ev.preventDefault();
+        ev.stopPropagation();
+        finish({ skipped: true, completed: false }, false);
+      }
+    };
+
+    creditsActiveCancel = (immediate) => finish({ skipped: true, completed: false }, !!immediate);
+    window.addEventListener('keydown', onKeyDown, true);
+
+    // 階段 0：平滑淡出目前戰鬥／演出場景與舊 BGM，轉入深暗幕布
+    finale.classList.remove('fading-out');
+    if (bgWrap) bgWrap.classList.remove('show', 'dim-out');
+    if (bgA) bgA.classList.remove('active');
+    if (bgB) bgB.classList.remove('active');
+    overlay.classList.remove('closing', 'fast-close');
+    overlay.style.display = 'block';
+    overlay.dataset.phase = 'fading_in';
+    overlay.dataset.mode = opts.mode || 'default';
+    if (typeof stopBgmSmooth === 'function') stopBgmSmooth();
+    void overlay.offsetWidth;
+    overlay.classList.add('open');
+
+    const fadeInMs = Math.round((reduced ? 400 : 980) / speedScale);
+    const holdMs   = Math.round((reduced ? 1800 : 4400) / speedScale);
+    const fadeMs   = Math.round((reduced ? 1200 : 3800) / speedScale);
+    const postMs   = Math.round((reduced ? 250 : 650) / speedScale);
+    const scrollDurSec = Math.max(0.35, (CREDITS_MUSIC_SEC - (fadeInMs + holdMs + fadeMs + postMs) / 1000 * speedScale) / speedScale);
+
+    const getMetrics = () => {
+      const vh = Math.max(120, window.innerHeight || document.documentElement.clientHeight || 720);
+      const finaleCenter = finale.offsetTop + finale.offsetHeight * 0.5;
+      const stopY = Math.round(vh * 0.5 - finaleCenter);
+      return { vh, stopY };
+    };
+
+    let { vh, stopY } = getMetrics();
+    let startY = vh + 28;
+    track.style.transform = `translate3d(-50%, ${startY.toFixed(1)}px, 0)`;
+
+    timerId = setTimeout(() => {
+      if (settled) return;
+      if (token !== actionToken) { finish({ skipped: true, completed: false }, true); return; }
+
+      // 階段 1：啟動專屬鋼琴 BGM ＋ 淡入第 1 張遊戲截圖輪播背景 ＋ 開始音樂同步捲動
+      if (typeof switchBgmTrack === 'function') switchBgmTrack('credits');
+      if (bgWrap) bgWrap.classList.add('show');
+      setBackdropSlide(0);
+      overlay.dataset.phase = 'scrolling';
+
+      const scrollStartTs = performance.now();
+      const u0 = 0.92;
+      const vLin = 1 / (u0 + (1 - u0) * 0.5); // C1 連續平順減速停靠
+
+      const startFinaleHold = () => {
+        if (settled) return;
+        if (token !== actionToken) { finish({ skipped: true, completed: false }, true); return; }
+        overlay.dataset.phase = 'finale_hold';
+        if (bgWrap) bgWrap.classList.add('dim-out');
+        timerId = setTimeout(() => {
+          if (settled) return;
+          if (token !== actionToken) { finish({ skipped: true, completed: false }, true); return; }
+          overlay.dataset.phase = 'finale_fade';
+          finale.style.transitionDuration = fadeMs + 'ms';
+          finale.classList.add('fading-out');
+          timerId = setTimeout(() => {
+            finish({ skipped: false, completed: true }, false);
+          }, fadeMs + postMs);
+        }, holdMs);
+      };
+
+      const step = (ts) => {
+        if (settled) return;
+        if (token !== actionToken) { finish({ skipped: true, completed: false }, true); return; }
+        const elapsedSec = Math.max(0, (ts - scrollStartTs) / 1000);
+        const u = Math.min(1, elapsedSec / scrollDurSec);
+
+        // 依捲動進度平順切換 8 張實機截圖；接近終點前柔和暗化讓結尾獨自留白
+        if (u < 0.955) {
+          const slideIdx = Math.min(CREDITS_BG_IMAGES.length - 1, Math.floor((u / 0.955) * CREDITS_BG_IMAGES.length));
+          setBackdropSlide(slideIdx);
+        } else if (bgWrap && !bgWrap.classList.contains('dim-out')) {
+          bgWrap.classList.add('dim-out');
+        }
+
+        const m = getMetrics();
+        stopY = m.stopY;
+        startY = m.vh + 28;
+        const frac = (u <= u0)
+          ? (vLin * u)
+          : (1 - (vLin / (2 * (1 - u0))) * Math.pow(1 - u, 2));
+        const curY = startY + (stopY - startY) * frac;
+        track.style.transform = `translate3d(-50%, ${curY.toFixed(1)}px, 0)`;
+
+        if (u >= 1) {
+          track.style.transform = `translate3d(-50%, ${stopY.toFixed(1)}px, 0)`;
+          startFinaleHold();
+          return;
+        }
+        rafId = requestAnimationFrame(step);
+      };
+
+      rafId = requestAnimationFrame(step);
+    }, fadeInMs);
+  });
+}
+
 function skipTowerEpilogue() {
+  if (typeof skipCreditsRoll === 'function') skipCreditsRoll(true);
   if (!towerEpilogueDoneFn) return;
   const done = towerEpilogueDoneFn;
   towerEpilogueDoneFn = null;
@@ -12890,6 +13459,13 @@ async function playLeeDreadEpilogue() {
   if (typeof playLeeVoice === 'function') playLeeVoice('lee_dread_clear');
   await sleep(reduced ? 2200 : 3500);
   if (token !== actionToken) return;
+
+  // 非「結局」模式下：在 Lee 死亡（消逝）動畫前先播放捲動式謝幕表（可選擇略過）
+  dlg.classList.remove('show');
+  if (typeof playCreditsRoll === 'function') {
+    await playCreditsRoll({ mode: 'lee', token });
+    if (token !== actionToken) return;
+  }
 
   // 終焉「CodeName:Lee」消逝動畫與粒子飛散
   scene.classList.add('dissolving');
@@ -13280,7 +13856,7 @@ function rollEnemyIntent(e) {
       } else if (cyc === 1) {
         e.intent = { ...mkAtk(3, 15), skillName: "Rock'n'Roll", wangMove: 'rock', tip: "【Rock'n'Roll】基礎 3 點傷害 × 15 連擊！" };
       } else {
-        e.intent = { ...mkBuff(1), vuln: 1, skillName: '讓氣氛更加熱鬧一點吧!', label: '讓氣氛更加熱鬧一點吧! +1', tip: '【讓氣氛更加熱鬧一點吧!】獲得 +1 力量，並對玩家施加 1 層易傷。' };
+        e.intent = { ...mkBuff(2), vuln: 1, skillName: '讓氣氛更加熱鬧一點吧!', label: '讓氣氛更加熱鬧一點吧! +2', tip: '【讓氣氛更加熱鬧一點吧!】獲得 +2 力量，並對玩家施加 1 層易傷。' };
       }
     } else if (step === 10) {
       e.intent = { ...mkBuff(99), skillName: '一切都結束了', label: '一切都結束了 +99', tip: '【一切都結束了】獲得 +99 力量！下回合發動最終 15 連擊。' };
@@ -13675,6 +14251,7 @@ async function startCombatFromSnapshot(roomData) {
   markEnemiesSeen(enemies.map(e => e.id));
   const act1Dread = (G.dreadMode && G.act === 1 && roomData.kind !== 'boss') ? getActiveDreadDominion() : null;
   const act2Dread = G.dreadMode && G.act === 2;
+  const endingPreWang = !!(G.endingMode && !G.tutorial && roomData.kind !== 'primordial_boss');
   enemies.forEach(e => {
     if (typeof e.artifact !== 'number') e.artifact = e.initArtifact || 0;
     if (typeof e.intangible !== 'number') e.intangible = 0;
@@ -13714,7 +14291,14 @@ async function startCombatFromSnapshot(roomData) {
     }
     if (e.id === 'en_primordial_wang') {
       e.safetyCode = 6;
+      e.endingDominion = false;
       if (typeof preloadWangCombatVoices === 'function') preloadWangCombatVoices();
+    } else if (endingPreWang) {
+      const isDoubleStackBoss = roomData.kind === 'boss'
+        && e.id !== 'en_hc_boss_twin_sun'
+        && e.id !== 'en_hc_boss_twin_moon';
+      e.safetyCode = (e.safetyCode || 0) + (isDoubleStackBoss ? 2 : 1);
+      e.endingDominion = true;
     }
     if (act1Dread) {
       if (act1Dread.id === 'dread_colossus') e.str += 2;
@@ -13813,6 +14397,9 @@ async function startCombatFromSnapshot(roomData) {
   // Boss 戰與明文獵手先行預載對應音軌，待甦醒／開戰時無縫響起
   if (roomData.kind === 'boss' || roomData.kind === 'final_boss' || roomData.kind === 'primordial_boss') {
     getOrCreateBgmAudio(getBossBgmTrackKey(G.combat));
+    if (roomData.kind === 'final_boss' || roomData.kind === 'primordial_boss') {
+      getOrCreateBgmAudio('credits');
+    }
   } else if (roomData.kind === 'elite' && enemies.some(e => e.id === 'en_kpa')) {
     getOrCreateBgmAudio('elite');
   }
@@ -13849,11 +14436,14 @@ async function startCombatFromSnapshot(roomData) {
     ? ((G.combat.bossPhase === 2) ? '雙重首領 (2/2)' : '首領戰 (1/2)')
     : '戰鬥開始';
   const activeDom = (G.dreadMode && (G.act === 2 || roomData.kind !== 'boss')) ? getActiveDreadDominion() : null;
+  const endingDomTag = endingPreWang ? ' · ？？？的支配' : '';
   const bannerSub = (isDoubleBoss && G.combat.bossPhase === 2)
-    ? `${enemies[0].name} 緊接登場！`
+    ? `${enemies[0].name} 緊接登場！${endingDomTag}`
     : activeDom
-      ? `第 1 回合 · 👁️ ${activeDom.name}`
-      : (G.ascension > 0 ? `第 1 回合 · 進階 Lv.${G.ascension}` : '第 1 回合');
+      ? `第 1 回合 · 👁️ ${activeDom.name}${endingDomTag}`
+      : endingPreWang
+        ? `第 1 回合 · ？？？的支配`
+        : (G.ascension > 0 ? `第 1 回合 · 進階 Lv.${G.ascension}` : '第 1 回合');
   await showTurnBanner(bannerTitle, bannerSub, token);
   if (token !== actionToken) return;
 
@@ -13867,6 +14457,15 @@ async function startCombatFromSnapshot(roomData) {
   } else if (act2Dread) {
     const dreadMsg = roomData.kind === 'elite' ? '敵人強化，雙手同步夾擊！' : '敵人生命、攻擊、格擋強化！';
     popUnitText(document.getElementById('hero-unit'), `👁️ Lee 的支配：${dreadMsg}`, '#f0abfc');
+  }
+  if (endingPreWang) {
+    const endingMsg = (roomData.kind === 'boss' && !enemies.some(x => x.id === 'en_hc_boss_twin_sun' || x.id === 'en_hc_boss_twin_moon'))
+      ? '？？？的支配：首領安全碼 +2'
+      : '？？？的支配：敵人安全碼 +1';
+    setTimeout(() => {
+      if (token !== actionToken || !G || !G.combat) return;
+      popUnitText(document.getElementById('hero-unit'), endingMsg, '#38e8ff');
+    }, (act1Dread || act2Dread) ? 460 : 0);
   }
 
   if ((G.ascension || 0) >= 1) {
@@ -14380,10 +14979,16 @@ async function playLeeSkillCutin(title, sub, token = actionToken) {
 
 let wangDialogueHideTimer = 0;
 let wangDialogueFollowTimer = 0;
+let wangDialogueFollowCleanup = null;
 
 function clearWangDialogue() {
   if (wangDialogueHideTimer) { clearTimeout(wangDialogueHideTimer); wangDialogueHideTimer = 0; }
   if (wangDialogueFollowTimer) { clearTimeout(wangDialogueFollowTimer); wangDialogueFollowTimer = 0; }
+  if (wangDialogueFollowCleanup) {
+    const fn = wangDialogueFollowCleanup;
+    wangDialogueFollowCleanup = null;
+    try { fn(); } catch (e) {}
+  }
   document.querySelectorAll('.wang-speech-bubble').forEach(el => el.remove());
 }
 
@@ -14456,15 +15061,47 @@ function triggerWangTurnDialogue(C, token = actionToken) {
   const countdownTone = turnsBeforeEnd === 1 ? 'tone-final' : (turnsBeforeEnd <= 4 ? 'tone-warn' : '');
   if (C.turnNum === 1 && !C._wangIntroSpoken) {
     C._wangIntroSpoken = true;
-    const openMs = fastModeEnabled ? 3100 : 3650;
+    const openMs = fastModeEnabled ? 3500 : 4100;
+    const silentGapMs = fastModeEnabled ? 1100 : 1450;
     showWangDialogue(wang, '「你恐怕得更認真一點，才能打倒我喔？」', { durationMs: openMs, winTitle: '⚠ SOVEREIGN_MSG.EXE' });
-    if (typeof playWangVoice === 'function') playWangVoice('w3_open');
-    wangDialogueFollowTimer = setTimeout(() => {
-      wangDialogueFollowTimer = 0;
-      if (token !== actionToken || !G || G.combat !== C || C.turnNum !== 1 || wang.hp <= 0) return;
-      showWangDialogue(wang, `「${turnsBeforeEnd}...」`, { countdown: true, tone: countdownTone, durationMs: fastModeEnabled ? 1900 : 2700 });
-      if (typeof playWangVoice === 'function') playWangVoice('cd_' + turnsBeforeEnd);
-    }, openMs + 140);
+    const openAudio = (typeof playWangVoice === 'function') ? playWangVoice('w3_open') : null;
+    let voiceDone = !openAudio;
+    let bubbleDone = false;
+    let cancelled = false;
+    const scheduleCountdown = () => {
+      if (cancelled || !voiceDone || !bubbleDone) return;
+      wangDialogueFollowTimer = setTimeout(() => {
+        wangDialogueFollowTimer = 0;
+        wangDialogueFollowCleanup = null;
+        if (cancelled || token !== actionToken || !G || G.combat !== C || C.turnNum !== 1 || wang.hp <= 0) return;
+        showWangDialogue(wang, `「${turnsBeforeEnd}...」`, { countdown: true, tone: countdownTone, durationMs: fastModeEnabled ? 1900 : 2700 });
+        if (typeof playWangVoice === 'function') playWangVoice('cd_' + turnsBeforeEnd);
+      }, silentGapMs);
+    };
+    const onVoiceEnd = () => { voiceDone = true; scheduleCountdown(); };
+    if (openAudio) {
+      openAudio.addEventListener('ended', onVoiceEnd, { once: true });
+      openAudio.addEventListener('error', onVoiceEnd, { once: true });
+      if (openAudio._lastPlayPromise && typeof openAudio._lastPlayPromise.catch === 'function') {
+        openAudio._lastPlayPromise.catch(() => onVoiceEnd());
+      }
+    }
+    const bubbleWaitTimer = setTimeout(() => {
+      bubbleDone = true;
+      scheduleCountdown();
+    }, openMs);
+    const voiceGuardTimer = setTimeout(() => {
+      if (!voiceDone) { voiceDone = true; scheduleCountdown(); }
+    }, openMs + 1200);
+    wangDialogueFollowCleanup = () => {
+      cancelled = true;
+      clearTimeout(bubbleWaitTimer);
+      clearTimeout(voiceGuardTimer);
+      if (openAudio) {
+        openAudio.removeEventListener('ended', onVoiceEnd);
+        openAudio.removeEventListener('error', onVoiceEnd);
+      }
+    };
     return;
   }
   showWangDialogue(wang, `「${turnsBeforeEnd}...」`, {
@@ -15450,41 +16087,48 @@ function showHeroHoverInfo(heroEl, allowDuringDrag = false) {
   }
   cards.push({ title: `${G.hero.name}`, icon: mechIcon, body: mechDesc });
 
-  if (C.vuln > 0) cards.push({ title: '易傷', icon: '💥', body: playerVulnerabilityDescription(C.vuln) });
-  if (C.weak > 0) cards.push({ title: '虛弱', icon: '🌀', body: `造成的攻擊傷害減少 <span class="hl-b">25%</span>（剩餘 <span class="hl-b">${C.weak}</span> 回合）。` });
-  if (C.frail > 0) cards.push({ title: '脆弱', icon: '💔', body: `從卡牌獲得的格擋減少 <span class="hl-b">25%</span>（剩餘 <span class="hl-b">${C.frail}</span> 回合）。` });
-  if (C.bonusStr) cards.push({ title: '力量', icon: '💪', body: strengthDescription(C.bonusStr) });
-  if (C.nextAtkBonus > 0) cards.push({ title: '蓄力增傷', icon: '⚡', body: `下一張攻擊牌傷害額外 <span class="hl-b">+${C.nextAtkBonus}</span>。` });
-  if (C.intangible > 0) cards.push({ title: '無實體', icon: '👻', body: `當前回合受到的所有傷害均降為 <span class="hl-b">1</span>（剩餘 <span class="hl-b">${C.intangible}</span> 回合，回合結束減少 1 層）。` });
-  if (C.cheaterMode) cards.push({ title: '作弊型態 (2×)', icon: '📝', body: '本場戰鬥最大生命值變為 <span class="hl-r">6</span>；你對敵人造成 <span class="hl-y">2 倍傷害</span>，敵人對你也造成 <span class="hl-r">2 倍傷害</span>。' });
-  if (C.artifact > 0) cards.push({ title: '人工製品', icon: '⚙️', body: `可抵禦接下來 <span class="hl-b">${C.artifact}</span> 次負面狀態（虛弱／易傷／脆弱／侵蝕）。` });
-  if (C.dexterity > 0) cards.push({ title: '敏捷', icon: '🛡️', body: `卡牌的格擋增加 <span class="hl-b">${C.dexterity}</span> 點。` });
-  if (C.poison > 0) cards.push({ title: '侵蝕', icon: '🧪', body: `回合開始時受到 <span class="hl-b">${C.poison}</span> 點穿透傷害，隨後減少 1 層。` });
-  if (C.powerRetain > 0) cards.push({ title: '固守壁壘', icon: '🔒', body: `回合結束時最多保留 <span class="hl-b">${C.powerRetain * 12}</span> 點格擋。` });
-  if (C.powerDesParity > 0) cards.push({ title: '終輪護陣', icon: '🔒', body: `每回合最多保留 <span class="hl-b">${C.powerDesParity * 16}</span> 點格擋，第 2 次換位獲得 <span class="hl-b">${C.powerDesParity * 7}</span> 點格擋。` });
-  if (C.powerDesBlade > 0) cards.push({ title: '劍聖架勢', icon: '⚔️', body: `每回合開始時獲得 ${C.powerDesBlade} 點力量，並切至 L 態。` });
-  if (C.powerDesPivotBlock > 0) cards.push({ title: '折身格劍', icon: '🛡️', body: `每攻擊敵人 1 次，獲得 <span class="hl-b">${C.powerDesPivotBlock}</span> 點格擋。` });
+  const tipIco = (k) => `<span class="sts-tip-ico">${getStatusIconSVG(k)}</span>`;
+  if (C.vuln > 0) cards.push({ title: '易傷', icon: tipIco('vuln'), body: playerVulnerabilityDescription(C.vuln) });
+  if (C.weak > 0) cards.push({ title: '虛弱', icon: tipIco('weak'), body: `造成的攻擊傷害減少 <span class="hl-b">25%</span>（剩餘 <span class="hl-b">${C.weak}</span> 回合）。` });
+  if (C.frail > 0) cards.push({ title: '脆弱', icon: tipIco('frail'), body: `從卡牌獲得的格擋減少 <span class="hl-b">25%</span>（剩餘 <span class="hl-b">${C.frail}</span> 回合）。` });
+  if (C.bonusStr) cards.push({ title: '力量', icon: tipIco('str'), body: strengthDescription(C.bonusStr) });
+  if (C.nextAtkBonus > 0) cards.push({ title: '蓄力增傷', icon: tipIco('next_atk'), body: `下一張攻擊牌傷害額外 <span class="hl-b">+${C.nextAtkBonus}</span>。` });
+  if (C.intangible > 0) cards.push({ title: '無實體', icon: tipIco('intangible'), body: `當前回合受到的所有傷害均降為 <span class="hl-b">1</span>（剩餘 <span class="hl-b">${C.intangible}</span> 回合，回合結束減少 1 層）。` });
+  if (C.cheaterMode) cards.push({ title: '作弊型態 (2×)', icon: tipIco('cheater_mode'), body: '本場戰鬥最大生命值變為 <span class="hl-r">6</span>；你對敵人造成 <span class="hl-y">2 倍傷害</span>，敵人對你也造成 <span class="hl-r">2 倍傷害</span>。' });
+  if (C.artifact > 0) cards.push({ title: '人工製品', icon: tipIco('artifact'), body: `可抵禦接下來 <span class="hl-b">${C.artifact}</span> 次負面狀態（虛弱／易傷／脆弱／侵蝕）。` });
+  if (C.dexterity > 0) cards.push({ title: '敏捷', icon: tipIco('dexterity'), body: `卡牌的格擋增加 <span class="hl-b">${C.dexterity}</span> 點。` });
+  if (C.poison > 0) cards.push({ title: '侵蝕', icon: tipIco('poison'), body: `回合開始時受到 <span class="hl-b">${C.poison}</span> 點穿透傷害，隨後減少 1 層。` });
+  if (C.forcedSort > 0) cards.push({ title: '強制整理', icon: tipIco('forced_sort'), body: '本回合只能打出 1 張牌。' });
+  if (C.drawLocked) cards.push({ title: '戰鬥專注', icon: tipIco('draw_locked'), body: '本回合不可再抽牌。' });
+  if (C.powerRetain > 0) cards.push({ title: '固守壁壘', icon: tipIco('power_retain'), body: `回合結束時最多保留 <span class="hl-b">${C.powerRetain * 12}</span> 點格擋。` });
+  if (C.powerDesParity > 0) cards.push({ title: '終輪護陣', icon: tipIco('power_des_parity'), body: `每回合最多保留 <span class="hl-b">${C.powerDesParity * 16}</span> 點格擋，第 2 次換位獲得 <span class="hl-b">${C.powerDesParity * 7}</span> 點格擋。` });
+  if (C.powerDesBlade > 0) cards.push({ title: '劍聖架勢', icon: tipIco('power_blade'), body: `每回合開始時獲得 ${C.powerDesBlade} 點力量，並切至 L 態。` });
+  if (C.powerDesPivotBlock > 0) cards.push({ title: '折身格劍', icon: tipIco('power_blk'), body: `每攻擊敵人 1 次，獲得 <span class="hl-b">${C.powerDesPivotBlock}</span> 點格擋。` });
   if ((C.powerCreativeAi || 0) + (C.powerCreativeAiUpgraded || 0) > 0) {
     const aiParts = [];
     if (C.powerCreativeAi > 0) aiParts.push(`${C.powerCreativeAi} 張無色牌`);
     if (C.powerCreativeAiUpgraded > 0) aiParts.push(`${C.powerCreativeAiUpgraded} 張已升級無色牌`);
-    cards.push({ title: '創造性AI', icon: '🤖', body: `每回合開始時，隨機將 ${aiParts.join('、')} 加入手牌。` });
+    cards.push({ title: '創造性AI', icon: tipIco('power_creative_ai'), body: `每回合開始時，隨機將 ${aiParts.join('、')} 加入手牌。` });
   }
-  if (C.powerDesFlow > 0) cards.push({ title: '流轉架勢', icon: '⚡', body: `每切換 2 次 L / R 姿態，抽 <span class="hl-b">${C.powerDesFlow}</span> 張牌（目前 ${C.flowStanceCounter || 0}/2）。` });
-  if (C.powerDesMirror > 0) cards.push({ title: '雙態過載', icon: '🔥', body: `每次切換姿態獲 <span class="hl-b">${C.powerDesMirror * 3}</span> 盾並隨機打 <span class="hl-b">${C.powerDesMirror}×3</span> 傷。` });
-  if (C.powerDesOverload) cards.push({ title: '超負荷', icon: '⚡', body: `每對敵人施加易傷時，抽 ${C.powerDesOverload} 張牌並獲得 ${C.powerDesOverloadBlock} 點格擋。` });
-  if (C.powerTdesExploitWeakness > 0) cards.push({ title: '趁勢欺人', icon: '✦', body: `虛弱的敵人受到的傷害增加 ${C.powerTdesExploitWeakness * 50}%。` });
-  if (C.powerTdesEternal > 0) cards.push({ title: '不滅核心', icon: '💜', body: `每打出 1 張牌，獲得 <span class="hl-b">${C.powerTdesEternal}</span> 點格擋。` });
-  if (C.powerTdesVoid > 0) cards.push({ title: '虛無共鳴', icon: '✨', body: `消耗牌時獲 <span class="hl-b">${C.powerTdesVoid * 4}</span> 盾並打 <span class="hl-b">${C.powerTdesVoid * 5}</span> 傷。` });
-  if (C.powerTdesAshStr > 0) cards.push({ title: '灰燼汲取', icon: '🔥', body: `每累積消耗 2 張牌獲得 <span class="hl-b">+${C.powerTdesAshStr}</span> 力量（目前 ${C.ashStrCounter || 0}/2）。` });
-  if (C.powerTdesQuarantine > 0) cards.push({ title: '緊急隔離', icon: '🚨', body: `抽到狀態或詛咒牌時，額外抽 <span class="hl-b">${C.powerTdesQuarantine}</span> 張牌並對全體造成 <span class="hl-b">${C.powerTdesQuarantine * 8}</span> 傷害。` });
-  if (C.powerTdesCounter > 0) cards.push({ title: '反擊封釘', icon: '🛡️', body: `受到攻擊時反擊 <span class="hl-b">${C.powerTdesCounter * 6}</span> 傷；完全格擋改為反擊 <span class="hl-b">${C.powerTdesCounter * 11}</span> 傷。` });
-  if (C.powerTdesDraw > 0) cards.push({ title: '灰燼汲取', icon: '🃏', body: `每回合前 2 張牌被消耗時，各額外抽 <span class="hl-b">${C.powerTdesDraw}</span> 張牌。` });
-  if (C.powerTdesGate > 0) cards.push({ title: '三重鑄門', icon: '🚪', body: `處於 D 態開始回合時，獲得 <span class="hl-b">${C.powerTdesGate * 5}</span> 點格擋並多抽 <span class="hl-b">${C.powerTdesGate}</span> 張牌。` });
-  if (C.powerAes > 0) cards.push({ title: '矩陣增幅', icon: '💠', body: `AES 爆發傷害額外 <span class="hl-b">+${C.powerAes}</span>。` });
-  if (C.powerAesMana > 0) cards.push({ title: '魔力回流', icon: '💠', body: `AES 爆發額外獲 <span class="hl-b">+${C.powerAesMana}</span> 能量。` });
-  if (C.powerAesArch > 0) cards.push({ title: '矩陣主宰', icon: '🌟', body: `每回合開始點亮 <span class="hl-b">${C.powerAesArch}</span> 步驟並獲 <span class="hl-b">${C.powerAesArch * 3}</span> 盾。` });
-  if (C.powerAesInverse > 0) cards.push({ title: '逆矩陣封存', icon: '🔷', body: `每回合第 1 次點亮新的矩陣步驟時，獲得 <span class="hl-b">${C.powerAesInverse}</span> 點格擋。` });
+  if (C.powerDesFlow > 0) cards.push({ title: '流轉架勢', icon: tipIco('power_flow'), body: `每切換 2 次 L / R 姿態，抽 <span class="hl-b">${C.powerDesFlow}</span> 張牌（目前 ${C.flowStanceCounter || 0}/2）。` });
+  if (C.powerDesMirror > 0) cards.push({ title: '雙態過載', icon: tipIco('power_mirror'), body: `每次切換姿態獲 <span class="hl-b">${C.powerDesMirror * 3}</span> 盾並隨機打 <span class="hl-b">${C.powerDesMirror}×3</span> 傷。` });
+  if (C.powerDesOverload) cards.push({ title: '超負荷', icon: tipIco('overload'), body: `每對敵人施加易傷時，抽 ${C.powerDesOverload} 張牌並獲得 ${C.powerDesOverloadBlock} 點格擋。` });
+  if (C.powerExhaustDraw > 0) cards.push({ title: '通曉萬物', icon: tipIco('power_exhaust_draw'), body: `每當你消耗 1 張牌，抽 <span class="hl-b">${C.powerExhaustDraw}</span> 張牌。` });
+  if (C.powerExhaustBlock > 0) cards.push({ title: '無懼疼痛', icon: tipIco('power_exhaust_block'), body: `每當你消耗 1 張牌，獲得 <span class="hl-b">${C.powerExhaustBlock}</span> 點格擋。` });
+  if (C.barricade) cards.push({ title: '壁壘', icon: tipIco('barricade'), body: '你的格擋不再隨回合切換消失。' });
+  if (C.powerBlockDamage > 0) cards.push({ title: '「擋」的力量', icon: tipIco('power_block_damage'), body: `每次獲得格擋，對隨機敵人造成 <span class="hl-b">${C.powerBlockDamage}</span> 點傷害。` });
+  if (C.powerTdesExploitWeakness > 0) cards.push({ title: '趁勢欺人', icon: tipIco('exploit_weakness'), body: `虛弱的敵人受到的傷害增加 ${C.powerTdesExploitWeakness * 50}%。` });
+  if (C.powerTdesEternal > 0) cards.push({ title: '不滅核心', icon: tipIco('power_eternal'), body: `每打出 1 張牌，獲得 <span class="hl-b">${C.powerTdesEternal}</span> 點格擋。` });
+  if (C.powerTdesVoid > 0) cards.push({ title: '虛無共鳴', icon: tipIco('power_void'), body: `消耗牌時獲 <span class="hl-b">${C.powerTdesVoid * 4}</span> 盾並打 <span class="hl-b">${C.powerTdesVoid * 5}</span> 傷。` });
+  if (C.powerTdesAshStr > 0) cards.push({ title: '灰燼汲取', icon: tipIco('power_ash_str'), body: `每累積消耗 2 張牌獲得 <span class="hl-b">+${C.powerTdesAshStr}</span> 力量（目前 ${C.ashStrCounter || 0}/2）。` });
+  if (C.powerTdesQuarantine > 0) cards.push({ title: '緊急隔離', icon: tipIco('power_quarantine'), body: `抽到狀態或詛咒牌時，額外抽 <span class="hl-b">${C.powerTdesQuarantine}</span> 張牌並對全體造成 <span class="hl-b">${C.powerTdesQuarantine * 8}</span> 傷害。` });
+  if (C.powerTdesCounter > 0) cards.push({ title: '反擊封釘', icon: tipIco('power_counter'), body: `受到攻擊時反擊 <span class="hl-b">${C.powerTdesCounter * 6}</span> 傷；完全格擋改為反擊 <span class="hl-b">${C.powerTdesCounter * 11}</span> 傷。` });
+  if (C.powerTdesDraw > 0) cards.push({ title: '灰燼汲取', icon: tipIco('power_draw'), body: `每回合前 2 張牌被消耗時，各額外抽 <span class="hl-b">${C.powerTdesDraw}</span> 張牌。` });
+  if (C.powerTdesGate > 0) cards.push({ title: '三重鑄門', icon: tipIco('power_tdes_gate'), body: `處於 D 態開始回合時，獲得 <span class="hl-b">${C.powerTdesGate * 5}</span> 點格擋並多抽 <span class="hl-b">${C.powerTdesGate}</span> 張牌。` });
+  if (C.powerAes > 0) cards.push({ title: '矩陣增幅', icon: tipIco('power_aes'), body: `AES 爆發傷害額外 <span class="hl-b">+${C.powerAes}</span>。` });
+  if (C.powerAesMana > 0) cards.push({ title: '魔力回流', icon: tipIco('power_mana'), body: `AES 爆發額外獲 <span class="hl-b">+${C.powerAesMana}</span> 能量。` });
+  if (C.powerAesArch > 0) cards.push({ title: '矩陣主宰', icon: tipIco('power_arch'), body: `每回合開始點亮 <span class="hl-b">${C.powerAesArch}</span> 步驟並獲 <span class="hl-b">${C.powerAesArch * 3}</span> 盾。` });
+  if (C.powerAesInverse > 0) cards.push({ title: '逆矩陣封存', icon: tipIco('power_aes_inverse'), body: `每回合第 1 次點亮新的矩陣步驟時，獲得 <span class="hl-b">${C.powerAesInverse}</span> 點格擋。` });
 
   const pop = document.getElementById('sts-info-popup');
   pop.innerHTML = cards.slice(0, 6).map(c => `
@@ -15550,22 +16194,29 @@ function showEnemyHoverInfo(e, unitEl) {
   const tr = ENEMY_TRAIT_INFO[e.behavior];
   if (tr) cards.push({ title: `${e.name} · ${tr.title}`, icon: tr.icon, body: tr.desc });
 
-  // 卡片 3+：敵人目前身上的狀態效果
-  if (e.hasImprint) cards.push({ title: `刻印 (+${(e.imprint || 0) * 10}%)`, icon: '🎯', body: `你本回合每打出 1 張牌，此敵人受到的傷害增加 <span class="hl-b">10%</span>（目前 <span class="hl-r">+${(e.imprint || 0) * 10}%</span>，回合結束後清零）。` });
+  // 卡片 3+：敵人目前身上的狀態效果（與狀態徽章使用完全對應之獨立圖示）
+  const eTipIco = (k) => `<span class="sts-tip-ico">${getStatusIconSVG(k)}</span>`;
+  if (e.hasImprint) cards.push({ title: `刻印 (+${(e.imprint || 0) * 10}%)`, icon: eTipIco('imprint'), body: `你本回合每打出 1 張牌，此敵人受到的傷害增加 <span class="hl-b">10%</span>（目前 <span class="hl-r">+${(e.imprint || 0) * 10}%</span>，回合結束後清零）。` });
   if (e.behavior === 'hc_boss_inquisitor') {
     const cnt = e.inquisitorCount || 0;
     const hasteState = e._inquisitorHasteUsed ? '（已觸發）' : '（未觸發）';
-    cards.push({ title: `明文天秤 (${cnt}/12)`, icon: '⚖️', body: `你累計每打出 <span class="hl-y">12</span> 張牌，立即強制結束回合並使審判官獲得 <span class="hl-r">+1 力量</span>（目前 <span class="hl-b">${cnt}/12</span>）。生命首次低於 50% 時觸發【律法回溯】回至半血、清負面並獲得格擋${hasteState}。擊破其格擋觸發【法典動搖】施加 1 層虛弱（每回合限 1 次）。` });
+    cards.push({ title: `明文天秤 (${cnt}/12)`, icon: eTipIco('inquisitor'), body: `你累計每打出 <span class="hl-y">12</span> 張牌，立即強制結束回合並使審判官獲得 <span class="hl-r">+1 力量</span>（目前 <span class="hl-b">${cnt}/12</span>）。生命首次低於 50% 時觸發【律法回溯】回至半血、清負面並獲得格擋${hasteState}。擊破其格擋觸發【法典動搖】施加 1 層虛弱（每回合限 1 次）。` });
   }
-  if (typeof e.clockCharge === 'number') cards.push({ title: `發條充能 (${e.clockCharge}/3)`, icon: '⚙️', body: `充能達到 <span class="hl-b">3/3</span> 時，下回合必釋放毀滅重擊「鐘塔大崩鳴」，隨後歸零並自陷 2 層易傷。` });
-  if (e.intangible > 0) cards.push({ title: '無實體', icon: '👻', body: `當前回合受到的所有傷害均降為 <span class="hl-b">1</span>（剩餘 <span class="hl-b">${e.intangible}</span> 回合，回合結束減少 1 層）。` });
-  if (e.artifact > 0) cards.push({ title: '人工製品', icon: '⚙️', body: `可抵禦接下來 <span class="hl-b">${e.artifact}</span> 次負面狀態。` });
-  if (e.vuln > 0) cards.push({ title: '易傷', icon: '💥', body: `受到的攻擊傷害增加 <span class="hl-b">50%</span>（剩餘 <span class="hl-b">${e.vuln}</span> 回合）。` });
-  if (e.poison > 0) cards.push({ title: '侵蝕', icon: '🧪', body: `行動前受到 <span class="hl-b">${e.poison}</span> 點穿透傷害，隨後減少 1 層。` });
-  if (e.weak > 0) cards.push({ title: '虛弱', icon: '🌀', body: `造成的攻擊傷害減少 <span class="hl-b">25%</span>（剩餘 <span class="hl-b">${e.weak}</span> 回合）。` });
-  if (e.invincibleCap > 0) cards.push({ title: '終焉鎖界', icon: '🛡️', body: `每回合最多承受 <span class="hl-b">${e.invincibleCap}</span> 點生命傷害（本回合尚可承受 <span class="hl-y">${Math.max(0, e.invincibleLeft)}</span> 點）。` });
-  if ((e.safetyCode || 0) > 0) cards.push({ title: `安全碼 (${e.safetyCode})`, icon: '🔐', body: `受到傷害時，將傷害降為 <span class="hl-b">1</span>，並減少 <span class="hl-y">1</span> 層安全碼（剩餘 <span class="hl-b">${e.safetyCode}</span> 層）。` });
-  if (e.str) cards.push({ title: '力量', icon: '💪', body: strengthDescription(e.str) });
+  if (typeof e.clockCharge === 'number') cards.push({ title: `發條充能 (${e.clockCharge}/3)`, icon: eTipIco('clock_charge'), body: `充能達到 <span class="hl-b">3/3</span> 時，下回合必釋放毀滅重擊「鐘塔大崩鳴」，隨後歸零並自陷 2 層易傷。` });
+  if (e.intangible > 0) cards.push({ title: '無實體', icon: eTipIco('intangible'), body: `當前回合受到的所有傷害均降為 <span class="hl-b">1</span>（剩餘 <span class="hl-b">${e.intangible}</span> 回合，回合結束減少 1 層）。` });
+  if (e.artifact > 0) cards.push({ title: '人工製品', icon: eTipIco('artifact'), body: `可抵禦接下來 <span class="hl-b">${e.artifact}</span> 次負面狀態。` });
+  if (e.vuln > 0) cards.push({ title: '易傷', icon: eTipIco('vuln'), body: `受到的攻擊傷害增加 <span class="hl-b">50%</span>（剩餘 <span class="hl-b">${e.vuln}</span> 回合）。` });
+  if (e.poison > 0) cards.push({ title: '侵蝕', icon: eTipIco('poison'), body: `行動前受到 <span class="hl-b">${e.poison}</span> 點穿透傷害，隨後減少 1 層。` });
+  if (e.weak > 0) cards.push({ title: '虛弱', icon: eTipIco('weak'), body: `造成的攻擊傷害減少 <span class="hl-b">25%</span>（剩餘 <span class="hl-b">${e.weak}</span> 回合）。` });
+  if (e.invincibleCap > 0) cards.push({ title: '終焉鎖界', icon: eTipIco('invincible'), body: `每回合最多承受 <span class="hl-b">${e.invincibleCap}</span> 點生命傷害（本回合尚可承受 <span class="hl-y">${Math.max(0, e.invincibleLeft)}</span> 點）。` });
+  if ((e.safetyCode || 0) > 0) {
+    if (e.endingDominion) {
+      cards.push({ title: `？？？的支配 (${e.safetyCode})`, icon: eTipIco('ending_dominion_code'), body: `【？？？的支配 · 安全碼】受到傷害時，將傷害降為 <span class="hl-b">1</span>，並減少 <span class="hl-y">1</span> 層（剩餘 <span class="hl-b">${e.safetyCode}</span> 層）。` });
+    } else {
+      cards.push({ title: `安全碼 (${e.safetyCode})`, icon: eTipIco('safety_code'), body: `受到傷害時，將傷害降為 <span class="hl-b">1</span>，並減少 <span class="hl-y">1</span> 層安全碼（剩餘 <span class="hl-b">${e.safetyCode}</span> 層）。` });
+    }
+  }
+  if (e.str) cards.push({ title: '力量', icon: eTipIco('str'), body: strengthDescription(e.str) });
 
   const pop = document.getElementById('sts-info-popup');
   pop.innerHTML = cards.map(c => `
@@ -15576,36 +16227,53 @@ function showEnemyHoverInfo(e, unitEl) {
   positionInfoPopup(unitEl.getBoundingClientRect());
 }
 
-// 狀態 / 減益 / 能力圖示 SVG（原版尖塔風格，無文字僅圖示＋角標數字）
+// 狀態 / 減益 / 能力圖示 SVG（原版尖塔風格，全遊戲每一種正負面效果與能力皆具獨立不重複向量圖示）
 function getStatusIconSVG(key) {
   const icons = {
     core_protocol: `<circle cx="12" cy="12" r="9" fill="#183249" stroke="#7dd3fc" stroke-width="1.8"/><path d="m13 5-5 8h5l-2 6 6-8h-5z" fill="#fde68a"/>`,
     pugnacious: `<path d="M6 17c0-4 3-6 6-6s6 2 6 6c0 4-4 4-6 2-2 2-6 2-6-2Z" fill="#fbbf24"/><g fill="#fde68a"><circle cx="4.5" cy="10" r="2.3"/><circle cx="9.5" cy="6" r="2.4"/><circle cx="14.5" cy="6" r="2.4"/><circle cx="19.5" cy="10" r="2.3"/></g>`,
     exploit_weakness: `<path d="M12 2 14 8 20 10 14 13 12 21 9 14 3 12 9 9Z" fill="#b184f4" stroke="#f1d0fe" stroke-width="1.5"/><path d="m18 3 1 3 3 1-3 1-1 3-1-3-3-1 3-1Z" fill="#ffe2a2"/>`,
     draw_locked: `<rect x="5" y="2.5" width="14" height="19" rx="2" fill="#334155" stroke="#e2e8f0" stroke-width="1.6"/><path d="m7 7 10 10m0-10L7 17" stroke="#ff555e" stroke-width="3.2" stroke-linecap="round"/>`,
-    overload: `<path d="m13 2-8 11h6l-1 9 9-12h-7z" fill="#fbbf24" stroke="#fef3c7" stroke-width="1.4"/>`,
-    back_attack: `<path d="M3 8 H19 M15 4 L19 8 L15 12 M21 16 H5 M9 12 L5 16 L9 20" fill="none" stroke="#ffb8ba" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`,
+    overload: `<rect x="4" y="5.5" width="4.5" height="13" rx="1.4" fill="#0284c7" stroke="#bae6fd" stroke-width="1.3"/><rect x="15.5" y="5.5" width="4.5" height="13" rx="1.4" fill="#0284c7" stroke="#bae6fd" stroke-width="1.3"/><path d="M8.5 9.5 L12 7 L11 12 L15.5 9.5 M8.5 14.5 L12.5 12 L11.5 17 L15.5 14.5" fill="none" stroke="#fde047" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>`,
+    back_attack: `<path d="M3.5 7.5 L10 12 L3.5 16.5 M20.5 7.5 L14 12 L20.5 16.5" fill="none" stroke="#fb7185" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.6" fill="#fecdd3" stroke="#e11d48" stroke-width="1.3"/>`,
+    back_exposed: `<circle cx="12" cy="12" r="4.2" fill="#4c0519" stroke="#fda4af" stroke-width="1.5"/><path d="M2.5 12 H7.5 M5 9.5 L7.8 12 L5 14.5 M21.5 12 H16.5 M19 9.5 L16.2 12 L19 14.5" fill="none" stroke="#fb7185" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
     block: `<path d="M12 2.5 L20 5.5 V12.5 C20 17 16.2 20.4 12 22 C7.8 20.4 4 17 4 12.5 V5.5 Z" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.6"/><path d="M12 4.5 V19.8" stroke="#7dd3fc" stroke-width="1.2" opacity="0.65"/>`,
+    dexterity: `<path d="M19.5 4.2 C13.2 4.2 7.6 8.2 5.2 15.2 L4 19.8 L8.8 18.6 C15.6 16.2 19.5 10.8 19.5 4.2 Z" fill="#10b981" stroke="#d1fae5" stroke-width="1.5" stroke-linejoin="round"/><path d="M4.8 19.2 L16.8 7.2 M10 14 L9.2 10.5 M13.4 10.6 L12.8 7.8" fill="none" stroke="#ecfdf5" stroke-width="1.4" stroke-linecap="round"/>`,
     vuln: `<path d="M12 2.5 L20.5 6 V12.5 C20.5 17.2 16.5 20.5 12 22 C7.5 20.5 3.5 17.2 3.5 12.5 V6 Z" fill="#ea580c" stroke="#fed7aa" stroke-width="1.5"/><path d="M13.5 4.2 L9.5 11.2 L13.8 11.6 L10.2 19.6" fill="none" stroke="#fef08a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>`,
     weak: `<path d="M6 18 L17.5 6.5 M14 5.5 L18.5 10 M5 15 L9 19" stroke="#d8b4fe" stroke-width="2.2" stroke-linecap="round"/><path d="M10.5 10.5 L13.5 13.5" stroke="#1e1033" stroke-width="2.5"/><path d="M15.5 14 V20 M13 17.5 L15.5 20.3 L18 17.5" fill="none" stroke="#f0abfc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
     poison: `<path d="M12 2.5 C9 7 5 10.2 5 15 A7 7 0 0 0 19 15 C19 10.2 15 7 12 2.5 Z" fill="#166534" stroke="#86efac" stroke-width="1.8"/><path d="M8.5 15 Q8.6 18 11.4 18.6" fill="none" stroke="#dcfce7" stroke-width="1.6"/>`,
     frail: `<path d="M4.2 5.5 L10.6 3.5 L9.8 11.2 L11.5 14 L9.2 20.6 C6.1 19 4.2 16 4.2 12.4 Z" fill="#06b6d4" stroke="#cffafe" stroke-width="1.3"/><path d="M19.8 5.5 L13.4 3.5 L14.2 10.8 L12.4 14.2 L14.8 20.6 C17.9 19 19.8 16 19.8 12.4 Z" fill="#0891b2" stroke="#cffafe" stroke-width="1.3"/>`,
     str: `<path d="M12 3 L19 10.5 H14.8 V20.5 H9.2 V10.5 H5 Z" fill="#f97316" stroke="#fef08a" stroke-width="1.5" stroke-linejoin="round"/>`,
     crack: `<rect x="5" y="11" width="14" height="10" rx="2.5" fill="#dc2626" stroke="#fecaca" stroke-width="1.5"/><path d="M8.5 11 V7.5 A3.5 3.5 0 0 1 15.5 6.5" fill="none" stroke="#fca5a5" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15.8" r="1.7" fill="#fef08a"/>`,
-    next_atk: `<path d="M13.5 2.5 L5.5 13 H11.5 L10 21.5 L18.5 10.8 H12.5 Z" fill="#facc15" stroke="#fef9c3" stroke-width="1.3" stroke-linejoin="round"/>`,
+    next_atk: `<path d="M12 2.5 L15.2 9.5 L21.5 11 L15.8 14.8 L17.5 21.2 L12 17.4 L6.5 21.2 L8.2 14.8 L2.5 11 L8.8 9.5 Z" fill="#dc2626" stroke="#fde047" stroke-width="1.4" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.4" fill="#fef9c3"/>`,
     artifact: `<circle cx="12" cy="12" r="6.8" fill="#b45309" stroke="#fde047" stroke-width="1.8"/><circle cx="12" cy="12" r="2.8" fill="#fef08a"/><path d="M12 2.2 V4.6 M12 19.4 V21.8 M2.2 12 H4.6 M19.4 12 H21.8 M5 5 L6.8 6.8 M17.2 17.2 L19 19 M19 5 L17.2 6.8 M6.8 17.2 L5 19" stroke="#fde047" stroke-width="1.8" stroke-linecap="round"/>`,
     intangible: `<path d="M6.2 20.5 V11.5 C6.2 6.8 8.7 4 12 4 C15.3 4 17.8 6.8 17.8 11.5 V20.5 L15.2 18.2 L12 20.8 L8.8 18.2 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round"/><circle cx="9.8" cy="11.2" r="1.6" fill="#0f172a"/><circle cx="14.2" cy="11.2" r="1.6" fill="#0f172a"/><circle cx="9.8" cy="11.2" r="0.65" fill="#38bdf8"/><circle cx="14.2" cy="11.2" r="0.65" fill="#38bdf8"/>`,
-    power_blk: `<path d="M12 2.8 L19.5 5.8 V12.5 C19.5 16.8 16 20 12 21.5 C8 20 4.5 16.8 4.5 12.5 V5.8 Z" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.6"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="#e0f2fe" stroke-width="1.6"/>`,
+    dread_dominion: `<path d="M2.2 12 C5.2 6.5 8.6 4.8 12 4.8 C15.4 4.8 18.8 6.5 21.8 12 C18.8 17.5 15.4 19.2 12 19.2 C8.6 19.2 5.2 17.5 2.2 12 Z" fill="#3b0764" stroke="#f0abfc" stroke-width="1.7"/><circle cx="12" cy="12" r="4.1" fill="#be123c" stroke="#fda4af" stroke-width="1.2"/><path d="M12 8.8 V15.2" stroke="#09030f" stroke-width="2" stroke-linecap="round"/>`,
+    ending_dominion: `<path d="M3.2 17.2 L5.5 6.8 L9.5 11.2 L12 4.2 L14.5 11.2 L18.5 6.8 L20.8 17.2 Z" fill="#180529" stroke="#38e8ff" stroke-width="1.5" stroke-linejoin="round"/><path d="M4.2 19.6 H19.8" stroke="#ff2a6d" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="13.2" r="2.1" fill="#ff2a6d" stroke="#fde047" stroke-width="1"/>`,
+    ending_dominion_code: `<polygon points="12,2.2 20.6,6.8 20.6,17.2 12,21.8 3.4,17.2 3.4,6.8" fill="#1b072e" stroke="#e879f9" stroke-width="1.6"/><path d="M9.6 10.2 A2.4 2.4 0 1 1 13.8 11.8 C13 12.6 12 13 12 14.3" fill="none" stroke="#38e8ff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.3" fill="#ff2a6d"/>`,
+    forced_sort: `<rect x="4.5" y="3" width="15" height="18" rx="2.2" fill="#4c1d95" stroke="#f0abfc" stroke-width="1.6"/><path d="M12 7.5 V16.5 M9.8 9.6 L12 7.5" fill="none" stroke="#fde047" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 18.5 L19.5 5.5" stroke="#fb7185" stroke-width="1.6" stroke-dasharray="2.4 2" opacity="0.85"/>`,
+    power_blk: `<circle cx="9.2" cy="13.5" r="5.6" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.6"/><circle cx="9.2" cy="13.5" r="2.2" fill="#dbeafe"/><path d="M11.5 11.2 L20.2 3.2 M16.5 4.2 L20.2 7.8 M13 13 L16.2 16.2" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>`,
     power_retain: `<path d="M12 2.5 L19.5 5.5 V12.5 C19.5 16.8 16 20.2 12 21.8 C8 20.2 4.5 16.8 4.5 12.5 V5.5 Z" fill="#a16207" stroke="#fde047" stroke-width="1.5"/><rect x="8.8" y="11" width="6.4" height="5.2" rx="1" fill="#fef08a"/><path d="M10 11 V9.2 A2 2 0 0 1 14 9.2 V11" fill="none" stroke="#fef08a" stroke-width="1.5"/>`,
     power_aes: `<polygon points="12,2.5 21.5,12 12,21.5 2.5,12" fill="#0284c7" stroke="#bae6fd" stroke-width="1.6"/><polygon points="12,6.8 17.2,12 12,17.2 6.8,12" fill="#7dd3fc"/>`,
     power_mirror: `<circle cx="9.2" cy="12" r="5.2" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.4"/><circle cx="14.8" cy="12" r="5.2" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.4" opacity="0.9"/>`,
     power_flow: `<path d="M5 9.5 A7.5 7.5 0 0 1 18.5 7.5" fill="none" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round"/><path d="M15.5 4.8 L19.2 7.8 L15.5 10.2" fill="none" stroke="#fef08a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 14.5 A7.5 7.5 0 0 1 5.5 16.5" fill="none" stroke="#38bdf8" stroke-width="2.1" stroke-linecap="round"/><path d="M8.5 19.2 L4.8 16.2 L8.5 13.8" fill="none" stroke="#bae6fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`,
     power_blade: `<path d="M5 19 L18.5 5.5 M19 19 L5.5 5.5" stroke="#fbbf24" stroke-width="2.3" stroke-linecap="round"/><path d="M4.5 15 L9 19.5 M19.5 15 L15 19.5" stroke="#fef08a" stroke-width="2" stroke-linecap="round"/>`,
+    power_creative_ai: `<rect x="6" y="6" width="12" height="12" rx="3" fill="#0f766e" stroke="#5eead4" stroke-width="1.6"/><circle cx="9.5" cy="11" r="1.4" fill="#fef08a"/><circle cx="14.5" cy="11" r="1.4" fill="#fef08a"/><path d="M9.2 14.6 H14.8 M12 2.4 V5.8 M12 18.2 V21.6 M2.4 12 H5.8 M18.2 12 H21.6" stroke="#99f6e4" stroke-width="1.7" stroke-linecap="round"/>`,
+    power_exhaust_draw: `<path d="M3.2 6.5 C6 5.2 9.5 5.6 12 7.5 C14.5 5.6 18 5.2 20.8 6.5 V18.8 C18 17.6 14.5 18 12 19.8 C9.5 18 6 17.6 3.2 18.8 Z" fill="#1e3a8a" stroke="#93c5fd" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 7.5 V19.6 M12 2.5 L13.4 4.8 L12 5.8 L10.6 4.8 Z" stroke="#fde047" stroke-width="1.4" fill="#fde047"/>`,
+    power_exhaust_block: `<path d="M12 2.8 L19.6 6 V12.6 C19.6 16.8 16.2 20.2 12 21.8 C7.8 20.2 4.4 16.8 4.4 12.6 V6 Z" fill="#7c2d12" stroke="#fdba74" stroke-width="1.6"/><path d="M12 17.5 C9.2 16 8.5 13 10.6 10.6 C11 12 12.2 11.4 12.4 9 C14.8 11 15.4 15.2 12 17.5 Z" fill="#fb923c" stroke="#fef08a" stroke-width="1"/>`,
+    barricade: `<path d="M4 20.5 V7.5 H7.2 V10.5 H10.2 V7.5 H13.8 V10.5 H16.8 V7.5 H20 V20.5 Z" fill="#475569" stroke="#f8fafc" stroke-width="1.5" stroke-linejoin="round"/><rect x="9.6" y="14" width="4.8" height="6.5" rx="2.4" fill="#1e293b" stroke="#fbbf24" stroke-width="1.2"/>`,
+    power_block_damage: `<path d="M12 3.2 L19 6.5 V13 C19 16.8 15.8 19.8 12 21.2 C8.2 19.8 5 16.8 5 13 V6.5 Z" fill="#991b1b" stroke="#fca5a5" stroke-width="1.5"/><path d="M12 1.6 L13.2 4.6 H10.8 Z M21.4 9.5 L18.4 10.8 V8.2 Z M2.6 9.5 L5.6 10.8 V8.2 Z M9 11.5 L15 11.5 L12 16.8 Z" fill="#fde047"/>`,
     power_eternal: `<path d="M12 20.5 C12 20.5 4 15.2 4 9.2 A4.5 4.5 0 0 1 12 6.6 A4.5 4.5 0 0 1 20 9.2 C20 15.2 12 20.5 12 20.5 Z" fill="#9333ea" stroke="#f5d0fe" stroke-width="1.5"/>`,
     power_void: `<path d="M12 2.5 L14.6 9.4 L21.5 12 L14.6 14.6 L12 21.5 L9.4 14.6 L2.5 12 L9.4 9.4 Z" fill="#c084fc" stroke="#fae8ff" stroke-width="1.3"/>`,
+    power_ash_str: `<path d="M12 2.8 C15.2 6.8 18.2 10 18.2 14.2 A6.2 6.2 0 0 1 5.8 14.2 C5.8 10.6 8.2 8.2 9.4 6.5 C9.8 8.4 11 8.8 12 2.8 Z" fill="#b91c1c" stroke="#fdba74" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 10.2 L15 14 H13.2 V18 H10.8 V14 H9 Z" fill="#fde047"/>`,
+    power_quarantine: `<path d="M6.5 17.5 V11.5 A5.5 5.5 0 0 1 17.5 11.5 V17.5 Z" fill="#dc2626" stroke="#fecaca" stroke-width="1.5"/><rect x="4.5" y="17.5" width="15" height="3.2" rx="1.2" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.1"/><path d="M12 2.4 V4.8 M4.4 5.8 L6.2 7.4 M19.6 5.8 L17.8 7.4" stroke="#fde047" stroke-width="1.9" stroke-linecap="round"/>`,
+    power_counter: `<circle cx="12" cy="12" r="5.2" fill="#1e293b" stroke="#fbbf24" stroke-width="1.6"/><path d="M12 2 L13.8 6.8 H10.2 Z M12 22 L13.8 17.2 H10.2 Z M2 12 L6.8 13.8 V10.2 Z M22 12 L17.2 13.8 V10.2 Z" fill="#f97316" stroke="#fef08a" stroke-width="0.9"/><circle cx="12" cy="12" r="2" fill="#fde047"/>`,
     power_draw: `<rect x="4.5" y="6" width="9.5" height="13" rx="1.6" fill="#7e22ce" stroke="#e9d5ff" stroke-width="1.3" transform="rotate(-10 9 12)"/><rect x="10" y="5" width="9.5" height="13" rx="1.6" fill="#a855f7" stroke="#fae8ff" stroke-width="1.4" transform="rotate(8 14 12)"/>`,
     power_mana: `<path d="M12 2.8 C12 2.8 18.8 10.6 18.8 14.8 A6.8 6.8 0 0 1 5.2 14.8 C5.2 10.6 12 2.8 12 2.8 Z" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.5"/><circle cx="10.2" cy="14.5" r="1.8" fill="#bae6fd"/>`,
     power_arch: `<rect x="4" y="4" width="6.8" height="6.8" rx="1.4" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.2"/><rect x="13.2" y="4" width="6.8" height="6.8" rx="1.4" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.2"/><rect x="4" y="13.2" width="6.8" height="6.8" rx="1.4" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.2"/><rect x="13.2" y="13.2" width="6.8" height="6.8" rx="1.4" fill="#7dd3fc" stroke="#e0f2fe" stroke-width="1.2"/>`,
+    power_des_parity: `<circle cx="12" cy="12" r="8.6" fill="#064e3b" stroke="#6ee7b7" stroke-width="1.7"/><path d="M12 3.6 V20.4 M3.6 12 H20.4" stroke="#34d399" stroke-width="1.3" opacity="0.7"/><polygon points="12,6.4 17.2,12 12,17.6 6.8,12" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.3"/>`,
+    power_tdes_gate: `<path d="M4.5 20.5 V10 A7.5 7.5 0 0 1 19.5 10 V20.5 Z" fill="#312e81" stroke="#c4b5fd" stroke-width="1.6"/><path d="M9.5 20.5 V11.5 M14.5 20.5 V11.5 M4.5 11.5 H19.5" stroke="#a78bfa" stroke-width="1.4"/><circle cx="7.2" cy="8.2" r="1.2" fill="#fde047"/><circle cx="12" cy="6.4" r="1.3" fill="#fde047"/><circle cx="16.8" cy="8.2" r="1.2" fill="#fde047"/>`,
+    power_aes_inverse: `<polygon points="12,21.6 3.6,16.8 3.6,7.2 12,2.4 20.4,7.2 20.4,16.8" fill="#172554" stroke="#60a5fa" stroke-width="1.6"/><polygon points="12,16.8 7.5,9.2 16.5,9.2" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.2"/>`,
     invincible: `<polygon points="12,2.2 20.5,6.8 20.5,16.8 12,21.8 3.5,16.8 3.5,6.8" fill="#7c2d12" stroke="#f0d788" stroke-width="1.6"/><path d="M12 6.2 L16.2 8.8 V14.2 L12 17 L7.8 14.2 V8.8 Z" fill="#d97706" stroke="#fef3c7" stroke-width="1.2"/>`,
     imprint: `<circle cx="12" cy="12" r="8.2" fill="#4c0519" stroke="#fb7185" stroke-width="1.7"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fde047" stroke-width="1.6"/><circle cx="12" cy="12" r="1.7" fill="#fef08a"/><path d="M12 1.8 V5.6 M12 18.4 V22.2 M1.8 12 H5.6 M18.4 12 H22.2" stroke="#fda4af" stroke-width="1.7" stroke-linecap="round"/>`,
     hc_armor: `<path d="M12 2.4 L19.8 5.6 V12.4 C19.8 17 16.2 20.4 12 22 C7.8 20.4 4.2 17 4.2 12.4 V5.6 Z" fill="#475569" stroke="#fde68a" stroke-width="1.7"/><path d="M12 5 V19 M6.5 10.2 H17.5" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round"/>`,
@@ -15627,6 +16295,7 @@ let statusHoldTimer = null;
 function createStatusBadge(cls, iconKey, countText, title, icon, descHtml) {
   const sp = document.createElement('span');
   sp.className = `mini-badge ${cls}`;
+  sp.dataset.iconKey = iconKey;
   sp.setAttribute('aria-label', `${title}${countText ? ' ' + countText : ''}`);
   sp.innerHTML = `${getStatusIconSVG(iconKey)}${countText !== '' && countText !== null && countText !== undefined ? `<span class="sb-num">${countText}</span>` : ''}`;
   const showTip = () => {
@@ -15634,7 +16303,7 @@ function createStatusBadge(cls, iconKey, countText, title, icon, descHtml) {
     const pop = document.getElementById('sts-info-popup');
     pop.innerHTML = `
       <div class="sts-tip-card">
-        <div class="sts-tip-title"><span>${title}</span><span>${icon}</span></div>
+        <div class="sts-tip-title"><span>${title}</span><span class="sts-tip-ico">${getStatusIconSVG(iconKey)}</span></div>
         <div class="sts-tip-body">${descHtml}</div>
       </div>`;
     positionInfoPopup(sp.getBoundingClientRect());
@@ -15745,7 +16414,11 @@ function hitEnemy(e, dmg, ignoreBlock = false, isAttack = false, includesWeakBon
   if (rem > 0 && (e.safetyCode || 0) > 0) {
     rem = 1;
     e.safetyCode--;
-    popUnitText(el, e.safetyCode > 0 ? `🔐 安全碼 →1 (剩${e.safetyCode})` : '🔓 安全碼破除!', '#38e8ff');
+    if (e.endingDominion) {
+      popUnitText(el, e.safetyCode > 0 ? `？？？的支配 →1 (剩${e.safetyCode})` : '？？？的支配破除!', '#38e8ff');
+    } else {
+      popUnitText(el, e.safetyCode > 0 ? `🔐 安全碼 →1 (剩${e.safetyCode})` : '🔓 安全碼破除!', '#38e8ff');
+    }
   }
   if (rem > 0 && e.invincibleCap > 0) {
     const capLeft = Math.max(0, e.invincibleLeft || 0);
@@ -17564,11 +18237,13 @@ function renderCombat() {
   }
 
   const dreadDomBadge = (G.dreadMode && (G.act === 2 || C.kind !== 'boss')) ? getActiveDreadDominion() : null;
+  const endingDomBadge = !!(G.endingMode && !G.tutorial && C.kind !== 'primordial_boss');
   const hb = document.getElementById('hero-badges');
   const hbSig = [
     flankSurvivors.length === 2 ? C.facingFlank : '',
     C.intangible, C.vuln, C.weak, C.frail, C.nextAtkBonus, C.bonusStr, C.artifact, C.dexterity, C.poison,
     dreadDomBadge ? dreadDomBadge.id : '',
+    endingDomBadge ? 1 : 0,
     C.powerRetain, C.powerAes, C.powerDesMirror, C.powerDesFlow, C.flowStanceCounter, C.powerDesBlade,
     C.powerDesPivotBlock, C.powerCreativeAi, C.powerCreativeAiUpgraded,
     C.powerDesOverload, C.powerDesOverloadBlock, C.powerTdesEternal, C.powerTdesExploitWeakness, C.powerTdesVoid, C.powerTdesDraw,
@@ -17586,53 +18261,57 @@ function renderCombat() {
         '本場戰鬥最大生命值變為 <span class="hl-r">6</span>；你對敵人造成 <span class="hl-y">2 倍傷害</span>，敵人對你也造成 <span class="hl-r">2 倍傷害</span>。'));
     }
     if (flankSurvivors.length === 2) {
-      hbFrag.appendChild(createStatusBadge('mb-vuln', 'back_attack', C.facingFlank === 'left' ? '←' : '→', '背對', '↔',
+      hbFrag.appendChild(createStatusBadge('mb-vuln', 'back_exposed', C.facingFlank === 'left' ? '←' : '→', '背對', '🔄',
         '指定敵人施放卡牌或投擲藥水即可轉向。從背後受到的攻擊傷害提高 50%。擊倒其中一手後解除。'));
     }
     if (C.intangible > 0) hbFrag.appendChild(createStatusBadge('mb-ghost', 'intangible', `${C.intangible}`, '無實體', '👻', `當前回合受到的所有傷害均降為 <span class="hl-b">1</span>（剩餘 <span class="hl-b">${C.intangible}</span> 回合，回合結束減少 1 層）。`));
     if (C.vuln > 0) hbFrag.appendChild(createStatusBadge('mb-vuln', 'vuln', `${C.vuln}`, '易傷', '💥', playerVulnerabilityDescription(C.vuln)));
     if (C.weak > 0) hbFrag.appendChild(createStatusBadge('mb-weak', 'weak', `${C.weak}`, '虛弱', '🌀', `你造成的攻擊傷害減少 <span class="hl-b">25%</span>（剩餘 <span class="hl-b">${C.weak}</span> 回合）。`));
     if (C.frail > 0) hbFrag.appendChild(createStatusBadge('mb-frail', 'frail', `${C.frail}`, '脆弱', '💔', `從卡牌獲得的格擋減少 <span class="hl-b">25%</span>（剩餘 <span class="hl-b">${C.frail}</span> 回合）。`));
-    if (C.nextAtkBonus > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'next_atk', `+${C.nextAtkBonus}`, '蓄力增傷', '⚡', `本回合下一張攻擊牌傷害額外 <span class="hl-b">+${C.nextAtkBonus}</span>。`));
+    if (C.nextAtkBonus > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'next_atk', `+${C.nextAtkBonus}`, '蓄力增傷', '💥', `本回合下一張攻擊牌傷害額外 <span class="hl-b">+${C.nextAtkBonus}</span>。`));
     if (C.bonusStr) hbFrag.appendChild(createStatusBadge('mb-mech', 'str', C.bonusStr > 0 ? `+${C.bonusStr}` : String(C.bonusStr), '力量', '💪', strengthDescription(C.bonusStr)));
     if (C.artifact > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'artifact', `${C.artifact}`, '人工製品', '⚙️', `可抵禦接下來 <span class="hl-b">${C.artifact}</span> 次負面狀態。`));
-    if (C.dexterity > 0) hbFrag.appendChild(createStatusBadge('mb-blk', 'block', `+${C.dexterity}`, '敏捷', '🛡️', `卡牌的格擋增加 ${C.dexterity} 點。`));
+    if (C.dexterity > 0) hbFrag.appendChild(createStatusBadge('mb-blk', 'dexterity', `+${C.dexterity}`, '敏捷', '🪶', `卡牌的格擋增加 ${C.dexterity} 點。`));
     if (C.poison > 0) hbFrag.appendChild(createStatusBadge('mb-poison', 'poison', `${C.poison}`, '侵蝕', '🧪', `回合開始時受到 ${C.poison} 點穿透傷害，隨後減少 1 層。`));
     if (dreadDomBadge) {
-      hbFrag.appendChild(createStatusBadge('mb-crack', 'crack', '👁', dreadDomBadge.name, '👁️', dreadDomBadge.desc));
+      hbFrag.appendChild(createStatusBadge('mb-crack', 'dread_dominion', '👁', dreadDomBadge.name, '👁️', dreadDomBadge.desc));
+    }
+    if (endingDomBadge) {
+      hbFrag.appendChild(createStatusBadge('mb-crack', 'ending_dominion', '?', '？？？的支配', '❓',
+        '結局模式壓迫：迎戰終幕「原初之王」前的所有戰鬥，普通敵人與菁英開場獲得 <span class="hl-b">1</span> 層「安全碼」，首領獲得 <span class="hl-y">2</span> 層（日月雙子星各 <span class="hl-b">1</span> 層、終焉「CodeName:Lee」為 <span class="hl-b">1</span> 層）。'));
     }
     if (C.powerRetain > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'power_retain', `${C.powerRetain * 12}`, '固守壁壘', '🔒', `回合結束時最多保留 <span class="hl-b">${C.powerRetain * 12}</span> 點格擋至下回合。`));
     if (C.powerAes > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'power_aes', `+${C.powerAes}`, '矩陣增幅', '💠', `每次 AES Round 爆發額外造成 <span class="hl-b">+${C.powerAes}</span> 全體傷害。`));
-    if (C.powerDesMirror > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'power_mirror', C.powerDesMirror > 1 ? `${C.powerDesMirror}` : '', '雙態過載', '🔥', `每次切換 L/R 姿態獲 <span class="hl-b">${C.powerDesMirror * 3}</span> 格擋並對隨機敵人觸發 <span class="hl-b">${C.powerDesMirror}</span> 次 3 點傷害。`));
-    if (C.powerDesFlow > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'power_flow', `${C.flowStanceCounter || 0}/2`, '流轉架勢', '⚡', `每切換 2 次 L/R 姿態，抽 <span class="hl-b">${C.powerDesFlow}</span> 張牌（目前 ${C.flowStanceCounter || 0}/2）。`));
+    if (C.powerDesMirror > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'power_mirror', C.powerDesMirror > 1 ? `${C.powerDesMirror}` : '', '雙態過載', '☯️', `每次切換 L/R 姿態獲 <span class="hl-b">${C.powerDesMirror * 3}</span> 格擋並對隨機敵人觸發 <span class="hl-b">${C.powerDesMirror}</span> 次 3 點傷害。`));
+    if (C.powerDesFlow > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'power_flow', `${C.flowStanceCounter || 0}/2`, '流轉架勢', '🔁', `每切換 2 次 L/R 姿態，抽 <span class="hl-b">${C.powerDesFlow}</span> 張牌（目前 ${C.flowStanceCounter || 0}/2）。`));
     if (C.powerDesBlade > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'power_blade', `+${C.powerDesBlade}`, '劍聖架勢', '⚔️', `每回合開始時獲 ${C.powerDesBlade} 點力量，並切至 L 態。`));
-    if (C.powerDesPivotBlock > 0) hbFrag.appendChild(createStatusBadge('mb-blk', 'power_blk', `+${C.powerDesPivotBlock}`, '折身格劍', '🛡️', `每攻擊敵人 1 次，獲得 <span class="hl-b">${C.powerDesPivotBlock}</span> 點格擋。`));
+    if (C.powerDesPivotBlock > 0) hbFrag.appendChild(createStatusBadge('mb-blk', 'power_blk', `+${C.powerDesPivotBlock}`, '折身格劍', '🗡️', `每攻擊敵人 1 次，獲得 <span class="hl-b">${C.powerDesPivotBlock}</span> 點格擋。`));
     if ((C.powerCreativeAi || 0) + (C.powerCreativeAiUpgraded || 0) > 0) {
       const aiCnt = (C.powerCreativeAi || 0) + (C.powerCreativeAiUpgraded || 0);
       const aiDescParts = [];
       if (C.powerCreativeAi > 0) aiDescParts.push(`${C.powerCreativeAi} 張無色牌`);
       if (C.powerCreativeAiUpgraded > 0) aiDescParts.push(`${C.powerCreativeAiUpgraded} 張已升級無色牌`);
-      hbFrag.appendChild(createStatusBadge('mb-mech', 'power_arch', `+${aiCnt}`, '創造性AI', '🤖', `每回合開始時，隨機將 ${aiDescParts.join('、')} 加入手牌。`));
+      hbFrag.appendChild(createStatusBadge('mb-mech', 'power_creative_ai', `+${aiCnt}`, '創造性AI', '🤖', `每回合開始時，隨機將 ${aiDescParts.join('、')} 加入手牌。`));
     }
-    if (C.forcedSort > 0) hbFrag.appendChild(createStatusBadge('mb-weak', 'weak', '1', '強制整理', '☣️', '本回合只能打出 1 張牌。'));
+    if (C.forcedSort > 0) hbFrag.appendChild(createStatusBadge('mb-weak', 'forced_sort', '1', '強制整理', '☣️', '本回合只能打出 1 張牌。'));
     if (C.drawLocked) hbFrag.appendChild(createStatusBadge('mb-mech', 'draw_locked', '', '戰鬥專注', '⊘', '本回合不可再抽牌。'));
-    if (C.powerExhaustDraw > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'power_eternal', C.powerExhaustDraw, '通曉萬物', '📖', '每當你消耗 1 張牌，抽 ' + C.powerExhaustDraw + ' 張牌。'));
-    if (C.powerExhaustBlock > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'invincible', C.powerExhaustBlock, '無懼疼痛', '🛡️', '每當你消耗 1 張牌，獲得 ' + C.powerExhaustBlock + ' 點格擋。'));
-    if (C.barricade) hbFrag.appendChild(createStatusBadge('mb-mech', 'invincible', '', '壁壘', '🛡️', '你的格擋不再隨回合切換消失。'));
-    if (C.powerBlockDamage > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'power_eternal', C.powerBlockDamage, '「擋」的力量', '⚔️', '每次獲得格擋，對隨機敵人造成 ' + C.powerBlockDamage + ' 點傷害。'));
+    if (C.powerExhaustDraw > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'power_exhaust_draw', C.powerExhaustDraw, '通曉萬物', '📖', '每當你消耗 1 張牌，抽 ' + C.powerExhaustDraw + ' 張牌。'));
+    if (C.powerExhaustBlock > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'power_exhaust_block', C.powerExhaustBlock, '無懼疼痛', '🔥', '每當你消耗 1 張牌，獲得 ' + C.powerExhaustBlock + ' 點格擋。'));
+    if (C.barricade) hbFrag.appendChild(createStatusBadge('mb-mech', 'barricade', '', '壁壘', '🏰', '你的格擋不再隨回合切換消失。'));
+    if (C.powerBlockDamage > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'power_block_damage', C.powerBlockDamage, '「擋」的力量', '🔨', '每次獲得格擋，對隨機敵人造成 ' + C.powerBlockDamage + ' 點傷害。'));
     if (C.powerDesOverload) hbFrag.appendChild(createStatusBadge('mb-mech', 'overload', String(C.powerDesOverload), '超負荷', '⚡', `每對敵人施加易傷時，抽 ${C.powerDesOverload} 張牌並獲得 ${C.powerDesOverloadBlock} 點格擋。`));
     if (C.powerTdesExploitWeakness > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'exploit_weakness', `+${C.powerTdesExploitWeakness * 50}%`, '趁勢欺人', '✦', `虛弱的敵人受到的傷害增加 ${C.powerTdesExploitWeakness * 50}%。`));
     if (C.powerTdesEternal > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'power_eternal', C.powerTdesEternal > 1 ? `${C.powerTdesEternal}` : '', '不滅核心', '💜', `每打出 1 張牌，獲得 ${C.powerTdesEternal} 點格擋。`));
     if (C.powerTdesVoid > 0) hbFrag.appendChild(createStatusBadge('mb-weak', 'power_void', `${C.powerTdesVoid * 5}`, '虛無共鳴', '✨', `每當有牌進入消耗堆（含虛無），獲得 <span class="hl-b">${C.powerTdesVoid * 4}</span> 格擋並對隨機敵人造成 <span class="hl-b">${C.powerTdesVoid * 5}</span> 傷害。`));
-    if (C.powerTdesAshStr > 0) hbFrag.appendChild(createStatusBadge('mb-weak', 'power_ash_str', `${C.ashStrCounter || 0}/2`, '灰燼汲取', '🔥', `每累積 2 張牌進入消耗堆，獲得 <span class="hl-b">+${C.powerTdesAshStr}</span> 力量（目前 ${C.ashStrCounter || 0}/2）。`));
+    if (C.powerTdesAshStr > 0) hbFrag.appendChild(createStatusBadge('mb-weak', 'power_ash_str', `${C.ashStrCounter || 0}/2`, '灰燼汲取', '🌋', `每累積 2 張牌進入消耗堆，獲得 <span class="hl-b">+${C.powerTdesAshStr}</span> 力量（目前 ${C.ashStrCounter || 0}/2）。`));
     if (C.powerTdesQuarantine > 0) hbFrag.appendChild(createStatusBadge('mb-blk', 'power_quarantine', `${C.powerTdesQuarantine * 8}`, '緊急隔離', '🚨', `抽到狀態或詛咒牌時，額外抽 <span class="hl-b">${C.powerTdesQuarantine}</span> 張牌並對全體造成 <span class="hl-b">${C.powerTdesQuarantine * 8}</span> 傷害。`));
-    if (C.powerTdesCounter > 0) hbFrag.appendChild(createStatusBadge('mb-blk', 'power_counter', `${C.powerTdesCounter * 11}`, '反擊封釘', '🛡️', `受到攻擊時對攻擊者反擊 <span class="hl-b">${C.powerTdesCounter * 6}</span> 傷；完全格擋改為反擊 <span class="hl-b">${C.powerTdesCounter * 11}</span> 傷。`));
+    if (C.powerTdesCounter > 0) hbFrag.appendChild(createStatusBadge('mb-blk', 'power_counter', `${C.powerTdesCounter * 11}`, '反擊封釘', '📌', `受到攻擊時對攻擊者反擊 <span class="hl-b">${C.powerTdesCounter * 6}</span> 傷；完全格擋改為反擊 <span class="hl-b">${C.powerTdesCounter * 11}</span> 傷。`));
     if (C.powerTdesDraw > 0) hbFrag.appendChild(createStatusBadge('mb-weak', 'power_draw', `${C.powerTdesDraw}`, '灰燼汲取', '🃏', `每回合前 2 張牌進入消耗堆時，各額外抽 ${C.powerTdesDraw} 張牌。`));
-    if (C.powerAesMana > 0) hbFrag.appendChild(createStatusBadge('mb-blk', 'power_mana', `+${C.powerAesMana}`, '魔力回流', '💠', `每次觸發 AES 爆發時，額外獲得 <span class="hl-b">${C.powerAesMana}</span> 點能量。`));
+    if (C.powerAesMana > 0) hbFrag.appendChild(createStatusBadge('mb-blk', 'power_mana', `+${C.powerAesMana}`, '魔力回流', '💧', `每次觸發 AES 爆發時，額外獲得 <span class="hl-b">${C.powerAesMana}</span> 點能量。`));
     if (C.powerAesArch > 0) hbFrag.appendChild(createStatusBadge('mb-blk', 'power_arch', `${C.powerAesArch}`, '矩陣主宰', '🌟', `每回合開始自動點亮 <span class="hl-b">${C.powerAesArch}</span> 個矩陣步驟並獲 <span class="hl-b">${C.powerAesArch * 3}</span> 格擋。`));
-    if (C.powerDesParity > 0) hbFrag.appendChild(createStatusBadge('mb-blk', 'power_retain', `${C.powerDesParity * 16}`, '終輪護陣', '🛡️', `每回合保留最多 ${C.powerDesParity * 16} 點格擋。第 2 次換位時獲得 ${C.powerDesParity * 7} 點格擋。`));
-    if (C.powerTdesGate > 0) hbFrag.appendChild(createStatusBadge('mb-weak', 'power_retain', `${C.powerTdesGate}`, '三重鑄門', '🔒', `在 D 態開始回合時，獲得 ${C.powerTdesGate * 5} 點格擋並額外抽 ${C.powerTdesGate} 張牌。`));
-    if (C.powerAesInverse > 0) hbFrag.appendChild(createStatusBadge('mb-blk', 'power_aes', `${C.powerAesInverse}`, '逆矩陣封存', '💠', `每回合第 1 次點亮新的矩陣步驟時，獲得 ${C.powerAesInverse} 點格擋。`));
+    if (C.powerDesParity > 0) hbFrag.appendChild(createStatusBadge('mb-blk', 'power_des_parity', `${C.powerDesParity * 16}`, '終輪護陣', '🔰', `每回合保留最多 ${C.powerDesParity * 16} 點格擋。第 2 次換位時獲得 ${C.powerDesParity * 7} 點格擋。`));
+    if (C.powerTdesGate > 0) hbFrag.appendChild(createStatusBadge('mb-weak', 'power_tdes_gate', `${C.powerTdesGate}`, '三重鑄門', '🚪', `在 D 態開始回合時，獲得 ${C.powerTdesGate * 5} 點格擋並額外抽 ${C.powerTdesGate} 張牌。`));
+    if (C.powerAesInverse > 0) hbFrag.appendChild(createStatusBadge('mb-blk', 'power_aes_inverse', `${C.powerAesInverse}`, '逆矩陣封存', '🔷', `每回合第 1 次點亮新的矩陣步驟時，獲得 ${C.powerAesInverse} 點格擋。`));
     hb.appendChild(hbFrag);
   }
 
@@ -17829,7 +18508,13 @@ function renderCombat() {
       const ebFrag = document.createDocumentFragment();
       if (backAtk) ebFrag.appendChild(createStatusBadge('mb-vuln', 'back_attack', '+50%', '背襲', '↔', '此敵人從背後攻擊，傷害提高 50%。'));
       if (e.hasImprint) ebFrag.appendChild(createStatusBadge('mb-vuln', 'imprint', `${(e.imprint || 0) * 10}%`, '刻印', '🎯', `你本回合每打出 1 張牌，明文獵手受到的傷害增加 <span class="hl-b">10%</span>（目前 <span class="hl-r">+${(e.imprint || 0) * 10}%</span>，回合結束後清零）。`));
-      if ((e.safetyCode || 0) > 0) ebFrag.appendChild(createStatusBadge('mb-mech', 'safety_code', `${e.safetyCode}`, '安全碼', '🔐', `受到傷害時，將傷害降為 <span class="hl-b">1</span>，並減少 <span class="hl-y">1</span> 層安全碼（剩餘 <span class="hl-b">${e.safetyCode}</span> 層）。`));
+      if ((e.safetyCode || 0) > 0) {
+        if (e.endingDominion) {
+          ebFrag.appendChild(createStatusBadge('mb-crack', 'ending_dominion_code', `${e.safetyCode}`, '？？？的支配', '❓', `【？？？的支配 · 安全碼】受到傷害時，將傷害降為 <span class="hl-b">1</span>，並減少 <span class="hl-y">1</span> 層（剩餘 <span class="hl-b">${e.safetyCode}</span> 層）。`));
+        } else {
+          ebFrag.appendChild(createStatusBadge('mb-mech', 'safety_code', `${e.safetyCode}`, '安全碼', '🔐', `受到傷害時，將傷害降為 <span class="hl-b">1</span>，並減少 <span class="hl-y">1</span> 層安全碼（剩餘 <span class="hl-b">${e.safetyCode}</span> 層）。`));
+        }
+      }
       if (e.invincibleCap > 0) ebFrag.appendChild(createStatusBadge('mb-mech', 'invincible', `${Math.max(0, e.invincibleLeft)}`, '終焉鎖界', '🛡️', `此敵人每回合最多承受 <span class="hl-b">${e.invincibleCap}</span> 點生命傷害（本回合剩餘 <span class="hl-y">${Math.max(0, e.invincibleLeft)}</span> 點）。`));
       if (e.intangible > 0) ebFrag.appendChild(createStatusBadge('mb-ghost', 'intangible', `${e.intangible}`, '無實體', '👻', `此敵人當前回合受到的所有傷害均降為 <span class="hl-b">1</span>（剩餘 <span class="hl-b">${e.intangible}</span> 回合，回合結束減少 1 層）。`));
       if (e.artifact > 0) ebFrag.appendChild(createStatusBadge('mb-mech', 'artifact', `${e.artifact}`, '人工製品', '⚙️', `此敵人可抵禦接下來 <span class="hl-b">${e.artifact}</span> 次負面狀態。`));
@@ -20415,12 +21100,24 @@ async function showPrimordialWangEnding() {
     <div style="font-size:0.76rem;color:#ff85a2;opacity:0.92;">
       WORLD_SEED_CONSUMED · DIGEST: ${scoreInfo.cipherHex}
     </div>`;
-  // 結算期間鎖定按鈕，讓 5 秒雜訊覆蓋與崩潰完整呈現
+  // 結局模式下：先播放捲動式謝幕表（可略過），播畢或略過後才跳結算畫面
+  if (typeof playCreditsRoll === 'function') {
+    await playCreditsRoll({ mode: 'ending', token });
+    if (token !== actionToken) return;
+  }
+
+  // 結算期間鎖定按鈕，先完整播放原初之王終幕語音，語音播畢後才啟動 5 秒雜訊覆蓋與崩潰
   document.querySelectorAll('#scr-end button').forEach(b => { b.disabled = true; b.style.visibility = 'hidden'; });
   showScreen('scr-end');
-  if (typeof playWangVoice === 'function') playWangVoice('w5_ending');
-
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (typeof playWangVoiceAndWait === 'function') {
+    await playWangVoiceAndWait('w5_ending', reduced ? 4850 : 5100, reduced ? 200 : 420, token);
+  } else {
+    if (typeof playWangVoice === 'function') playWangVoice('w5_ending');
+    await sleep(reduced ? 4850 : 5350);
+  }
+  if (token !== actionToken) return;
+
   const noiseCanvas = document.createElement('canvas');
   noiseCanvas.className = 'wang-noise-canvas';
   document.body.appendChild(noiseCanvas);
@@ -20608,7 +21305,7 @@ int main() {
         << "<meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n"
         << "<meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\">\n"
         << "<meta name=\"theme-color\" content=\"#0a0d14\">\n"
-        << "<title>Crypto Spire · 密碼學尖塔 v1.4.1 beta</title>\n"
+        << "<title>Crypto Spire · 密碼學尖塔 v1.4.1</title>\n"
         << "<style>\n";
     writeCSS(out);
     out << "</style>\n"
