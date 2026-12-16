@@ -3055,7 +3055,6 @@ html.android-low-power :is(.map-node.reachable, #chest-stage-btn) {
 .relic-poodle-icon svg { display:block; width:100%; height:auto; }
 .relic-pencilcase-icon { display:inline-block; width:1.42em; vertical-align:middle; filter:drop-shadow(0 2px 4px rgba(0,0,0,0.65)); }
 .relic-pencilcase-icon svg { display:block; width:100%; height:auto; }
-.ev-cg-photo { display:block; width:100%; height:100%; object-fit:cover; object-position:center center; filter:contrast(1.04) saturate(0.96); }
 .combat-pet .intent-svg { display:inline-block; width:18px; vertical-align:middle; }
 .pet-intent, .pet-health { font-size:clamp(.58rem,1.2vw,.88rem); font-weight:800; white-space:nowrap; }
 .combat-pet.pet-defeated { opacity:.5; }
@@ -5109,7 +5108,6 @@ const WANG_FORM1_PORTRAIT = 'assets/wang_tiaowu.png';
 const WANG_FORM2_PORTRAIT = 'assets/wang_tiaowu_form2.png';
 const MINGEN_SLEEP_PORTRAIT = 'assets/mingen_sleep.png';
 const MINGEN_AWAKE_PORTRAIT = 'assets/mingen_awake.png';
-const COURT_EVENT_CG = 'assets/ev_assembly_court.jpg';
 
 function getEnemySpriteSVG(art, includeLeePortrait = true) {
   if (art === 'elite_mingen_sleep') {
@@ -7999,7 +7997,156 @@ function renderRelicIcon(relic) {
 
 function getEventCGSVG(evId) {
   if (evId === 'ev_assembly_court') {
-    return `<img class="ev-cg-photo" src="${COURT_EVENT_CG}" alt="眾議會法庭證物：透明鉛筆盒與小抄">`;
+    return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="眾議會法庭證物：透明鉛筆盒與小抄">
+      <defs>
+        <radialGradient id="ctRoomBg" cx="48%" cy="38%" r="72%">
+          <stop offset="0%" stop-color="#3a2f46"/>
+          <stop offset="52%" stop-color="#1b1828"/>
+          <stop offset="100%" stop-color="#0b0c14"/>
+        </radialGradient>
+        <linearGradient id="ctSpot" x1="0.45" y1="0" x2="0.52" y2="1">
+          <stop offset="0%" stop-color="#fde68a" stop-opacity="0.28"/>
+          <stop offset="58%" stop-color="#fbbf24" stop-opacity="0.11"/>
+          <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="ctDesk" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#64748b"/>
+          <stop offset="35%" stop-color="#475569"/>
+          <stop offset="100%" stop-color="#1e293b"/>
+        </linearGradient>
+        <linearGradient id="ctThermos" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#475569"/>
+          <stop offset="18%" stop-color="#cbd5e1"/>
+          <stop offset="34%" stop-color="#f8fafc"/>
+          <stop offset="52%" stop-color="#94a3b8"/>
+          <stop offset="76%" stop-color="#e2e8f0"/>
+          <stop offset="92%" stop-color="#475569"/>
+          <stop offset="100%" stop-color="#1e293b"/>
+        </linearGradient>
+        <linearGradient id="ctThermosCap" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#334155"/>
+          <stop offset="28%" stop-color="#e2e8f0"/>
+          <stop offset="55%" stop-color="#94a3b8"/>
+          <stop offset="82%" stop-color="#cbd5e1"/>
+          <stop offset="100%" stop-color="#1e293b"/>
+        </linearGradient>
+        <linearGradient id="ctPvc" x1="0" y1="0" x2="0.15" y2="1">
+          <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.34"/>
+          <stop offset="50%" stop-color="#94a3b8" stop-opacity="0.18"/>
+          <stop offset="100%" stop-color="#1e293b" stop-opacity="0.48"/>
+        </linearGradient>
+        <linearGradient id="ctPaper" x1="0" y1="0" x2="0.08" y2="1">
+          <stop offset="0%" stop-color="#fefce8"/>
+          <stop offset="65%" stop-color="#f5ecd2"/>
+          <stop offset="100%" stop-color="#dfd2b0"/>
+        </linearGradient>
+      </defs>
+      <!-- 法庭／教室深沉背景與高窗微光 -->
+      <rect width="340" height="270" fill="url(#ctRoomBg)"/>
+      <!-- 遠景議會拱門與微弱正義天秤剪影 -->
+      <path d="M24 195 V54 Q170 -6 316 54 V195" fill="none" stroke="#64557a" stroke-opacity="0.28" stroke-width="5"/>
+      <g stroke="#d8b566" stroke-opacity="0.24" stroke-width="2" fill="none">
+        <path d="M170 22 V62 M136 34 H204 M156 62 H184"/>
+        <path d="M136 34 L125 52 H147 Z M204 34 L193 52 H215 Z"/>
+      </g>
+      <!-- 左上方前排深色外套與背影剪影（呼應原構圖） -->
+      <path d="M-8 148 Q16 58 64 46 Q94 42 114 68 Q138 92 150 132 L150 184 L-8 184 Z" fill="#11131d" stroke="#2c2f42" stroke-width="2"/>
+      <ellipse cx="44" cy="24" rx="22" ry="26" fill="#271c1f" stroke="#47343a" stroke-width="1.5"/>
+      <!-- 戲劇性證物聚光燈光束 -->
+      <polygon points="108,0 236,0 296,216 32,216" fill="url(#ctSpot)"/>
+      <!-- 桌面與遠近透視邊線 -->
+      <polygon points="0,180 340,174 340,264 0,264" fill="url(#ctDesk)"/>
+      <line x1="0" y1="180" x2="340" y2="174" stroke="#94a3b8" stroke-opacity="0.55" stroke-width="2"/>
+      <!-- 桌下草稿紙與陰影 -->
+      <polygon points="148,186 298,184 316,204 156,206" fill="#e2e8f0" opacity="0.86" stroke="#94a3b8" stroke-width="1.2"/>
+      <ellipse cx="144" cy="196" rx="76" ry="10" fill="#090c14" opacity="0.52"/>
+      <ellipse cx="256" cy="195" rx="44" ry="9" fill="#090c14" opacity="0.58"/>
+      <!-- 左側白色扣環與氣球狗吊飾 -->
+      <g>
+        <rect x="49" y="148" width="9" height="22" rx="4.5" fill="none" stroke="#f8fafc" stroke-width="2.6"/>
+        <circle cx="53.5" cy="174" r="4.8" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+        <g fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.3">
+          <ellipse cx="30" cy="186" rx="7.2" ry="4.6"/>
+          <ellipse cx="42" cy="182" rx="6.2" ry="5.2"/>
+          <ellipse cx="52" cy="186" rx="7" ry="4.6"/>
+          <circle cx="38" cy="191" r="4.2"/>
+          <circle cx="46" cy="191" r="3.8"/>
+        </g>
+        <ellipse cx="41" cy="180.5" rx="2.4" ry="1.2" fill="#ffffff" opacity="0.8"/>
+      </g>
+      <!-- 主角證物：透明 PVC 拉鍊鉛筆盒 -->
+      <g>
+        <!-- 頂部黑色拉鍊條與拉鍊齒 -->
+        <path d="M74 106 Q142 93 212 104 L216 116 Q142 107 69 117 Z" fill="#181b26" stroke="#475569" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M78 107 Q142 97 208 105.5" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <!-- 半透明 PVC 外殼 -->
+        <path d="M68 116 Q72 110 82 110 L204 108 Q215 108 217 118 L220 182 Q220 192 208 193 L77 195 Q66 195 65 184 Z" fill="url(#ctPvc)" stroke="#1e293b" stroke-width="3.2" stroke-linejoin="round"/>
+        <!-- 盒內左側粉色便條與文具 -->
+        <rect x="81" y="131" width="24" height="53" rx="3.5" fill="#f472b6" opacity="0.72" transform="rotate(-4 93 158)"/>
+        <rect x="93" y="133" width="18" height="50" rx="2.5" fill="#fbcfe8" opacity="0.62" transform="rotate(-2 102 158)"/>
+        <rect x="76" y="177" width="60" height="10" rx="3" fill="#6366f1" opacity="0.58"/>
+        <circle cx="88" cy="181" r="7.5" fill="#fed7aa" opacity="0.76"/>
+        <circle cx="101" cy="184" r="6" fill="#fdba74" opacity="0.72"/>
+        <!-- 盒內正中央最醒目的手寫公式小抄 -->
+        <g>
+          <path d="M114 114 L203 111 L208 186 L119 189 Z" fill="url(#ctPaper)" stroke="#c7b892" stroke-width="1.6"/>
+          <!-- 公式標題與手寫通訊調變公式（AM / FM / PM） -->
+          <path d="M126 123 H166" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/>
+          <text x="122" y="137" font-family="Consolas, monospace" font-size="9" font-weight="900" fill="#be123c">AM</text>
+          <path d="M137 134 H192 M137 139 H182" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+          <text x="122" y="151" font-family="Consolas, monospace" font-size="9" font-weight="900" fill="#1d4ed8">FM</text>
+          <path d="M137 148 H196 M137 153 H178" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+          <text x="122" y="164" font-family="Consolas, monospace" font-size="8.5" font-weight="900" fill="#0f766e">PM</text>
+          <path d="M137 162 H186" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- 小抄下方可愛黃色花朵貼紙（呼應原圖細節） -->
+          <g opacity="0.88">
+            <circle cx="151" cy="176" r="7.5" fill="#fde047" stroke="#ca8a04" stroke-width="1"/>
+            <circle cx="163" cy="173" r="8.5" fill="#fbbf24" stroke="#b45309" stroke-width="1"/>
+            <circle cx="175" cy="178" r="6.8" fill="#fef08a" stroke="#ca8a04" stroke-width="1"/>
+            <circle cx="160" cy="181" r="6.2" fill="#f59e0b" opacity="0.72"/>
+          </g>
+        </g>
+        <!-- PVC 表面玻璃反光條與金框高亮 -->
+        <path d="M77 120 L95 186 M88 118 L101 160 M198 116 L207 154" stroke="#ffffff" stroke-opacity="0.44" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M68 116 Q72 110 82 110 L204 108 Q215 108 217 118 L220 182 Q220 192 208 193 L77 195 Q66 195 65 184 Z" fill="none" stroke="#f5d585" stroke-opacity="0.72" stroke-width="1.8"/>
+      </g>
+      <!-- 右側高聳不鏽鋼保溫瓶（原構圖靈魂配角） -->
+      <g>
+        <!-- 瓶蓋與黑色膠圈 -->
+        <path d="M214 14 Q214 6 226 5 L278 5 Q290 6 290 14 L291 39 L213 39 Z" fill="url(#ctThermosCap)" stroke="#1e293b" stroke-width="2.2"/>
+        <rect x="213" y="38" width="78" height="6.5" rx="1.5" fill="#111827"/>
+        <!-- 瓶身金屬柱體 -->
+        <path d="M213 44.5 L291 44.5 L298 186 Q298 195 256 196 Q216 196 216 186 Z" fill="url(#ctThermos)" stroke="#1e293b" stroke-width="2.4" stroke-linejoin="round"/>
+        <!-- 縱向金屬反光高光 -->
+        <rect x="234" y="47" width="8" height="143" rx="3" fill="#ffffff" opacity="0.52"/>
+        <rect x="272" y="47" width="4" height="141" rx="2" fill="#ffffff" opacity="0.28"/>
+      </g>
+      <!-- 桌面前景：粉色原子筆與白色橡皮擦 -->
+      <g>
+        <!-- 白色橡皮擦 -->
+        <polygon points="196,204 218,203 221,218 199,219" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+        <polygon points="196,204 199,219 194,224 191,209" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+        <rect x="206" y="203.5" width="9" height="14.5" fill="#334155" opacity="0.88"/>
+        <!-- 斜放透明粉紅原子筆 -->
+        <g transform="rotate(24 176 218)">
+          <rect x="148" y="213" width="56" height="7" rx="3.2" fill="#f9a8d4" stroke="#be185d" stroke-width="1.3"/>
+          <polygon points="148,213.5 139,216.5 148,219.5" fill="#fde68a" stroke="#92400e" stroke-width="1"/>
+          <line x1="154" y1="215.2" x2="196" y2="215.2" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.4"/>
+        </g>
+      </g>
+      <!-- 前景深青色教室椅背框景 -->
+      <path d="M0 245 Q46 239 84 252 L92 270 L0 270 Z" fill="#134e4a" stroke="#2dd4bf" stroke-opacity="0.32" stroke-width="2"/>
+      <path d="M254 270 L264 250 Q302 238 340 244 L340 270 Z" fill="#134e4a" stroke="#2dd4bf" stroke-opacity="0.32" stroke-width="2"/>
+      <path d="M110 270 Q158 228 214 270 Z" fill="#0f172a" opacity="0.92"/>
+      <!-- 漂浮微塵光點與左上方復古證物徽記 -->
+      <g fill="#fde68a" opacity="0.72">
+        <circle cx="84" cy="78" r="1.8"/><circle cx="152" cy="72" r="1.4"/><circle cx="196" cy="84" r="1.7"/><circle cx="122" cy="90" r="1.2"/>
+      </g>
+      <g transform="translate(12,12)">
+        <rect width="74" height="20" rx="4" fill="#18121f" fill-opacity="0.84" stroke="#d8b566" stroke-width="1.2"/>
+        <text x="37" y="13.5" text-anchor="middle" font-family="Consolas, monospace" font-size="8.5" font-weight="900" fill="#fde68a" letter-spacing="0.8">EVIDENCE #01</text>
+      </g>
+    </svg>`;
   }
   if (evId === 'ev_black_poodle') {
     return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="一隻黑貴賓站在塔內石階上">
