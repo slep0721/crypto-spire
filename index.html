@@ -610,9 +610,13 @@ body.fast-mode .screen.active { animation-duration: 0.11s; }
   opacity: 0; transition: opacity 0.95s ease;
   user-select: none; -webkit-user-select: none;
 }
+#credits-overlay.slow-fade-in { transition: opacity 2.0s ease-in-out; }
 #credits-overlay.open { display: block; opacity: 1; }
 #credits-overlay.closing { opacity: 0; transition: opacity 0.65s ease; }
 #credits-overlay.fast-close { opacity: 0; transition: opacity 0.28s ease; }
+@media (prefers-reduced-motion: reduce) {
+  #credits-overlay.slow-fade-in { transition: opacity 0.5s ease; }
+}
 #credits-bg-wrap {
   position: absolute; inset: 0; overflow: hidden; z-index: 0;
   opacity: 0; transition: opacity 1.4s ease;
@@ -11132,6 +11136,9 @@ let wangVoiceCurrent = null;
 let wangVoiceCurrentKey = null;
 let wangVoiceUnduckTimer = 0;
 let wangPendingVoice = null;
+let wangVoiceWaitCancel = null;
+let wangVoiceWaitKey = null;
+let leeCombatPreloadTimer = 0;
 
 function flushPendingWangVoice() {
   if (!wangPendingVoice) return;
@@ -11139,7 +11146,7 @@ function flushPendingWangVoice() {
   wangPendingVoice = null;
   if ((performance.now() - pending.at) > 4500) return;
   if (pending.screen && pending.screen !== currentScreenId) return;
-  playWangVoice(pending.key);
+  playWangVoice(pending.key, { fromPendingUnlock: true });
 }
 
 function getWangVoiceVol() {
@@ -11174,6 +11181,10 @@ function scheduleBgmUnduck(delayMs = 160) {
 function getOrCreateWangVoice(key) {
   const src = WANG_VOICE_FILES[key] || LEE_VOICE_FILES[key];
   if (!src) return null;
+  const existing = wangVoicePool[key];
+  if (existing && (existing.error || existing.networkState === 3)) {
+    delete wangVoicePool[key];
+  }
   if (!wangVoicePool[key]) {
     const a = new Audio(src);
     a.preload = 'auto';
@@ -11182,36 +11193,77 @@ function getOrCreateWangVoice(key) {
   return wangVoicePool[key];
 }
 
-function preloadWangCombatVoices() {
-  for (const key of Object.keys(WANG_VOICE_FILES)) {
-    if (key === 'w1_gift') continue;
+function preloadVoiceKeys(keys) {
+  if (!Array.isArray(keys)) return;
+  for (const key of keys) {
     try {
       const a = getOrCreateWangVoice(key);
-      if (a && a.readyState === 0) a.load();
+      if (a && a.readyState === 0 && a.networkState !== 2) a.load();
     } catch (e) {}
   }
+}
+
+function preloadLeeVoiceKey(key) {
+  if (key) preloadVoiceKeys([key]);
+}
+
+function preloadWangCombatVoices() {
+  preloadVoiceKeys(Object.keys(WANG_VOICE_FILES).filter(key => key !== 'w1_gift'));
 }
 
 function preloadLeeCombatVoices() {
-  for (const key of ['lee_prof_transform', 'lee_s_challenger', 'lee_s_triple', 'lee_s_judgment', 'lee_s_awaken', 'lee_dread_clear', 'lee_act3_farewell']) {
-    try {
-      const a = getOrCreateWangVoice(key);
-      if (a && a.readyState === 0) a.load();
-    } catch (e) {}
+  // 優先預載第一回合變身與開場白，避免同時併發大量音訊造成行動裝置／WebView 排隊卡頓
+  preloadVoiceKeys(['lee_prof_transform', 'lee_s_challenger']);
+  if (leeCombatPreloadTimer) {
+    clearTimeout(leeCombatPreloadTimer);
+    leeCombatPreloadTimer = 0;
   }
+  leeCombatPreloadTimer = setTimeout(() => {
+    leeCombatPreloadTimer = 0;
+    preloadVoiceKeys(['lee_s_triple', 'lee_s_judgment', 'lee_s_awaken']);
+  }, 1400);
 }
 
 function preloadLeeTowerVoices() {
-  for (const key of ['lee_tower_1', 'lee_tower_2']) {
-    try {
-      const a = getOrCreateWangVoice(key);
-      if (a && a.readyState === 0) a.load();
-    } catch (e) {}
-  }
+  preloadVoiceKeys(['lee_tower_1', 'lee_tower_2']);
+}
+
+function waitForVoiceReady(key, maxWaitMs = 650, token = null) {
+  if (getWangVoiceVol() <= 0) return Promise.resolve(true);
+  const audio = getOrCreateWangVoice(key);
+  if (!audio || audio.readyState >= 2) return Promise.resolve(true);
+  return new Promise((resolve) => {
+    let done = false;
+    let timer = 0;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      if (timer) { clearTimeout(timer); timer = 0; }
+      if (typeof audio.removeEventListener === 'function') {
+        audio.removeEventListener('canplay', finish);
+        audio.removeEventListener('loadeddata', finish);
+        audio.removeEventListener('error', finish);
+      }
+      resolve(token === null || token === actionToken);
+    };
+    if (typeof audio.addEventListener === 'function') {
+      audio.addEventListener('canplay', finish, { once: true });
+      audio.addEventListener('loadeddata', finish, { once: true });
+      audio.addEventListener('error', finish, { once: true });
+    }
+    if (audio.readyState === 0 && audio.networkState !== 2 && typeof audio.load === 'function') {
+      try { audio.load(); } catch (e) {}
+    }
+    timer = setTimeout(finish, Math.max(0, maxWaitMs));
+  });
 }
 
 function playLeeVoice(key) {
   return playWangVoice(key);
+}
+
+function playLeeVoiceAndWait(key, fallbackMs = 5000, postPauseMs = 300, token = null) {
+  return playWangVoiceAndWait(key, fallbackMs, postPauseMs, token);
 }
 
 function stopLeeVoice(immediateUnduck = false) {
@@ -11221,11 +11273,7 @@ function stopLeeVoice(immediateUnduck = false) {
 function syncWangVoiceVolume() {
   if (!wangVoiceCurrent) return;
   const vol = getWangVoiceVol();
-  if (vol <= 0) {
-    stopWangVoice(true);
-  } else {
-    try { wangVoiceCurrent.volume = vol; } catch (e) {}
-  }
+  try { wangVoiceCurrent.volume = vol; } catch (e) {}
 }
 
 function stopWangVoice(immediateUnduck = false) {
@@ -11233,32 +11281,51 @@ function stopWangVoice(immediateUnduck = false) {
     clearTimeout(wangVoiceUnduckTimer);
     wangVoiceUnduckTimer = 0;
   }
+  wangPendingVoice = null;
+  if (wangVoiceWaitCancel) {
+    const cancel = wangVoiceWaitCancel;
+    wangVoiceWaitCancel = null;
+    wangVoiceWaitKey = null;
+    try { cancel(); } catch (e) {}
+  }
   if (wangVoiceCurrent) {
     const prev = wangVoiceCurrent;
     wangVoiceCurrent = null;
     wangVoiceCurrentKey = null;
     prev.onended = null;
     prev.onerror = null;
-    try { prev.pause(); prev.currentTime = 0; } catch (e) {}
+    try {
+      prev.pause();
+      if (prev.readyState >= 1) prev.currentTime = 0;
+    } catch (e) {}
   }
   if (immediateUnduck) applyBgmDuck(1, 0);
   else applyBgmDuck(1, 240);
 }
 
-function playWangVoice(key) {
+function playWangVoice(key, opts = {}) {
   const audio = getOrCreateWangVoice(key);
   if (!audio) return null;
   if (wangVoiceUnduckTimer) {
     clearTimeout(wangVoiceUnduckTimer);
     wangVoiceUnduckTimer = 0;
   }
+  if (wangVoiceWaitCancel && !(opts && opts.fromPendingUnlock && wangVoiceWaitKey === key)) {
+    const cancel = wangVoiceWaitCancel;
+    wangVoiceWaitCancel = null;
+    wangVoiceWaitKey = null;
+    try { cancel(); } catch (e) {}
+  }
   if (wangVoiceCurrent) {
     const prev = wangVoiceCurrent;
     wangVoiceCurrent = null;
     wangVoiceCurrentKey = null;
     prev.onended = null;
     prev.onerror = null;
-    try { prev.pause(); prev.currentTime = 0; } catch (e) {}
+    try {
+      prev.pause();
+      if (prev.readyState >= 1) prev.currentTime = 0;
+    } catch (e) {}
   }
   const vol = getWangVoiceVol();
   if (vol <= 0) {
@@ -11268,7 +11335,9 @@ function playWangVoice(key) {
   wangVoiceCurrent = audio;
   wangVoiceCurrentKey = key;
   wangPendingVoice = null;
-  try { audio.currentTime = 0; } catch (e) {}
+  if (audio.readyState >= 1) {
+    try { audio.currentTime = 0; } catch (e) {}
+  }
   try { audio.volume = vol; } catch (e) {}
   applyBgmDuck(0.34, 120);
   const onDone = () => {
@@ -11309,48 +11378,121 @@ function playWangVoice(key) {
 function playWangVoiceAndWait(key, fallbackMs = 5000, postPauseMs = 400, token = null) {
   return new Promise((resolve) => {
     let settled = false;
+    let audioFinished = false;
+    let startedPlaying = false;
     let postTimer = 0;
     let guardTimer = 0;
     const audio = (typeof playWangVoice === 'function') ? playWangVoice(key) : null;
+    const detachAudio = () => {
+      if (!audio || typeof audio.removeEventListener !== 'function') return;
+      audio.removeEventListener('ended', onAudioEnded);
+      audio.removeEventListener('error', onAudioError);
+      audio.removeEventListener('playing', onAudioPlaying);
+      audio.removeEventListener('loadedmetadata', onAudioMeta);
+      audio.removeEventListener('durationchange', onAudioMeta);
+      audio.removeEventListener('waiting', onAudioWaiting);
+    };
     const cleanup = () => {
       if (postTimer) { clearTimeout(postTimer); postTimer = 0; }
       if (guardTimer) { clearTimeout(guardTimer); guardTimer = 0; }
-      if (audio) {
-        audio.removeEventListener('ended', onAudioEnded);
-        audio.removeEventListener('error', onAudioFailed);
+      if (wangVoiceWaitCancel === cancelWait) {
+        wangVoiceWaitCancel = null;
+        wangVoiceWaitKey = null;
       }
+      detachAudio();
+    };
+    const resetGuard = (ms) => {
+      if (settled || audioFinished) return;
+      if (guardTimer) clearTimeout(guardTimer);
+      guardTimer = setTimeout(() => finish(true), Math.max(250, ms));
+    };
+    const computeRemainingMs = (padMs = 1800) => {
+      if (audio && Number.isFinite(audio.duration) && audio.duration > 0) {
+        const cur = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
+        return Math.max(400, Math.ceil((audio.duration - cur) * 1000) + padMs);
+      }
+      return Math.max(1200, fallbackMs + padMs);
     };
     const finish = (withPost = true) => {
-      if (settled) return;
-      settled = true;
-      cleanup();
-      if (token !== null && token !== actionToken) { resolve(false); return; }
+      if (settled || audioFinished) return;
+      audioFinished = true;
+      if (guardTimer) { clearTimeout(guardTimer); guardTimer = 0; }
+      detachAudio();
+      if (token !== null && token !== actionToken) {
+        settled = true;
+        cleanup();
+        resolve(false);
+        return;
+      }
       if (withPost && postPauseMs > 0) {
-        postTimer = setTimeout(() => resolve(token === null || token === actionToken), postPauseMs);
+        postTimer = setTimeout(() => {
+          postTimer = 0;
+          if (settled) return;
+          settled = true;
+          cleanup();
+          resolve(token === null || token === actionToken);
+        }, postPauseMs);
       } else {
+        settled = true;
+        cleanup();
         resolve(true);
       }
     };
+    const cancelWait = () => {
+      if (settled) return;
+      settled = true;
+      audioFinished = true;
+      cleanup();
+      resolve(token === null || token === actionToken);
+    };
+    wangVoiceWaitCancel = cancelWait;
+    wangVoiceWaitKey = key;
     if (!audio) {
-      guardTimer = setTimeout(() => finish(true), Math.max(0, fallbackMs));
+      resetGuard(Math.max(0, fallbackMs));
       return;
     }
     const onAudioEnded = () => finish(true);
-    const onAudioFailed = () => {
-      if (settled) return;
-      cleanup();
-      guardTimer = setTimeout(() => finish(true), Math.max(0, fallbackMs));
+    const onAudioPlaying = () => {
+      if (settled || audioFinished) return;
+      startedPlaying = true;
+      resetGuard(computeRemainingMs(1800));
+    };
+    const onAudioMeta = () => {
+      if (settled || audioFinished || !startedPlaying) return;
+      resetGuard(computeRemainingMs(1800));
+    };
+    const onAudioWaiting = () => {
+      if (settled || audioFinished) return;
+      resetGuard(computeRemainingMs(4200));
+    };
+    const onAudioError = () => {
+      if (settled || audioFinished) return;
+      detachAudio();
+      resetGuard(Math.max(0, fallbackMs));
+    };
+    const onPlayRejected = (err) => {
+      if (settled || audioFinished) return;
+      if (err && err.name === 'AbortError') return;
+      if (err && err.name === 'NotAllowedError') {
+        // 保留監聽：若使用者隨後點擊解鎖自動播放，playing/ended 會接手並完整播完
+        resetGuard(Math.max(0, fallbackMs));
+        return;
+      }
+      onAudioError();
     };
     audio.addEventListener('ended', onAudioEnded, { once: true });
-    audio.addEventListener('error', onAudioFailed, { once: true });
+    audio.addEventListener('error', onAudioError, { once: true });
+    audio.addEventListener('playing', onAudioPlaying);
+    audio.addEventListener('loadedmetadata', onAudioMeta);
+    audio.addEventListener('durationchange', onAudioMeta);
+    audio.addEventListener('waiting', onAudioWaiting);
     const playPromise = audio._lastPlayPromise;
     if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => onAudioFailed());
+      playPromise.catch(onPlayRejected);
     }
-    const durMs = (Number.isFinite(audio.duration) && audio.duration > 0)
-      ? Math.ceil(audio.duration * 1000) + 1200
-      : fallbackMs + 2400;
-    guardTimer = setTimeout(() => finish(true), Math.max(fallbackMs + 1500, durMs));
+    // 起始給足緩衝逾時，待 playing 觸發後再依實際剩餘音長動態校準保護計時器
+    const initialGuardMs = Math.max(fallbackMs + 5000, computeRemainingMs(4500), 8500);
+    resetGuard(initialGuardMs);
   });
 }
 
@@ -13964,6 +14106,7 @@ async function showFinalActIntro() {
 async function playAct3LeeFarewell() {
   const token = ++actionToken;
   isBusy = true;
+  if (typeof preloadLeeVoiceKey === 'function') preloadLeeVoiceKey('lee_act3_farewell');
   const scene = document.getElementById('tower-scene');
   const heroEl = document.getElementById('tower-hero');
   const leeEl = document.getElementById('tower-lee');
@@ -14026,16 +14169,22 @@ async function playAct3LeeFarewell() {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   await sleep(reduced ? 250 : 500);
   if (token !== actionToken) { cleanup(); return; }
+  if (typeof waitForVoiceReady === 'function') {
+    await waitForVoiceReady('lee_act3_farewell', 650, token);
+    if (token !== actionToken) { cleanup(); return; }
+  }
 
   dlgTxt.textContent = '「我想，都走到這一步了，是時候面對真正的挑戰了。」';
   dlg.classList.add('show');
-  if (typeof playLeeVoice === 'function') playLeeVoice('lee_act3_farewell');
+  const farewellVoice = (typeof playLeeVoiceAndWait === 'function')
+    ? playLeeVoiceAndWait('lee_act3_farewell', reduced ? 2400 : 3600, reduced ? 180 : 220, token)
+    : (typeof playLeeVoice === 'function' ? (playLeeVoice('lee_act3_farewell'), Promise.resolve(true)) : Promise.resolve(true));
   await sleep(reduced ? 500 : 1000);
   if (token !== actionToken) { cleanup(); return; }
 
   grantCommemorative();
   relicPop.classList.add('show');
-  await sleep(reduced ? 1800 : 2750);
+  await Promise.all([sleep(reduced ? 1800 : 2750), farewellVoice]);
   if (token !== actionToken) { cleanup(); return; }
 
   // 覺醒 CodeName:Lee 專屬光幕掃描＋密文粒子消逝動畫（動態同步畫布與視窗尺寸，全解析度不偏移）
@@ -14463,19 +14612,22 @@ function playCreditsRoll(opts = {}) {
         stopBgmSmooth();
       }
       const resetDom = () => {
-        overlay.classList.remove('open', 'closing', 'fast-close');
+        overlay.classList.remove('open', 'closing', 'fast-close', 'slow-fade-in');
         overlay.style.display = 'none';
         overlay.dataset.phase = 'idle';
         finale.classList.remove('fading-out');
         if (bgWrap) bgWrap.classList.remove('show', 'dim-out');
         if (bgA) bgA.classList.remove('active');
         if (bgB) bgB.classList.remove('active');
-        if (opts.mode === 'lee' && prevBgmKey && typeof switchBgmTrack === 'function' && token === actionToken) {
+        if (!opts.onBeforeClose && opts.mode === 'lee' && prevBgmKey && typeof switchBgmTrack === 'function' && token === actionToken) {
           switchBgmTrack(prevBgmKey);
         }
         resolve(result);
       };
       if (immediate) { resetDom(); return; }
+      if (typeof opts.onBeforeClose === 'function' && token === actionToken) {
+        try { opts.onBeforeClose(result); } catch (e) {}
+      }
       overlay.classList.add(result.skipped ? 'fast-close' : 'closing');
       setTimeout(resetDom, result.skipped ? 290 : 680);
     };
@@ -14496,7 +14648,8 @@ function playCreditsRoll(opts = {}) {
     if (bgWrap) bgWrap.classList.remove('show', 'dim-out');
     if (bgA) bgA.classList.remove('active');
     if (bgB) bgB.classList.remove('active');
-    overlay.classList.remove('closing', 'fast-close');
+    overlay.classList.remove('closing', 'fast-close', 'slow-fade-in');
+    if (opts.slowFadeIn) overlay.classList.add('slow-fade-in');
     overlay.style.display = 'block';
     overlay.dataset.phase = 'fading_in';
     overlay.dataset.mode = opts.mode || 'default';
@@ -14504,11 +14657,12 @@ function playCreditsRoll(opts = {}) {
     void overlay.offsetWidth;
     overlay.classList.add('open');
 
-    const fadeInMs = Math.round((reduced ? 400 : 980) / speedScale);
+    const baseFadeIn = opts.slowFadeIn ? (reduced ? 580 : 2400) : (reduced ? 400 : 980);
+    const fadeInMs = Math.round(baseFadeIn / speedScale);
     const holdMs   = Math.round((reduced ? 1800 : 4400) / speedScale);
     const fadeMs   = Math.round((reduced ? 1200 : 3800) / speedScale);
     const postMs   = Math.round((reduced ? 250 : 650) / speedScale);
-    const scrollDurSec = Math.max(0.35, (CREDITS_MUSIC_SEC - (fadeInMs + holdMs + fadeMs + postMs) / 1000 * speedScale) / speedScale);
+    const scrollDurSec = Math.max(0.35, (CREDITS_MUSIC_SEC - (holdMs + fadeMs + postMs) / 1000 * speedScale) / speedScale);
 
     const getMetrics = () => {
       const vh = Math.max(120, window.innerHeight || document.documentElement.clientHeight || 720);
@@ -14646,16 +14800,32 @@ async function playTowerKnockdown() {
   }
 
   // 階段 2：終焉「CodeName:Lee」台詞 1
+  if (typeof waitForVoiceReady === 'function') {
+    await waitForVoiceReady('lee_tower_1', 700, token);
+    if (token !== actionToken) return;
+  }
   dlgTxt.textContent = '「通訊網路期中考80，還想過我這關?」';
   dlg.classList.add('show');
-  if (typeof playLeeVoice === 'function') playLeeVoice('lee_tower_1');
-  await sleep(reduced ? 2200 : 3450);
+  if (typeof playLeeVoiceAndWait === 'function') {
+    await playLeeVoiceAndWait('lee_tower_1', reduced ? 2400 : 3200, reduced ? 220 : 350, token);
+  } else {
+    if (typeof playLeeVoice === 'function') playLeeVoice('lee_tower_1');
+    await sleep(reduced ? 2200 : 3450);
+  }
   if (token !== actionToken) return;
 
   // 階段 3：終焉「CodeName:Lee」台詞 2
+  if (typeof waitForVoiceReady === 'function') {
+    await waitForVoiceReady('lee_tower_2', 700, token);
+    if (token !== actionToken) return;
+  }
   dlgTxt.textContent = '「至少打倒兩隻菁英，再來見我。通往第二章『終焉』的門，自會為你打開。」';
-  if (typeof playLeeVoice === 'function') playLeeVoice('lee_tower_2');
-  await sleep(reduced ? 3000 : 5750);
+  if (typeof playLeeVoiceAndWait === 'function') {
+    await playLeeVoiceAndWait('lee_tower_2', reduced ? 3200 : 5550, reduced ? 220 : 350, token);
+  } else {
+    if (typeof playLeeVoice === 'function') playLeeVoice('lee_tower_2');
+    await sleep(reduced ? 3000 : 5750);
+  }
   if (token !== actionToken) return;
 
   // 階段 4：一擊震飛角色
@@ -14669,19 +14839,28 @@ async function playTowerKnockdown() {
 async function playLeeDreadEpilogue() {
   const token = ++actionToken;
   isBusy = true;
+  if (typeof preloadLeeVoiceKey === 'function') preloadLeeVoiceKey('lee_dread_clear');
+  if (typeof cancelCardDrag === 'function') cancelCardDrag();
+  const endTurnBtn = document.getElementById('btn-end-turn');
+  if (endTurnBtn) endTurnBtn.disabled = true;
+
   const scene = document.getElementById('tower-scene');
   const heroEl = document.getElementById('tower-hero');
   const leeEl = document.getElementById('tower-lee');
   const dlg = document.getElementById('tower-dialog');
   const dlgTxt = document.getElementById('tower-dialog-text');
   const titleEl = document.getElementById('tower-scene-title');
-  scene.classList.remove('knockdown', 'dissolving', 'lee-farewell-mode');
-  scene.querySelectorAll('.tower-dissolve-mote, .lee-farewell-canvas, .lee-farewell-relic-pop').forEach(m => m.remove());
-  dlg.classList.remove('show');
-  dlgTxt.textContent = '';
-  if (titleEl) titleEl.textContent = G.dreadMode ? '恐懼終焉 · 征服者' : '終焉「CodeName:Lee」敗退';
-  heroEl.innerHTML = getHeroSpriteSVG(G.hero.id);
-  leeEl.innerHTML = getEnemySpriteSVG('boss_final');
+  const prepareTowerScene = () => {
+    scene.classList.remove('knockdown', 'dissolving', 'lee-farewell-mode');
+    scene.querySelectorAll('.tower-dissolve-mote, .lee-farewell-canvas, .lee-farewell-relic-pop').forEach(m => m.remove());
+    dlg.classList.remove('show');
+    dlgTxt.textContent = '';
+    if (titleEl) titleEl.textContent = G.dreadMode ? '恐懼終焉 · 征服者' : '終焉「CodeName:Lee」敗退';
+    heroEl.innerHTML = getHeroSpriteSVG(G.hero.id);
+    leeEl.innerHTML = getEnemySpriteSVG('boss_final');
+    showScreen('scr-tower-epilogue');
+    void scene.offsetWidth;
+  };
   const finish = () => {
     towerEpilogueDoneFn = null;
     isBusy = false;
@@ -14691,28 +14870,51 @@ async function playLeeDreadEpilogue() {
     showEnding(true, false, unlockedDread, unlockedEnding);
   };
   towerEpilogueDoneFn = finish;
-  showScreen('scr-tower-epilogue');
-  void scene.offsetWidth;
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 非「結局」模式下：與終焉「CodeName:Lee」戰鬥結束當下留在戰場畫面，緩慢變黑並播放謝幕表；
+  // 謝幕結束或略過前，在全黑幕布背後無縫切換至 Lee 敗退畫面，淡出黑幕後再接續台詞與消逝演出
+  let scenePrepared = false;
+  if (typeof playCreditsRoll === 'function') {
+    await playCreditsRoll({
+      mode: 'lee',
+      token,
+      slowFadeIn: true,
+      onBeforeClose: () => {
+        if (!scenePrepared) {
+          scenePrepared = true;
+          prepareTowerScene();
+        }
+      }
+    });
+    if (token !== actionToken) return;
+  }
+  if (!scenePrepared) {
+    scenePrepared = true;
+    prepareTowerScene();
+  }
+
   await sleep(reduced ? 250 : 450);
   if (token !== actionToken) return;
 
   // 終焉「CodeName:Lee」通關台詞
-  dlgTxt.textContent = '「想要更進階的挑戰嗎?再來攀登這座塔一次吧。」';
-  dlg.classList.add('show');
-  if (typeof playLeeVoice === 'function') playLeeVoice('lee_dread_clear');
-  await sleep(reduced ? 2200 : 3500);
-  if (token !== actionToken) return;
-
-  // 非「結局」模式下：在 Lee 死亡（消逝）動畫前先播放捲動式謝幕表（可選擇略過）
-  dlg.classList.remove('show');
-  if (typeof playCreditsRoll === 'function') {
-    await playCreditsRoll({ mode: 'lee', token });
+  if (typeof waitForVoiceReady === 'function') {
+    await waitForVoiceReady('lee_dread_clear', 650, token);
     if (token !== actionToken) return;
   }
+  dlgTxt.textContent = '「想要更進階的挑戰嗎?再來攀登這座塔一次吧。」';
+  dlg.classList.add('show');
+  if (typeof playLeeVoiceAndWait === 'function') {
+    await playLeeVoiceAndWait('lee_dread_clear', reduced ? 2400 : 3350, reduced ? 200 : 300, token);
+  } else {
+    if (typeof playLeeVoice === 'function') playLeeVoice('lee_dread_clear');
+    await sleep(reduced ? 2200 : 3500);
+  }
+  if (token !== actionToken) return;
 
   // 終焉「CodeName:Lee」消逝動畫與粒子飛散
+  dlg.classList.remove('show');
   scene.classList.add('dissolving');
   if (!reduced) {
     const lr = leeEl.getBoundingClientRect();
@@ -15644,7 +15846,12 @@ async function startCombatFromSnapshot(roomData) {
   if (roomData.kind === 'boss' || roomData.kind === 'final_boss' || roomData.kind === 'primordial_boss') {
     getOrCreateBgmAudio(getBossBgmTrackKey(G.combat));
     if (roomData.kind === 'final_boss' || roomData.kind === 'primordial_boss') {
-      getOrCreateBgmAudio('credits');
+      // 延後預載謝幕曲，避免開戰第一回合與 Lee 開場語音爭奪網路／解碼通道
+      setTimeout(() => {
+        if (G && G.combat && (G.combat.kind === 'final_boss' || G.combat.kind === 'primordial_boss')) {
+          getOrCreateBgmAudio('credits');
+        }
+      }, 4500);
     }
   } else if (roomData.kind === 'elite' && enemies.some(e => e.id === 'en_kpa')) {
     getOrCreateBgmAudio('elite');
@@ -16091,8 +16298,14 @@ const LEE_ATTACK_TIMING = {
   heavy: { duration: 1800, impacts: [980] }
 };
 
-async function playLeeTransformation(title, token) {
-  if (typeof playLeeVoice === 'function') playLeeVoice('lee_prof_transform');
+async function playLeeTransformation(title, token, onReveal = null) {
+  if (typeof waitForVoiceReady === 'function') {
+    await waitForVoiceReady('lee_prof_transform', 650, token);
+    if (token !== actionToken) return false;
+  }
+  const voiceDone = (typeof playLeeVoiceAndWait === 'function')
+    ? playLeeVoiceAndWait('lee_prof_transform', 3000, 120, token)
+    : (typeof playLeeVoice === 'function' ? (playLeeVoice('lee_prof_transform'), Promise.resolve(true)) : Promise.resolve(true));
   const effect = document.createElement('div');
   effect.className = 'lee-cinematic lee-transformation';
   effect.setAttribute('aria-hidden', 'true');
@@ -16112,8 +16325,14 @@ async function playLeeTransformation(title, token) {
     </div>`;
   setLeeAwakenedPortrait(effect.querySelector('.lee-transform-new'));
   document.body.appendChild(effect);
-  await sleep(LEE_CINEMATIC_MS);
+  const revealAt = Math.round(LEE_CINEMATIC_MS * 0.84);
+  await sleep(revealAt);
+  if (token !== actionToken) { effect.remove(); return false; }
+  if (typeof onReveal === 'function') onReveal();
+  await sleep(LEE_CINEMATIC_MS - revealAt);
   effect.remove();
+  if (token !== actionToken) return false;
+  await voiceDone;
   return token === actionToken;
 }
 
@@ -19389,7 +19608,7 @@ async function endPlayerTurn() {
   isBusy = true;
   cancelCardDrag();
   if (typeof clearWangDialogue === 'function') clearWangDialogue();
-  if (typeof stopWangVoice === 'function') stopWangVoice();
+  if (typeof stopWangVoice === 'function' && (!wangVoiceCurrentKey || !wangVoiceCurrentKey.startsWith('lee_'))) stopWangVoice();
   document.getElementById('btn-end-turn').disabled = true;
 
   const C = G.combat;
@@ -19823,11 +20042,17 @@ async function endPlayerTurn() {
       }
       const statusCardName = [...new Set(statusList)].map(id => GAME_DATA.cards[id]?.name || '').filter(Boolean).join('、');
       if (it.specialLeeChallenger) {
-        const ok = await playLeeTransformation(skillName, token);
+        let revealed = false;
+        const revealAwakened = () => {
+          if (revealed) return;
+          revealed = true;
+          e.art = 'boss_final_awakened';
+          if (typeof syncDungeonBackdrops === 'function') syncDungeonBackdrops();
+          eEl?.classList.add('lee-awakened');
+        };
+        const ok = await playLeeTransformation(skillName, token, revealAwakened);
         if (!ok) return;
-        e.art = 'boss_final_awakened';
-        if (typeof syncDungeonBackdrops === 'function') syncDungeonBackdrops();
-        eEl?.classList.add('lee-awakened');
+        revealAwakened();
         if (typeof playLeeVoice === 'function') playLeeVoice('lee_s_challenger');
       }
       if (eEl) pulseAura(eEl, 'aura-pulse-purple');
