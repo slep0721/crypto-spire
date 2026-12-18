@@ -1685,14 +1685,20 @@ body.fast-mode .screen.active { animation-duration: 0.11s; }
 }
 
 /* ==================== 2. 初始祝福畫面 ==================== */
-#neow-hero { position: absolute; left: 17%; bottom: 32%; width: 140px; height: 170px; z-index: 10; }
-#neow-whale { position: absolute; right: -2%; bottom: 16%; width: min(46vw, 520px); height: auto; z-index: 10; animation: whaleFloat 4s ease-in-out infinite; }
+#neow-hero { position: absolute; left: 15%; bottom: 30%; width: 140px; height: 170px; z-index: 10; }
+#neow-whale { position: absolute; right: clamp(16px, 4vw, 56px); bottom: 20%; width: min(44vw, 480px); height: auto; z-index: 10; animation: whaleFloat 4s ease-in-out infinite; }
+.neow-ntou-card {
+  margin: 0; padding: clamp(6px, 0.9vw, 10px);
+  background: #ffffff; border: 2.5px solid #bfa26a; border-radius: 14px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.78), 0 0 28px rgba(56, 189, 248, 0.24), inset 0 0 0 1px rgba(191, 162, 106, 0.35);
+}
+.neow-ntou-card img { display: block; width: 100%; height: auto; border-radius: 8px; }
 @keyframes whaleFloat { 0%,100%{transform:translate3d(0,0,0);} 50%{transform:translate3d(0,-7px,0);} }
 
 .speech-bubble {
   position: absolute; left: 48%; bottom: 42%; transform: translateX(-50%);
-  min-width: 190px; padding: 22px 34px; border-radius: 50% 50% 48% 48% / 55% 55% 45% 45%;
-  background: #e6decb; color: #241f1a; font-size: 1.32rem; font-weight: 900; font-family: var(--sts-serif);
+  min-width: 176px; max-width: min(420px, 74vw); padding: 20px 30px; border-radius: 50% 50% 48% 48% / 55% 55% 45% 45%;
+  background: #e6decb; color: #241f1a; font-size: 1.24rem; font-weight: 900; font-family: var(--sts-serif);
   text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,0.62); z-index: 20;
 }
 .speech-bubble::after {
@@ -1701,6 +1707,7 @@ body.fast-mode .screen.active { animation-duration: 0.11s; }
   border-color: #e6decb transparent transparent transparent;
   transform: rotate(-18deg);
 }
+.speech-bubble.no-speaker::after { display: none; }
 .neow-choices {
   position: absolute; left: 8%; bottom: 5%; width: min(560px, 84vw);
   display: flex; flex-direction: column; gap: 9px; z-index: 30;
@@ -2523,6 +2530,169 @@ body.fast-mode .lee-cutin-portrait { animation-duration: 0.78s; }
   0%   { opacity: 0.9; transform: scale3d(0.3, 0.3, 1); }
   100% { opacity: 0; transform: scale3d(1.75, 1.75, 1); }
 }
+
+/* 大教堂審判官「明文天秤」中央審判動畫 */
+.inquisitor-scale-cutin {
+  --inq-dur: 1.68s;
+  position: fixed; inset: 0; z-index: 160; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(6px, 1.4vh, 14px);
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 46%, rgba(127, 29, 29, 0.56) 0%, rgba(28, 7, 12, 0.84) 52%, rgba(8, 3, 6, 0.92) 100%);
+  animation: inqOverlayFade var(--inq-dur) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+body.fast-mode .inquisitor-scale-cutin { --inq-dur: 0.94s; }
+.inq-scale-stage {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  width: min(360px, 68vw, 54vh); aspect-ratio: 360 / 280; flex-shrink: 0;
+  animation: inqStageEnter var(--inq-dur) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.inq-scale-svg {
+  width: 100%; height: 100%; overflow: visible;
+  filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.88)) drop-shadow(0 0 22px rgba(234, 179, 8, 0.38));
+}
+.inq-rose-halo {
+  transform-box: view-box; transform-origin: 180px 128px;
+  animation: inqRoseSpin var(--inq-dur) linear forwards;
+}
+.inq-scale-beam {
+  transform-box: view-box; transform-origin: 180px 96px;
+  animation: inqBeamTilt var(--inq-dur) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.inq-pan-left {
+  transform-box: view-box; transform-origin: 64px 96px;
+  animation: inqPanLeft var(--inq-dur) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.inq-pan-right {
+  transform-box: view-box; transform-origin: 296px 96px;
+  animation: inqPanRight var(--inq-dur) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.inq-weight-drop {
+  transform-box: view-box; transform-origin: 296px 154px;
+  animation: inqWeightDrop var(--inq-dur) cubic-bezier(0.32, 0.02, 0.68, 1) forwards;
+}
+.inq-fulcrum-flare {
+  transform-box: view-box; transform-origin: 180px 96px;
+  animation: inqFulcrumFlare var(--inq-dur) ease-out forwards;
+}
+.inq-verdict-ring {
+  position: absolute; left: 50%; top: 34.3%; width: min(310px, 56vw, 48vh); height: min(310px, 56vw, 48vh);
+  margin-left: calc(min(310px, 56vw, 48vh) * -0.5); margin-top: calc(min(310px, 56vw, 48vh) * -0.5);
+  border-radius: 50%; border: 3px solid #fde047;
+  box-shadow: 0 0 34px rgba(250, 204, 21, 0.78), inset 0 0 24px rgba(220, 38, 38, 0.52);
+  opacity: 0; pointer-events: none;
+  animation: inqVerdictRing var(--inq-dur) ease-out forwards;
+}
+.inq-verdict-ring.ring-2 {
+  border-color: rgba(248, 113, 113, 0.85);
+  animation-name: inqVerdictRing2;
+}
+.inq-scale-banner {
+  position: relative; z-index: 2; text-align: center;
+  padding: clamp(8px, 1.4vh, 14px) clamp(22px, 5vw, 52px);
+  background: linear-gradient(90deg, rgba(24, 6, 10, 0) 0%, rgba(69, 10, 14, 0.94) 18%, rgba(92, 16, 20, 0.96) 50%, rgba(69, 10, 14, 0.94) 82%, rgba(24, 6, 10, 0) 100%);
+  border-top: 2px solid rgba(250, 204, 21, 0.82); border-bottom: 2px solid rgba(250, 204, 21, 0.82);
+  box-shadow: 0 0 32px rgba(153, 27, 27, 0.65);
+  animation: inqBannerStamp var(--inq-dur) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.inq-scale-kicker {
+  font-size: clamp(0.72rem, 1.5vw, 0.88rem); font-weight: 900; font-family: var(--sts-serif);
+  color: #fde68a; letter-spacing: 3.5px; text-shadow: 0 2px 6px #000;
+}
+.inq-scale-title {
+  margin-top: 2px; font-size: clamp(1.3rem, min(5.4vw, 5.8vh), 2.75rem); font-weight: 900; font-family: var(--sts-serif);
+  color: #fef9c3; letter-spacing: clamp(3px, 1.1vw, 8px); line-height: 1.15; white-space: nowrap;
+  text-shadow: 0 0 22px rgba(250, 204, 21, 0.85), 0 3px 10px rgba(127, 29, 29, 0.95), 0 2px 4px #000;
+}
+.inq-scale-sub {
+  margin-top: 5px; display: inline-block; max-width: 92vw; padding: 3px 14px; border-radius: 999px;
+  background: rgba(20, 4, 8, 0.78); border: 1px solid rgba(250, 204, 21, 0.58);
+  font-size: clamp(0.68rem, min(2.4vw, 2.5vh), 0.95rem); font-weight: 800; color: #fca5a5;
+  letter-spacing: 1px; text-shadow: 0 1px 3px #000;
+}
+@keyframes inqOverlayFade {
+  0%   { opacity: 0; }
+  10%  { opacity: 1; }
+  84%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes inqStageEnter {
+  0%   { opacity: 0; transform: scale3d(0.72, 0.72, 1) translate3d(0, 18px, 0); }
+  15%  { opacity: 1; transform: scale3d(1.03, 1.03, 1) translate3d(0, 0, 0); }
+  46%  { transform: scale3d(1.06, 1.06, 1) translate3d(0, 0, 0); }
+  54%  { transform: scale3d(1, 1, 1) translate3d(0, 0, 0); }
+  84%  { opacity: 1; transform: scale3d(1, 1, 1) translate3d(0, 0, 0); }
+  100% { opacity: 0; transform: scale3d(1.08, 1.08, 1) translate3d(0, -14px, 0); }
+}
+@keyframes inqRoseSpin {
+  0%   { opacity: 0.25; transform: rotate(0deg) scale3d(0.84, 0.84, 1); }
+  45%  { opacity: 0.82; transform: rotate(18deg) scale3d(1.04, 1.04, 1); }
+  100% { opacity: 0.35; transform: rotate(42deg) scale3d(1.12, 1.12, 1); }
+}
+@keyframes inqBeamTilt {
+  0%   { transform: rotate(0deg); }
+  16%  { transform: rotate(-3.5deg); }
+  26%  { transform: rotate(1deg); }
+  44%  { transform: rotate(19deg); }
+  53%  { transform: rotate(14.5deg); }
+  62%  { transform: rotate(17.5deg); }
+  100% { transform: rotate(17deg); }
+}
+@keyframes inqPanLeft {
+  0%   { transform: translate3d(0px, 0px, 0) rotate(0deg); }
+  16%  { transform: translate3d(0px, 7px, 0) rotate(2deg); }
+  26%  { transform: translate3d(0px, -2px, 0) rotate(-1deg); }
+  44%  { transform: translate3d(6px, -38px, 0) rotate(-4.5deg); }
+  53%  { transform: translate3d(4px, -29px, 0) rotate(2.5deg); }
+  62%  { transform: translate3d(5px, -35px, 0) rotate(-1deg); }
+  100% { transform: translate3d(5px, -34px, 0) rotate(0deg); }
+}
+@keyframes inqPanRight {
+  0%   { transform: translate3d(0px, 0px, 0) rotate(0deg); }
+  16%  { transform: translate3d(0px, -7px, 0) rotate(-2deg); }
+  26%  { transform: translate3d(0px, 2px, 0) rotate(1deg); }
+  44%  { transform: translate3d(-6px, 38px, 0) rotate(4.5deg); }
+  53%  { transform: translate3d(-4px, 29px, 0) rotate(-2.5deg); }
+  62%  { transform: translate3d(-5px, 35px, 0) rotate(1deg); }
+  100% { transform: translate3d(-5px, 34px, 0) rotate(0deg); }
+}
+@keyframes inqWeightDrop {
+  0%, 10% { opacity: 0; transform: translate3d(0, -78px, 0) scale3d(0.7, 0.7, 1); }
+  22%     { opacity: 1; transform: translate3d(0, -24px, 0) scale3d(1.06, 1.06, 1); }
+  30%     { opacity: 1; transform: translate3d(0, 0px, 0) scale3d(1, 1, 1); }
+  100%    { opacity: 1; transform: translate3d(0, 0px, 0) scale3d(1, 1, 1); }
+}
+@keyframes inqFulcrumFlare {
+  0%, 40% { opacity: 0; transform: scale3d(0.2, 0.2, 1) rotate(0deg); }
+  48%     { opacity: 1; transform: scale3d(1.38, 1.38, 1) rotate(22deg); }
+  68%     { opacity: 0.45; transform: scale3d(1.12, 1.12, 1) rotate(36deg); }
+  100%    { opacity: 0; transform: scale3d(1.5, 1.5, 1) rotate(52deg); }
+}
+@keyframes inqVerdictRing {
+  0%, 41% { opacity: 0; transform: scale3d(0.28, 0.28, 1); }
+  50%     { opacity: 0.95; transform: scale3d(0.86, 0.86, 1); }
+  88%     { opacity: 0; transform: scale3d(1.82, 1.82, 1); }
+  100%    { opacity: 0; transform: scale3d(1.9, 1.9, 1); }
+}
+@keyframes inqVerdictRing2 {
+  0%, 46% { opacity: 0; transform: scale3d(0.32, 0.32, 1); }
+  56%     { opacity: 0.85; transform: scale3d(0.95, 0.95, 1); }
+  94%     { opacity: 0; transform: scale3d(2.05, 2.05, 1); }
+  100%    { opacity: 0; transform: scale3d(2.12, 2.12, 1); }
+}
+@keyframes inqBannerStamp {
+  0%, 34% { opacity: 0; transform: scale3d(1.24, 0.72, 1) translate3d(0, 12px, 0); }
+  46%     { opacity: 1; transform: scale3d(1.03, 1.03, 1) translate3d(0, 0, 0); }
+  54%     { opacity: 1; transform: scale3d(1, 1, 1) translate3d(0, 0, 0); }
+  84%     { opacity: 1; transform: scale3d(1, 1, 1) translate3d(0, 0, 0); }
+  100%    { opacity: 0; transform: scale3d(0.96, 0.96, 1) translate3d(0, -10px, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inquisitor-scale-cutin { --inq-dur: 0.55s; }
+  .inq-rose-halo, .inq-weight-drop, .inq-verdict-ring { animation: none !important; }
+  .inq-scale-beam { animation: none !important; transform: rotate(17deg); }
+  .inq-pan-left { animation: none !important; transform: translate3d(5px, -34px, 0); }
+  .inq-pan-right { animation: none !important; transform: translate3d(-5px, 34px, 0); }
+}
 .hero-side { position:relative; min-width:0; }
 .hero-unit {
   display: flex; flex-direction: column; align-items: center; position: relative;
@@ -2568,7 +2738,8 @@ body.fast-mode .lee-cutin-portrait { animation-duration: 0.78s; }
   animation: auraGlowFade 0.42s ease;
 }
 .aura-pulse-green::after {
-  box-shadow: 0 0 26px 5px rgba(52,211,153,0.72);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(52,211,153,0.42) 0%, rgba(16,185,129,0.16) 52%, transparent 74%);
   animation: auraGlowFade 0.46s ease;
 }
 .aura-pulse-blue, .aura-pulse-gold, .aura-pulse-purple, .aura-pulse-green { animation: auraScalePulse 0.42s ease; }
@@ -2653,7 +2824,14 @@ body.fast-mode .lee-cutin-portrait { animation-duration: 0.78s; }
 .unit-hp-wrap.has-block .unit-hp-track {
   background: linear-gradient(180deg, rgba(35, 86, 108, 0.52), rgba(20, 52, 68, 0.68));
 }
-.unit-hp-fill { height: 100%; background: linear-gradient(180deg, #bf3939 0%, #8e2121 62%, #6e1616 100%); transition: width 0.24s ease-out; }
+.unit-hp-fill {
+  position: relative; height: 100%; overflow: hidden;
+  background: linear-gradient(180deg, #bf3939 0%, #8e2121 62%, #6e1616 100%);
+  transition: width 0.24s ease-out;
+}
+.unit-hp-fill.poisoned:not(.shielded) {
+  background: linear-gradient(180deg, #1b7843 0%, #14542f 62%, #0c361e 100%);
+}
 .unit-hp-fill.shielded {
   background: linear-gradient(180deg, #74bdd4 0%, #3d87a3 55%, #23586e 100%);
   box-shadow: inset 0 1px 0 rgba(224, 244, 250, 0.5);
@@ -2667,25 +2845,26 @@ body.fast-mode .lee-cutin-portrait { animation-duration: 0.78s; }
   box-shadow: 0 0 12px rgba(74, 222, 128, 0.8), 0 2px 6px rgba(0,0,0,0.85) !important;
 }
 .unit-hp-poison {
-  display: none; position: absolute; top: 0; bottom: 0; left: 0; width: 0; z-index: 2; pointer-events: none;
-  background: linear-gradient(180deg, #4ade80 0%, #16a34a 58%, #14532d 100%);
-  box-shadow: inset 1px 0 0 rgba(220, 252, 231, 0.88), inset 0 1px 0 rgba(187, 247, 208, 0.55);
-  transition: left 0.24s ease-out, width 0.24s ease-out;
+  display: none; position: absolute; top: 0; right: 0; bottom: 0; width: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(180deg, #4ade80 0%, #22c55e 56%, #15803d 100%);
+  box-shadow: -1.5px 0 2px rgba(4, 38, 18, 0.8), inset 0 1px 0 rgba(220, 252, 231, 0.45);
+  transition: width 0.24s ease-out;
   overflow: hidden;
 }
-.unit-hp-poison.show { display: block; }
+.unit-hp-poison.show { display: block; min-width: 4px; }
 .unit-hp-poison::after {
   content: ""; position: absolute; inset: 0; width: calc(100% + 14px);
-  background: repeating-linear-gradient(-55deg, rgba(187, 247, 208, 0.24) 0 4px, transparent 4px 10px);
+  background: repeating-linear-gradient(-55deg, rgba(220, 252, 231, 0.22) 0 4px, transparent 4px 10px);
   animation: poisonBarFlow 1.25s linear infinite;
 }
 .unit-hp-wrap.poison-lethal .unit-hp-poison {
+  min-width: 0;
   background: linear-gradient(180deg, #86efac 0%, #22c55e 52%, #15803d 100%);
   box-shadow: inset 0 0 8px rgba(220, 252, 231, 0.72);
 }
 .unit-hp-txt {
-  position: absolute; inset: 0; z-index: 3; display: grid; place-items: center;
-  font-size: 0.74rem; font-weight: 900; color: #fdf8ee;
+  position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 2px;
+  font-size: 0.74rem; font-weight: 900; line-height: 1; white-space: nowrap; color: #fdf8ee;
   text-shadow: 0 1px 3px #000, -1px 0 1px rgba(0,0,0,0.8), 1px 0 1px rgba(0,0,0,0.8);
 }
 .unit-hp-wrap.poison-lethal .unit-hp-txt {
@@ -2693,9 +2872,11 @@ body.fast-mode .lee-cutin-portrait { animation-duration: 0.78s; }
   text-shadow: 0 0 6px rgba(34, 197, 94, 0.92), 0 1px 3px #000, -1px 0 1px #052e16, 1px 0 1px #052e16;
 }
 .unit-hp-wrap.poison-lethal .unit-hp-txt::before {
-  content: "☠ "; color: #bbf7d0; font-size: 0.68rem;
+  content: "☠"; color: #bbf7d0; font-size: 0.68rem;
 }
-.enemies-wrap.multi-3 .unit-hp-wrap.poison-lethal .unit-hp-txt::before { content: ""; }
+@media (max-width: 640px) {
+  .enemies-wrap.multi-3 .unit-hp-wrap.poison-lethal .unit-hp-txt::before { content: ""; }
+}
 @keyframes poisonBarFlow {
   0%   { transform: translate3d(-12px, 0, 0); }
   100% { transform: translate3d(0, 0, 0); }
@@ -2927,8 +3108,8 @@ body.fast-mode .lee-cutin-portrait { animation-duration: 0.78s; }
 }
 @keyframes aesSubImpact {
   0%   { opacity: 0.2; transform: scale3d(0.35, 0.35, 1) rotate(-20deg); }
-  32%  { opacity: 1; transform: scale3d(1.14, 1.14, 1) rotate(6deg); }
-  100% { opacity: 0; transform: scale3d(1.52, 1.52, 1) rotate(24deg); }
+  32%  { opacity: 1; transform: scale3d(1.06, 1.06, 1) rotate(6deg); }
+  100% { opacity: 0; transform: scale3d(1.28, 1.28, 1) rotate(24deg); }
 }
 .aes-shift-dome {
   position: fixed; width: 144px; height: 154px; margin: -77px 0 0 -72px;
@@ -3006,6 +3187,36 @@ body.fast-mode .energy-orb.orb-key-burst {
   .aes-beam-wrap, .aes-sub-impact, .aes-shift-dome, .aes-arc-orb, .poison-splash-vfx, .aes-key-burst, .aes-evoke-ring {
     animation-duration: 0.16s !important;
   }
+}
+@media (max-width: 760px), (max-height: 540px) {
+  .hero-mech-bar { flex-wrap: wrap; justify-content: center; max-width: min(230px, 44vw); }
+  .mech-pip.aes-slot { padding: 1px 5px; font-size: 0.62rem; gap: 2px; }
+  .aes-sub-impact { width: 62px; height: 62px; margin: -31px 0 0 -31px; }
+  .aes-sub-impact.is-evoke { width: 82px; height: 82px; margin: -41px 0 0 -41px; }
+  .aes-shift-dome { width: 92px; height: 98px; margin: -49px 0 0 -46px; }
+  .aes-shift-dome.is-evoke { width: 112px; height: 118px; margin: -59px 0 0 -56px; }
+  .poison-splash-vfx { width: 72px; height: 72px; }
+  .poison-splash-vfx.is-big { width: 94px; height: 94px; }
+  .aes-key-burst { width: 68px; height: 68px; margin: -34px 0 0 -34px; }
+  .aes-key-burst.is-evoke { width: 88px; height: 88px; margin: -44px 0 0 -44px; }
+  .aes-evoke-ring { width: 48px; height: 48px; margin: -24px 0 0 -24px; }
+  .inq-scale-banner { padding: 6px 18px; }
+}
+@media (max-width: 640px) {
+  .aes-shift-dome { width: 82px; height: 88px; margin: -44px 0 0 -41px; }
+  .aes-shift-dome.is-evoke { width: 100px; height: 106px; margin: -53px 0 0 -50px; }
+}
+@media (max-height: 360px) {
+  .inquisitor-scale-cutin { gap: 4px; }
+  .inq-scale-stage { width: min(220px, 54vw, 52vh); }
+  .inq-scale-banner { padding: 4px 14px; }
+  .inq-scale-sub { margin-top: 2px; padding: 1px 10px; }
+  .aes-sub-impact { width: 50px; height: 50px; margin: -25px 0 0 -25px; }
+  .aes-sub-impact.is-evoke { width: 66px; height: 66px; margin: -33px 0 0 -33px; }
+  .aes-shift-dome { width: 76px; height: 82px; margin: -41px 0 0 -38px; }
+  .aes-shift-dome.is-evoke { width: 94px; height: 100px; margin: -50px 0 0 -47px; }
+  .poison-splash-vfx { width: 58px; height: 58px; }
+  .poison-splash-vfx.is-big { width: 76px; height: 76px; }
 }
 .mech-pip.skip { text-decoration: line-through; opacity: 0.35; }
 
@@ -3224,8 +3435,8 @@ body.fast-mode #turn-banner.play {
   .stone-row { bottom: 72px; gap: 12px; }
   .stone-btn { width: 76px; height: 76px; }
   .ribbon-btn { padding: 9px 24px; font-size: 0.94rem; bottom: calc(14px + var(--safe-b)); }
-  #neow-whale { width: 58vw; bottom: 26%; }
-  .speech-bubble { bottom: 48%; padding: 14px 22px; font-size: 1.05rem; }
+  #neow-whale { width: min(56vw, 340px); right: max(12px, var(--safe-r)); bottom: 24%; }
+  .speech-bubble { padding: 13px 22px; font-size: 1.02rem; }
   .neow-choices { left: 4%; width: 92vw; }
 }
 /* ==================== 手機橫屏專屬全螢幕比例適配 (max-height: 540px) ==================== */
@@ -3322,9 +3533,11 @@ body.fast-mode #turn-banner.play {
   .stone-label { font-size: 0.68rem; }
   .ribbon-btn { padding: 7px 22px; font-size: 0.88rem; bottom: calc(8px + var(--safe-b)); }
   /* 涅奧 / 戰利品 / 事件 / 商店橫屏適配 */
-  #neow-whale { width: 42vw; bottom: 18%; opacity: 0.7; }
-  .speech-bubble { bottom: auto; top: 46px; padding: 8px 16px; font-size: 0.9rem; }
-  .neow-choices { left: max(14px, var(--safe-l)); bottom: 10px; max-height: calc(var(--app-h, 100dvh) - 110px); overflow-y: auto; width: 62vw; }
+  #neow-whale { width: min(40vw, 300px); right: max(14px, var(--safe-r)); bottom: 14%; opacity: 1; }
+  #neow-whale .wang-portrait { width: auto; font-size: 0.92rem; }
+  #neow-whale .wang-portrait img { max-height: 44vh; width: auto; margin: 0 auto 0.25em; }
+  .speech-bubble { padding: 8px 16px; font-size: 0.88rem; max-width: min(320px, 60vw); }
+  .neow-choices { left: max(14px, var(--safe-l)); bottom: 10px; max-height: calc(var(--app-h, 100dvh) - 110px); overflow-y: auto; width: 56vw; }
   .sts-choice-bar { padding: 7px 12px; font-size: 0.82rem; }
   .loot-backdrop { top: 40px; bottom: 12px; padding: 12px 14px; }
   .loot-ribbon { font-size: 1.15rem; padding: 5px 28px; margin-bottom: 8px; }
@@ -5192,10 +5405,12 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
     padding-left: max(58px, var(--safe-l));
     padding-right: max(92px, var(--safe-r));
   }
-  .enemies-wrap.multi-3 { gap: clamp(2px, 1vw, 10px); max-width: 74%; }
+  .enemies-wrap.multi-3 { gap: clamp(8px, 1.4vw, 14px); max-width: 74%; }
   .enemies-wrap.multi-3 .enemy-unit { padding: 2px 3px; }
   .enemies-wrap.multi-3 .enemy-unit > svg { max-height: clamp(52px, 18vh, 78px); max-width: clamp(48px, 12vw, 76px); }
   .enemies-wrap.multi-3 .unit-hp-wrap { width: clamp(62px, 12vw, 88px); }
+  .enemies-wrap.multi-3 .hp-block-shield { left: -6px; width: 18px; height: 20px; }
+  .enemies-wrap.multi-3 .hp-block-val { font-size: 0.6rem; }
 }
 @media (max-width: 640px) {
   #battle-stage.has-multi-3 {
@@ -5236,12 +5451,12 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
   #sts-topbar .tb-icon-btn { padding: 2px 5px; font-size: 0.9rem; }
 }
 @media (orientation: portrait) and (max-width: 820px) {
-  #neow-hero { left: 6%; bottom: auto; top: 17%; width: min(26vw, 120px); height: auto; }
-  #neow-whale { right: 5%; left: auto; bottom: auto; top: 10%; width: min(46vw, 260px); opacity: 1; }
-  #neow-whale .wang-portrait { width: min(40vw, 195px); font-size: clamp(0.95rem, 2.8vw, 1.15rem); }
+  #neow-hero { left: 5%; bottom: auto; top: 27%; width: min(25vw, 112px); height: auto; }
+  #neow-whale { right: 4%; left: auto; bottom: auto; top: 23%; width: min(56vw, 270px); opacity: 1; }
+  #neow-whale .wang-portrait { width: min(38vw, 175px); font-size: clamp(0.9rem, 2.6vw, 1.08rem); }
   #neow-speech.speech-bubble {
-    left: 50%; bottom: auto; top: 37%; max-width: 88vw;
-    padding: 12px 20px; font-size: clamp(0.94rem, 3.4vw, 1.12rem);
+    max-width: 78vw;
+    padding: 11px 18px; font-size: clamp(0.88rem, 3.2vw, 1.06rem);
   }
   .neow-choices {
     left: 4%; width: 92vw; bottom: max(14px, var(--safe-b));
@@ -5469,8 +5684,7 @@ void writeHTMLBody(std::ofstream& out) {
           <div id="hero-sprite"></div>
           <div class="unit-hp-wrap" id="hero-hp-wrap">
             <div class="unit-hp-track">
-              <div class="unit-hp-fill" id="hero-hp-fill" style="width:100%"></div>
-              <div class="unit-hp-poison" id="hero-hp-poison"></div>
+              <div class="unit-hp-fill" id="hero-hp-fill" style="width:100%"><div class="unit-hp-poison" id="hero-hp-poison"></div></div>
               <div class="unit-hp-txt" id="hero-hp-txt">75/75</div>
             </div>
             <div class="hp-block-shield" id="hero-block-shield">
@@ -6140,6 +6354,7 @@ const LEE_AWAKENED_PORTRAIT = location.protocol === 'file:'
   ? 'assets/boss_lee_awakened.png' : 'assets/boss_lee_awakened.png?v=b2213c52';
 const WANG_FORM1_PORTRAIT = 'assets/wang_tiaowu.png';
 const WANG_FORM2_PORTRAIT = 'assets/wang_tiaowu_form2.png';
+const NEOW_NTOU_IMAGE = 'assets/neow_ntou.png';
 const MINGEN_SLEEP_PORTRAIT = 'assets/mingen_sleep.png';
 const MINGEN_AWAKE_PORTRAIT = 'assets/mingen_awake.png';
 
@@ -14012,13 +14227,82 @@ function rollNeowOptions() {
   return [pick(slot1), pick(slot2), pick(slot3), pick(slot4)];
 }
 
+function positionNeowSpeechBubble() {
+  if (typeof document === 'undefined') return;
+  const scr = document.getElementById('scr-neow');
+  const bubble = document.getElementById('neow-speech');
+  const whale = document.getElementById('neow-whale');
+  if (!scr || !bubble || !whale || !scr.classList.contains('active')) return;
+  const speaker = whale.querySelector('.neow-ntou-card, .wang-portrait, img, svg');
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const topEl = document.getElementById('sts-topbar');
+  const topMin = (topEl && topEl.classList.contains('show') ? topEl.getBoundingClientRect().bottom : 42) + 8;
+  const choices = document.getElementById('neow-choices');
+  const cr = choices ? choices.getBoundingClientRect() : { top: vh - 200 };
+  const heroEl = document.getElementById('neow-hero');
+  const hr = heroEl ? heroEl.getBoundingClientRect() : null;
+
+  bubble.style.transform = 'none';
+  bubble.style.bottom = 'auto';
+
+  if (!speaker) {
+    bubble.classList.add('no-speaker');
+    const bw = bubble.offsetWidth || 220;
+    const bh = bubble.offsetHeight || 64;
+    const left = Math.max(12, Math.round((vw - bw) * 0.5));
+    const top = Math.max(topMin, Math.min(cr.top - bh - 16, Math.round(vh * 0.22)));
+    bubble.style.left = left + 'px';
+    bubble.style.top = top + 'px';
+    return;
+  }
+
+  bubble.classList.remove('no-speaker');
+  const sr = speaker.getBoundingClientRect();
+  if (!sr || (sr.width === 0 && sr.height === 0)) return;
+  const bw = bubble.offsetWidth || 210;
+  const bh = bubble.offsetHeight || 64;
+  const speakerCx = sr.left + sr.width * 0.5;
+  const speakerCy = sr.top + sr.height * 0.5;
+
+  // 對話框精準定位於對話者（Neow／王條悟）的左上方
+  const overlapX = Math.min(52, sr.width * 0.22);
+  let left = sr.left - bw + overlapX;
+  const maxLeftForUpperLeft = Math.min(vw - bw - 12, speakerCx - bw * 0.5 - 12);
+  if (left < 12) left = Math.max(12, Math.min(vw - bw - 12, maxLeftForUpperLeft));
+  else left = Math.min(left, Math.max(12, maxLeftForUpperLeft));
+  if (hr && hr.width > 0 && left < hr.right + 8 && maxLeftForUpperLeft > left) {
+    left = Math.min(maxLeftForUpperLeft, hr.right + 8);
+  }
+
+  const gapY = (vh <= 440) ? 10 : 18;
+  let top = sr.top - bh - gapY;
+  const maxTopUpperLeft = speakerCy - bh * 0.5 - 10;
+  const maxTopChoices = (cr && cr.height > 0 && (left < cr.right + 8 && left + bw > cr.left - 8))
+    ? (cr.top - bh - 12)
+    : (vh - bh - 12);
+  const maxTop = Math.max(topMin, Math.min(maxTopUpperLeft, maxTopChoices));
+  top = Math.max(topMin, Math.min(maxTop, top));
+
+  bubble.style.left = Math.round(left) + 'px';
+  bubble.style.top = Math.round(top) + 'px';
+}
+
+function scheduleNeowBubblePosition() {
+  requestAnimationFrame(() => {
+    positionNeowSpeechBubble();
+    requestAnimationFrame(positionNeowSpeechBubble);
+  });
+}
+
 function openNeowIntro() {
   document.getElementById('neow-hero').innerHTML = getHeroSpriteSVG(G.hero.id);
-  document.getElementById('neow-whale').innerHTML = getWhaleSVG();
+  document.getElementById('neow-whale').innerHTML =
+    `<figure class="neow-ntou-card"><img src="${NEOW_NTOU_IMAGE}" alt="國立臺灣海洋大學" onload="positionNeowSpeechBubble()"></figure>`;
   document.getElementById('neow-speech').textContent = '你好……';
   document.getElementById('neow-choices').innerHTML =
     `<button class="sts-choice-bar" onclick="openNeowOptions()">[ 對話 ]</button>`;
   showScreen('scr-neow');
+  scheduleNeowBubblePosition();
 }
 
 function openNeowOptions() {
@@ -14033,6 +14317,7 @@ function openNeowOptions() {
     b.onclick = () => pickNeow(o.id);
     wrap.appendChild(b);
   });
+  scheduleNeowBubblePosition();
 }
 
 function finishNeow(msg) {
@@ -14049,6 +14334,7 @@ function renderNeowFarewell(message) {
   document.getElementById('neow-choices').innerHTML =
     `<button class="sts-choice-bar" onclick="openMainMap(true)">[ 離開 ]</button>`;
   updateTopBar();
+  scheduleNeowBubblePosition();
 }
 
 function pickNeow(act) {
@@ -14592,7 +14878,7 @@ function openWangIntro() {
   const dread = G.dreadMode;
   document.getElementById('neow-hero').innerHTML = getHeroSpriteSVG(G.hero.id);
   document.getElementById('neow-whale').innerHTML = dread ? ''
-    : '<figure class="wang-portrait"><img src="assets/wang_tiaowu.png" alt=""><figcaption>王條悟</figcaption></figure>';
+    : '<figure class="wang-portrait"><img src="assets/wang_tiaowu.png" alt="王條悟" onload="positionNeowSpeechBubble()"><figcaption>王條悟</figcaption></figure>';
   document.getElementById('neow-speech').textContent = dread
     ? '這裡已經沒有人類了，代替我，了結這個世界。' : '帶上其中一個東西吧，我想你用得上';
   const choices = [
@@ -14611,6 +14897,7 @@ function openWangIntro() {
     return button;
   }));
   showScreen('scr-neow');
+  scheduleNeowBubblePosition();
   if (!dread && typeof playWangVoice === 'function') playWangVoice('w1_gift');
 }
 
@@ -16968,6 +17255,121 @@ function startWangBossAuraLoop(canvas) {
   requestAnimationFrame(loop);
 }
 
+async function playInquisitorScaleCutin(token = actionToken) {
+  if (typeof document === 'undefined' || !document.body) return token === actionToken;
+  const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const waitMs = reduced ? 560 : (fastModeEnabled ? 960 : 1700);
+  const uid = 'inqSc_' + (++aesVfxUid);
+  const ticks = Array.from({ length: 12 }, (_, idx) => {
+    const a = (idx * 30 - 90) * Math.PI / 180;
+    const x1 = (180 + Math.cos(a) * 96).toFixed(1);
+    const y1 = (128 + Math.sin(a) * 96).toFixed(1);
+    const x2 = (180 + Math.cos(a) * (idx % 3 === 0 ? 112 : 106)).toFixed(1);
+    const y2 = (128 + Math.sin(a) * (idx % 3 === 0 ? 112 : 106)).toFixed(1);
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${idx === 0 ? '#fef08a' : '#eab308'}" stroke-width="${idx % 3 === 0 ? 3.2 : 2}" stroke-linecap="round"/>`;
+  }).join('');
+
+  const wrap = document.createElement('div');
+  wrap.className = 'inquisitor-scale-cutin';
+  wrap.setAttribute('aria-hidden', 'true');
+  wrap.innerHTML = `
+    <div class="inq-scale-stage">
+      <div class="inq-verdict-ring"></div>
+      <div class="inq-verdict-ring ring-2"></div>
+      <svg class="inq-scale-svg" viewBox="0 0 360 280">
+        <defs>
+          <radialGradient id="${uid}_aura" cx="50%" cy="46%" r="52%">
+            <stop offset="0%" stop-color="#fde047" stop-opacity="0.46"/>
+            <stop offset="54%" stop-color="#991b1b" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#090407" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="${uid}_gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fef9c3"/>
+            <stop offset="42%" stop-color="#eab308"/>
+            <stop offset="100%" stop-color="#854d0e"/>
+          </linearGradient>
+          <linearGradient id="${uid}_crimson" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#dc2626"/>
+            <stop offset="55%" stop-color="#7f1d1d"/>
+            <stop offset="100%" stop-color="#2b070b"/>
+          </linearGradient>
+        </defs>
+
+        <!-- 哥德十二時針玫瑰窗光環 -->
+        <circle cx="180" cy="128" r="126" fill="url(#${uid}_aura)"/>
+        <g class="inq-rose-halo">
+          <circle cx="180" cy="128" r="112" fill="none" stroke="rgba(234,179,8,0.52)" stroke-width="2"/>
+          <circle cx="180" cy="128" r="95" fill="none" stroke="rgba(254,240,138,0.42)" stroke-width="1.5" stroke-dasharray="7 6"/>
+          <polygon points="180,20 274,128 180,236 86,128" fill="none" stroke="rgba(220,38,38,0.34)" stroke-width="1.8"/>
+          ${ticks}
+        </g>
+
+        <!-- 聖殿黃金底座與中柱 -->
+        <path d="M108 264 H252 L240 250 H120 Z" fill="url(#${uid}_gold)" stroke="#fef08a" stroke-width="2"/>
+        <path d="M132 250 H228 L216 236 H144 Z" fill="url(#${uid}_crimson)" stroke="#eab308" stroke-width="2"/>
+        <path d="M170 236 L174 96 H186 L190 236 Z" fill="url(#${uid}_gold)" stroke="#fef9c3" stroke-width="1.6"/>
+        <line x1="180" y1="106" x2="180" y2="232" stroke="#7f1d1d" stroke-width="2.4"/>
+        <polygon points="180,154 190,170 180,186 170,170" fill="url(#${uid}_crimson)" stroke="#fde047" stroke-width="2"/>
+
+        <!-- 頂部審判十字劍尖 -->
+        <polygon points="180,22 188,48 180,94 172,48" fill="url(#${uid}_gold)" stroke="#fef9c3" stroke-width="1.8"/>
+        <path d="M158 54 H202 L195 62 H165 Z" fill="url(#${uid}_gold)" stroke="#fef08a" stroke-width="1.5"/>
+
+        <!-- 左秤盤（玩家出牌碎片，隨橫樑翹起） -->
+        <g class="inq-pan-left">
+          <line x1="64" y1="96" x2="36" y2="174" stroke="#fde047" stroke-width="2.2"/>
+          <line x1="64" y1="96" x2="64" y2="174" stroke="rgba(254,240,138,0.7)" stroke-width="1.6"/>
+          <line x1="64" y1="96" x2="92" y2="174" stroke="#fde047" stroke-width="2.2"/>
+          <path d="M26 174 H102 Q88 198 64 200 Q40 198 26 174 Z" fill="url(#${uid}_gold)" stroke="#fef9c3" stroke-width="2.2"/>
+          <path d="M32 174 H96" stroke="#fffbeb" stroke-width="2.4" stroke-linecap="round"/>
+          <!-- 左盤輕量明文晶體 -->
+          <polygon points="52,172 60,152 68,172" fill="#7dd3fc" stroke="#e0f2fe" stroke-width="1.5"/>
+          <polygon points="68,172 75,158 82,172" fill="#bae6fd" stroke="#e0f2fe" stroke-width="1.3"/>
+        </g>
+
+        <!-- 右秤盤（XII 律法砝碼墜落，重壓下沉） -->
+        <g class="inq-pan-right">
+          <line x1="296" y1="96" x2="268" y2="174" stroke="#fde047" stroke-width="2.2"/>
+          <line x1="296" y1="96" x2="296" y2="174" stroke="rgba(254,240,138,0.7)" stroke-width="1.6"/>
+          <line x1="296" y1="96" x2="324" y2="174" stroke="#fde047" stroke-width="2.2"/>
+          <path d="M258 174 H334 Q320 198 296 200 Q272 198 258 174 Z" fill="url(#${uid}_gold)" stroke="#fef9c3" stroke-width="2.2"/>
+          <path d="M264 174 H328" stroke="#fffbeb" stroke-width="2.4" stroke-linecap="round"/>
+          <!-- 墜落的十二印記審判砝碼 -->
+          <g class="inq-weight-drop">
+            <polygon points="282,136 310,136 318,172 274,172" fill="url(#${uid}_crimson)" stroke="#fde047" stroke-width="2.4"/>
+            <circle cx="296" cy="132" r="6" fill="none" stroke="#fde047" stroke-width="2.4"/>
+            <text x="296" y="162" text-anchor="middle" fill="#fef08a" font-size="16" font-weight="900" font-family="Georgia,serif">XII</text>
+          </g>
+        </g>
+
+        <!-- 黃金傾斜橫樑與中心指針 -->
+        <g class="inq-scale-beam">
+          <path d="M56 96 Q118 82 180 96 Q242 82 304 96 Q242 104 180 99 Q118 104 56 96 Z" fill="url(#${uid}_gold)" stroke="#fef9c3" stroke-width="2"/>
+          <circle cx="64" cy="96" r="6.5" fill="#fef08a" stroke="#92400e" stroke-width="2"/>
+          <circle cx="296" cy="96" r="6.5" fill="#fef08a" stroke="#92400e" stroke-width="2"/>
+          <polygon points="180,58 185,96 175,96" fill="#fef08a" stroke="#991b1b" stroke-width="1.4"/>
+        </g>
+
+        <!-- 支點紅寶石與裁決爆閃星芒 -->
+        <circle cx="180" cy="96" r="11" fill="url(#${uid}_crimson)" stroke="#fef08a" stroke-width="2.6"/>
+        <circle cx="180" cy="96" r="4.5" fill="#fef9c3"/>
+        <g class="inq-fulcrum-flare">
+          <polygon points="180,34 190,86 242,96 190,106 180,158 170,106 118,96 170,86" fill="#fef08a" fill-opacity="0.88"/>
+          <circle cx="180" cy="96" r="22" fill="#ffffff" fill-opacity="0.9"/>
+        </g>
+      </svg>
+    </div>
+    <div class="inq-scale-banner">
+      <div class="inq-scale-kicker">大教堂審判官 · 律法裁決</div>
+      <div class="inq-scale-title">⚖ 明 文 天 秤 ⚖</div>
+      <div class="inq-scale-sub">累計 12 張牌觸發 · 強制結束回合 · 力量 +1</div>
+    </div>`;
+  document.body.appendChild(wrap);
+  await sleep(waitMs);
+  wrap.remove();
+  return token === actionToken;
+}
+
 async function playWangSkillCutin(title, sub, token = actionToken) {
   const wrap = document.createElement('div');
   wrap.className = 'lee-skill-cutin tone-awaken';
@@ -17323,7 +17725,10 @@ function spawnAesShiftDome(heroEl, isEvoke) {
   const gid = 'gShDome_' + (++aesVfxUid);
   const dome = document.createElement('div');
   dome.className = 'aes-shift-dome' + (isEvoke ? ' is-evoke' : '');
-  dome.style.left = center.x + 'px';
+  const vw = (typeof window !== 'undefined' && window.innerWidth) ? window.innerWidth : 1280;
+  const estHalf = (vw <= 640 ? (isEvoke ? 56 : 46) : (vw <= 760 ? (isEvoke ? 64 : 52) : (isEvoke ? 104 : 78)));
+  const clampedX = Math.max(estHalf + 4, Math.min(vw - estHalf - 4, center.x));
+  dome.style.left = clampedX + 'px';
   dome.style.top = center.y + 'px';
   dome.innerHTML = `<svg viewBox="0 0 160 170" width="100%" height="100%">
     <defs>
@@ -17339,7 +17744,6 @@ function spawnAesShiftDome(heroEl, isEvoke) {
     ${isEvoke ? '<circle cx="80" cy="84" r="70" fill="none" stroke="#e0f2fe" stroke-width="2.4" stroke-dasharray="14 8" opacity="0.85"/>' : ''}
   </svg>`;
   layer.appendChild(dome);
-  pulseAura(heroEl, 'aura-pulse-blue');
   setTimeout(() => dome.remove(), isEvoke ? 640 : 500);
 }
 
@@ -17399,7 +17803,6 @@ function playAesNodeVfx(type, mode, opts = {}) {
       spawnAesArcOrb(origin, orbCenter, 'key', isEvoke, -34);
       if (isEvoke) spawnAesArcOrb(origin, orbCenter, 'key', true, 32);
     }
-    if (isEvoke) pulseAura(heroEl, 'aura-pulse-gold');
   }
 }
 
@@ -17417,25 +17820,33 @@ function calcUpcomingHeroPoisonDmg(C) {
   return Math.max(0, calcTungstenLoss(C.intangible > 0 ? 1 : C.poison));
 }
 
-function applyHpBarPoisonPreview(hpWrapEl, poisonEl, hp, maxHp, poisonDmg) {
+function applyHpBarPoisonPreview(hpWrapEl, fillEl, poisonEl, hp, maxHp, poisonStacks, poisonDmg) {
   const safeMax = Math.max(1, maxHp || 1);
   const clampedHp = Math.max(0, Math.min(safeMax, hp || 0));
+  const hasStacks = (poisonStacks || 0) > 0 && clampedHp > 0;
   const loss = Math.max(0, Math.min(clampedHp, poisonDmg || 0));
-  const hasP = loss > 0;
-  const lethal = hasP && loss >= clampedHp;
+  const hasLoss = loss > 0 && clampedHp > 0;
+  const lethal = hasLoss && loss >= clampedHp;
   if (hpWrapEl && hpWrapEl.classList) {
-    hpWrapEl.classList.toggle('has-poison', hasP);
+    hpWrapEl.classList.toggle('has-poison', hasStacks);
     hpWrapEl.classList.toggle('poison-lethal', lethal);
+    if (hasStacks) {
+      hpWrapEl.title = (loss < poisonStacks)
+        ? `侵蝕 ${poisonStacks} 層（受減傷／鎖界限制，下次結算將造成 ${loss} 點傷害）`
+        : `侵蝕 ${poisonStacks} 層（下次結算將造成 ${loss} 點傷害${lethal ? '，將致死！' : ''}）`;
+    } else if (hpWrapEl.title) {
+      hpWrapEl.title = '';
+    }
+  }
+  if (fillEl && fillEl.classList) {
+    fillEl.classList.toggle('poisoned', hasStacks);
   }
   if (poisonEl) {
-    if (poisonEl.classList) poisonEl.classList.toggle('show', hasP);
-    if (hasP) {
-      const remainPct = ((clampedHp - loss) / safeMax) * 100;
-      const lossPct = (loss / safeMax) * 100;
-      poisonEl.style.left = `${remainPct}%`;
-      poisonEl.style.width = `${lossPct}%`;
+    if (poisonEl.classList) poisonEl.classList.toggle('show', hasLoss);
+    if (hasLoss) {
+      const pctOfFill = lethal ? 100 : (loss / clampedHp) * 100;
+      poisonEl.style.width = `${pctOfFill}%`;
     } else {
-      poisonEl.style.left = '0%';
       poisonEl.style.width = '0%';
     }
   }
@@ -18686,7 +19097,6 @@ async function evokeAesNode(type, token, originRect = null) {
     const target = findAesNodeTarget(C, 'lowest');
     if (v.evoke > 0 && target) {
       const tEl = document.getElementById('enemy-' + target.uid);
-      pulseAura(heroEl, 'aura-pulse-blue');
       playAesNodeVfx('sub', 'evoke', { origin, targetEl: tEl, heroEl });
       await animSleep(140);
       if (token !== actionToken || !G || !G.combat) return;
@@ -18852,10 +19262,10 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
     }
     if (C.inquisitorForceEndTurn) {
       C.inquisitorForceEndTurn = false;
-      isBusy = false;
       renderCombat();
-      await animSleep(220);
-      if (token !== actionToken || !G || !G.combat) return;
+      const scaleOk = await playInquisitorScaleCutin(token);
+      if (!scaleOk || token !== actionToken || !G || !G.combat) { isBusy = false; return; }
+      isBusy = false;
       await endPlayerTurn();
       return;
     }
@@ -19558,7 +19968,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
   }
   if (focus) C.drawLocked = true;
 
-  if (!isEcho && shouldEcho && !allEnemiesDefeated(C.enemies) && token === actionToken && G && G.combat) {
+  if (!isEcho && shouldEcho && !C.inquisitorForceEndTurn && !allEnemiesDefeated(C.enemies) && token === actionToken && G && G.combat) {
     popUnitText(document.getElementById('hero-unit'), `🔊 回聲協議：${card.name}!`, '#7dd3fc');
     pulseAura(document.getElementById('hero-unit'), 'aura-pulse-blue');
     await animSleep(140);
@@ -19578,10 +19988,10 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
 
   if (C.inquisitorForceEndTurn) {
     C.inquisitorForceEndTurn = false;
-    isBusy = false;
     renderCombat();
-    await animSleep(220);
-    if (token !== actionToken || !G || !G.combat) return;
+    const scaleOk = await playInquisitorScaleCutin(token);
+    if (!scaleOk || token !== actionToken || !G || !G.combat) { isBusy = false; return; }
+    isBusy = false;
     await endPlayerTurn();
     return;
   }
@@ -20591,7 +21001,7 @@ function renderCombat() {
   if (hpWrap) hpWrap.classList.toggle('has-block', C.block > 0);
   hpFill.style.width = `${(G.hp / G.maxHp) * 100}%`;
   hpFill.classList.toggle('shielded', C.block > 0);
-  applyHpBarPoisonPreview(hpWrap, hpPoison, G.hp, G.maxHp, calcUpcomingHeroPoisonDmg(C));
+  applyHpBarPoisonPreview(hpWrap, hpFill, hpPoison, G.hp, G.maxHp, C.poison, calcUpcomingHeroPoisonDmg(C));
   document.getElementById('hero-hp-txt').textContent = `${G.hp}/${G.maxHp}`;
   if (hpBlkShield && hpBlkVal) {
     hpBlkShield.classList.toggle('show', C.block > 0);
@@ -20819,8 +21229,7 @@ function renderCombat() {
         <div class="unit-name">${e.name}</div>
         <div class="unit-hp-wrap">
           <div class="unit-hp-track">
-            <div class="unit-hp-fill"></div>
-            <div class="unit-hp-poison"></div>
+            <div class="unit-hp-fill"><div class="unit-hp-poison"></div></div>
             <div class="unit-hp-txt"></div>
           </div>
           <div class="hp-block-shield">
@@ -20913,7 +21322,7 @@ function renderCombat() {
         fill.style.width = `${(e.hp / e.maxHp) * 100}%`;
         fill.classList.toggle('shielded', e.block > 0);
       }
-      applyHpBarPoisonPreview(hpWrapEl, poisonBar, e.hp, e.maxHp, calcUpcomingEnemyPoisonDmg(e, C));
+      applyHpBarPoisonPreview(hpWrapEl, fill, poisonBar, e.hp, e.maxHp, e.poison, calcUpcomingEnemyPoisonDmg(e, C));
       if (txt) txt.textContent = `${e.hp}/${e.maxHp}`;
       if (blkSh) blkSh.classList.toggle('show', e.block > 0);
       if (blkVal) blkVal.textContent = e.block;
@@ -23675,6 +24084,7 @@ function syncAppViewportHeight() {
   if (activeDrag) layoutCardDropZone(activeDrag);
   if (typeof fitShopCarpet === 'function') fitShopCarpet();
   document.querySelectorAll('.sts-card:not(.card-unseen)').forEach(queueCardTextFit);
+  if (typeof positionNeowSpeechBubble === 'function') positionNeowSpeechBubble();
 }
 
 function installTouchZoomGuard() {
