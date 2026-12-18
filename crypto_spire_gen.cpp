@@ -153,17 +153,16 @@ std::vector<Hero> buildHeroes() {
              "tdes_ede","tdes_k2"}
         },
         {
-            "AES", "AES-256 矩陣師", "14 層 · 256-bit 現代標準",
+            "AES", "AES-256 矩陣師", "16 層 · 4 格狀態矩陣",
             "#2c6b7c", "#82bacc",
             "radial-gradient(circle at 72% 45%, #1d424f 0%, #10232b 50%, #090d0f 100%)",
-            72, 99, 3, 14, 14, 1,
-            "打出標記 ①～④ 的卡牌，點亮矩陣。",
-            "4 個不同的步驟都亮起來就會爆發，不必照順序出牌。",
+            76, 99, 3, 14, 16, 1,
+            "在 4 格矩陣槽裝載【刃／盾／蝕／鑰】節點，回合末自動運算。",
+            "滿格或主動激發最左側節點可引爆強效；提升「運算力」放大所有節點！",
             "rel_fips",
-            {"aes_sub","aes_sub","aes_sub",
-             "aes_shift","aes_shift","aes_shift",
-             "aes_mix","aes_mix",
-             "aes_ark","aes_ark"}
+            {"aes_sub","aes_sub","aes_sub","aes_sub",
+             "aes_shift","aes_shift","aes_shift","aes_shift",
+             "aes_mix","aes_ark"}
         }
     };
 }
@@ -431,112 +430,111 @@ std::vector<Card> buildCards() {
          "每次獲得格擋時，對隨機敵人造成 6 點傷害。"},
 
         // ==================== AES 矩陣師（4 初始 + 18 白 + 18 藍 + 10 金 = 50 張） ====================
-        // 初始卡牌（保持不變）
-        {"aes_sub","替換","AES","attack","starter","aes_sub",1, 5,1,0, 0,0,0,0, false,false,"aes_1",
-         "造成 5 點傷害。點亮第 ① 格。"},
-        {"aes_shift","移位防護","AES","skill","starter","aes_shift",1, 0,0,5, 0,0,0,1, true,false,"aes_2",
-         "獲得 5 點格擋，給予全體 1 層虛弱。點亮第 ② 格。"},
-        {"aes_mix","混合衝擊","AES","attack","starter","aes_mix",1, 4,1,0, 0,0,1,0, true,false,"aes_3",
-         "對所有敵人造成 4 點傷害與 1 層易傷。點亮第 ③ 格。"},
-        {"aes_ark","金鑰打擊","AES","attack","starter","aes_ark",1, 5,1,4, 0,0,0,0, false,false,"aes_4",
-         "造成 5 點傷害，獲得 4 點格擋。點亮第 ④ 格。"},
-        // 白卡 Common (10 張)
-        {"aes_c_byte","光刃替換","AES","attack","common","aes_c_byte",1, 7,1,0, 0,0,0,0, false,false,"aes_1",
-         "造成 7 點傷害。點亮 ① SubBytes。"},
-        {"aes_c_row","星陣位移","AES","skill","common","aes_c_row",1, 0,0,6, 1,0,0,0, false,false,"aes_2",
-         "獲得 6 點格擋，抽 1 張牌。點亮 ② ShiftRows。"},
-        {"aes_c_col","秘能衝擊","AES","attack","common","aes_c_col",1, 6,1,0, 0,0,1,0, true,false,"aes_3",
-         "對所有敵人造成 6 點傷害與 1 層易傷。點亮 ③。"},
-        {"aes_c_key","符文注能","AES","attack","common","aes_c_key",1, 6,1,4, 0,0,0,0, false,false,"aes_4",
-         "造成 6 點傷害，獲得 4 點格擋。點亮 ④。"},
-        {"aes_c_spark","微光電弧","AES","attack","common","aes_c_spark",0, 4,1,0, 0,0,0,0, false,false,"aes_1",
-         "造成 4 點傷害。點亮 ① SubBytes。"},
-        {"aes_c_prism","稜鏡護盾","AES","skill","common","aes_c_prism",1, 0,0,7, 0,0,0,0, false,false,"aes_2",
-         "獲得 7 點格擋。點亮 ② ShiftRows。"},
-        {"aes_c_pulse","矩陣脈衝","AES","attack","common","aes_c_pulse",1, 4,1,0, 1,0,0,0, false,false,"aes_3",
-         "造成 4 點傷害，施加 2 層侵蝕並抽 1 張牌。點亮 ③ MixColumns。", false, false, false, false, 2},
-        {"aes_c_lock","金鑰鎖定","AES","skill","common","aes_c_lock",1, 0,0,5, 0,0,2,0, false,false,"aes_4",
-         "獲得 5 點格擋，給予目標 2 層易傷。點亮 ④。"},
-        {"aes_c_scan","全盤掃描","AES","skill","common","aes_c_scan",0, 0,0,0, 1,0,0,0, false,false,"aes_scan",
-         "抽 1 張牌，目前每點亮 1 步獲得 2 點格擋。"},
-        {"aes_c_lance","光束穿刺","AES","attack","common","aes_c_lance",1, 4,2,0, 0,0,0,0, false,false,"aes_1",
-         "造成 4 點傷害 2 次。點亮 ① SubBytes。"},
-        // 藍卡 Uncommon (10 張)
-        {"aes_u_gf","秘法擴散","AES","attack","uncommon","aes_u_gf",1, 6,1,0, 0,0,0,0, false,false,"aes_3",
-         "造成 6 點傷害，施加 5 層侵蝕。點亮 ③ MixColumns。", false, false, false, false, 5},
-        {"aes_u_xor","靈光爆發","AES","attack","uncommon","aes_u_xor",0, 3,1,0, 0,0,0,0, false,false,"aes_4_scale",
-         "點亮 ④。造成 3 傷害，目前每點亮 1 步額外 +3 傷害。"},
-        {"aes_u_fast","疾速律動","AES","skill","uncommon","aes_u_fast",1, 0,0,5, 2,0,0,0, false,false,"none",
-         "獲得 5 點格擋，抽 2 張牌。"},
-        {"aes_u_128","矩陣洪流","AES","attack","uncommon","aes_u_128",2, 11,1,0, 0,0,0,0, false,false,"aes_12",
-         "造成 11 點傷害，同時點亮 ① 與 ②！"},
-        {"aes_u_dual_34","星環共振","AES","skill","uncommon","aes_u_dual_34",2, 0,0,11, 0,0,0,0, false,false,"aes_34",
-         "獲得 11 點格擋，同時點亮 ③ 與 ④！"},
-        {"aes_u_cascade","連鎖充能","AES","skill","uncommon","aes_u_cascade",1, 0,0,0, 1,0,0,0, false,false,"aes_cascade",
-         "點亮下 1 個未點亮的矩陣步驟，抽 1 張牌。"},
-        {"aes_u_matrix_wall","四方晶壁","AES","skill","uncommon","aes_u_matrix_wall",1, 0,0,4, 0,0,0,0, false,false,"aes_matrix_wall",
-         "獲得 4 點格擋，目前每點亮 1 步額外 +3 格擋。"},
-        {"aes_u_overload","超載光線","AES","attack","uncommon","aes_u_overload",1, 7,1,0, 0,0,0,1, true,true,"aes_23",
-         "對全體造成 7 傷害與 1 虛弱，同時點亮 ② 與 ③。消耗。"},
-        {"aes_u_mana_flux","魔力回流","AES","power","uncommon","aes_u_mana_flux",1, 0,0,0, 0,0,0,0, false,false,"power_aes_mana",
-         "每次觸發 AES 爆發時，額外獲得 1 點能量。"},
-        {"aes_u_nova","雙重脈動","AES","attack","uncommon","aes_u_nova",1, 6,1,0, 0,0,0,0, false,false,"aes_nova",
-         "造成 6 點傷害。若目前已點亮至少 2 步或本回合已觸發 AES 爆發，抽 2 張牌。"},
-        // 金卡 Rare (6 張)
-        {"aes_r_expand","爆裂擴展","AES","power","rare","aes_r_expand",1, 0,0,0, 0,0,0,0, false,false,"power_aes",
-         "每次觸發 AES 爆發時，額外造成 +5 全體傷害。"},
-        {"aes_r_256","絕對屏障","AES","skill","rare","aes_r_256",2, 0,0,14, 1,0,0,0, false,false,"uni_artifact_1",
-         "獲得 14 點格擋與 1 層人工製品，抽 1 張牌。"},
-        {"aes_r_final","終局突襲","AES","attack","rare","aes_r_final",2, 15,1,0, 1,0,0,0, false,false,"aes_14",
-         "造成 15 點傷害，抽 1 張牌，同時點亮 ① 與 ④！"},
-        {"aes_r_full_round","瞬發全陣","AES","skill","rare","aes_r_full_round",2, 0,0,0, 0,0,0,0, false,true,"aes_full_round",
-         "立刻點亮全部矩陣步驟並觸發 AES 爆發！消耗。"},
-        {"aes_r_starfall","星隕陣雨","AES","attack","rare","aes_r_starfall",2, 4,3,0, 0,0,0,0, true,false,"aes_3",
-         "對全體造成 4 點傷害 3 次並施加 2 層侵蝕，點亮 ③。", false, false, false, false, 2},
-        {"aes_r_archmage","矩陣主宰","AES","power","rare","aes_r_archmage",2, 0,0,0, 0,0,0,0, false,false,"power_aes_arch",
-         "每回合開始自動點亮 1 個未點亮的矩陣步驟並獲 3 格擋。"},
-
-        // AES 矩陣師：擴充卡牌
-        {"aes_c_lookup","位元查表","AES","attack","common","aes_c_lookup",1, 6,1,0, 1,0,0,0, false,true,"aes_1",
-         "造成 6 點傷害，抽 1 張牌。點亮 ① SubBytes。"},
-        {"aes_c_row_shift","斜列滑移","AES","skill","common","aes_c_row_shift",1, 0,0,5, 0,0,1,0, false,false,"aes_2",
-         "獲得 5 點格擋，給予目標 1 層易傷。點亮 ② ShiftRows。"},
-        {"aes_c_parity","同位擴散","AES","attack","common","aes_c_parity",1, 5,1,0, 0,0,0,0, false,false,"aes_3",
-         "造成 5 點傷害，施加 3 層侵蝕。點亮 ③ MixColumns。", false, false, false, false, 3},
-        {"aes_c_xor_guard","互斥護壁","AES","skill","common","aes_c_xor_guard",1, 0,0,7, 0,0,0,0, false,false,"aes_4",
-         "獲得 7 點格擋。點亮 ④ AddRoundKey。"},
-        {"aes_c_seedbyte","起始位元","AES","attack","common","aes_c_seedbyte",1, 5,1,0, 0,0,0,0, false,false,"aes_1",
-         "造成 5 點傷害。點亮 ① SubBytes。", false, false, true},
-        {"aes_c_diagonal","斜對角脈衝","AES","attack","common","aes_c_diagonal",0, 3,1,0, 0,0,0,0, true,true,"aes_3",
-         "對全體造成 3 點傷害。點亮 ③ MixColumns。"},
-        {"aes_c_guardrow","陣列前衛","AES","skill","common","aes_c_guardrow",1, 0,0,6, 0,0,0,0, false,false,"aes_ready_guard",
-         "獲得 6 點格擋。已點亮至少 2 步時額外獲得 3 點格擋。"},
-        {"aes_c_queue","計算排程","AES","skill","common","aes_c_queue",0, 0,0,3, 0,0,0,0, false,true,"aes_burst_draw",
-         "獲得 3 點格擋。若本回合已觸發 AES 爆發，下回合多抽 1 張牌。"},
-        {"aes_u_double_lookup","交叉查表","AES","attack","uncommon","aes_u_double_lookup",2, 11,1,0, 0,0,0,0, false,false,"aes_13",
-         "造成 11 點傷害。同時點亮 ① 與 ③。"},
-        {"aes_u_key_shift","輪鑰移列","AES","skill","uncommon","aes_u_key_shift",2, 0,0,12, 0,0,0,2, false,false,"aes_24",
-         "獲得 12 點格擋，給予目標 2 層虛弱。同時點亮 ② 與 ④。"},
-        {"aes_u_crystal_key","晶鑰預置","AES","skill","uncommon","aes_u_crystal_key",1, 0,0,5, 0,0,0,0, false,false,"aes_4",
-         "獲得 5 點格擋。點亮 ④ AddRoundKey。", false, false, false, true},
-        {"aes_u_trace","輪次追蹤","AES","skill","uncommon","aes_u_trace",1, 0,0,3, 2,0,0,0, false,true,"aes_cascade",
-         "獲得 3 點格擋，抽 2 張牌，點亮下 1 個未點亮的步驟。"},
-        {"aes_u_key_burst","輪鑰散射","AES","attack","uncommon","aes_u_key_burst",2, 5,1,0, 0,0,0,0, true,false,"aes_4",
-         "對全體造成 5 點傷害並施加 4 層侵蝕。點亮 ④ AddRoundKey。", false, false, false, false, 4},
-        {"aes_u_matrix_probe","差分探針","AES","attack","uncommon","aes_u_matrix_probe",1, 6,1,0, 0,0,1,0, false,false,"aes_nova",
-         "造成 6 點傷害，給予 1 層易傷。若已點亮至少 2 步或本回合已觸發 AES 爆發，抽 2 張牌。"},
-        {"aes_u_cache_rows","矩陣暫存","AES","skill","uncommon","aes_u_cache_rows",1, 0,0,5, 0,0,0,0, false,false,"aes_ready_draw",
-         "獲得 5 點格擋。已點亮至少 2 步時抽 2 張牌，否則抽 1 張。"},
-        {"aes_u_quiet_lattice","靜態格陣","AES","skill","uncommon","aes_u_quiet_lattice",1, 0,0,5, 0,0,0,0, false,false,"aes_2_dex",
-         "獲得 5 點格擋。若本回合已觸發 AES 爆發，獲得 1 層敏捷。點亮 ② ShiftRows。", false, false, true},
-        {"aes_r_two_phase","雙相陣列","AES","attack","rare","aes_r_two_phase",2, 8,1,0, 0,0,0,0, true,false,"aes_13",
-         "對全體造成 8 點傷害。同時點亮 ① 與 ③。"},
-        {"aes_r_inverse","逆矩陣封存","AES","power","rare","aes_r_inverse",2, 0,0,0, 0,0,0,0, false,false,"power_aes_inverse",
-         "每回合第 1 次點亮新的矩陣步驟時，獲得 5 點格擋。"},
-        {"aes_r_key_forge","預置密鑰環","AES","skill","rare","aes_r_key_forge",1, 0,0,0, 1,0,0,0, false,true,"aes_14",
-         "抽 1 張牌，同時點亮 ① 與 ④。", false, false, true},
-        {"aes_r_galois","有限域疾擊","AES","attack","rare","aes_r_galois",2, 4,3,0, 0,0,0,0, false,false,"aes_burst_strike",
-         "造成 4 點傷害 3 次，點亮 ③ MixColumns。若本回合已觸發 AES 爆發，每擊追加 2 點傷害。"},
+        // 核心機制：4 格狀態矩陣槽（上限可擴至 6 格）— 裝載【刃／盾／蝕／鑰】節點，回合末自動觸發被動；滿格擠出或主動激發可觸發強力效果；運算力（Focus）放大刃／盾／蝕數值
+        // 初始卡牌 (4 張)
+        {"aes_sub","替換打擊","AES","attack","starter","aes_sub",1, 7,1,0, 0,0,0,0, false,false,"none",
+         "造成 7 點傷害。"},
+        {"aes_shift","移位防禦","AES","skill","starter","aes_shift",1, 0,0,6, 0,0,0,0, false,false,"none",
+         "獲得 6 點格擋。"},
+        {"aes_mix","載入刃點","AES","attack","starter","aes_mix",1, 5,1,0, 0,0,0,0, false,false,"aes_ch_sub",
+         "造成 5 點傷害，裝載 1 枚【刃】節點。"},
+        {"aes_ark","輪鑰激發","AES","skill","starter","aes_ark",1, 0,0,5, 0,0,0,0, false,false,"aes_evoke_1",
+         "獲得 5 點格擋，激發最左側的節點 1 次。"},
+        // 白卡 Common (18 張)
+        {"aes_c_byte","光刃載入","AES","attack","common","aes_c_byte",1, 6,1,0, 0,0,0,0, false,false,"aes_ch_sub",
+         "造成 6 點傷害，裝載 1 枚【刃】節點。"},
+        {"aes_c_row","冷卻移列","AES","skill","common","aes_c_row",1, 0,0,0, 1,0,0,0, false,false,"aes_ch_shift",
+         "裝載 1 枚【盾】節點，抽 1 張牌。"},
+        {"aes_c_col","橫掃脈衝","AES","attack","common","aes_c_col",1, 7,1,0, 1,0,0,0, true,false,"none",
+         "對所有敵人造成 7 點傷害，抽 1 張牌。"},
+        {"aes_c_key","雙重激發","AES","skill","common","aes_c_key",1, 0,0,0, 0,0,0,0, false,false,"aes_evoke_2",
+         "激發最左側的節點 2 次。"},
+        {"aes_c_spark","微光電弧","AES","attack","common","aes_c_spark",0, 3,1,0, 0,0,0,0, false,false,"aes_ch_sub",
+         "造成 3 點傷害，裝載 1 枚【刃】節點。"},
+        {"aes_c_prism","稜鏡冰壁","AES","skill","common","aes_c_prism",1, 0,0,6, 0,0,0,0, false,false,"aes_ch_shift",
+         "獲得 6 點格擋，裝載 1 枚【盾】節點。"},
+        {"aes_c_pulse","蝕流脈衝","AES","attack","common","aes_c_pulse",1, 5,1,0, 0,0,0,0, false,false,"aes_ch_mix",
+         "造成 5 點傷害，裝載 1 枚【蝕】節點。"},
+        {"aes_c_lock","鎖定破綻","AES","attack","common","aes_c_lock",1, 7,1,0, 0,0,2,0, false,false,"none",
+         "造成 7 點傷害，給予目標 2 層易傷。"},
+        {"aes_c_scan","矩陣掃描","AES","skill","common","aes_c_scan",1, 0,0,4, 0,0,0,0, false,false,"aes_scan_blk",
+         "獲得 4 點格擋，每枚已裝載的節點額外獲得 2 點格擋。"},
+        {"aes_c_lance","多段彈幕","AES","attack","common","aes_c_lance",1, 4,1,0, 0,0,0,0, false,false,"aes_barrage",
+         "造成 4 點傷害，每枚已裝載的節點使攻擊次數 +1。"},
+        {"aes_c_lookup","雜訊重編","AES","skill","common","aes_c_lookup",1, 0,0,6, 0,0,0,0, false,false,"aes_recycle_shift",
+         "獲得 6 點格擋，選擇 1 張手牌消耗，並裝載 1 枚【盾】節點。"},
+        {"aes_c_row_shift","寒霜散射","AES","skill","common","aes_c_row_shift",1, 0,0,5, 0,0,0,1, true,false,"aes_ch_shift",
+         "獲得 5 點格擋，給予全體敵人 1 層虛弱，裝載 1 枚【盾】節點。"},
+        {"aes_c_parity","同位侵蝕","AES","attack","common","aes_c_parity",1, 4,1,0, 0,0,0,0, false,false,"aes_ch_mix",
+         "造成 4 點傷害，施加 3 層侵蝕，裝載 1 枚【蝕】節點。", false, false, false, false, 3},
+        {"aes_c_xor_guard","蓄能護壁","AES","skill","common","aes_c_xor_guard",1, 0,0,7, 0,0,0,0, false,false,"aes_next_energy",
+         "獲得 7 點格擋，下回合獲得 1 點能量。"},
+        {"aes_c_seedbyte","初始電弧","AES","attack","common","aes_c_seedbyte",1, 6,1,0, 0,0,0,0, false,false,"aes_ch_sub",
+         "造成 6 點傷害，裝載 1 枚【刃】節點。", false, false, true},
+        {"aes_c_diagonal","光束連鎖","AES","attack","common","aes_c_diagonal",0, 4,1,0, 1,0,0,0, true,false,"none",
+         "對所有敵人造成 4 點傷害，抽 1 張牌。"},
+        {"aes_c_guardrow","同步運算","AES","skill","common","aes_c_guardrow",1, 0,0,0, 0,0,0,0, false,false,"aes_pulse_all",
+         "立即觸發所有已裝載節點的被動效果 1 次。"},
+        {"aes_c_queue","編譯驅動","AES","attack","common","aes_c_queue",1, 6,1,0, 0,0,0,0, false,false,"aes_compile_draw",
+         "造成 6 點傷害，場上每有 1 種不同類型的節點，抽 1 張牌。"},
+        // 藍卡 Uncommon (18 張)
+        {"aes_u_gf","有限域擴散","AES","skill","uncommon","aes_u_gf",1, 0,0,0, 0,0,0,0, true,false,"aes_ch_mix",
+         "對所有敵人施加 4 層侵蝕，裝載 1 枚【蝕】節點。", false, false, false, false, 4},
+        {"aes_u_xor","核心超頻","AES","power","uncommon","aes_u_xor",1, 0,0,0, 0,0,0,0, false,false,"power_aes_focus",
+         "獲得 2 點運算力（所有刃／盾／蝕節點的被動與激發數值 +2）。"},
+        {"aes_u_fast","快取排程","AES","skill","uncommon","aes_u_fast",0, 0,0,0, 0,2,0,0, false,false,"aes_turbo_wep",
+         "獲得 2 點能量，將 1 張「WEP 雜訊」放入棄牌堆。"},
+        {"aes_u_128","矩陣冰川","AES","skill","uncommon","aes_u_128",2, 0,0,9, 0,0,0,0, false,false,"aes_ch_shift2",
+         "獲得 9 點格擋，裝載 2 枚【盾】節點。"},
+        {"aes_u_dual_34","雷暴矩陣","AES","attack","uncommon","aes_u_dual_34",2, 9,1,0, 0,0,0,0, true,false,"aes_ch_sub2",
+         "對所有敵人造成 9 點傷害，裝載 2 枚【刃】節點。"},
+        {"aes_u_cascade","節點遞迴","AES","skill","uncommon","aes_u_cascade",1, 0,0,0, 0,0,0,0, false,false,"aes_recursion",
+         "激發最左側的節點 1 次，並重新裝載 1 枚同類型的節點。"},
+        {"aes_u_matrix_wall","陣列擴容","AES","power","uncommon","aes_u_matrix_wall",1, 0,0,0, 0,0,0,0, false,false,"power_aes_cap",
+         "最大矩陣槽位 +2（上限 6 格）。回合結束時若槽位已滿，獲得 1 點運算力。"},
+        {"aes_u_overload","過載放電","AES","skill","uncommon","aes_u_overload",1, 0,0,0, 0,0,0,0, false,false,"aes_purge_sub",
+         "消耗手牌中所有狀態與詛咒牌；每消耗 1 張，獲得 4 點格擋並裝載 1 枚【刃】節點。"},
+        {"aes_u_mana_flux","輪鑰注入","AES","skill","uncommon","aes_u_mana_flux",2, 0,0,0, 0,0,0,0, false,false,"aes_ch_key",
+         "裝載 1 枚【鑰】節點（回合開始 +1 能量，激發 +2 能量）。"},
+        {"aes_u_nova","鏈式迴圈","AES","power","uncommon","aes_u_nova",1, 0,0,0, 0,0,0,0, false,false,"power_aes_loop",
+         "每回合開始時，額外觸發最左側節點的被動效果 1 次。"},
+        {"aes_u_double_lookup","風暴協議","AES","power","uncommon","aes_u_double_lookup",1, 0,0,0, 0,0,0,0, false,false,"power_aes_storm",
+         "每當你打出 1 張能力牌時，裝載 1 枚【刃】節點。"},
+        {"aes_u_key_shift","均衡護盾","AES","skill","uncommon","aes_u_key_shift",2, 0,0,13, 0,0,0,0, false,false,"aes_retain_hand",
+         "獲得 13 點格擋，本回合結束時保留所有手牌。"},
+        {"aes_u_crystal_key","晶鑰調諧","AES","skill","uncommon","aes_u_crystal_key",1, 0,0,6, 0,0,0,0, false,true,"aes_focus_1",
+         "獲得 6 點格擋，獲得 1 點運算力。消耗。", false, false, false, true},
+        {"aes_u_trace","靜態釋放","AES","power","uncommon","aes_u_trace",1, 0,0,0, 0,0,0,0, false,false,"power_aes_static",
+         "每當受到敵人攻擊而失去生命時，裝載 1 枚【刃】節點。"},
+        {"aes_u_key_burst","蝕核裂變","AES","skill","uncommon","aes_u_key_burst",2, 0,0,0, 0,0,0,0, false,false,"aes_mix2_detonate",
+         "裝載 2 枚【蝕】節點，並立即引爆所有敵人的侵蝕 1 次（不降層）。"},
+        {"aes_u_matrix_probe","差分探針","AES","attack","uncommon","aes_u_matrix_probe",1, 7,1,0, 0,0,0,0, false,false,"aes_debuff_scale",
+         "造成 7 點傷害；目標每有 1 層負面狀態，額外 +1 傷害。"},
+        {"aes_u_cache_rows","高速擷取","AES","skill","uncommon","aes_u_cache_rows",1, 0,0,0, 2,0,0,0, false,false,"aes_evoke_bonus",
+         "抽 2 張牌。若本回合已激發過節點，額外獲得 1 點能量並多抽 1 張牌。"},
+        {"aes_u_quiet_lattice","逆向重整","AES","skill","uncommon","aes_u_quiet_lattice",1, 0,0,5, 0,0,0,0, false,true,"aes_artifact",
+         "獲得 5 點格擋與 1 層人工製品。消耗。"},
+        // 金卡 Rare (10 張)
+        {"aes_r_expand","偏置認知","AES","power","rare","aes_r_expand",1, 0,0,0, 0,0,0,0, false,false,"power_aes_bias",
+         "獲得 4 點運算力。之後每回合開始時失去 1 點運算力（可被人工製品抵禦）。"},
+        {"aes_r_256","絕對緩衝","AES","power","rare","aes_r_256",2, 0,0,0, 0,0,0,0, false,false,"power_aes_buffer",
+         "阻擋接下來 2 次生命值傷害（降為 0）。"},
+        {"aes_r_final","核融衝擊","AES","attack","rare","aes_r_final",3, 20,1,0, 0,0,0,0, false,false,"aes_ch_key2",
+         "造成 20 點傷害，裝載 2 枚【鑰】節點。"},
+        {"aes_r_full_round","全陣雪崩","AES","skill","rare","aes_r_full_round",2, 0,0,0, 0,0,0,0, false,false,"aes_evoke_all",
+         "依序激發所有已裝載的節點各 1 次並清空槽位；每激發 1 枚，獲得 1 點能量並抽 1 張牌。"},
+        {"aes_r_starfall","虹彩矩陣","AES","skill","rare","aes_r_starfall",2, 0,0,0, 0,0,0,0, false,true,"aes_rainbow",
+         "依序裝載【刃】、【盾】、【蝕】、【鑰】節點各 1 枚，並獲得 1 點運算力。消耗。"},
+        {"aes_r_archmage","回聲協議","AES","power","rare","aes_r_archmage",3, 0,0,0, 0,0,0,0, false,false,"power_aes_echo",
+         "每回合你打出的第 1 張牌會額外再打出 1 次。"},
+        {"aes_r_two_phase","電裂風暴","AES","skill","rare","aes_r_two_phase",-1, 0,0,0, 0,0,0,0, false,false,"aes_tempest_x",
+         "裝載 X 枚【刃】節點，並立即觸發所有已裝載節點的被動效果 1 次。"},
+        {"aes_r_inverse","自我修復","AES","power","rare","aes_r_inverse",1, 0,0,0, 0,0,0,0, false,false,"power_aes_repair",
+         "戰鬥勝利後，回復 7 點生命值。"},
+        {"aes_r_key_forge","極速檢索","AES","skill","rare","aes_r_key_forge",0, 0,0,0, 0,0,0,0, false,true,"aes_seek",
+         "從抽牌堆任選 1 張牌加入手牌。消耗。"},
+        {"aes_r_galois","超光束轟擊","AES","attack","rare","aes_r_galois",2, 24,1,0, 0,0,0,0, true,false,"aes_hyperbeam",
+         "對所有敵人造成 24 點傷害，失去 2 點運算力（可被人工製品抵禦）。"},
 
         // ==================== 無色卡（不屬於任何職業，僅於商店或事件出現：4 白 + 5 藍 + 4 金 = 13 張） ====================
         {"uni_c_sig","印記護盾","NEUTRAL","skill","common","uni_c_sig",1, 0,0,6, 1,0,0,0, false,false,"none",
@@ -622,7 +620,7 @@ std::vector<Relic> buildRelics() {
         // 初始遺物 (starter — 3 件)
         {"rel_ip","初始排列 (IP)","starter","🔥","每場戰鬥第 1 回合額外抽 1 張牌。",0},
         {"rel_ede","E-D-E 裝甲","starter","🛡️","每打出 1 張牌，循環前進 1 步。完成 E→D→E 時獲得 4 點格擋。戰鬥獲勝後回復 5 點生命。",0},
-        {"rel_fips","Rijndael 核心","starter","💠","每場戰鬥第 1 回合 +1 能量；AES 爆發額外 +3 格擋。",0},
+        {"rel_fips","Rijndael 核心","starter","💠","每場戰鬥開始時，裝載 1 枚【刃】節點；每場戰鬥首次激發節點時，獲得 1 點能量與 3 點格擋。",0},
 
         // 普通遺物 (common — 15 件)
         {"rel_ca","CA 憑證","common","🏛️","每場戰鬥開始時獲得 6 點格擋。",110},
@@ -2810,6 +2808,13 @@ body.fast-mode .lee-cutin-portrait { animation-duration: 0.78s; }
 .mech-pip.on-des { background: rgba(156, 98, 28, 0.42); border-color: #d8b566; color: #f7e6bd; }
 .mech-pip.on-tdes { background: rgba(114, 60, 148, 0.42); border-color: #b88fd4; color: #eedcf7; }
 .mech-pip.on-aes { background: rgba(42, 102, 122, 0.48); border-color: #7ebfd4; color: #e0f1f7; }
+.mech-pip.aes-slot { padding: 2px 6px; font-size: 0.7rem; display: inline-flex; align-items: center; gap: 3px; position: relative; }
+.mech-pip.aes-empty { background: rgba(14, 22, 32, 0.72); border-style: dashed; border-color: rgba(125, 211, 252, 0.35); color: #64748b; }
+.mech-pip.aes-sub { background: rgba(2, 132, 199, 0.42); border-color: #38bdf8; color: #e0f2fe; box-shadow: 0 0 8px rgba(56, 189, 248, 0.32); }
+.mech-pip.aes-shift { background: rgba(3, 105, 161, 0.44); border-color: #bae6fd; color: #f0f9ff; box-shadow: 0 0 8px rgba(186, 230, 253, 0.3); }
+.mech-pip.aes-mix { background: rgba(6, 95, 70, 0.5); border-color: #34d399; color: #d1fae5; box-shadow: 0 0 8px rgba(52, 211, 153, 0.32); }
+.mech-pip.aes-key { background: rgba(146, 64, 14, 0.52); border-color: #fde047; color: #fef9c3; box-shadow: 0 0 8px rgba(253, 224, 71, 0.34); }
+.mech-pip.aes-next { box-shadow: 0 0 0 1.5px #fde047, 0 0 10px rgba(253, 224, 71, 0.55); }
 .mech-pip.skip { text-decoration: line-through; opacity: 0.35; }
 
 .dmg-pop {
@@ -3902,6 +3907,26 @@ body.fast-mode #turn-banner.play {
   display: flex; flex-direction: column; gap: 12px; text-align: center;
   box-shadow: inset 0 0 0 1px rgba(239,224,188,0.14), 0 20px 55px rgba(0,0,0,0.92);
 }
+#abandon-confirm-modal { z-index: 98; background: rgba(6, 5, 5, 0.82); }
+.confirm-box {
+  width: min(390px, 92vw);
+  border-color: #b85c52;
+  box-shadow: inset 0 0 0 1px rgba(252,165,165,0.16), 0 22px 60px rgba(0,0,0,0.95);
+}
+.confirm-desc {
+  font-size: 0.9rem; color: #d8cfc0; line-height: 1.65;
+}
+.confirm-run-meta {
+  padding: 8px 12px; border-radius: 6px;
+  background: rgba(16, 14, 12, 0.72); border: 1px solid rgba(184, 92, 82, 0.42);
+  color: #f3d9a4; font-size: 0.82rem; font-weight: 700; line-height: 1.5;
+}
+.confirm-run-meta:empty { display: none; }
+.confirm-actions {
+  display: flex; gap: 10px; margin-top: 4px;
+}
+.confirm-actions .action-btn { flex: 1; }
+@media (max-width: 420px) { .confirm-actions { flex-direction: column-reverse; } }
 .settings-audio-box {
   background: rgba(18, 16, 14, 0.72); border: 1.5px solid #594c38;
   border-radius: 6px; padding: 10px 14px; text-align: left;
@@ -5121,7 +5146,7 @@ void writeHTMLBody(std::ofstream& out) {
     <button class="home-menu-btn" onclick="openHomeStats()">🏆 遊玩紀錄</button>
     <button class="home-menu-btn" onclick="openSettingsModal()">⚙️ 遊戲設定</button>
   </nav>
-  <div class="home-version">CRYPTO SPIRE · v1.4.1</div>
+  <div class="home-version">CRYPTO SPIRE · v1.4.2 beta</div>
 </section>
 
 <dialog id="beta-info-dialog" class="beta-info-dialog">
@@ -5223,6 +5248,7 @@ void writeHTMLBody(std::ofstream& out) {
     <div class="tutorial-role-buttons" hidden>
       <button class="action-btn" onclick="openTutorial('DES')">練習 DES</button>
       <button class="action-btn" onclick="openTutorial('3DES')">練習 3DES</button>
+      <button class="action-btn" onclick="openTutorial('AES')">練習 AES</button>
     </div>
     <button class="action-btn" onclick="exitToTitle(false)">返回首頁</button>
   </div>
@@ -5645,7 +5671,20 @@ Y(s) = H(s)X(s)
     <button class="action-btn" id="btn-set-fs" onclick="toggleFullscreen()">⛶ 切換全螢幕模式</button>
     <button class="action-btn" onclick="openCompendiumFromSettings()">📖 百科大全</button>
     <button class="action-btn" id="btn-set-save" onclick="saveAndQuit()">💾 儲存並退出</button>
-    <button class="action-btn danger" id="btn-set-abandon" onclick="abandonRun()">🏳️ 放棄這局</button>
+    <button class="action-btn danger" id="btn-set-abandon" onclick="abandonRun()">🏳️ 放棄本局遊戲</button>
+  </div>
+</div>
+
+<!-- 放棄本局二次確認彈窗 -->
+<div class="modal-bg" id="abandon-confirm-modal" onclick="if(event.target===this)closeAbandonConfirmModal()">
+  <div class="settings-box confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="abandon-confirm-title">
+    <h2 id="abandon-confirm-title" style="color:#fca5a5;margin-bottom:2px;">⚠️ 確認放棄本局遊戲？</h2>
+    <p class="confirm-desc">確定要結束這局遊戲並清除目前進度嗎？<br>放棄後將直接返回首頁，無法復原存檔。</p>
+    <div id="abandon-confirm-meta" class="confirm-run-meta"></div>
+    <div class="confirm-actions">
+      <button class="action-btn primary" id="btn-abandon-cancel" onclick="closeAbandonConfirmModal()">取消，繼續遊戲</button>
+      <button class="action-btn danger" id="btn-abandon-confirm" onclick="confirmAbandonRun()">🏳️ 確認結束這局</button>
+    </div>
   </div>
 </div>
 
@@ -6480,27 +6519,7 @@ const NEW_CARD_ART = {
   tdes_r_gatekeeper: ['crest', 'gate', 'key', 1],
   tdes_r_blackslag: ['cascade', 'hammer', 'ember', 0],
   tdes_r_restart: ['diagram', 'key', 'clock', 1],
-  tdes_r_cindershell: ['forge', 'shield', 'shell', 2],
-  aes_c_lookup: ['diagram', 'lattice', 'eye', 0],
-  aes_c_row_shift: ['cascade', 'rail', 'arrow', 2],
-  aes_c_parity: ['seal', 'split', 'lattice', 1],
-  aes_c_xor_guard: ['vault', 'lattice', 'shield', 3],
-  aes_c_seedbyte: ['crest', 'gem', 'spark', 3],
-  aes_c_diagonal: ['duel', 'bolt', 'lattice', 0],
-  aes_c_guardrow: ['crest', 'rail', 'shield', 0],
-  aes_c_queue: ['cascade', 'clock', 'gem', 1],
-  aes_u_double_lookup: ['diagram', 'eye', 'fork', 3],
-  aes_u_key_shift: ['sweep', 'key', 'rail', 0],
-  aes_u_crystal_key: ['seal', 'key', 'gem', 2],
-  aes_u_trace: ['aim', 'eye', 'rail', 2],
-  aes_u_key_burst: ['shatter', 'key', 'bolt', 3],
-  aes_u_matrix_probe: ['aim', 'needle', 'lattice', 1],
-  aes_u_cache_rows: ['vault', 'rail', 'clock', 0],
-  aes_u_quiet_lattice: ['vault', 'lattice', 'gem', 2],
-  aes_r_two_phase: ['duel', 'gem', 'split', 1],
-  aes_r_inverse: ['seal', 'shield', 'arrow', 0],
-  aes_r_key_forge: ['forge', 'key', 'spark', 2],
-  aes_r_galois: ['cascade', 'bolt', 'spark', 3]
+  tdes_r_cindershell: ['forge', 'shield', 'shell', 2]
 };
 
 const CARD_ART_MOTIFS = {
@@ -6604,6 +6623,27 @@ function getCardArtSVG(art) {
     <polygon points="0,-20 18,0 0,20 -18,0" fill="#0b1524" stroke="#38bdf8" stroke-width="2.4"/>
     <polygon points="0,-12 10,0 0,12 -10,0" fill="#0284c7" stroke="#bae6fd" stroke-width="1.3"/>
     <circle cx="0" cy="0" r="4.5" fill="#e0f2fe"/>
+  </g>`;
+  const orbSub = (x, y, r = 13) => `<g transform="translate(${x},${y})">
+    <circle r="${r+5}" fill="#38bdf8" opacity="0.22"/>
+    <circle r="${r}" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
+    <polygon points="${r*0.18},${-r*0.62} ${-r*0.42},${r*0.08} ${r*0.02},${r*0.08} ${-r*0.18},${r*0.62} ${r*0.45},${-r*0.1} 0,${-r*0.1}" fill="#fef08a"/>
+  </g>`;
+  const orbShift = (x, y, r = 13) => `<g transform="translate(${x},${y})">
+    <circle r="${r+5}" fill="#bae6fd" opacity="0.24"/>
+    <polygon points="0,${-r} ${r*0.86},${-r*0.5} ${r*0.86},${r*0.5} 0,${r} ${-r*0.86},${r*0.5} ${-r*0.86},${-r*0.5}" fill="#0369a1" stroke="#e0f2fe" stroke-width="2"/>
+    <path d="M0 ${-r*0.56} V${r*0.56} M${-r*0.5} ${-r*0.28} L${r*0.5} ${r*0.28} M${r*0.5} ${-r*0.28} L${-r*0.5} ${r*0.28}" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+  </g>`;
+  const orbMix = (x, y, r = 13) => `<g transform="translate(${x},${y})">
+    <circle r="${r+5}" fill="#34d399" opacity="0.24"/>
+    <circle r="${r}" fill="#065f46" stroke="#6ee7b7" stroke-width="2"/>
+    <circle r="${r*0.45}" fill="none" stroke="#a7f3d0" stroke-width="1.8" stroke-dasharray="4 2"/>
+    <circle r="${r*0.22}" fill="#ecfdf5"/>
+  </g>`;
+  const orbKey = (x, y, r = 13) => `<g transform="translate(${x},${y})">
+    <circle r="${r+5}" fill="#fde047" opacity="0.25"/>
+    <circle r="${r}" fill="#b45309" stroke="#fef08a" stroke-width="2.1"/>
+    <polygon points="0,${-r*0.62} ${r*0.22},${-r*0.2} ${r*0.62},0 ${r*0.22},${r*0.2} 0,${r*0.62} ${-r*0.22},${r*0.2} ${-r*0.62},0 ${-r*0.22},${-r*0.2}" fill="#fef9c3"/>
   </g>`;
   const wrap = (id, c1, c2, glow, gx, gy, body) => `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice">
     <defs>
@@ -7222,183 +7262,268 @@ function getCardArtSVG(art) {
       <text x="97" y="19" text-anchor="middle" font-size="12" font-weight="900" fill="#fda4af" stroke="#4c0519" stroke-width="0.6">2×</text>
     `),
 
-    // ==================== AES 矩陣師（30 張獨立插畫：蒼藍菱形面具・4x4 矩陣・星藍光束） ====================
+    // ==================== AES 矩陣師（50 張獨立插畫：4 格狀態矩陣・刃/盾/蝕/鑰節點・運算力與激發） ====================
+    // 4 初始
     aes_sub: wrap('aes_sub','#08253d','#040f1c','#38bdf8',70,38,`
-      ${aesMask(28,38,0.82)}
-      <rect x="56" y="12" width="52" height="52" rx="4" fill="rgba(14,165,233,0.16)" stroke="#38bdf8" stroke-width="2"/>
-      <path d="M73 12V64 M91 12V64 M56 29H108 M56 47H108" stroke="#7dd3fc" stroke-width="1.4"/>
-      <rect x="74" y="30" width="16" height="16" fill="#38bdf8" stroke="#fff" stroke-width="1.5"/>
+      ${aesMask(26,38,0.78)}
+      <path d="M40 58 L118 14 L122 22 L48 66 Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.8"/>
+      <path d="M48 56 L112 20" stroke="#ffffff" stroke-width="2"/>
+      <rect x="74" y="42" width="34" height="24" rx="3" fill="rgba(14,165,233,0.18)" stroke="#7dd3fc" stroke-width="1.4"/>
+      <path d="M85 42 V66 M97 42 V66 M74 54 H108" stroke="#38bdf8" stroke-width="1.1"/>
     `),
-    aes_shift: wrap('aes_shift','#092038','#050d1a','#7dd3fc',65,38,`
-      <path d="M16 16 H94 L84 10 M28 32 H108 L98 26 M18 48 H98 L88 42 M32 64 H114 L104 58" stroke="#38bdf8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M16 16 H94 M28 32 H108" stroke="#e0f2fe" stroke-width="1.4" fill="none"/>
-      ${aesMask(24,38,0.68)}
+    aes_shift: wrap('aes_shift','#092038','#050d1a','#bae6fd',65,38,`
+      <path d="M40 12 L65 6 L90 12 V38 C90 54 78 64 65 70 C52 64 40 54 40 38 Z" fill="rgba(14,165,233,0.32)" stroke="#bae6fd" stroke-width="2.6"/>
+      <path d="M46 28 H84 M46 42 H84 M65 12 V64" stroke="#7dd3fc" stroke-width="1.6" opacity="0.8"/>
+      <path d="M12 26 H34 M96 50 H118" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
     `),
-    aes_mix: wrap('aes_mix','#07233b','#040d18','#0ea5e9',65,38,`
-      <rect x="24" y="6" width="12" height="64" rx="4" fill="#0284c7" opacity="0.75"/>
-      <rect x="48" y="6" width="12" height="64" rx="4" fill="#38bdf8" opacity="0.85"/>
-      <rect x="72" y="6" width="12" height="64" rx="4" fill="#7dd3fc" opacity="0.85"/>
-      <rect x="96" y="6" width="12" height="64" rx="4" fill="#0ea5e9" opacity="0.75"/>
-      <path d="M10 38 Q40 16 65 38 T120 38" stroke="#fef08a" stroke-width="3.6" fill="none"/>
+    aes_mix: wrap('aes_mix','#07233b','#040d18','#38bdf8',65,38,`
+      <path d="M12 58 L64 14 L72 22 L20 64 Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.8"/>
+      <path d="M52 38 H86" stroke="#fde047" stroke-width="3" stroke-dasharray="4 3"/>
+      ${orbSub(96,38,17)}
     `),
     aes_ark: wrap('aes_ark','#0a2238','#10131e','#fde047',65,38,`
-      <rect x="42" y="14" width="46" height="46" rx="5" fill="rgba(14,165,233,0.22)" stroke="#38bdf8" stroke-width="2.2"/>
-      <circle cx="48" cy="38" r="12" fill="none" stroke="#fde047" stroke-width="4"/>
-      <path d="M60 38 H108 M86 38 V50 M98 38 V48" stroke="#fde047" stroke-width="4.2" stroke-linecap="round"/>
-      <circle cx="48" cy="38" r="4" fill="#e0f2fe"/>
+      <circle cx="65" cy="38" r="28" fill="none" stroke="#fde047" stroke-width="2.4" stroke-dasharray="7 4"/>
+      <path d="M65 4 V16 M65 60 V72 M22 38 H38 M92 38 H108" stroke="#fef08a" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="65" cy="38" r="16" fill="#0284c7" stroke="#fef08a" stroke-width="2.6"/>
+      <polygon points="65,26 74,38 65,50 56,38" fill="#ffffff"/>
     `),
+    // 18 白卡
     aes_c_byte: wrap('aes_c_byte','#062038','#030c17','#7dd3fc',72,38,`
-      ${aesMask(26,40,0.8)}
-      <path d="M40 62 Q78 12 122 14 Q86 34 52 68 Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2"/>
-      <path d="M48 56 Q80 22 114 20" stroke="#fff" stroke-width="2" fill="none"/>
+      <path d="M10 60 Q46 14 86 14 Q54 34 24 66 Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.8"/>
+      ${orbSub(98,42,16)}
     `),
-    aes_c_row: wrap('aes_c_row','#081b33','#040b18','#38bdf8',65,38,`
-      <ellipse cx="65" cy="46" rx="46" ry="18" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="6 4"/>
-      <g opacity="0.38">${aesMask(34,36,0.75)}</g>
-      <path d="M46 36 H82" stroke="#bae6fd" stroke-width="3" stroke-dasharray="5 3"/>
-      ${aesMask(94,36,0.85)}
+    aes_c_row: wrap('aes_c_row','#081b33','#040b18','#bae6fd',65,38,`
+      <rect x="16" y="18" width="22" height="34" rx="3" fill="#0369a1" stroke="#bae6fd" stroke-width="1.8" transform="rotate(-12 27 35)"/>
+      <path d="M46 38 H74 L67 31 M74 38 L67 45" fill="none" stroke="#7dd3fc" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      ${orbShift(96,38,17)}
     `),
     aes_c_col: wrap('aes_c_col','#072642','#040d1a','#38bdf8',65,38,`
-      <circle cx="65" cy="38" r="28" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-dasharray="8 4"/>
-      <circle cx="65" cy="38" r="17" fill="#0284c7" stroke="#bae6fd" stroke-width="2.4"/>
-      <path d="M65 4 V18 M65 58 V72 M18 38 H44 M86 38 H112" stroke="#e0f2fe" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="65" cy="38" r="7" fill="#fff"/>
+      <path d="M8 44 Q65 6 122 44 Q65 28 8 44 Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.8"/>
+      <path d="M14 58 Q65 30 116 58" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="65" cy="24" r="5" fill="#fef08a"/>
     `),
     aes_c_key: wrap('aes_c_key','#0b2436','#06101a','#fde047',65,38,`
-      <path d="M22 18 L44 12 L66 18 V44 C66 56 55 64 44 68 C33 64 22 56 22 44 Z" fill="#0369a1" stroke="#7dd3fc" stroke-width="2.2"/>
-      <path d="M74 62 L114 14 L120 20 L82 66 Z" fill="#bae6fd" stroke="#38bdf8" stroke-width="1.8"/>
-      <circle cx="44" cy="38" r="7" fill="none" stroke="#fde047" stroke-width="2.6"/>
-      <path d="M51 38 H62" stroke="#fde047" stroke-width="2.6"/>
+      <circle cx="44" cy="38" r="18" fill="none" stroke="#fde047" stroke-width="2.6"/>
+      <circle cx="86" cy="38" r="18" fill="none" stroke="#38bdf8" stroke-width="2.6"/>
+      <polygon points="44,24 52,38 44,52 36,38" fill="#fef08a"/>
+      <polygon points="86,24 94,38 86,52 78,38" fill="#bae6fd"/>
+      <text x="65" y="43" text-anchor="middle" font-size="14" font-weight="900" fill="#ffffff">×2</text>
     `),
     aes_c_spark: wrap('aes_c_spark','#07192e','#030914','#7dd3fc',65,38,`
-      <path d="M10 52 L40 24 L52 42 L80 14 L92 34 L122 18" stroke="#38bdf8" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M10 52 L40 24 L52 42 L80 14 L92 34 L122 18" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="80" cy="14" r="4" fill="#fde047"/>
+      <path d="M10 54 L36 22 L48 40 L74 16" stroke="#38bdf8" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M10 54 L36 22 L48 40 L74 16" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      ${orbSub(96,42,15)}
     `),
     aes_c_prism: wrap('aes_c_prism','#081c33','#040c17','#bae6fd',65,38,`
-      <line x1="6" y1="42" x2="50" y2="38" stroke="#ffffff" stroke-width="3.5"/>
-      <path d="M78 34 L124 18 M78 38 L124 38 M78 42 L124 58" stroke="#38bdf8" stroke-width="3" opacity="0.9"/>
-      <polygon points="65,8 94,64 36,64" fill="rgba(56,189,248,0.32)" stroke="#e0f2fe" stroke-width="2.6"/>
-      ${aesMask(65,44,0.58)}
+      <polygon points="44,10 74,64 14,64" fill="rgba(186,230,253,0.28)" stroke="#e0f2fe" stroke-width="2.4"/>
+      ${orbShift(94,38,16)}
     `),
-    aes_c_pulse: wrap('aes_c_pulse','#061d36','#030c18','#38bdf8',65,38,`
-      <circle cx="65" cy="38" r="32" fill="none" stroke="#0ea5e9" stroke-width="2"/>
-      <circle cx="65" cy="38" r="22" fill="none" stroke="#38bdf8" stroke-width="2.6"/>
-      <circle cx="65" cy="38" r="12" fill="none" stroke="#bae6fd" stroke-width="2.6"/>
-      <rect x="57" y="30" width="16" height="16" rx="2" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+    aes_c_pulse: wrap('aes_c_pulse','#062426','#031012','#34d399',65,38,`
+      <path d="M10 38 Q32 16 54 38 T94 38" fill="none" stroke="#34d399" stroke-width="4" stroke-linecap="round"/>
+      ${orbMix(94,38,17)}
     `),
-    aes_c_lock: wrap('aes_c_lock','#0a1e36','#060e1c','#fde047',65,38,`
-      <circle cx="65" cy="38" r="26" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-dasharray="10 4"/>
-      <path d="M65 6 V18 M65 58 V70 M32 38 H44 M86 38 H98" stroke="#7dd3fc" stroke-width="2.8" stroke-linecap="round"/>
-      <rect x="54" y="35" width="22" height="18" rx="3" fill="#0284c7" stroke="#fde047" stroke-width="2"/>
-      <path d="M59 35 V29 A6 6 0 0 1 71 29 V35" fill="none" stroke="#fde047" stroke-width="2.6"/>
+    aes_c_lock: wrap('aes_c_lock','#0a1e36','#060e1c','#f87171',65,38,`
+      <circle cx="65" cy="38" r="26" fill="none" stroke="#f87171" stroke-width="2.4" stroke-dasharray="10 4"/>
+      <path d="M65 6 V18 M65 58 V70 M32 38 H44 M86 38 H98" stroke="#fca5a5" stroke-width="2.8" stroke-linecap="round"/>
+      <polygon points="65,24 76,38 65,52 54,38" fill="#ef4444" stroke="#fef08a" stroke-width="1.8"/>
     `),
     aes_c_scan: wrap('aes_c_scan','#062436','#030f18','#2dd4bf',65,38,`
-      <path d="M22 12 V64 M44 12 V64 M66 12 V64 M88 12 V64 M110 12 V64 M14 24 H116 M14 52 H116" stroke="#0ea5e9" stroke-width="1.3" opacity="0.45"/>
-      <rect x="10" y="32" width="110" height="12" fill="#2dd4bf" opacity="0.32"/>
+      <rect x="14" y="18" width="20" height="40" rx="4" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="1.8"/>
+      <rect x="42" y="18" width="20" height="40" rx="4" fill="rgba(186,230,253,0.26)" stroke="#bae6fd" stroke-width="1.8"/>
+      <rect x="70" y="18" width="20" height="40" rx="4" fill="rgba(52,211,153,0.22)" stroke="#34d399" stroke-width="1.8"/>
+      <rect x="98" y="18" width="20" height="40" rx="4" fill="rgba(253,224,71,0.22)" stroke="#fde047" stroke-width="1.8"/>
       <line x1="8" y1="38" x2="122" y2="38" stroke="#99f6e4" stroke-width="3.2"/>
-      <circle cx="44" cy="38" r="4" fill="#fef08a"/><circle cx="88" cy="38" r="4" fill="#fef08a"/>
     `),
     aes_c_lance: wrap('aes_c_lance','#061a33','#030a17','#bae6fd',75,38,`
-      <polygon points="10,22 118,26 10,32" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.6"/>
-      <polygon points="18,46 124,50 18,56" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.6"/>
-      <path d="M22 27 H106 M30 51 H112" stroke="#fff" stroke-width="2"/>
+      <polygon points="10,16 116,20 10,25" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.2"/>
+      <polygon points="18,34 124,38 18,43" fill="#7dd3fc" stroke="#ffffff" stroke-width="1.2"/>
+      <polygon points="12,52 118,56 12,61" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.2"/>
     `),
-    aes_u_gf: wrap('aes_u_gf','#08233d','#040f1c','#38bdf8',65,38,`
-      <polygon points="65,8 92,23 92,53 65,68 38,53 38,23" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
-      <polygon points="65,16 86,38 65,60 44,38" fill="rgba(56,189,248,0.3)" stroke="#fde047" stroke-width="2.2"/>
-      <circle cx="65" cy="38" r="6" fill="#fef08a"/>
-      <circle cx="38" cy="23" r="3" fill="#7dd3fc"/><circle cx="92" cy="23" r="3" fill="#7dd3fc"/><circle cx="38" cy="53" r="3" fill="#7dd3fc"/><circle cx="92" cy="53" r="3" fill="#7dd3fc"/>
+    aes_c_lookup: wrap('aes_c_lookup','#072033','#030e17','#bae6fd',65,38,`
+      <rect x="14" y="20" width="28" height="36" rx="3" fill="#475569" stroke="#f87171" stroke-width="2" stroke-dasharray="4 2"/>
+      <path d="M48 38 H74 L67 31 M74 38 L67 45" fill="none" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+      ${orbShift(96,38,16)}
     `),
-    aes_u_xor: wrap('aes_u_xor','#0a2240','#040c1a','#fef08a',65,38,`
-      <circle cx="65" cy="38" r="24" fill="rgba(14,165,233,0.3)" stroke="#7dd3fc" stroke-width="3.6"/>
-      <path d="M65 14 V62 M41 38 H89" stroke="#fef08a" stroke-width="4.2" stroke-linecap="round"/>
-      <path d="M26 14 L42 24 M104 14 L88 24 M26 62 L42 52 M104 62 L88 52" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
+    aes_c_row_shift: wrap('aes_c_row_shift','#082038','#040c18','#bae6fd',65,38,`
+      <path d="M12 24 L54 14 L48 38 L54 62 L12 52 Z" fill="rgba(186,230,253,0.22)" stroke="#bae6fd" stroke-width="2"/>
+      ${orbShift(90,38,17)}
+      <g fill="#e0f2fe"><circle cx="24" cy="30" r="2.2"/><circle cx="38" cy="46" r="2.4"/><circle cx="30" cy="40" r="2"/></g>
     `),
-    aes_u_fast: wrap('aes_u_fast','#072638','#03101a','#2dd4bf',65,38,`
-      <path d="M8 52 Q36 16 65 38 T122 22" stroke="#2dd4bf" stroke-width="4.2" fill="none" stroke-linecap="round"/>
-      <path d="M8 62 Q40 28 68 48 T122 36" stroke="#38bdf8" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <rect x="44" y="16" width="18" height="26" rx="3" fill="#0369a1" stroke="#bae6fd" stroke-width="1.8" transform="rotate(-14 53 29)"/>
-      <rect x="68" y="14" width="18" height="26" rx="3" fill="#0284c7" stroke="#fef08a" stroke-width="1.8" transform="rotate(12 77 27)"/>
+    aes_c_parity: wrap('aes_c_parity','#062426','#030e11','#34d399',65,38,`
+      <path d="M14 58 L60 16 L68 24 L22 64 Z" fill="#10b981" stroke="#a7f3d0" stroke-width="1.8"/>
+      ${orbMix(94,40,16)}
+      <circle cx="48" cy="52" r="4" fill="#6ee7b7"/><circle cx="62" cy="58" r="3" fill="#a7f3d0"/>
     `),
-    aes_u_128: wrap('aes_u_128','#072642','#040d1c','#38bdf8',65,38,`
-      <path d="M6 56 Q34 10 68 34 Q96 54 124 18 L124 76 L6 76 Z" fill="#0284c7" opacity="0.58"/>
-      <path d="M6 56 Q34 10 68 34 Q96 54 124 18" stroke="#bae6fd" stroke-width="3.6" fill="none"/>
-      <circle cx="42" cy="24" r="9" fill="#0ea5e9" stroke="#fef08a" stroke-width="2"/><text x="38" y="29" fill="#fff" font-size="12" font-weight="900">1</text>
-      <circle cx="88" cy="40" r="9" fill="#0ea5e9" stroke="#fef08a" stroke-width="2"/><text x="84" y="45" fill="#fff" font-size="12" font-weight="900">2</text>
+    aes_c_xor_guard: wrap('aes_c_xor_guard','#092238','#040d18','#fde047',65,38,`
+      <path d="M26 14 L52 8 L78 14 V40 C78 54 65 64 52 68 C39 64 26 54 26 40 Z" fill="#0369a1" stroke="#bae6fd" stroke-width="2.4"/>
+      <polygon points="96,14 82,40 94,40 88,64 114,34 100,34" fill="#fde047" stroke="#f59e0b" stroke-width="1.8"/>
     `),
-    aes_u_dual_34: wrap('aes_u_dual_34','#081f3b','#040b18','#7dd3fc',65,38,`
-      <ellipse cx="65" cy="38" rx="46" ry="18" fill="none" stroke="#38bdf8" stroke-width="3" transform="rotate(-20 65 38)"/>
-      <ellipse cx="65" cy="38" rx="46" ry="18" fill="none" stroke="#bae6fd" stroke-width="3" transform="rotate(20 65 38)"/>
-      ${aesMask(65,38,0.8)}
+    aes_c_seedbyte: wrap('aes_c_seedbyte','#07233d','#030d19','#fef08a',65,38,`
+      <polygon points="34,12 40,28 56,34 40,40 34,56 28,40 12,34 28,28" fill="#fef08a"/>
+      ${orbSub(88,38,18)}
+    `),
+    aes_c_diagonal: wrap('aes_c_diagonal','#071f38','#030b16','#38bdf8',65,38,`
+      <path d="M12 64 L54 14 M42 64 L84 14 M72 64 L114 14" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M12 64 L54 14 M42 64 L84 14 M72 64 L114 14" stroke="#e0f2fe" stroke-width="1.6" stroke-linecap="round"/>
+    `),
+    aes_c_guardrow: wrap('aes_c_guardrow','#07233b','#030e1a','#fde047',65,38,`
+      ${orbSub(26,38,10)}${orbShift(52,38,10)}${orbMix(78,38,10)}${orbKey(104,38,10)}
+      <path d="M14 16 Q65 4 116 16 M14 60 Q65 72 116 60" fill="none" stroke="#fef08a" stroke-width="2.2" stroke-dasharray="5 3"/>
+    `),
+    aes_c_queue: wrap('aes_c_queue','#082038','#040d19','#7dd3fc',65,38,`
+      ${orbSub(24,24,8)}${orbShift(24,52,8)}${orbMix(48,38,8)}
+      <path d="M62 38 H84 L77 31 M84 38 L77 45" fill="none" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+      <rect x="90" y="16" width="26" height="44" rx="4" fill="#0284c7" stroke="#fef08a" stroke-width="2.2"/>
+    `),
+    // 18 藍卡
+    aes_u_gf: wrap('aes_u_gf','#062626','#030f12','#34d399',65,38,`
+      <circle cx="65" cy="38" r="28" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="6 4"/>
+      <path d="M65 8 V20 M65 56 V68 M28 38 H44 M86 38 H102" stroke="#6ee7b7" stroke-width="2.4" stroke-linecap="round"/>
+      ${orbMix(65,38,16)}
+    `),
+    aes_u_xor: wrap('aes_u_xor','#0a2442','#040c1a','#fde047',65,38,`
+      <circle cx="65" cy="38" r="28" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="2.4"/>
+      <polygon points="65,12 78,38 65,64 52,38" fill="#0ea5e9" stroke="#fef08a" stroke-width="2.4"/>
+      <circle cx="65" cy="38" r="7" fill="#fef9c3"/>
+      <path d="M22 38 H40 M90 38 H108" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+    `),
+    aes_u_fast: wrap('aes_u_fast','#0a2238','#040d18','#fde047',65,38,`
+      <polygon points="66,6 34,42 58,42 48,70 96,30 70,30" fill="#fde047" stroke="#f59e0b" stroke-width="2.2"/>
+      <rect x="94" y="48" width="22" height="16" rx="3" fill="#475569" stroke="#f87171" stroke-width="1.8"/>
+    `),
+    aes_u_128: wrap('aes_u_128','#072642','#040d1c','#bae6fd',65,38,`
+      <polygon points="8,68 38,16 64,46 88,12 122,68" fill="rgba(186,230,253,0.22)" stroke="#bae6fd" stroke-width="2"/>
+      ${orbShift(42,38,14)}${orbShift(88,38,14)}
+    `),
+    aes_u_dual_34: wrap('aes_u_dual_34','#081f3b','#040b18','#38bdf8',65,38,`
+      <path d="M12 64 L36 30 L52 44 L76 12 L94 34 L118 10" fill="none" stroke="#38bdf8" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      ${orbSub(42,40,14)}${orbSub(90,34,14)}
     `),
     aes_u_cascade: wrap('aes_u_cascade','#07223a','#040d18','#fde047',65,38,`
-      <polygon points="24,26 36,38 24,50 12,38" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
-      <polygon points="65,22 79,38 65,54 51,38" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2.2"/>
-      <polygon points="106,18 122,38 106,58 90,38" fill="#fde047" stroke="#fff" stroke-width="2.4"/>
-      <path d="M36 38 H50 M79 38 H89" stroke="#fef08a" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M28 24 A28 22 0 1 1 28 52" fill="none" stroke="#38bdf8" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M102 52 A28 22 0 1 1 102 24" fill="none" stroke="#fde047" stroke-width="3.4" stroke-linecap="round"/>
+      <polygon points="22,48 34,54 24,60" fill="#38bdf8"/><polygon points="108,28 96,22 106,16" fill="#fde047"/>
+      ${orbSub(65,38,14)}
     `),
     aes_u_matrix_wall: wrap('aes_u_matrix_wall','#081e36','#040b16','#38bdf8',65,42,`
-      <rect x="14" y="46" width="24" height="24" rx="2" fill="#0369a1" stroke="#bae6fd" stroke-width="2"/>
-      <rect x="40" y="46" width="24" height="24" rx="2" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
-      <rect x="66" y="46" width="24" height="24" rx="2" fill="#0369a1" stroke="#bae6fd" stroke-width="2"/>
-      <rect x="92" y="46" width="24" height="24" rx="2" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
-      <rect x="27" y="20" width="24" height="24" rx="2" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="2"/>
-      <rect x="53" y="20" width="24" height="24" rx="2" fill="#38bdf8" stroke="#ffffff" stroke-width="2.2"/>
-      <rect x="79" y="20" width="24" height="24" rx="2" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="2"/>
+      <rect x="8" y="24" width="18" height="28" rx="3" fill="#0369a1" stroke="#bae6fd" stroke-width="1.8"/>
+      <rect x="29" y="24" width="18" height="28" rx="3" fill="#0284c7" stroke="#bae6fd" stroke-width="1.8"/>
+      <rect x="50" y="24" width="18" height="28" rx="3" fill="#0369a1" stroke="#bae6fd" stroke-width="1.8"/>
+      <rect x="71" y="24" width="18" height="28" rx="3" fill="#0284c7" stroke="#bae6fd" stroke-width="1.8"/>
+      <rect x="92" y="24" width="16" height="28" rx="3" fill="rgba(253,224,71,0.28)" stroke="#fde047" stroke-width="2" stroke-dasharray="3 2"/>
+      <rect x="111" y="24" width="16" height="28" rx="3" fill="rgba(253,224,71,0.28)" stroke="#fde047" stroke-width="2" stroke-dasharray="3 2"/>
     `),
-    aes_u_overload: wrap('aes_u_overload','#0b2442','#040b18','#ffffff',70,38,`
-      ${aesMask(24,38,0.82)}
-      <polygon points="40,28 128,16 128,60 40,48" fill="#0ea5e9" opacity="0.62"/>
-      <polygon points="40,34 128,28 128,48 40,42" fill="#e0f2fe"/>
-      <path d="M52 24 L66 12 M78 52 L92 66 M94 22 L110 10" stroke="#fde047" stroke-width="2.4" stroke-linecap="round"/>
+    aes_u_overload: wrap('aes_u_overload','#0b2442','#040b18','#38bdf8',70,38,`
+      <rect x="12" y="18" width="22" height="30" rx="3" fill="#475569" stroke="#f87171" stroke-width="1.8" transform="rotate(-12 23 33)"/>
+      <line x1="10" y1="54" x2="40" y2="14" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+      <path d="M46 38 H72" stroke="#fde047" stroke-width="3" stroke-dasharray="4 3"/>
+      ${orbSub(96,28,12)}${orbSub(96,52,12)}
     `),
-    aes_u_mana_flux: wrap('aes_u_mana_flux','#07233b','#030e1c','#38bdf8',65,38,`
-      <path d="M36 22 A24 22 0 1 1 36 54" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
-      <path d="M94 54 A24 22 0 1 1 94 22" fill="none" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/>
-      <path d="M65 18 C65 18 79 34 79 44 A14 14 0 0 1 51 44 C51 34 65 18 65 18 Z" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="2"/>
-      <circle cx="62" cy="44" r="4" fill="#fef08a"/>
+    aes_u_mana_flux: wrap('aes_u_mana_flux','#1a1b0f','#090a14','#fde047',65,38,`
+      <circle cx="65" cy="38" r="29" fill="none" stroke="#fde047" stroke-width="2.2" stroke-dasharray="8 4"/>
+      <path d="M16 38 H34 M96 38 H114" stroke="#fef08a" stroke-width="3" stroke-linecap="round"/>
+      ${orbKey(65,38,19)}
     `),
     aes_u_nova: wrap('aes_u_nova','#081e3b','#030a18','#bae6fd',65,38,`
-      <circle cx="42" cy="38" r="20" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
-      <circle cx="88" cy="38" r="20" fill="none" stroke="#fde047" stroke-width="2.4"/>
-      <polygon points="42,22 46,34 58,38 46,42 42,54 38,42 26,38 38,34" fill="#e0f2fe"/>
-      <polygon points="88,22 92,34 104,38 92,42 88,54 84,42 72,38 84,34" fill="#fef08a"/>
+      <path d="M26 38 C26 16 56 16 65 38 C74 60 104 60 104 38 C104 16 74 16 65 38 C56 60 26 60 26 38 Z" fill="none" stroke="#38bdf8" stroke-width="4.2"/>
+      <path d="M26 38 C26 16 56 16 65 38 C74 60 104 60 104 38 C104 16 74 16 65 38 C56 60 26 60 26 38 Z" fill="none" stroke="#fef08a" stroke-width="1.6"/>
+      <circle cx="38" cy="38" r="5" fill="#fde047"/><circle cx="92" cy="38" r="5" fill="#bae6fd"/>
     `),
-    aes_r_expand: wrap('aes_r_expand','#0b2444','#050d1c','#fde047',65,38,`
-      <polygon points="65,4 94,14 106,38 94,62 65,72 36,62 24,38 36,14" fill="rgba(14,165,233,0.22)" stroke="#fde047" stroke-width="2.4"/>
-      <polygon points="65,14 84,22 92,38 84,54 65,62 46,54 38,38 46,22" fill="rgba(56,189,248,0.28)" stroke="#bae6fd" stroke-width="2"/>
-      <circle cx="65" cy="38" r="10" fill="#fef08a"/>
+    aes_u_double_lookup: wrap('aes_u_double_lookup','#071d38','#030916','#38bdf8',65,38,`
+      <path d="M18 28 Q34 10 58 16 Q76 4 98 16 Q118 18 114 34 Q112 44 96 42 H28 Q12 42 18 28 Z" fill="#1e3a5f" stroke="#7dd3fc" stroke-width="2"/>
+      <polygon points="48,40 36,60 46,60 42,72 58,52 48,52" fill="#fde047"/>
+      <polygon points="84,40 72,60 82,60 78,72 94,52 84,52" fill="#38bdf8"/>
     `),
-    aes_r_256: wrap('aes_r_256','#07233b','#030c18','#7dd3fc',65,42,`
-      <path d="M18 72 A48 48 0 0 1 112 72 Z" fill="rgba(14,165,233,0.26)" stroke="#bae6fd" stroke-width="2.8"/>
-      <path d="M36 72 A30 30 0 0 1 94 72" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="6 4"/>
-      <path d="M65 24 V72 M42 36 L65 50 L88 36" stroke="#7dd3fc" stroke-width="1.6" fill="none" opacity="0.65"/>
-      ${aesMask(65,52,0.75)}
+    aes_u_key_shift: wrap('aes_u_key_shift','#082238','#040d18','#bae6fd',65,38,`
+      <line x1="65" y1="12" x2="65" y2="64" stroke="#fde047" stroke-width="3"/>
+      <line x1="24" y1="24" x2="106" y2="24" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+      <path d="M24 24 L14 48 H34 Z M106 24 L96 48 H116 Z" fill="rgba(56,189,248,0.28)" stroke="#e0f2fe" stroke-width="1.8"/>
+      <rect x="44" y="60" width="42" height="7" rx="3" fill="#ca8a04"/>
     `),
-    aes_r_final: wrap('aes_r_final','#091d3b','#040914','#fde047',72,34,`
-      <path d="M10 12 L94 56 L78 64 L6 26 Z" fill="#38bdf8" opacity="0.65"/>
-      <path d="M16 18 L96 54" stroke="#fef08a" stroke-width="4" stroke-linecap="round"/>
-      ${aesMask(92,50,0.85)}
-      <circle cx="34" cy="54" r="3" fill="#bae6fd"/><circle cx="106" cy="20" r="3" fill="#fde047"/>
+    aes_u_crystal_key: wrap('aes_u_crystal_key','#0a223b','#040c18','#fde047',65,38,`
+      <polygon points="65,6 92,38 65,70 38,38" fill="rgba(56,189,248,0.28)" stroke="#bae6fd" stroke-width="2.4"/>
+      <circle cx="56" cy="38" r="9" fill="none" stroke="#fde047" stroke-width="3.2"/>
+      <path d="M65 38 H92 M79 38 V46 M87 38 V45" stroke="#fde047" stroke-width="3.2" stroke-linecap="round"/>
+    `),
+    aes_u_trace: wrap('aes_u_trace','#081a33','#040914','#38bdf8',65,38,`
+      ${aesMask(36,38,0.85)}
+      <path d="M56 38 L74 22 L82 34 L106 16 M58 46 L78 52 L92 42 L116 58" fill="none" stroke="#38bdf8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="106" cy="16" r="4" fill="#fde047"/><circle cx="116" cy="58" r="4" fill="#7dd3fc"/>
+    `),
+    aes_u_key_burst: wrap('aes_u_key_burst','#062624','#030f10','#34d399',65,38,`
+      <circle cx="65" cy="38" r="26" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="2.2" stroke-dasharray="6 4"/>
+      ${orbMix(44,38,14)}${orbMix(86,38,14)}
+      <path d="M65 10 V22 M65 54 V66" stroke="#a7f3d0" stroke-width="3" stroke-linecap="round"/>
+    `),
+    aes_u_matrix_probe: wrap('aes_u_matrix_probe','#071d36','#040a16','#f43f5e',65,38,`
+      <polygon points="10,60 116,16 122,22 18,66" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.6"/>
+      <circle cx="88" cy="30" r="14" fill="none" stroke="#fb7185" stroke-width="2.4"/>
+      <circle cx="88" cy="30" r="5" fill="#fde047"/>
+    `),
+    aes_u_cache_rows: wrap('aes_u_cache_rows','#07233b','#030c18','#2dd4bf',65,38,`
+      <rect x="22" y="18" width="24" height="36" rx="4" fill="#0369a1" stroke="#bae6fd" stroke-width="2" transform="rotate(-12 34 36)"/>
+      <rect x="52" y="14" width="24" height="36" rx="4" fill="#0284c7" stroke="#fef08a" stroke-width="2"/>
+      <rect x="82" y="18" width="24" height="36" rx="4" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2" transform="rotate(12 94 36)"/>
+    `),
+    aes_u_quiet_lattice: wrap('aes_u_quiet_lattice','#0a2236','#040c16','#fde047',65,38,`
+      <path d="M22 18 L52 10 L82 18 V44 C82 58 68 66 52 70 C36 66 22 58 22 44 Z" fill="rgba(56,189,248,0.26)" stroke="#bae6fd" stroke-width="2.2"/>
+      <circle cx="88" cy="38" r="16" fill="#b45309" stroke="#fde047" stroke-width="2.6"/>
+      <circle cx="88" cy="38" r="6" fill="#fef08a"/>
+    `),
+    // 10 金卡
+    aes_r_expand: wrap('aes_r_expand','#0d1e42','#050918','#fde047',65,38,`
+      <circle cx="65" cy="38" r="30" fill="rgba(56,189,248,0.18)" stroke="#fde047" stroke-width="2.4"/>
+      <path d="M36 38 Q65 14 94 38 Q65 62 36 38 Z" fill="#0f172a" stroke="#7dd3fc" stroke-width="2.6"/>
+      <circle cx="65" cy="38" r="11" fill="#38bdf8" stroke="#fef08a" stroke-width="2"/>
+      <polygon points="65,30 70,38 65,46 60,38" fill="#ffffff"/>
+      <path d="M98 16 L112 28 M18 48 L32 60" stroke="#fb7185" stroke-width="2.4" stroke-linecap="round"/>
+    `),
+    aes_r_256: wrap('aes_r_256','#07243d','#030c18','#e0f2fe',65,42,`
+      <path d="M16 70 A50 50 0 0 1 114 70 Z" fill="rgba(56,189,248,0.26)" stroke="#e0f2fe" stroke-width="3"/>
+      <path d="M32 70 A34 34 0 0 1 98 70" fill="none" stroke="#fde047" stroke-width="2.2" stroke-dasharray="6 4"/>
+      ${aesMask(65,52,0.78)}
+    `),
+    aes_r_final: wrap('aes_r_final','#2b1408','#0b0814','#fde047',65,38,`
+      <path d="M10 10 L76 48 L60 58 L6 24 Z" fill="#f97316" opacity="0.65"/>
+      <path d="M14 14 L74 48" stroke="#fef08a" stroke-width="4" stroke-linecap="round"/>
+      ${orbKey(88,46,16)}${orbKey(52,24,10)}
     `),
     aes_r_full_round: wrap('aes_r_full_round','#092847','#040f1e','#fef08a',65,38,`
-      <rect x="37" y="10" width="56" height="56" rx="5" fill="rgba(56,189,248,0.22)" stroke="#fde047" stroke-width="2.6"/>
-      <path d="M65 10 V66 M37 38 H93" stroke="#bae6fd" stroke-width="2"/>
-      <circle cx="51" cy="24" r="6" fill="#38bdf8"/><circle cx="79" cy="24" r="6" fill="#7dd3fc"/>
-      <circle cx="51" cy="52" r="6" fill="#2dd4bf"/><circle cx="79" cy="52" r="6" fill="#fde047"/>
-      <polygon points="65,24 72,38 65,52 58,38" fill="#ffffff"/>
+      <circle cx="65" cy="38" r="30" fill="rgba(253,224,71,0.16)" stroke="#fde047" stroke-width="2.6"/>
+      ${orbSub(34,24,9)}${orbShift(96,24,9)}${orbMix(34,52,9)}${orbKey(96,52,9)}
+      <polygon points="65,16 74,38 65,60 56,38" fill="#ffffff" stroke="#38bdf8" stroke-width="2"/>
     `),
-    aes_r_starfall: wrap('aes_r_starfall','#081533','#030814','#38bdf8',65,38,`
-      <path d="M22 64 L54 10 M52 68 L84 8 M84 62 L116 12 M10 42 L32 8" stroke="#38bdf8" stroke-width="4.2" stroke-linecap="round"/>
-      <circle cx="22" cy="60" r="6" fill="#fef08a"/><circle cx="52" cy="64" r="7" fill="#fde047"/>
-      <circle cx="84" cy="58" r="6" fill="#bae6fd"/><circle cx="10" cy="40" r="4" fill="#e0f2fe"/>
+    aes_r_starfall: wrap('aes_r_starfall','#0b1838','#040814','#fef08a',65,38,`
+      <path d="M12 62 Q65 -2 118 62" fill="none" stroke="#38bdf8" stroke-width="4" opacity="0.65"/>
+      <path d="M18 66 Q65 8 112 66" fill="none" stroke="#fde047" stroke-width="3" opacity="0.72"/>
+      ${orbSub(26,44,11)}${orbShift(52,24,11)}${orbMix(78,24,11)}${orbKey(104,44,11)}
     `),
-    aes_r_archmage: wrap('aes_r_archmage','#0a2647','#040d1c','#fde047',65,38,`
-      <circle cx="24" cy="22" r="11" fill="none" stroke="#38bdf8" stroke-width="2"/><circle cx="106" cy="22" r="11" fill="none" stroke="#38bdf8" stroke-width="2"/>
-      <circle cx="24" cy="56" r="11" fill="none" stroke="#7dd3fc" stroke-width="2"/><circle cx="106" cy="56" r="11" fill="none" stroke="#7dd3fc" stroke-width="2"/>
-      <circle cx="65" cy="38" r="28" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="5 3"/>
-      ${aesMask(65,38,1.02)}
+    aes_r_archmage: wrap('aes_r_archmage','#0a2444','#040b1a','#7dd3fc',65,38,`
+      <g opacity="0.34">${aesMask(36,38,0.88)}</g>
+      <g opacity="0.62">${aesMask(65,38,0.96)}</g>
+      ${aesMask(94,38,1.02)}
+      <path d="M16 64 H114" stroke="#fde047" stroke-width="2" stroke-dasharray="6 4"/>
+    `),
+    aes_r_two_phase: wrap('aes_r_two_phase','#071f3e','#030916','#38bdf8',65,38,`
+      <path d="M10 18 L46 42 L34 66 M65 6 L54 38 L78 38 L62 70 M120 18 L86 42 L98 66" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M65 6 L54 38 L78 38 L62 70" fill="none" stroke="#fef08a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      ${orbSub(65,38,13)}
+    `),
+    aes_r_inverse: wrap('aes_r_inverse','#06262b','#030f12','#4ade80',65,38,`
+      <circle cx="65" cy="38" r="28" fill="rgba(74,222,128,0.18)" stroke="#4ade80" stroke-width="2.4"/>
+      <path d="M58 18 H72 V31 H85 V45 H72 V58 H58 V45 H45 V31 H58 Z" fill="#22c55e" stroke="#dcfce7" stroke-width="2"/>
+    `),
+    aes_r_key_forge: wrap('aes_r_key_forge','#0a2240','#040b18','#fde047',65,38,`
+      <rect x="46" y="14" width="38" height="48" rx="4" fill="#0284c7" stroke="#fef08a" stroke-width="2.6"/>
+      <circle cx="65" cy="38" r="12" fill="none" stroke="#fde047" stroke-width="2.4"/>
+      <circle cx="65" cy="38" r="4" fill="#ffffff"/>
+      <path d="M14 38 H38 M92 38 H116" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
+    `),
+    aes_r_galois: wrap('aes_r_galois','#1a0d2e','#060714','#38bdf8',65,38,`
+      ${aesMask(20,38,0.82)}
+      <polygon points="34,22 130,6 130,70 34,54" fill="#38bdf8" opacity="0.58"/>
+      <polygon points="34,30 130,20 130,56 34,46" fill="#e0f2fe"/>
+      <polygon points="34,35 130,31 130,45 34,41" fill="#fef08a"/>
     `),
 
     // ==================== 無色卡（7 張獨立中立奇幻插畫） ====================
@@ -8951,7 +9076,7 @@ function getEventCGSVG(evId) {
     </svg>`;
   }
   if (evId === 'ev_black_poodle') {
-    return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="一隻黑貴賓站在塔內石階上">
+    return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="黑貴賓：一隻黑貴賓站在塔內石階上">
       <defs><radialGradient id="poodleCgLight" cx="52%" cy="39%" r="68%"><stop stop-color="#7e5a63"/><stop offset=".55" stop-color="#312438"/><stop offset="1" stop-color="#130f1b"/></radialGradient></defs>
       <path fill="url(#poodleCgLight)" d="M0 0h340v270H0z"/>
       <path d="M80 196V91q0-71 90-77 90 6 90 77v105M91 191V91q0-57 79-66 79 9 79 66v100" fill="none" stroke="#aa8079" stroke-opacity=".35" stroke-width="5"/>
@@ -8959,6 +9084,215 @@ function getEventCGSVG(evId) {
       <path d="M0 241h340M71 242l-8 26m89-27-2 26m119-24 8 24" stroke="#504253" stroke-width="2"/>
       <g transform="translate(63 35) scale(1.57)">${getEnemySpriteSVG('black_poodle')}</g>
       <g fill="#f1bd80" opacity=".7"><circle cx="65" cy="133" r="2"/><circle cx="260" cy="103" r="2"/><circle cx="281" cy="156" r="1.6"/><circle cx="142" cy="64" r="1.4"/></g>
+    </svg>`;
+  }
+  if (evId === 'ev_royal_bath') {
+    return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="王的浴水場：冒著蒸氣的青銅王室浴池與池邊刻字">
+      <defs>
+        <radialGradient id="cgBathBg" cx="50%" cy="46%" r="66%">
+          <stop offset="0%" stop-color="#1e4e54"/>
+          <stop offset="52%" stop-color="#14232d"/>
+          <stop offset="100%" stop-color="#090c12"/>
+        </radialGradient>
+        <radialGradient id="cgBathWater" cx="50%" cy="45%" r="55%">
+          <stop offset="0%" stop-color="#67e8f9"/>
+          <stop offset="48%" stop-color="#0d9488"/>
+          <stop offset="100%" stop-color="#115e59"/>
+        </radialGradient>
+        <linearGradient id="cgBathBronze" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#d9a85c"/>
+          <stop offset="45%" stop-color="#8c5e2a"/>
+          <stop offset="100%" stop-color="#3f2710"/>
+        </linearGradient>
+        <linearGradient id="cgBathSteam" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="#ccfbf1" stop-opacity="0.42"/>
+          <stop offset="65%" stop-color="#e0f2fe" stop-opacity="0.16"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <rect width="340" height="270" fill="url(#cgBathBg)"/>
+      <!-- 遠景王室浴殿拱廊與石柱 -->
+      <path d="M26 218 V62 Q170 -6 314 62 V218" fill="none" stroke="#475569" stroke-opacity="0.38" stroke-width="6"/>
+      <rect x="20" y="34" width="28" height="200" fill="#1b222c" stroke="#5b4a33" stroke-width="2"/>
+      <rect x="292" y="34" width="28" height="200" fill="#1b222c" stroke="#5b4a33" stroke-width="2"/>
+      <!-- 兩側壁燈火光 -->
+      <circle cx="58" cy="96" r="18" fill="#fbbf24" opacity="0.16"/>
+      <path d="M58 84 C63 91 63 98 58 102 C53 98 53 91 58 84 Z" fill="#fcd34d"/>
+      <rect x="52" y="102" width="12" height="10" rx="2" fill="#785225"/>
+      <circle cx="282" cy="96" r="18" fill="#fbbf24" opacity="0.16"/>
+      <path d="M282 84 C287 91 287 98 282 102 C277 98 277 91 282 84 Z" fill="#fcd34d"/>
+      <rect x="276" y="102" width="12" height="10" rx="2" fill="#785225"/>
+      <!-- 中央王冠徽記與青銅吐水獸口 -->
+      <path d="M138 72 L148 52 L160 64 L170 46 L180 64 L192 52 L202 72 Z" fill="url(#cgBathBronze)" stroke="#fde68a" stroke-width="1.6"/>
+      <rect x="142" y="74" width="56" height="44" rx="8" fill="#2c241d" stroke="#b48342" stroke-width="2.4"/>
+      <circle cx="170" cy="96" r="14" fill="url(#cgBathBronze)" stroke="#fde68a" stroke-width="1.5"/>
+      <circle cx="164" cy="92" r="2.2" fill="#0f172a"/><circle cx="176" cy="92" r="2.2" fill="#0f172a"/>
+      <ellipse cx="170" cy="102" rx="6" ry="4" fill="#0f172a"/>
+      <!-- 湧泉水柱 -->
+      <path d="M166 102 Q165 138 161 174 L179 174 Q175 138 174 102 Z" fill="#67e8f9" opacity="0.72"/>
+      <path d="M169 104 Q169 138 168 174" stroke="#ecfeff" stroke-width="2" opacity="0.85"/>
+      <!-- 石階地台 -->
+      <polygon points="0,236 340,236 340,270 0,270" fill="#171b22"/>
+      <ellipse cx="170" cy="236" rx="146" ry="26" fill="#29231d" stroke="#7c5d32" stroke-width="2.5"/>
+      <!-- 青銅王室浴池本體與池水 -->
+      <path d="M46 184 L62 232 Q170 256 278 232 L294 184 Z" fill="url(#cgBathBronze)" stroke="#f5d585" stroke-width="2.4"/>
+      <!-- 池邊發光刻字紋飾 -->
+      <path d="M74 209 Q170 229 266 209" fill="none" stroke="#fef08a" stroke-opacity="0.72" stroke-width="2" stroke-dasharray="6 4 2 4"/>
+      <path d="M84 221 Q170 239 256 221" fill="none" stroke="#67e8f9" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="3 5"/>
+      <ellipse cx="170" cy="184" rx="124" ry="30" fill="#6b471e" stroke="#f5d585" stroke-width="3"/>
+      <ellipse cx="170" cy="184" rx="112" ry="23" fill="url(#cgBathWater)"/>
+      <!-- 池面漣漪與水花 -->
+      <ellipse cx="170" cy="178" rx="22" ry="6" fill="none" stroke="#ecfeff" stroke-opacity="0.82" stroke-width="1.8"/>
+      <ellipse cx="170" cy="181" rx="48" ry="11" fill="none" stroke="#a5f3fc" stroke-opacity="0.55" stroke-width="1.4"/>
+      <ellipse cx="170" cy="184" rx="82" ry="17" fill="none" stroke="#99f6e4" stroke-opacity="0.38" stroke-width="1.2"/>
+      <!-- 嫋嫋上升的溫泉蒸氣 -->
+      <path d="M98 182 C82 146 116 122 98 84 C118 110 104 144 122 180 Z" fill="url(#cgBathSteam)"/>
+      <path d="M148 176 C132 132 172 104 150 58 C178 96 158 134 176 176 Z" fill="url(#cgBathSteam)"/>
+      <path d="M222 182 C208 148 244 124 224 80 C248 112 232 146 248 180 Z" fill="url(#cgBathSteam)"/>
+      <g fill="#a5f3fc" opacity="0.75">
+        <circle cx="116" cy="138" r="1.8"/><circle cx="212" cy="126" r="2"/><circle cx="152" cy="118" r="1.5"/><circle cx="196" cy="144" r="1.6"/>
+      </g>
+    </svg>`;
+  }
+  if (evId === 'ev_face_fear') {
+    return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="直面深處的恐懼：敞開通往終焉窄階的石門、勇氣之刀與金幣">
+      <defs>
+        <radialGradient id="cgFearVoid" cx="50%" cy="46%" r="58%">
+          <stop offset="0%" stop-color="#dc2626" stop-opacity="0.65"/>
+          <stop offset="45%" stop-color="#581c87" stop-opacity="0.52"/>
+          <stop offset="100%" stop-color="#05040a"/>
+        </radialGradient>
+        <linearGradient id="cgFearDoor" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#3b3648"/>
+          <stop offset="55%" stop-color="#201d29"/>
+          <stop offset="100%" stop-color="#100e17"/>
+        </linearGradient>
+        <linearGradient id="cgFearBlade" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#cbd5e1"/>
+          <stop offset="50%" stop-color="#f8fafc"/>
+          <stop offset="100%" stop-color="#94a3b8"/>
+        </linearGradient>
+      </defs>
+      <rect width="340" height="270" fill="#07050c"/>
+      <rect width="340" height="270" fill="url(#cgFearVoid)"/>
+      <!-- 門內直通終焉的漆黑深淵與窄石階 -->
+      <rect x="112" y="24" width="116" height="214" fill="#08040e"/>
+      <ellipse cx="170" cy="84" rx="48" ry="44" fill="#7f1d1d" opacity="0.34"/>
+      <!-- 深處窺視的恐懼雙眼與紅霧 -->
+      <path d="M144 82 Q154 75 162 82 Q154 88 144 82 Z" fill="#fb7185"/>
+      <path d="M178 82 Q186 75 196 82 Q186 88 178 82 Z" fill="#fb7185"/>
+      <circle cx="153" cy="82" r="2.2" fill="#fef08a"/><circle cx="187" cy="82" r="2.2" fill="#fef08a"/>
+      <!-- 向下延伸的窄階 -->
+      <g fill="#1c1528" stroke="#6b21a8" stroke-opacity="0.55" stroke-width="1.3">
+        <polygon points="148,136 192,136 198,148 142,148"/>
+        <polygon points="140,150 200,150 208,165 132,165"/>
+        <polygon points="130,167 210,167 220,186 120,186"/>
+        <polygon points="118,188 222,188 236,212 104,212"/>
+        <polygon points="102,214 238,214 256,244 84,244"/>
+      </g>
+      <!-- 沉重巨型石門門框與微開的左右石扉 -->
+      <path d="M74 244 V18 H266 V244 H238 V38 H102 V244 Z" fill="#1a1724" stroke="#524966" stroke-width="3"/>
+      <polygon points="102,38 134,54 134,226 102,244" fill="url(#cgFearDoor)" stroke="#6d5e80" stroke-width="2.2"/>
+      <polygon points="238,38 206,54 206,226 238,244" fill="url(#cgFearDoor)" stroke="#6d5e80" stroke-width="2.2"/>
+      <circle cx="126" cy="144" r="5" fill="none" stroke="#d8b566" stroke-width="2"/>
+      <circle cx="214" cy="144" r="5" fill="none" stroke="#d8b566" stroke-width="2"/>
+      <!-- 前景地板 -->
+      <polygon points="0,240 340,240 340,270 0,270" fill="#12101a" stroke="#3f374d" stroke-width="1.6"/>
+      <!-- 左側門邊：刻著「勇氣」二字的鋼刀 -->
+      <g transform="translate(56,118) rotate(8)">
+        <ellipse cx="0" cy="48" rx="18" ry="44" fill="#fbbf24" opacity="0.14"/>
+        <path d="M0 -8 L10 88 L0 124 L-10 88 Z" fill="url(#cgFearBlade)" stroke="#334155" stroke-width="1.8"/>
+        <line x1="0" y1="2" x2="0" y2="112" stroke="#ffffff" stroke-width="1.4" opacity="0.75"/>
+        <text x="0" y="46" text-anchor="middle" font-size="11" font-weight="900" fill="#b45309" font-family="serif">勇</text>
+        <text x="0" y="61" text-anchor="middle" font-size="11" font-weight="900" fill="#b45309" font-family="serif">氣</text>
+        <rect x="-15" y="-12" width="30" height="7" rx="2.5" fill="#d97706" stroke="#fef08a" stroke-width="1.4"/>
+        <rect x="-4.5" y="-34" width="9" height="22" rx="2" fill="#7f1d1d" stroke="#f59e0b" stroke-width="1.4"/>
+        <circle cx="0" cy="-37" r="5" fill="#fbbf24" stroke="#78350f" stroke-width="1.4"/>
+      </g>
+      <!-- 右側角落散落的金幣 -->
+      <g fill="#facc15" stroke="#92400e" stroke-width="1.3">
+        <ellipse cx="268" cy="246" rx="11" ry="4.5"/><ellipse cx="288" cy="248" rx="12" ry="4.8"/>
+        <ellipse cx="278" cy="240" rx="11" ry="4.5"/><ellipse cx="304" cy="252" rx="10" ry="4"/>
+        <ellipse cx="256" cy="253" rx="9.5" ry="3.8"/><ellipse cx="294" cy="242" rx="9" ry="3.8"/>
+      </g>
+      <g fill="#fde68a" opacity="0.85">
+        <circle cx="276" cy="236" r="1.8"/><circle cx="298" cy="244" r="1.5"/><circle cx="60" cy="144" r="1.8"/>
+      </g>
+    </svg>`;
+  }
+  if (evId === 'ev_abandoned_post') {
+    return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="廢棄的驛站：褪色驛旗、櫃檯後的蠟封藥水與樓梯下長椅">
+      <defs>
+        <radialGradient id="cgPostBg" cx="42%" cy="36%" r="70%">
+          <stop offset="0%" stop-color="#45352b"/>
+          <stop offset="56%" stop-color="#211b1a"/>
+          <stop offset="100%" stop-color="#0d0b0d"/>
+        </radialGradient>
+        <linearGradient id="cgPostShaft" x1="0" y1="0" x2="0.6" y2="1">
+          <stop offset="0%" stop-color="#fde68a" stop-opacity="0.24"/>
+          <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <rect width="340" height="270" fill="url(#cgPostBg)"/>
+      <!-- 廢棄木石驛站牆面與殘破高窗 -->
+      <rect x="0" y="216" width="340" height="54" fill="#1a1412" stroke="#3f3128" stroke-width="2"/>
+      <rect x="18" y="22" width="66" height="72" rx="3" fill="#182235" stroke="#5c4738" stroke-width="3.5"/>
+      <line x1="51" y1="22" x2="51" y2="94" stroke="#5c4738" stroke-width="2.5"/>
+      <line x1="18" y1="58" x2="84" y2="58" stroke="#5c4738" stroke-width="2.5"/>
+      <polygon points="18,94 84,94 196,238 66,238" fill="url(#cgPostShaft)"/>
+      <!-- 左上角蛛網 -->
+      <path d="M0 0 L42 18 M0 0 L26 42 M0 16 Q16 14 26 26 M0 30 Q22 24 38 36" fill="none" stroke="#cbd5e1" stroke-opacity="0.28" stroke-width="1"/>
+      <!-- 牆上褪色破損的驛旗 -->
+      <g>
+        <line x1="104" y1="30" x2="174" y2="30" stroke="#927556" stroke-width="4" stroke-linecap="round"/>
+        <path d="M112 30 H166 V108 L151 98 L139 114 L126 100 L112 110 Z" fill="#6b3430" stroke="#a67c6b" stroke-width="2"/>
+        <path d="M118 36 H160 V96" fill="none" stroke="#d4b08c" stroke-opacity="0.4" stroke-width="1.2"/>
+        <text x="139" y="76" text-anchor="middle" font-size="24" font-weight="900" fill="#e6cfa8" opacity="0.72" font-family="serif">驛</text>
+      </g>
+      <!-- 右側木造樓梯與樓梯下的歇腳長椅 -->
+      <g>
+        <polygon points="212,216 340,88 340,216" fill="#161110" stroke="#4f3b2e" stroke-width="2"/>
+        <path d="M206 216 L232 192 H248 V176 H266 V160 H284 V144 H302 V128 H320 V112 H340" fill="none" stroke="#7c5b43" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="210" y1="184" x2="334" y2="66" stroke="#8c694c" stroke-width="3.5"/>
+        <line x1="242" y1="154" x2="242" y2="190" stroke="#6b4e38" stroke-width="2.5"/>
+        <line x1="286" y1="112" x2="286" y2="158" stroke="#6b4e38" stroke-width="2.5"/>
+        <!-- 樓梯下長椅 -->
+        <rect x="234" y="196" width="88" height="10" rx="2.5" fill="#8b6343" stroke="#3b2618" stroke-width="1.8"/>
+        <rect x="242" y="206" width="8" height="22" fill="#5c3e28" stroke="#2c1c11" stroke-width="1.4"/>
+        <rect x="306" y="206" width="8" height="22" fill="#5c3e28" stroke="#2c1c11" stroke-width="1.4"/>
+      </g>
+      <!-- 櫃檯後藥水架與蠟封藥水瓶 -->
+      <rect x="38" y="138" width="144" height="8" rx="2" fill="#5c4230" stroke="#2f2017" stroke-width="1.5"/>
+      <!-- 藥水瓶 1 (翠綠蠟封) -->
+      <g transform="translate(66,118)">
+        <circle cx="0" cy="10" r="10" fill="#10b981" stroke="#a7f3d0" stroke-width="1.6"/>
+        <rect x="-3.5" y="-5" width="7" height="7" fill="#cbd5e1"/>
+        <path d="M-5 -6 H5 L4 -1 H-4 Z" fill="#dc2626"/>
+      </g>
+      <!-- 藥水瓶 2 (金黃蠟封) -->
+      <g transform="translate(106,115)">
+        <polygon points="0,-2 11,12 0,23 -11,12" fill="#f59e0b" stroke="#fef08a" stroke-width="1.6"/>
+        <rect x="-3" y="-7" width="6" height="6" fill="#cbd5e1"/>
+        <path d="M-5 -8 H5 L4 -3 H-4 Z" fill="#b91c1c"/>
+      </g>
+      <!-- 藥水瓶 3 (湛藍蠟封) -->
+      <g transform="translate(148,118)">
+        <rect x="-7" y="0" width="14" height="20" rx="5" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.6"/>
+        <rect x="-3.5" y="-5" width="7" height="6" fill="#cbd5e1"/>
+        <path d="M-5 -6 H5 L4 -1 H-4 Z" fill="#dc2626"/>
+      </g>
+      <!-- 前景積灰木質櫃檯與搖曳油燈 -->
+      <rect x="26" y="166" width="166" height="64" rx="4" fill="#3b2a20" stroke="#6e503c" stroke-width="2.5"/>
+      <rect x="20" y="160" width="178" height="12" rx="3" fill="#6b4c37" stroke="#9a7456" stroke-width="1.8"/>
+      <rect x="44" y="182" width="58" height="36" rx="2" fill="#2b1e16" stroke="#543c2c" stroke-width="1.5"/>
+      <rect x="114" y="182" width="62" height="36" rx="2" fill="#2b1e16" stroke="#543c2c" stroke-width="1.5"/>
+      <!-- 櫃檯上一盞微弱油燈 -->
+      <circle cx="174" cy="147" r="18" fill="#fbbf24" opacity="0.22"/>
+      <rect x="167" y="154" width="14" height="6" rx="2" fill="#92400e"/>
+      <ellipse cx="174" cy="147" rx="5.5" ry="7.5" fill="#fef08a" stroke="#d97706" stroke-width="1.4"/>
+      <g fill="#fde68a" opacity="0.65">
+        <circle cx="76" cy="148" r="1.5"/><circle cx="122" cy="152" r="1.3"/><circle cx="96" cy="176" r="1.4"/>
+      </g>
     </svg>`;
   }
   if (evId === 'ev_altar') {
@@ -9087,13 +9421,49 @@ function getEventCGSVG(evId) {
     </svg>`;
   }
   if (evId === 'ev_big_fish') {
-    return `<svg viewBox="0 0 340 270" width="100%" height="100%">
-      <defs><radialGradient id="cgFish" cx="50%" cy="48%" r="58%"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.52"/><stop offset="60%" stop-color="#0f172a" stop-opacity="0.55"/><stop offset="100%" stop-color="#060912"/></radialGradient></defs>
-      <rect width="340" height="270" fill="#080d18"/><rect width="340" height="270" fill="url(#cgFish)"/>
-      <line x1="88" y1="0" x2="88" y2="112" stroke="#475569" stroke-width="2.5"/><line x1="170" y1="0" x2="170" y2="96" stroke="#475569" stroke-width="2.5"/><line x1="252" y1="0" x2="252" y2="120" stroke="#475569" stroke-width="2.5"/>
-      <ellipse cx="88" cy="134" rx="28" ry="20" fill="#15803d" stroke="#86efac" stroke-width="3"/><path d="M80 134 H96 M88 126 V142" stroke="#ecfdf5" stroke-width="3.5" stroke-linecap="round"/>
-      <circle cx="170" cy="126" r="28" fill="#b45309" stroke="#fde047" stroke-width="3.5"/><circle cx="170" cy="126" r="11" fill="#0f172a" stroke="#fef08a" stroke-width="2"/>
-      <rect x="224" y="120" width="56" height="44" rx="7" fill="#312e81" stroke="#c084fc" stroke-width="3"/><line x1="224" y1="138" x2="280" y2="138" stroke="#f0abfc" stroke-width="2.5"/><circle cx="252" cy="138" r="5" fill="#fde047"/>
+    return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="失控的封包串流：三枚懸浮於失控資料流中的加密膠囊">
+      <defs>
+        <radialGradient id="cgFish" cx="50%" cy="48%" r="62%"><stop offset="0%" stop-color="#0284c7" stop-opacity="0.56"/><stop offset="58%" stop-color="#1e1b4b" stop-opacity="0.55"/><stop offset="100%" stop-color="#060912"/></radialGradient>
+        <linearGradient id="cgStream1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/><stop offset="50%" stop-color="#38bdf8" stop-opacity="0.72"/><stop offset="100%" stop-color="#c084fc" stop-opacity="0"/></linearGradient>
+      </defs>
+      <rect width="340" height="270" fill="#070b16"/><rect width="340" height="270" fill="url(#cgFish)"/>
+      <!-- 失控奔騰的封包串流軌跡與節點 -->
+      <path d="M-10 74 Q85 42 170 76 T350 64" fill="none" stroke="url(#cgStream1)" stroke-width="4"/>
+      <path d="M-10 136 Q92 176 172 130 T350 144" fill="none" stroke="url(#cgStream1)" stroke-width="6"/>
+      <path d="M-10 202 Q110 166 196 206 T350 188" fill="none" stroke="url(#cgStream1)" stroke-width="3.5"/>
+      <g fill="#7dd3fc" opacity="0.65">
+        <rect x="26" y="62" width="18" height="6" rx="3"/><rect x="288" y="58" width="22" height="6" rx="3"/>
+        <rect x="18" y="196" width="24" height="6" rx="3"/><rect x="274" y="192" width="18" height="6" rx="3"/>
+        <rect x="122" y="48" width="14" height="5" rx="2.5" fill="#f0abfc"/><rect x="206" y="214" width="20" height="5" rx="2.5" fill="#fde047"/>
+      </g>
+      <!-- 懸浮引力線與能量光暈 -->
+      <line x1="76" y1="0" x2="76" y2="112" stroke="#34d399" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <line x1="170" y1="0" x2="170" y2="94" stroke="#facc15" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <line x1="264" y1="0" x2="264" y2="118" stroke="#c084fc" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+      <!-- 1. 翠綠修復封包膠囊 -->
+      <g transform="translate(76,138)">
+        <circle cx="0" cy="0" r="34" fill="#10b981" opacity="0.18"/>
+        <rect x="-26" y="-18" width="52" height="36" rx="18" fill="#065f46" stroke="#6ee7b7" stroke-width="3"/>
+        <path d="M-9 0 H9 M0 -9 V9" stroke="#ecfdf5" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <!-- 2. 金黃擴容核心 -->
+      <g transform="translate(170,124)">
+        <circle cx="0" cy="0" r="38" fill="#f59e0b" opacity="0.22"/>
+        <circle cx="0" cy="0" r="28" fill="#92400e" stroke="#fde047" stroke-width="3.5"/>
+        <circle cx="0" cy="0" r="12" fill="#0f172a" stroke="#fef08a" stroke-width="2.5"/>
+        <path d="M0 -28 V-18 M0 18 V28 M-28 0 H-18 M18 0 H28" stroke="#fef9c3" stroke-width="2.5"/>
+      </g>
+      <!-- 3. 漆黑未知遺物盒 -->
+      <g transform="translate(264,144)">
+        <circle cx="0" cy="0" r="36" fill="#a855f7" opacity="0.2"/>
+        <rect x="-28" y="-22" width="56" height="44" rx="7" fill="#1e1b4b" stroke="#c084fc" stroke-width="3"/>
+        <line x1="-28" y1="-2" x2="28" y2="-2" stroke="#f0abfc" stroke-width="2.5"/>
+        <rect x="-7" y="-8" width="14" height="12" rx="3" fill="#fde047" stroke="#78350f" stroke-width="1.5"/>
+      </g>
+      <!-- 底部散逸資料位元 -->
+      <g font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#38bdf8" opacity="0.48">
+        <text x="28" y="246">0x7F PKT_OVERFLOW</text><text x="210" y="246">STREAM::UNBOUND</text>
+      </g>
     </svg>`;
   }
   if (evId === 'ev_golden_idol') {
@@ -9206,66 +9576,968 @@ function getEventCGSVG(evId) {
       <ellipse cx="170" cy="238" rx="84" ry="14" fill="rgba(56,189,248,0.2)" stroke="#7dd3fc" stroke-width="2"/>
     </svg>`;
   }
-  if (evId && evId.startsWith('ev_hc_')) {
-    const hcVisuals = {
-      ev_hc_fountain:        { c1: '#38bdf8', c2: '#1e3a5f', ico: '⛲', sub: 'FOUNTAIN' },
-      ev_hc_tavern:          { c1: '#f59e0b', c2: '#7c2d12', ico: '🍺', sub: 'TAVERN' },
-      ev_hc_clocktower:      { c1: '#eab308', c2: '#422006', ico: '🕰️', sub: 'CLOCKTOWER' },
-      ev_hc_market:          { c1: '#fb923c', c2: '#5c2614', ico: '🎪', sub: 'MARKET' },
-      ev_hc_cathedral:       { c1: '#e9d5ff', c2: '#4c1d95', ico: '⛪', sub: 'CATHEDRAL' },
-      ev_hc_theater:         { c1: '#f43f5e', c2: '#4c0519', ico: '🎭', sub: 'THEATER' },
-      ev_hc_foundry:         { c1: '#f97316', c2: '#431407', ico: '🔥', sub: 'FOUNDRY' },
-      ev_hc_alley_duel:      { c1: '#94a3b8', c2: '#1e293b', ico: '⚔️', sub: 'ALLEY' },
-      ev_hc_apothecary:      { c1: '#34d399', c2: '#064e3b', ico: '⚗️', sub: 'APOTHECARY' },
-      ev_hc_bazaar_mirror:   { c1: '#c084fc', c2: '#3b0764', ico: '🔮', sub: 'MIRROR' },
-      ev_hc_beggar:          { c1: '#fcd34d', c2: '#3f2e18', ico: '🪕', sub: 'BARD' },
-      ev_hc_archives:        { c1: '#fde68a', c2: '#451a03', ico: '📜', sub: 'ARCHIVES' },
-      ev_hc_sewer_gate:      { c1: '#fb7185', c2: '#310a1e', ico: '🚪', sub: 'ABYSS GATE' },
-      ev_hc_guild_trial:     { c1: '#ef4444', c2: '#450a0a', ico: '🩸', sub: 'GUILD' },
-      ev_hc_noble_banquet:   { c1: '#facc15', c2: '#4c1d3d', ico: '🍷', sub: 'BANQUET' },
-      ev_hc_street_chemist:  { c1: '#fb923c', c2: '#431407', ico: '💉', sub: 'CHEMIST' },
-      ev_hc_bell_foundry:    { c1: '#e2e8f0', c2: '#334155', ico: '👻', sub: 'SANCTUM' },
-      ev_hc_night_guild:     { c1: '#dc2626', c2: '#2b0710', ico: '🌙', sub: 'CRIMSON' },
-      ev_hc_forbidden_vault: { c1: '#e879f9', c2: '#2e1065', ico: '📕', sub: 'VAULT' },
-      ev_hc_plaza_statue:    { c1: '#fde047', c2: '#334155', ico: '🗽', sub: 'STATUE' },
-      ev_hc_moss_cellar:     { c1: '#a855f7', c2: '#14532d', ico: '🍄', sub: 'CELLAR' }
-    };
-    const v = hcVisuals[evId] || { c1: '#f59e0b', c2: '#312e4a', ico: '🏰', sub: 'CAPITAL' };
-    return `<svg viewBox="0 0 340 270" width="100%" height="100%">
+  if (evId === 'ev_hc_fountain') {
+    return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="王城許願噴泉：白石廣場中央流淌微溫泉水的青銅噴泉與池底金幣許願牌">
       <defs>
-        <radialGradient id="cgHcGlow" cx="50%" cy="46%" r="58%">
-          <stop offset="0%" stop-color="${v.c1}" stop-opacity="0.55"/>
-          <stop offset="56%" stop-color="${v.c2}" stop-opacity="0.45"/>
-          <stop offset="100%" stop-color="#0b0812"/>
-        </radialGradient>
+        <radialGradient id="cgHcFntBg" cx="50%" cy="38%" r="68%"><stop offset="0%" stop-color="#1e4976"/><stop offset="55%" stop-color="#14233c"/><stop offset="100%" stop-color="#090d18"/></radialGradient>
+        <radialGradient id="cgHcFntPool" cx="50%" cy="48%" r="54%"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="52%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0c4a6e"/></radialGradient>
+        <linearGradient id="cgHcFntBrz" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d4a76a"/><stop offset="50%" stop-color="#8b6233"/><stop offset="100%" stop-color="#3f2a13"/></linearGradient>
       </defs>
-      <rect width="340" height="270" fill="#0d0914"/>
-      <rect width="340" height="270" fill="url(#cgHcGlow)"/>
-      <!-- 哥德拱廊與城邦尖塔剪影 -->
-      <path d="M0 206 H340 V270 H0 Z" fill="#181221" stroke="${v.c1}" stroke-opacity="0.35" stroke-width="2"/>
-      <path d="M24 206 V86 Q60 44 96 86 V206 M244 206 V86 Q280 44 316 86 V206" fill="#140f1d" stroke="${v.c1}" stroke-opacity="0.4" stroke-width="2.5"/>
-      <path d="M116 206 V68 L170 22 L224 68 V206 Z" fill="#171124" stroke="${v.c1}" stroke-width="3" stroke-opacity="0.7"/>
-      <circle cx="170" cy="126" r="46" fill="rgba(12,8,20,0.78)" stroke="${v.c1}" stroke-width="3"/>
-      <circle cx="170" cy="126" r="36" fill="none" stroke="${v.c1}" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="6 4"/>
-      <text x="170" y="144" text-anchor="middle" font-size="44">${v.ico}</text>
-      <text x="170" y="242" text-anchor="middle" font-size="11" font-weight="900" letter-spacing="4" fill="${v.c1}" opacity="0.72" font-family="serif">${v.sub}</text>
+      <rect width="340" height="270" fill="url(#cgHcFntBg)"/>
+      <!-- 遠景白石王城廣場柱廊與暖黃街燈 -->
+      <path d="M0 198 H340 V270 H0 Z" fill="#232c3d" stroke="#475569" stroke-width="1.5"/>
+      <path d="M10 198 V108 Q36 84 62 108 V198 M278 198 V108 Q304 84 330 108 V198" fill="#1b2436" stroke="#64748b" stroke-width="2"/>
+      <circle cx="48" cy="122" r="14" fill="#fde68a" opacity="0.18"/><circle cx="48" cy="122" r="4" fill="#fef08a"/>
+      <circle cx="292" cy="122" r="14" fill="#fde68a" opacity="0.18"/><circle cx="292" cy="122" r="4" fill="#fef08a"/>
+      <!-- 噴泉下層石池與發光泉水 -->
+      <ellipse cx="170" cy="222" rx="126" ry="26" fill="#334155" stroke="#94a3b8" stroke-width="2.5"/>
+      <path d="M48 188 L58 222 Q170 246 282 222 L292 188 Z" fill="#475569" stroke="#cbd5e1" stroke-width="2"/>
+      <ellipse cx="170" cy="188" rx="122" ry="25" fill="#64748b" stroke="#e2e8f0" stroke-width="2.6"/>
+      <ellipse cx="170" cy="188" rx="110" ry="19" fill="url(#cgHcFntPool)"/>
+      <!-- 池底閃爍的金幣與木製許願牌 -->
+      <g fill="#fde047" opacity="0.88">
+        <ellipse cx="102" cy="192" rx="6" ry="2.6"/><ellipse cx="122" cy="197" rx="5.5" ry="2.2"/><ellipse cx="226" cy="195" rx="6" ry="2.5"/><ellipse cx="242" cy="189" rx="5" ry="2"/>
+      </g>
+      <g fill="#f5d08a" stroke="#92400e" stroke-width="1">
+        <polygon points="84,186 98,184 96,193 82,194"/><polygon points="246,196 262,193 260,201 244,203"/>
+      </g>
+      <!-- 青銅雙層噴泉柱與托盤 -->
+      <rect x="160" y="76" width="20" height="110" fill="url(#cgHcFntBrz)" stroke="#f5d585" stroke-width="1.6"/>
+      <path d="M116 142 Q170 162 224 142 L212 134 H128 Z" fill="url(#cgHcFntBrz)" stroke="#fde68a" stroke-width="1.8"/>
+      <path d="M138 96 Q170 112 202 96 L194 90 H146 Z" fill="url(#cgHcFntBrz)" stroke="#fde68a" stroke-width="1.8"/>
+      <circle cx="170" cy="64" r="10" fill="url(#cgHcFntBrz)" stroke="#fef08a" stroke-width="1.8"/>
+      <!-- 奔流而下的弧形泉水與水花 -->
+      <g fill="none" stroke="#bae6fd" stroke-linecap="round">
+        <path d="M170 54 Q146 42 140 94" stroke-width="3" opacity="0.85"/>
+        <path d="M170 54 Q194 42 200 94" stroke-width="3" opacity="0.85"/>
+        <path d="M142 98 Q118 112 122 140" stroke-width="2.6" opacity="0.78"/>
+        <path d="M198 98 Q222 112 218 140" stroke-width="2.6" opacity="0.78"/>
+        <path d="M122 144 Q98 160 96 184" stroke-width="3" opacity="0.75"/>
+        <path d="M218 144 Q242 160 244 184" stroke-width="3" opacity="0.75"/>
+      </g>
+      <ellipse cx="96" cy="186" rx="16" ry="4.5" fill="none" stroke="#e0f2fe" stroke-width="1.5" opacity="0.78"/>
+      <ellipse cx="244" cy="186" rx="16" ry="4.5" fill="none" stroke="#e0f2fe" stroke-width="1.5" opacity="0.78"/>
+      <!-- 飄浮的微光水珠與星塵 -->
+      <g fill="#e0f2fe" opacity="0.8"><circle cx="132" cy="66" r="2"/><circle cx="208" cy="68" r="2"/><circle cx="170" cy="36" r="2.2"/><circle cx="110" cy="126" r="1.6"/><circle cx="232" cy="122" r="1.8"/></g>
     </svg>`;
   }
-  // ev_shadow_duel
-  return `<svg viewBox="0 0 340 270" width="100%" height="100%">
-    <defs>
-      <radialGradient id="cgMirror" cx="50%" cy="48%" r="54%"><stop offset="0%" stop-color="#a855f7" stop-opacity="0.55"/><stop offset="60%" stop-color="#1e1b4b" stop-opacity="0.45"/><stop offset="100%" stop-color="#07080f"/></radialGradient>
-    </defs>
-    <rect width="340" height="270" fill="#090a12"/><rect width="340" height="270" fill="url(#cgMirror)"/>
-    <!-- 巨型裂紋古鏡 -->
-    <ellipse cx="170" cy="136" rx="96" ry="112" fill="#1e1b4b" stroke="#ca8a04" stroke-width="7"/>
-    <ellipse cx="170" cy="136" rx="84" ry="100" fill="#0f172a" stroke="#7dd3fc" stroke-width="2" opacity="0.9"/>
-    <!-- 鏡中幻影劍士 -->
-    <path d="M138 220 L152 130 L188 130 L202 220 Z" fill="#581c87" stroke="#e879f9" stroke-width="2.2"/>
-    <polygon points="170,76 192,102 170,128 148,102" fill="#3b0764" stroke="#f0abfc" stroke-width="2.5"/>
-    <circle cx="163" cy="100" r="3.5" fill="#fde047"/><circle cx="177" cy="100" r="3.5" fill="#fde047"/>
-    <path d="M188 152 L244 76 L249 82 L196 158 Z" fill="#fef08a" stroke="#f59e0b" stroke-width="2"/>
-    <path d="M108 82 L145 118 M218 164 L244 198" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+  if (evId === 'ev_hc_tavern') {
+    return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="喧鬧的明文酒館：暖橘壁爐、橡木桌上的麥酒杯、骰子與角落舉杯的情報販子">
+      <defs>
+        <radialGradient id="cgHcTavBg" cx="32%" cy="46%" r="72%"><stop offset="0%" stop-color="#9a3412" stop-opacity="0.75"/><stop offset="54%" stop-color="#331810"/><stop offset="100%" stop-color="#110907"/></radialGradient>
+        <linearGradient id="cgHcTavWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c4a26"/><stop offset="100%" stop-color="#3b200e"/></linearGradient>
+      </defs>
+      <rect width="340" height="270" fill="#140a07"/><rect width="340" height="270" fill="url(#cgHcTavBg)"/>
+      <!-- 石造壁爐與跳動爐火 -->
+      <rect x="18" y="42" width="108" height="148" rx="6" fill="#2c2422" stroke="#574a44" stroke-width="3"/>
+      <path d="M36 186 V106 Q72 80 108 106 V186 Z" fill="#120806" stroke="#785a46" stroke-width="2.5"/>
+      <path d="M48 184 C44 150 64 134 72 112 C84 136 100 150 96 184 Z" fill="#f97316"/>
+      <path d="M58 184 C56 162 66 148 72 134 C80 148 88 162 86 184 Z" fill="#fde047"/>
+      <!-- 懸吊鐵藝吊燈 -->
+      <line x1="184" y1="0" x2="184" y2="34" stroke="#64748b" stroke-width="2.5"/>
+      <ellipse cx="184" cy="40" rx="44" ry="8" fill="none" stroke="#92623a" stroke-width="3"/>
+      <g fill="#fef08a"><circle cx="148" cy="34" r="4"/><circle cx="184" cy="30" r="4.5"/><circle cx="220" cy="34" r="4"/></g>
+      <!-- 右側角落舉杯的斗篷情報販子 -->
+      <g>
+        <path d="M214 190 C222 126 244 96 270 92 C298 96 316 126 322 190 Z" fill="#1c1926" stroke="#475569" stroke-width="2.2"/>
+        <path d="M242 98 C246 62 294 62 298 98 Q270 112 242 98 Z" fill="#11101a" stroke="#64748b" stroke-width="2"/>
+        <circle cx="262" cy="88" r="2.6" fill="#fde047"/><circle cx="278" cy="88" r="2.6" fill="#fde047"/>
+        <!-- 舉起的酒杯 -->
+        <rect x="200" y="114" width="24" height="30" rx="4" fill="#b45309" stroke="#fcd34d" stroke-width="2"/>
+        <path d="M198 114 Q212 104 226 114 Z" fill="#fef3c7"/>
+        <path d="M224 121 H232 V136 H224" fill="none" stroke="#fcd34d" stroke-width="2.5"/>
+      </g>
+      <!-- 前景厚實橡木酒桌 -->
+      <polygon points="0,186 340,186 340,270 0,270" fill="url(#cgHcTavWood)" stroke="#9a6338" stroke-width="2.5"/>
+      <line x1="0" y1="214" x2="340" y2="214" stroke="#2c1608" stroke-opacity="0.45" stroke-width="1.8"/>
+      <!-- 滿溢泡沫的雙大麥酒杯 -->
+      <g transform="translate(86,158)">
+        <rect x="0" y="14" width="44" height="58" rx="6" fill="#92400e" stroke="#f59e0b" stroke-width="2.5"/>
+        <rect x="6" y="24" width="32" height="40" rx="3" fill="#d97706" opacity="0.6"/>
+        <path d="M44 24 H56 Q62 24 62 32 V52 Q62 60 56 60 H44" fill="none" stroke="#f59e0b" stroke-width="4.5"/>
+        <path d="M-4 16 C0 0 18 0 22 6 C28 -2 46 2 48 16 Z" fill="#fef9c3" stroke="#e5d5a7" stroke-width="1.4"/>
+        <path d="M10 16 V34 C10 38 16 38 16 34 V16" fill="#fef9c3"/>
+      </g>
+      <!-- 翻滾的象牙骰子與金幣 -->
+      <g transform="translate(174,202) rotate(-14)">
+        <rect width="26" height="26" rx="5" fill="#fefce8" stroke="#92400e" stroke-width="2"/>
+        <circle cx="7" cy="7" r="2.2" fill="#1e293b"/><circle cx="19" cy="19" r="2.2" fill="#1e293b"/><circle cx="13" cy="13" r="2.2" fill="#dc2626"/>
+      </g>
+      <g transform="translate(216,214) rotate(18)">
+        <rect width="24" height="24" rx="4.5" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+        <circle cx="7" cy="7" r="2" fill="#1e293b"/><circle cx="17" cy="7" r="2" fill="#1e293b"/>
+        <circle cx="7" cy="17" r="2" fill="#1e293b"/><circle cx="17" cy="17" r="2" fill="#1e293b"/>
+      </g>
+      <g fill="#facc15" stroke="#78350f" stroke-width="1.2">
+        <ellipse cx="268" cy="232" rx="11" ry="4.2"/><ellipse cx="286" cy="226" rx="10" ry="4"/>
+      </g>
+    </svg>`;
+  }
+  if (evId === 'ev_hc_clocktower') {
+    return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="停擺的大鐘樓：凝滯的巨型齒輪、發光中央主發條與時間加密鐘面">
+      <defs>
+        <radialGradient id="cgHcClkBg" cx="50%" cy="48%" r="62%"><stop offset="0%" stop-color="#ca8a04" stop-opacity="0.48"/><stop offset="55%" stop-color="#291d12"/><stop offset="100%" stop-color="#0b0908"/></radialGradient>
+        <radialGradient id="cgHcClkFace" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fef3c7" stop-opacity="0.34"/><stop offset="70%" stop-color="#92400e" stop-opacity="0.18"/><stop offset="100%" stop-color="#1c140d" stop-opacity="0.8"/></radialGradient>
+      </defs>
+      <rect width="340" height="270" fill="#0d0a08"/><rect width="340" height="270" fill="url(#cgHcClkBg)"/>
+      <!-- 背後巨大發光鐘面窗 -->
+      <circle cx="170" cy="135" r="106" fill="url(#cgHcClkFace)" stroke="#a16207" stroke-width="6"/>
+      <circle cx="170" cy="135" r="92" fill="none" stroke="#fde68a" stroke-opacity="0.5" stroke-width="1.8" stroke-dasharray="4 10"/>
+      <!-- 時間加密刻度與羅馬線條 -->
+      <g stroke="#f5d585" stroke-width="3" stroke-linecap="round" opacity="0.72">
+        <line x1="170" y1="36" x2="170" y2="52"/><line x1="170" y1="218" x2="170" y2="234"/>
+        <line x1="71" y1="135" x2="87" y2="135"/><line x1="253" y1="135" x2="269" y2="135"/>
+        <line x1="100" y1="65" x2="111" y2="76"/><line x1="240" y1="65" x2="229" y2="76"/>
+        <line x1="100" y1="205" x2="111" y2="194"/><line x1="240" y1="205" x2="229" y2="194"/>
+      </g>
+      <!-- 凝滯的青銅大型齒輪群 -->
+      <g fill="none" stroke="#92400e">
+        <circle cx="84" cy="196" r="44" stroke-width="12" stroke-dasharray="10 8"/>
+        <circle cx="84" cy="196" r="32" fill="#1c140e" stroke="#b45309" stroke-width="3"/>
+        <circle cx="262" cy="76" r="38" stroke-width="10" stroke-dasharray="9 7"/>
+        <circle cx="262" cy="76" r="27" fill="#1c140e" stroke="#b45309" stroke-width="3"/>
+        <circle cx="266" cy="204" r="30" stroke-width="9" stroke-dasharray="8 6"/>
+        <circle cx="266" cy="204" r="20" fill="#1c140e" stroke="#d97706" stroke-width="2.5"/>
+      </g>
+      <!-- 靜止指針 -->
+      <path d="M170 135 L170 64" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+      <path d="M170 135 L170 64" stroke="#f5d585" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M170 135 L226 164" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+      <path d="M170 135 L226 164" stroke="#fde047" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- 中央低鳴發光的黃金主發條渦捲 -->
+      <circle cx="170" cy="135" r="34" fill="#1c140d" stroke="#facc15" stroke-width="3.2"/>
+      <path d="M170 135 m0 -4 a4 4 0 1 1 0 8 a9 9 0 1 1 0 -18 a15 15 0 1 1 0 30 a22 22 0 1 1 0 -44" fill="none" stroke="#fde047" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="170" cy="135" r="5" fill="#fef9c3"/>
+      <!-- 鐘面旁古老時間公式刻紋 -->
+      <text x="170" y="258" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#f5d585" opacity="0.68" letter-spacing="1.6">T(k) = (H · Δt) mod 2π</text>
+    </svg>`;
+  }
+  if (evId === 'ev_hc_market') {
+    return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="黃昏露天市集：琥珀燈火長街、條紋攤棚與貼滿封蠟的微開木箱">
+      <defs>
+        <linearGradient id="cgHcMktSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#311b47"/><stop offset="46%" stop-color="#7c2d12"/><stop offset="100%" stop-color="#1c110d"/></linearGradient>
+        <radialGradient id="cgHcMktGlow" cx="56%" cy="66%" r="36%"><stop offset="0%" stop-color="#fde047" stop-opacity="0.72"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="340" height="270" fill="url(#cgHcMktSky)"/>
+      <!-- 遠景黃昏城邦屋頂剪影 -->
+      <path d="M0 142 L34 114 L68 136 L104 96 L142 132 L182 102 L222 130 L264 90 L306 126 L340 108 V192 H0 Z" fill="#1b111c"/>
+      <!-- 串掛的琥珀市集燈籠 -->
+      <path d="M0 44 Q170 86 340 40" fill="none" stroke="#475569" stroke-width="1.8"/>
+      <g>
+        <circle cx="52" cy="56" r="14" fill="#fb923c" opacity="0.28"/><ellipse cx="52" cy="58" rx="6" ry="8" fill="#fde047" stroke="#c2410c" stroke-width="1.5"/>
+        <circle cx="118" cy="68" r="14" fill="#fb923c" opacity="0.28"/><ellipse cx="118" cy="70" rx="6" ry="8" fill="#fef08a" stroke="#c2410c" stroke-width="1.5"/>
+        <circle cx="222" cy="68" r="14" fill="#fb923c" opacity="0.28"/><ellipse cx="222" cy="70" rx="6" ry="8" fill="#fef08a" stroke="#c2410c" stroke-width="1.5"/>
+        <circle cx="288" cy="54" r="14" fill="#fb923c" opacity="0.28"/><ellipse cx="288" cy="56" rx="6" ry="8" fill="#fde047" stroke="#c2410c" stroke-width="1.5"/>
+      </g>
+      <!-- 條紋露天市集遮棚 -->
+      <polygon points="18,16 322,16 334,54 6,54" fill="#7f1d1d" stroke="#f59e0b" stroke-width="2"/>
+      <g fill="#d97706" opacity="0.72">
+        <polygon points="56,16 94,16 90,54 50,54"/><polygon points="134,16 172,16 172,54 134,54"/>
+        <polygon points="212,16 250,16 256,54 218,54"/><polygon points="290,16 322,16 334,54 298,54"/>
+      </g>
+      <!-- 戴著銅眼鏡的神秘攤販剪影 -->
+      <path d="M50 198 C56 144 74 114 98 110 C122 114 138 144 142 198 Z" fill="#1e1824" stroke="#64748b" stroke-width="2"/>
+      <circle cx="96" cy="96" r="19" fill="#17131e" stroke="#78716c" stroke-width="1.8"/>
+      <!-- 亮晶晶的銅眼鏡 -->
+      <circle cx="88" cy="96" r="6" fill="#38bdf8" fill-opacity="0.45" stroke="#f59e0b" stroke-width="2.4"/>
+      <circle cx="104" cy="96" r="6" fill="#38bdf8" fill-opacity="0.45" stroke="#f59e0b" stroke-width="2.4"/>
+      <line x1="94" y1="96" x2="98" y2="96" stroke="#f59e0b" stroke-width="2"/>
+      <!-- 石板攤位桌面 -->
+      <rect x="0" y="194" width="340" height="76" fill="#2c1d16" stroke="#8c5e3c" stroke-width="2.5"/>
+      <!-- 貼滿赤紅封蠟、正悄然打開的木箱 -->
+      <rect width="340" height="270" fill="url(#cgHcMktGlow)"/>
+      <g transform="translate(132,140)">
+        <!-- 微開箱蓋與溢出的金光 -->
+        <polygon points="8,30 144,30 132,2 22,2" fill="#5c361d" stroke="#d97706" stroke-width="2.4"/>
+        <polygon points="14,34 138,34 146,50 6,50" fill="#fef08a" opacity="0.72"/>
+        <!-- 箱身 -->
+        <rect x="6" y="48" width="140" height="62" rx="5" fill="#4a2a14" stroke="#b45309" stroke-width="2.8"/>
+        <line x1="6" y1="78" x2="146" y2="78" stroke="#78350f" stroke-width="3"/>
+        <rect x="64" y="46" width="24" height="18" rx="3" fill="#eab308" stroke="#78350f" stroke-width="1.8"/>
+        <!-- 貼滿箱身的赤紅封蠟印章 -->
+        <circle cx="32" cy="64" r="9" fill="#dc2626" stroke="#fca5a5" stroke-width="1.4"/>
+        <circle cx="122" cy="68" r="8" fill="#b91c1c" stroke="#fca5a5" stroke-width="1.4"/>
+        <circle cx="52" cy="94" r="7.5" fill="#dc2626" stroke="#fca5a5" stroke-width="1.4"/>
+        <circle cx="104" cy="92" r="9" fill="#b91c1c" stroke="#fca5a5" stroke-width="1.4"/>
+      </g>
+    </svg>`;
+  }
+  if (evId === 'ev_hc_cathedral') {
+    return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="白石大教堂：紫金暮光彩繪玫瑰窗、管風琴與石壇上的無名天平">
+      <defs>
+        <radialGradient id="cgHcCatBg" cx="50%" cy="32%" r="68%"><stop offset="0%" stop-color="#9333ea" stop-opacity="0.52"/><stop offset="52%" stop-color="#2e1a47"/><stop offset="100%" stop-color="#0d0a14"/></radialGradient>
+        <linearGradient id="cgHcCatRay" x1="0.5" y1="0" x2="0.5" y2="1"><stop offset="0%" stop-color="#f5d0fe" stop-opacity="0.34"/><stop offset="60%" stop-color="#fde68a" stop-opacity="0.14"/><stop offset="100%" stop-color="#fde68a" stop-opacity="0"/></linearGradient>
+      </defs>
+      <rect width="340" height="270" fill="#110c19"/><rect width="340" height="270" fill="url(#cgHcCatBg)"/>
+      <!-- 白石哥德石柱與尖拱 -->
+      <path d="M26 236 V70 Q170 -20 314 70 V236" fill="none" stroke="#cbd5e1" stroke-opacity="0.32" stroke-width="6"/>
+      <rect x="16" y="28" width="26" height="210" fill="#2e2b3d" stroke="#94a3b8" stroke-width="2"/>
+      <rect x="298" y="28" width="26" height="210" fill="#2e2b3d" stroke="#94a3b8" stroke-width="2"/>
+      <!-- 兩側黃金管風琴音管 -->
+      <g fill="#b48342" stroke="#fef08a" stroke-width="1">
+        <rect x="52" y="88" width="7" height="102"/><rect x="63" y="74" width="7" height="116"/><rect x="74" y="64" width="7" height="126"/>
+        <rect x="259" y="64" width="7" height="126"/><rect x="270" y="74" width="7" height="116"/><rect x="281" y="88" width="7" height="102"/>
+      </g>
+      <!-- 中央巨型紫金色彩繪玻璃玫瑰窗 -->
+      <circle cx="170" cy="76" r="46" fill="#3b0764" stroke="#e2e8f0" stroke-width="4"/>
+      <circle cx="170" cy="76" r="36" fill="#7e22ce" stroke="#fde047" stroke-width="2"/>
+      <g stroke="#fef08a" stroke-width="1.6" opacity="0.85">
+        <line x1="170" y1="30" x2="170" y2="122"/><line x1="124" y1="76" x2="216" y2="76"/>
+        <line x1="138" y1="44" x2="202" y2="108"/><line x1="202" y1="44" x2="138" y2="108"/>
+      </g>
+      <circle cx="170" cy="76" r="14" fill="#fde047" stroke="#f0abfc" stroke-width="2.5"/>
+      <!-- 灑落的光束 -->
+      <polygon points="124,96 216,96 286,258 54,258" fill="url(#cgHcCatRay)"/>
+      <!-- 莊嚴白石祭壇 -->
+      <polygon points="0,236 340,236 340,270 0,270" fill="#1e1b29"/>
+      <polygon points="94,244 246,244 234,192 106,192" fill="#cbd5e1" stroke="#64748b" stroke-width="2.5"/>
+      <rect x="92" y="184" width="156" height="12" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+      <!-- 祭壇前的懸掛黃金無名天平 -->
+      <g stroke="#facc15" fill="none">
+        <line x1="170" y1="124" x2="170" y2="184" stroke-width="3.5"/>
+        <line x1="122" y1="142" x2="218" y2="142" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M122 142 L108 168 H136 Z" stroke-width="1.8"/>
+        <path d="M218 142 L204 168 H232 Z" stroke-width="1.8"/>
+        <path d="M104 168 Q122 178 140 168 Z" fill="#eab308" stroke="#fef08a" stroke-width="1.6"/>
+        <path d="M200 168 Q218 178 236 168 Z" fill="#eab308" stroke="#fef08a" stroke-width="1.6"/>
+        <circle cx="170" cy="142" r="5" fill="#fef08a"/>
+      </g>
+    </svg>`;
+  }
+  if (evId === 'ev_hc_theater') {
+    return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="木偶劇院後台：華麗戲服、化妝鏡與滲出微光的赤紅戲具及道具藥瓶">
+      <defs>
+        <radialGradient id="cgHcThtBg" cx="50%" cy="46%" r="66%"><stop offset="0%" stop-color="#881337" stop-opacity="0.62"/><stop offset="56%" stop-color="#2a0c18"/><stop offset="100%" stop-color="#0b0509"/></radialGradient>
+        <linearGradient id="cgHcThtMir" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#334155"/><stop offset="50%" stop-color="#1e1b2e"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>
+      </defs>
+      <rect width="340" height="270" fill="#0d060a"/><rect width="340" height="270" fill="url(#cgHcThtBg)"/>
+      <!-- 兩側深紅天鵝絨劇院布幕與木偶懸絲 -->
+      <path d="M0 0 H74 Q54 110 72 210 H0 Z" fill="#5c0b1e" stroke="#9f1239" stroke-width="2"/>
+      <path d="M340 0 H266 Q286 110 268 210 H340 Z" fill="#5c0b1e" stroke="#9f1239" stroke-width="2"/>
+      <g stroke="#e2e8f0" stroke-opacity="0.34" stroke-width="1">
+        <line x1="48" y1="0" x2="58" y2="112"/><line x1="62" y1="0" x2="54" y2="112"/>
+        <line x1="286" y1="0" x2="278" y2="118"/><line x1="298" y1="0" x2="288" y2="118"/>
+      </g>
+      <!-- 掛著的空蕩戲服輪廓 -->
+      <path d="M270 112 L292 104 L306 168 L266 168 Z" fill="#31103d" stroke="#c084fc" stroke-opacity="0.55" stroke-width="1.6"/>
+      <!-- 復古圓燈泡化妝鏡 -->
+      <rect x="86" y="24" width="168" height="154" rx="14" fill="#3f2718" stroke="#d97706" stroke-width="4"/>
+      <rect x="100" y="38" width="140" height="126" rx="8" fill="url(#cgHcThtMir)" stroke="#94a3b8" stroke-width="2"/>
+      <!-- 鏡面斜反光 -->
+      <path d="M114 48 L156 154 M134 48 L166 128" stroke="#ffffff" stroke-opacity="0.14" stroke-width="6" stroke-linecap="round"/>
+      <!-- 化妝鏡四周暖黃燈泡 -->
+      <g fill="#fef08a" stroke="#f59e0b" stroke-width="1">
+        <circle cx="102" cy="31" r="4"/><circle cx="136" cy="31" r="4"/><circle cx="170" cy="31" r="4"/><circle cx="204" cy="31" r="4"/><circle cx="238" cy="31" r="4"/>
+        <circle cx="93" cy="68" r="4"/><circle cx="93" cy="108" r="4"/><circle cx="93" cy="148" r="4"/>
+        <circle cx="247" cy="68" r="4"/><circle cx="247" cy="108" r="4"/><circle cx="247" cy="148" r="4"/>
+      </g>
+      <!-- 化妝桌檯 -->
+      <rect x="0" y="188" width="340" height="82" fill="#2b1714" stroke="#7c4a34" stroke-width="2.5"/>
+      <!-- 主角：滲出微光的赤紅戲劇面具 -->
+      <g transform="translate(154,174)">
+        <circle cx="0" cy="14" r="46" fill="#f43f5e" opacity="0.22"/>
+        <path d="M-36 -14 C-32 -32 32 -32 36 -14 C38 14 22 44 0 50 C-22 44 -38 14 -36 -14 Z" fill="#be123c" stroke="#fda4af" stroke-width="2.8"/>
+        <path d="M-24 -6 Q-14 -14 -4 -4 Q-14 2 -24 -6 Z" fill="#0f050a" stroke="#fde047" stroke-width="1.4"/>
+        <path d="M24 -6 Q14 -14 4 -4 Q14 2 24 -6 Z" fill="#0f050a" stroke="#fde047" stroke-width="1.4"/>
+        <path d="M-16 20 Q0 34 16 20 Q0 25 -16 20 Z" fill="#0f050a" stroke="#fda4af" stroke-width="1.4"/>
+        <path d="M-28 -18 Q0 -28 28 -18" fill="none" stroke="#fde047" stroke-width="2"/>
+      </g>
+      <!-- 旁側道具藥水瓶 -->
+      <g transform="translate(242,180)">
+        <circle cx="0" cy="24" r="14" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2"/>
+        <rect x="-4" y="4" width="8" height="10" fill="#cbd5e1"/>
+        <circle cx="28" cy="28" r="11" fill="#a855f7" stroke="#f0abfc" stroke-width="2"/>
+        <rect x="24.5" y="12" width="7" height="8" fill="#cbd5e1"/>
+      </g>
+    </svg>`;
+  }
+  if (evId === 'ev_hc_foundry') {
+    return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="王家鑄幣廠：傾瀉金水的坩堝、發光青銅鑄模與堆疊金錠">
+      <defs>
+        <radialGradient id="cgHcFndBg" cx="46%" cy="54%" r="65%"><stop offset="0%" stop-color="#f97316" stop-opacity="0.62"/><stop offset="52%" stop-color="#5c1d0c"/><stop offset="100%" stop-color="#0d0705"/></radialGradient>
+        <linearGradient id="cgHcGoldFlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fef9c3"/><stop offset="48%" stop-color="#facc15"/><stop offset="100%" stop-color="#ea580c"/></linearGradient>
+      </defs>
+      <rect width="340" height="270" fill="#120806"/><rect width="340" height="270" fill="url(#cgHcFndBg)"/>
+      <!-- 巨大傾倒熔融黃金的鍛鐵坩堝 -->
+      <g transform="translate(106,68) rotate(24)">
+        <path d="M-38 -24 H38 L28 34 H-28 Z" fill="#292524" stroke="#78716c" stroke-width="3.2"/>
+        <ellipse cx="0" cy="-24" rx="38" ry="9" fill="#f97316" stroke="#fde047" stroke-width="2"/>
+      </g>
+      <line x1="88" y1="0" x2="88" y2="48" stroke="#64748b" stroke-width="4"/>
+      <!-- 炙熱流動的金水柱 -->
+      <path d="M138 78 Q152 126 146 184 H162 Q166 126 150 78 Z" fill="url(#cgHcGoldFlow)"/>
+      <circle cx="154" cy="184" r="24" fill="#fde047" opacity="0.34"/>
+      <!-- 排列整齊的青銅鑄模溝槽 -->
+      <polygon points="18,186 254,186 278,256 6,256" fill="#27211d" stroke="#785a46" stroke-width="2.8"/>
+      <!-- 發光鑄幣／金錠凹槽 -->
+      <g fill="url(#cgHcGoldFlow)" stroke="#92400e" stroke-width="1.5">
+        <polygon points="40,198 86,198 80,216 34,216"/>
+        <polygon points="104,198 158,198 154,216 100,216"/>
+        <polygon points="174,198 228,198 232,216 178,216"/>
+        <polygon points="32,226 88,226 82,246 24,246"/>
+        <polygon points="102,226 162,226 160,246 98,246"/>
+        <polygon points="178,226 240,226 248,246 182,246"/>
+      </g>
+      <!-- 導流溝槽金光連線 -->
+      <line x1="84" y1="208" x2="104" y2="208" stroke="#fde047" stroke-width="4"/>
+      <line x1="156" y1="208" x2="176" y2="208" stroke="#fde047" stroke-width="4"/>
+      <!-- 右側值夜工匠剪影與成堆金錠 -->
+      <path d="M254 186 C258 134 274 106 296 104 C318 106 332 134 336 186 Z" fill="#181210" stroke="#785a46" stroke-width="2"/>
+      <circle cx="294" cy="86" r="17" fill="#181210" stroke="#785a46" stroke-width="1.8"/>
+      <!-- 食指比出保密手勢 -->
+      <rect x="284" y="88" width="5" height="18" rx="2.5" fill="#d6b496" stroke="#78350f" stroke-width="1"/>
+      <!-- 四濺火星 -->
+      <g fill="#fef08a">
+        <circle cx="122" cy="148" r="2.2"/><circle cx="182" cy="136" r="2.5"/><circle cx="174" cy="166" r="2"/><circle cx="136" cy="122" r="1.8"/><circle cx="212" cy="158" r="2"/>
+      </g>
+    </svg>`;
+  }
+  if (evId === 'ev_hc_alley_duel') {
+    return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="暗巷劍客：雨後月光石巷中倚牆擦拭重劍的斗篷劍客">
+      <defs>
+        <linearGradient id="cgHcAlySky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e293b"/><stop offset="56%" stop-color="#0f172a"/><stop offset="100%" stop-color="#070a12"/></linearGradient>
+        <linearGradient id="cgHcAlyBlade" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#94a3b8"/><stop offset="48%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#64748b"/></linearGradient>
+      </defs>
+      <rect width="340" height="270" fill="url(#cgHcAlySky)"/>
+      <!-- 遠景月光與巷口街燈 -->
+      <circle cx="96" cy="48" r="22" fill="#e2e8f0" opacity="0.24"/>
+      <circle cx="96" cy="48" r="13" fill="#f8fafc" opacity="0.82"/>
+      <!-- 兩側潮濕石磚巷牆 -->
+      <polygon points="0,0 74,26 74,212 0,256" fill="#1e2534" stroke="#475569" stroke-width="2"/>
+      <polygon points="340,0 248,22 248,214 340,256" fill="#1a202e" stroke="#475569" stroke-width="2"/>
+      <!-- 濕潤反光石板地面與積水 -->
+      <polygon points="0,256 74,212 248,214 340,256 340,270 0,270" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+      <ellipse cx="122" cy="242" rx="54" ry="8" fill="#38bdf8" opacity="0.18"/>
+      <ellipse cx="222" cy="248" rx="44" ry="6.5" fill="#94a3b8" opacity="0.16"/>
+      <!-- 遠處微黃壁燈 -->
+      <circle cx="64" cy="108" r="18" fill="#fbbf24" opacity="0.22"/>
+      <rect x="60" y="102" width="8" height="12" rx="2" fill="#fef08a"/>
+      <!-- 倚靠石牆的斗篷暗巷劍客 -->
+      <g>
+        <path d="M132 238 L152 114 Q190 96 226 114 L244 238 Z" fill="#161d2b" stroke="#64748b" stroke-width="2.5"/>
+        <path d="M162 114 C166 70 214 70 218 114 Q190 128 162 114 Z" fill="#0b101a" stroke="#94a3b8" stroke-width="2.2"/>
+        <!-- 凌厲的雙眼 -->
+        <path d="M174 96 L186 99 L175 101 Z" fill="#38bdf8"/>
+        <path d="M206 96 L194 99 L205 101 Z" fill="#38bdf8"/>
+        <!-- 斜抱於胸前的寬刃重劍 -->
+        <g transform="translate(178,154) rotate(-32)">
+          <path d="M-86 -8 L68 -10 L96 0 L68 10 L-86 8 Z" fill="url(#cgHcAlyBlade)" stroke="#1e293b" stroke-width="2"/>
+          <line x1="-76" y1="0" x2="82" y2="0" stroke="#ffffff" stroke-width="2" opacity="0.82"/>
+          <rect x="-94" y="-22" width="10" height="44" rx="3" fill="#ca8a04" stroke="#422006" stroke-width="1.8"/>
+          <rect x="-118" y="-5" width="24" height="10" rx="2" fill="#451a03" stroke="#d97706" stroke-width="1.4"/>
+        </g>
+        <!-- 劍刃寒光星芒 -->
+        <g stroke="#e0f2fe" stroke-width="2" stroke-linecap="round">
+          <line x1="214" y1="132" x2="214" y2="148"/><line x1="206" y1="140" x2="222" y2="140"/>
+        </g>
+      </g>
+      <!-- 細雨斜線 -->
+      <g stroke="#94a3b8" stroke-opacity="0.24" stroke-width="1.2">
+        <line x1="34" y1="22" x2="22" y2="62"/><line x1="128" y1="18" x2="116" y2="58"/>
+        <line x1="268" y1="30" x2="256" y2="70"/><line x1="306" y1="88" x2="294" y2="128"/>
+      </g>
+    </svg>`;
+  }
+  if (evId === 'ev_hc_apothecary') {
+    return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="都城藥劑工坊：冒泡的翡翠與湛藍蒸餾瓶與兩管發光試劑">
+      <defs>
+        <radialGradient id="cgHcApoBg" cx="50%" cy="50%" r="64%"><stop offset="0%" stop-color="#0d9488" stop-opacity="0.52"/><stop offset="56%" stop-color="#0f2928"/><stop offset="100%" stop-color="#070e10"/></radialGradient>
+      </defs>
+      <rect width="340" height="270" fill="#081212"/><rect width="340" height="270" fill="url(#cgHcApoBg)"/>
+      <!-- 背景滿載藥瓶的木架 -->
+      <rect x="18" y="28" width="304" height="8" rx="2" fill="#4a3424"/>
+      <rect x="18" y="80" width="304" height="8" rx="2" fill="#4a3424"/>
+      <g opacity="0.78">
+        <rect x="34" y="48" width="14" height="32" rx="4" fill="#ef4444" stroke="#fca5a5" stroke-width="1.2"/>
+        <rect x="56" y="54" width="12" height="26" rx="4" fill="#eab308" stroke="#fef08a" stroke-width="1.2"/>
+        <rect x="78" y="46" width="16" height="34" rx="5" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.2"/>
+        <rect x="248" y="50" width="14" height="30" rx="4" fill="#38bdf8" stroke="#bae6fd" stroke-width="1.2"/>
+        <rect x="270" y="44" width="16" height="36" rx="5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.2"/>
+        <rect x="294" y="54" width="12" height="26" rx="4" fill="#f97316" stroke="#fed7aa" stroke-width="1.2"/>
+      </g>
+      <!-- 工坊木桌 -->
+      <rect x="0" y="198" width="340" height="72" fill="#2d1f17" stroke="#6b4c37" stroke-width="2.5"/>
+      <!-- 玻璃螺旋蒸餾管連接翡翠燒瓶與湛藍圓底瓶 -->
+      <path d="M98 118 C98 84 150 84 150 112 C150 132 192 132 192 106 C192 84 236 84 236 122" fill="none" stroke="#bae6fd" stroke-opacity="0.72" stroke-width="4.5"/>
+      <!-- 左側翡翠蒸餾圓底瓶 + 酒精燈火焰 -->
+      <g transform="translate(96,158)">
+        <rect x="-10" y="-44" width="20" height="24" rx="3" fill="rgba(224,242,254,0.22)" stroke="#a7f3d0" stroke-width="2.2"/>
+        <circle cx="0" cy="8" r="32" fill="rgba(16,185,129,0.24)" stroke="#6ee7b7" stroke-width="2.8"/>
+        <path d="M-29 14 A30 30 0 0 0 29 14 Q0 6 -29 14 Z" fill="#10b981"/>
+        <circle cx="-8" cy="14" r="3.5" fill="#a7f3d0"/><circle cx="10" cy="20" r="2.8" fill="#ecfdf5"/><circle cx="2" cy="-2" r="2.5" fill="#6ee7b7"/>
+        <path d="M-6 48 C-8 38 0 34 0 30 C0 34 8 38 6 48 Z" fill="#fbbf24"/>
+      </g>
+      <!-- 右側湛藍藥液三角燒瓶 -->
+      <g transform="translate(236,158)">
+        <rect x="-9" y="-40" width="18" height="22" rx="3" fill="rgba(224,242,254,0.22)" stroke="#7dd3fc" stroke-width="2.2"/>
+        <polygon points="-10,-18 10,-18 36,38 -36,38" fill="rgba(14,165,233,0.24)" stroke="#7dd3fc" stroke-width="2.8" stroke-linejoin="round"/>
+        <polygon points="-22,12 22,12 32,35 -32,35" fill="#0284c7"/>
+        <circle cx="-6" cy="24" r="3" fill="#bae6fd"/><circle cx="10" cy="18" r="2.6" fill="#e0f2fe"/>
+      </g>
+      <!-- 前景木架上推來的兩管發光實驗試劑 -->
+      <g transform="translate(152,188)">
+        <rect x="0" y="0" width="14" height="54" rx="7" fill="rgba(255,255,255,0.18)" stroke="#a7f3d0" stroke-width="2"/>
+        <rect x="2.5" y="18" width="9" height="33" rx="4.5" fill="#34d399"/>
+        <rect x="-1" y="-4" width="16" height="6" rx="2" fill="#92400e"/>
+      </g>
+      <g transform="translate(178,188)">
+        <rect x="0" y="0" width="14" height="54" rx="7" fill="rgba(255,255,255,0.18)" stroke="#7dd3fc" stroke-width="2"/>
+        <rect x="2.5" y="14" width="9" height="37" rx="4.5" fill="#38bdf8"/>
+        <rect x="-1" y="-4" width="16" height="6" rx="2" fill="#92400e"/>
+      </g>
+    </svg>`;
+  }
+  if (evId === 'ev_hc_bazaar_mirror') {
+    return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="占卜師的水晶帳棚：紫金布簾、銀鏡映出底牌與發光水晶球">
+      <defs>
+        <radialGradient id="cgHcBazBg" cx="50%" cy="46%" r="64%"><stop offset="0%" stop-color="#9333ea" stop-opacity="0.62"/><stop offset="56%" stop-color="#2e1065"/><stop offset="100%" stop-color="#0b0616"/></radialGradient>
+        <radialGradient id="cgHcBazMir" cx="50%" cy="46%" r="54%"><stop offset="0%" stop-color="#e9d5ff" stop-opacity="0.55"/><stop offset="55%" stop-color="#581c87"/><stop offset="100%" stop-color="#0f172a"/></radialGradient>
+      </defs>
+      <rect width="340" height="270" fill="#0d0718"/><rect width="340" height="270" fill="url(#cgHcBazBg)"/>
+      <!-- 紫金占卜帳棚頂幕與垂掛布簾 -->
+      <path d="M0 0 H122 Q86 98 62 214 H0 Z" fill="#4c1d95" stroke="#eab308" stroke-width="2.4"/>
+      <path d="M340 0 H218 Q254 98 278 214 H340 Z" fill="#4c1d95" stroke="#eab308" stroke-width="2.4"/>
+      <path d="M0 0 Q170 46 340 0" fill="none" stroke="#fde047" stroke-width="3"/>
+      <!-- 垂吊星月金飾 -->
+      <g fill="#fde047" stroke="#eab308" stroke-width="1">
+        <line x1="78" y1="24" x2="78" y2="62"/><polygon points="78,62 82,70 90,71 84,77 86,85 78,80 70,85 72,77 66,71 74,70"/>
+        <line x1="262" y1="24" x2="262" y2="58"/><path d="M262 60 A10 10 0 1 0 262 80 A7 7 0 1 1 262 60 Z"/>
+      </g>
+      <!-- 占卜師絲絨圓桌 -->
+      <ellipse cx="170" cy="236" rx="136" ry="38" fill="#3b0764" stroke="#facc15" stroke-width="2.6"/>
+      <!-- 中央精雕銀鏡與鏡中浮現的發光底牌 -->
+      <ellipse cx="170" cy="128" rx="64" ry="80" fill="#cbd5e1" stroke="#f8fafc" stroke-width="4"/>
+      <ellipse cx="170" cy="128" rx="54" ry="70" fill="url(#cgHcBazMir)" stroke="#a855f7" stroke-width="2"/>
+      <!-- 鏡中映出的鋒利金色底牌 -->
+      <g transform="translate(170,126) rotate(-6)">
+        <rect x="-24" y="-36" width="48" height="72" rx="6" fill="#1e1b4b" stroke="#fde047" stroke-width="2.6"/>
+        <polygon points="0,-22 14,0 0,22 -14,0" fill="#f0abfc" stroke="#fef08a" stroke-width="1.6"/>
+        <circle cx="0" cy="0" r="5" fill="#ffffff"/>
+      </g>
+      <!-- 桌前發光水晶球與銅座 -->
+      <g transform="translate(234,210)">
+        <circle cx="0" cy="-8" r="24" fill="#c084fc" opacity="0.28"/>
+        <circle cx="0" cy="-8" r="18" fill="#7e22ce" stroke="#e9d5ff" stroke-width="2.2"/>
+        <ellipse cx="-6" cy="-14" rx="5" ry="3" fill="#ffffff" opacity="0.65" transform="rotate(-24 -6 -14)"/>
+        <path d="M-16 10 H16 L20 20 H-20 Z" fill="#ca8a04" stroke="#fef08a" stroke-width="1.5"/>
+      </g>
+      <!-- 漂浮星塵 -->
+      <g fill="#f0abfc" opacity="0.85"><circle cx="112" cy="84" r="2"/><circle cx="230" cy="96" r="2.2"/><circle cx="102" cy="176" r="1.8"/></g>
+    </svg>`;
+  }
+  if (evId === 'ev_hc_beggar') {
+    return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="城門口的盲眼詩人：石拱門下蒙眼抱魯特琴的老詩人與磨損銅碗">
+      <defs>
+        <radialGradient id="cgHcBegBg" cx="50%" cy="40%" r="68%"><stop offset="0%" stop-color="#473854"/><stop offset="56%" stop-color="#1e1c2b"/><stop offset="100%" stop-color="#0a0b12"/></radialGradient>
+      </defs>
+      <rect width="340" height="270" fill="url(#cgHcBegBg)"/>
+      <!-- 暮色城邦石拱門與城牆 -->
+      <path d="M0 0 H340 V218 H266 V106 Q170 28 74 106 V218 H0 Z" fill="#232533" stroke="#525a70" stroke-width="2.5"/>
+      <path d="M74 218 V106 Q170 28 266 106 V218" fill="none" stroke="#94a3b8" stroke-opacity="0.45" stroke-width="5"/>
+      <!-- 拱門內暮色星空與微光壁燈 -->
+      <g fill="#fef9c3" opacity="0.72"><circle cx="132" cy="78" r="1.6"/><circle cx="186" cy="64" r="2"/><circle cx="218" cy="88" r="1.4"/></g>
+      <circle cx="52" cy="118" r="20" fill="#fbbf24" opacity="0.22"/><rect x="46" y="110" width="12" height="16" rx="3" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/>
+      <!-- 城門石板路 -->
+      <rect x="0" y="216" width="340" height="54" fill="#171923" stroke="#3f4559" stroke-width="2"/>
+      <!-- 席地而坐的盲眼老詩人 -->
+      <g>
+        <path d="M98 228 C102 168 122 136 150 132 C178 136 198 168 202 228 Z" fill="#2e2738" stroke="#7c728c" stroke-width="2.4"/>
+        <circle cx="150" cy="112" r="20" fill="#d6b496" stroke="#57473c" stroke-width="1.8"/>
+        <!-- 白髮長鬚與布條眼罩 -->
+        <path d="M132 104 Q150 88 168 104" fill="#e2e8f0"/>
+        <path d="M136 122 Q150 144 164 122 Z" fill="#e2e8f0" opacity="0.88"/>
+        <rect x="130" y="106" width="40" height="9" rx="3" fill="#cbd5e1" stroke="#64748b" stroke-width="1.4"/>
+        <!-- 懷中溫暖木色魯特琴 -->
+        <g transform="translate(154,174) rotate(-22)">
+          <ellipse cx="0" cy="8" rx="22" ry="28" fill="#b45309" stroke="#f59e0b" stroke-width="2.4"/>
+          <circle cx="0" cy="6" r="7" fill="#3b1d0a" stroke="#fde68a" stroke-width="1.4"/>
+          <rect x="-4" y="-50" width="8" height="36" fill="#78350f" stroke="#d97706" stroke-width="1.4"/>
+          <line x1="-1.5" y1="-48" x2="-1.5" y2="26" stroke="#fef3c7" stroke-width="0.9"/>
+          <line x1="1.5" y1="-48" x2="1.5" y2="26" stroke="#fef3c7" stroke-width="0.9"/>
+        </g>
+      </g>
+      <!-- 漂浮的金色歌謠音符 -->
+      <g fill="#fde047" stroke="#fde047" stroke-width="2" opacity="0.86">
+        <circle cx="204" cy="126" r="4"/><line x1="208" y1="126" x2="208" y2="106"/><line x1="208" y1="106" x2="218" y2="109"/>
+        <circle cx="226" cy="100" r="3.5"/><line x1="229.5" y1="100" x2="229.5" y2="82"/><line x1="229.5" y1="82" x2="238" y2="85"/>
+      </g>
+      <!-- 腳邊磨損的銅碗與幾枚銅幣 -->
+      <g transform="translate(238,224)">
+        <path d="M-24 0 H24 L18 16 Q0 22 -18 16 Z" fill="#9a5b2c" stroke="#d4955c" stroke-width="2.2"/>
+        <ellipse cx="0" cy="0" rx="24" ry="6" fill="#5c3416" stroke="#d4955c" stroke-width="1.8"/>
+        <ellipse cx="-6" cy="0" rx="6" ry="2.2" fill="#facc15"/><ellipse cx="7" cy="1" rx="5.5" ry="2" fill="#fbbf24"/>
+      </g>
+    </svg>`;
+  }
+  if (evId === 'ev_hc_archives') {
+    return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="城邦戶籍檔案室：滿牆泛黃捲軸與公文匣、書桌上溫熱的王室密印">
+      <defs>
+        <radialGradient id="cgHcArcBg" cx="50%" cy="56%" r="64%"><stop offset="0%" stop-color="#92400e" stop-opacity="0.58"/><stop offset="56%" stop-color="#291a10"/><stop offset="100%" stop-color="#0d0907"/></radialGradient>
+      </defs>
+      <rect width="340" height="270" fill="#120c08"/><rect width="340" height="270" fill="url(#cgHcArcBg)"/>
+      <!-- 滿牆檔案櫃與泛黃捲軸、公文匣 -->
+      <rect x="12" y="14" width="316" height="164" fill="#1f150f" stroke="#5c3e28" stroke-width="3"/>
+      <g stroke="#4a311f" stroke-width="2.5">
+        <line x1="12" y1="68" x2="328" y2="68"/><line x1="12" y1="124" x2="328" y2="124"/>
+        <line x1="116" y1="14" x2="116" y2="178"/><line x1="224" y1="14" x2="224" y2="178"/>
+      </g>
+      <!-- 捲軸束與標籤檔案匣 -->
+      <g fill="#e6cfa8" stroke="#92623a" stroke-width="1.3">
+        <circle cx="36" cy="48" r="8"/><circle cx="56" cy="48" r="8"/><circle cx="76" cy="48" r="8"/><circle cx="46" cy="34" r="8"/><circle cx="66" cy="34" r="8"/>
+        <circle cx="250" cy="106" r="8"/><circle cx="270" cy="106" r="8"/><circle cx="290" cy="106" r="8"/><circle cx="260" cy="92" r="8"/>
+      </g>
+      <g fill="#5c361d" stroke="#a67c52" stroke-width="1.4">
+        <rect x="128" y="24" width="84" height="36" rx="2"/><rect x="236" y="24" width="78" height="36" rx="2"/>
+        <rect x="24" y="80" width="80" height="36" rx="2"/><rect x="128" y="80" width="84" height="36" rx="2"/>
+      </g>
+      <g fill="#fde68a" opacity="0.72">
+        <rect x="156" y="38" width="28" height="8" rx="1.5"/><rect x="262" y="38" width="26" height="8" rx="1.5"/>
+        <rect x="52" y="94" width="24" height="8" rx="1.5"/><rect x="156" y="94" width="28" height="8" rx="1.5"/>
+      </g>
+      <!-- 前景紅木書桌與微光綠罩檯燈 -->
+      <polygon points="0,178 340,178 340,270 0,270" fill="#2c1910" stroke="#784a2a" stroke-width="2.5"/>
+      <g transform="translate(278,136)">
+        <line x1="0" y1="16" x2="0" y2="54" stroke="#d97706" stroke-width="4"/>
+        <ellipse cx="0" cy="54" rx="16" ry="5" fill="#b45309" stroke="#fde68a" stroke-width="1.3"/>
+        <path d="M-24 18 Q0 -6 24 18 Z" fill="#047857" stroke="#6ee7b7" stroke-width="1.8"/>
+        <polygon points="-20,18 20,18 36,68 -44,68" fill="#fef08a" opacity="0.18"/>
+      </g>
+      <!-- 攤開的城邦戶籍名冊與尚溫熱的赤紅王室密印 -->
+      <polygon points="48,194 218,192 232,256 38,258" fill="#fef3c7" stroke="#a16207" stroke-width="2.4"/>
+      <line x1="134" y1="193" x2="136" y2="257" stroke="#b45309" stroke-width="2"/>
+      <g stroke="#78350f" stroke-width="1.6" opacity="0.65">
+        <line x1="58" y1="210" x2="122" y2="210"/><line x1="56" y1="222" x2="118" y2="222"/><line x1="54" y1="234" x2="110" y2="234"/>
+        <line x1="146" y1="208" x2="206" y2="208"/><line x1="148" y1="220" x2="198" y2="220"/>
+      </g>
+      <!-- 尚溫熱發光的王室蠟印與黃金印章 -->
+      <circle cx="178" cy="238" r="18" fill="#ef4444" opacity="0.28"/>
+      <circle cx="178" cy="238" r="12" fill="#dc2626" stroke="#fca5a5" stroke-width="1.8"/>
+      <path d="M172 241 L175 233 L178 237 L181 233 L184 241 Z" fill="#fef08a"/>
+      <g transform="translate(232,216) rotate(12)">
+        <rect x="-10" y="6" width="20" height="10" rx="2" fill="#eab308" stroke="#78350f" stroke-width="1.6"/>
+        <path d="M-6 6 C-8 -10 8 -10 6 6 Z" fill="#7c2d12" stroke="#f59e0b" stroke-width="1.6"/>
+      </g>
+    </svg>`;
+  }
+  if (evId === 'ev_hc_sewer_gate') {
+    return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="通往深淵的密道：撬開的地下鐵柵、湧出終焉寒霧、勇者短劍與沉重錢袋">
+      <defs>
+        <radialGradient id="cgHcSewBg" cx="50%" cy="54%" r="62%"><stop offset="0%" stop-color="#be123c" stop-opacity="0.62"/><stop offset="48%" stop-color="#3b0764" stop-opacity="0.5"/><stop offset="100%" stop-color="#07050c"/></radialGradient>
+        <linearGradient id="cgHcSewMist" x1="0.5" y1="1" x2="0.5" y2="0"><stop offset="0%" stop-color="#fb7185" stop-opacity="0.45"/><stop offset="55%" stop-color="#a855f7" stop-opacity="0.22"/><stop offset="100%" stop-color="#a855f7" stop-opacity="0"/></linearGradient>
+      </defs>
+      <rect width="340" height="270" fill="#09060e"/><rect width="340" height="270" fill="url(#cgHcSewBg)"/>
+      <!-- 石板廣場地下拱洞磚框 -->
+      <path d="M0 0 H340 V230 H266 V108 Q170 28 74 108 V230 H0 Z" fill="#1d1a26" stroke="#475569" stroke-width="2.5"/>
+      <path d="M74 230 V108 Q170 28 266 108 V230" fill="none" stroke="#64748b" stroke-width="7"/>
+      <!-- 洞內通往終焉的幽深石階 -->
+      <g fill="#140c1f" stroke="#7e22ce" stroke-opacity="0.55" stroke-width="1.3">
+        <polygon points="124,148 216,148 226,166 114,166"/>
+        <polygon points="110,170 230,170 242,192 98,192"/>
+        <polygon points="94,196 246,196 262,226 78,226"/>
+      </g>
+      <!-- 湧出的終焉冷霧與漩渦 -->
+      <path d="M98 228 C88 166 138 142 152 94 C166 144 218 156 236 228 Z" fill="url(#cgHcSewMist)"/>
+      <circle cx="170" cy="116" r="18" fill="#f43f5e" opacity="0.22"/>
+      <!-- 被撬彎敞開的厚重鍛鐵柵欄門 -->
+      <g stroke="#94a3b8" stroke-width="4" stroke-linecap="round">
+        <line x1="92" y1="88" x2="92" y2="226"/><line x1="112" y1="74" x2="112" y2="224"/>
+        <line x1="132" y1="64" x2="122" y2="148"/><line x1="122" y1="148" x2="108" y2="222"/>
+        <line x1="248" y1="88" x2="248" y2="226"/><line x1="228" y1="74" x2="228" y2="224"/>
+        <line x1="208" y1="64" x2="218" y2="144"/><line x1="218" y1="144" x2="232" y2="222"/>
+      </g>
+      <line x1="78" y1="132" x2="132" y2="132" stroke="#64748b" stroke-width="4"/>
+      <line x1="208" y1="132" x2="262" y2="132" stroke="#64748b" stroke-width="4"/>
+      <!-- 前景石階台 -->
+      <rect x="0" y="226" width="340" height="44" fill="#15121d" stroke="#475569" stroke-width="2"/>
+      <!-- 門栓旁插著的勇者短劍 -->
+      <g transform="translate(60,174) rotate(-14)">
+        <polygon points="0,0 7,52 0,68 -7,52" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>
+        <line x1="0" y1="4" x2="0" y2="60" stroke="#ffffff" stroke-width="1.4"/>
+        <rect x="-14" y="-4" width="28" height="6" rx="2" fill="#eab308" stroke="#78350f" stroke-width="1.4"/>
+        <rect x="-4" y="-22" width="8" height="18" rx="2" fill="#991b1b" stroke="#f59e0b" stroke-width="1.2"/>
+        <circle cx="0" cy="-25" r="4.5" fill="#fde047"/>
+      </g>
+      <!-- 右側沉重的皮革錢袋與溢出金幣 -->
+      <g transform="translate(274,218)">
+        <path d="M-20 18 C-26 2 -18 -14 -8 -18 L-12 -26 H12 L8 -18 C18 -14 26 2 20 18 Q0 26 -20 18 Z" fill="#7c4a26" stroke="#d97706" stroke-width="2.2"/>
+        <line x1="-10" y1="-16" x2="10" y2="-16" stroke="#fde047" stroke-width="2.5"/>
+        <ellipse cx="-26" cy="22" rx="7" ry="3" fill="#facc15" stroke="#92400e" stroke-width="1"/>
+        <ellipse cx="-14" cy="26" rx="7.5" ry="3.2" fill="#fde047" stroke="#92400e" stroke-width="1"/>
+      </g>
+    </svg>`;
+  }
+  if (evId === 'ev_hc_guild_trial') {
+    return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="傭兵公會懸賞欄：釘滿蠟封懸賞令與血印契約的厚重木板">
+      <defs>
+        <radialGradient id="cgHcGldBg" cx="50%" cy="46%" r="68%"><stop offset="0%" stop-color="#7f1d1d" stop-opacity="0.52"/><stop offset="58%" stop-color="#2c1a12"/><stop offset="100%" stop-color="#110907"/></radialGradient>
+      </defs>
+      <rect width="340" height="270" fill="#170d09"/><rect width="340" height="270" fill="url(#cgHcGldBg)"/>
+      <!-- 鐵框厚重橡木懸賞欄 -->
+      <rect x="20" y="18" width="300" height="234" rx="8" fill="#4a2c18" stroke="#78716c" stroke-width="6"/>
+      <rect x="30" y="28" width="280" height="214" rx="4" fill="#3a2112" stroke="#6b4428" stroke-width="2"/>
+      <!-- 木紋線條與四角鐵鉚釘 -->
+      <g stroke="#29160c" stroke-width="1.6" opacity="0.6">
+        <line x1="30" y1="82" x2="310" y2="82"/><line x1="30" y1="136" x2="310" y2="136"/><line x1="30" y1="190" x2="310" y2="190"/>
+      </g>
+      <g fill="#94a3b8"><circle cx="34" cy="32" r="4"/><circle cx="306" cy="32" r="4"/><circle cx="34" cy="238" r="4"/><circle cx="306" cy="238" r="4"/></g>
+      <!-- 周圍釘滿的普通懸賞令 -->
+      <g transform="translate(46,48) rotate(-5)">
+        <rect width="68" height="86" rx="2" fill="#e6cfa8" stroke="#92623a" stroke-width="1.6"/>
+        <rect x="14" y="16" width="40" height="34" fill="#c4a678"/>
+        <line x1="12" y1="62" x2="56" y2="62" stroke="#78350f" stroke-width="2"/><line x1="12" y1="72" x2="46" y2="72" stroke="#78350f" stroke-width="2"/>
+        <circle cx="34" cy="6" r="4" fill="#dc2626"/>
+      </g>
+      <g transform="translate(226,54) rotate(6)">
+        <rect width="68" height="84" rx="2" fill="#e6cfa8" stroke="#92623a" stroke-width="1.6"/>
+        <circle cx="34" cy="34" r="14" fill="none" stroke="#78350f" stroke-width="2"/>
+        <line x1="14" y1="60" x2="54" y2="60" stroke="#78350f" stroke-width="2"/><line x1="14" y1="70" x2="44" y2="70" stroke="#78350f" stroke-width="2"/>
+        <circle cx="34" cy="6" r="4" fill="#b45309"/>
+      </g>
+      <g transform="translate(58,154) rotate(4)">
+        <rect width="74" height="72" rx="2" fill="#dfd0b2" stroke="#855b37" stroke-width="1.5"/>
+        <line x1="12" y1="22" x2="62" y2="22" stroke="#78350f" stroke-width="2"/><line x1="12" y1="36" x2="54" y2="36" stroke="#78350f" stroke-width="2"/>
+        <circle cx="37" cy="6" r="3.5" fill="#94a3b8"/>
+      </g>
+      <g transform="translate(216,158) rotate(-4)">
+        <rect width="72" height="70" rx="2" fill="#dfd0b2" stroke="#855b37" stroke-width="1.5"/>
+        <line x1="12" y1="24" x2="60" y2="24" stroke="#78350f" stroke-width="2"/><line x1="12" y1="38" x2="52" y2="38" stroke="#78350f" stroke-width="2"/>
+        <circle cx="36" cy="6" r="3.5" fill="#dc2626"/>
+      </g>
+      <!-- 最上方最醒目的血契懸賞委託（插著短匕首＋乾涸血印密鑰） -->
+      <g transform="translate(114,44)">
+        <rect x="-4" y="-4" width="120" height="156" rx="4" fill="#ef4444" opacity="0.16"/>
+        <polygon points="0,0 112,0 112,148 94,142 74,150 54,141 32,149 0,144" fill="#fef3c7" stroke="#991b1b" stroke-width="2.4"/>
+        <!-- 血印密鑰紋章 -->
+        <circle cx="56" cy="58" r="24" fill="#dc2626" opacity="0.22"/>
+        <circle cx="56" cy="48" r="13" fill="none" stroke="#b91c1c" stroke-width="4"/>
+        <path d="M56 61 V90 M56 75 H67 M56 84 H64" stroke="#b91c1c" stroke-width="4" stroke-linecap="round"/>
+        <line x1="18" y1="106" x2="94" y2="106" stroke="#7f1d1d" stroke-width="2.2"/>
+        <line x1="24" y1="118" x2="88" y2="118" stroke="#7f1d1d" stroke-width="1.8"/>
+        <!-- 赤紅血蠟封與釘住契約的短匕首 -->
+        <circle cx="88" cy="128" r="10" fill="#dc2626" stroke="#fca5a5" stroke-width="1.6"/>
+        <polygon points="56,-14 62,12 56,22 50,12" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+        <rect x="44" y="-14" width="24" height="5" rx="2" fill="#ca8a04"/>
+        <rect x="53" y="-26" width="6" height="12" rx="1.5" fill="#7f1d1d"/>
+      </g>
+    </svg>`;
+  }
+  if (evId === 'ev_hc_noble_banquet') {
+    return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="貴族假面晚宴：水晶吊燈、紅酒高腳杯、金色舞會面具與黃金密鑰神像">
+      <defs>
+        <radialGradient id="cgHcBanBg" cx="50%" cy="32%" r="68%"><stop offset="0%" stop-color="#ca8a04" stop-opacity="0.52"/><stop offset="52%" stop-color="#4c1d3d"/><stop offset="100%" stop-color="#110710"/></radialGradient>
+        <linearGradient id="cgHcBanGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef9c3"/><stop offset="48%" stop-color="#eab308"/><stop offset="100%" stop-color="#92400e"/></linearGradient>
+      </defs>
+      <rect width="340" height="270" fill="#140812"/><rect width="340" height="270" fill="url(#cgHcBanBg)"/>
+      <!-- 華麗大理石拱柱與酒紅絲絨簾幕 -->
+      <path d="M0 0 H64 Q44 102 60 198 H0 Z" fill="#6b102c" stroke="#eab308" stroke-width="2"/>
+      <path d="M340 0 H276 Q296 102 280 198 H340 Z" fill="#6b102c" stroke="#eab308" stroke-width="2"/>
+      <!-- 璀璨多層水晶吊燈 -->
+      <line x1="170" y1="0" x2="170" y2="28" stroke="#facc15" stroke-width="3"/>
+      <path d="M108 58 Q170 78 232 58 M124 40 Q170 56 216 40" fill="none" stroke="#fde047" stroke-width="2.2"/>
+      <g fill="#fef9c3">
+        <circle cx="114" cy="52" r="4"/><circle cx="142" cy="60" r="4.5"/><circle cx="170" cy="64" r="5"/><circle cx="198" cy="60" r="4.5"/><circle cx="226" cy="52" r="4"/>
+      </g>
+      <g fill="#bae6fd" opacity="0.72">
+        <polygon points="128,68 132,78 124,78"/><polygon points="170,74 174,86 166,86"/><polygon points="212,68 216,78 208,78"/>
+      </g>
+      <!-- 晚宴紅絲絨長桌 -->
+      <rect x="0" y="190" width="340" height="80" fill="#4c0519" stroke="#facc15" stroke-width="2.8"/>
+      <!-- 左側華麗黃金假面舞會面具 -->
+      <g transform="translate(96,174) rotate(-8)">
+        <path d="M-42 -8 C-34 -24 -10 -22 0 -10 C10 -22 34 -24 42 -8 C40 12 22 22 0 14 C-22 22 -40 12 -42 -8 Z" fill="url(#cgHcBanGold)" stroke="#fef08a" stroke-width="2"/>
+        <ellipse cx="-18" cy="-4" rx="10" ry="5.5" fill="#180814"/>
+        <ellipse cx="18" cy="-4" rx="10" ry="5.5" fill="#180814"/>
+        <path d="M-38 -16 Q-50 -36 -28 -28" fill="none" stroke="#f43f5e" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <!-- 中央紅酒水晶高腳杯 -->
+      <g transform="translate(172,158)">
+        <path d="M-16 -22 H16 C18 8 10 20 0 22 C-10 20 -18 8 -16 -22 Z" fill="rgba(255,255,255,0.16)" stroke="#e2e8f0" stroke-width="2"/>
+        <path d="M-14 -4 H14 C14 10 8 18 0 20 C-8 18 -14 10 -14 -4 Z" fill="#be123c"/>
+        <line x1="0" y1="22" x2="0" y2="56" stroke="#e2e8f0" stroke-width="2.5"/>
+        <ellipse cx="0" cy="56" rx="16" ry="4.5" fill="#cbd5e1"/>
+      </g>
+      <!-- 右側絲絨坐墊上的純金密鑰神像 -->
+      <g transform="translate(248,176)">
+        <ellipse cx="0" cy="34" rx="34" ry="11" fill="#7f1d1d" stroke="#fde047" stroke-width="2"/>
+        <circle cx="0" cy="-2" r="24" fill="url(#cgHcBanGold)" stroke="#fef9c3" stroke-width="2.6"/>
+        <circle cx="0" cy="-2" r="12" fill="#92400e" stroke="#fde047" stroke-width="1.8"/>
+        <circle cx="-6" cy="-4" r="2.5" fill="#ef4444"/><circle cx="6" cy="-4" r="2.5" fill="#ef4444"/>
+        <rect x="-12" y="20" width="24" height="10" rx="2" fill="#ca8a04" stroke="#fef08a" stroke-width="1.5"/>
+      </g>
+    </svg>`;
+  }
+  if (evId === 'ev_hc_street_chemist') {
+    return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="地下街調藥狂人：搖曳油燈下的防毒面具工匠與橘色霓虹針筒">
+      <defs>
+        <radialGradient id="cgHcChmBg" cx="54%" cy="46%" r="64%"><stop offset="0%" stop-color="#ea580c" stop-opacity="0.58"/><stop offset="54%" stop-color="#33180c"/><stop offset="100%" stop-color="#0a0706"/></radialGradient>
+      </defs>
+      <rect width="340" height="270" fill="#0d0806"/><rect width="340" height="270" fill="url(#cgHcChmBg)"/>
+      <!-- 狹窄地下石梯與潮濕石壁 -->
+      <path d="M0 0 H110 L74 270 H0 Z" fill="#1c1817" stroke="#44403c" stroke-width="2"/>
+      <g fill="#26211f" stroke="#57534e" stroke-width="1.5">
+        <rect x="0" y="164" width="66" height="18"/><rect x="0" y="186" width="84" height="18"/>
+        <rect x="0" y="208" width="102" height="20"/><rect x="0" y="232" width="120" height="22"/>
+      </g>
+      <!-- 垂掛的搖曳油燈 -->
+      <line x1="72" y1="0" x2="72" y2="54" stroke="#78716c" stroke-width="2.5"/>
+      <circle cx="72" cy="74" r="28" fill="#fb923c" opacity="0.28"/>
+      <rect x="62" y="56" width="20" height="32" rx="6" fill="#fed7aa" stroke="#c2410c" stroke-width="2.4"/>
+      <ellipse cx="72" cy="74" rx="5" ry="9" fill="#fef08a"/>
+      <!-- 戴著防毒面具的地下街調藥狂人 -->
+      <g transform="translate(208,142)">
+        <path d="M-64 128 C-56 36 -34 -2 0 -8 C34 -2 56 36 64 128 Z" fill="#1e1b22" stroke="#57534e" stroke-width="2.5"/>
+        <!-- 胸前斜掛禁藥試管帶 -->
+        <line x1="-42" y1="26" x2="42" y2="86" stroke="#78350f" stroke-width="7"/>
+        <rect x="-24" y="34" width="7" height="20" rx="3" fill="#f97316" transform="rotate(-30 -20 44)"/>
+        <rect x="-4" y="48" width="7" height="20" rx="3" fill="#38bdf8" transform="rotate(-30 0 58)"/>
+        <rect x="16" y="62" width="7" height="20" rx="3" fill="#a855f7" transform="rotate(-30 20 72)"/>
+        <!-- 兜帽與雙圓鏡防毒面具 -->
+        <path d="M-34 -4 C-32 -54 32 -54 34 -4 Q0 16 -34 -4 Z" fill="#292524" stroke="#78716c" stroke-width="2.4"/>
+        <circle cx="-13" cy="-22" r="10.5" fill="#fb923c" stroke="#fde047" stroke-width="2.6"/>
+        <circle cx="13" cy="-22" r="10.5" fill="#fb923c" stroke="#fde047" stroke-width="2.6"/>
+        <circle cx="-15" cy="-25" r="3" fill="#fff7ed"/><circle cx="11" cy="-25" r="3" fill="#fff7ed"/>
+        <!-- 面具濾毒罐 -->
+        <rect x="-11" y="-8" width="22" height="16" rx="5" fill="#44403c" stroke="#a8a29e" stroke-width="2"/>
+        <line x1="-6" y1="-2" x2="6" y2="-2" stroke="#d6d3d1" stroke-width="1.6"/>
+        <line x1="-6" y1="3" x2="6" y2="3" stroke="#d6d3d1" stroke-width="1.6"/>
+      </g>
+      <!-- 高舉搖晃的橘色霓虹超頻針筒 -->
+      <g transform="translate(132,126) rotate(-32)">
+        <ellipse cx="0" cy="0" rx="54" ry="22" fill="#f97316" opacity="0.24"/>
+        <rect x="-44" y="-12" width="68" height="24" rx="5" fill="#1c1917" stroke="#fdba74" stroke-width="2.6"/>
+        <rect x="-36" y="-7" width="46" height="14" rx="3" fill="#f97316"/>
+        <rect x="-30" y="-5" width="34" height="5" rx="2" fill="#fde047" opacity="0.8"/>
+        <line x1="-62" y1="0" x2="-44" y2="0" stroke="#cbd5e1" stroke-width="5"/>
+        <line x1="-62" y1="-10" x2="-62" y2="10" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/>
+        <line x1="24" y1="0" x2="58" y2="0" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="62" cy="4" r="3.5" fill="#fb923c"/>
+      </g>
+    </svg>`;
+  }
+  if (evId === 'ev_hc_bell_foundry') {
+    return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="無聲鐘樓祭壇：迷霧中的巨大沉寂青銅古鐘與浮現的純白幽影">
+      <defs>
+        <radialGradient id="cgHcBelBg" cx="50%" cy="44%" r="66%"><stop offset="0%" stop-color="#94a3b8" stop-opacity="0.45"/><stop offset="56%" stop-color="#1e293b"/><stop offset="100%" stop-color="#070a10"/></radialGradient>
+        <linearGradient id="cgHcBelBrz" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#94a3b8"/><stop offset="48%" stop-color="#475569"/><stop offset="100%" stop-color="#1e293b"/></linearGradient>
+      </defs>
+      <rect width="340" height="270" fill="#090d14"/><rect width="340" height="270" fill="url(#cgHcBelBg)"/>
+      <!-- 鐘樓頂層木樑與冷白彎月 -->
+      <path d="M266 36 A18 18 0 1 0 284 68 A14 14 0 1 1 266 36 Z" fill="#e2e8f0" opacity="0.82"/>
+      <rect x="0" y="18" width="340" height="14" fill="#1e1b24" stroke="#475569" stroke-width="2"/>
+      <rect x="20" y="18" width="18" height="226" fill="#1e1b24" stroke="#475569" stroke-width="2"/>
+      <rect x="302" y="18" width="18" height="226" fill="#1e1b24" stroke="#475569" stroke-width="2"/>
+      <!-- 中央懸掛的巨大無聲裂紋青銅鐘 -->
+      <rect x="158" y="28" width="24" height="24" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+      <path d="M126 54 Q170 40 214 54 L232 146 Q240 162 248 168 H92 Q100 162 108 146 Z" fill="url(#cgHcBelBrz)" stroke="#cbd5e1" stroke-width="2.8"/>
+      <path d="M162 76 L154 110 L170 128 L160 154" fill="none" stroke="#e2e8f0" stroke-width="2.2" opacity="0.72"/>
+      <circle cx="170" cy="172" r="10" fill="#64748b" stroke="#cbd5e1" stroke-width="2"/>
+      <!-- 霧氣中浮現的三道純白兜帽幽影 -->
+      <g fill="rgba(241,245,249,0.22)" stroke="#f1f5f9" stroke-width="2">
+        <path d="M62 248 C58 176 72 142 90 142 C108 142 122 176 118 248 Q90 232 62 248 Z"/>
+        <path d="M142 252 C136 168 150 132 170 132 C190 132 204 168 198 252 Q170 234 142 252 Z"/>
+        <path d="M222 248 C218 176 232 142 250 142 C268 142 282 176 278 248 Q250 232 222 248 Z"/>
+      </g>
+      <g fill="#f8fafc">
+        <circle cx="84" cy="170" r="2.8"/><circle cx="96" cy="170" r="2.8"/>
+        <circle cx="164" cy="162" r="3.4"/><circle cx="176" cy="162" r="3.4"/>
+        <circle cx="244" cy="170" r="2.8"/><circle cx="256" cy="170" r="2.8"/>
+      </g>
+      <!-- 底部流轉的鐘樓石壇白霧 -->
+      <ellipse cx="170" cy="248" rx="134" ry="20" fill="rgba(226,232,240,0.16)" stroke="#cbd5e1" stroke-width="1.8"/>
+    </svg>`;
+  }
+  if (evId === 'ev_hc_night_guild') {
+    return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="赤月商會密室：暗紅絲絨幕帳、赤月徽記與黑斗篷夜間商會成員">
+      <defs>
+        <radialGradient id="cgHcNgtBg" cx="50%" cy="38%" r="64%"><stop offset="0%" stop-color="#dc2626" stop-opacity="0.62"/><stop offset="52%" stop-color="#450a0a"/><stop offset="100%" stop-color="#090407"/></radialGradient>
+      </defs>
+      <rect width="340" height="270" fill="#0d0407"/><rect width="340" height="270" fill="url(#cgHcNgtBg)"/>
+      <!-- 密室高窗中懸掛的巨大赤紅圓月／血月紋章 -->
+      <circle cx="170" cy="88" r="56" fill="#2b0710" stroke="#991b1b" stroke-width="4"/>
+      <circle cx="170" cy="88" r="42" fill="#dc2626" opacity="0.88"/>
+      <circle cx="186" cy="78" r="34" fill="#2b0710"/>
+      <circle cx="170" cy="88" r="46" fill="none" stroke="#fca5a5" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="6 5"/>
+      <!-- 兩側暗紅絲絨幕帳 -->
+      <path d="M0 0 H88 Q62 114 78 270 H0 Z" fill="#5c0a18" stroke="#b91c1c" stroke-width="2.4"/>
+      <path d="M340 0 H252 Q278 114 262 270 H340 Z" fill="#5c0a18" stroke="#b91c1c" stroke-width="2.4"/>
+      <!-- 幕後步出的三名黑斗篷赤月商會成員 -->
+      <g fill="#120c14" stroke="#ef4444" stroke-width="2">
+        <path d="M68 270 C72 184 88 152 108 146 C128 152 142 184 146 270 Z"/>
+        <path d="M194 270 C198 184 212 152 232 146 C252 152 268 184 272 270 Z"/>
+        <path d="M118 270 C124 168 144 126 170 118 C196 126 216 168 222 270 Z" stroke="#fca5a5" stroke-width="2.6"/>
+      </g>
+      <!-- 雙眼泛紅的商會成員與舉起的赤紅血杯 -->
+      <g fill="#ef4444">
+        <circle cx="102" cy="170" r="2.6"/><circle cx="114" cy="170" r="2.6"/>
+        <circle cx="226" cy="170" r="2.6"/><circle cx="238" cy="170" r="2.6"/>
+        <circle cx="161" cy="146" r="3.8"/><circle cx="179" cy="146" r="3.8"/>
+      </g>
+      <!-- 赤月血盟聖杯 -->
+      <g transform="translate(170,214)">
+        <path d="M-18 -20 H18 C18 2 10 12 0 14 C-10 12 -18 2 -18 -20 Z" fill="#991b1b" stroke="#fde047" stroke-width="2.2"/>
+        <line x1="0" y1="14" x2="0" y2="34" stroke="#facc15" stroke-width="3.5"/>
+        <ellipse cx="0" cy="34" rx="16" ry="5" fill="#ca8a04" stroke="#fef08a" stroke-width="1.4"/>
+        <path d="M-10 -20 Q0 -34 10 -20 Z" fill="#ef4444"/>
+      </g>
+    </svg>`;
+  }
+  if (evId === 'ev_hc_forbidden_vault') {
+    return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="王室禁書庫：鐵柵深處雙座石台上的兩冊暗紅發光王室禁典">
+      <defs>
+        <radialGradient id="cgHcFbvBg" cx="50%" cy="50%" r="64%"><stop offset="0%" stop-color="#9333ea" stop-opacity="0.54"/><stop offset="50%" stop-color="#450a0a" stop-opacity="0.52"/><stop offset="100%" stop-color="#09060d"/></radialGradient>
+      </defs>
+      <rect width="340" height="270" fill="#0b0710"/><rect width="340" height="270" fill="url(#cgHcFbvBg)"/>
+      <!-- 禁書庫石拱深處 -->
+      <path d="M24 242 V54 Q170 -8 316 54 V242" fill="#140d1d" stroke="#581c87" stroke-width="4"/>
+      <rect x="0" y="232" width="340" height="38" fill="#18121f"/>
+      <!-- 雙座石造書台與兩冊散發暗紅微光的王室禁典 -->
+      <!-- 左冊：《重播律法》 -->
+      <g transform="translate(106,162)">
+        <polygon points="-38,72 38,72 28,22 -28,22" fill="#272030" stroke="#64748b" stroke-width="2"/>
+        <ellipse cx="0" cy="-6" rx="44" ry="30" fill="#dc2626" opacity="0.22"/>
+        <path d="M-42 6 Q-20 -14 0 -2 Q20 -14 42 6 L34 26 Q16 14 0 22 Q-16 14 -34 26 Z" fill="#1f1218" stroke="#f87171" stroke-width="2.6"/>
+        <line x1="0" y1="-2" x2="0" y2="22" stroke="#ef4444" stroke-width="2.4"/>
+        <circle cx="0" cy="-26" r="10" fill="none" stroke="#fca5a5" stroke-width="2"/>
+      </g>
+      <!-- 右冊：《秘典要義》 -->
+      <g transform="translate(234,162)">
+        <polygon points="-38,72 38,72 28,22 -28,22" fill="#272030" stroke="#64748b" stroke-width="2"/>
+        <ellipse cx="0" cy="-6" rx="44" ry="30" fill="#a855f7" opacity="0.24"/>
+        <path d="M-42 6 Q-20 -14 0 -2 Q20 -14 42 6 L34 26 Q16 14 0 22 Q-16 14 -34 26 Z" fill="#1b1226" stroke="#e879f9" stroke-width="2.6"/>
+        <line x1="0" y1="-2" x2="0" y2="22" stroke="#c084fc" stroke-width="2.4"/>
+        <polygon points="0,-38 8,-26 0,-14 -8,-26" fill="#f0abfc"/>
+      </g>
+      <!-- 飄浮的鮮血墨水符文微粒 -->
+      <g fill="#f87171" opacity="0.75">
+        <circle cx="170" cy="84" r="3"/><circle cx="148" cy="108" r="2.2"/><circle cx="192" cy="102" r="2.2"/><circle cx="170" cy="126" r="2.5"/>
+      </g>
+      <!-- 前景垂直重型鐵柵欄與封鎖鏈條 -->
+      <g stroke="#475569" stroke-width="7">
+        <line x1="36" y1="0" x2="36" y2="270"/><line x1="170" y1="0" x2="170" y2="270"/><line x1="304" y1="0" x2="304" y2="270"/>
+      </g>
+      <g stroke="#94a3b8" stroke-opacity="0.55" stroke-width="1.6">
+        <line x1="34" y1="0" x2="34" y2="270"/><line x1="168" y1="0" x2="168" y2="270"/><line x1="302" y1="0" x2="302" y2="270"/>
+      </g>
+      <line x1="0" y1="42" x2="340" y2="42" stroke="#334155" stroke-width="8"/>
+      <rect x="158" y="138" width="24" height="30" rx="4" fill="#ca8a04" stroke="#fef08a" stroke-width="2"/>
+    </svg>`;
+  }
+  if (evId === 'ev_hc_plaza_statue') {
+    return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="廣場英雄石像：暮色中矗立的風化英雄雕像、發光石劍劍柄與底座加速捲軸">
+      <defs>
+        <linearGradient id="cgHcStaSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#312e81"/><stop offset="52%" stop-color="#6b2152"/><stop offset="100%" stop-color="#1e1b29"/></linearGradient>
+        <linearGradient id="cgHcStaStone" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#94a3b8"/><stop offset="55%" stop-color="#64748b"/><stop offset="100%" stop-color="#334155"/></linearGradient>
+      </defs>
+      <rect width="340" height="270" fill="url(#cgHcStaSky)"/>
+      <!-- 遠景暮色尖塔剪影與微星 -->
+      <path d="M0 198 L26 164 L44 198 L76 146 L94 198 H246 L266 154 L288 198 L314 166 L340 198 V270 H0 Z" fill="#171424"/>
+      <g fill="#fef9c3" opacity="0.7"><circle cx="48" cy="44" r="1.6"/><circle cx="292" cy="38" r="1.8"/><circle cx="256" cy="72" r="1.3"/></g>
+      <!-- 石像底座 -->
+      <polygon points="84,264 256,264 242,202 98,202" fill="#475569" stroke="#94a3b8" stroke-width="2.4"/>
+      <rect x="92" y="194" width="156" height="12" rx="2" fill="#64748b" stroke="#cbd5e1" stroke-width="2"/>
+      <!-- 矗立的風化英雄石像 -->
+      <g>
+        <path d="M126 194 L138 96 Q170 78 202 96 L214 194 Z" fill="url(#cgHcStaStone)" stroke="#cbd5e1" stroke-width="2.2"/>
+        <!-- 披風褶皺 -->
+        <path d="M138 98 L108 188 L130 194" fill="#475569" stroke="#94a3b8" stroke-width="1.8"/>
+        <path d="M202 98 L230 186 L208 194" fill="#475569" stroke="#94a3b8" stroke-width="1.8"/>
+        <!-- 英雄頭盔雕像 -->
+        <path d="M150 76 L170 50 L190 76 L186 96 H154 Z" fill="url(#cgHcStaStone)" stroke="#e2e8f0" stroke-width="2"/>
+        <path d="M164 48 Q170 28 192 42" fill="none" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+        <!-- 雙手扶握於身前的巨型石劍 + 閃耀微光的劍柄 -->
+        <polygon points="164,126 176,126 174,194 166,194" fill="#cbd5e1" stroke="#475569" stroke-width="1.6"/>
+        <circle cx="170" cy="112" r="24" fill="#fde047" opacity="0.3"/>
+        <rect x="148" y="118" width="44" height="8" rx="3" fill="#eab308" stroke="#fef9c3" stroke-width="1.8"/>
+        <rect x="166" y="96" width="8" height="22" rx="2" fill="#facc15" stroke="#fef9c3" stroke-width="1.5"/>
+        <circle cx="170" cy="94" r="6" fill="#fef08a" stroke="#38bdf8" stroke-width="1.8"/>
+      </g>
+      <!-- 底座前堆疊祭拜用的加速捲軸與祈願蠟燭 -->
+      <g transform="translate(114,228)">
+        <rect x="0" y="6" width="48" height="12" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+        <line x1="24" y1="6" x2="24" y2="18" stroke="#dc2626" stroke-width="3"/>
+        <rect x="14" y="-4" width="44" height="11" rx="5" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.8" transform="rotate(-8 36 2)"/>
+      </g>
+      <g transform="translate(186,226)">
+        <rect x="0" y="8" width="46" height="12" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" transform="rotate(6 23 14)"/>
+        <line x1="22" y1="8" x2="22" y2="20" stroke="#2563eb" stroke-width="3"/>
+      </g>
+      <rect x="70" y="232" width="10" height="26" fill="#f1f5f9"/><path d="M75 218 C79 224 79 230 75 232 C71 230 71 224 75 218 Z" fill="#fde047"/>
+      <rect x="262" y="234" width="10" height="24" fill="#f1f5f9"/><path d="M267 220 C271 226 271 232 267 234 C263 232 263 226 267 220 Z" fill="#fde047"/>
+    </svg>`;
+  }
+  if (evId === 'ev_hc_moss_cellar') {
+    return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="古酒窖螢光菌：老城拱頂酒窖橡木桶間滋長的紫藍發光螢光菌核">
+      <defs>
+        <radialGradient id="cgHcCelBg" cx="50%" cy="54%" r="64%"><stop offset="0%" stop-color="#6366f1" stop-opacity="0.54"/><stop offset="52%" stop-color="#1e1b3a"/><stop offset="100%" stop-color="#080812"/></radialGradient>
+      </defs>
+      <rect width="340" height="270" fill="#0a0914"/><rect width="340" height="270" fill="url(#cgHcCelBg)"/>
+      <!-- 磚拱老城地窖牆壁 -->
+      <path d="M18 250 V94 Q170 -6 322 94 V250" fill="#171422" stroke="#475569" stroke-width="5"/>
+      <rect x="0" y="236" width="340" height="34" fill="#13101c"/>
+      <!-- 堆疊的鐵箍橡木古酒桶 -->
+      <g>
+        <!-- 左桶 -->
+        <ellipse cx="78" cy="184" rx="52" ry="60" fill="#5c361d" stroke="#92623a" stroke-width="2.6"/>
+        <ellipse cx="78" cy="184" rx="46" ry="54" fill="none" stroke="#475569" stroke-width="5"/>
+        <line x1="56" y1="136" x2="56" y2="232" stroke="#3b200e" stroke-width="2"/>
+        <line x1="78" y1="130" x2="78" y2="238" stroke="#3b200e" stroke-width="2"/>
+        <line x1="100" y1="136" x2="100" y2="232" stroke="#3b200e" stroke-width="2"/>
+        <!-- 右桶 -->
+        <ellipse cx="262" cy="186" rx="52" ry="58" fill="#5c361d" stroke="#92623a" stroke-width="2.6"/>
+        <ellipse cx="262" cy="186" rx="46" ry="52" fill="none" stroke="#475569" stroke-width="5"/>
+        <line x1="240" y1="138" x2="240" y2="234" stroke="#3b200e" stroke-width="2"/>
+        <line x1="262" y1="132" x2="262" y2="240" stroke="#3b200e" stroke-width="2"/>
+        <line x1="284" y1="138" x2="284" y2="234" stroke="#3b200e" stroke-width="2"/>
+        <!-- 後中橫放酒桶 -->
+        <rect x="118" y="96" width="104" height="72" rx="16" fill="#4a2a14" stroke="#7c4a26" stroke-width="2.4"/>
+        <line x1="138" y1="96" x2="138" y2="168" stroke="#475569" stroke-width="4.5"/>
+        <line x1="202" y1="96" x2="202" y2="168" stroke="#475569" stroke-width="4.5"/>
+      </g>
+      <!-- 桶間滋長發光的紫藍奇異螢光菌叢 -->
+      <circle cx="170" cy="184" r="58" fill="#818cf8" opacity="0.24"/>
+      <g>
+        <!-- 主菌核 -->
+        <path d="M162 242 Q160 198 166 176 H178 Q182 198 180 242 Z" fill="#e0e7ff" stroke="#818cf8" stroke-width="2"/>
+        <path d="M122 184 C122 128 220 128 220 184 Z" fill="#7c3aed" stroke="#c4b5fd" stroke-width="3"/>
+        <circle cx="150" cy="158" r="8" fill="#38bdf8"/><circle cx="176" cy="146" r="10" fill="#a5f3fc"/><circle cx="198" cy="164" r="7" fill="#f0abfc"/>
+        <!-- 左小菌 -->
+        <rect x="112" y="198" width="14" height="44" rx="6" fill="#c7d2fe"/>
+        <path d="M90 206 C90 174 148 174 148 206 Z" fill="#2563eb" stroke="#93c5fd" stroke-width="2.4"/>
+        <circle cx="116" cy="190" r="5" fill="#e0f2fe"/>
+        <!-- 右小菌 -->
+        <rect x="216" y="194" width="14" height="48" rx="6" fill="#c7d2fe"/>
+        <path d="M194 202 C194 170 254 170 254 202 Z" fill="#6366f1" stroke="#c4b5fd" stroke-width="2.4"/>
+        <circle cx="228" cy="186" r="5.5" fill="#7dd3fc"/>
+      </g>
+      <!-- 飄浮的發光孢子與微甜酒霧 -->
+      <g fill="#7dd3fc" opacity="0.88">
+        <circle cx="134" cy="116" r="2.4"/><circle cx="176" cy="96" r="2.8"/><circle cx="214" cy="120" r="2.2"/>
+        <circle cx="152" cy="82" r="1.8" fill="#f0abfc"/><circle cx="196" cy="86" r="2" fill="#f0abfc"/>
+      </g>
+    </svg>`;
+  }
+  if (evId === 'ev_shadow_duel') {
+    return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="鏡像幻影的試煉：巨型裂紋古鏡中舉起金劍的紫色幻影">
+      <defs>
+        <radialGradient id="cgMirror" cx="50%" cy="48%" r="54%"><stop offset="0%" stop-color="#a855f7" stop-opacity="0.55"/><stop offset="60%" stop-color="#1e1b4b" stop-opacity="0.45"/><stop offset="100%" stop-color="#07080f"/></radialGradient>
+      </defs>
+      <rect width="340" height="270" fill="#090a12"/><rect width="340" height="270" fill="url(#cgMirror)"/>
+      <!-- 巨型裂紋古鏡 -->
+      <ellipse cx="170" cy="136" rx="96" ry="112" fill="#1e1b4b" stroke="#ca8a04" stroke-width="7"/>
+      <ellipse cx="170" cy="136" rx="84" ry="100" fill="#0f172a" stroke="#7dd3fc" stroke-width="2" opacity="0.9"/>
+      <!-- 鏡中幻影劍士 -->
+      <path d="M138 220 L152 130 L188 130 L202 220 Z" fill="#581c87" stroke="#e879f9" stroke-width="2.2"/>
+      <polygon points="170,76 192,102 170,128 148,102" fill="#3b0764" stroke="#f0abfc" stroke-width="2.5"/>
+      <circle cx="163" cy="100" r="3.5" fill="#fde047"/><circle cx="177" cy="100" r="3.5" fill="#fde047"/>
+      <path d="M188 152 L244 76 L249 82 L196 158 Z" fill="#fef08a" stroke="#f59e0b" stroke-width="2"/>
+      <path d="M108 82 L145 118 M218 164 L244 198" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+    </svg>`;
+  }
+  return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="未知事件">
+    <defs><radialGradient id="cgFallback" cx="50%" cy="50%" r="58%"><stop offset="0%" stop-color="#d8b566" stop-opacity="0.38"/><stop offset="100%" stop-color="#0b090e"/></radialGradient></defs>
+    <rect width="340" height="270" fill="#0c0a10"/><rect width="340" height="270" fill="url(#cgFallback)"/>
+    <circle cx="170" cy="135" r="56" fill="none" stroke="#d8b566" stroke-width="3" stroke-dasharray="8 6"/>
+    <text x="170" y="156" text-anchor="middle" font-size="58" font-weight="900" fill="#fde68a" font-family="serif">?</text>
   </svg>`;
 }
 )SVGJS";
@@ -9280,8 +10552,8 @@ const ASC_KEY = 'crypto_spire_ascension_v1';
 const DREAD_KEY = 'crypto_spire_dread_v1';
 const ENDING_KEY = 'crypto_spire_ending_v1';
 const MAX_ASCENSION_LEVEL = 5;
-const SEALED_HERO = 'AES';
-const SEALED_HERO_MESSAGE = 'AES 矩陣師目前處於封印，開放時間待定。';
+const SEALED_HERO = null;
+const SEALED_HERO_MESSAGE = '';
 const HAND_LIMIT = 10;
 const ACT_NAMES = { 1: '密文迴廊', 2: '終焉', 3: '???' };
 const ACT1_CORRIDOR_BOSSES = ['en_boss', 'en_boss_mitm', 'en_boss_ddos'];
@@ -9445,13 +10717,46 @@ function upgradeCardObj(c) {
     tdes_u_counterseal: { cost: -1 },
     tdes_r_void_bastion:{ blk: 4, draw: 1 },
     tdes_r_soul_pyre:  { dmg: 2 },
-    aes_u_128:        { cost: -1 },
-    aes_u_dual_34:    { cost: -1 },
+    aes_shift:        { blk: 3 },
+    aes_ark:          { cost: -1 },
+    aes_c_row:        { draw: 1 },
+    aes_c_key:        { cost: -1 },
+    aes_c_prism:      { blk: 3 },
+    aes_c_lock:       { dmg: 3, vuln: 1 },
+    aes_c_scan:       { desc: '獲得 4 點格擋，每枚已裝載的節點額外獲得 3 點格擋。' },
+    aes_c_lance:      { dmg: 1 },
+    aes_c_lookup:     { blk: 3 },
+    aes_c_row_shift:  { blk: 2, weak: 1 },
+    aes_c_parity:     { dmg: 2, poison: 2 },
+    aes_c_xor_guard:  { blk: 3 },
+    aes_c_guardrow:   { cost: -1 },
+    aes_u_gf:         { poison: 2 },
+    aes_u_xor:        { desc: '獲得 3 點運算力（所有刃／盾／蝕節點的被動與激發數值 +3）。' },
+    aes_u_fast:       { energy: 1 },
+    aes_u_128:        { blk: 3 },
+    aes_u_dual_34:    { dmg: 4 },
     aes_u_cascade:    { cost: -1 },
+    aes_u_matrix_wall:{ cost: -1 },
+    aes_u_overload:   { cost: -1 },
     aes_u_mana_flux:  { cost: -1 },
-    aes_r_expand:     { cost: -1 },
+    aes_u_nova:       { desc: '每回合開始時，額外觸發最左側節點的被動效果 2 次。' },
+    aes_u_double_lookup: { innate: true },
+    aes_u_key_shift:  { blk: 3 },
+    aes_u_crystal_key:{ desc: '獲得 6 點格擋，獲得 2 點運算力。消耗。' },
+    aes_u_trace:      { desc: '每當受到敵人攻擊而失去生命時，裝載 2 枚【刃】節點。' },
+    aes_u_key_burst:  { cost: -1 },
+    aes_u_cache_rows: { draw: 1 },
+    aes_u_quiet_lattice: { blk: 3, desc: '獲得 8 點格擋與 2 層人工製品。消耗。' },
+    aes_r_expand:     { desc: '獲得 5 點運算力。之後每回合開始時失去 1 點運算力（可被人工製品抵禦）。' },
+    aes_r_256:        { desc: '阻擋接下來 3 次生命值傷害（降為 0）。' },
+    aes_r_final:      { dmg: 6 },
     aes_r_full_round: { cost: -1 },
+    aes_r_starfall:   { exhaust: false, desc: '依序裝載【刃】、【盾】、【蝕】、【鑰】節點各 1 枚，並獲得 1 點運算力。' },
     aes_r_archmage:   { cost: -1 },
+    aes_r_two_phase:  { desc: '裝載 X+1 枚【刃】節點，並立即觸發所有已裝載節點的被動效果 1 次。' },
+    aes_r_inverse:    { desc: '戰鬥勝利後，回復 10 點生命值。' },
+    aes_r_key_forge:  { desc: '從抽牌堆任選 2 張牌加入手牌。消耗。' },
+    aes_r_galois:     { dmg: 8 },
     uni_u_dh:         { cost: -1 },
     uni_u_mind_blast: { cost: -1 },
     uni_r_apotheosis: { cost: -1 },
@@ -9467,11 +10772,6 @@ function upgradeCardObj(c) {
     tdes_u_rev:       { blk: 2, weak: 1 },
     tdes_u_ghost_flame:{ dmg: 4, weak: 1 },
     tdes_r_triple:    { dmg: 1, vuln: 1 },
-    aes_shift:        { blk: 1, weak: 1 },
-    aes_mix:          { dmg: 2, vuln: 1 },
-    aes_c_col:        { dmg: 2, vuln: 1 },
-    aes_c_lock:       { blk: 1, vuln: 1 },
-    aes_u_overload:   { dmg: 2, weak: 1 },
     uni_r_rsa:        { dmg: 3, vuln: 1, weak: 1 },
     uni_r_otp:        { draw: 1, vuln: 1, weak: 1 },
     // === 抽牌 / 能量強化 ===
@@ -9483,12 +10783,6 @@ function upgradeCardObj(c) {
     des_u_bloodrush:  { draw: 1, energy: 1 },
     tdes_k2:          { draw: 1 },
     tdes_c_compat:    { dmg: 2, draw: 1 },
-    aes_c_row:        { blk: 1, draw: 1 },
-    aes_c_pulse:      { dmg: 1, draw: 1 },
-    aes_c_scan:       { draw: 1 },
-    aes_u_fast:       { blk: 1, draw: 1 },
-    aes_r_256:        { blk: 2, draw: 1 },
-    aes_r_final:      { dmg: 3, draw: 1 },
     uni_c_sig:        { blk: 1, draw: 1 },
     uni_c_pad:        { blk: 1, draw: 1 },
     uni_c_dart:       { dmg: 2, vuln: 1 },
@@ -9529,6 +10823,7 @@ function upgradeCardObj(c) {
   if (spec) {
     if (spec.cost) c.cost = Math.max(0, c.cost + spec.cost);
     if (spec.ethereal === false) c.ethereal = false;
+    if (spec.exhaust === false) c.exhaust = false;
     if (spec.innate) c.innate = true;
     if (spec.dmg) {
       c.damage += spec.dmg;
@@ -9553,6 +10848,10 @@ function upgradeCardObj(c) {
     if (spec.weak) {
       c.weak += spec.weak;
       c.desc = c.desc.replace(/(\d+)(\s*層?虛弱)/, `${c.weak}$2`);
+    }
+    if (spec.poison) {
+      c.poison = (c.poison || 0) + spec.poison;
+      c.desc = c.desc.replace(/(\d+)(\s*層?侵蝕)/, `${c.poison}$2`);
     }
     if (spec.ritualUpgrade) c.desc = c.desc.replace('永久增加 3 點傷害', '永久增加 5 點傷害');
     if (spec.desc) c.desc = spec.desc;
@@ -10401,7 +11700,33 @@ function openSettingsModal() {
 }
 
 function closeSettingsModal() {
+  closeAbandonConfirmModal();
   document.getElementById('settings-modal').classList.remove('open');
+}
+
+function openAbandonConfirmModal() {
+  const modal = document.getElementById('abandon-confirm-modal');
+  if (!modal) {
+    closeSettingsModal();
+    exitToTitle(true);
+    return;
+  }
+  const meta = document.getElementById('abandon-confirm-meta');
+  if (meta) {
+    if (G) {
+      const heroName = (GAME_DATA.heroes[G.heroId] && GAME_DATA.heroes[G.heroId].name) || G.heroId || '';
+      const actName = getActDisplayName();
+      meta.textContent = `${heroName} ｜ ${actName} 第 ${G.floor} 層 ｜ ❤️ ${G.hp}/${G.maxHp} ｜ 💰 ${G.gold}`;
+    } else {
+      meta.textContent = '';
+    }
+  }
+  modal.classList.add('open');
+}
+
+function closeAbandonConfirmModal() {
+  const modal = document.getElementById('abandon-confirm-modal');
+  if (modal) modal.classList.remove('open');
 }
 
 function saveAndQuit() {
@@ -10414,9 +11739,26 @@ function saveAndQuit() {
 }
 
 function abandonRun() {
+  if (!G || G.tutorial) {
+    closeSettingsModal();
+    exitToTitle(true);
+    return;
+  }
+  openAbandonConfirmModal();
+}
+
+function confirmAbandonRun() {
+  closeAbandonConfirmModal();
   closeSettingsModal();
   exitToTitle(true);
 }
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && document.getElementById('abandon-confirm-modal')?.classList.contains('open')) {
+    e.preventDefault();
+    closeAbandonConfirmModal();
+  }
+});
 
 function exitToTitle(wipeSave) {
   actionToken++;
@@ -10669,7 +12011,7 @@ const COMBAT_TUTORIAL_ROLES = {
   },
   AES: {
     attack: 'aes_sub', guard: 'aes_shift', extra: ['aes_mix', 'aes_ark'],
-    mechanic: '卡牌上的 ①～④ 對應四格矩陣。四格都亮起就會爆發。可以依照手牌與敵人意圖自由決定順序。'
+    mechanic: '你擁有 4 格狀態矩陣槽，可裝載【刃／盾／蝕／鑰】節點並在回合末自動運作；滿格或主動激發最左側節點將引爆強效！'
   }
 };
 
@@ -12287,7 +13629,7 @@ function selectHeroPreview(hid) {
   const h = GAME_DATA.heroes[hid];
   const r = GAME_DATA.relics[h.relicId];
   const roundsTxt = hid === 'AES'
-    ? '14 層 (14 Rounds)'
+    ? '16 層 (14 Rounds)'
     : (hid === '3DES' ? '16 層 (64 Rounds)' : '16 層 (16 Rounds)');
 
   document.getElementById('scr-select').style.background = h.bgGrad;
@@ -14464,11 +15806,9 @@ async function startCombatFromSnapshot(roomData) {
     if (bkLoss > 0) G.hp = Math.max(1, G.hp - bkLoss);
   }
 
-  const isFinalAes = (G.hero.id === 'AES' && (roomData.kind === 'boss' || roomData.kind === 'final_boss'));
   const stage3 = 0;
 
   let startEnergy = G.hero.energy;
-  if (G.relics.includes('rel_fips')) startEnergy += 1;
   if (G.relics.includes('rel_iv')) startEnergy += 1;
 
   // 固定種子洗牌（SL 機制重開同一場戰鬥時，牌堆順序與重洗順序維持完全一致）
@@ -14529,15 +15869,18 @@ async function startCombatFromSnapshot(roomData) {
     desStance: 'L',
     tdesStage: stage3, tdesPlayed: 0, drawLocked: false,
     powerExhaustDraw: 0, powerExhaustBlock: 0, powerBlockDamage: 0, barricade: false,
-    aesSteps: [false, false, false, false], isFinalAes, aesBurstThisTurn: false,
-    powerRetain: 0, powerAes: 0,
+    aesSlots: G.relics.includes('rel_fips') ? ['sub'] : [],
+    aesMaxSlots: 4, aesFocus: 0, aesBiasLoss: 0, aesBuffer: 0,
+    aesLoop: 0, aesStorm: 0, aesEcho: 0, aesEchoUsedThisTurn: 0,
+    aesRepair: 0, aesStatic: 0, aesFullFocus: 0, aesRetainHand: false,
+    aesFirstEvokeDone: false, aesEvokedThisTurn: false,
+    powerRetain: 0,
     powerDesMirror: 0, powerDesOverload: 0, powerDesOverloadBlock: 0, powerTdesEternal: 0, powerTdesExploitWeakness: 0, powerTdesVoid: 0,
     powerDesFlow: 0, flowStanceCounter: 0, powerDesBlade: 0, powerDesExhaust: 0, powerDesPivotBlock: 0,
     powerCreativeAi: 0, powerCreativeAiUpgraded: 0, combatDrawnCount: 0, powerTdesDraw: 0,
     powerTdesAshStr: 0, ashStrCounter: 0, powerTdesQuarantine: 0, powerTdesCounter: 0,
-    powerAesMana: 0, powerAesArch: 0,
     powerDesParity: 0, turnStanceChanges: 0,
-    powerTdesGate: 0, powerAesInverse: 0, litNewStepThisTurn: false,
+    powerTdesGate: 0,
     pendingCardDraw: 0, nextTurnExtraDraw: 0, nextTurnExtraEnergy: 0, inTurnEnd: false
   };
 
@@ -15960,7 +17303,7 @@ function calcCardRawDmg(card, target = null) {
   if (card.special === 'scale_draw_pile') return card.damage + (C.drawPile ? C.drawPile.length : 0);
   if (card.special === 'dmg_eq_blk') return C.block;
   if (card.special === 'tdes_ede_slam') return Math.floor(C.block * 0.75);
-  if (card.special === 'aes_4_scale') return card.damage + C.aesSteps.filter(Boolean).length * 3;
+  if (card.special === 'aes_debuff_scale') return card.damage + (target ? ((target.vuln || 0) + (target.weak || 0) + (target.poison || 0)) : 0);
   if (card.special === 'des_ambush') return card.damage + ((target && target.vuln > 0) ? 5 : 0);
   if (card.special === 'des_execute') return (target && target.maxHp && target.hp <= target.maxHp / 2) ? card.damage * 2 : card.damage;
   if (card.special === 'des_left_cut' && C.desStance === 'L') return card.damage + 4;
@@ -15969,7 +17312,6 @@ function calcCardRawDmg(card, target = null) {
   if (card.special === 'des_draw_finisher') return card.damage + (C.combatDrawnCount || 0);
   if (card.special === 'tdes_ash_cut') return card.damage + C.exhaustPile.length * 2;
   if (card.special === 'tdes_ash_follow' && C.turnExhaustCount > 0) return card.damage + 2;
-  if (card.special === 'aes_burst_strike' && C.aesBurstThisTurn) return card.damage + 2;
   return card.damage;
 }
 
@@ -16049,13 +17391,12 @@ function calcCardBlk(card) {
   const C = G && G.combat;
   if (!C) return card.block;
   let blk = card.block;
-  if (card.special === 'aes_matrix_wall') blk += C.aesSteps.filter(Boolean).length * 3;
+  if (card.special === 'aes_scan_blk') blk += (C.aesSlots ? C.aesSlots.length : 0) * (card.upgraded ? 3 : 2);
   if (card.special === 'des_right_wall' && C.desStance === 'R') blk += 4;
   if (card.special === 'des_shift_guard' && C.turnStanceChanges > 0) blk += 3;
   if (card.special === 'tdes_cycle_guard' && C.tdesStage === 2) blk += 4;
   if (card.special === 'tdes_graveguard') blk += C.exhaustPile.length;
   if (card.special === 'tdes_fresh_guard') blk += C.turnExhaustCount * 2;
-  if (card.special === 'aes_ready_guard' && C.aesSteps.filter(Boolean).length >= 2) blk += 3;
   const hasChecksum = (card.type === 'skill' && G.relics.includes('rel_checksum') && !C.firstSkillDone);
   if (blk === 0 && !hasChecksum) return 0;
   if (blk > 0) {
@@ -16111,20 +17452,30 @@ function formatCardDescDynamic(card, target, liveMode) {
       const low = formatNumSpan(lowest, card.damage);
       const preview = lowest === highest ? low : `${low}～${formatNumSpan(highest, card.damage)}`;
       if (['des_left_cut', 'des_marked_cut', 'des_block_strike', 'des_draw_finisher',
-        'tdes_ash_cut', 'tdes_ash_follow', 'scale_exhaust', 'aes_burst_strike', 'aes_4_scale'].includes(card.special)) {
+        'tdes_ash_cut', 'tdes_ash_follow', 'scale_exhaust', 'aes_debuff_scale'].includes(card.special)) {
         text += `（目前 ${preview} 傷害）`;
       } else {
         text = text.replace(/(\d+)(\s*點?傷害)/, `${preview}$2`);
         if (card.special === 'des_whirl_x') {
           const hitsNow = Math.max(0, C.energy) + (card.upgraded ? 1 : 0);
           text += `（目前 ${hitsNow} 次）`;
+        } else if (card.special === 'aes_barrage') {
+          const hitsNow = 1 + (C.aesSlots ? C.aesSlots.length : 0);
+          text += `（目前 ${hitsNow} 次）`;
+        } else if (card.special === 'aes_compile_draw') {
+          const kindsNow = new Set(C.aesSlots || []).size;
+          text += `（目前抽 ${kindsNow} 張）`;
         }
       }
+    }
+    if (card.special === 'aes_tempest_x') {
+      const cntNow = Math.max(0, C.energy) + (card.upgraded ? 1 : 0);
+      text += `（目前裝載 ${cntNow} 枚）`;
     }
 
     if (card.block > 0) {
       const finBlk = calcCardBlk(card);
-      if (['des_right_wall', 'des_shift_guard', 'tdes_cycle_guard', 'tdes_graveguard', 'tdes_fresh_guard', 'aes_ready_guard', 'aes_matrix_wall'].includes(card.special)) {
+      if (['des_right_wall', 'des_shift_guard', 'tdes_cycle_guard', 'tdes_graveguard', 'tdes_fresh_guard', 'aes_scan_blk'].includes(card.special)) {
         text += `（目前 ${formatNumSpan(finBlk, card.block)} 格擋）`;
       } else {
         text = text.replace(/(\d+)(\s*點?格擋)/, `${formatNumSpan(finBlk, card.block)}$2`);
@@ -16228,9 +17579,11 @@ function showHeroHoverInfo(heroEl, allowDuringDrag = false) {
     mechDesc = GAME_DATA.relics.rel_ede.desc + ' 已打出 ' + C.tdesPlayed + ' 張牌。';
   } else {
     mechIcon = '💠';
-    const lit = C.aesSteps.filter(Boolean).length;
-    const total = C.isFinalAes ? 3 : 4;
-    mechDesc = `生命 <span class="hl-b">${G.hp}/${G.maxHp}</span>${C.block > 0 ? ` ｜ 格擋 <span class="hl-b">${C.block}</span>` : ''}<br>矩陣進度：<span class="hl-y">${lit}/${total}</span> 步驟已點亮<br>集齊所有步驟觸發全體 AES 爆發！`;
+    const slots = C.aesSlots || [];
+    const maxS = C.aesMaxSlots || 4;
+    const foc = C.aesFocus || 0;
+    const focStr = foc !== 0 ? ` ｜ 運算力 <span class="hl-y">${foc > 0 ? '+' + foc : foc}</span>` : '';
+    mechDesc = `生命 <span class="hl-b">${G.hp}/${G.maxHp}</span>${C.block > 0 ? ` ｜ 格擋 <span class="hl-b">${C.block}</span>` : ''}${focStr}<br>狀態矩陣槽：<span class="hl-y">${slots.length}/${maxS}</span> 枚節點運作中<br>回合末自動觸發【刃／盾／蝕】，回合開始觸發【鑰】；滿格擠出或主動激發最左側節點！`;
   }
   cards.push({ title: `${G.hero.name}`, icon: mechIcon, body: mechDesc });
 
@@ -16272,10 +17625,16 @@ function showHeroHoverInfo(heroEl, allowDuringDrag = false) {
   if (C.powerTdesCounter > 0) cards.push({ title: '反擊封釘', icon: tipIco('power_counter'), body: `受到攻擊時反擊 <span class="hl-b">${C.powerTdesCounter * 6}</span> 傷；完全格擋改為反擊 <span class="hl-b">${C.powerTdesCounter * 11}</span> 傷。` });
   if (C.powerTdesDraw > 0) cards.push({ title: '灰燼汲取', icon: tipIco('power_draw'), body: `每回合前 2 張牌被消耗時，各額外抽 <span class="hl-b">${C.powerTdesDraw}</span> 張牌。` });
   if (C.powerTdesGate > 0) cards.push({ title: '三重鑄門', icon: tipIco('power_tdes_gate'), body: `處於 D 態開始回合時，獲得 <span class="hl-b">${C.powerTdesGate * 5}</span> 點格擋並多抽 <span class="hl-b">${C.powerTdesGate}</span> 張牌。` });
-  if (C.powerAes > 0) cards.push({ title: '矩陣增幅', icon: tipIco('power_aes'), body: `AES 爆發傷害額外 <span class="hl-b">+${C.powerAes}</span>。` });
-  if (C.powerAesMana > 0) cards.push({ title: '魔力回流', icon: tipIco('power_mana'), body: `AES 爆發額外獲 <span class="hl-b">+${C.powerAesMana}</span> 能量。` });
-  if (C.powerAesArch > 0) cards.push({ title: '矩陣主宰', icon: tipIco('power_arch'), body: `每回合開始點亮 <span class="hl-b">${C.powerAesArch}</span> 步驟並獲 <span class="hl-b">${C.powerAesArch * 3}</span> 盾。` });
-  if (C.powerAesInverse > 0) cards.push({ title: '逆矩陣封存', icon: tipIco('power_aes_inverse'), body: `每回合第 1 次點亮新的矩陣步驟時，獲得 <span class="hl-b">${C.powerAesInverse}</span> 點格擋。` });
+  if (C.aesFocus) cards.push({ title: '運算力', icon: tipIco('aes_focus'), body: `所有【刃／盾／蝕】節點的被動與激發數值${C.aesFocus > 0 ? '提高' : '降低'} <span class="hl-b">${Math.abs(C.aesFocus)}</span> 點（不受虛弱／脆弱影響）。` });
+  if (C.aesBiasLoss > 0) cards.push({ title: '偏置衰退', icon: tipIco('aes_bias'), body: `每回合開始時失去 <span class="hl-r">${C.aesBiasLoss}</span> 點運算力。` });
+  if (C.aesBuffer > 0) cards.push({ title: '絕對緩衝', icon: tipIco('aes_buffer'), body: `阻擋接下來 <span class="hl-b">${C.aesBuffer}</span> 次生命值傷害（直接降為 0）。` });
+  if (C.aesLoop > 0) cards.push({ title: '鏈式迴圈', icon: tipIco('aes_loop'), body: `每回合開始時，額外觸發最左側節點的被動效果 <span class="hl-b">${C.aesLoop}</span> 次。` });
+  if (C.aesStorm > 0) cards.push({ title: '風暴協議', icon: tipIco('aes_storm'), body: `每打出 1 張能力牌時，裝載 <span class="hl-b">${C.aesStorm}</span> 枚【刃】節點。` });
+  if (C.aesEcho > 0) cards.push({ title: '回聲協議', icon: tipIco('aes_echo'), body: `每回合前 <span class="hl-b">${C.aesEcho}</span> 張打出的牌會額外再打出 1 次（本回已用 ${C.aesEchoUsedThisTurn || 0}/${C.aesEcho}）。` });
+  if (C.aesRepair > 0) cards.push({ title: '自我修復', icon: tipIco('aes_repair'), body: `本場戰鬥勝利後，回復 <span class="hl-b">${C.aesRepair}</span> 點生命值。` });
+  if (C.aesStatic > 0) cards.push({ title: '靜態釋放', icon: tipIco('aes_static'), body: `受到敵人攻擊而失去生命時，裝載 <span class="hl-b">${C.aesStatic}</span> 枚【刃】節點。` });
+  if (C.aesFullFocus > 0) cards.push({ title: '陣列擴容', icon: tipIco('power_arch'), body: `回合結束時若矩陣槽位已滿，獲得 <span class="hl-b">+${C.aesFullFocus}</span> 運算力。` });
+  if (C.aesRetainHand) cards.push({ title: '均衡保留', icon: tipIco('aes_retain_hand'), body: `本回合結束時保留所有非虛無手牌。` });
 
   const pop = document.getElementById('sts-info-popup');
   pop.innerHTML = cards.slice(0, 6).map(c => `
@@ -16402,6 +17761,15 @@ function getStatusIconSVG(key) {
     power_blk: `<circle cx="9.2" cy="13.5" r="5.6" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.6"/><circle cx="9.2" cy="13.5" r="2.2" fill="#dbeafe"/><path d="M11.5 11.2 L20.2 3.2 M16.5 4.2 L20.2 7.8 M13 13 L16.2 16.2" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>`,
     power_retain: `<path d="M12 2.5 L19.5 5.5 V12.5 C19.5 16.8 16 20.2 12 21.8 C8 20.2 4.5 16.8 4.5 12.5 V5.5 Z" fill="#a16207" stroke="#fde047" stroke-width="1.5"/><rect x="8.8" y="11" width="6.4" height="5.2" rx="1" fill="#fef08a"/><path d="M10 11 V9.2 A2 2 0 0 1 14 9.2 V11" fill="none" stroke="#fef08a" stroke-width="1.5"/>`,
     power_aes: `<polygon points="12,2.5 21.5,12 12,21.5 2.5,12" fill="#0284c7" stroke="#bae6fd" stroke-width="1.6"/><polygon points="12,6.8 17.2,12 12,17.2 6.8,12" fill="#7dd3fc"/>`,
+    aes_focus: `<circle cx="12" cy="12" r="8.2" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.7"/><polygon points="12,5.5 16.5,12 12,18.5 7.5,12" fill="#fde047" stroke="#fef9c3" stroke-width="1.2"/>`,
+    aes_bias: `<circle cx="12" cy="12" r="8.2" fill="#4c0519" stroke="#fb7185" stroke-width="1.7"/><path d="M12 6.5 V15.5 M8.5 12.2 L12 16 L15.5 12.2" fill="none" stroke="#fda4af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
+    aes_buffer: `<path d="M4 18 A8 8 0 0 1 20 18 Z" fill="#0284c7" stroke="#e0f2fe" stroke-width="1.7"/><path d="M7.5 18 A4.5 4.5 0 0 1 16.5 18" fill="none" stroke="#fde047" stroke-width="1.5"/>`,
+    aes_loop: `<path d="M5 12 C5 8 10 8 12 12 C14 16 19 16 19 12 C19 8 14 8 12 12 C10 16 5 16 5 12 Z" fill="none" stroke="#38bdf8" stroke-width="2.1"/>`,
+    aes_storm: `<polygon points="13.5,2.8 6.5,12.5 11.8,12.5 10.2,21.2 17.8,10.5 12.5,10.5" fill="#fde047" stroke="#38bdf8" stroke-width="1.2" stroke-linejoin="round"/>`,
+    aes_echo: `<polygon points="8,6 13,12 8,18 3,12" fill="#0369a1" stroke="#7dd3fc" stroke-width="1.3" opacity="0.65"/><polygon points="15,5 20.5,12 15,19 9.5,12" fill="#0284c7" stroke="#fde047" stroke-width="1.6"/>`,
+    aes_repair: `<circle cx="12" cy="12" r="8.4" fill="#14532d" stroke="#4ade80" stroke-width="1.6"/><path d="M10.2 7 H13.8 V10.2 H17 V13.8 H13.8 V17 H10.2 V13.8 H7 V10.2 H10.2 Z" fill="#86efac"/>`,
+    aes_static: `<path d="M4 15 L9 8 L12 13 L16 6 L20 14" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="6" r="1.8" fill="#fde047"/>`,
+    aes_retain_hand: `<rect x="5" y="4.5" width="14" height="15" rx="2.2" fill="#1e3a5f" stroke="#bae6fd" stroke-width="1.6"/><path d="M8.5 12 H15.5 M12 8.5 V15.5" stroke="#fde047" stroke-width="1.8" stroke-linecap="round"/>`,
     power_mirror: `<circle cx="9.2" cy="12" r="5.2" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.4"/><circle cx="14.8" cy="12" r="5.2" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.4" opacity="0.9"/>`,
     power_flow: `<path d="M5 9.5 A7.5 7.5 0 0 1 18.5 7.5" fill="none" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round"/><path d="M15.5 4.8 L19.2 7.8 L15.5 10.2" fill="none" stroke="#fef08a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 14.5 A7.5 7.5 0 0 1 5.5 16.5" fill="none" stroke="#38bdf8" stroke-width="2.1" stroke-linecap="round"/><path d="M8.5 19.2 L4.8 16.2 L8.5 13.8" fill="none" stroke="#bae6fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`,
     power_blade: `<path d="M5 19 L18.5 5.5 M19 19 L5.5 5.5" stroke="#fbbf24" stroke-width="2.3" stroke-linecap="round"/><path d="M4.5 15 L9 19.5 M19.5 15 L15 19.5" stroke="#fef08a" stroke-width="2" stroke-linecap="round"/>`,
@@ -16701,7 +18069,16 @@ function count3DesCard(C) {
 }
 
 function absorbCombatHpDamage(C, damage) {
-  if (!(C.pet?.hp > 0) || damage <= 0) return damage;
+  if (damage <= 0) return damage;
+  if (C.aesBuffer > 0) {
+    C.aesBuffer--;
+    const heroEl = document.getElementById('hero-unit');
+    popUnitText(heroEl, '🛡️ 絕對緩衝抵禦!', '#e0f2fe');
+    pulseAura(heroEl, 'aura-pulse-blue');
+    renderCombat();
+    return 0;
+  }
+  if (!(C.pet?.hp > 0)) return damage;
   C.pet.hp = Math.max(0, C.pet.hp - damage);
   popUnitText(document.getElementById('combat-pet'), C.pet.hp ? '黑貴賓代受傷害' : '黑貴賓已倒下', '#c4b5fd');
   renderCombat();
@@ -16751,32 +18128,152 @@ function upgradeRandomPermanentCard(C) {
   popUnitText(document.getElementById('hero-unit'), chosen.name + '永久升級', '#4ade80');
 }
 
-async function triggerAes(stepIdx, token) {
-  const C = G.combat;
-  if (C.isFinalAes && stepIdx === 2) return;
-  if (!C.litNewStepThisTurn && !C.aesSteps[stepIdx]) {
-    C.litNewStepThisTurn = true;
-    if (C.powerAesInverse > 0) {
-      gainPlayerBlock(C, C.powerAesInverse);
-      popUnitText(document.getElementById('hero-unit'), `逆矩陣封存 +${C.powerAesInverse}盾`, '#38bdf8');
+function getAesNodeVals(C, type) {
+  const foc = (C && typeof C.aesFocus === 'number') ? C.aesFocus : 0;
+  if (type === 'sub')   return { passive: Math.max(0, 3 + foc), evoke: Math.max(0, 9 + foc), label: '刃', icon: '⚡', cls: 'aes-sub' };
+  if (type === 'shift') return { passive: Math.max(0, 2 + foc), evoke: Math.max(0, 6 + foc), label: '盾', icon: '🛡️', cls: 'aes-shift' };
+  if (type === 'mix')   return { passive: Math.max(0, 2 + foc), evoke: Math.max(0, 4 + foc), label: '蝕', icon: '🧪', cls: 'aes-mix' };
+  return { passive: 1, evoke: 2, label: '鑰', icon: '🔑', cls: 'aes-key' };
+}
+
+function findAesNodeTarget(C, mode) {
+  const alive = C.enemies.filter(e => e.hp > 0);
+  if (!alive.length) return null;
+  if (mode === 'lowest') return alive.reduce((a, b) => a.hp <= b.hp ? a : b);
+  return alive.reduce((a, b) => a.hp >= b.hp ? a : b);
+}
+
+function detonateAllEnemyPoison(C) {
+  let triggered = 0;
+  C.enemies.forEach(e => {
+    if (e && e.hp > 0 && e.poison > 0) {
+      const dmg = e.poison;
+      hitEnemy(e, dmg, true, false);
+      const el = document.getElementById('enemy-' + e.uid);
+      if (el) popUnitText(el, `🧪 侵蝕引爆 ${dmg}`, '#34d399');
+      triggered++;
     }
+  });
+  return triggered;
+}
+
+async function triggerAesNodePassive(type, token) {
+  const C = G && G.combat;
+  if (!C || token !== actionToken) return;
+  const v = getAesNodeVals(C, type);
+  const heroEl = document.getElementById('hero-unit');
+  if (type === 'sub') {
+    const target = findAesNodeTarget(C, 'lowest');
+    if (v.passive > 0 && target) {
+      hitEnemy(target, v.passive, false, false);
+      renderCombat();
+      await animSleep(95);
+    }
+  } else if (type === 'shift') {
+    if (v.passive > 0) {
+      gainPlayerBlock(C, v.passive);
+      popUnitText(heroEl, `🛡️ +${v.passive}盾`, '#bae6fd');
+      renderCombat();
+      await animSleep(75);
+    }
+  } else if (type === 'mix') {
+    const target = findAesNodeTarget(C, 'highest');
+    if (v.passive > 0 && target) {
+      applyEnemyDebuff(target, 'poison', v.passive);
+      popUnitText(document.getElementById('enemy-' + target.uid), `🧪 侵蝕 +${v.passive}`, '#34d399');
+      renderCombat();
+      await animSleep(85);
+    }
+  } else if (type === 'key') {
+    C.energy += v.passive;
+    popUnitText(heroEl, `🔑 +${v.passive}能量`, '#fde047');
+    renderCombat();
+    await animSleep(75);
   }
-  C.aesSteps[stepIdx] = true;
-  const needMix = !C.isFinalAes;
-  if (C.aesSteps[0] && C.aesSteps[1] && (needMix ? C.aesSteps[2] : true) && C.aesSteps[3]) {
-    const dmg = 8 + C.powerAes;
-    const blk = 5 + (G.relics.includes('rel_fips') ? 3 : 0);
-    C.enemies.forEach(e => { if (e.hp > 0) hitEnemy(e, dmg, true); });
-    gainPlayerBlock(C, blk);
-    if (C.powerAesMana > 0) {
-      C.energy += C.powerAesMana;
-      popUnitText(document.getElementById('hero-unit'), `💠 +${C.powerAesMana}能`, '#38bdf8');
+}
+
+async function evokeAesNode(type, token) {
+  const C = G && G.combat;
+  if (!C || token !== actionToken) return;
+  const v = getAesNodeVals(C, type);
+  const heroEl = document.getElementById('hero-unit');
+  C.aesEvokedThisTurn = true;
+  if (G.relics.includes('rel_fips') && !C.aesFirstEvokeDone) {
+    C.aesFirstEvokeDone = true;
+    C.energy += 1;
+    gainPlayerBlock(C, 3);
+    popUnitText(heroEl, '💠 核心首激 +1能 +3盾', '#fde047');
+  }
+  pulseAura(heroEl, 'aura-pulse-blue');
+  if (type === 'sub') {
+    const target = findAesNodeTarget(C, 'lowest');
+    if (v.evoke > 0 && target) {
+      hitEnemy(target, v.evoke, false, false);
+      popUnitText(heroEl, `⚡ 刃激發 ${v.evoke}!`, '#38bdf8');
     }
-    C.aesSteps = [false, false, false, false];
-    C.aesBurstThisTurn = true;
-    popUnitText(document.getElementById('hero-unit'), '⚡ AES 爆發!', '#38bdf8');
-    pulseAura(document.getElementById('hero-unit'), 'aura-pulse-blue');
-    await drawCardsAnimated(1, token);
+  } else if (type === 'shift') {
+    if (v.evoke > 0) {
+      gainPlayerBlock(C, v.evoke);
+      popUnitText(heroEl, `🛡️ 盾激發 +${v.evoke}盾`, '#bae6fd');
+    }
+  } else if (type === 'mix') {
+    if (v.evoke > 0) {
+      C.enemies.forEach(e => { if (e.hp > 0) applyEnemyDebuff(e, 'poison', v.evoke); });
+    }
+    detonateAllEnemyPoison(C);
+    popUnitText(heroEl, '🧪 蝕激發引爆!', '#34d399');
+  } else if (type === 'key') {
+    C.energy += v.evoke;
+    popUnitText(heroEl, `🔑 鑰激發 +${v.evoke}能量!`, '#fde047');
+  }
+  renderCombat();
+  await animSleep(120);
+}
+
+async function channelAesNode(type, token) {
+  const C = G && G.combat;
+  if (!C || token !== actionToken) return;
+  if (C.aesSlots.length >= C.aesMaxSlots) {
+    const oldest = C.aesSlots.shift();
+    await evokeAesNode(oldest, token);
+    if (token !== actionToken || !G || !G.combat) return;
+  }
+  C.aesSlots.push(type);
+  renderCombat();
+  await animSleep(85);
+}
+
+async function evokeLeftmostAes(times, keepCopy, token) {
+  const C = G && G.combat;
+  if (!C || !C.aesSlots || C.aesSlots.length === 0) return false;
+  const type = C.aesSlots.shift();
+  for (let i = 0; i < times; i++) {
+    if (token !== actionToken || !G || !G.combat) return true;
+    await evokeAesNode(type, token);
+    if (allEnemiesDefeated(C.enemies)) break;
+  }
+  if (keepCopy && token === actionToken && G && G.combat) {
+    C.aesSlots.push(type);
+    renderCombat();
+  }
+  return true;
+}
+
+async function triggerAesEndOfTurnNodes(token) {
+  const C = G && G.combat;
+  if (!C || !C.aesSlots) return;
+  if (C.aesFullFocus > 0 && C.aesSlots.length >= C.aesMaxSlots) {
+    C.aesFocus += C.aesFullFocus;
+    popUnitText(document.getElementById('hero-unit'), `💠 滿槽運算力 +${C.aesFullFocus}`, '#38bdf8');
+    renderCombat();
+  }
+  if (C.aesSlots.length === 0) return;
+  const snapshot = C.aesSlots.slice();
+  for (const type of snapshot) {
+    if (token !== actionToken || !G || !G.combat) return;
+    if (type === 'key') continue; // 鑰節點於我方回合開始時提供能量
+    await triggerAesNodePassive(type, token);
+    if (allEnemiesDefeated(C.enemies)) return;
   }
 }
 
@@ -16801,28 +18298,38 @@ function onPlayerCardPlayedEnemies(C, card) {
   });
 }
 
-async function playCard(handIdx, targetIdx, dropX, dropY) {
-  if (isBusy || !G || !G.combat) return;
+async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
+  if (!echoCtx && (isBusy || !G || !G.combat)) return;
+  if (!G || !G.combat) return;
   const C = G.combat;
-  const card = C.hand[handIdx];
-  if (!card || card.cost > C.energy || cardPlayBlockReason(card, C)) return;
+  const isEcho = !!echoCtx;
+  const card = isEcho ? echoCtx.card : C.hand[handIdx];
+  if (!card) return;
+  if (!isEcho && (card.cost > C.energy || cardPlayBlockReason(card, C))) return;
 
   const token = actionToken;
   isBusy = true;
 
   let xSpent = 0;
-  if (isXCostCard(card)) {
-    xSpent = Math.max(0, C.energy);
-    C.energy = 0;
+  let shouldEcho = false;
+  if (isEcho) {
+    xSpent = echoCtx.xSpent || 0;
   } else {
-    C.energy -= card.cost;
-  }
-  C.hand.splice(handIdx, 1);
-  C.playedThisTurn++;
-  gainPlayerBlock(C, C.powerTdesEternal);
+    if (isXCostCard(card)) {
+      xSpent = Math.max(0, C.energy);
+      C.energy = 0;
+    } else {
+      C.energy -= card.cost;
+    }
+    C.hand.splice(handIdx, 1);
+    C.playedThisTurn++;
+    shouldEcho = (C.aesEcho > 0 && C.aesEchoUsedThisTurn < C.aesEcho && card.type !== 'status' && card.type !== 'curse');
+    if (shouldEcho) C.aesEchoUsedThisTurn++;
+    gainPlayerBlock(C, C.powerTdesEternal);
 
-  if (card.type !== 'power' && !card.exhaust) {
-    spawnDiscardFly(dropX || window.innerWidth / 2, dropY || window.innerHeight / 2);
+    if (card.type !== 'power' && !card.exhaust) {
+      spawnDiscardFly(dropX || window.innerWidth / 2, dropY || window.innerHeight / 2);
+    }
   }
 
   if (card.type === 'status') {
@@ -16865,6 +18372,8 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
   let attackHits = card.hits;
   if (card.special === 'des_whirl_x') {
     attackHits = xSpent + (card.upgraded ? 1 : 0);
+  } else if (card.special === 'aes_barrage') {
+    attackHits = 1 + (C.aesSlots ? C.aesSlots.length : 0);
   } else if (card.special === 'tdes_corrupt_strike') {
     const isCorruption = held => held.type === 'curse' || held.type === 'status';
     const corrupted = [];
@@ -16982,7 +18491,10 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
 
   if (!debuffsBeforeAttack) applyCardDebuffs();
 
-  let aesTriggered = [];
+  let aesActions = [];
+  if (card.type === 'power' && C.aesStorm > 0) {
+    for (let s = 0; s < C.aesStorm; s++) aesActions.push({ op: 'channel', node: 'sub' });
+  }
   let pendingInject = null;
   let extraDrawAfter = 0;
   let stanceHandled = false;
@@ -17227,37 +18739,180 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
       if (target?.hp > 0 && target.intent?.cat === 'attack') hitEnemy(target, card.upgraded ? 12 : 9);
       break;
     }
-    case 'aes_1': aesTriggered = [0]; break;
-    case 'aes_2': aesTriggered = [1]; break;
-    case 'aes_2_dex': if (C.aesBurstThisTurn) C.dexterity += 1; aesTriggered = [1]; break;
-    case 'aes_3': aesTriggered = [2]; break;
-    case 'aes_burst_strike': aesTriggered = [2]; break;
-    case 'aes_burst_draw': if (C.aesBurstThisTurn) C.nextTurnExtraDraw += 1; break;
-    case 'aes_4': case 'aes_4_scale': aesTriggered = [3]; break;
-    case 'aes_12': aesTriggered = [0, 1]; break;
-    case 'aes_13': aesTriggered = [0, 2]; break;
-    case 'aes_14': aesTriggered = [0, 3]; break;
-    case 'aes_23': aesTriggered = [1, 2]; break;
-    case 'aes_24': aesTriggered = [1, 3]; break;
-    case 'aes_34': aesTriggered = [2, 3]; break;
-    case 'aes_scan': {
-      const lit = C.aesSteps.filter(Boolean).length;
-      if (lit > 0) { gainPlayerBlock(C, lit * 2); popUnitText(document.getElementById('hero-unit'), `+${lit * 2}盾`, '#38bdf8'); }
+    case 'aes_ch_sub': aesActions.push({ op: 'channel', node: 'sub' }); break;
+    case 'aes_ch_sub2': aesActions.push({ op: 'channel', node: 'sub' }, { op: 'channel', node: 'sub' }); break;
+    case 'aes_ch_shift': aesActions.push({ op: 'channel', node: 'shift' }); break;
+    case 'aes_ch_shift2': aesActions.push({ op: 'channel', node: 'shift' }, { op: 'channel', node: 'shift' }); break;
+    case 'aes_ch_mix': aesActions.push({ op: 'channel', node: 'mix' }); break;
+    case 'aes_ch_key': aesActions.push({ op: 'channel', node: 'key' }); break;
+    case 'aes_ch_key2': aesActions.push({ op: 'channel', node: 'key' }, { op: 'channel', node: 'key' }); break;
+    case 'aes_evoke_1': aesActions.push({ op: 'evoke', times: 1, keep: false }); break;
+    case 'aes_evoke_2': aesActions.push({ op: 'evoke', times: 2, keep: false }); break;
+    case 'aes_recursion': aesActions.push({ op: 'evoke', times: 1, keep: true }); break;
+    case 'aes_evoke_all': aesActions.push({ op: 'evoke_all' }); break;
+    case 'aes_rainbow':
+      C.aesFocus += 1;
+      popUnitText(document.getElementById('hero-unit'), '🌈 運算力 +1', '#fde047');
+      aesActions.push(
+        { op: 'channel', node: 'sub' },
+        { op: 'channel', node: 'shift' },
+        { op: 'channel', node: 'mix' },
+        { op: 'channel', node: 'key' }
+      );
+      break;
+    case 'aes_pulse_all': aesActions.push({ op: 'pulse_all' }); break;
+    case 'aes_tempest_x': {
+      const cnt = xSpent + (card.upgraded ? 1 : 0);
+      for (let i = 0; i < cnt; i++) aesActions.push({ op: 'channel', node: 'sub' });
+      aesActions.push({ op: 'pulse_all' });
       break;
     }
-    case 'aes_cascade': {
-      const order = C.isFinalAes ? [0, 1, 3] : [0, 1, 2, 3];
-      const nextStep = order.find(i => !C.aesSteps[i]);
-      if (nextStep !== undefined) aesTriggered = [nextStep];
+    case 'aes_compile_draw':
+      extraDrawAfter += new Set(C.aesSlots || []).size;
+      break;
+    case 'aes_next_energy':
+      C.nextTurnExtraEnergy += 1;
+      popUnitText(document.getElementById('hero-unit'), '⚡ 下回 +1能量', '#fde047');
+      break;
+    case 'aes_turbo_wep':
+      pendingInject = { cardId: 'st_wep', dest: 'discard' };
+      break;
+    case 'aes_retain_hand':
+      C.aesRetainHand = true;
+      popUnitText(document.getElementById('hero-unit'), '⚖️ 本回保留手牌', '#bae6fd');
+      break;
+    case 'aes_focus_1': {
+      const fGain = card.upgraded ? 2 : 1;
+      C.aesFocus += fGain;
+      pulseAura(document.getElementById('hero-unit'), 'aura-pulse-blue');
+      popUnitText(document.getElementById('hero-unit'), `💠 運算力 +${fGain}`, '#38bdf8');
       break;
     }
-    case 'power_aes_mana': C.powerAesMana += 1; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-blue'); break;
-    case 'aes_nova': if (C.aesBurstThisTurn || C.aesSteps.filter(Boolean).length >= 2) extraDrawAfter += 2; break;
-    case 'aes_ready_draw': extraDrawAfter += C.aesSteps.filter(Boolean).length >= 2 ? 2 : 1; break;
-    case 'aes_full_round': aesTriggered = C.isFinalAes ? [0, 1, 3] : [0, 1, 2, 3]; break;
-    case 'power_aes_arch': C.powerAesArch += 1; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-blue'); break;
-    case 'power_aes_inverse': C.powerAesInverse += 5; break;
-    case 'power_aes': C.powerAes += 5; pulseAura(document.getElementById('hero-unit'), 'aura-pulse-gold'); break;
+    case 'aes_artifact': {
+      const artAmt = card.upgraded ? 2 : 1;
+      C.artifact += artAmt;
+      pulseAura(document.getElementById('hero-unit'), 'aura-pulse-gold');
+      popUnitText(document.getElementById('hero-unit'), `⚙️ 人工製品 +${artAmt}!`, '#fde047');
+      break;
+    }
+    case 'aes_evoke_bonus':
+      if (C.aesEvokedThisTurn) {
+        C.energy += 1;
+        extraDrawAfter += 1;
+        popUnitText(document.getElementById('hero-unit'), '⚡ 激發連攜 +1能 +1牌', '#fde047');
+      }
+      break;
+    case 'aes_mix2_detonate':
+      aesActions.push({ op: 'channel', node: 'mix' }, { op: 'channel', node: 'mix' }, { op: 'detonate_poison' });
+      break;
+    case 'aes_purge_sub': {
+      const trash = C.hand.filter(c => c.type === 'status' || c.type === 'curse');
+      C.hand = C.hand.filter(c => c.type !== 'status' && c.type !== 'curse');
+      trash.forEach((tc, i) => {
+        exhaustCard(tc, true, window.innerWidth * 0.5 + (i - (trash.length - 1) / 2) * 85, window.innerHeight * 0.65, i * 70);
+        gainPlayerBlock(C, 4);
+        aesActions.push({ op: 'channel', node: 'sub' });
+      });
+      if (trash.length > 0) popUnitText(document.getElementById('hero-unit'), `⚡ 淨化 ×${trash.length} (+${trash.length * 4}盾)`, '#38bdf8');
+      break;
+    }
+    case 'aes_recycle_shift': {
+      if (C.hand.length > 0) {
+        const pick = await chooseCombatCard('選擇 1 張手牌消耗（雜訊重編）', C.hand);
+        if (token !== actionToken) return;
+        if (pick) {
+          const idx = C.hand.indexOf(pick);
+          if (idx >= 0) C.hand.splice(idx, 1);
+          exhaustCard(pick, true, dropX, dropY);
+        }
+      }
+      aesActions.push({ op: 'channel', node: 'shift' });
+      break;
+    }
+    case 'aes_seek': {
+      const picks = card.upgraded ? 2 : 1;
+      for (let p = 0; p < picks; p++) {
+        if (C.drawPile.length === 0 || C.hand.length >= HAND_LIMIT) break;
+        const pick = await chooseCombatCard(picks > 1 ? `極速檢索：選擇第 ${p + 1}/${picks} 張牌加入手牌` : '極速檢索：選擇 1 張牌加入手牌', C.drawPile);
+        if (token !== actionToken) return;
+        if (pick) {
+          const idx = C.drawPile.indexOf(pick);
+          if (idx >= 0) C.drawPile.splice(idx, 1);
+          pick._justDrawn = true;
+          C.hand.push(pick);
+          renderCombat();
+        }
+      }
+      break;
+    }
+    case 'aes_hyperbeam':
+      if (C.artifact > 0) {
+        C.artifact--;
+        popUnitText(document.getElementById('hero-unit'), '⚙️ 人工製品抵禦運算力下降!', '#fde047');
+      } else {
+        C.aesFocus -= 2;
+        popUnitText(document.getElementById('hero-unit'), '📉 運算力 -2', '#fb7185');
+      }
+      break;
+    case 'power_aes_focus': {
+      const gain = card.upgraded ? 3 : 2;
+      C.aesFocus += gain;
+      pulseAura(document.getElementById('hero-unit'), 'aura-pulse-blue');
+      popUnitText(document.getElementById('hero-unit'), `💠 運算力 +${gain}!`, '#38bdf8');
+      break;
+    }
+    case 'power_aes_cap': {
+      const before = C.aesMaxSlots;
+      C.aesMaxSlots = Math.min(6, C.aesMaxSlots + 2);
+      C.aesFullFocus += 1;
+      pulseAura(document.getElementById('hero-unit'), 'aura-pulse-blue');
+      popUnitText(document.getElementById('hero-unit'), `💠 槽位 ${before}→${C.aesMaxSlots} · 滿槽+1運算力`, '#38bdf8');
+      break;
+    }
+    case 'power_aes_loop':
+      C.aesLoop += card.upgraded ? 2 : 1;
+      pulseAura(document.getElementById('hero-unit'), 'aura-pulse-blue');
+      break;
+    case 'power_aes_storm':
+      C.aesStorm += 1;
+      pulseAura(document.getElementById('hero-unit'), 'aura-pulse-blue');
+      break;
+    case 'power_aes_static':
+      C.aesStatic += card.upgraded ? 2 : 1;
+      pulseAura(document.getElementById('hero-unit'), 'aura-pulse-blue');
+      break;
+    case 'power_aes_bias': {
+      const gain = card.upgraded ? 5 : 4;
+      C.aesFocus += gain;
+      pulseAura(document.getElementById('hero-unit'), 'aura-pulse-gold');
+      if (C.artifact > 0) {
+        C.artifact--;
+        popUnitText(document.getElementById('hero-unit'), `💠 運算力 +${gain} · 人工製品抵禦衰退!`, '#fde047');
+      } else {
+        C.aesBiasLoss += 1;
+        popUnitText(document.getElementById('hero-unit'), `💠 運算力 +${gain}（每回-1）`, '#fde047');
+      }
+      break;
+    }
+    case 'power_aes_buffer': {
+      const stacks = card.upgraded ? 3 : 2;
+      C.aesBuffer += stacks;
+      pulseAura(document.getElementById('hero-unit'), 'aura-pulse-blue');
+      popUnitText(document.getElementById('hero-unit'), `🛡️ 絕對緩衝 +${stacks}`, '#e0f2fe');
+      break;
+    }
+    case 'power_aes_echo':
+      C.aesEcho += 1;
+      pulseAura(document.getElementById('hero-unit'), 'aura-pulse-blue');
+      popUnitText(document.getElementById('hero-unit'), '🔊 回聲協議啟動!', '#7dd3fc');
+      break;
+    case 'power_aes_repair': {
+      const healAmt = card.upgraded ? 10 : 7;
+      C.aesRepair += healAmt;
+      pulseAura(document.getElementById('hero-unit'), 'aura-pulse-blue');
+      popUnitText(document.getElementById('hero-unit'), `💚 勝後回復 +${healAmt}`, '#4ade80');
+      break;
+    }
     case 'add_wep': pendingInject = { cardId: 'st_wep', dest: 'discard' }; break;
     case 'uni_heal_4':
       G.hp = Math.min(G.maxHp, G.hp + 4);
@@ -17327,29 +18982,31 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
     if (card.type === 'attack') setDesStance('R');
     else if (card.type === 'skill') setDesStance('L');
   }
-  count3DesCard(C);
-  onPlayerCardPlayedEnemies(C, card);
+  if (!isEcho) {
+    count3DesCard(C);
+    onPlayerCardPlayedEnemies(C, card);
 
-  // 遺物：匯流排殘影（打出能力牌時隨機 1 張 >0 費手牌本回合變 0 費）& 快捷索引環（首張能力或消耗牌抽 1）
-  if (card.type === 'power' && G.relics.includes('rel_mummified_bus') && C.hand.length > 0) {
-    const cands = C.hand.filter(c => c.cost > 0 && c.type !== 'status' && c.type !== 'curse');
-    if (cands.length > 0) {
-      const pick = cands[Math.floor((C.combatRng ? C.combatRng() : Math.random()) * cands.length)];
-      if (typeof pick._turnFreeOrig !== 'number') pick._turnFreeOrig = pick.cost;
-      pick.cost = 0;
-      popUnitText(document.getElementById('hero-unit'), `🖐️ ${pick.name} 本回0費!`, '#a78bfa');
+    // 遺物：匯流排殘影（打出能力牌時隨機 1 張 >0 費手牌本回合變 0 費）& 快捷索引環（首張能力或消耗牌抽 1）
+    if (card.type === 'power' && G.relics.includes('rel_mummified_bus') && C.hand.length > 0) {
+      const cands = C.hand.filter(c => c.cost > 0 && c.type !== 'status' && c.type !== 'curse');
+      if (cands.length > 0) {
+        const pick = cands[Math.floor((C.combatRng ? C.combatRng() : Math.random()) * cands.length)];
+        if (typeof pick._turnFreeOrig !== 'number') pick._turnFreeOrig = pick.cost;
+        pick.cost = 0;
+        popUnitText(document.getElementById('hero-unit'), `🖐️ ${pick.name} 本回0費!`, '#a78bfa');
+      }
     }
-  }
-  if (!C.ringletUsed && (card.type === 'power' || card.exhaust) && G.relics.includes('rel_key_ringlet')) {
-    C.ringletUsed = true;
-    extraDrawAfter += 1;
-    popUnitText(document.getElementById('hero-unit'), '💍 +1牌', '#fde047');
-  }
+    if (!C.ringletUsed && (card.type === 'power' || card.exhaust) && G.relics.includes('rel_key_ringlet')) {
+      C.ringletUsed = true;
+      extraDrawAfter += 1;
+      popUnitText(document.getElementById('hero-unit'), '💍 +1牌', '#fde047');
+    }
 
-  if (card.type !== 'power') {
-    if (typeof card._turnFreeOrig === 'number') { card.cost = card._turnFreeOrig; delete card._turnFreeOrig; }
-    if (card.exhaust) exhaustCard(card, true, dropX, dropY);
-    else C.discardPile.push(card);
+    if (card.type !== 'power') {
+      if (typeof card._turnFreeOrig === 'number') { card.cost = card._turnFreeOrig; delete card._turnFreeOrig; }
+      if (card.exhaust) exhaustCard(card, true, dropX, dropY);
+      else C.discardPile.push(card);
+    }
   }
   renderCombat();
 
@@ -17358,18 +19015,57 @@ async function playCard(handIdx, targetIdx, dropX, dropY) {
     if (token !== actionToken) return;
   }
 
-  for (const sIdx of aesTriggered) {
-    await triggerAes(sIdx, token);
-    if (token !== actionToken) return;
+  for (const act of aesActions) {
+    if (token !== actionToken || !G || !G.combat) return;
+    if (act.op === 'channel') {
+      await channelAesNode(act.node, token);
+    } else if (act.op === 'evoke') {
+      await evokeLeftmostAes(act.times, act.keep, token);
+    } else if (act.op === 'evoke_all') {
+      let evokedCnt = 0;
+      while (C.aesSlots.length > 0 && token === actionToken && G && G.combat) {
+        const oldest = C.aesSlots.shift();
+        await evokeAesNode(oldest, token);
+        evokedCnt++;
+        if (allEnemiesDefeated(C.enemies)) break;
+      }
+      if (evokedCnt > 0) {
+        C.energy += evokedCnt;
+        extraDrawAfter += evokedCnt;
+        popUnitText(document.getElementById('hero-unit'), `❄️ 雪崩 +${evokedCnt}能 +${evokedCnt}牌`, '#fde047');
+      }
+    } else if (act.op === 'pulse_all') {
+      const snap = C.aesSlots.slice();
+      for (const n of snap) {
+        if (token !== actionToken || !G || !G.combat) return;
+        await triggerAesNodePassive(n, token);
+        if (allEnemiesDefeated(C.enemies)) break;
+      }
+    } else if (act.op === 'detonate_poison') {
+      detonateAllEnemyPoison(C);
+      renderCombat();
+      await animSleep(100);
+    }
+    if (allEnemiesDefeated(C.enemies)) break;
   }
   const focus = card.special === 'beta_focus';
   const totalDraw = focus ? card.draw : (card.draw || 0) + extraDrawAfter + C.pendingCardDraw;
   C.pendingCardDraw = 0;
-  if (totalDraw > 0) {
+  if (totalDraw > 0 && !allEnemiesDefeated(C.enemies)) {
     await drawCardsAnimated(totalDraw, token);
     if (token !== actionToken) return;
   }
   if (focus) C.drawLocked = true;
+
+  if (!isEcho && shouldEcho && !allEnemiesDefeated(C.enemies) && token === actionToken && G && G.combat) {
+    popUnitText(document.getElementById('hero-unit'), `🔊 回聲協議：${card.name}!`, '#7dd3fc');
+    pulseAura(document.getElementById('hero-unit'), 'aura-pulse-blue');
+    await animSleep(140);
+    if (token !== actionToken || !G || !G.combat) return;
+    await playCard(-1, targetIdx, dropX, dropY, { card, xSpent });
+    if (token !== actionToken || !G || !G.combat) return;
+  }
+  if (isEcho) return;
 
   if (allEnemiesDefeated(C.enemies)) {
     await sleep(320);
@@ -17524,6 +19220,17 @@ async function endPlayerTurn() {
     popUnitText(document.getElementById('hero-unit'), '🧬 突變力量消退', '#94a3b8');
   }
 
+  // AES 狀態矩陣槽：回合結束時依序觸發所有【刃／盾／蝕】節點的被動效果
+  await triggerAesEndOfTurnNodes(token);
+  if (token !== actionToken || !G || !G.combat) return;
+  if (allEnemiesDefeated(C.enemies)) {
+    await animSleep(180);
+    if (token !== actionToken) return;
+    isBusy = false;
+    winCombat();
+    return;
+  }
+
   // 先扣除本回合用過的虛弱與脆弱，再結算手牌詛咒給下一回合的層數。
   if (C.weak > 0) C.weak--;
   if (C.frail > 0) C.frail--;
@@ -17535,11 +19242,13 @@ async function endPlayerTurn() {
   const prevTurnPlayed = C.playedThisTurn;
   const carriedEnergy = G.relics.includes('rel_ice_cream') ? C.energy : 0;
 
-  // 棄置／虛無自動消耗／反噬狀態牌分離結算
+  // 棄置／虛無自動消耗／反噬狀態牌分離結算（均衡護盾本回合保留所有非虛無手牌）
+  const keepAllHand = !!C.aesRetainHand;
+  C.aesRetainHand = false;
   const burnHand = C.hand.filter(c => c.special === 'status_burn');
   const etherealHand = C.hand.filter(c => c.ethereal && c.special !== 'status_burn');
-  const normalHand = C.hand.filter(c => !c.retain && !c.ethereal && c.special !== 'status_burn');
-  C.hand = C.hand.filter(c => c.retain && !c.ethereal && c.special !== 'status_burn');
+  const normalHand = keepAllHand ? [] : C.hand.filter(c => !c.retain && !c.ethereal && c.special !== 'status_burn');
+  C.hand = C.hand.filter(c => (keepAllHand || c.retain) && !c.ethereal && c.special !== 'status_burn');
   C.nextAtkBonus = 0;
 
   if (normalHand.length > 0) {
@@ -17714,7 +19423,8 @@ async function endPlayerTurn() {
           popUnitText(hEl, '⛩️ 鳥居減傷→1', '#fbbf24');
         }
         rem = calcTungstenLoss(rem);
-        const petAbsorbed = C.pet?.hp > 0 && rem > 0;
+        const bufferAbsorbed = C.aesBuffer > 0 && rem > 0;
+        const petAbsorbed = !bufferAbsorbed && C.pet?.hp > 0 && rem > 0;
         rem = absorbCombatHpDamage(C, rem);
         spawnSlashVFX(hEl, '#ef4444');
         if (rem > 0) {
@@ -17722,7 +19432,14 @@ async function endPlayerTurn() {
           popUnitText(hEl, `-${rem}`, '#ef4444');
           hEl.classList.remove('shake'); void hEl.offsetWidth; hEl.classList.add('shake');
           if (G.hp <= 0) trySaveFromDeath(hEl);
-        } else if (!petAbsorbed) {
+          if (G.hp > 0 && C.aesStatic > 0) {
+            for (let s = 0; s < C.aesStatic; s++) {
+              await channelAesNode('sub', token);
+              if (token !== actionToken || !G || !G.combat) return;
+              if (allEnemiesDefeated(C.enemies)) break;
+            }
+          }
+        } else if (!petAbsorbed && !bufferAbsorbed) {
           popUnitText(hEl, blockedAll ? '格擋!' : '🔩 鎢桿免傷!', '#38bdf8');
           pulseAura(hEl, 'aura-pulse-blue');
           if (blockedAll && G.relics.includes('rel_zero') && raw > 0) {
@@ -18010,8 +19727,8 @@ async function endPlayerTurn() {
   C.turnSkillCount = 0;
   C.turnExhaustCount = 0;
   C.turnStanceChanges = 0;
-  C.litNewStepThisTurn = false;
-  C.aesBurstThisTurn = false;
+  C.aesEvokedThisTurn = false;
+  C.aesEchoUsedThisTurn = 0;
   C.packetBufferUsed = false;
   C.cipherWedgeUsed = false;
   C.necroUsed = false;
@@ -18053,7 +19770,6 @@ async function endPlayerTurn() {
     ? Math.max(Math.min(blockCarryLimit, C.block), Math.max(0, C.block - 15))
     : Math.min(blockCarryLimit, C.block);
   C.block = retainedBlk;
-  gainPlayerBlock(C, C.powerAesArch * 3);
   gainPlayerBlock(C, tomeBlk);
   gainPlayerBlock(C, hornBlk);
   gainPlayerBlock(C, 5 * gateTriggers);
@@ -18156,16 +19872,27 @@ async function endPlayerTurn() {
     if (allEnemiesDefeated(C.enemies)) { isBusy = false; winCombat(); return; }
   }
 
-  if (C.powerAesArch > 0) {
-    for (let k = 0; k < C.powerAesArch; k++) {
-      const order = C.isFinalAes ? [0, 1, 3] : [0, 1, 2, 3];
-      const nextStep = order.find(i => !C.aesSteps[i]);
-      if (nextStep !== undefined) {
-        await triggerAes(nextStep, token);
-        if (token !== actionToken) return;
+  // AES 回合開始結算：偏置衰退、鑰節點回能、鏈式迴圈
+  if (C.aesBiasLoss > 0) {
+    C.aesFocus -= C.aesBiasLoss;
+    popUnitText(document.getElementById('hero-unit'), `📉 偏置衰退 -${C.aesBiasLoss}運算力`, '#fb7185');
+    renderCombat();
+  }
+  if (C.aesSlots && C.aesSlots.length > 0) {
+    for (const n of C.aesSlots) {
+      if (n === 'key') {
+        await triggerAesNodePassive('key', token);
+        if (token !== actionToken || !G || !G.combat) return;
       }
     }
-    if (allEnemiesDefeated(C.enemies)) { isBusy = false; winCombat(); return; }
+    if (C.aesLoop > 0 && C.aesSlots.length > 0) {
+      const lead = C.aesSlots[0];
+      for (let k = 0; k < C.aesLoop; k++) {
+        await triggerAesNodePassive(lead, token);
+        if (token !== actionToken || !G || !G.combat) return;
+        if (allEnemiesDefeated(C.enemies)) { isBusy = false; winCombat(); return; }
+      }
+    }
   }
 
   await drawCardsAnimated(5 + extraDraw, token);
@@ -18201,6 +19928,7 @@ async function endPlayerTurn() {
 // 會往牌堆塞入其他卡牌的關聯預覽對照表（懸停或檢視時同步展示被塞入卡牌資訊）
 const CARD_LINKED_PREVIEW = {
   add_wep: { cardId: 'st_wep', label: '將放入棄牌堆的狀態牌' },
+  aes_turbo_wep: { cardId: 'st_wep', label: '將放入棄牌堆的狀態牌' },
   des_sac_offhand: { cardId: 'des_c_offhand', label: '轉化目標卡（將變為 0 費＋消耗）' },
   des_sac_jab: { cardId: 'des_c_jab', label: '轉化目標卡（將變為 0 費＋消耗）' }
 };
@@ -18391,11 +20119,12 @@ function renderCombat() {
     C.intangible, C.vuln, C.weak, C.frail, C.nextAtkBonus, C.bonusStr, C.artifact, C.dexterity, C.poison,
     dreadDomBadge ? dreadDomBadge.id : '',
     endingDomBadge ? 1 : 0,
-    C.powerRetain, C.powerAes, C.powerDesMirror, C.powerDesFlow, C.flowStanceCounter, C.powerDesBlade,
+    C.powerRetain, C.aesFocus, C.aesBiasLoss, C.aesBuffer, C.aesLoop, C.aesStorm, C.aesEcho, C.aesEchoUsedThisTurn, C.aesRepair, C.aesStatic, C.aesFullFocus, C.aesRetainHand ? 1 : 0,
+    C.powerDesMirror, C.powerDesFlow, C.flowStanceCounter, C.powerDesBlade,
     C.powerDesPivotBlock, C.powerCreativeAi, C.powerCreativeAiUpgraded,
     C.powerDesOverload, C.powerDesOverloadBlock, C.powerTdesEternal, C.powerTdesExploitWeakness, C.powerTdesVoid, C.powerTdesDraw,
-    C.powerTdesAshStr, C.ashStrCounter, C.powerTdesQuarantine, C.powerTdesCounter, C.powerAesMana, C.powerAesArch,
-    C.powerDesParity, C.powerTdesGate, C.powerAesInverse,
+    C.powerTdesAshStr, C.ashStrCounter, C.powerTdesQuarantine, C.powerTdesCounter,
+    C.powerDesParity, C.powerTdesGate,
     C.forcedSort, C.drawLocked, C.powerExhaustDraw, C.powerExhaustBlock, C.barricade, C.powerBlockDamage,
     C.cheaterMode ? 1 : 0
   ].join('|');
@@ -18428,7 +20157,16 @@ function renderCombat() {
         '結局模式壓迫：迎戰終幕「原初之王」前的所有戰鬥，普通敵人與菁英開場獲得 <span class="hl-b">1</span> 層「安全碼」，首領獲得 <span class="hl-y">2</span> 層（日月雙子星各 <span class="hl-b">1</span> 層、終焉「CodeName:Lee」為 <span class="hl-b">1</span> 層）。'));
     }
     if (C.powerRetain > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'power_retain', `${C.powerRetain * 12}`, '固守壁壘', '🔒', `回合結束時最多保留 <span class="hl-b">${C.powerRetain * 12}</span> 點格擋至下回合。`));
-    if (C.powerAes > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'power_aes', `+${C.powerAes}`, '矩陣增幅', '💠', `每次 AES Round 爆發額外造成 <span class="hl-b">+${C.powerAes}</span> 全體傷害。`));
+    if (C.aesFocus) hbFrag.appendChild(createStatusBadge(C.aesFocus > 0 ? 'mb-blk' : 'mb-vuln', 'aes_focus', C.aesFocus > 0 ? `+${C.aesFocus}` : String(C.aesFocus), '運算力', '💠', `所有【刃／盾／蝕】節點的被動與激發數值${C.aesFocus > 0 ? '提高' : '降低'} <span class="hl-b">${Math.abs(C.aesFocus)}</span> 點。`));
+    if (C.aesBiasLoss > 0) hbFrag.appendChild(createStatusBadge('mb-vuln', 'aes_bias', `-${C.aesBiasLoss}`, '偏置衰退', '📉', `每回合開始時失去 <span class="hl-r">${C.aesBiasLoss}</span> 點運算力。`));
+    if (C.aesBuffer > 0) hbFrag.appendChild(createStatusBadge('mb-blk', 'aes_buffer', `${C.aesBuffer}`, '絕對緩衝', '🛡️', `阻擋接下來 <span class="hl-b">${C.aesBuffer}</span> 次生命值傷害（直接降為 0）。`));
+    if (C.aesLoop > 0) hbFrag.appendChild(createStatusBadge('mb-blk', 'aes_loop', `${C.aesLoop}`, '鏈式迴圈', '∞', `每回合開始時，額外觸發最左側節點的被動效果 <span class="hl-b">${C.aesLoop}</span> 次。`));
+    if (C.aesStorm > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'aes_storm', `${C.aesStorm}`, '風暴協議', '⚡', `每當你打出 1 張能力牌時，裝載 <span class="hl-b">${C.aesStorm}</span> 枚【刃】節點。`));
+    if (C.aesEcho > 0) hbFrag.appendChild(createStatusBadge('mb-blk', 'aes_echo', `${Math.max(0, C.aesEcho - (C.aesEchoUsedThisTurn || 0))}/${C.aesEcho}`, '回聲協議', '🔊', `每回合前 <span class="hl-b">${C.aesEcho}</span> 張打出的牌會額外再打出 1 次（本回剩餘 ${Math.max(0, C.aesEcho - (C.aesEchoUsedThisTurn || 0))} 次）。`));
+    if (C.aesRepair > 0) hbFrag.appendChild(createStatusBadge('mb-poison', 'aes_repair', `+${C.aesRepair}`, '自我修復', '💚', `戰鬥勝利後回復 <span class="hl-b">${C.aesRepair}</span> 點生命值。`));
+    if (C.aesStatic > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'aes_static', `${C.aesStatic}`, '靜態釋放', '⚡', `每當受到敵人攻擊而失去生命時，裝載 <span class="hl-b">${C.aesStatic}</span> 枚【刃】節點。`));
+    if (C.aesFullFocus > 0) hbFrag.appendChild(createStatusBadge('mb-blk', 'power_arch', `+${C.aesFullFocus}`, '陣列擴容', '💠', `回合結束時若矩陣槽位已滿，獲得 <span class="hl-b">+${C.aesFullFocus}</span> 運算力。`));
+    if (C.aesRetainHand) hbFrag.appendChild(createStatusBadge('mb-blk', 'aes_retain_hand', '', '均衡保留', '⚖️', `本回合結束時保留所有非虛無手牌。`));
     if (C.powerDesMirror > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'power_mirror', C.powerDesMirror > 1 ? `${C.powerDesMirror}` : '', '雙態過載', '☯️', `每次切換 L/R 姿態獲 <span class="hl-b">${C.powerDesMirror * 3}</span> 格擋並對隨機敵人觸發 <span class="hl-b">${C.powerDesMirror}</span> 次 3 點傷害。`));
     if (C.powerDesFlow > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'power_flow', `${C.flowStanceCounter || 0}/2`, '流轉架勢', '🔁', `每切換 2 次 L/R 姿態，抽 <span class="hl-b">${C.powerDesFlow}</span> 張牌（目前 ${C.flowStanceCounter || 0}/2）。`));
     if (C.powerDesBlade > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'power_blade', `+${C.powerDesBlade}`, '劍聖架勢', '⚔️', `每回合開始時獲 ${C.powerDesBlade} 點力量，並切至 L 態。`));
@@ -18454,18 +20192,15 @@ function renderCombat() {
     if (C.powerTdesQuarantine > 0) hbFrag.appendChild(createStatusBadge('mb-blk', 'power_quarantine', `${C.powerTdesQuarantine * 8}`, '緊急隔離', '🚨', `抽到狀態或詛咒牌時，額外抽 <span class="hl-b">${C.powerTdesQuarantine}</span> 張牌並對全體造成 <span class="hl-b">${C.powerTdesQuarantine * 8}</span> 傷害。`));
     if (C.powerTdesCounter > 0) hbFrag.appendChild(createStatusBadge('mb-blk', 'power_counter', `${C.powerTdesCounter * 11}`, '反擊封釘', '📌', `受到攻擊時對攻擊者反擊 <span class="hl-b">${C.powerTdesCounter * 6}</span> 傷；完全格擋改為反擊 <span class="hl-b">${C.powerTdesCounter * 11}</span> 傷。`));
     if (C.powerTdesDraw > 0) hbFrag.appendChild(createStatusBadge('mb-weak', 'power_draw', `${C.powerTdesDraw}`, '灰燼汲取', '🃏', `每回合前 2 張牌進入消耗堆時，各額外抽 ${C.powerTdesDraw} 張牌。`));
-    if (C.powerAesMana > 0) hbFrag.appendChild(createStatusBadge('mb-blk', 'power_mana', `+${C.powerAesMana}`, '魔力回流', '💧', `每次觸發 AES 爆發時，額外獲得 <span class="hl-b">${C.powerAesMana}</span> 點能量。`));
-    if (C.powerAesArch > 0) hbFrag.appendChild(createStatusBadge('mb-blk', 'power_arch', `${C.powerAesArch}`, '矩陣主宰', '🌟', `每回合開始自動點亮 <span class="hl-b">${C.powerAesArch}</span> 個矩陣步驟並獲 <span class="hl-b">${C.powerAesArch * 3}</span> 格擋。`));
     if (C.powerDesParity > 0) hbFrag.appendChild(createStatusBadge('mb-blk', 'power_des_parity', `${C.powerDesParity * 16}`, '終輪護陣', '🔰', `每回合保留最多 ${C.powerDesParity * 16} 點格擋。第 2 次換位時獲得 ${C.powerDesParity * 7} 點格擋。`));
     if (C.powerTdesGate > 0) hbFrag.appendChild(createStatusBadge('mb-weak', 'power_tdes_gate', `${C.powerTdesGate}`, '三重鑄門', '🚪', `在 D 態開始回合時，獲得 ${C.powerTdesGate * 5} 點格擋並額外抽 ${C.powerTdesGate} 張牌。`));
-    if (C.powerAesInverse > 0) hbFrag.appendChild(createStatusBadge('mb-blk', 'power_aes_inverse', `${C.powerAesInverse}`, '逆矩陣封存', '🔷', `每回合第 1 次點亮新的矩陣步驟時，獲得 ${C.powerAesInverse} 點格擋。`));
     hb.appendChild(hbFrag);
   }
 
   const mb = document.getElementById('hero-mech-bar');
   const mbSig = G.hero.id === 'DES' ? `DES:${C.desStance}`
     : G.hero.id === '3DES' ? `3DES:${C.tdesStage}:${C.tdesHealed}:${C.powerTdesEternal}`
-    : `AES:${C.isFinalAes ? 1 : 0}:${C.aesSteps.map(b => b ? 1 : 0).join('')}`;
+    : `AES:${C.aesMaxSlots}:${C.aesFocus}:${(C.aesSlots || []).join(',')}`;
   if (mb.dataset.sig !== mbSig) {
     mb.dataset.sig = mbSig;
     if (G.hero.id === 'DES') {
@@ -18498,12 +20233,40 @@ function renderCombat() {
       };
       mb.onmouseleave = hideInfoPopup;
     } else {
-      mb.onmouseenter = null; mb.onmouseleave = null;
-      const lbl = ['Sub', 'Shift', 'Mix', 'Key'];
-      mb.innerHTML = lbl.map((t, i) => {
-        const sk = (C.isFinalAes && i === 2);
-        return `<span class="mech-pip ${sk?'skip':(C.aesSteps[i]?'on-aes':'')}">${t}</span>`;
-      }).join('');
+      const slots = C.aesSlots || [];
+      const maxS = C.aesMaxSlots || 4;
+      const htmlSlots = [];
+      for (let i = 0; i < maxS; i++) {
+        const type = slots[i];
+        if (!type) {
+          htmlSlots.push(`<span class="mech-pip aes-slot aes-empty" style="cursor:help;">▫ 空</span>`);
+        } else {
+          const v = getAesNodeVals(C, type);
+          const isNext = (i === 0);
+          htmlSlots.push(`<span class="mech-pip aes-slot ${v.cls}${isNext ? ' aes-next' : ''}" style="cursor:help;">${v.icon}${v.label} ${v.passive}/${v.evoke}</span>`);
+        }
+      }
+      mb.innerHTML = htmlSlots.join('');
+      mb.onmouseenter = () => {
+        if (activeDrag) return;
+        const pop = document.getElementById('sts-info-popup');
+        const subV = getAesNodeVals(C, 'sub');
+        const shV = getAesNodeVals(C, 'shift');
+        const mxV = getAesNodeVals(C, 'mix');
+        pop.innerHTML = `
+          <div class="sts-tip-card">
+            <div class="sts-tip-title"><span>AES 狀態矩陣槽 (${slots.length}/${maxS})</span><span>💠</span></div>
+            <div class="sts-tip-body">
+              目前運算力：<span class="hl-y">${C.aesFocus > 0 ? '+' + C.aesFocus : C.aesFocus}</span>（左起第 1 格為下次激發目標）<br>
+              ⚡ <span class="hl-b">刃</span>：回合末打 <b>${subV.passive}</b> ｜ 激發打 <b>${subV.evoke}</b><br>
+              🛡️ <span class="hl-b">盾</span>：回合末 <b>+${shV.passive}</b> 盾 ｜ 激發 <b>+${shV.evoke}</b> 盾（不吃脆弱）<br>
+              🧪 <span class="hl-b">蝕</span>：回合末 <b>+${mxV.passive}</b> 侵蝕 ｜ 激發全體 <b>+${mxV.evoke}</b> 侵蝕並引爆<br>
+              🔑 <span class="hl-y">鑰</span>：回合開始 <b>+1</b> 能 ｜ 激發 <b>+2</b> 能
+            </div>
+          </div>`;
+        positionInfoPopup(mb.getBoundingClientRect());
+      };
+      mb.onmouseleave = hideInfoPopup;
     }
   }
 
@@ -18892,7 +20655,7 @@ function winCombat() {
   if (C.kind === 'elite') G.elitesDefeated = (G.elitesDefeated || 0) + 1;
   if (C.kind === 'boss' || C.kind === 'final_boss' || C.kind === 'primordial_boss') G.bossesDefeated = (G.bossesDefeated || 0) + 1;
   const emergencyHeal = G.relics.includes('rel_meat_bone') && G.hp <= G.maxHp * 0.5 ? 10 : 0;
-  const victoryHeal = (G.relics.includes('rel_dh') ? 5 : 0) + (G.relics.includes('rel_ede') ? 5 : 0);
+  const victoryHeal = (G.relics.includes('rel_dh') ? 5 : 0) + (G.relics.includes('rel_ede') ? 5 : 0) + (C.aesRepair || 0);
   G.hp = Math.min(G.maxHp, G.hp + emergencyHeal + victoryHeal);
   updateTopBar();
 
@@ -21452,7 +23215,7 @@ int main() {
         << "<meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n"
         << "<meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\">\n"
         << "<meta name=\"theme-color\" content=\"#0a0d14\">\n"
-        << "<title>Crypto Spire · 密碼學尖塔 v1.4.1</title>\n"
+        << "<title>Crypto Spire · 密碼學尖塔 v1.4.2 beta</title>\n"
         << "<style>\n";
     writeCSS(out);
     out << "</style>\n"
