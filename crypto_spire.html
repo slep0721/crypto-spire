@@ -1827,6 +1827,10 @@ body.fast-mode .inquisitor-scale-cutin { --inq-dur: 0.94s; }
 .hl-r { color: #eda39a; font-weight: 800; }
 
 .hero-mech-bar { display: flex; gap: 5px; margin-bottom: 6px; flex-wrap: nowrap; }
+.hero-mech-bar.aes-orb-bar {
+  align-items: flex-end; justify-content: center; gap: 10px;
+  margin-bottom: 10px; padding-top: 8px; overflow: visible;
+}
 .mech-pip {
   padding: 2px 8px; border-radius: 4px; font-size: 0.72rem; font-weight: 800; font-family: var(--sts-serif);
   white-space: nowrap;
@@ -1836,13 +1840,72 @@ body.fast-mode .inquisitor-scale-cutin { --inq-dur: 0.94s; }
 .mech-pip.on-des { background: rgba(156, 98, 28, 0.42); border-color: #d8b566; color: #f7e6bd; }
 .mech-pip.on-tdes { background: rgba(114, 60, 148, 0.42); border-color: #b88fd4; color: #eedcf7; }
 .mech-pip.on-aes { background: rgba(42, 102, 122, 0.48); border-color: #7ebfd4; color: #e0f1f7; }
-.mech-pip.aes-slot { padding: 2px 6px; font-size: 0.7rem; display: inline-flex; align-items: center; gap: 3px; position: relative; }
-.mech-pip.aes-empty { background: rgba(14, 22, 32, 0.72); border-style: dashed; border-color: rgba(125, 211, 252, 0.35); color: #64748b; }
-.mech-pip.aes-sub { background: rgba(2, 132, 199, 0.42); border-color: #38bdf8; color: #e0f2fe; box-shadow: 0 0 8px rgba(56, 189, 248, 0.32); }
-.mech-pip.aes-shift { background: rgba(3, 105, 161, 0.44); border-color: #bae6fd; color: #f0f9ff; box-shadow: 0 0 8px rgba(186, 230, 253, 0.3); }
-.mech-pip.aes-mix { background: rgba(6, 95, 70, 0.5); border-color: #34d399; color: #d1fae5; box-shadow: 0 0 8px rgba(52, 211, 153, 0.32); }
-.mech-pip.aes-key { background: rgba(146, 64, 14, 0.52); border-color: #fde047; color: #fef9c3; box-shadow: 0 0 8px rgba(253, 224, 71, 0.34); }
-.mech-pip.aes-next { box-shadow: 0 0 0 1.5px #fde047, 0 0 10px rgba(253, 224, 71, 0.55); }
+/* AES 故障機器人風格圓形球體槽位 */
+.mech-pip.aes-slot {
+  width: 44px; height: 44px; padding: 0; border-radius: 50%; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center; position: relative;
+  margin-bottom: var(--orb-arc, 0px); overflow: visible;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.mech-pip.aes-empty {
+  background: radial-gradient(circle at 42% 38%, rgba(22, 38, 56, 0.62) 0%, rgba(10, 18, 28, 0.84) 100%);
+  border: 2px dashed rgba(125, 211, 252, 0.46);
+  box-shadow: inset 0 0 10px rgba(8, 20, 34, 0.85), 0 0 8px rgba(56, 189, 248, 0.14);
+  color: rgba(148, 163, 184, 0.55);
+}
+.mech-pip.aes-empty::before {
+  content: ""; position: absolute; inset: 7px; border-radius: 50%;
+  border: 1px solid rgba(125, 211, 252, 0.22); pointer-events: none;
+}
+.mech-pip.aes-slot:not(.aes-empty)::before {
+  content: ""; position: absolute; top: 5px; left: 8px; width: 13px; height: 8px; border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 100%);
+  transform: rotate(-26deg); pointer-events: none;
+}
+.mech-pip.aes-sub {
+  background: radial-gradient(circle at 36% 32%, #e0f2fe 0%, #38bdf8 34%, #0284c7 68%, #082f49 100%);
+  border: 2px solid #7dd3fc; color: #f0f9ff;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.7), inset 0 2px 6px rgba(255, 255, 255, 0.52), inset 0 -4px 8px rgba(8, 47, 73, 0.82);
+}
+.mech-pip.aes-shift {
+  background: radial-gradient(circle at 34% 30%, #ffffff 0%, #bae6fd 36%, #38bdf8 68%, #0c4a6e 100%);
+  border: 2px solid #e0f2fe; color: #f8fafc;
+  box-shadow: 0 0 14px rgba(186, 230, 253, 0.68), inset 0 2px 7px rgba(255, 255, 255, 0.72), inset 0 -4px 8px rgba(12, 74, 110, 0.78);
+}
+.mech-pip.aes-mix {
+  background: radial-gradient(circle at 36% 32%, #ecfdf5 0%, #34d399 34%, #059669 68%, #064e3b 100%);
+  border: 2px solid #6ee7b7; color: #ecfdf5;
+  box-shadow: 0 0 14px rgba(52, 211, 153, 0.72), inset 0 2px 6px rgba(236, 253, 245, 0.56), inset 0 -4px 8px rgba(6, 78, 59, 0.84);
+}
+.mech-pip.aes-key {
+  background: radial-gradient(circle at 36% 32%, #fffbeb 0%, #fde047 36%, #d97706 70%, #78350f 100%);
+  border: 2px solid #fef08a; color: #fffbeb;
+  box-shadow: 0 0 15px rgba(253, 224, 71, 0.76), inset 0 2px 6px rgba(255, 255, 255, 0.66), inset 0 -4px 8px rgba(120, 53, 15, 0.82);
+}
+.mech-pip.aes-next::after {
+  content: ""; position: absolute; inset: -5px; border-radius: 50%;
+  border: 2px dashed #fde047;
+  box-shadow: 0 0 12px rgba(253, 224, 71, 0.55);
+  pointer-events: none; animation: aesNextSpin 8s linear infinite;
+}
+@keyframes aesNextSpin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.aes-orb-ico {
+  font-size: 1.08rem; line-height: 1; margin-top: -4px;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.85)); pointer-events: none;
+}
+.aes-orb-nums {
+  position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%);
+  padding: 0 5px; border-radius: 999px; line-height: 1.25;
+  font-size: 0.62rem; font-weight: 900; font-family: Consolas, var(--sts-serif), monospace;
+  background: rgba(8, 13, 22, 0.92); border: 1px solid rgba(226, 232, 240, 0.34);
+  color: #94a3b8; white-space: nowrap; pointer-events: none; z-index: 3;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+}
+.aes-orb-nums .orb-p { color: #e0f2fe; }
+.aes-orb-nums .orb-e { color: #fde047; }
 .mech-pip.aes-slot.aes-enter { animation: aesSlotEnter 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
 .mech-pip.aes-slot.aes-firing { animation: aesSlotFire 0.36s cubic-bezier(0.22, 1, 0.36, 1); z-index: 6; }
 .mech-pip.aes-slot.aes-evoking { animation: aesSlotEvoke 0.38s cubic-bezier(0.16, 1, 0.3, 1); z-index: 8; }
@@ -1989,14 +2052,18 @@ body.fast-mode .energy-orb.orb-key-burst {
   animation-duration: 0.24s !important;
 }
 @media (prefers-reduced-motion: reduce) {
-  .unit-hp-poison::after { animation: none; }
+  .unit-hp-poison::after, .mech-pip.aes-next::after { animation: none; }
   .aes-beam-wrap, .aes-sub-impact, .aes-shift-dome, .aes-arc-orb, .poison-splash-vfx, .aes-key-burst, .aes-evoke-ring {
     animation-duration: 0.16s !important;
   }
 }
 @media (max-width: 760px), (max-height: 540px) {
   .hero-mech-bar { flex-wrap: wrap; justify-content: center; max-width: min(230px, 44vw); }
-  .mech-pip.aes-slot { padding: 1px 5px; font-size: 0.62rem; gap: 2px; }
+  .hero-mech-bar.aes-orb-bar { gap: 7px 6px; margin-bottom: 6px; padding-top: 2px; max-width: min(240px, 46vw); }
+  .mech-pip.aes-slot { width: 32px; height: 32px; padding: 0; margin-bottom: 0 !important; }
+  .mech-pip.aes-next::after { inset: -4px; border-width: 1.6px; }
+  .aes-orb-ico { font-size: 0.84rem; margin-top: -3px; }
+  .aes-orb-nums { bottom: -5px; padding: 0 3.5px; font-size: 0.54rem; }
   .aes-sub-impact { width: 62px; height: 62px; margin: -31px 0 0 -31px; }
   .aes-sub-impact.is-evoke { width: 82px; height: 82px; margin: -41px 0 0 -41px; }
   .aes-shift-dome { width: 92px; height: 98px; margin: -49px 0 0 -46px; }
@@ -2008,11 +2075,21 @@ body.fast-mode .energy-orb.orb-key-burst {
   .aes-evoke-ring { width: 48px; height: 48px; margin: -24px 0 0 -24px; }
   .inq-scale-banner { padding: 6px 18px; }
 }
+@media (max-height: 540px) and (min-width: 560px) {
+  .hero-mech-bar.aes-orb-bar { flex-wrap: nowrap; max-width: none; gap: 5px; }
+  .mech-pip.aes-slot { width: 31px; height: 31px; }
+}
 @media (max-width: 640px) {
+  .hero-mech-bar.aes-orb-bar { flex-wrap: wrap; max-width: 122px; gap: 8px 6px; }
+  .mech-pip.aes-slot { width: 32px; height: 32px; }
   .aes-shift-dome { width: 82px; height: 88px; margin: -44px 0 0 -41px; }
   .aes-shift-dome.is-evoke { width: 100px; height: 106px; margin: -53px 0 0 -50px; }
 }
 @media (max-height: 360px) {
+  .hero-mech-bar.aes-orb-bar { flex-wrap: nowrap; max-width: none; gap: 4px; margin-bottom: 5px; }
+  .mech-pip.aes-slot { width: 28px; height: 28px; }
+  .aes-orb-ico { font-size: 0.74rem; margin-top: -2px; }
+  .aes-orb-nums { bottom: -5px; padding: 0 3px; font-size: 0.5rem; }
   .inquisitor-scale-cutin { gap: 4px; }
   .inq-scale-stage { width: min(220px, 54vw, 52vh); }
   .inq-scale-banner { padding: 4px 14px; }
@@ -4227,6 +4304,8 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
   #battle-stage.has-multi-3 .hero-side { flex: 0 0 auto; max-width: 96px; gap: 2px; }
   #battle-stage.has-multi-3 .hero-unit { max-width: 96px; }
   #battle-stage.has-multi-3 .hero-mech-bar { gap: 3px; transform: scale(0.76); transform-origin: bottom center; margin-bottom: 2px; }
+  #battle-stage.has-multi-3 .hero-mech-bar.aes-orb-bar { transform: none; max-width: 106px; gap: 7px 5px; margin-bottom: 5px; }
+  #battle-stage.has-multi-3 .hero-mech-bar.aes-orb-bar .mech-pip.aes-slot { width: 29px; height: 29px; padding: 0; }
   #battle-stage.has-multi-3 .mech-pip { padding: 1px 5px; font-size: 0.66rem; }
   #battle-stage.has-multi-3 #hero-sprite svg { max-height: 62px; max-width: 64px; }
   #battle-stage.has-multi-3 .hero-unit .unit-hp-wrap { width: 76px; }
@@ -20313,6 +20392,7 @@ function renderCombat() {
   }
 
   const mb = document.getElementById('hero-mech-bar');
+  if (mb && mb.classList) mb.classList.toggle('aes-orb-bar', G.hero.id === 'AES');
   const mbSig = G.hero.id === 'DES' ? `DES:${C.desStance}`
     : G.hero.id === '3DES' ? `3DES:${C.tdesStage}:${C.tdesHealed}:${C.powerTdesEternal}`
     : `AES:${C.aesMaxSlots}:${C.aesFocus}:${(C.aesSlots || []).join(',')}`;
@@ -20351,14 +20431,17 @@ function renderCombat() {
       const slots = C.aesSlots || [];
       const maxS = C.aesMaxSlots || 4;
       const htmlSlots = [];
+      const mid = (maxS - 1) / 2;
       for (let i = 0; i < maxS; i++) {
         const type = slots[i];
+        const norm = mid > 0 ? (i - mid) / mid : 0;
+        const arcPx = Math.round((1 - norm * norm) * (maxS >= 5 ? 11 : 9));
         if (!type) {
-          htmlSlots.push(`<span class="mech-pip aes-slot aes-empty" data-slot-idx="${i}" style="cursor:help;">▫ 空</span>`);
+          htmlSlots.push(`<span class="mech-pip aes-slot aes-empty" data-slot-idx="${i}" style="--orb-arc:${arcPx}px;cursor:help;" aria-label="空矩陣槽位"></span>`);
         } else {
           const v = getAesNodeVals(C, type);
           const isNext = (i === 0);
-          htmlSlots.push(`<span class="mech-pip aes-slot ${v.cls}${isNext ? ' aes-next' : ''}" data-slot-idx="${i}" style="cursor:help;">${v.icon}${v.label} ${v.passive}/${v.evoke}</span>`);
+          htmlSlots.push(`<span class="mech-pip aes-slot ${v.cls}${isNext ? ' aes-next' : ''}" data-slot-idx="${i}" style="--orb-arc:${arcPx}px;cursor:help;" aria-label="${v.label}節點 ${v.passive}/${v.evoke}"><span class="aes-orb-ico">${v.icon}</span><span class="aes-orb-nums"><b class="orb-p">${v.passive}</b>/<b class="orb-e">${v.evoke}</b></span></span>`);
         }
       }
       mb.innerHTML = htmlSlots.join('');
