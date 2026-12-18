@@ -1373,7 +1373,11 @@ body.fast-mode .lee-cutin-portrait { animation-duration: 0.78s; }
   box-shadow: 0 0 24px 4px rgba(176,124,209,0.62);
   animation: auraGlowFade 0.42s ease;
 }
-.aura-pulse-blue, .aura-pulse-gold, .aura-pulse-purple { animation: auraScalePulse 0.42s ease; }
+.aura-pulse-green::after {
+  box-shadow: 0 0 26px 5px rgba(52,211,153,0.72);
+  animation: auraGlowFade 0.46s ease;
+}
+.aura-pulse-blue, .aura-pulse-gold, .aura-pulse-purple, .aura-pulse-green { animation: auraScalePulse 0.42s ease; }
 @keyframes auraScalePulse {
   0%, 100% { transform: scale3d(1, 1, 1); }
   45%      { transform: scale3d(1.03, 1.03, 1); }
@@ -1460,10 +1464,47 @@ body.fast-mode .lee-cutin-portrait { animation-duration: 0.78s; }
   background: linear-gradient(180deg, #74bdd4 0%, #3d87a3 55%, #23586e 100%);
   box-shadow: inset 0 1px 0 rgba(224, 244, 250, 0.5);
 }
+.unit-hp-wrap.has-poison:not(.has-block) {
+  border-color: #34d399;
+  box-shadow: 0 0 9px rgba(52, 211, 153, 0.48), 0 2px 6px rgba(0,0,0,0.85);
+}
+.unit-hp-wrap.poison-lethal {
+  border-color: #4ade80 !important;
+  box-shadow: 0 0 12px rgba(74, 222, 128, 0.8), 0 2px 6px rgba(0,0,0,0.85) !important;
+}
+.unit-hp-poison {
+  display: none; position: absolute; top: 0; bottom: 0; left: 0; width: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(180deg, #4ade80 0%, #16a34a 58%, #14532d 100%);
+  box-shadow: inset 1px 0 0 rgba(220, 252, 231, 0.88), inset 0 1px 0 rgba(187, 247, 208, 0.55);
+  transition: left 0.24s ease-out, width 0.24s ease-out;
+  overflow: hidden;
+}
+.unit-hp-poison.show { display: block; }
+.unit-hp-poison::after {
+  content: ""; position: absolute; inset: 0; width: calc(100% + 14px);
+  background: repeating-linear-gradient(-55deg, rgba(187, 247, 208, 0.24) 0 4px, transparent 4px 10px);
+  animation: poisonBarFlow 1.25s linear infinite;
+}
+.unit-hp-wrap.poison-lethal .unit-hp-poison {
+  background: linear-gradient(180deg, #86efac 0%, #22c55e 52%, #15803d 100%);
+  box-shadow: inset 0 0 8px rgba(220, 252, 231, 0.72);
+}
 .unit-hp-txt {
-  position: absolute; inset: 0; display: grid; place-items: center;
+  position: absolute; inset: 0; z-index: 3; display: grid; place-items: center;
   font-size: 0.74rem; font-weight: 900; color: #fdf8ee;
   text-shadow: 0 1px 3px #000, -1px 0 1px rgba(0,0,0,0.8), 1px 0 1px rgba(0,0,0,0.8);
+}
+.unit-hp-wrap.poison-lethal .unit-hp-txt {
+  color: #ecfdf5;
+  text-shadow: 0 0 6px rgba(34, 197, 94, 0.92), 0 1px 3px #000, -1px 0 1px #052e16, 1px 0 1px #052e16;
+}
+.unit-hp-wrap.poison-lethal .unit-hp-txt::before {
+  content: "☠ "; color: #bbf7d0; font-size: 0.68rem;
+}
+.enemies-wrap.multi-3 .unit-hp-wrap.poison-lethal .unit-hp-txt::before { content: ""; }
+@keyframes poisonBarFlow {
+  0%   { transform: translate3d(-12px, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
 }
 .hp-block-shield {
   display: none; position: absolute; left: -14px; top: 50%; transform: translateY(-50%);
@@ -1621,6 +1662,157 @@ body.fast-mode .lee-cutin-portrait { animation-duration: 0.78s; }
 .mech-pip.aes-mix { background: rgba(6, 95, 70, 0.5); border-color: #34d399; color: #d1fae5; box-shadow: 0 0 8px rgba(52, 211, 153, 0.32); }
 .mech-pip.aes-key { background: rgba(146, 64, 14, 0.52); border-color: #fde047; color: #fef9c3; box-shadow: 0 0 8px rgba(253, 224, 71, 0.34); }
 .mech-pip.aes-next { box-shadow: 0 0 0 1.5px #fde047, 0 0 10px rgba(253, 224, 71, 0.55); }
+.mech-pip.aes-slot.aes-enter { animation: aesSlotEnter 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+.mech-pip.aes-slot.aes-firing { animation: aesSlotFire 0.36s cubic-bezier(0.22, 1, 0.36, 1); z-index: 6; }
+.mech-pip.aes-slot.aes-evoking { animation: aesSlotEvoke 0.38s cubic-bezier(0.16, 1, 0.3, 1); z-index: 8; }
+@keyframes aesSlotEnter {
+  0%   { opacity: 0.2; transform: scale3d(0.55, 0.55, 1) translate3d(0, 5px, 0); filter: brightness(1.75); }
+  58%  { opacity: 1; transform: scale3d(1.16, 1.16, 1) translate3d(0, -2px, 0); filter: brightness(1.3); }
+  100% { opacity: 1; transform: scale3d(1, 1, 1) translate3d(0, 0, 0); filter: brightness(1); }
+}
+@keyframes aesSlotFire {
+  0%   { transform: scale3d(1, 1, 1) translate3d(0, 0, 0); filter: brightness(1); }
+  38%  { transform: scale3d(1.26, 1.26, 1) translate3d(0, -5px, 0); filter: brightness(1.75) drop-shadow(0 0 10px currentColor); }
+  100% { transform: scale3d(1, 1, 1) translate3d(0, 0, 0); filter: brightness(1); }
+}
+@keyframes aesSlotEvoke {
+  0%   { transform: scale3d(1, 1, 1) translate3d(0, 0, 0); filter: brightness(1); }
+  42%  { transform: scale3d(1.42, 1.42, 1) translate3d(0, -8px, 0); filter: brightness(2.2) drop-shadow(0 0 16px #fff); }
+  100% { transform: scale3d(0.82, 0.82, 1) translate3d(0, -12px, 0); opacity: 0.2; }
+}
+.energy-orb.orb-key-surge { animation: energyKeySurge 0.44s cubic-bezier(0.22, 1, 0.36, 1); }
+.energy-orb.orb-key-burst { animation: energyKeyBurst 0.58s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes energyKeySurge {
+  0%   { transform: scale3d(1, 1, 1); filter: brightness(1); }
+  40%  { transform: scale3d(1.18, 1.18, 1); filter: brightness(1.55) drop-shadow(0 0 18px #fde047); }
+  100% { transform: scale3d(1, 1, 1); filter: brightness(1); }
+}
+@keyframes energyKeyBurst {
+  0%   { transform: scale3d(1, 1, 1); filter: brightness(1); }
+  34%  { transform: scale3d(1.3, 1.3, 1); filter: brightness(1.9) drop-shadow(0 0 28px #fde047); }
+  100% { transform: scale3d(1, 1, 1); filter: brightness(1); }
+}
+#aes-vfx-layer {
+  position: fixed; inset: 0; pointer-events: none; z-index: 82; overflow: hidden;
+}
+.aes-evoke-ring {
+  position: fixed; width: 74px; height: 74px; margin: -37px 0 0 -37px; border-radius: 50%;
+  border: 3px solid var(--aes-c, #38bdf8);
+  box-shadow: 0 0 22px var(--aes-c, #38bdf8), inset 0 0 14px var(--aes-c, #38bdf8);
+  animation: aesEvokeRing 0.46s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.aes-evoke-ring::after {
+  content: ""; position: absolute; inset: 12px; border-radius: 50%;
+  border: 2px dashed rgba(255,255,255,0.85);
+}
+@keyframes aesEvokeRing {
+  0%   { opacity: 0.98; transform: scale3d(0.26, 0.26, 1) rotate(0deg); }
+  55%  { opacity: 0.82; transform: scale3d(1.25, 1.25, 1) rotate(55deg); }
+  100% { opacity: 0; transform: scale3d(1.85, 1.85, 1) rotate(110deg); }
+}
+.aes-beam-wrap {
+  position: fixed; height: 34px; margin-top: -17px; transform-origin: 0 50%;
+  pointer-events: none; animation: aesBeamStrike 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.aes-beam-wrap.is-evoke {
+  height: 54px; margin-top: -27px; animation-duration: 0.48s;
+}
+.aes-beam-wrap svg { width: 100%; height: 100%; display: block; overflow: visible; }
+@keyframes aesBeamStrike {
+  0%   { opacity: 0; clip-path: inset(0 100% 0 0); filter: brightness(1.8); }
+  26%  { opacity: 1; clip-path: inset(0 0 0 0); filter: brightness(1.5); }
+  62%  { opacity: 0.95; clip-path: inset(0 0 0 0); }
+  100% { opacity: 0; clip-path: inset(0 0 0 42%); }
+}
+.aes-sub-impact {
+  position: fixed; width: 112px; height: 112px; margin: -56px 0 0 -56px;
+  pointer-events: none; animation: aesSubImpact 0.4s ease-out forwards;
+}
+.aes-sub-impact.is-evoke {
+  width: 162px; height: 162px; margin: -81px 0 0 -81px; animation-duration: 0.52s;
+}
+@keyframes aesSubImpact {
+  0%   { opacity: 0.2; transform: scale3d(0.35, 0.35, 1) rotate(-20deg); }
+  32%  { opacity: 1; transform: scale3d(1.14, 1.14, 1) rotate(6deg); }
+  100% { opacity: 0; transform: scale3d(1.52, 1.52, 1) rotate(24deg); }
+}
+.aes-shift-dome {
+  position: fixed; width: 144px; height: 154px; margin: -77px 0 0 -72px;
+  pointer-events: none; animation: aesShiftDome 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.aes-shift-dome.is-evoke {
+  width: 194px; height: 204px; margin: -102px 0 0 -97px; animation-duration: 0.6s;
+}
+@keyframes aesShiftDome {
+  0%   { opacity: 0; transform: scale3d(0.62, 0.62, 1) translate3d(0, 14px, 0); }
+  30%  { opacity: 1; transform: scale3d(1.06, 1.06, 1) translate3d(0, 0, 0); }
+  74%  { opacity: 0.92; transform: scale3d(1.02, 1.02, 1) translate3d(0, -3px, 0); }
+  100% { opacity: 0; transform: scale3d(1.18, 1.18, 1) translate3d(0, -10px, 0); }
+}
+.aes-arc-orb {
+  position: fixed; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%;
+  pointer-events: none;
+  animation: aesArcFly var(--dur, 0.34s) cubic-bezier(0.28, 0.08, 0.38, 1) forwards;
+}
+.aes-arc-orb.tone-mix {
+  background: radial-gradient(circle at 35% 35%, #ecfdf5 0%, #34d399 42%, #059669 85%, transparent 100%);
+  box-shadow: 0 0 16px #34d399, 0 0 28px rgba(16, 185, 129, 0.72);
+}
+.aes-arc-orb.tone-key {
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #fde047 45%, #d97706 88%, transparent 100%);
+  box-shadow: 0 0 18px #fde047, 0 0 30px rgba(245, 158, 11, 0.75);
+}
+.aes-arc-orb.is-evoke { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
+@keyframes aesArcFly {
+  0%   { opacity: 0.95; transform: translate3d(0, 0, 0) scale3d(0.75, 0.75, 1); }
+  48%  { opacity: 1; transform: translate3d(calc(var(--dx) * 0.5), calc(var(--dy) * 0.5 + var(--lift, -48px)), 0) scale3d(1.22, 1.22, 1); }
+  88%  { opacity: 1; transform: translate3d(var(--dx), var(--dy), 0) scale3d(1.06, 1.06, 1); }
+  100% { opacity: 0; transform: translate3d(var(--dx), var(--dy), 0) scale3d(0.35, 0.35, 1); }
+}
+.poison-splash-vfx {
+  position: absolute; top: 44%; left: 50%; width: 124px; height: 124px;
+  transform: translate3d(-50%, -50%, 0); pointer-events: none; z-index: 46;
+  animation: poisonSplash 0.46s ease-out forwards;
+}
+.poison-splash-vfx.is-big {
+  width: 168px; height: 168px; animation-duration: 0.56s;
+}
+@keyframes poisonSplash {
+  0%   { opacity: 0.15; transform: translate3d(-50%, -44%, 0) scale3d(0.42, 0.42, 1); }
+  28%  { opacity: 1; transform: translate3d(-50%, -50%, 0) scale3d(1.12, 1.12, 1); }
+  100% { opacity: 0; transform: translate3d(-50%, -62%, 0) scale3d(1.44, 1.44, 1); }
+}
+.aes-key-burst {
+  position: fixed; width: 118px; height: 118px; margin: -59px 0 0 -59px;
+  pointer-events: none; animation: aesKeyBurst 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.aes-key-burst.is-evoke {
+  width: 162px; height: 162px; margin: -81px 0 0 -81px; animation-duration: 0.58s;
+}
+@keyframes aesKeyBurst {
+  0%   { opacity: 0.25; transform: scale3d(0.4, 0.4, 1) rotate(-32deg); }
+  36%  { opacity: 1; transform: scale3d(1.15, 1.15, 1) rotate(8deg); }
+  100% { opacity: 0; transform: scale3d(1.52, 1.52, 1) rotate(42deg); }
+}
+body.fast-mode .aes-evoke-ring,
+body.fast-mode .aes-beam-wrap,
+body.fast-mode .aes-sub-impact,
+body.fast-mode .aes-shift-dome,
+body.fast-mode .aes-arc-orb,
+body.fast-mode .poison-splash-vfx,
+body.fast-mode .aes-key-burst,
+body.fast-mode .mech-pip.aes-slot.aes-firing,
+body.fast-mode .mech-pip.aes-slot.aes-evoking,
+body.fast-mode .energy-orb.orb-key-surge,
+body.fast-mode .energy-orb.orb-key-burst {
+  animation-duration: 0.24s !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .unit-hp-poison::after { animation: none; }
+  .aes-beam-wrap, .aes-sub-impact, .aes-shift-dome, .aes-arc-orb, .poison-splash-vfx, .aes-key-burst, .aes-evoke-ring {
+    animation-duration: 0.16s !important;
+  }
+}
 .mech-pip.skip { text-decoration: line-through; opacity: 0.35; }
 
 .dmg-pop {
@@ -4083,6 +4275,7 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
           <div class="unit-hp-wrap" id="hero-hp-wrap">
             <div class="unit-hp-track">
               <div class="unit-hp-fill" id="hero-hp-fill" style="width:100%"></div>
+              <div class="unit-hp-poison" id="hero-hp-poison"></div>
               <div class="unit-hp-txt" id="hero-hp-txt">75/75</div>
             </div>
             <div class="hp-block-shield" id="hero-block-shield">
@@ -16184,6 +16377,267 @@ function spawnSlashVFX(unitEl, color = '#fde047') {
   setTimeout(() => fx.remove(), 350);
 }
 
+function getAesVfxLayer() {
+  if (typeof document === 'undefined' || !document.body) return null;
+  let layer = document.getElementById('aes-vfx-layer');
+  if (!layer) {
+    layer = document.createElement('div');
+    layer.id = 'aes-vfx-layer';
+    layer.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(layer);
+  }
+  return layer;
+}
+
+function getElCenter(el, yRatio = 0.45) {
+  if (!el || typeof el.getBoundingClientRect !== 'function') return null;
+  const r = el.getBoundingClientRect();
+  if (!r || (r.width === 0 && r.height === 0)) return null;
+  return { x: r.left + r.width * 0.5, y: r.top + r.height * yRatio };
+}
+
+function getAesSlotCenter(slotIdx = 0) {
+  if (typeof document === 'undefined') return null;
+  const mb = document.getElementById('hero-mech-bar');
+  const slotEl = (mb && typeof mb.querySelector === 'function')
+    ? (mb.querySelector(`.aes-slot[data-slot-idx="${slotIdx}"]`) || mb.querySelector('.aes-slot'))
+    : null;
+  return getElCenter(slotEl, 0.5) || getElCenter(mb, 0.5) || getElCenter(document.getElementById('hero-unit'), 0.25);
+}
+
+function pulseAesSlot(slotIdx, cls) {
+  if (typeof document === 'undefined' || slotIdx < 0) return;
+  const mb = document.getElementById('hero-mech-bar');
+  if (!mb || typeof mb.querySelector !== 'function') return;
+  const slotEl = mb.querySelector(`.aes-slot[data-slot-idx="${slotIdx}"]`);
+  if (!slotEl || !slotEl.classList) return;
+  slotEl.classList.remove('aes-enter', 'aes-firing', 'aes-evoking');
+  void slotEl.offsetWidth;
+  slotEl.classList.add(cls);
+  setTimeout(() => { if (slotEl.isConnected) slotEl.classList.remove(cls); }, 420);
+}
+
+function pulseEnergyOrb(big = false) {
+  if (typeof document === 'undefined') return;
+  const orb = document.getElementById('energy-orb');
+  if (!orb || !orb.classList) return;
+  const cls = big ? 'orb-key-burst' : 'orb-key-surge';
+  orb.classList.remove('orb-key-surge', 'orb-key-burst');
+  void orb.offsetWidth;
+  orb.classList.add(cls);
+  setTimeout(() => { if (orb.isConnected) orb.classList.remove(cls); }, 620);
+}
+
+let aesVfxUid = 0;
+
+function spawnPoisonSplashVfx(unitEl, big = false) {
+  if (!unitEl || typeof document === 'undefined') return;
+  const gid = 'gPsSplash_' + (++aesVfxUid);
+  const fx = document.createElement('div');
+  fx.className = 'poison-splash-vfx' + (big ? ' is-big' : '');
+  fx.innerHTML = `<svg viewBox="0 0 140 140" width="100%" height="100%">
+    <defs>
+      <radialGradient id="${gid}" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ecfdf5" stop-opacity="0.95"/>
+        <stop offset="38%" stop-color="#34d399" stop-opacity="0.82"/>
+        <stop offset="76%" stop-color="#059669" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="#064e3b" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="70" cy="70" r="${big ? 58 : 44}" fill="url(#${gid})"/>
+    <circle cx="70" cy="70" r="${big ? 52 : 38}" fill="none" stroke="#86efac" stroke-width="${big ? 3.5 : 2.4}" stroke-dasharray="10 6"/>
+    <circle cx="38" cy="46" r="${big ? 9 : 6.5}" fill="#4ade80" stroke="#ecfdf5" stroke-width="1.5"/>
+    <circle cx="102" cy="44" r="${big ? 7.5 : 5.5}" fill="#34d399" stroke="#ecfdf5" stroke-width="1.5"/>
+    <circle cx="96" cy="98" r="${big ? 8.5 : 6}" fill="#22c55e" stroke="#ecfdf5" stroke-width="1.5"/>
+    <circle cx="44" cy="96" r="${big ? 6.5 : 4.5}" fill="#86efac"/>
+    <circle cx="70" cy="24" r="${big ? 6 : 4.5}" fill="#bbf7d0"/>
+    ${big ? '<path d="M26 70 Q48 44 70 70 T114 70" fill="none" stroke="#d1fae5" stroke-width="2.6" stroke-linecap="round"/>' : ''}
+  </svg>`;
+  unitEl.appendChild(fx);
+  pulseAura(unitEl, 'aura-pulse-green');
+  setTimeout(() => fx.remove(), big ? 600 : 500);
+}
+
+function spawnAesEvokeRing(origin, color) {
+  const layer = getAesVfxLayer();
+  if (!layer || !origin) return;
+  const ring = document.createElement('div');
+  ring.className = 'aes-evoke-ring';
+  ring.style.left = origin.x + 'px';
+  ring.style.top = origin.y + 'px';
+  ring.style.setProperty('--aes-c', color);
+  layer.appendChild(ring);
+  setTimeout(() => ring.remove(), 500);
+}
+
+function spawnAesSubBeam(origin, targetEl, isEvoke) {
+  const layer = getAesVfxLayer();
+  const dest = getElCenter(targetEl, 0.44);
+  if (!layer || !origin || !dest) return;
+  const dx = dest.x - origin.x;
+  const dy = dest.y - origin.y;
+  const dist = Math.max(24, Math.hypot(dx, dy));
+  const deg = Math.atan2(dy, dx) * (180 / Math.PI);
+
+  const beam = document.createElement('div');
+  beam.className = 'aes-beam-wrap' + (isEvoke ? ' is-evoke' : '');
+  beam.style.left = origin.x + 'px';
+  beam.style.top = origin.y + 'px';
+  beam.style.width = dist + 'px';
+  beam.style.transform = `rotate(${deg}deg)`;
+  const h = isEvoke ? 54 : 34;
+  const mid = h / 2;
+  const jag1 = isEvoke ? 13 : 8;
+  const jag2 = isEvoke ? -11 : -7;
+  beam.innerHTML = `<svg viewBox="0 0 ${dist.toFixed(1)} ${h}" preserveAspectRatio="none">
+    <path d="M0 ${mid} L${(dist*0.28).toFixed(1)} ${mid+jag1} L${(dist*0.56).toFixed(1)} ${mid+jag2} L${(dist*0.82).toFixed(1)} ${mid+jag1*0.65} L${dist.toFixed(1)} ${mid}"
+      fill="none" stroke="#38bdf8" stroke-width="${isEvoke ? 11 : 6}" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+    <path d="M0 ${mid} L${(dist*0.28).toFixed(1)} ${mid+jag1} L${(dist*0.56).toFixed(1)} ${mid+jag2} L${(dist*0.82).toFixed(1)} ${mid+jag1*0.65} L${dist.toFixed(1)} ${mid}"
+      fill="none" stroke="#e0f2fe" stroke-width="${isEvoke ? 4.2 : 2.5}" stroke-linecap="round" stroke-linejoin="round"/>
+    ${isEvoke ? `<path d="M0 ${mid} L${(dist*0.35).toFixed(1)} ${mid-15} L${(dist*0.7).toFixed(1)} ${mid+14} L${dist.toFixed(1)} ${mid}"
+      fill="none" stroke="#7dd3fc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>` : ''}
+  </svg>`;
+  layer.appendChild(beam);
+  setTimeout(() => beam.remove(), isEvoke ? 520 : 400);
+
+  const impact = document.createElement('div');
+  impact.className = 'aes-sub-impact' + (isEvoke ? ' is-evoke' : '');
+  impact.style.left = dest.x + 'px';
+  impact.style.top = dest.y + 'px';
+  impact.innerHTML = `<svg viewBox="0 0 120 120" width="100%" height="100%">
+    <polygon points="60,4 70,46 116,60 70,74 60,116 50,74 4,60 50,46" fill="#38bdf8" fill-opacity="0.72" stroke="#e0f2fe" stroke-width="2.4"/>
+    ${isEvoke ? '<polygon points="22,22 60,48 98,22 72,60 98,98 60,72 22,98 48,60" fill="#bae6fd" fill-opacity="0.78"/><circle cx="60" cy="60" r="46" fill="none" stroke="#7dd3fc" stroke-width="3"/>' : ''}
+    <circle cx="60" cy="60" r="${isEvoke ? 18 : 11}" fill="#ffffff" fill-opacity="0.92"/>
+  </svg>`;
+  layer.appendChild(impact);
+  setTimeout(() => impact.remove(), isEvoke ? 560 : 440);
+}
+
+function spawnAesShiftDome(heroEl, isEvoke) {
+  const layer = getAesVfxLayer();
+  const center = getElCenter(document.getElementById('hero-sprite') || heroEl, 0.5);
+  if (!layer || !center) return;
+  const gid = 'gShDome_' + (++aesVfxUid);
+  const dome = document.createElement('div');
+  dome.className = 'aes-shift-dome' + (isEvoke ? ' is-evoke' : '');
+  dome.style.left = center.x + 'px';
+  dome.style.top = center.y + 'px';
+  dome.innerHTML = `<svg viewBox="0 0 160 170" width="100%" height="100%">
+    <defs>
+      <radialGradient id="${gid}" cx="50%" cy="42%" r="55%">
+        <stop offset="0%" stop-color="#e0f2fe" stop-opacity="${isEvoke ? '0.46' : '0.32'}"/>
+        <stop offset="68%" stop-color="#38bdf8" stop-opacity="${isEvoke ? '0.34' : '0.2'}"/>
+        <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <polygon points="80,10 144,44 144,122 80,158 16,122 16,44" fill="url(#${gid})" stroke="#bae6fd" stroke-width="${isEvoke ? 4 : 2.6}"/>
+    <polygon points="80,26 128,52 128,114 80,142 32,114 32,52" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-dasharray="8 5"/>
+    <path d="M80 34 L112 52 V88 C112 108 98 124 80 132 C62 124 48 108 48 88 V52 Z" fill="rgba(186,230,253,0.18)" stroke="#e0f2fe" stroke-width="${isEvoke ? 2.8 : 2}"/>
+    ${isEvoke ? '<circle cx="80" cy="84" r="70" fill="none" stroke="#e0f2fe" stroke-width="2.4" stroke-dasharray="14 8" opacity="0.85"/>' : ''}
+  </svg>`;
+  layer.appendChild(dome);
+  pulseAura(heroEl, 'aura-pulse-blue');
+  setTimeout(() => dome.remove(), isEvoke ? 640 : 500);
+}
+
+function spawnAesArcOrb(origin, dest, tone, isEvoke, liftPx = -52) {
+  const layer = getAesVfxLayer();
+  if (!layer || !origin || !dest) return;
+  const orb = document.createElement('div');
+  orb.className = `aes-arc-orb tone-${tone}` + (isEvoke ? ' is-evoke' : '');
+  orb.style.left = origin.x + 'px';
+  orb.style.top = origin.y + 'px';
+  orb.style.setProperty('--dx', (dest.x - origin.x).toFixed(1) + 'px');
+  orb.style.setProperty('--dy', (dest.y - origin.y).toFixed(1) + 'px');
+  orb.style.setProperty('--lift', liftPx + 'px');
+  orb.style.setProperty('--dur', isEvoke ? '0.36s' : '0.32s');
+  layer.appendChild(orb);
+  setTimeout(() => orb.remove(), 440);
+}
+
+function spawnAesKeyBurst(pt, isEvoke) {
+  const layer = getAesVfxLayer();
+  if (!layer || !pt) return;
+  const burst = document.createElement('div');
+  burst.className = 'aes-key-burst' + (isEvoke ? ' is-evoke' : '');
+  burst.style.left = pt.x + 'px';
+  burst.style.top = pt.y + 'px';
+  burst.innerHTML = `<svg viewBox="0 0 120 120" width="100%" height="100%">
+    <circle cx="60" cy="60" r="${isEvoke ? 46 : 34}" fill="none" stroke="#fde047" stroke-width="${isEvoke ? 3.5 : 2.4}" stroke-dasharray="10 6"/>
+    <polygon points="60,10 68,48 110,60 68,72 60,110 52,72 10,60 52,48" fill="#fde047" fill-opacity="0.45" stroke="#fef9c3" stroke-width="2"/>
+    <circle cx="60" cy="60" r="${isEvoke ? 14 : 9}" fill="#fffbeb" fill-opacity="0.9"/>
+  </svg>`;
+  layer.appendChild(burst);
+  setTimeout(() => burst.remove(), isEvoke ? 620 : 520);
+}
+
+function playAesNodeVfx(type, mode, opts = {}) {
+  const isEvoke = mode === 'evoke';
+  const heroEl = opts.heroEl || (typeof document !== 'undefined' ? document.getElementById('hero-unit') : null);
+  const origin = opts.origin || getAesSlotCenter(opts.slotIdx >= 0 ? opts.slotIdx : 0);
+  const palette = { sub: '#38bdf8', shift: '#bae6fd', mix: '#34d399', key: '#fde047' };
+  if (isEvoke && origin) spawnAesEvokeRing(origin, palette[type] || '#38bdf8');
+
+  if (type === 'sub') {
+    if (opts.targetEl) spawnAesSubBeam(origin, opts.targetEl, isEvoke);
+  } else if (type === 'shift') {
+    spawnAesShiftDome(heroEl, isEvoke);
+  } else if (type === 'mix') {
+    const targets = Array.isArray(opts.targetEls) ? opts.targetEls : (opts.targetEl ? [opts.targetEl] : []);
+    targets.forEach((tEl, idx) => {
+      const dest = getElCenter(tEl, 0.44);
+      if (origin && dest) spawnAesArcOrb(origin, dest, 'mix', isEvoke, -56 - (idx % 2) * 20);
+    });
+  } else if (type === 'key') {
+    const orbEl = typeof document !== 'undefined' ? document.getElementById('energy-orb') : null;
+    const orbCenter = getElCenter(orbEl, 0.5);
+    if (origin) spawnAesKeyBurst(origin, isEvoke);
+    if (origin && orbCenter) {
+      spawnAesArcOrb(origin, orbCenter, 'key', isEvoke, -34);
+      if (isEvoke) spawnAesArcOrb(origin, orbCenter, 'key', true, 32);
+    }
+    if (isEvoke) pulseAura(heroEl, 'aura-pulse-gold');
+  }
+}
+
+function calcUpcomingEnemyPoisonDmg(e, C) {
+  if (!e || e.hp <= 0 || !(e.poison > 0) || !C) return 0;
+  let dmg = Math.floor(e.poison * (C.cheaterMode ? 2 : 1) * weakEnemyDamageMultiplier(e, C));
+  if (e.intangible > 0 && dmg > 1) dmg = 1;
+  if ((e.safetyCode || 0) > 0 && dmg > 0) dmg = 1;
+  if (e.invincibleCap > 0) dmg = Math.min(dmg, Math.max(0, e.invincibleLeft || 0));
+  return Math.max(0, dmg);
+}
+
+function calcUpcomingHeroPoisonDmg(C) {
+  if (!C || !(C.poison > 0)) return 0;
+  return Math.max(0, calcTungstenLoss(C.intangible > 0 ? 1 : C.poison));
+}
+
+function applyHpBarPoisonPreview(hpWrapEl, poisonEl, hp, maxHp, poisonDmg) {
+  const safeMax = Math.max(1, maxHp || 1);
+  const clampedHp = Math.max(0, Math.min(safeMax, hp || 0));
+  const loss = Math.max(0, Math.min(clampedHp, poisonDmg || 0));
+  const hasP = loss > 0;
+  const lethal = hasP && loss >= clampedHp;
+  if (hpWrapEl && hpWrapEl.classList) {
+    hpWrapEl.classList.toggle('has-poison', hasP);
+    hpWrapEl.classList.toggle('poison-lethal', lethal);
+  }
+  if (poisonEl) {
+    if (poisonEl.classList) poisonEl.classList.toggle('show', hasP);
+    if (hasP) {
+      const remainPct = ((clampedHp - loss) / safeMax) * 100;
+      const lossPct = (loss / safeMax) * 100;
+      poisonEl.style.left = `${remainPct}%`;
+      poisonEl.style.width = `${lossPct}%`;
+    } else {
+      poisonEl.style.left = '0%';
+      poisonEl.style.width = '0%';
+    }
+  }
+}
+
 function popUnitText(el, txt, color) {
   if (!el) return;
   const d = document.createElement('div');
@@ -17077,7 +17531,7 @@ function allEnemiesDefeated(enemies) {
   return enemies.every(enemy => enemy.hp <= 0 && !enemy.coreBurstTurn);
 }
 
-function hitEnemy(e, dmg, ignoreBlock = false, isAttack = false, includesWeakBonus = false) {
+function hitEnemy(e, dmg, ignoreBlock = false, isAttack = false, includesWeakBonus = false, vfxStyle = 'slash') {
   if (!e || e.hp <= 0) return;
   const el = document.getElementById('enemy-' + e.uid);
   if (isAttack && G && G.combat && G.combat.powerDesPivotBlock > 0) {
@@ -17118,7 +17572,8 @@ function hitEnemy(e, dmg, ignoreBlock = false, isAttack = false, includesWeakBon
       }
     }
   }
-  spawnSlashVFX(el, ignoreBlock ? '#38bdf8' : '#fde047');
+  if (vfxStyle === 'poison') spawnPoisonSplashVfx(el, rem >= 8);
+  else if (vfxStyle === 'slash') spawnSlashVFX(el, ignoreBlock ? '#38bdf8' : '#fde047');
   if (rem > 0 && e.invincibleCap > 0 && Math.max(0, e.invincibleLeft || 0) <= 0) {
     popUnitText(el, '🛡️ 終焉鎖界!', '#f0d788');
     return;
@@ -17345,8 +17800,9 @@ function detonateAllEnemyPoison(C) {
   C.enemies.forEach(e => {
     if (e && e.hp > 0 && e.poison > 0) {
       const dmg = e.poison;
-      hitEnemy(e, dmg, true, false);
       const el = document.getElementById('enemy-' + e.uid);
+      spawnPoisonSplashVfx(el, true);
+      hitEnemy(e, dmg, true, false, false, 'none');
       if (el) popUnitText(el, `🧪 侵蝕引爆 ${dmg}`, '#34d399');
       triggered++;
     }
@@ -17354,104 +17810,146 @@ function detonateAllEnemyPoison(C) {
   return triggered;
 }
 
-async function triggerAesNodePassive(type, token) {
+async function triggerAesNodePassive(type, token, slotIdx = -1) {
   const C = G && G.combat;
   if (!C || token !== actionToken) return;
   const v = getAesNodeVals(C, type);
   const heroEl = document.getElementById('hero-unit');
+  const origin = getAesSlotCenter(slotIdx >= 0 ? slotIdx : 0);
+  if (slotIdx >= 0) pulseAesSlot(slotIdx, 'aes-firing');
   if (type === 'sub') {
     const target = findAesNodeTarget(C, 'lowest');
     if (v.passive > 0 && target) {
-      hitEnemy(target, v.passive, false, false);
+      const tEl = document.getElementById('enemy-' + target.uid);
+      playAesNodeVfx('sub', 'passive', { origin, targetEl: tEl, heroEl, slotIdx });
+      await animSleep(115);
+      if (token !== actionToken || !G || !G.combat) return;
+      hitEnemy(target, v.passive, false, false, false, 'aes-sub');
+      popUnitText(heroEl, `⚡ 刃 ${v.passive}`, '#38bdf8');
       renderCombat();
       await animSleep(95);
     }
   } else if (type === 'shift') {
     if (v.passive > 0) {
+      playAesNodeVfx('shift', 'passive', { origin, heroEl, slotIdx });
+      await animSleep(85);
+      if (token !== actionToken || !G || !G.combat) return;
       gainPlayerBlock(C, v.passive);
       popUnitText(heroEl, `🛡️ +${v.passive}盾`, '#bae6fd');
       renderCombat();
-      await animSleep(75);
+      await animSleep(90);
     }
   } else if (type === 'mix') {
     const target = findAesNodeTarget(C, 'highest');
     if (v.passive > 0 && target) {
+      const tEl = document.getElementById('enemy-' + target.uid);
+      playAesNodeVfx('mix', 'passive', { origin, targetEl: tEl, heroEl, slotIdx });
+      await animSleep(125);
+      if (token !== actionToken || !G || !G.combat) return;
       applyEnemyDebuff(target, 'poison', v.passive);
-      popUnitText(document.getElementById('enemy-' + target.uid), `🧪 侵蝕 +${v.passive}`, '#34d399');
+      spawnPoisonSplashVfx(tEl, false);
+      popUnitText(tEl, `🧪 侵蝕 +${v.passive}`, '#34d399');
       renderCombat();
-      await animSleep(85);
+      await animSleep(95);
     }
   } else if (type === 'key') {
+    playAesNodeVfx('key', 'passive', { origin, heroEl, slotIdx });
+    await animSleep(115);
+    if (token !== actionToken || !G || !G.combat) return;
     C.energy += v.passive;
+    pulseEnergyOrb(false);
     popUnitText(heroEl, `🔑 +${v.passive}能量`, '#fde047');
     renderCombat();
-    await animSleep(75);
+    await animSleep(90);
   }
 }
 
-async function evokeAesNode(type, token) {
+async function evokeAesNode(type, token, originRect = null) {
   const C = G && G.combat;
   if (!C || token !== actionToken) return;
   const v = getAesNodeVals(C, type);
   const heroEl = document.getElementById('hero-unit');
+  const origin = originRect || getAesSlotCenter(0);
   C.aesEvokedThisTurn = true;
   if (G.relics.includes('rel_fips') && !C.aesFirstEvokeDone) {
     C.aesFirstEvokeDone = true;
     C.energy += 1;
     gainPlayerBlock(C, 3);
+    pulseEnergyOrb(false);
     popUnitText(heroEl, '💠 核心首激 +1能 +3盾', '#fde047');
   }
-  pulseAura(heroEl, 'aura-pulse-blue');
+  pulseAesSlot(0, 'aes-evoking');
   if (type === 'sub') {
     const target = findAesNodeTarget(C, 'lowest');
     if (v.evoke > 0 && target) {
-      hitEnemy(target, v.evoke, false, false);
+      const tEl = document.getElementById('enemy-' + target.uid);
+      pulseAura(heroEl, 'aura-pulse-blue');
+      playAesNodeVfx('sub', 'evoke', { origin, targetEl: tEl, heroEl });
+      await animSleep(140);
+      if (token !== actionToken || !G || !G.combat) return;
+      hitEnemy(target, v.evoke, false, false, false, 'aes-sub');
       popUnitText(heroEl, `⚡ 刃激發 ${v.evoke}!`, '#38bdf8');
     }
   } else if (type === 'shift') {
     if (v.evoke > 0) {
+      playAesNodeVfx('shift', 'evoke', { origin, heroEl });
+      await animSleep(115);
+      if (token !== actionToken || !G || !G.combat) return;
       gainPlayerBlock(C, v.evoke);
       popUnitText(heroEl, `🛡️ 盾激發 +${v.evoke}盾`, '#bae6fd');
     }
   } else if (type === 'mix') {
+    const aliveEls = C.enemies.filter(e => e.hp > 0).map(e => document.getElementById('enemy-' + e.uid)).filter(Boolean);
+    pulseAura(heroEl, 'aura-pulse-green');
+    playAesNodeVfx('mix', 'evoke', { origin, targetEls: aliveEls, heroEl });
+    await animSleep(150);
+    if (token !== actionToken || !G || !G.combat) return;
     if (v.evoke > 0) {
       C.enemies.forEach(e => { if (e.hp > 0) applyEnemyDebuff(e, 'poison', v.evoke); });
     }
     detonateAllEnemyPoison(C);
     popUnitText(heroEl, '🧪 蝕激發引爆!', '#34d399');
   } else if (type === 'key') {
+    playAesNodeVfx('key', 'evoke', { origin, heroEl });
+    await animSleep(135);
+    if (token !== actionToken || !G || !G.combat) return;
     C.energy += v.evoke;
+    pulseEnergyOrb(true);
     popUnitText(heroEl, `🔑 鑰激發 +${v.evoke}能量!`, '#fde047');
   }
   renderCombat();
-  await animSleep(120);
+  await animSleep(130);
 }
 
 async function channelAesNode(type, token) {
   const C = G && G.combat;
   if (!C || token !== actionToken) return;
   if (C.aesSlots.length >= C.aesMaxSlots) {
+    const origin = getAesSlotCenter(0);
     const oldest = C.aesSlots.shift();
-    await evokeAesNode(oldest, token);
+    await evokeAesNode(oldest, token, origin);
     if (token !== actionToken || !G || !G.combat) return;
   }
   C.aesSlots.push(type);
   renderCombat();
-  await animSleep(85);
+  pulseAesSlot(C.aesSlots.length - 1, 'aes-enter');
+  await animSleep(90);
 }
 
 async function evokeLeftmostAes(times, keepCopy, token) {
   const C = G && G.combat;
   if (!C || !C.aesSlots || C.aesSlots.length === 0) return false;
+  const origin = getAesSlotCenter(0);
   const type = C.aesSlots.shift();
   for (let i = 0; i < times; i++) {
     if (token !== actionToken || !G || !G.combat) return true;
-    await evokeAesNode(type, token);
+    await evokeAesNode(type, token, origin);
     if (allEnemiesDefeated(C.enemies)) break;
   }
   if (keepCopy && token === actionToken && G && G.combat) {
     C.aesSlots.push(type);
     renderCombat();
+    pulseAesSlot(C.aesSlots.length - 1, 'aes-enter');
   }
   return true;
 }
@@ -17466,10 +17964,11 @@ async function triggerAesEndOfTurnNodes(token) {
   }
   if (C.aesSlots.length === 0) return;
   const snapshot = C.aesSlots.slice();
-  for (const type of snapshot) {
+  for (let i = 0; i < snapshot.length; i++) {
+    const type = snapshot[i];
     if (token !== actionToken || !G || !G.combat) return;
     if (type === 'key') continue; // 鑰節點於我方回合開始時提供能量
-    await triggerAesNodePassive(type, token);
+    await triggerAesNodePassive(type, token, i);
     if (allEnemiesDefeated(C.enemies)) return;
   }
 }
@@ -18221,21 +18720,23 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
     } else if (act.op === 'evoke_all') {
       let evokedCnt = 0;
       while (C.aesSlots.length > 0 && token === actionToken && G && G.combat) {
+        const origin = getAesSlotCenter(0);
         const oldest = C.aesSlots.shift();
-        await evokeAesNode(oldest, token);
+        await evokeAesNode(oldest, token, origin);
         evokedCnt++;
         if (allEnemiesDefeated(C.enemies)) break;
       }
       if (evokedCnt > 0) {
         C.energy += evokedCnt;
         extraDrawAfter += evokedCnt;
+        pulseEnergyOrb(true);
         popUnitText(document.getElementById('hero-unit'), `❄️ 雪崩 +${evokedCnt}能 +${evokedCnt}牌`, '#fde047');
       }
     } else if (act.op === 'pulse_all') {
       const snap = C.aesSlots.slice();
-      for (const n of snap) {
+      for (let i = 0; i < snap.length; i++) {
         if (token !== actionToken || !G || !G.combat) return;
-        await triggerAesNodePassive(n, token);
+        await triggerAesNodePassive(snap[i], token, i);
         if (allEnemiesDefeated(C.enemies)) break;
       }
     } else if (act.op === 'detonate_poison') {
@@ -18540,8 +19041,12 @@ async function endPlayerTurn() {
     if (!C.facingFlank) e.block = 0;
     if (e.poison > 0) {
       const poison = e.poison--;
-      hitEnemy(e, poison, true);
+      hitEnemy(e, poison, true, false, false, 'poison');
+      const pEl = document.getElementById('enemy-' + e.uid);
+      if (pEl) popUnitText(pEl, `🧪 侵蝕`, '#4ade80');
       renderCombat();
+      await animSleep(170);
+      if (token !== actionToken) return;
       if (allEnemiesDefeated(C.enemies)) { isBusy = false; winCombat(); return; }
       if (e.hp <= 0) continue;
     }
@@ -18989,6 +19494,7 @@ async function endPlayerTurn() {
     const heroEl = document.getElementById('hero-unit');
     if (damage > 0) {
       G.hp = Math.max(0, G.hp - damage);
+      spawnPoisonSplashVfx(heroEl, damage >= 6);
       popUnitText(heroEl, `侵蝕 −${damage} HP`, '#86efac');
       if (G.hp <= 0 && !trySaveFromDeath(heroEl)) { isBusy = false; showEnding(false); return; }
     } else if (poisonDamage === 0) {
@@ -19076,16 +19582,16 @@ async function endPlayerTurn() {
     renderCombat();
   }
   if (C.aesSlots && C.aesSlots.length > 0) {
-    for (const n of C.aesSlots) {
-      if (n === 'key') {
-        await triggerAesNodePassive('key', token);
+    for (let i = 0; i < C.aesSlots.length; i++) {
+      if (C.aesSlots[i] === 'key') {
+        await triggerAesNodePassive('key', token, i);
         if (token !== actionToken || !G || !G.combat) return;
       }
     }
     if (C.aesLoop > 0 && C.aesSlots.length > 0) {
       const lead = C.aesSlots[0];
       for (let k = 0; k < C.aesLoop; k++) {
-        await triggerAesNodePassive(lead, token);
+        await triggerAesNodePassive(lead, token, 0);
         if (token !== actionToken || !G || !G.combat) return;
         if (allEnemiesDefeated(C.enemies)) { isBusy = false; winCombat(); return; }
       }
@@ -19276,11 +19782,13 @@ function renderCombat() {
   }
   const hpWrap = document.getElementById('hero-hp-wrap');
   const hpFill = document.getElementById('hero-hp-fill');
+  const hpPoison = document.getElementById('hero-hp-poison');
   const hpBlkShield = document.getElementById('hero-block-shield');
   const hpBlkVal = document.getElementById('hero-block-val');
   if (hpWrap) hpWrap.classList.toggle('has-block', C.block > 0);
   hpFill.style.width = `${(G.hp / G.maxHp) * 100}%`;
   hpFill.classList.toggle('shielded', C.block > 0);
+  applyHpBarPoisonPreview(hpWrap, hpPoison, G.hp, G.maxHp, calcUpcomingHeroPoisonDmg(C));
   document.getElementById('hero-hp-txt').textContent = `${G.hp}/${G.maxHp}`;
   if (hpBlkShield && hpBlkVal) {
     hpBlkShield.classList.toggle('show', C.block > 0);
@@ -19436,11 +19944,11 @@ function renderCombat() {
       for (let i = 0; i < maxS; i++) {
         const type = slots[i];
         if (!type) {
-          htmlSlots.push(`<span class="mech-pip aes-slot aes-empty" style="cursor:help;">▫ 空</span>`);
+          htmlSlots.push(`<span class="mech-pip aes-slot aes-empty" data-slot-idx="${i}" style="cursor:help;">▫ 空</span>`);
         } else {
           const v = getAesNodeVals(C, type);
           const isNext = (i === 0);
-          htmlSlots.push(`<span class="mech-pip aes-slot ${v.cls}${isNext ? ' aes-next' : ''}" style="cursor:help;">${v.icon}${v.label} ${v.passive}/${v.evoke}</span>`);
+          htmlSlots.push(`<span class="mech-pip aes-slot ${v.cls}${isNext ? ' aes-next' : ''}" data-slot-idx="${i}" style="cursor:help;">${v.icon}${v.label} ${v.passive}/${v.evoke}</span>`);
         }
       }
       mb.innerHTML = htmlSlots.join('');
@@ -19509,6 +20017,7 @@ function renderCombat() {
         <div class="unit-hp-wrap">
           <div class="unit-hp-track">
             <div class="unit-hp-fill"></div>
+            <div class="unit-hp-poison"></div>
             <div class="unit-hp-txt"></div>
           </div>
           <div class="hp-block-shield">
@@ -19593,6 +20102,7 @@ function renderCombat() {
     if (hpWrapEl) {
       hpWrapEl.classList.toggle('has-block', e.block > 0);
       const fill = hpWrapEl.querySelector('.unit-hp-fill');
+      const poisonBar = hpWrapEl.querySelector('.unit-hp-poison');
       const txt = hpWrapEl.querySelector('.unit-hp-txt');
       const blkSh = hpWrapEl.querySelector('.hp-block-shield');
       const blkVal = hpWrapEl.querySelector('.hp-block-val');
@@ -19600,6 +20110,7 @@ function renderCombat() {
         fill.style.width = `${(e.hp / e.maxHp) * 100}%`;
         fill.classList.toggle('shielded', e.block > 0);
       }
+      applyHpBarPoisonPreview(hpWrapEl, poisonBar, e.hp, e.maxHp, calcUpcomingEnemyPoisonDmg(e, C));
       if (txt) txt.textContent = `${e.hp}/${e.maxHp}`;
       if (blkSh) blkSh.classList.toggle('show', e.block > 0);
       if (blkVal) blkVal.textContent = e.block;
