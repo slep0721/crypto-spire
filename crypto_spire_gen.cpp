@@ -609,7 +609,7 @@ std::vector<Card> buildCards() {
         {"cur_weakling_proof","弱者的證明","CURSE","curse","curse","cur_weakling_proof",0, 0,0,0, 0,0,0,0, false,false,"unplayable",
          "無法打出。保留。永恆。", false, true, false, true},
         {"cur_cheater","作弊者","CURSE","curse","curse","cur_cheater",0, 0,0,0, 0,0,0,0, false,false,"curse_cheater",
-         "無法打出。抽到此牌時，本場戰鬥中最大生命值立刻變為 6（僅限本場），並進入「作弊」型態：你對敵人造成 2 倍傷害，敵人對你也造成 2 倍傷害。永恆。", false, true},
+         "無法打出。抽到此牌時，進入「作弊」型態：本場戰鬥受到敵方傷害變為 1.5 倍。虛無。永恆。", true, true},
         {"cur_dead_payload","無效載荷","CURSE","curse","curse","curse_payload",0, 0,0,0, 0,0,0,0, false,false,"unplayable",
          "無法打出。"}
     };
@@ -773,7 +773,7 @@ std::vector<GameEvent> buildEvents() {
             "ev_assembly_court","眾議會法庭",
             "你誤入了一場庭審的會場，裡面眾人議論紛紛討論這件事的對錯，被告被控訴在考試時在透明鉛筆盒內放入小抄，你認為他有罪嗎？",
             "有罪", "回復 10 點生命值", "court_guilty",
-            "無罪", "獲得事件遺物【同學的鉛筆盒】", "court_innocent",
+            "無罪", "最大生命值變為 41，獲得事件遺物【同學的鉛筆盒】", "court_innocent",
             "", "", ""
         },
         {
@@ -3884,6 +3884,7 @@ body.fast-mode #turn-banner.play {
 .idp-discard { background: linear-gradient(180deg, #275c6e, #153642); border-color: #82bacc; }
 .idp-hand    { background: linear-gradient(180deg, #6e286b, #4a152a); border-color: #d995c4; }
 .idp-burn    { background: linear-gradient(180deg, #9c2525, #5c1313); border-color: #eb9d94; }
+.idp-curse   { background: linear-gradient(180deg, #5d1d6b, #2c0a38); border-color: #d896f2; }
 /* 回合結束狀態牌反噬傷害動畫 */
 .burn-trigger-wrap {
   position: fixed; z-index: 90; pointer-events: none;
@@ -3900,7 +3901,12 @@ body.fast-mode #turn-banner.play {
   box-shadow: 0 0 32px rgba(217, 68, 60, 0.92), 0 0 12px rgba(250, 198, 192, 0.85);
   border-color: #e0635a !important;
 }
+.burn-trigger-wrap.is-curse.flare .sts-card {
+  box-shadow: 0 0 32px rgba(192, 66, 224, 0.92), 0 0 12px rgba(244, 184, 255, 0.85);
+  border-color: #c770eb !important;
+}
 .burn-trigger-wrap.flying { transform: translate3d(-50%, -50%, 0) scale3d(0.22, 0.22, 1) rotate(22deg); opacity: 0.16; }
+.burn-trigger-wrap.returning { transform: translate3d(-50%, -50%, 0) scale3d(0.32, 0.32, 1); opacity: 0; }
 
 /* 卡牌消耗／虛無：烈焰焚燒化為餘燼動畫 */
 .exhaust-ember-wrap {
@@ -16780,34 +16786,11 @@ function activateCheaterMode(C) {
   const heroEl = document.getElementById('hero-unit');
   if (!C.cheaterMode) {
     C.cheaterMode = true;
-    C.preCheatMaxHp = G.maxHp;
-    C.preCheatHp = G.hp;
-    G.maxHp = 6;
-    G.hp = Math.min(G.hp, 6);
-    updateTopBar();
-    showHeroEffectAnim('作弊型態', '最大生命 → 6 · 雙方傷害 2 倍', 'debuff');
+    showHeroEffectAnim('作弊型態', '受到敵方傷害 1.5 倍', 'debuff');
     if (heroEl) pulseAura(heroEl, 'aura-pulse-purple');
   } else {
-    G.maxHp = 6;
-    G.hp = Math.min(G.hp, 6);
-    updateTopBar();
     if (heroEl) popUnitText(heroEl, '📝 作弊型態維持中', '#fda4af');
   }
-}
-
-function restoreCheaterModeAfterCombat() {
-  if (!G || !G.combat || !G.combat.cheaterMode || G.combat._cheaterRestored) return;
-  const C = G.combat;
-  C._cheaterRestored = true;
-  const origMax = C.preCheatMaxHp || G.maxHp;
-  const origHp = C.preCheatHp || G.hp;
-  const startCheatHp = Math.min(origHp, 6);
-  const lostDuringCheat = Math.max(0, startCheatHp - G.hp);
-  G.maxHp = origMax;
-  if (G.hp > 0) {
-    G.hp = Math.max(1, Math.min(G.maxHp, Math.max(G.hp, origHp - lostDuringCheat)));
-  }
-  updateTopBar();
 }
 
 async function drawCardsAnimated(n, token, handLimit = HAND_LIMIT) {
@@ -16831,7 +16814,12 @@ async function drawCardsAnimated(n, token, handLimit = HAND_LIMIT) {
     C.hand.push(card);
     C.combatDrawnCount = (C.combatDrawnCount || 0) + 1;
     if (card.special === 'curse_cheater') {
-      activateCheaterMode(C);
+      if (drawBtn) {
+        drawBtn.classList.remove('pulse'); void drawBtn.offsetWidth; drawBtn.classList.add('pulse');
+      }
+      renderCombat();
+      await triggerCheaterCurseCard(card, C, token);
+      if (token !== actionToken || !G || !G.combat) return;
     }
     if (card.type === 'status' && !C.packetBufferUsed && G.relics.includes('rel_packet_buffer')) {
       C.packetBufferUsed = true;
@@ -18106,7 +18094,7 @@ function playAesNodeVfx(type, mode, opts = {}) {
 
 function calcUpcomingEnemyPoisonDmg(e, C) {
   if (!e || e.hp <= 0 || !(e.poison > 0) || !C) return 0;
-  let dmg = Math.floor(e.poison * (C.cheaterMode ? 2 : 1) * weakEnemyDamageMultiplier(e, C));
+  let dmg = Math.floor(e.poison * weakEnemyDamageMultiplier(e, C));
   if (e.intangible > 0 && dmg > 1) dmg = 1;
   if ((e.safetyCode || 0) > 0 && dmg > 0) dmg = 1;
   if (e.invincibleCap > 0) dmg = Math.min(dmg, Math.max(0, e.invincibleLeft || 0));
@@ -18496,7 +18484,7 @@ function getEnemyAttackHits(enemy, combat) {
   const { baseDamage, hits } = enemy.intent;
   const dmg = baseDamage + enemy.str;
   const vulnerable = combat.enemyTurnVuln ?? combat.vuln;
-  const cheatMult = combat.cheaterMode ? 2 : 1;
+  const cheatMult = combat.cheaterMode ? 1.5 : 1;
   const opening = effectiveAttackDamage(
     (isBackAttack(enemy, combat) ? dmg * 1.5 : dmg) * cheatMult, enemy.weak, vulnerable, combat.intangible, playerVulnerabilityMultiplier()
   );
@@ -18546,7 +18534,6 @@ function calcDmg(raw, target) {
   if (G.hero.id === 'DES' && C.desStance === 'L') d += 2;
   d += C.nextAtkBonus;
   if (G.relics.includes('rel_pen_nib') && ((C.atkCounter || 0) % 8 === 7)) d *= 2;
-  if (C.cheaterMode) d *= 2;
   return effectiveAttackDamage(d * weakEnemyDamageMultiplier(target, C) * imprintEnemyDamageMultiplier(target), C.weak, target?.vuln, target?.intangible);
 }
 
@@ -18593,7 +18580,7 @@ function formatCardDescDynamic(card, target, liveMode) {
       const preview = lowest === highest ? low : `${low}～${formatNumSpan(highest, C.block)}`;
       text += `（目前 ${preview} 傷害）`;
     } else if (card.special === 'tdes_burnout_strike') {
-      const exDmg = C.exhaustPile.length * (card.upgraded ? 3 : 2) * (C.cheaterMode ? 2 : 1);
+      const exDmg = C.exhaustPile.length * (card.upgraded ? 3 : 2);
       text += `（目前 ${formatNumSpan(exDmg, 0)} 傷害）`;
     } else if (card.special === 'tdes_ede_slam') {
       const raw = Math.floor(C.block * 0.75);
@@ -18757,7 +18744,7 @@ function showHeroHoverInfo(heroEl, allowDuringDrag = false) {
   if (C.bonusStr) cards.push({ title: '力量', icon: tipIco('str'), body: strengthDescription(C.bonusStr) });
   if (C.nextAtkBonus > 0) cards.push({ title: '蓄力增傷', icon: tipIco('next_atk'), body: `下一張攻擊牌傷害額外 <span class="hl-b">+${C.nextAtkBonus}</span>。` });
   if (C.intangible > 0) cards.push({ title: '無實體', icon: tipIco('intangible'), body: `當前回合受到的所有傷害均降為 <span class="hl-b">1</span>（剩餘 <span class="hl-b">${C.intangible}</span> 回合，回合結束減少 1 層）。` });
-  if (C.cheaterMode) cards.push({ title: '作弊型態 (2×)', icon: tipIco('cheater_mode'), body: '本場戰鬥最大生命值變為 <span class="hl-r">6</span>；你對敵人造成 <span class="hl-y">2 倍傷害</span>，敵人對你也造成 <span class="hl-r">2 倍傷害</span>。' });
+  if (C.cheaterMode) cards.push({ title: '作弊型態 (1.5×)', icon: tipIco('cheater_mode'), body: '本場戰鬥受到的敵方傷害變為 <span class="hl-r">1.5 倍</span>。' });
   if (C.artifact > 0) cards.push({ title: '人工製品', icon: tipIco('artifact'), body: `可抵禦接下來 <span class="hl-b">${C.artifact}</span> 次負面狀態（虛弱／易傷／脆弱／侵蝕）。` });
   if (C.dexterity > 0) cards.push({ title: '敏捷', icon: tipIco('dexterity'), body: `卡牌的格擋增加 <span class="hl-b">${C.dexterity}</span> 點。` });
   if (C.poison > 0) cards.push({ title: '侵蝕', icon: tipIco('poison'), body: `回合開始時受到 <span class="hl-b">${C.poison}</span> 點穿透傷害，隨後減少 1 層。` });
@@ -18963,7 +18950,7 @@ function getStatusIconSVG(key) {
     clock_charge: `<circle cx="12" cy="12" r="8.4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/><path d="M12 6.2 V12 L16.2 14.4" fill="none" stroke="#fde047" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.4" fill="#7dd3fc"/>`,
     eclipse: `<circle cx="10.2" cy="12" r="6.8" fill="#f59e0b" stroke="#fef08a" stroke-width="1.4"/><path d="M14.2 5.4 A6.8 6.8 0 1 1 14.2 18.6 A5.2 5.2 0 1 0 14.2 5.4 Z" fill="#a78bfa" stroke="#ede9fe" stroke-width="1.2"/>`,
     safety_code: `<path d="M12 2.4 L20 5.6 V12.2 C20 16.9 16.3 20.3 12 21.8 C7.7 20.3 4 16.9 4 12.2 V5.6 Z" fill="#0f172a" stroke="#38e8ff" stroke-width="1.7"/><rect x="8.4" y="11" width="7.2" height="5.6" rx="1.2" fill="#ff2a6d" stroke="#fde047" stroke-width="1.2"/><path d="M9.8 11 V9.1 A2.2 2.2 0 0 1 14.2 9.1 V11" fill="none" stroke="#fde047" stroke-width="1.5" stroke-linecap="round"/>`,
-    cheater_mode: `<rect x="4" y="3" width="16" height="18" rx="2.2" fill="#4c0519" stroke="#fb7185" stroke-width="1.6"/><path d="M7.5 8 H16.5 M7.5 11.5 H14.5" stroke="#fef08a" stroke-width="1.5" stroke-linecap="round"/><text x="12" y="18.2" text-anchor="middle" font-size="7.5" font-weight="900" fill="#fda4af">2×</text>`
+    cheater_mode: `<rect x="4" y="3" width="16" height="18" rx="2.2" fill="#4c0519" stroke="#fb7185" stroke-width="1.6"/><path d="M7.5 8 H16.5 M7.5 11.5 H14.5" stroke="#fef08a" stroke-width="1.5" stroke-linecap="round"/><text x="12" y="18.2" text-anchor="middle" font-size="6.2" font-weight="900" fill="#fda4af">1.5×</text>`
   };
   return `<svg class="sb-svg" viewBox="0 0 24 24" aria-hidden="true">${icons[key] || icons.artifact}</svg>`;
 }
@@ -19058,8 +19045,7 @@ function hitEnemy(e, dmg, ignoreBlock = false, isAttack = false, includesWeakBon
     e.block += 3;
     popUnitText(el, '🛡️ 明文鋼鎧 +3盾', '#38bdf8');
   }
-  const cheatEnemyMult = (G && G.combat && G.combat.cheaterMode) ? 2 : 1;
-  let rem = includesWeakBonus ? dmg : Math.floor(dmg * cheatEnemyMult * weakEnemyDamageMultiplier(e, G.combat) * imprintEnemyDamageMultiplier(e));
+  let rem = includesWeakBonus ? dmg : Math.floor(dmg * weakEnemyDamageMultiplier(e, G.combat) * imprintEnemyDamageMultiplier(e));
   if (e.intangible > 0 && rem > 1) rem = 1;
   if (!ignoreBlock && e.block > 0) {
     const abs = Math.min(e.block, rem);
@@ -20366,41 +20352,160 @@ async function triggerBurnStatusCard(card, token) {
   renderCombat();
 }
 
-function resolveEndTurnCurses(C) {
-  const heroEl = document.getElementById('hero-unit');
-  for (const card of C.hand) {
-    let hpLoss = 0;
-    switch (card.special) {
-      case 'curse_weak':
-      case 'curse_frail': {
-        const weak = card.special === 'curse_weak';
-        const applied = applyPlayerDebuff(C, weak ? 'weak' : 'frail', 1);
-        popUnitText(heroEl, applied ? (weak ? '虛弱 +1' : '脆弱 +1') : '人工製品抵禦！', applied ? '#fda4af' : '#fde047');
-        break;
-      }
-      case 'curse_damage': {
-        const damage = C.intangible > 0 ? 1 : 2;
-        const blocked = Math.min(C.block, damage);
-        C.block -= blocked;
-        hpLoss = damage - blocked;
-        if (!hpLoss) popUnitText(heroEl, '格擋！', '#38bdf8');
-        break;
-      }
-      case 'curse_hand_hp':
-        hpLoss = C.hand.length;
-        break;
+const END_TURN_CURSE_SPECIALS = new Set(['curse_weak', 'curse_frail', 'curse_damage', 'curse_hand_hp']);
+
+async function animateCurseCardTrigger(card, token, opts = {}) {
+  const C = G && G.combat;
+  if (!C || !card) return false;
+  const startX = window.innerWidth * 0.5;
+  const startY = window.innerHeight - 110;
+  const midX = (window.innerWidth < 760 ? 0.5 : 0.44) * window.innerWidth;
+  const midY = window.innerHeight * 0.42;
+
+  const wrap = document.createElement('div');
+  wrap.className = 'burn-trigger-wrap is-curse';
+  wrap.style.left = startX + 'px';
+  wrap.style.top = startY + 'px';
+  const pillText = opts.pill || `🟣 ${card.name} · 詛咒反噬`;
+  wrap.innerHTML = `<div class="inject-dest-pill idp-curse">${pillText}</div>`;
+  wrap.appendChild(buildCardElement(card, null, true));
+  document.body.appendChild(wrap);
+
+  // 階段 1：卡牌自手牌升起至畫面中段展示（尚未施加效果）
+  requestAnimationFrame(() => {
+    wrap.style.left = midX + 'px';
+    wrap.style.top = midY + 'px';
+    wrap.classList.add('show');
+  });
+  await animSleep(260);
+  if (token !== actionToken || !G || !G.combat) { wrap.remove(); return false; }
+
+  // 階段 2：紫光爆閃並施加詛咒效果
+  wrap.classList.add('flare');
+  if (typeof opts.onApply === 'function') opts.onApply();
+  renderCombat();
+  await animSleep(opts.holdAfterMs ?? 240);
+  if (token !== actionToken || !G || !G.combat) { wrap.remove(); return false; }
+
+  // 階段 3：飛入棄牌堆（若保留／抽牌觸發則平順收回手牌）
+  const flyToDiscard = !!opts.flyToDiscard;
+  const discBtn = flyToDiscard ? document.getElementById('btn-discard-pile') : null;
+  let endX = window.innerWidth * 0.5;
+  let endY = window.innerHeight - 95;
+  if (flyToDiscard) {
+    endX = window.innerWidth - 52;
+    endY = window.innerHeight - 52;
+    if (discBtn) {
+      const r = discBtn.getBoundingClientRect();
+      endX = r.left + r.width / 2;
+      endY = r.top + r.height / 2;
     }
-    if (hpLoss > 0) {
-      const reduced = calcTungstenLoss(hpLoss);
-      hpLoss = absorbCombatHpDamage(C, reduced);
-      if (hpLoss > 0) {
-        G.hp = Math.max(0, G.hp - hpLoss);
-        popUnitText(heroEl, `${card.name} −${hpLoss} HP`, '#f87171');
-        if (G.hp <= 0 && !trySaveFromDeath(heroEl)) return;
-      } else if (reduced === 0) {
-        popUnitText(heroEl, '🔩 鎢桿免傷!', '#38bdf8');
-      }
+  }
+  wrap.classList.remove('show', 'flare');
+  wrap.classList.add(flyToDiscard ? 'flying' : 'returning');
+  wrap.style.left = endX + 'px';
+  wrap.style.top = endY + 'px';
+  await animSleep(220);
+  wrap.remove();
+  if (token !== actionToken || !G || !G.combat) return false;
+
+  if (flyToDiscard) {
+    C.discardPile.push(card);
+    if (discBtn) {
+      discBtn.classList.remove('pulse'); void discBtn.offsetWidth; discBtn.classList.add('pulse');
     }
+    renderCombat();
+  }
+  return true;
+}
+
+async function triggerCheaterCurseCard(card, C, token) {
+  await animateCurseCardTrigger(card, token, {
+    pill: `⚠️ ${card.name} · 抽牌觸發`,
+    flyToDiscard: false,
+    holdAfterMs: 320,
+    onApply: () => activateCheaterMode(C)
+  });
+}
+
+function getCurseTriggerPill(card) {
+  switch (card.special) {
+    case 'curse_weak':    return `🟣 ${card.name} · 虛弱反噬`;
+    case 'curse_frail':   return `🟣 ${card.name} · 脆弱反噬`;
+    case 'curse_damage':  return `🔥 ${card.name} · 餘熱傷害`;
+    case 'curse_hand_hp': return `💀 ${card.name} · 負載侵蝕`;
+    default:              return `🟣 ${card.name} · 回合末反噬`;
+  }
+}
+
+async function resolveEndTurnCurses(C, token = actionToken, opts = {}) {
+  if (!C || !Array.isArray(C.hand) || C.hand.length === 0) return;
+  const retainAll = !!opts.retainAll;
+  // 先快照回合結束當下的手牌總數，確保「殘留負載」不受逐張移出動畫影響
+  const endTurnHandCount = C.hand.length;
+  const curseHand = C.hand.filter(c => END_TURN_CURSE_SPECIALS.has(c.special));
+  for (const card of curseHand) {
+    if (token !== actionToken || !G || !G.combat) return;
+    const stayInHand = !card.ethereal && (retainAll || !!card.retain);
+    const shouldDiscardAfter = !stayInHand && !card.ethereal;
+    if (shouldDiscardAfter) {
+      const idx = C.hand.indexOf(card);
+      if (idx >= 0) C.hand.splice(idx, 1);
+      renderCombat();
+    }
+    const ok = await animateCurseCardTrigger(card, token, {
+      pill: getCurseTriggerPill(card),
+      flyToDiscard: shouldDiscardAfter,
+      holdAfterMs: 240,
+      onApply: () => {
+        const heroEl = document.getElementById('hero-unit');
+        let hpLoss = 0;
+        let slashColor = '#ef4444';
+        switch (card.special) {
+          case 'curse_weak':
+          case 'curse_frail': {
+            const weak = card.special === 'curse_weak';
+            const applied = applyPlayerDebuff(C, weak ? 'weak' : 'frail', 1);
+            if (heroEl) pulseAura(heroEl, applied ? 'aura-pulse-purple' : 'aura-pulse-gold');
+            popUnitText(heroEl, applied ? (weak ? '虛弱 +1' : '脆弱 +1') : '人工製品抵禦！', applied ? '#fda4af' : '#fde047');
+            break;
+          }
+          case 'curse_damage': {
+            slashColor = '#fb923c';
+            const damage = C.intangible > 0 ? 1 : 2;
+            const blocked = Math.min(C.block, damage);
+            C.block -= blocked;
+            hpLoss = damage - blocked;
+            if (!hpLoss) {
+              if (heroEl) pulseAura(heroEl, 'aura-pulse-blue');
+              popUnitText(heroEl, '格擋！', '#38bdf8');
+            }
+            break;
+          }
+          case 'curse_hand_hp':
+            slashColor = '#c084fc';
+            hpLoss = endTurnHandCount;
+            break;
+        }
+        if (hpLoss > 0) {
+          const reduced = calcTungstenLoss(hpLoss);
+          hpLoss = absorbCombatHpDamage(C, reduced);
+          if (hpLoss > 0) {
+            if (heroEl) {
+              spawnSlashVFX(heroEl, slashColor);
+              heroEl.classList.remove('shake'); void heroEl.offsetWidth; heroEl.classList.add('shake');
+            }
+            G.hp = Math.max(0, G.hp - hpLoss);
+            popUnitText(heroEl, `${card.name} −${hpLoss} HP`, '#f87171');
+            if (G.hp <= 0) trySaveFromDeath(heroEl);
+          } else if (reduced === 0) {
+            popUnitText(heroEl, '🔩 鎢桿免傷!', '#38bdf8');
+          }
+        }
+      }
+    });
+    if (!ok) return;
+    if (G.hp <= 0) return;
   }
 }
 
@@ -20443,7 +20548,9 @@ async function endPlayerTurn() {
   // 先扣除本回合用過的虛弱與脆弱，再結算手牌詛咒給下一回合的層數。
   if (C.weak > 0) C.weak--;
   if (C.frail > 0) C.frail--;
-  resolveEndTurnCurses(C);
+  const keepAllHand = !!C.aesRetainHand;
+  await resolveEndTurnCurses(C, token, { retainAll: keepAllHand });
+  if (token !== actionToken || !G || !G.combat) return;
   if (G.hp <= 0) { isBusy = false; showEnding(false); return; }
 
   // 還原「匯流排殘影」本回合暫時降為 0 費的手牌費用
@@ -20452,7 +20559,6 @@ async function endPlayerTurn() {
   const carriedEnergy = G.relics.includes('rel_ice_cream') ? C.energy : 0;
 
   // 棄置／虛無自動消耗／反噬狀態牌分離結算（均衡護盾本回合保留所有非虛無手牌）
-  const keepAllHand = !!C.aesRetainHand;
   C.aesRetainHand = false;
   const burnHand = C.hand.filter(c => c.special === 'status_burn');
   const etherealHand = C.hand.filter(c => c.ethereal && c.special !== 'status_burn');
@@ -20532,7 +20638,7 @@ async function endPlayerTurn() {
         continue;
       }
       const hero = document.getElementById('hero-unit');
-      const burstDmg = C.cheaterMode ? e.coreProtocol * 2 : e.coreProtocol;
+      const burstDmg = C.cheaterMode ? Math.floor(e.coreProtocol * 1.5) : e.coreProtocol;
       showHeroEffectAnim('核心自爆', `傷害 ${burstDmg}`, 'debuff');
       await animSleep(420);
       if (token !== actionToken) return;
@@ -21355,8 +21461,8 @@ function renderCombat() {
     hb.innerHTML = '';
     const hbFrag = document.createDocumentFragment();
     if (C.cheaterMode) {
-      hbFrag.appendChild(createStatusBadge('mb-vuln', 'cheater_mode', '2×', '作弊型態', '📝',
-        '本場戰鬥最大生命值變為 <span class="hl-r">6</span>；你對敵人造成 <span class="hl-y">2 倍傷害</span>，敵人對你也造成 <span class="hl-r">2 倍傷害</span>。'));
+      hbFrag.appendChild(createStatusBadge('mb-vuln', 'cheater_mode', '1.5×', '作弊型態', '📝',
+        '本場戰鬥受到的敵方傷害變為 <span class="hl-r">1.5 倍</span>。'));
     }
     if (flankSurvivors.length === 2) {
       hbFrag.appendChild(createStatusBadge('mb-vuln', 'back_exposed', C.facingFlank === 'left' ? '←' : '→', '背對', '🔄',
@@ -21877,7 +21983,6 @@ function winCombat() {
   if (G.tutorial) { finishTutorial(true); return; }
   if (typeof clearWangDialogue === 'function') clearWangDialogue();
   if (typeof stopWangVoice === 'function') stopWangVoice(true);
-  restoreCheaterModeAfterCombat();
   const C = G.combat;
   G.battlesWon++;
   if (C.kind === 'elite') G.elitesDefeated = (G.elitesDefeated || 0) + 1;
@@ -23350,6 +23455,8 @@ function runEventAction(act) {
     return;
   }
   if (act === 'court_innocent') {
+    G.maxHp = 41;
+    G.hp = Math.min(G.hp, 41);
     let upgradedCount = 0;
     G.deck.forEach(card => {
       if (!card.upgraded && card.type !== 'status' && card.type !== 'curse') {
@@ -23362,7 +23469,7 @@ function runEventAction(act) {
     });
     grantRelic('rel_classmate_pencilcase', { skipPickupEffects: true });
     updateTopBar();
-    msg = `你力排眾議宣告被告無罪！獲得事件遺物【同學的鉛筆盒】，目前牌組中全部 ${upgradedCount} 張可升級卡牌已強化！`;
+    msg = `你力排眾議宣告被告無罪！最大生命值變為 41，獲得事件遺物【同學的鉛筆盒】，目前牌組中全部 ${upgradedCount} 張可升級卡牌已強化！`;
   }
   if (act === 'remove_card') {
     openRemoveCardModal(() => {
