@@ -571,7 +571,7 @@ std::vector<Card> buildCards() {
         {"uni_r_bookworm","博覽群書","NEUTRAL","attack","rare","uni_r_bookworm",2, 10,1,0, 0,0,0,0, false,true,"beta_bookworm",
          "造成 10 點傷害。斬殺敵人時，永久升級牌組中隨機 1 張牌。消耗。"},
 
-        // ==================== 事件專屬卡（僅於特定事件獲得：4 張） ====================
+        // ==================== 事件專屬卡（僅於特定事件／遺物獲得：5 張） ====================
         {"evc_apparition","零知識幻影","NEUTRAL","skill","event","evc_apparition",1, 0,0,0, 0,0,0,0, false,true,"uni_intangible_1",
          "獲得 1 層無實體。虛無。消耗。", true},
         {"evc_bite","流量噬咬","NEUTRAL","attack","event","evc_bite",1, 7,1,0, 0,0,0,0, false,false,"evc_bite_heal",
@@ -580,6 +580,8 @@ std::vector<Card> buildCards() {
          "失去 3 點生命，獲得 2 點力量。"},
         {"evc_ritual_dagger","儀式密刃","NEUTRAL","attack","event","evc_ritual_dagger",1, 15,1,0, 0,0,0,0, false,true,"evc_ritual_kill",
          "造成 15 點傷害。斬殺敵人時，永久增加 3 點傷害。消耗。"},
+        {"evc_inherit_spirit","傳承我的精神","NEUTRAL","skill","event","evc_inherit_spirit",0, 0,0,0, 1,1,0,0, false,true,"none",
+         "獲得 1 點能量，抽 1 張牌。保留。消耗。", false, false, false, true},
 
         // ==================== 狀態牌 ====================
         {"st_corrupt","竄改封包","STATUS","status","status","st_corrupt",1, 0,0,0, 0,0,0,0, false,true,"status_burn",
@@ -609,7 +611,7 @@ std::vector<Card> buildCards() {
         {"cur_weakling_proof","弱者的證明","CURSE","curse","curse","cur_weakling_proof",0, 0,0,0, 0,0,0,0, false,false,"unplayable",
          "無法打出。保留。永恆。", false, true, false, true},
         {"cur_cheater","作弊者","CURSE","curse","curse","cur_cheater",0, 0,0,0, 0,0,0,0, false,false,"curse_cheater",
-         "無法打出。抽到此牌時，進入「作弊」型態：本場戰鬥受到敵方傷害變為 1.5 倍。虛無。永恆。", true, true},
+         "無法打出。抽到此牌時，進入「作弊」型態：本場戰鬥受到敵方傷害變為 1.25 倍。虛無。永恆。", true, true},
         {"cur_dead_payload","無效載荷","CURSE","curse","curse","curse_payload",0, 0,0,0, 0,0,0,0, false,false,"unplayable",
          "無法打出。"}
     };
@@ -690,7 +692,7 @@ std::vector<Relic> buildRelics() {
         {"rel_odd_mushroom","異常抗性菌核","event","🍄","處於易傷狀態時，額外承受的傷害由 +50% 降低為 +25%。",0},
         {"rel_red_mask","赤紅加密面具","event","🎭","每場戰鬥開始時，給予所有敵人 1 層易傷。",0},
         {"rel_classmate_pencilcase","同學的鉛筆盒","event","🎒","拾取時，升級你目前牌組中所有可升級的牌（之後獲得的牌不計），並將 1 張詛咒牌「作弊者」加入牌組。",0},
-        {"rel_codename_lee","終焉「CodeName:Lee」","event","🕶️","純紀念遺物，沒有任何效果。送給跨越終焉、直面真相的挑戰者。",0},
+        {"rel_codename_lee","終焉「CodeName:Lee」","event","🕶️","每場戰鬥開始時，將 2 張「傳承我的精神」加入手牌（0 費，獲得 1 點能量、抽 1 張牌，保留、消耗）。",0},
 
         // 商店遺物 (shop — 4 件，僅限商店購得)
         {"rel_vip","CA 貴賓憑證","shop","💳","商店中所有卡牌、遺物與移牌服務享 75 折優惠。",120},
@@ -756,6 +758,7 @@ std::vector<Enemy> buildEnemies() {
         {"en_lee_right","終焉「Lee之右手」","elite","lee_right", 78, 11, 8,"lee_right", 1},
         {"en_black_poodle","黑貴賓","elite","black_poodle",67,6,0,"black_poodle"},
         {"en_final_boss","終焉「CodeName:Lee」","final_boss","boss_final", 220, 18, 18,"final_boss", 2},
+        {"en_rift_gatekeeper","次元裂縫・守門人","boss","rift_gatekeeper", 240, 14, 14,"rift_gatekeeper", 1},
         {"en_primordial_wang","原初之王:王條悟","final_boss","boss_wang_form2", 666, 45, 0,"boss_primordial_wang", 0}
     };
 }
@@ -2697,6 +2700,244 @@ body.fast-mode .inquisitor-scale-cutin { --inq-dur: 0.94s; }
   .inq-pan-left { animation: none !important; transform: translate3d(5px, -34px, 0); }
   .inq-pan-right { animation: none !important; transform: translate3d(-5px, 34px, 0); }
 }
+
+/* ==================== 首領專屬型態／招式／攻擊動畫套件 ==================== */
+/* 1. 單位常駐型態變化（施加強化、進入相位、過載充能、日蝕覺醒前後差異） */
+.enemy-unit.boss-colossus-overdrive > svg {
+  filter: drop-shadow(0 0 14px rgba(239,68,68,0.82)) drop-shadow(0 0 28px rgba(245,158,11,0.42));
+  animation: bossColossusPulse 2.1s ease-in-out infinite;
+}
+.enemy-unit.boss-mitm-phase > svg {
+  opacity: 0.78;
+  filter: drop-shadow(-7px 0 6px rgba(56,189,248,0.85)) drop-shadow(7px 0 6px rgba(192,38,211,0.85));
+  animation: bossMitmSplit 1.15s steps(3, end) infinite;
+}
+.enemy-unit.boss-ddos-active > svg {
+  filter: drop-shadow(0 0 12px rgba(249,115,22,0.75)) drop-shadow(0 0 22px rgba(253,224,71,0.35));
+  animation: bossDdosHum 1.6s ease-in-out infinite;
+}
+.enemy-unit.boss-ddos-critical > svg {
+  filter: drop-shadow(0 0 18px rgba(251,146,60,0.95)) drop-shadow(0 0 30px rgba(254,240,138,0.75));
+  animation: bossDdosMeltdown 0.48s ease-in-out infinite alternate;
+}
+.enemy-unit.boss-inq-sanctified > svg {
+  filter: drop-shadow(0 0 16px rgba(250,204,21,0.85)) drop-shadow(0 0 28px rgba(153,27,27,0.5));
+  animation: bossInqHalo 2.4s ease-in-out infinite;
+}
+.enemy-unit.boss-auto-charge-1 > svg {
+  filter: drop-shadow(0 0 10px rgba(56,189,248,0.65));
+}
+.enemy-unit.boss-auto-charge-2 > svg {
+  filter: drop-shadow(0 0 14px rgba(245,158,11,0.82)) drop-shadow(0 0 22px rgba(103,232,249,0.45));
+  animation: bossAutoTick 0.9s ease-in-out infinite;
+}
+.enemy-unit.boss-auto-charge-3 > svg {
+  filter: drop-shadow(0 0 18px rgba(239,68,68,0.92)) drop-shadow(0 0 28px rgba(253,224,71,0.65));
+  animation: bossAutoOverload 0.34s ease-in-out infinite alternate;
+}
+.enemy-unit.boss-auto-overheated > svg {
+  filter: grayscale(0.42) brightness(0.88) drop-shadow(0 0 12px rgba(249,115,22,0.55));
+}
+.enemy-unit.boss-twin-eclipse > svg {
+  filter: drop-shadow(0 0 18px rgba(244,114,182,0.88)) drop-shadow(0 0 30px rgba(253,224,71,0.55));
+  animation: bossEclipseCorona 1.8s ease-in-out infinite;
+}
+@keyframes bossColossusPulse {
+  0%, 100% { transform: scale3d(1,1,1); }
+  50%      { transform: scale3d(1.03,1.03,1); }
+}
+@keyframes bossMitmSplit {
+  0%   { transform: translate3d(-2px,0,0); }
+  33%  { transform: translate3d(2px,-1px,0); }
+  66%  { transform: translate3d(-1px,1px,0); }
+  100% { transform: translate3d(0,0,0); }
+}
+@keyframes bossDdosHum {
+  0%, 100% { transform: translate3d(0,0,0) scale3d(1,1,1); }
+  50%      { transform: translate3d(0,-3px,0) scale3d(1.025,1.025,1); }
+}
+@keyframes bossDdosMeltdown {
+  from { transform: scale3d(0.99,0.99,1) rotate(-0.8deg); opacity: 0.88; }
+  to   { transform: scale3d(1.05,1.05,1) rotate(0.8deg); opacity: 1; }
+}
+@keyframes bossInqHalo {
+  0%, 100% { transform: translate3d(0,0,0); }
+  50%      { transform: translate3d(0,-3px,0); }
+}
+@keyframes bossAutoTick {
+  0%, 100% { transform: scale3d(1,1,1); }
+  50%      { transform: scale3d(1.022,1.022,1); }
+}
+@keyframes bossAutoOverload {
+  from { transform: translate3d(-1.5px,0,0) scale3d(1.02,1.02,1); }
+  to   { transform: translate3d(1.5px,-1.5px,0) scale3d(1.05,1.05,1); }
+}
+@keyframes bossEclipseCorona {
+  0%, 100% { transform: scale3d(1,1,1); }
+  50%      { transform: scale3d(1.04,1.04,1); }
+}
+
+/* 2. 首領攻擊與場地特效（同步命中幀，不遮擋戰鬥畫面） */
+.boss-attack-fx, .boss-field-fx {
+  position: fixed; inset: 0; z-index: 152; pointer-events: none; overflow: hidden;
+}
+.boss-fx-anchor {
+  position: absolute; left: var(--fx-x, 50%); top: var(--fx-y, 50%);
+  width: 0; height: 0;
+}
+.boss-fx-anchor i, .boss-fx-anchor svg { position: absolute; display: block; }
+/* 巨像重槌 / 鎖箍 / 暈眩破防 */
+.bfx-slam-pillar {
+  left: -58px; bottom: -18px; width: 116px; height: 68vh;
+  background: linear-gradient(180deg, rgba(127,29,29,0), rgba(220,38,38,0.75) 55%, #fef08a);
+  clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%);
+  animation: bfxPillarDrop var(--fx-d, 0.52s) var(--fx-delay, 0s) ease-out both;
+}
+.bfx-shockwave {
+  left: 0; top: 0; width: 180px; height: 180px; translate: -50% -50%;
+  border-radius: 50%; border: 4px solid var(--fx-c, #ef4444);
+  box-shadow: 0 0 24px var(--fx-c, #ef4444), inset 0 0 18px var(--fx-c2, #fde047);
+  animation: bfxWaveOut var(--fx-d, 0.48s) var(--fx-delay, 0s) ease-out both;
+}
+.bfx-slash {
+  left: 0; top: 0; width: clamp(130px, 28vmin, 310px); height: clamp(14px, 3.2vmin, 30px);
+  translate: -50% -50%; rotate: var(--angle, -28deg);
+  clip-path: polygon(0 54%, 64% 6%, 100% 0, 74% 72%, 26% 100%);
+  background: linear-gradient(90deg, transparent, var(--fx-c, #38bdf8) 28%, #ffffff 72%, var(--fx-c2, #f0abfc));
+  filter: drop-shadow(0 0 10px var(--fx-c, #38bdf8));
+  animation: bfxSlashSwipe 0.36s var(--fx-delay, 0s) ease-out both;
+}
+.bfx-packet-bolt {
+  left: 0; top: 0; width: clamp(80px, 22vw, 220px); height: 12px;
+  translate: -50% -50%; rotate: var(--angle, 0deg);
+  background: linear-gradient(90deg, transparent, var(--fx-c, #f97316) 45%, #fef9c3 100%);
+  clip-path: polygon(0 40%, 84% 0, 100% 50%, 84% 100%, 0 60%);
+  filter: drop-shadow(0 0 8px var(--fx-c, #f97316));
+  animation: bfxBoltDash 0.32s var(--fx-delay, 0s) ease-out both;
+}
+.bfx-clamp-bars {
+  position: absolute; left: 50%; top: 50%; width: 150px; height: 168px; translate: -50% -50%;
+  background: repeating-linear-gradient(90deg, #dc2626 0 10px, transparent 10px 36px);
+  border-top: 8px solid #fef08a; border-bottom: 8px solid #fef08a;
+  box-shadow: 0 0 28px rgba(220,38,38,0.85);
+  animation: bfxClampSlam 0.62s ease-out both;
+}
+.bfx-steam-cloud {
+  left: 0; top: 0; width: 160px; height: 160px; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(circle, rgba(224,242,254,0.85), rgba(103,232,249,0.45) 45%, transparent 74%);
+  animation: bfxWaveOut 0.62s var(--fx-delay, 0s) ease-out both;
+}
+.bfx-shield-dome {
+  left: 0; top: 0; width: 205px; height: 215px; translate: -50% -50%; border-radius: 50%;
+  border: 3px solid var(--fx-c, #fde047);
+  background: radial-gradient(circle, transparent 42%, var(--fx-bg, rgba(250,204,21,0.34)) 82%, transparent 100%);
+  box-shadow: 0 0 26px var(--fx-c, #fde047);
+  animation: bfxWaveOut 0.64s ease-out both;
+}
+.bfx-flood-lane {
+  position: fixed; right: -220px; top: var(--fy, 40%); width: 240px; height: 18px;
+  background: linear-gradient(90deg, transparent, #f97316 40%, #fef08a);
+  clip-path: polygon(0 45%, 86% 0, 100% 50%, 86% 100%, 0 55%);
+  animation: bfxFloodSweep 0.56s var(--fx-delay, 0s) cubic-bezier(0.22,1,0.36,1) both;
+}
+.bfx-gavel-cross {
+  left: 0; top: 0; width: 190px; height: 190px; translate: -50% -50%;
+  animation: bfxGavelStamp 0.62s cubic-bezier(0.16,1,0.3,1) both;
+}
+.bfx-crescent-ripple {
+  left: 0; top: 0; width: 190px; height: 190px; translate: -50% -50%; border-radius: 50%;
+  border: 4px solid #c084fc; border-right-color: transparent;
+  box-shadow: 0 0 24px rgba(192,132,252,0.75);
+  animation: bfxMoonSpin 0.66s ease-out both;
+}
+.bfx-supernova {
+  left: 0; top: 0; width: 320px; height: 320px; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #fef08a 26%, #f97316 58%, transparent 78%);
+  animation: bfxWaveOut 0.65s ease-out both;
+}
+.bfx-core-implode {
+  left: 0; top: 0; width: 220px; height: 220px; translate: -50% -50%; border-radius: 50%;
+  border: 4px dashed #fde047;
+  box-shadow: 0 0 24px #f97316, inset 0 0 24px rgba(249,115,22,0.52);
+  animation: bfxCoreImplode 0.46s cubic-bezier(0.22,1,0.36,1) both;
+}
+.bfx-core-bolt {
+  left: 0; top: 0; width: 170px; height: 170px; translate: -50% -50%;
+  animation: bfxCoreSpark 0.46s ease-out both;
+}
+.enemy-unit.ddos-core-surging > svg {
+  filter: drop-shadow(0 0 22px rgba(254,240,138,0.98)) drop-shadow(0 0 36px rgba(249,115,22,0.92)) brightness(1.38) !important;
+  animation: bossDdosSurge 0.46s ease-out !important;
+}
+.mini-badge.core-surge {
+  animation: ddosBadgePop 0.52s cubic-bezier(0.22,1,0.36,1);
+  box-shadow: 0 0 14px #fde047, 0 0 24px rgba(249,115,22,0.85) !important;
+}
+@keyframes bfxCoreImplode {
+  0%   { opacity: 0; transform: scale3d(1.48,1.48,1) rotate(0deg); }
+  45%  { opacity: 1; transform: scale3d(0.72,0.72,1) rotate(65deg); }
+  100% { opacity: 0; transform: scale3d(0.22,0.22,1) rotate(125deg); }
+}
+@keyframes bfxCoreSpark {
+  0%, 15% { opacity: 0; transform: scale3d(0.5,0.5,1); }
+  48%     { opacity: 1; transform: scale3d(1.12,1.12,1) rotate(12deg); }
+  100%    { opacity: 0; transform: scale3d(1.38,1.38,1) rotate(22deg); }
+}
+@keyframes bossDdosSurge {
+  0%   { transform: scale3d(1,1,1); }
+  42%  { transform: scale3d(1.12,1.12,1); }
+  100% { transform: scale3d(1,1,1); }
+}
+@keyframes ddosBadgePop {
+  0%   { transform: scale3d(1,1,1); }
+  38%  { transform: scale3d(1.52,1.52,1); }
+  100% { transform: scale3d(1,1,1); }
+}
+@keyframes bfxPillarDrop {
+  0%   { opacity: 0; transform: scale3d(0.45,0.15,1) translate3d(0,-30%,0); transform-origin: center bottom; }
+  22%  { opacity: 1; transform: scale3d(1.08,1,1) translate3d(0,0,0); }
+  100% { opacity: 0; transform: scale3d(0.25,1.05,1); }
+}
+@keyframes bfxWaveOut {
+  0%   { opacity: 0; transform: scale3d(0.25,0.25,1); }
+  24%  { opacity: 0.96; transform: scale3d(0.75,0.75,1); }
+  100% { opacity: 0; transform: scale3d(1.55,1.55,1); }
+}
+@keyframes bfxSlashSwipe {
+  0%   { opacity: 0; transform: translateX(30%) scaleX(0.3); }
+  25%  { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateX(-24%) scaleX(1.16); }
+}
+@keyframes bfxBoltDash {
+  0%   { opacity: 0; transform: translate3d(120px, -24px, 0) scaleX(0.4); }
+  35%  { opacity: 1; transform: translate3d(-12px, 0, 0) scaleX(1); }
+  100% { opacity: 0; transform: translate3d(-70px, 8px, 0) scaleX(0.6); }
+}
+@keyframes bfxClampSlam {
+  0%   { opacity: 0; transform: scale3d(1.4,0.2,1); }
+  28%  { opacity: 1; transform: scale3d(0.95,1.02,1); }
+  74%  { opacity: 0.92; transform: scale3d(1,1,1); }
+  100% { opacity: 0; transform: scale3d(0.9,0.9,1); }
+}
+@keyframes bfxFloodSweep {
+  0%   { opacity: 0; transform: translate3d(0,0,0); }
+  20%  { opacity: 0.95; }
+  100% { opacity: 0; transform: translate3d(-115vw, 0, 0); }
+}
+@keyframes bfxGavelStamp {
+  0%   { opacity: 0; transform: scale3d(1.7,1.7,1) rotate(-18deg); }
+  28%  { opacity: 1; transform: scale3d(0.96,0.96,1) rotate(0deg); }
+  76%  { opacity: 0.9; transform: scale3d(1,1,1); }
+  100% { opacity: 0; transform: scale3d(0.85,0.85,1); }
+}
+@keyframes bfxMoonSpin {
+  0%   { opacity: 0; transform: scale3d(0.4,0.4,1) rotate(-40deg); }
+  32%  { opacity: 0.92; transform: scale3d(0.95,0.95,1) rotate(50deg); }
+  100% { opacity: 0; transform: scale3d(1.45,1.45,1) rotate(140deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bfx-crescent-ripple, .enemy-unit[class*="boss-"] > svg { animation: none !important; }
+}
 .hero-side { position:relative; min-width:0; }
 .hero-unit {
   display: flex; flex-direction: column; align-items: center; position: relative;
@@ -2982,6 +3223,13 @@ body.fast-mode .inquisitor-scale-cutin { --inq-dur: 0.94s; }
 .mb-crack { border-color: rgba(209, 76, 76, 0.85); background: rgba(54, 16, 18, 0.9); }
 .mb-crack .sb-num { font-size: 0.62rem; right: -7px; color: #f5bfb8; }
 .mb-poison { border-color: #6bbf79; background: #183022; }
+.mb-rift-mouth, .mb-rift-eye, .mb-rift-hand {
+  background: #090511;
+  border-color: #67e8f9;
+  box-shadow: -1.5px 0 6px rgba(0, 240, 255, 0.55), 1.5px 0 6px rgba(255, 42, 109, 0.65);
+}
+.mb-rift-mouth { border-color: #ff2a6d; }
+.mb-rift-hand  { border-color: #f8fafc; }
 .mb-mech { border-color: rgba(212, 172, 82, 0.78); background: rgba(44, 33, 14, 0.88); }
 .mb-ghost { border-color: rgba(218, 212, 198, 0.88); background: rgba(58, 56, 52, 0.9); box-shadow: 0 0 8px rgba(218, 212, 198, 0.35), 0 2px 6px rgba(0,0,0,0.78); }
 .hero-unit.is-intangible #hero-sprite svg,
@@ -4000,6 +4248,13 @@ body.fast-mode #turn-banner.play {
   width: 100%; height: 100%; max-width: 100%; max-height: 100%; min-width: 0; min-height: 0;
   object-fit: contain; object-position: center;
   pointer-events: none; user-select: none; -webkit-user-drag: none;
+}
+.card-art-photo-wrap {
+  position: absolute; inset: 0; overflow: hidden; background: #090511;
+}
+.card-art-photo-wrap img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 22%;
+  display: block; pointer-events: none; user-select: none; -webkit-user-drag: none;
 }
 .card-type-pill {
   position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%);
@@ -5022,6 +5277,180 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art::before {
   0% { transform: translate(0, 0); opacity: 0.92; }
   50% { transform: translate(-2px, 1px); opacity: 0.74; }
   100% { transform: translate(2px, -1px); opacity: 0.96; }
+}
+
+/* 終幕地圖「次元裂縫」圖示（與王條悟出場 .wang-rift-crack 同款幾何鋸齒裂縫） */
+.map-rift-icon {
+  position: relative; width: 62px; height: 68px; display: inline-grid; place-items: center;
+  background: radial-gradient(circle, rgba(255,42,109,0.28) 0%, rgba(0,240,255,0.16) 46%, transparent 72%);
+  filter: drop-shadow(0 0 12px rgba(255,42,109,0.75)) drop-shadow(0 0 18px rgba(103,232,249,0.55));
+}
+.map-rift-icon .rift-crack-blade {
+  width: 44px; height: 64px;
+  background: linear-gradient(180deg, transparent, #67e8f9 14%, #ffffff 50%, #ff2a6d 86%, transparent);
+  clip-path: polygon(45% 0%, 62% 10%, 32% 22%, 70% 35%, 24% 49%, 76% 64%, 34% 79%, 58% 92%, 44% 100%, 38% 92%, 22% 79%, 62% 64%, 14% 49%, 58% 35%, 20% 22%, 48% 10%, 38% 0%);
+  animation: mapRiftPulse 1.75s ease-in-out infinite;
+}
+@keyframes mapRiftPulse {
+  0%, 100% { transform: scale3d(0.92, 0.98, 1); opacity: 0.88; }
+  50%      { transform: scale3d(1.08, 1.03, 1); opacity: 1; }
+}
+
+/* 次元裂縫・守門人 三階段變形（裂縫本體直接撕裂變形為 裂口／裂眼／裂爪，無背景多餘裂縫） */
+.enemy-unit .rift-rune {
+  opacity: 0; pointer-events: none;
+  transform-box: view-box; transform-origin: 95px 100px;
+  transform: scale3d(0.16, 1.06, 1);
+  transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.16,1,0.3,1);
+}
+.enemy-unit.rift-phase-mouth .rift-rune-mouth,
+.enemy-unit.rift-phase-eye .rift-rune-eye,
+.enemy-unit.rift-phase-hand .rift-rune-hand {
+  opacity: 1 !important; transform: scale3d(1, 1, 1) !important;
+  animation: riftMorphTear 0.42s cubic-bezier(0.16,1,0.3,1) both;
+}
+.enemy-unit.rift-phase-mouth > svg { filter: drop-shadow(-3px 0 11px rgba(0,240,255,0.68)) drop-shadow(3px 0 15px rgba(255,42,109,0.82)); }
+.enemy-unit.rift-phase-eye > svg   { filter: drop-shadow(-3px 0 14px rgba(0,240,255,0.88)) drop-shadow(3px 0 12px rgba(255,42,109,0.66)); }
+.enemy-unit.rift-phase-hand > svg  { filter: drop-shadow(-3px 0 12px rgba(0,240,255,0.75)) drop-shadow(3px 0 16px rgba(255,42,109,0.88)); }
+.enemy-unit .rift-jaw-top { transform-box: view-box; transform-origin: 95px 96px; animation: riftJawIdleTop 2.1s ease-in-out infinite; }
+.enemy-unit .rift-jaw-bot { transform-box: view-box; transform-origin: 95px 104px; animation: riftJawIdleBot 2.1s ease-in-out infinite; }
+.enemy-unit .rift-eye-pupil { transform-box: view-box; transform-origin: 95px 100px; animation: riftEyeScan 2.8s ease-in-out infinite; }
+.enemy-unit .rift-claw-pose { transform-box: view-box; transform-origin: 96px 150px; animation: riftClawIdle 2.1s ease-in-out infinite; }
+@keyframes riftMorphTear {
+  0%   { opacity: 0.25; transform: scale3d(0.08, 1.18, 1) translateX(-6px); filter: drop-shadow(-9px 0 0 #00f0ff) drop-shadow(9px 0 0 #ff2a6d); }
+  28%  { opacity: 0.95; transform: scale3d(1.12, 0.92, 1) translateX(4px); filter: drop-shadow(5px 0 0 #00f0ff) drop-shadow(-5px 0 0 #ff2a6d); }
+  58%  { opacity: 1; transform: scale3d(0.96, 1.04, 1) translateX(-2px); filter: drop-shadow(-2px 0 0 #00f0ff) drop-shadow(2px 0 0 #ff2a6d); }
+  100% { opacity: 1; transform: scale3d(1, 1, 1) translateX(0); filter: none; }
+}
+@keyframes riftJawIdleTop {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+@keyframes riftJawIdleBot {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(4px); }
+}
+@keyframes riftEyeScan {
+  0%, 100% { transform: translateX(0) scaleY(1); }
+  28%      { transform: translateX(-8px) scaleY(0.94); }
+  68%      { transform: translateX(8px) scaleY(1.06); }
+}
+@keyframes riftClawIdle {
+  0%, 100% { transform: rotate(-1.5deg) scale(0.98); }
+  50%      { transform: rotate(2.5deg) scale(1.03) translateY(-3px); }
+}
+.bfx-rift-jaw {
+  left: 0; top: 0; width: 196px; height: 84px; translate: -50% -50%;
+  filter: drop-shadow(-3px 0 10px rgba(0,240,255,0.72)) drop-shadow(3px 0 12px rgba(255,42,109,0.86));
+  animation: bfxJawTop 0.56s cubic-bezier(0.18,0.9,0.28,1) both;
+}
+.bfx-rift-jaw.bot {
+  transform: scaleY(-1);
+  animation-name: bfxJawBot;
+}
+.bfx-rift-seam-flash {
+  left: 0; top: 0; width: 220px; height: 8px; translate: -50% -50%;
+  background: linear-gradient(90deg, transparent, #00f0ff 18%, #ffffff 50%, #ff2a6d 82%, transparent);
+  clip-path: polygon(0 50%, 12% 18%, 26% 72%, 44% 8%, 56% 92%, 74% 22%, 88% 76%, 100% 50%, 88% 92%, 72% 48%, 54% 100%, 42% 36%, 24% 88%, 10% 42%);
+  box-shadow: 0 0 16px #fff, 0 0 28px #00f0ff, 0 0 32px #ff2a6d;
+  animation: bfxRiftSeam 0.56s ease-out both;
+}
+.bfx-rift-eye-beam {
+  left: 0; top: 0; width: 228px; height: 128px; translate: -50% -50%;
+  filter: drop-shadow(-3px 0 12px rgba(0,240,255,0.85)) drop-shadow(3px 0 12px rgba(255,42,109,0.75));
+  animation: bfxEyeOpen 0.6s cubic-bezier(0.16,1,0.3,1) both;
+}
+.bfx-rift-claw {
+  left: 0; top: 0; width: 204px; height: 204px; translate: -50% -50%;
+  transform-origin: 50% 78%;
+  filter: drop-shadow(-3px 0 12px rgba(0,240,255,0.78)) drop-shadow(3px 0 14px rgba(255,42,109,0.85));
+  animation: bfxClawSwipe var(--fx-d, 0.64s) cubic-bezier(0.22,0.88,0.32,1) both;
+}
+.bfx-rift-rake {
+  left: 0; top: 0; width: 256px; height: 216px; translate: -50% -50%;
+  filter: drop-shadow(-3px 0 10px rgba(0,240,255,0.82)) drop-shadow(3px 0 12px rgba(255,42,109,0.86));
+  animation: bfxRakeFade var(--fx-d, 0.64s) ease-out both;
+}
+.bfx-rift-rake .rake-path {
+  stroke-dasharray: 290;
+  stroke-dashoffset: 290;
+  animation: bfxRakeDraw var(--fx-d, 0.64s) cubic-bezier(0.16,0.92,0.28,1) both;
+}
+.bfx-rift-rake .rake-path.d2 { animation-delay: 0.03s; }
+.bfx-rift-rake .rake-path.d3 { animation-delay: 0.05s; }
+.bfx-rift-rake .rake-path.d4 { animation-delay: 0.07s; }
+.bfx-rift-shard-burst {
+  left: 0; top: 0; width: 176px; height: 176px; translate: -50% -50%;
+  background: linear-gradient(135deg, #67e8f9 0%, #ffffff 50%, #ff2a6d 100%);
+  clip-path: polygon(50% 0%, 58% 36%, 100% 50%, 58% 64%, 50% 100%, 42% 64%, 0% 50%, 42% 36%);
+  opacity: 0;
+  filter: drop-shadow(-4px 0 10px #00f0ff) drop-shadow(4px 0 10px #ff2a6d);
+  animation: bfxRiftBurst var(--fx-d, 0.54s) cubic-bezier(0.16,1,0.3,1) var(--fx-delay, 0s) both;
+}
+.bfx-rift-shard-ring {
+  left: 0; top: 0; width: 184px; height: 184px; translate: -50% -50%;
+  clip-path: polygon(50% 2%, 98% 50%, 50% 98%, 2% 50%, 50% 2%, 50% 14%, 14% 50%, 50% 86%, 86% 50%, 50% 14%);
+  background: linear-gradient(180deg, #67e8f9, #ffffff 50%, #ff2a6d);
+  filter: drop-shadow(-3px 0 8px #00f0ff) drop-shadow(3px 0 8px #ff2a6d);
+  animation: bfxRiftRing var(--fx-d, 0.54s) ease-out var(--fx-delay, 0s) both;
+}
+@keyframes bfxJawTop {
+  0%   { opacity: 0; transform: translate3d(-4px, -68px, 0) scale(0.88); }
+  22%  { opacity: 1; transform: translate3d(3px, -30px, 0) scale(1.04); }
+  44%  { opacity: 1; transform: translate3d(0, -10px, 0) scale(1.06); }
+  72%  { opacity: 0.96; transform: translate3d(-2px, -18px, 0) scale(1); }
+  100% { opacity: 0; transform: translate3d(2px, -46px, 0) scale(0.92); }
+}
+@keyframes bfxJawBot {
+  0%   { opacity: 0; transform: translate3d(4px, 68px, 0) scaleY(-0.88); }
+  22%  { opacity: 1; transform: translate3d(-3px, 30px, 0) scaleY(-1.04); }
+  44%  { opacity: 1; transform: translate3d(0, 10px, 0) scaleY(-1.06); }
+  72%  { opacity: 0.96; transform: translate3d(2px, 18px, 0) scaleY(-1); }
+  100% { opacity: 0; transform: translate3d(-2px, 46px, 0) scaleY(-0.92); }
+}
+@keyframes bfxRiftSeam {
+  0%, 30% { opacity: 0; transform: scale3d(0.2, 0.6, 1); }
+  46%     { opacity: 1; transform: scale3d(1.16, 2.2, 1); }
+  72%     { opacity: 0.82; transform: scale3d(1.02, 1.0, 1); }
+  100%    { opacity: 0; transform: scale3d(1.28, 0.3, 1); }
+}
+@keyframes bfxEyeOpen {
+  0%   { opacity: 0; transform: scale3d(0.32, 0.06, 1) translateX(-4px); }
+  20%  { opacity: 1; transform: scale3d(1.1, 1.06, 1) translateX(3px); }
+  36%  { opacity: 1; transform: scale3d(0.98, 1, 1) translateX(-2px); }
+  72%  { opacity: 0.96; transform: scale3d(1.02, 0.95, 1) translateX(0); }
+  100% { opacity: 0; transform: scale3d(1.24, 0.06, 1) translateX(3px); }
+}
+@keyframes bfxClawSwipe {
+  0%   { opacity: 0; transform: translate3d(88px, -74px, 0) rotate(36deg) scale3d(0.92, 0.92, 1); }
+  18%  { opacity: 1; transform: translate3d(96px, -82px, 0) rotate(44deg) scale3d(1.06, 1.06, 1); }
+  36%  { opacity: 1; transform: translate3d(-4px, 4px, 0) rotate(-18deg) scale3d(1.22, 1.08, 1); }
+  56%  { opacity: 0.96; transform: translate3d(-86px, 68px, 0) rotate(-52deg) scale3d(1.06, 0.96, 1); }
+  100% { opacity: 0; transform: translate3d(-118px, 94px, 0) rotate(-64deg) scale3d(0.84, 0.84, 1); }
+}
+@keyframes bfxRakeDraw {
+  0%, 16% { stroke-dashoffset: 290; }
+  44%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes bfxRakeFade {
+  0%, 14% { opacity: 0; }
+  32%     { opacity: 1; }
+  66%     { opacity: 0.92; }
+  100%    { opacity: 0; }
+}
+@keyframes bfxRiftBurst {
+  0%   { opacity: 0; transform: scale(0.24) rotate(0deg); }
+  30%  { opacity: 0.92; transform: scale(0.95) rotate(8deg); }
+  100% { opacity: 0; transform: scale(1.38) rotate(14deg); }
+}
+@keyframes bfxRiftRing {
+  0%   { opacity: 0.95; transform: scale(0.32) rotate(0deg); }
+  100% { opacity: 0; transform: scale(1.34) rotate(-6deg); }
+}
+.sts-card .card-orb.cost-raised {
+  background: radial-gradient(circle at 35% 32%, #ff5c8a, #9f1239 70%, #4c0519) !important;
+  border-color: #fda4af !important; color: #fff1f2 !important;
+  box-shadow: 0 0 10px rgba(255,42,109,0.75) !important;
 }
 
 /* 終幕開場：終焉 CodeName:Lee 覺醒姿態告別＋光幕粒子消逝（全解析度自適應對稱舞台） */
@@ -6674,6 +7103,143 @@ function getEnemySpriteSVG(art, includeLeePortrait = true) {
       <path d="M98 56 L78 98 H96 L88 134 L116 88 H98 Z" fill="#fde047" stroke="#f97316" stroke-width="2"/>
     </svg>`;
   }
+  // ==================== 次元裂縫・守門人（裂縫本體直接撕裂變形為 裂口／裂眼／裂爪） ====================
+  if (art === 'rift_gatekeeper') {
+    return `<svg width="196" height="206" viewBox="0 0 190 202" aria-label="次元裂縫・守門人">
+      <defs>
+        <linearGradient id="sgRiftBlade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#67e8f9" stop-opacity="0"/>
+          <stop offset="16%" stop-color="#67e8f9"/>
+          <stop offset="50%" stop-color="#ffffff"/>
+          <stop offset="84%" stop-color="#ff2a6d"/>
+          <stop offset="100%" stop-color="#ff2a6d" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="sgRiftSeam" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#67e8f9"/>
+          <stop offset="50%" stop-color="#ffffff"/>
+          <stop offset="100%" stop-color="#ff2a6d"/>
+        </linearGradient>
+        <linearGradient id="sgRiftSeamV" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#67e8f9"/>
+          <stop offset="48%" stop-color="#ffffff"/>
+          <stop offset="100%" stop-color="#ff2a6d"/>
+        </linearGradient>
+        <radialGradient id="sgRiftAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ff2a6d" stop-opacity="0.34"/>
+          <stop offset="50%" stop-color="#00f0ff" stop-opacity="0.18"/>
+          <stop offset="100%" stop-color="#05020a" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="95" cy="190" rx="68" ry="10" fill="rgba(0,0,0,0.78)"/>
+      <circle cx="95" cy="100" r="82" fill="url(#sgRiftAura)"/>
+
+      <!-- 形態 1：裂縫本身直接撐開成「裂口」（上下鋸齒裂顎＋尖牙＋深淵喉口＋上下延伸裂尾） -->
+      <g class="rift-rune rift-rune-mouth rift-blade-anim">
+        <polygon points="95,4 102,30 128,46 164,88 168,100 162,114 128,156 102,172 95,198 88,172 62,156 28,114 22,100 26,88 62,46 88,30" fill="#00f0ff" opacity="0.32" transform="translate(-4,1)"/>
+        <polygon points="95,4 102,30 128,46 164,88 168,100 162,114 128,156 102,172 95,198 88,172 62,156 28,114 22,100 26,88 62,46 88,30" fill="#ff2a6d" opacity="0.38" transform="translate(4,-1)"/>
+        <polygon points="95,6 101,32 126,48 162,89 166,100 160,113 126,154 101,170 95,196 89,170 64,154 30,113 24,100 28,89 64,48 89,32" fill="#090511" stroke="url(#sgRiftSeamV)" stroke-width="3" stroke-linejoin="miter"/>
+        <!-- 深淵喉口內裂縫 -->
+        <path d="M40 100 L66 88 L95 96 L124 88 L150 100 L124 112 L95 104 L66 112 Z" fill="#18051a" opacity="0.9"/>
+        <!-- 上顎裂刃＋向內獠牙 -->
+        <g class="rift-jaw-top">
+          <path d="M28 96 L46 66 L70 50 L95 36 L120 50 L144 66 L162 96 L146 86 L138 103 L125 81 L113 108 L102 78 L95 104 L88 78 L77 108 L65 81 L52 103 L44 86 Z" fill="#090511" stroke="url(#sgRiftSeam)" stroke-width="2.6" stroke-linejoin="miter"/>
+          <polygon points="52,101 58,86 62,86 52,101" fill="#ffffff"/>
+          <polygon points="77,106 72,82 81,82" fill="#ffffff"/>
+          <polygon points="95,102 90,78 100,78" fill="#ffffff"/>
+          <polygon points="113,106 109,82 118,82" fill="#ffffff"/>
+          <polygon points="138,101 128,86 132,86" fill="#ffffff"/>
+        </g>
+        <!-- 下顎裂刃＋向內獠牙 -->
+        <g class="rift-jaw-bot">
+          <path d="M28 104 L46 134 L70 150 L95 164 L120 150 L144 134 L162 104 L146 114 L138 97 L125 119 L113 92 L102 122 L95 96 L88 122 L77 92 L65 119 L52 97 L44 114 Z" fill="#090511" stroke="url(#sgRiftSeam)" stroke-width="2.6" stroke-linejoin="miter"/>
+          <polygon points="52,99 58,114 62,114" fill="#ffffff"/>
+          <polygon points="77,94 72,118 81,118" fill="#ffffff"/>
+          <polygon points="95,98 90,122 100,122" fill="#ffffff"/>
+          <polygon points="113,94 109,118 118,118" fill="#ffffff"/>
+          <polygon points="138,99 128,114 132,114" fill="#ffffff"/>
+        </g>
+        <!-- 嘴角細裂延伸線 -->
+        <path d="M22 100 L6 96 M168 100 L184 104" stroke="#67e8f9" stroke-width="2.2" opacity="0.85"/>
+        <path d="M22 100 L10 106 M168 100 L180 94" stroke="#ff2a6d" stroke-width="2.2" opacity="0.85"/>
+      </g>
+
+      <!-- 形態 2：裂縫本身橫向撐開成「裂眼」（尖銳杏菱眼瞼裂口＋縱裂鋸齒瞳孔＋上下裂尾） -->
+      <g class="rift-rune rift-rune-eye">
+        <!-- 雙色差撕裂眼框（由上下垂直裂縫在中央撐開） -->
+        <path d="M95 6 L101 44 Q146 56 184 100 Q146 144 101 156 L95 196 L89 156 Q44 144 6 100 Q44 56 89 44 Z" fill="#00f0ff" opacity="0.34" transform="translate(-4,0)"/>
+        <path d="M95 6 L101 44 Q146 56 184 100 Q146 144 101 156 L95 196 L89 156 Q44 144 6 100 Q44 56 89 44 Z" fill="#ff2a6d" opacity="0.4" transform="translate(4,0)"/>
+        <path d="M95 8 L100 46 L138 62 L182 100 L138 138 L100 154 L95 194 L90 154 L52 138 L8 100 L52 62 L90 46 Z" fill="#090511" stroke="url(#sgRiftSeam)" stroke-width="3" stroke-linejoin="miter"/>
+        <!-- 銳利菱角眼白內緣 -->
+        <path d="M22 100 L58 68 L95 56 L132 68 L168 100 L132 132 L95 144 L58 132 Z" fill="#090511" stroke="#67e8f9" stroke-width="1.6" opacity="0.88"/>
+        <path d="M22 100 L58 72 L95 60 L132 72 L168 100" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.9"/>
+        <path d="M22 100 L58 128 L95 140 L132 128 L168 100" fill="none" stroke="#ff2a6d" stroke-width="2" opacity="0.9"/>
+        <!-- 可掃視的縱向裂縫虹膜＋鋸齒瞳孔 -->
+        <g class="rift-eye-pupil">
+          <polygon points="95,60 124,100 95,140 66,100" fill="url(#sgRiftBlade)" stroke="#ffffff" stroke-width="1.8"/>
+          <polygon points="95,65 104,86 90,100 103,115 95,135 86,114 100,100 87,86" fill="#090511"/>
+          <polygon points="95,74 99,91 93,100 98,109 95,126 91,109 97,100 92,91" fill="#ffffff" opacity="0.94"/>
+        </g>
+        <!-- 橫裂空間掃描細痕 -->
+        <line x1="2" y1="100" x2="26" y2="100" stroke="#00f0ff" stroke-width="2.2"/>
+        <line x1="164" y1="100" x2="188" y2="100" stroke="#ff2a6d" stroke-width="2.2"/>
+      </g>
+
+      <!-- 形態 3：裂縫本身破開伸出「真實解剖五指鉤爪」（獨立大拇指＋四根關節彎曲利爪＋底部裂腕） -->
+      <g class="rift-rune rift-rune-hand">
+        <g class="rift-claw-pose">
+          <!-- 青色色差層 -->
+          <g transform="translate(-4,1)" fill="#00f0ff" opacity="0.34">
+            <path d="M74 156 L82 198 L95 182 L106 200 L118 156 L128 118 L112 96 L82 96 L64 118 Z"/>
+            <path d="M68 134 C50 130 34 118 28 96 C26 88 22 80 18 76 C28 76 38 82 44 92 C48 100 54 110 70 116 Z"/>
+            <path d="M74 106 C64 84 54 64 48 44 C45 34 40 24 32 18 C46 20 56 29 62 42 C68 58 76 76 88 98 Z"/>
+            <path d="M92 98 C88 72 86 48 86 26 C86 16 82 8 76 4 C92 4 100 14 102 28 C104 48 104 72 106 98 Z"/>
+            <path d="M110 102 C116 78 124 54 130 34 C133 24 132 15 128 10 C142 14 146 25 142 38 C136 58 130 82 122 108 Z"/>
+            <path d="M124 116 C138 98 152 84 162 68 C166 60 166 52 164 47 C174 52 178 62 172 74 C162 92 148 110 130 130 Z"/>
+          </g>
+          <!-- 緋紅色差層 -->
+          <g transform="translate(4,-1)" fill="#ff2a6d" opacity="0.4">
+            <path d="M74 156 L82 198 L95 182 L106 200 L118 156 L128 118 L112 96 L82 96 L64 118 Z"/>
+            <path d="M68 134 C50 130 34 118 28 96 C26 88 22 80 18 76 C28 76 38 82 44 92 C48 100 54 110 70 116 Z"/>
+            <path d="M74 106 C64 84 54 64 48 44 C45 34 40 24 32 18 C46 20 56 29 62 42 C68 58 76 76 88 98 Z"/>
+            <path d="M92 98 C88 72 86 48 86 26 C86 16 82 8 76 4 C92 4 100 14 102 28 C104 48 104 72 106 98 Z"/>
+            <path d="M110 102 C116 78 124 54 130 34 C133 24 132 15 128 10 C142 14 146 25 142 38 C136 58 130 82 122 108 Z"/>
+            <path d="M124 116 C138 98 152 84 162 68 C166 60 166 52 164 47 C174 52 178 62 172 74 C162 92 148 110 130 130 Z"/>
+          </g>
+          <!-- 主體：深淵虛空手腕裂口＋掌心＋五指彎曲關節與銳利爪尖 -->
+          <g fill="#090511" stroke="url(#sgRiftSeamV)" stroke-width="2.6" stroke-linejoin="miter">
+            <!-- 撕裂腕口與掌心 -->
+            <path d="M74 156 L82 198 L95 182 L106 200 L118 156 L128 120 L114 96 L80 96 L64 118 Z"/>
+            <!-- 拇指（左側明顯外張＋內彎鉤爪） -->
+            <path d="M68 134 C50 130 34 118 28 96 C26 88 22 80 18 76 C28 76 38 82 44 92 C48 100 54 110 70 116 Z"/>
+            <!-- 食指 -->
+            <path d="M74 106 C64 84 54 64 48 44 C45 34 40 24 32 18 C46 20 56 29 62 42 C68 58 76 76 88 98 Z"/>
+            <!-- 中指（最長） -->
+            <path d="M92 98 C88 72 86 48 86 26 C86 16 82 8 76 4 C92 4 100 14 102 28 C104 48 104 72 106 98 Z"/>
+            <!-- 無名指 -->
+            <path d="M110 102 C116 78 124 54 130 34 C133 24 132 15 128 10 C142 14 146 25 142 38 C136 58 130 82 122 108 Z"/>
+            <!-- 小指（右側較低外彎） -->
+            <path d="M124 116 C138 98 152 84 162 68 C166 60 166 52 164 47 C174 52 178 62 172 74 C162 92 148 110 130 130 Z"/>
+          </g>
+          <!-- 鉤狀利爪白刃尖端 -->
+          <g fill="#ffffff">
+            <path d="M18 76 C26 76 35 80 41 88 L33 93 C28 86 24 81 18 76 Z"/>
+            <path d="M32 18 C44 19 52 26 58 37 L48 41 C44 31 39 23 32 18 Z"/>
+            <path d="M76 4 C89 4 97 12 100 24 L88 26 C86 15 82 9 76 4 Z"/>
+            <path d="M128 10 C140 13 144 22 142 33 L131 30 C133 21 132 14 128 10 Z"/>
+            <path d="M164 47 C173 51 177 59 173 70 L163 65 C166 58 166 52 164 47 Z"/>
+          </g>
+          <!-- 掌心與指節裂縫紋理（強化真實手掌立體感） -->
+          <g stroke="url(#sgRiftSeam)" stroke-width="1.6" fill="none" opacity="0.88">
+            <path d="M76 116 Q95 108 116 118"/>
+            <path d="M72 132 Q96 144 120 130"/>
+            <path d="M40 100 L48 96 M56 58 L66 55 M88 46 L101 46 M124 54 L135 58 M148 86 L158 92"/>
+          </g>
+          <!-- 腕部中央微光裂縫核心 -->
+          <polygon points="95,126 102,144 95,164 88,144" fill="url(#sgRiftSeamV)" opacity="0.86"/>
+        </g>
+      </g>
+    </svg>`;
+  }
   // ==================== 第一幕變體「人類之都」原創敵人立繪 ====================
   if (art === 'hc_pickpocket') {
     return `<svg width="116" height="122" viewBox="0 0 120 126">
@@ -8136,6 +8702,7 @@ function getCardArtSVG(art) {
       <line x1="34" y1="62" x2="48" y2="48" stroke="#7f1d1d" stroke-width="6" stroke-linecap="round"/>
       <circle cx="98" cy="12" r="4" fill="#fef08a"/>
     `),
+    evc_inherit_spirit: `<div class="card-art-photo-wrap"><img src="assets/evc_inherit_spirit.jpg" alt="傳承我的精神" draggable="false"></div>`,
 
     // ==================== 狀態牌（3 張獨立異常插畫） ====================
     st_corrupt: wrap('st_corrupt','#240a0d','#100507','#ef4444',65,38,`
@@ -11381,7 +11948,7 @@ function showScreen(id) {
     intro.setAttribute('aria-hidden', 'true');
   }
   if (id !== 'scr-combat') {
-    document.querySelectorAll('.lee-cinematic').forEach(effect => effect.remove());
+    document.querySelectorAll('.lee-cinematic, .boss-attack-fx, .boss-field-fx').forEach(effect => effect.remove());
     if (typeof clearWangDialogue === 'function') clearWangDialogue();
   }
   if (prevId !== id && id !== 'scr-end' && typeof stopWangVoice === 'function') stopWangVoice();
@@ -11640,6 +12207,7 @@ const BGM_MUTE_KEY = 'crypto_spire_bgm_mute_v1';
 // - boss_twins      (bgm_boss_twins.mp3):      RMS -12.21 dB (P75 -10.73 dB) -> gain 0.56 (-5.04 dB) => -17.25 dB
 // - boss_lee        (bgm_boss_lee.mp3):        RMS -12.45 dB (P75 -11.09 dB) -> gain 0.59 (-4.58 dB) => -17.03 dB
 // - boss_wang       (bgm_boss_wang.mp3):       RMS -15.31 dB -> gain 0.82 (-1.72 dB) => -17.03 dB
+// - boss_rift       (bgm_boss_rift.mp3):       RMS -23.14 dB (P75 -21.49 dB) -> gain 1.00 (0.00 dB, max HTMLAudioElement vol) => -23.14 dB
 const BGM_TRACKS = {
   title:           { src: 'assets/bgm/bgm_title.mp3',           gain: 0.88, restartOnSwitch: false },
   normal:          { src: 'assets/bgm/bgm_normal.mp3',          gain: 0.58, restartOnSwitch: false },
@@ -11654,6 +12222,7 @@ const BGM_TRACKS = {
   boss_twins:      { src: 'assets/bgm/bgm_boss_twins.mp3',      gain: 0.56, restartOnSwitch: true  },
   boss_lee:        { src: 'assets/bgm/bgm_boss_lee.mp3',        gain: 0.59, restartOnSwitch: true  },
   boss_wang:       { src: 'assets/bgm/bgm_boss_wang.mp3',       gain: 0.82, restartOnSwitch: true  },
+  boss_rift:       { src: 'assets/bgm/bgm_boss_rift.mp3',       gain: 1.00, restartOnSwitch: true  },
   // - credits (bgm_credits.m4a): mastered RMS -17.30 dB (P75 -15.72 dB) -> gain 0.94 (-0.54 dB) => -17.84 dB (P75 -16.26 dB)
   credits:         { src: 'assets/bgm/bgm_credits.m4a',         gain: 0.94, restartOnSwitch: true, loop: false }
 };
@@ -11845,6 +12414,7 @@ function getBossBgmTrackKey(combat) {
   if (primary.id === 'en_hc_boss_inquisitor') return 'boss_inquisitor';
   if (primary.id === 'en_hc_boss_twin_sun' || primary.id === 'en_hc_boss_twin_moon') return 'boss_twins';
   if (primary.id === 'en_final_boss') return 'boss_lee';
+  if (primary.id === 'en_rift_gatekeeper') return 'boss_rift';
   if (primary.id === 'en_primordial_wang') return 'boss_wang';
   return 'elite';
 }
@@ -11853,8 +12423,8 @@ function getDesiredBgmKeyForScreen(screenId) {
   if (screenId === 'scr-home' || screenId === 'scr-select') return 'title';
   if (screenId === 'scr-tower-epilogue') return 'boss_lee';
   if (screenId === 'scr-combat' && G && G.combat) {
-    if (G.combat.kind === 'boss' || G.combat.kind === 'final_boss' || G.combat.kind === 'primordial_boss') {
-      return G.combat.bossBgmStarted ? getBossBgmTrackKey(G.combat) : null;
+    if (G.combat.kind === 'boss' || G.combat.kind === 'final_boss' || G.combat.kind === 'primordial_boss' || G.combat.kind === 'rift_boss') {
+      return (G.combat.kind === 'rift_boss' || G.combat.bossBgmStarted) ? getBossBgmTrackKey(G.combat) : null;
     }
     if (G.combat.kind === 'elite') {
       if (G.combat.enemies && G.combat.enemies.some(e => e.id === 'en_black_poodle')) return 'elite_poodle';
@@ -14829,15 +15399,19 @@ function buildHiddenTrialMap() {
 
 function buildFinalEndingMap() {
   const nodes = {
-    '1-2': { id: '1-2', floor: 1, col: 2, type: 'shop', visited: false, next: ['2-2'], jx: 0, jy: 0 },
-    '2-2': { id: '2-2', floor: 2, col: 2, type: 'rest', visited: false, next: ['3-2'], jx: 0, jy: 0 },
-    '3-2': { id: '3-2', floor: 3, col: 2, type: 'primordial_boss', visited: false, next: [], jx: 0, jy: 0 }
+    '1-2': { id: '1-2', floor: 1, col: 2, type: 'treasure', visited: false, next: ['2-2'], jx: 0, jy: 0 },
+    '2-2': { id: '2-2', floor: 2, col: 2, type: 'shop', visited: false, next: ['3-2'], jx: 0, jy: 0 },
+    '3-2': { id: '3-2', floor: 3, col: 2, type: 'rift_boss', visited: false, next: ['4-2'], jx: 0, jy: 0 },
+    '4-2': { id: '4-2', floor: 4, col: 2, type: 'rest', visited: false, next: ['5-2'], jx: 0, jy: 0 },
+    '5-2': { id: '5-2', floor: 5, col: 2, type: 'primordial_boss', visited: false, next: [], jx: 0, jy: 0 }
   };
   const edges = [
     { from: '1-2', to: '2-2' },
-    { from: '2-2', to: '3-2' }
+    { from: '2-2', to: '3-2' },
+    { from: '3-2', to: '4-2' },
+    { from: '4-2', to: '5-2' }
   ];
-  return { totalFloors: 3, nodes, edges, isHiddenAct: true, isFinalAct: true };
+  return { totalFloors: 5, nodes, edges, isHiddenAct: true, isFinalAct: true };
 }
 
 function shouldExtendTrialMap(snap) {
@@ -14946,7 +15520,7 @@ async function playAct3LeeFarewell() {
 
   const relicPop = document.createElement('div');
   relicPop.className = 'lee-farewell-relic-pop';
-  relicPop.innerHTML = `${renderRelicIcon(GAME_DATA.relics.rel_codename_lee)} <span>獲得紀念遺物：【終焉「CodeName:Lee」】</span>`;
+  relicPop.innerHTML = `${renderRelicIcon(GAME_DATA.relics.rel_codename_lee)} <span>獲得遺物：【終焉「CodeName:Lee」】</span>`;
   scene.appendChild(relicPop);
 
   let rafId = 0;
@@ -15163,7 +15737,7 @@ function renderParchmentMap(canvasId, wrapId, interactive) {
   canvas.classList.toggle('wide-map', M.columns === 7);
   canvas.style.height = totalH + 'px';
   canvas.innerHTML = M.isFinalAct
-    ? `<div class="map-act2-banner" style="border-color:rgba(255,42,109,0.7);color:#ffe4ec;">終幕：???　商人 → 火堆 → ???</div>`
+    ? `<div class="map-act2-banner" style="border-color:rgba(255,42,109,0.7);color:#ffe4ec;">終幕：???</div>`
     : M.isHiddenAct
     ? `<div class="map-act2-banner">終焉　商人 → 火堆 → ${M.totalFloors === 4 ? 'Lee 的雙手 → ' : ''}CodeName:Lee</div>`
     : `<div class="map-act2-banner" style="${G.act1Variant === 'human_city' ? 'border-color:rgba(251,191,36,0.68);color:#fde68a;' : ''}">第一章：${getActDisplayName(1)}</div>`;
@@ -15209,13 +15783,14 @@ function renderParchmentMap(canvasId, wrapId, interactive) {
         ? `最終首領：${act1Boss.name}${(G.ascension || 0) >= 5 ? '（雙重 Boss：戰勝後將連續迎戰第二位首領）' : ''}`
         : '最終首領',
       final_boss: '終焉「CodeName:Lee」',
+      rift_boss: '次元裂縫',
       primordial_boss: '???'
     }
   );
   Object.values(M.nodes).forEach(nd => {
     const btn = document.createElement('button');
     const isReach = reachable.has(nd.id);
-    const isBossNode = (nd.type === 'boss' || nd.type === 'final_boss' || nd.type === 'primordial_boss');
+    const isBossNode = (nd.type === 'boss' || nd.type === 'final_boss' || nd.type === 'rift_boss' || nd.type === 'primordial_boss');
     const visType = isBossNode ? 'boss' : nd.type;
     btn.className = `map-node mn-${visType}` + (isBossNode ? ' boss-node' : '')
       + (nd.visited ? ' visited' : '') + (isReach ? ' reachable' : '');
@@ -15223,13 +15798,15 @@ function renderParchmentMap(canvasId, wrapId, interactive) {
     btn.style.top = (floorY(nd.floor) + nd.jy) + 'px';
     const revealedType = nd.resolvedType || nd.type;
     const roomLabel = M.isFinalAct && nd.type === 'elite'
-      ? `終幕夾擊菁英戰：${(G.act3BossPair || []).map(id => getEnemyTmpl(id)?.name || id).join(' ＋ ') || '隨機兩位第一幕首領'}`
+      ? '次元裂縫'
       : M.isHiddenAct && nd.type === 'elite'
       ? '終焉「Lee之左手」與終焉「Lee之右手」'
       : labelByType[revealedType] || revealedType;
     btn.title = `${roomLabel}（${M.isFinalAct ? '終幕 ' : (M.isHiddenAct ? '終焉 ' : '')}第 ${nd.floor} 層）`;
     if (nd.type === 'primordial_boss') {
       btn.innerHTML = `<span class="map-boss-caption" style="color:#ff85a2;">???</span><span class="map-boss-icons"><span class="map-wang-glitched"><img src="${WANG_FORM1_PORTRAIT}" alt="???"></span></span>${nd.visited ? '<span class="map-visited-mark">✓</span>' : ''}`;
+    } else if (nd.type === 'rift_boss') {
+      btn.innerHTML = `<span class="map-boss-caption" style="color:#67e8f9;">次元裂縫</span><span class="map-boss-icons"><span class="map-rift-icon"><span class="rift-crack-blade"></span></span></span>${nd.visited ? '<span class="map-visited-mark">✓</span>' : ''}`;
     } else if (isBossNode) {
       const bossId = nd.type === 'final_boss' ? 'en_final_boss' : (G.act1BossId || 'en_boss');
       const bossDisplayName = id => id === 'en_hc_boss_twin_sun' ? '王城雙子星' : (getEnemyTmpl(id)?.name || '最終首領');
@@ -15790,7 +16367,7 @@ function enterMapNode(nodeId) {
   G.lastRoomType = roomType;
   updateTopBar();
 
-  if (['enemy', 'elite', 'boss', 'final_boss', 'primordial_boss'].includes(roomType)) {
+  if (['enemy', 'elite', 'boss', 'final_boss', 'rift_boss', 'primordial_boss'].includes(roomType)) {
     const roomData = createEncounterRoomData(roomType);
     // 在戰鬥開始前立即寫入樓層快照（SL 機制：存的是剛進入此層時的血量與滿血敵人！）
     saveFloorSnapshot('combat', roomData);
@@ -15897,6 +16474,12 @@ function createEncounterRoomData(kind, bossPhase = 1, forcedEnemy = null) {
       block: 0, vuln: 0, weak: 0, poison: 0, str: 0,
       artifact: 0, intangible: 0, turn: 0, intent: null
     }];
+  } else if (kind === 'rift_boss') {
+    const e = makeEnemy('en_rift_gatekeeper', 1);
+    e.hp = e.maxHp = asc4 ? 310 : 240;
+    e.artifact = 1;
+    e.riftPhase = 'mouth';
+    enemies = [e];
   } else if (kind === 'final_boss') {
     enemies = [makeEnemy('en_final_boss', 1)];
   } else if (kind === 'elite' && G.act === 3) {
@@ -16118,6 +16701,40 @@ function rollEnemyIntent(e) {
       e.intent = { ...mkBuff(99), skillName: '一切都結束了', label: '一切都結束了 +99', tip: '【一切都結束了】獲得 +99 力量！下回合發動最終 15 連擊。' };
     } else {
       e.intent = { ...mkAtk(1, 15, true), skillName: '最終 15 連擊', wangFinalBarrage: true, tip: '最終 15 連擊！若能撐下這 15 次攻擊，原初之王將直接敗亡。' };
+    }
+    return;
+  }
+
+  if (e.behavior === 'rift_gatekeeper') {
+    const hard = G.ascension >= 4;
+    const phase = e.riftPhase || 'mouth';
+    if (phase === 'mouth') {
+      e.intent = {
+        ...mkAtk(hard ? 9 : 7, 2),
+        riftPhaseAction: 'mouth',
+        skillName: '裂口雙咬',
+        tip: '【裂口・吞噬】本回合你打出的前 2 張攻擊／技能牌會改為消耗。'
+      };
+    } else if (phase === 'eye') {
+      e.intent = {
+        ...mkDebuff({
+          skillName: '審視之眸',
+          status: 'st_daze',
+          statusDest: 'discard',
+          weak: 1,
+          frail: 1,
+          tip: '【裂眼・審視】本回合無法額外抽牌；敵方施加 1 層虛弱、1 層脆弱並塞入 1 張「干擾雜波」。'
+        }),
+        riftPhaseAction: 'eye',
+        label: '審視之眸'
+      };
+    } else {
+      e.intent = {
+        ...mkAtk(hard ? 30 : 24, 1, true),
+        riftPhaseAction: 'hand',
+        skillName: '扼取重擊',
+        tip: '【裂爪・扼取】本回合你打出的非 0 費牌費用 +1（0 費與 X 費不受影響）。'
+      };
     }
     return;
   }
@@ -16538,6 +17155,9 @@ async function startCombatFromSnapshot(roomData) {
     if (e.id === 'en_hc_boss_automaton') {
       e.clockCharge = 0;
     }
+    if (e.id === 'en_rift_gatekeeper') {
+      e.riftPhase = e.riftPhase || 'mouth';
+    }
     if (e.id === 'en_final_boss' || e.id === 'en_primordial_wang') {
       e.invincibleCap = Math.floor(e.maxHp / 5);
       e.invincibleLeft = e.invincibleCap;
@@ -16652,7 +17272,7 @@ async function startCombatFromSnapshot(roomData) {
   };
 
   // Boss 戰與明文獵手先行預載對應音軌，待甦醒／開戰時無縫響起
-  if (roomData.kind === 'boss' || roomData.kind === 'final_boss' || roomData.kind === 'primordial_boss') {
+  if (roomData.kind === 'boss' || roomData.kind === 'final_boss' || roomData.kind === 'primordial_boss' || roomData.kind === 'rift_boss') {
     getOrCreateBgmAudio(getBossBgmTrackKey(G.combat));
     if (roomData.kind === 'final_boss' || roomData.kind === 'primordial_boss') {
       // 延後預載謝幕曲，避免開戰第一回合與 Lee 開場語音爭奪網路／解碼通道
@@ -16745,6 +17365,7 @@ async function startCombatFromSnapshot(roomData) {
   const initDraw = 5 + (G.relics.includes('rel_ip') ? 1 : 0) + (G.relics.includes('rel_wang_draw') ? 2 : 0);
   await drawCardsAnimated(Math.max(initDraw, innateCards.length), token, Math.max(HAND_LIMIT, innateCards.length));
   if (token !== actionToken) return;
+  applyRiftPhaseRuleToPlayer(G.combat);
 
   // 事件遺物：秘典索引（開戰將 1 張隨機 0 費本職業能力牌加入手牌）
   if (G.relics.includes('rel_enchiridion')) {
@@ -16759,6 +17380,30 @@ async function startCombatFromSnapshot(roomData) {
       popUnitText(document.getElementById('hero-unit'), `📗 秘典索引：${enchCard.name} 0費!`, '#4ade80');
       renderCombat();
     }
+  }
+  // 遺物：終焉「CodeName:Lee」（每場戰鬥開始時，往手牌塞入 2 張「傳承我的精神」）
+  if (G.relics.includes('rel_codename_lee')) {
+    markCardsSeen(['evc_inherit_spirit']);
+    let addedToHand = 0;
+    for (let k = 0; k < 2; k++) {
+      const spiritCard = cloneCard('evc_inherit_spirit');
+      if (G.combat.hand.length < HAND_LIMIT) {
+        G.combat.hand.push(spiritCard);
+        addedToHand++;
+      } else {
+        G.combat.drawPile.push(spiritCard);
+      }
+    }
+    popUnitText(
+      document.getElementById('hero-unit'),
+      addedToHand === 2
+        ? '終焉 Lee：獲得 2 張「傳承我的精神」'
+        : addedToHand === 1
+          ? '終焉 Lee：獲得 1 張「傳承我的精神」（1 張置入抽牌堆）'
+          : '終焉 Lee：手牌已滿，2 張置入抽牌堆',
+      '#fde047'
+    );
+    renderCombat();
   }
   if (G.relics.includes('rel_mutagen')) {
     popUnitText(document.getElementById('hero-unit'), '🧬 突變力量 +3!', '#fb923c');
@@ -16786,7 +17431,7 @@ function activateCheaterMode(C) {
   const heroEl = document.getElementById('hero-unit');
   if (!C.cheaterMode) {
     C.cheaterMode = true;
-    showHeroEffectAnim('作弊型態', '受到敵方傷害 1.5 倍', 'debuff');
+    showHeroEffectAnim('作弊型態', '受到敵方傷害 1.25 倍', 'debuff');
     if (heroEl) pulseAura(heroEl, 'aura-pulse-purple');
   } else {
     if (heroEl) popUnitText(heroEl, '📝 作弊型態維持中', '#fda4af');
@@ -17656,6 +18301,236 @@ async function playInquisitorScaleCutin(token = actionToken) {
   return token === actionToken;
 }
 
+function getCardPlayCost(card, C) {
+  if (!card || isXCostCard(card) || isCardUnplayable(card)) return card ? card.cost : 0;
+  let cost = card.cost;
+  if (C && C.riftHandPenalty && cost > 0) cost += 1;
+  return cost;
+}
+
+function applyRiftPhaseRuleToPlayer(C) {
+  if (!C || !Array.isArray(C.enemies)) return;
+  const gatekeeper = C.enemies.find(e => e && e.hp > 0 && e.behavior === 'rift_gatekeeper');
+  C.riftMouthLeft = 0;
+  C.riftEyeActive = false;
+  C.riftHandPenalty = false;
+  if (!gatekeeper) return;
+  const phase = gatekeeper.riftPhase || 'mouth';
+  const heroEl = document.getElementById('hero-unit');
+  if (phase === 'mouth') {
+    C.riftMouthLeft = 2;
+    if (heroEl) popUnitText(heroEl, '裂口：前 2 張牌消耗', '#ff5c8a');
+  } else if (phase === 'eye') {
+    C.drawLocked = true;
+    C.riftEyeActive = true;
+    if (heroEl) popUnitText(heroEl, '裂眼：無法額外抽牌', '#67e8f9');
+  } else if (phase === 'hand') {
+    C.riftHandPenalty = true;
+    if (heroEl) popUnitText(heroEl, '裂爪：非 0 費牌 +1 費', '#ffffff');
+  }
+}
+
+function syncBossVisualStates(e, eEl) {
+  if (!e || !eEl) return;
+  const alive = e.hp > 0 || !!e.coreBurstTurn;
+  eEl.classList.toggle('boss-colossus-overdrive', alive && e.behavior === 'boss' && (e.bruteForce || 0) > 0);
+  eEl.classList.toggle('boss-mitm-phase', alive && e.behavior === 'boss_mitm' && (e.intangible || 0) > 0);
+  eEl.classList.toggle('boss-ddos-active', alive && e.behavior === 'boss_ddos' && !e.coreBurstTurn && (e.coreProtocol || 0) > 0);
+  eEl.classList.toggle('boss-ddos-critical', e.behavior === 'boss_ddos' && !!e.coreBurstTurn);
+  eEl.classList.toggle('boss-inq-sanctified', alive && e.behavior === 'hc_boss_inquisitor' && !!e._inqSanctified);
+  const cc = (alive && e.behavior === 'hc_boss_automaton') ? Math.max(0, Math.min(3, e.clockCharge || 0)) : 0;
+  eEl.classList.toggle('boss-auto-charge-1', cc === 1);
+  eEl.classList.toggle('boss-auto-charge-2', cc === 2);
+  eEl.classList.toggle('boss-auto-charge-3', cc === 3);
+  eEl.classList.toggle('boss-auto-overheated', alive && e.behavior === 'hc_boss_automaton' && !!e._autoOverheated);
+  eEl.classList.toggle('boss-twin-eclipse', alive && !!e._eclipseAwakened && (e.behavior === 'hc_boss_twin_sun' || e.behavior === 'hc_boss_twin_moon'));
+  eEl.classList.toggle('rift-phase-mouth', alive && e.behavior === 'rift_gatekeeper' && (e.riftPhase || 'mouth') === 'mouth');
+  eEl.classList.toggle('rift-phase-eye', alive && e.behavior === 'rift_gatekeeper' && e.riftPhase === 'eye');
+  eEl.classList.toggle('rift-phase-hand', alive && e.behavior === 'rift_gatekeeper' && e.riftPhase === 'hand');
+}
+
+async function playBossFieldEffect(variant, anchorEl, token = actionToken) {
+  if (typeof document === 'undefined' || !document.body) return token === actionToken;
+  const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const rect = anchorEl ? anchorEl.getBoundingClientRect() : null;
+  const x = rect ? (rect.left + rect.width * 0.5) : window.innerWidth * 0.5;
+  const y = rect ? (rect.top + rect.height * 0.45) : window.innerHeight * 0.45;
+  const fx = document.createElement('div');
+  fx.className = 'boss-field-fx boss-field-' + variant;
+  fx.setAttribute('aria-hidden', 'true');
+  let inner = '';
+  let waitMs = 560;
+  if (variant === 'colossus_overdrive') {
+    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-shockwave" style="--fx-c:#ef4444;--fx-c2:#fde047;"></i><i class="bfx-shockwave" style="--fx-c:#f59e0b;--fx-c2:#ef4444;--fx-delay:0.09s;"></i></div>`;
+    waitMs = 520;
+  } else if (variant === 'colossus_clamp') {
+    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-clamp-bars"></i><i class="bfx-shockwave" style="--fx-c:#dc2626;--fx-c2:#fde047;"></i></div>`;
+  } else if (variant === 'colossus_stagger') {
+    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-shockwave" style="--fx-c:#fde047;--fx-c2:#f97316;"></i><i class="bfx-shockwave" style="--fx-c:#f87171;--fx-c2:#fde047;--fx-delay:0.09s;"></i></div>`;
+    waitMs = 520;
+  } else if (variant === 'mitm_phase') {
+    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-shockwave" style="--fx-c:#38bdf8;--fx-c2:#c026d3;"></i><i class="bfx-slash" style="--angle:-16deg;--fx-c:#38bdf8;--fx-c2:#f0abfc;"></i></div>`;
+    waitMs = 420;
+  } else if (variant === 'ddos_flood') {
+    inner = [24, 34, 44, 54, 64].map((fy, i) => `<i class="bfx-flood-lane" style="--fy:${fy}%;--fx-delay:${(i * 0.055).toFixed(3)}s;"></i>`).join('');
+    waitMs = 640;
+  } else if (variant === 'ddos_charge') {
+    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;">
+      <i class="bfx-core-implode"></i>
+      <i class="bfx-shockwave" style="--fx-c:#f97316;--fx-c2:#fde047;--fx-d:0.46s;--fx-delay:0.14s;"></i>
+      <svg class="bfx-core-bolt" viewBox="0 0 160 160"><path d="M84 18 L58 76 H82 L68 142 L106 72 H80 Z" fill="none" stroke="#fef08a" stroke-width="5" stroke-linejoin="round"/></svg>
+    </div>`;
+    waitMs = 480;
+  } else if (variant === 'ddos_critical') {
+    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-shockwave" style="--fx-c:#ef4444;--fx-c2:#fef08a;--fx-d:0.5s;"></i><i class="bfx-shockwave" style="--fx-c:#f97316;--fx-c2:#ef4444;--fx-d:0.5s;--fx-delay:0.12s;"></i><i class="bfx-core-implode"></i></div>`;
+    waitMs = 560;
+  } else if (variant === 'inq_rollback') {
+    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-shield-dome" style="--fx-c:#fde047;--fx-bg:rgba(250,204,21,0.34);"></i><i class="bfx-crescent-ripple" style="border-color:#fde047;border-right-color:transparent;"></i></div>`;
+    waitMs = 560;
+  } else if (variant === 'auto_overdrive') {
+    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-core-implode" style="border-color:#67e8f9;box-shadow:0 0 22px #f59e0b;"></i><i class="bfx-shockwave" style="--fx-c:#f59e0b;--fx-c2:#67e8f9;--fx-delay:0.08s;"></i></div>`;
+    waitMs = 540;
+  } else if (variant === 'twin_eclipse') {
+    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-shockwave" style="--fx-c:#f472b6;--fx-c2:#fde047;"></i><i class="bfx-crescent-ripple" style="border-color:#fde047;border-right-color:transparent;"></i></div>`;
+    waitMs = 560;
+  } else if (variant === 'rift_mouth') {
+    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;">
+      <svg class="bfx-rift-jaw" viewBox="0 0 196 84"><defs><linearGradient id="fxRiftM" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#67e8f9"/><stop offset="50%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ff2a6d"/></linearGradient></defs><polygon points="6,14 190,14 166,46 144,24 126,70 108,28 98,78 88,28 70,70 52,24 30,46" fill="#00f0ff" opacity="0.45" transform="translate(-4,-1)"/><polygon points="6,14 190,14 166,46 144,24 126,70 108,28 98,78 88,28 70,70 52,24 30,46" fill="#ff2a6d" opacity="0.52" transform="translate(4,1)"/><polygon points="10,16 186,16 164,44 144,22 126,68 108,26 98,76 88,26 70,68 52,22 32,44" fill="#090511" stroke="url(#fxRiftM)" stroke-width="3.2" stroke-linejoin="miter"/></svg>
+      <svg class="bfx-rift-jaw bot" viewBox="0 0 196 84"><polygon points="6,14 190,14 166,46 144,24 126,70 108,28 98,78 88,28 70,70 52,24 30,46" fill="#00f0ff" opacity="0.45" transform="translate(-4,-1)"/><polygon points="6,14 190,14 166,46 144,24 126,70 108,28 98,78 88,28 70,70 52,24 30,46" fill="#ff2a6d" opacity="0.52" transform="translate(4,1)"/><polygon points="10,16 186,16 164,44 144,22 126,68 108,26 98,76 88,26 70,68 52,22 32,44" fill="#090511" stroke="url(#fxRiftM)" stroke-width="3.2" stroke-linejoin="miter"/></svg>
+      <i class="bfx-rift-seam-flash"></i>
+      <i class="bfx-rift-shard-ring" style="--fx-d:0.54s;"></i>
+    </div>`;
+    waitMs = 580;
+  } else if (variant === 'rift_eye') {
+    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;">
+      <svg class="bfx-rift-eye-beam" viewBox="0 0 228 128"><defs><linearGradient id="fxRiftEH" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#67e8f9"/><stop offset="50%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ff2a6d"/></linearGradient><linearGradient id="fxRiftEV" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#67e8f9"/><stop offset="50%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ff2a6d"/></linearGradient></defs><line x1="0" y1="64" x2="38" y2="64" stroke="#00f0ff" stroke-width="3"/><line x1="190" y1="64" x2="228" y2="64" stroke="#ff2a6d" stroke-width="3"/><polygon points="28,64 78,24 114,10 150,24 200,64 150,104 114,118 78,104" fill="#00f0ff" opacity="0.4" transform="translate(-5,0)"/><polygon points="28,64 78,24 114,10 150,24 200,64 150,104 114,118 78,104" fill="#ff2a6d" opacity="0.45" transform="translate(5,0)"/><polygon points="32,64 80,26 114,14 148,26 196,64 148,102 114,114 80,102" fill="#090511" stroke="url(#fxRiftEH)" stroke-width="3.6" stroke-linejoin="miter"/><polygon points="114,18 148,64 114,110 80,64" fill="url(#fxRiftEV)" stroke="#ffffff" stroke-width="2"/><polygon points="114,24 126,46 108,64 124,82 114,104 104,82 119,64 102,46" fill="#090511"/><polygon points="114,34 120,52 112,64 118,76 114,94 109,76 115,64 108,52" fill="#ffffff" opacity="0.92"/></svg>
+      <i class="bfx-rift-shard-burst" style="--fx-d:0.56s;--fx-delay:0.06s;"></i>
+    </div>`;
+    waitMs = 600;
+  } else if (variant === 'rift_hand') {
+    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;">
+      <svg class="bfx-rift-rake" viewBox="0 0 256 216"><defs><linearGradient id="fxRakeG" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#67e8f9"/><stop offset="50%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ff2a6d"/></linearGradient></defs><g fill="none" stroke-linecap="round"><path class="rake-path" d="M206 18 Q134 52 38 142" stroke="#00f0ff" stroke-width="11" opacity="0.52" transform="translate(-4,-2)"/><path class="rake-path d2" d="M222 42 Q144 78 48 168" stroke="#00f0ff" stroke-width="13" opacity="0.52" transform="translate(-4,-2)"/><path class="rake-path d3" d="M232 68 Q154 106 60 190" stroke="#00f0ff" stroke-width="12" opacity="0.52" transform="translate(-4,-2)"/><path class="rake-path d4" d="M238 98 Q168 134 86 204" stroke="#00f0ff" stroke-width="9" opacity="0.48" transform="translate(-4,-2)"/><path class="rake-path" d="M206 18 Q134 52 38 142" stroke="#ff2a6d" stroke-width="11" opacity="0.56" transform="translate(4,2)"/><path class="rake-path d2" d="M222 42 Q144 78 48 168" stroke="#ff2a6d" stroke-width="13" opacity="0.56" transform="translate(4,2)"/><path class="rake-path d3" d="M232 68 Q154 106 60 190" stroke="#ff2a6d" stroke-width="12" opacity="0.56" transform="translate(4,2)"/><path class="rake-path d4" d="M238 98 Q168 134 86 204" stroke="#ff2a6d" stroke-width="9" opacity="0.52" transform="translate(4,2)"/><path class="rake-path" d="M206 18 Q134 52 38 142" stroke="#090511" stroke-width="7"/><path class="rake-path d2" d="M222 42 Q144 78 48 168" stroke="#090511" stroke-width="9"/><path class="rake-path d3" d="M232 68 Q154 106 60 190" stroke="#090511" stroke-width="8"/><path class="rake-path d4" d="M238 98 Q168 134 86 204" stroke="#090511" stroke-width="6"/><path class="rake-path" d="M206 18 Q134 52 38 142" stroke="url(#fxRakeG)" stroke-width="3.2"/><path class="rake-path d2" d="M222 42 Q144 78 48 168" stroke="url(#fxRakeG)" stroke-width="4"/><path class="rake-path d3" d="M232 68 Q154 106 60 190" stroke="url(#fxRakeG)" stroke-width="3.6"/><path class="rake-path d4" d="M238 98 Q168 134 86 204" stroke="url(#fxRakeG)" stroke-width="2.6"/></g></svg>
+      <svg class="bfx-rift-claw" viewBox="0 0 190 202"><defs><linearGradient id="fxRiftHV" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#67e8f9"/><stop offset="48%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ff2a6d"/></linearGradient><linearGradient id="fxRiftHH" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#67e8f9"/><stop offset="50%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ff2a6d"/></linearGradient></defs><g transform="translate(-4,1)" fill="#00f0ff" opacity="0.38"><path d="M74 156 L82 198 L95 182 L106 200 L118 156 L128 118 L112 96 L82 96 L64 118 Z"/><path d="M68 134 C50 130 34 118 28 96 C26 88 22 80 18 76 C28 76 38 82 44 92 C48 100 54 110 70 116 Z"/><path d="M74 106 C64 84 54 64 48 44 C45 34 40 24 32 18 C46 20 56 29 62 42 C68 58 76 76 88 98 Z"/><path d="M92 98 C88 72 86 48 86 26 C86 16 82 8 76 4 C92 4 100 14 102 28 C104 48 104 72 106 98 Z"/><path d="M110 102 C116 78 124 54 130 34 C133 24 132 15 128 10 C142 14 146 25 142 38 C136 58 130 82 122 108 Z"/><path d="M124 116 C138 98 152 84 162 68 C166 60 166 52 164 47 C174 52 178 62 172 74 C162 92 148 110 130 130 Z"/></g><g transform="translate(4,-1)" fill="#ff2a6d" opacity="0.44"><path d="M74 156 L82 198 L95 182 L106 200 L118 156 L128 118 L112 96 L82 96 L64 118 Z"/><path d="M68 134 C50 130 34 118 28 96 C26 88 22 80 18 76 C28 76 38 82 44 92 C48 100 54 110 70 116 Z"/><path d="M74 106 C64 84 54 64 48 44 C45 34 40 24 32 18 C46 20 56 29 62 42 C68 58 76 76 88 98 Z"/><path d="M92 98 C88 72 86 48 86 26 C86 16 82 8 76 4 C92 4 100 14 102 28 C104 48 104 72 106 98 Z"/><path d="M110 102 C116 78 124 54 130 34 C133 24 132 15 128 10 C142 14 146 25 142 38 C136 58 130 82 122 108 Z"/><path d="M124 116 C138 98 152 84 162 68 C166 60 166 52 164 47 C174 52 178 62 172 74 C162 92 148 110 130 130 Z"/></g><g fill="#090511" stroke="url(#fxRiftHV)" stroke-width="2.8" stroke-linejoin="miter"><path d="M74 156 L82 198 L95 182 L106 200 L118 156 L128 120 L114 96 L80 96 L64 118 Z"/><path d="M68 134 C50 130 34 118 28 96 C26 88 22 80 18 76 C28 76 38 82 44 92 C48 100 54 110 70 116 Z"/><path d="M74 106 C64 84 54 64 48 44 C45 34 40 24 32 18 C46 20 56 29 62 42 C68 58 76 76 88 98 Z"/><path d="M92 98 C88 72 86 48 86 26 C86 16 82 8 76 4 C92 4 100 14 102 28 C104 48 104 72 106 98 Z"/><path d="M110 102 C116 78 124 54 130 34 C133 24 132 15 128 10 C142 14 146 25 142 38 C136 58 130 82 122 108 Z"/><path d="M124 116 C138 98 152 84 162 68 C166 60 166 52 164 47 C174 52 178 62 172 74 C162 92 148 110 130 130 Z"/></g><g fill="#ffffff"><path d="M18 76 C26 76 35 80 41 88 L33 93 C28 86 24 81 18 76 Z"/><path d="M32 18 C44 19 52 26 58 37 L48 41 C44 31 39 23 32 18 Z"/><path d="M76 4 C89 4 97 12 100 24 L88 26 C86 15 82 9 76 4 Z"/><path d="M128 10 C140 13 144 22 142 33 L131 30 C133 21 132 14 128 10 Z"/><path d="M164 47 C173 51 177 59 173 70 L163 65 C166 58 166 52 164 47 Z"/></g><g stroke="url(#fxRiftHH)" stroke-width="1.8" fill="none"><path d="M76 116 Q95 108 116 118"/><path d="M72 132 Q96 144 120 130"/></g></svg>
+      <i class="bfx-rift-shard-ring" style="--fx-d:0.56s;--fx-delay:0.18s;"></i>
+    </div>`;
+    waitMs = 640;
+  } else if (variant === 'ddos_burst') {
+    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-supernova"></i><i class="bfx-shockwave" style="--fx-c:#fef08a;--fx-c2:#f97316;--fx-delay:0.06s;"></i></div>`;
+    waitMs = 620;
+  } else if (variant === 'inq_interrogate') {
+    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><svg class="bfx-gavel-cross" viewBox="0 0 180 180"><circle cx="90" cy="90" r="76" fill="rgba(127,29,29,0.28)" stroke="#eab308" stroke-width="5"/><path d="M90 22 V158 M34 72 H146" stroke="#fef08a" stroke-width="11" stroke-linecap="round"/><path d="M90 22 V158 M34 72 H146" stroke="#991b1b" stroke-width="5" stroke-linecap="round"/></svg></div>`;
+    waitMs = 620;
+  } else if (variant === 'inq_barrier') {
+    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-shield-dome" style="--fx-c:#fde047;--fx-bg:rgba(250,204,21,0.38);"></i></div>`;
+    waitMs = 520;
+  } else if (variant === 'auto_steam') {
+    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-steam-cloud"></i><i class="bfx-steam-cloud" style="--fx-delay:0.1s;"></i><i class="bfx-shield-dome" style="--fx-c:#67e8f9;--fx-bg:rgba(56,189,248,0.28);"></i></div>`;
+    waitMs = 560;
+  } else if (variant === 'sun_charge') {
+    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-slam-pillar" style="background:linear-gradient(180deg,rgba(245,158,11,0),rgba(253,224,71,0.72) 55%,#ffffff);"></i><i class="bfx-shockwave" style="--fx-c:#fde047;--fx-c2:#f59e0b;"></i></div>`;
+    waitMs = 520;
+  } else if (variant === 'moon_veil') {
+    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-shield-dome" style="--fx-c:#c084fc;--fx-bg:rgba(99,102,241,0.38);"></i><i class="bfx-crescent-ripple"></i></div>`;
+    waitMs = 560;
+  } else if (variant === 'moon_whisper') {
+    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-crescent-ripple"></i><i class="bfx-shockwave" style="--fx-c:#818cf8;--fx-c2:#c084fc;--fx-delay:0.08s;"></i></div>`;
+    waitMs = 560;
+  }
+  fx.innerHTML = inner;
+  document.body.appendChild(fx);
+  const actualWait = reduced ? Math.min(260, waitMs) : (fastModeEnabled ? Math.round(waitMs * 0.56) : waitMs);
+  await sleep(actualWait);
+  fx.remove();
+  return token === actionToken;
+}
+
+function beginBossAttackAnimation(enemy, intent, targetEl) {
+  if (!enemy || !intent || !targetEl || typeof document === 'undefined' || !document.body) return null;
+  const b = enemy.behavior;
+  if (!['boss', 'boss_mitm', 'boss_ddos', 'hc_boss_inquisitor', 'hc_boss_automaton', 'hc_boss_twin_sun', 'hc_boss_twin_moon', 'rift_gatekeeper'].includes(b)) return null;
+  const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const scale = reduced ? 0.42 : (fastModeEnabled ? 0.62 : 1);
+  const rect = targetEl.getBoundingClientRect();
+  const x = rect.left + rect.width * 0.5;
+  const y = rect.top + rect.height * 0.45;
+  let impacts = [220];
+  let duration = 560;
+  let markup = '';
+
+  if (b === 'boss') {
+    if (intent.nuke) {
+      impacts = [280]; duration = 680;
+      markup = `<i class="bfx-slam-pillar" style="--fx-d:${Math.round(520 * scale)}ms;"></i><i class="bfx-shockwave" style="--fx-c:#ef4444;--fx-c2:#fde047;--fx-delay:${Math.round(240 * scale)}ms;"></i>`;
+    } else {
+      impacts = [210, 460]; duration = 740;
+      markup = `<i class="bfx-slash" style="--angle:-22deg;--fx-c:#dc2626;--fx-c2:#fde047;--fx-delay:${Math.round(150 * scale)}ms;"></i><i class="bfx-slash" style="--angle:20deg;--fx-c:#f59e0b;--fx-c2:#ef4444;--fx-delay:${Math.round(400 * scale)}ms;"></i>`;
+    }
+  } else if (b === 'boss_mitm') {
+    if (intent.nuke) {
+      impacts = [260]; duration = 640;
+      markup = `<i class="bfx-slash" style="--angle:-36deg;--fx-c:#38bdf8;--fx-c2:#e0f2fe;--fx-delay:${Math.round(180 * scale)}ms;"></i><i class="bfx-slash" style="--angle:36deg;--fx-c:#c026d3;--fx-c2:#f0abfc;--fx-delay:${Math.round(205 * scale)}ms;"></i><i class="bfx-shockwave" style="--fx-c:#fde047;--fx-c2:#c026d3;--fx-delay:${Math.round(220 * scale)}ms;"></i>`;
+    } else {
+      impacts = [190, 420]; duration = 680;
+      markup = `<i class="bfx-slash" style="--angle:-24deg;--fx-c:#38bdf8;--fx-c2:#7dd3fc;--fx-delay:${Math.round(130 * scale)}ms;"></i><i class="bfx-slash" style="--angle:24deg;--fx-c:#c026d3;--fx-c2:#f0abfc;--fx-delay:${Math.round(360 * scale)}ms;"></i>`;
+    }
+  } else if (b === 'boss_ddos') {
+    impacts = [160, 340, 520]; duration = 780;
+    markup = impacts.map((t, i) => `<i class="bfx-packet-bolt" style="--angle:${[-12, 0, 10][i]}deg;--fx-c:#f97316;--fx-delay:${Math.round((t - 80) * scale)}ms;"></i>`).join('');
+  } else if (b === 'hc_boss_inquisitor') {
+    if (intent.nuke) {
+      impacts = [290]; duration = 700;
+      markup = `<i class="bfx-slam-pillar" style="background:linear-gradient(180deg,rgba(153,27,27,0),rgba(234,179,8,0.8) 52%,#fef9c3);--fx-d:${Math.round(540 * scale)}ms;"></i><i class="bfx-shockwave" style="--fx-c:#fde047;--fx-c2:#dc2626;--fx-delay:${Math.round(250 * scale)}ms;"></i>`;
+    } else {
+      impacts = [160, 340, 520]; duration = 780;
+      markup = impacts.map((t, i) => `<i class="bfx-slash" style="--angle:${[-34, 28, -4][i]}deg;--fx-c:#eab308;--fx-c2:#fef9c3;--fx-delay:${Math.round((t - 70) * scale)}ms;"></i>`).join('');
+    }
+  } else if (b === 'hc_boss_automaton') {
+    if (intent.automatonDischarge) {
+      impacts = [240]; duration = 760;
+      markup = `<i class="bfx-slam-pillar" style="left:-72px;width:144px;background:linear-gradient(180deg,rgba(8,47,73,0),rgba(103,232,249,0.85) 55%,#fef08a);--fx-d:${Math.round(560 * scale)}ms;"></i><i class="bfx-supernova" style="--fx-delay:${Math.round(180 * scale)}ms;"></i>`;
+    } else {
+      impacts = [190, 420]; duration = 680;
+      markup = `<i class="bfx-slash" style="--angle:-28deg;--fx-c:#f59e0b;--fx-c2:#67e8f9;--fx-delay:${Math.round(130 * scale)}ms;"></i><i class="bfx-slash" style="--angle:26deg;--fx-c:#67e8f9;--fx-c2:#fef08a;--fx-delay:${Math.round(360 * scale)}ms;"></i>`;
+    }
+  } else if (b === 'hc_boss_twin_sun') {
+    if (intent.nuke) {
+      impacts = [280]; duration = 660;
+      markup = `<i class="bfx-slam-pillar" style="background:linear-gradient(180deg,rgba(245,158,11,0),rgba(253,224,71,0.88) 54%,#ffffff);--fx-d:${Math.round(520 * scale)}ms;"></i><i class="bfx-shockwave" style="--fx-c:#fde047;--fx-c2:#f59e0b;--fx-delay:${Math.round(230 * scale)}ms;"></i>`;
+    } else {
+      impacts = [180, 400]; duration = 660;
+      markup = `<i class="bfx-slash" style="--angle:-32deg;--fx-c:#f59e0b;--fx-c2:#fef9c3;--fx-delay:${Math.round(120 * scale)}ms;"></i><i class="bfx-slash" style="--angle:32deg;--fx-c:#fde047;--fx-c2:#ffffff;--fx-delay:${Math.round(340 * scale)}ms;"></i>`;
+    }
+  } else if (b === 'hc_boss_twin_moon') {
+    impacts = [190, 410]; duration = 680;
+    markup = `<i class="bfx-packet-bolt" style="--angle:-16deg;--fx-c:#c084fc;--fx-delay:${Math.round(110 * scale)}ms;"></i><i class="bfx-packet-bolt" style="--angle:14deg;--fx-c:#38bdf8;--fx-delay:${Math.round(330 * scale)}ms;"></i>`;
+  } else if (b === 'rift_gatekeeper') {
+    if (intent.nuke) {
+      impacts = [235]; duration = 700;
+      markup = `<svg class="bfx-rift-rake" style="--fx-d:${Math.round(640 * scale)}ms;" viewBox="0 0 256 216"><defs><linearGradient id="fxAtkRakeG" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#67e8f9"/><stop offset="50%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ff2a6d"/></linearGradient></defs><g fill="none" stroke-linecap="round"><path class="rake-path" d="M206 18 Q134 52 38 142" stroke="#00f0ff" stroke-width="11" opacity="0.52" transform="translate(-4,-2)"/><path class="rake-path d2" d="M222 42 Q144 78 48 168" stroke="#00f0ff" stroke-width="13" opacity="0.52" transform="translate(-4,-2)"/><path class="rake-path d3" d="M232 68 Q154 106 60 190" stroke="#00f0ff" stroke-width="12" opacity="0.52" transform="translate(-4,-2)"/><path class="rake-path d4" d="M238 98 Q168 134 86 204" stroke="#00f0ff" stroke-width="9" opacity="0.48" transform="translate(-4,-2)"/><path class="rake-path" d="M206 18 Q134 52 38 142" stroke="#ff2a6d" stroke-width="11" opacity="0.56" transform="translate(4,2)"/><path class="rake-path d2" d="M222 42 Q144 78 48 168" stroke="#ff2a6d" stroke-width="13" opacity="0.56" transform="translate(4,2)"/><path class="rake-path d3" d="M232 68 Q154 106 60 190" stroke="#ff2a6d" stroke-width="12" opacity="0.56" transform="translate(4,2)"/><path class="rake-path d4" d="M238 98 Q168 134 86 204" stroke="#ff2a6d" stroke-width="9" opacity="0.52" transform="translate(4,2)"/><path class="rake-path" d="M206 18 Q134 52 38 142" stroke="#090511" stroke-width="7"/><path class="rake-path d2" d="M222 42 Q144 78 48 168" stroke="#090511" stroke-width="9"/><path class="rake-path d3" d="M232 68 Q154 106 60 190" stroke="#090511" stroke-width="8"/><path class="rake-path d4" d="M238 98 Q168 134 86 204" stroke="#090511" stroke-width="6"/><path class="rake-path" d="M206 18 Q134 52 38 142" stroke="url(#fxAtkRakeG)" stroke-width="3.2"/><path class="rake-path d2" d="M222 42 Q144 78 48 168" stroke="url(#fxAtkRakeG)" stroke-width="4"/><path class="rake-path d3" d="M232 68 Q154 106 60 190" stroke="url(#fxAtkRakeG)" stroke-width="3.6"/><path class="rake-path d4" d="M238 98 Q168 134 86 204" stroke="url(#fxAtkRakeG)" stroke-width="2.6"/></g></svg><svg class="bfx-rift-claw" style="--fx-d:${Math.round(640 * scale)}ms;" viewBox="0 0 190 202"><defs><linearGradient id="fxAtkHV" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#67e8f9"/><stop offset="48%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ff2a6d"/></linearGradient><linearGradient id="fxAtkHH" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#67e8f9"/><stop offset="50%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ff2a6d"/></linearGradient></defs><g transform="translate(-4,1)" fill="#00f0ff" opacity="0.38"><path d="M74 156 L82 198 L95 182 L106 200 L118 156 L128 118 L112 96 L82 96 L64 118 Z"/><path d="M68 134 C50 130 34 118 28 96 C26 88 22 80 18 76 C28 76 38 82 44 92 C48 100 54 110 70 116 Z"/><path d="M74 106 C64 84 54 64 48 44 C45 34 40 24 32 18 C46 20 56 29 62 42 C68 58 76 76 88 98 Z"/><path d="M92 98 C88 72 86 48 86 26 C86 16 82 8 76 4 C92 4 100 14 102 28 C104 48 104 72 106 98 Z"/><path d="M110 102 C116 78 124 54 130 34 C133 24 132 15 128 10 C142 14 146 25 142 38 C136 58 130 82 122 108 Z"/><path d="M124 116 C138 98 152 84 162 68 C166 60 166 52 164 47 C174 52 178 62 172 74 C162 92 148 110 130 130 Z"/></g><g transform="translate(4,-1)" fill="#ff2a6d" opacity="0.44"><path d="M74 156 L82 198 L95 182 L106 200 L118 156 L128 118 L112 96 L82 96 L64 118 Z"/><path d="M68 134 C50 130 34 118 28 96 C26 88 22 80 18 76 C28 76 38 82 44 92 C48 100 54 110 70 116 Z"/><path d="M74 106 C64 84 54 64 48 44 C45 34 40 24 32 18 C46 20 56 29 62 42 C68 58 76 76 88 98 Z"/><path d="M92 98 C88 72 86 48 86 26 C86 16 82 8 76 4 C92 4 100 14 102 28 C104 48 104 72 106 98 Z"/><path d="M110 102 C116 78 124 54 130 34 C133 24 132 15 128 10 C142 14 146 25 142 38 C136 58 130 82 122 108 Z"/><path d="M124 116 C138 98 152 84 162 68 C166 60 166 52 164 47 C174 52 178 62 172 74 C162 92 148 110 130 130 Z"/></g><g fill="#090511" stroke="url(#fxAtkHV)" stroke-width="2.8" stroke-linejoin="miter"><path d="M74 156 L82 198 L95 182 L106 200 L118 156 L128 120 L114 96 L80 96 L64 118 Z"/><path d="M68 134 C50 130 34 118 28 96 C26 88 22 80 18 76 C28 76 38 82 44 92 C48 100 54 110 70 116 Z"/><path d="M74 106 C64 84 54 64 48 44 C45 34 40 24 32 18 C46 20 56 29 62 42 C68 58 76 76 88 98 Z"/><path d="M92 98 C88 72 86 48 86 26 C86 16 82 8 76 4 C92 4 100 14 102 28 C104 48 104 72 106 98 Z"/><path d="M110 102 C116 78 124 54 130 34 C133 24 132 15 128 10 C142 14 146 25 142 38 C136 58 130 82 122 108 Z"/><path d="M124 116 C138 98 152 84 162 68 C166 60 166 52 164 47 C174 52 178 62 172 74 C162 92 148 110 130 130 Z"/></g><g fill="#ffffff"><path d="M18 76 C26 76 35 80 41 88 L33 93 C28 86 24 81 18 76 Z"/><path d="M32 18 C44 19 52 26 58 37 L48 41 C44 31 39 23 32 18 Z"/><path d="M76 4 C89 4 97 12 100 24 L88 26 C86 15 82 9 76 4 Z"/><path d="M128 10 C140 13 144 22 142 33 L131 30 C133 21 132 14 128 10 Z"/><path d="M164 47 C173 51 177 59 173 70 L163 65 C166 58 166 52 164 47 Z"/></g><g stroke="url(#fxAtkHH)" stroke-width="1.8" fill="none"><path d="M76 116 Q95 108 116 118"/><path d="M72 132 Q96 144 120 130"/></g></svg><i class="bfx-rift-shard-burst" style="--fx-d:${Math.round(520 * scale)}ms;--fx-delay:${Math.round(180 * scale)}ms;"></i>`;
+    } else {
+      impacts = [190, 420]; duration = 680;
+      markup = `<i class="bfx-slash" style="--angle:-28deg;--fx-c:#67e8f9;--fx-c2:#ffffff;--fx-delay:${Math.round(110 * scale)}ms;"></i><i class="bfx-slash" style="--angle:28deg;--fx-c:#ff2a6d;--fx-c2:#00f0ff;--fx-delay:${Math.round(330 * scale)}ms;"></i><i class="bfx-rift-shard-ring" style="--fx-d:0.5s;--fx-delay:${Math.round(210 * scale)}ms;"></i>`;
+    }
+  }
+
+  impacts = impacts.map(t => Math.round(t * scale));
+  duration = Math.round(duration * scale);
+  const fx = document.createElement('div');
+  fx.className = 'boss-attack-fx boss-atk-' + b;
+  fx.setAttribute('aria-hidden', 'true');
+  fx.innerHTML = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;">${markup}</div>`;
+  const started = performance.now();
+  document.body.appendChild(fx);
+  const waitUntil = ms => sleep(Math.max(0, started + ms - performance.now()));
+  return {
+    waitForImpact: index => waitUntil(impacts[Math.min(index, impacts.length - 1)]),
+    finish: async () => {
+      await waitUntil(duration);
+      fx.remove();
+    }
+  };
+}
+
 async function playWangSkillCutin(title, sub, token = actionToken) {
   const wrap = document.createElement('div');
   wrap.className = 'lee-skill-cutin tone-awaken';
@@ -18231,7 +19106,7 @@ function beginCardDrag(e, handIdx, cardEl) {
     popUnitText(document.getElementById('hero-unit'), blockReason, '#e879f9');
     return;
   }
-  if (card.cost > C.energy) {
+  if (getCardPlayCost(card, C) > C.energy) {
     const orb = document.getElementById('energy-orb');
     orb.classList.remove('no-energy'); void orb.offsetWidth; orb.classList.add('no-energy');
     popUnitText(document.getElementById('hero-unit'), '能量不足！', '#fbbf24');
@@ -18484,7 +19359,7 @@ function getEnemyAttackHits(enemy, combat) {
   const { baseDamage, hits } = enemy.intent;
   const dmg = baseDamage + enemy.str;
   const vulnerable = combat.enemyTurnVuln ?? combat.vuln;
-  const cheatMult = combat.cheaterMode ? 1.5 : 1;
+  const cheatMult = combat.cheaterMode ? 1.25 : 1;
   const opening = effectiveAttackDamage(
     (isBackAttack(enemy, combat) ? dmg * 1.5 : dmg) * cheatMult, enemy.weak, vulnerable, combat.intangible, playerVulnerabilityMultiplier()
   );
@@ -18744,12 +19619,15 @@ function showHeroHoverInfo(heroEl, allowDuringDrag = false) {
   if (C.bonusStr) cards.push({ title: '力量', icon: tipIco('str'), body: strengthDescription(C.bonusStr) });
   if (C.nextAtkBonus > 0) cards.push({ title: '蓄力增傷', icon: tipIco('next_atk'), body: `下一張攻擊牌傷害額外 <span class="hl-b">+${C.nextAtkBonus}</span>。` });
   if (C.intangible > 0) cards.push({ title: '無實體', icon: tipIco('intangible'), body: `當前回合受到的所有傷害均降為 <span class="hl-b">1</span>（剩餘 <span class="hl-b">${C.intangible}</span> 回合，回合結束減少 1 層）。` });
-  if (C.cheaterMode) cards.push({ title: '作弊型態 (1.5×)', icon: tipIco('cheater_mode'), body: '本場戰鬥受到的敵方傷害變為 <span class="hl-r">1.5 倍</span>。' });
+  if (C.cheaterMode) cards.push({ title: '作弊型態 (1.25×)', icon: tipIco('cheater_mode'), body: '本場戰鬥受到的敵方傷害變為 <span class="hl-r">1.25 倍</span>。' });
   if (C.artifact > 0) cards.push({ title: '人工製品', icon: tipIco('artifact'), body: `可抵禦接下來 <span class="hl-b">${C.artifact}</span> 次負面狀態（虛弱／易傷／脆弱／侵蝕）。` });
   if (C.dexterity > 0) cards.push({ title: '敏捷', icon: tipIco('dexterity'), body: `卡牌的格擋增加 <span class="hl-b">${C.dexterity}</span> 點。` });
   if (C.poison > 0) cards.push({ title: '侵蝕', icon: tipIco('poison'), body: `回合開始時受到 <span class="hl-b">${C.poison}</span> 點穿透傷害，隨後減少 1 層。` });
   if (C.forcedSort > 0) cards.push({ title: '強制整理', icon: tipIco('forced_sort'), body: '本回合只能打出 1 張牌。' });
-  if (C.drawLocked) cards.push({ title: '戰鬥專注', icon: tipIco('draw_locked'), body: '本回合不可再抽牌。' });
+  if (C.riftEyeActive) cards.push({ title: '裂眼・審視', icon: tipIco('rift_eye'), body: '本回合無法額外抽牌。' });
+  else if (C.drawLocked) cards.push({ title: '戰鬥專注', icon: tipIco('draw_locked'), body: '本回合不可再抽牌。' });
+  if ((C.riftMouthLeft || 0) > 0) cards.push({ title: '裂口・吞噬', icon: tipIco('rift_mouth'), body: `本回合打出的前 <span class="hl-r">${C.riftMouthLeft}</span> 張攻擊／技能牌改為消耗。` });
+  if (C.riftHandPenalty) cards.push({ title: '裂爪・扼取', icon: tipIco('rift_hand'), body: '本回合打出的非 0 費牌費用 <span class="hl-r">+1</span>（0 費與 X 費不受影響）。' });
   if (C.powerRetain > 0) cards.push({ title: '固守壁壘', icon: tipIco('power_retain'), body: `回合結束時最多保留 <span class="hl-b">${C.powerRetain * 12}</span> 點格擋。` });
   if (C.powerDesParity > 0) cards.push({ title: '終輪護陣', icon: tipIco('power_des_parity'), body: `每回合最多保留 <span class="hl-b">${C.powerDesParity * 16}</span> 點格擋，第 2 次換位獲得 <span class="hl-b">${C.powerDesParity * 7}</span> 點格擋。` });
   if (C.powerDesBlade > 0) cards.push({ title: '劍聖架勢', icon: tipIco('power_blade'), body: `每回合開始時獲得 ${C.powerDesBlade} 點力量，並切至 L 態。` });
@@ -18950,7 +19828,10 @@ function getStatusIconSVG(key) {
     clock_charge: `<circle cx="12" cy="12" r="8.4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/><path d="M12 6.2 V12 L16.2 14.4" fill="none" stroke="#fde047" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.4" fill="#7dd3fc"/>`,
     eclipse: `<circle cx="10.2" cy="12" r="6.8" fill="#f59e0b" stroke="#fef08a" stroke-width="1.4"/><path d="M14.2 5.4 A6.8 6.8 0 1 1 14.2 18.6 A5.2 5.2 0 1 0 14.2 5.4 Z" fill="#a78bfa" stroke="#ede9fe" stroke-width="1.2"/>`,
     safety_code: `<path d="M12 2.4 L20 5.6 V12.2 C20 16.9 16.3 20.3 12 21.8 C7.7 20.3 4 16.9 4 12.2 V5.6 Z" fill="#0f172a" stroke="#38e8ff" stroke-width="1.7"/><rect x="8.4" y="11" width="7.2" height="5.6" rx="1.2" fill="#ff2a6d" stroke="#fde047" stroke-width="1.2"/><path d="M9.8 11 V9.1 A2.2 2.2 0 0 1 14.2 9.1 V11" fill="none" stroke="#fde047" stroke-width="1.5" stroke-linecap="round"/>`,
-    cheater_mode: `<rect x="4" y="3" width="16" height="18" rx="2.2" fill="#4c0519" stroke="#fb7185" stroke-width="1.6"/><path d="M7.5 8 H16.5 M7.5 11.5 H14.5" stroke="#fef08a" stroke-width="1.5" stroke-linecap="round"/><text x="12" y="18.2" text-anchor="middle" font-size="6.2" font-weight="900" fill="#fda4af">1.5×</text>`
+    cheater_mode: `<rect x="4" y="3" width="16" height="18" rx="2.2" fill="#4c0519" stroke="#fb7185" stroke-width="1.6"/><path d="M7.5 8 H16.5 M7.5 11.5 H14.5" stroke="#fef08a" stroke-width="1.5" stroke-linecap="round"/><text x="12" y="18.1" text-anchor="middle" font-size="5.2" font-weight="900" fill="#fda4af">1.25×</text>`,
+    rift_mouth: `<path d="M12 1.5 L13.6 5.4 L21.2 12 L13.6 18.6 L12 22.5 L10.4 18.6 L2.8 12 L10.4 5.4 Z" fill="#090511" stroke="#ff2a6d" stroke-width="1.5" transform="translate(0.6,0)"/><path d="M12 1.5 L13.6 5.4 L21.2 12 L13.6 18.6 L12 22.5 L10.4 18.6 L2.8 12 L10.4 5.4 Z" fill="none" stroke="#67e8f9" stroke-width="1.3" transform="translate(-0.6,0)"/><path d="M5.2 11.4 L8.4 8.2 L12 7 L15.6 8.2 L18.8 11.4 L16 10.6 L14.5 12.6 L12.8 9.6 L12 12.8 L11.2 9.6 L9.5 12.6 L8 10.6 Z" fill="#090511" stroke="#ffffff" stroke-width="0.9"/><path d="M5.2 12.6 L8.4 15.8 L12 17 L15.6 15.8 L18.8 12.6 L16 13.4 L14.5 11.4 L12.8 14.4 L12 11.2 L11.2 14.4 L9.5 11.4 L8 13.4 Z" fill="#090511" stroke="#ffffff" stroke-width="0.9"/>`,
+    rift_eye: `<path d="M12 1.5 L13.2 6.8 L22.2 12 L13.2 17.2 L12 22.5 L10.8 17.2 L1.8 12 L10.8 6.8 Z" fill="#090511" stroke="#ff2a6d" stroke-width="1.5" transform="translate(0.7,0)"/><path d="M12 1.5 L13.2 6.8 L22.2 12 L13.2 17.2 L12 22.5 L10.8 17.2 L1.8 12 L10.8 6.8 Z" fill="none" stroke="#67e8f9" stroke-width="1.3" transform="translate(-0.7,0)"/><polygon points="12,6.4 16.2,12 12,17.6 7.8,12" fill="#67e8f9" stroke="#ffffff" stroke-width="1"/><polygon points="12,7.2 13.6,10.2 11,12 13.3,13.8 12,16.8 10.6,13.8 12.9,12 10.7,10.2" fill="#090511"/>`,
+    rift_hand: `<g transform="translate(0.6,0)" fill="none" stroke="#ff2a6d" stroke-width="1.4" stroke-linejoin="round"><path d="M9.6 18.8 L10.4 22.2 L12 20.8 L13.6 22.2 L14.4 18.8 L15.8 14.2 L14 11.6 L10 11.6 L8.2 14.2 Z"/><path d="M8.6 15.8 L4.2 12.8 L3.2 10.2 M9.2 12 L6.4 6.2 L4.8 4.4 M11.6 11.6 L11.4 3.4 L10.2 2 M13.8 12 L16.2 4.8 L15.8 3.2 M15.4 13.8 L19.4 9.2 L19.8 7"/></g><path d="M9.6 18.8 L10.4 22.2 L12 20.8 L13.6 22.2 L14.4 18.8 L15.8 14.2 L14 11.6 L10 11.6 L8.2 14.2 Z" fill="#090511" stroke="#67e8f9" stroke-width="1.3" stroke-linejoin="round"/><path d="M8.6 15.8 C6.4 15.2 4.4 13.6 3.6 10.6 C3.2 9.4 2.8 8.8 2.4 8.4 C4.2 8.8 5.4 10 6.2 11.8 L8.6 13.6 Z" fill="#090511" stroke="#ffffff" stroke-width="1.1"/><path d="M9.2 12.2 C7.8 9.2 6.8 6.8 5.4 4.2 C7.2 4.6 8.4 6 9.2 8 L10.6 11.6 Z" fill="#090511" stroke="#ffffff" stroke-width="1.1"/><path d="M11.2 11.6 C10.8 8.2 10.8 5.2 10.2 2.2 C12 2.8 12.8 4.4 13 6.8 L13 11.6 Z" fill="#090511" stroke="#ffffff" stroke-width="1.1"/><path d="M13.6 12 C14.6 9 15.4 6.6 15.8 3.6 C17.2 4.4 17.6 6 17 8.4 L15.2 12.4 Z" fill="#090511" stroke="#ffffff" stroke-width="1.1"/><path d="M15.4 13.8 C17 11.6 18.6 9.8 19.6 7 C20.6 8 20.6 9.6 19.8 11.4 L16.2 15.4 Z" fill="#090511" stroke="#ffffff" stroke-width="1.1"/>`
   };
   return `<svg class="sb-svg" viewBox="0 0 24 24" aria-hidden="true">${icons[key] || icons.artifact}</svg>`;
 }
@@ -19147,7 +20028,10 @@ function hitEnemy(e, dmg, ignoreBlock = false, isAttack = false, includesWeakBon
             other.weak = other.vuln = other.poison = 0;
             other.str += 2;
             other.block += 14;
-            popUnitText(document.getElementById('enemy-' + other.uid), '🌗 日蝕覺醒！+2力 +14盾', '#f472b6');
+            const otherEl = document.getElementById('enemy-' + other.uid);
+            syncBossVisualStates(other, otherEl);
+            popUnitText(otherEl, '🌗 日蝕覺醒！+2力 +14盾', '#f472b6');
+            playBossFieldEffect('twin_eclipse', otherEl, actionToken);
           }
         });
       }
@@ -19160,6 +20044,9 @@ function hitEnemy(e, dmg, ignoreBlock = false, isAttack = false, includesWeakBon
       e.coreBurstTurn = C.turnNum + 1 + Number(C.enemyTurnVuln !== null);
       e.intent = { cat: 'core_burst', icon: '🌩️', label: '核心自爆', skillName: '核心自爆',
         tip: `歸零後的第二個敵方回合自爆，造成 ${e.coreProtocol} 點傷害，可用格擋抵消。` };
+      syncBossVisualStates(e, el);
+      playBossFieldEffect('ddos_critical', el, actionToken);
+      popUnitText(el, `⚠️ 核心臨界！自爆 ${e.coreProtocol}`, '#fde047');
     }
     if (Number.isFinite(e.bruteDamage) && e.hp > 0) {
       e.bruteDamage += hpBefore - e.hp;
@@ -19168,6 +20055,8 @@ function hitEnemy(e, dmg, ignoreBlock = false, isAttack = false, includesWeakBon
         e.str = 0;
         e.bruteForce = 0;
         e.intent = { cat: 'stun', label: '眩暈', icon: '💫', tip: '本回合無法行動。' };
+        syncBossVisualStates(e, el);
+        playBossFieldEffect('colossus_stagger', el, actionToken);
         popUnitText(el, '力量歸零 · 眩暈', '#f0d788');
       }
     }
@@ -19498,13 +20387,15 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
   const isEcho = !!echoCtx;
   const card = isEcho ? echoCtx.card : C.hand[handIdx];
   if (!card) return;
-  if (!isEcho && (card.cost > C.energy || cardPlayBlockReason(card, C))) return;
+  const playCost = getCardPlayCost(card, C);
+  if (!isEcho && (playCost > C.energy || cardPlayBlockReason(card, C))) return;
 
   const token = actionToken;
   isBusy = true;
 
   let xSpent = 0;
   let shouldEcho = false;
+  let riftForcedExhaust = false;
   if (isEcho) {
     xSpent = echoCtx.xSpent || 0;
   } else {
@@ -19512,15 +20403,20 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
       xSpent = Math.max(0, C.energy);
       C.energy = 0;
     } else {
-      C.energy -= card.cost;
+      C.energy -= playCost;
     }
     C.hand.splice(handIdx, 1);
     C.playedThisTurn++;
     shouldEcho = (C.aesEcho > 0 && C.aesEchoUsedThisTurn < C.aesEcho && card.type !== 'status' && card.type !== 'curse');
     if (shouldEcho) C.aesEchoUsedThisTurn++;
     gainPlayerBlock(C, C.powerTdesEternal);
+    if (card.type !== 'power' && card.type !== 'status' && card.type !== 'curse' && !card.exhaust && (C.riftMouthLeft || 0) > 0) {
+      C.riftMouthLeft--;
+      riftForcedExhaust = true;
+      popUnitText(document.getElementById('hero-unit'), '🦷 裂口吞噬！', '#fda4af');
+    }
 
-    if (card.type !== 'power' && !card.exhaust) {
+    if (card.type !== 'power' && !card.exhaust && !riftForcedExhaust) {
       spawnDiscardFly(dropX || window.innerWidth / 2, dropY || window.innerHeight / 2);
     }
   }
@@ -20189,7 +21085,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
         popUnitText(document.getElementById('hero-unit'), `🖐️ ${pick.name} 本回0費!`, '#a78bfa');
       }
     }
-    if (!C.ringletUsed && (card.type === 'power' || card.exhaust) && G.relics.includes('rel_key_ringlet')) {
+    if (!C.ringletUsed && (card.type === 'power' || card.exhaust || riftForcedExhaust) && G.relics.includes('rel_key_ringlet')) {
       C.ringletUsed = true;
       extraDrawAfter += 1;
       popUnitText(document.getElementById('hero-unit'), '💍 +1牌', '#fde047');
@@ -20197,7 +21093,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
 
     if (card.type !== 'power') {
       if (typeof card._turnFreeOrig === 'number') { card.cost = card._turnFreeOrig; delete card._turnFreeOrig; }
-      if (card.exhaust) exhaustCard(card, true, dropX, dropY);
+      if (card.exhaust || riftForcedExhaust) exhaustCard(card, true, dropX, dropY);
       else C.discardPile.push(card);
     }
   }
@@ -20638,9 +21534,9 @@ async function endPlayerTurn() {
         continue;
       }
       const hero = document.getElementById('hero-unit');
-      const burstDmg = C.cheaterMode ? Math.floor(e.coreProtocol * 1.5) : e.coreProtocol;
+      const burstDmg = C.cheaterMode ? Math.floor(e.coreProtocol * 1.25) : e.coreProtocol;
       showHeroEffectAnim('核心自爆', `傷害 ${burstDmg}`, 'debuff');
-      await animSleep(420);
+      await playBossFieldEffect('ddos_burst', hero, token);
       if (token !== actionToken) return;
       const incoming = C.intangible > 0 ? 1 : burstDmg;
       const blocked = Math.min(C.block, incoming);
@@ -20676,8 +21572,37 @@ async function endPlayerTurn() {
       e.intangible++;
       gainedIntangible = true;
       popUnitText(eEl, '無實體 +1', '#c4b5fd');
+      if (e.behavior === 'boss_mitm') {
+        syncBossVisualStates(e, eEl);
+        await playBossFieldEffect('mitm_phase', eEl, token);
+        if (token !== actionToken) return;
+      }
     }
-    if (it.coreGrowth) e.coreProtocol += it.coreGrowth;
+    if (it.coreGrowth) {
+      const prevCore = e.coreProtocol || 0;
+      e.coreProtocol = prevCore + it.coreGrowth;
+      if (e.behavior === 'boss_ddos') {
+        syncBossVisualStates(e, eEl);
+        if (eEl) {
+          eEl.classList.remove('ddos-core-surging');
+          void eEl.offsetWidth;
+          eEl.classList.add('ddos-core-surging');
+        }
+        await playBossFieldEffect('ddos_charge', eEl, token);
+        eEl?.classList.remove('ddos-core-surging');
+        if (token !== actionToken) return;
+        popUnitText(eEl, `🌩️ 核心協議 +${it.coreGrowth} (${prevCore}→${e.coreProtocol})`, '#fde047');
+        renderCombat();
+        const coreBadge = eEl?.querySelector('.mini-badge[data-icon-key="core_protocol"]');
+        if (coreBadge) {
+          coreBadge.classList.remove('core-surge');
+          void coreBadge.offsetWidth;
+          coreBadge.classList.add('core-surge');
+        }
+        await animSleep(180);
+        if (token !== actionToken) return;
+      }
+    }
 
     if (it.cat === 'sleep') {
       if (e.isMingenVariant && !e.mingenAwake) {
@@ -20717,13 +21642,15 @@ async function endPlayerTurn() {
         await animSleep(420);
         if (token !== actionToken) return;
       }
-      const leeAttack = e.id === 'en_final_boss' ? beginLeeAttackAnimation(it.nuke, hEl) : null;
+      const bossAttack = e.id === 'en_final_boss'
+        ? beginLeeAttackAnimation(it.nuke, hEl)
+        : beginBossAttackAnimation(e, it, hEl);
       const hits = getEnemyAttackHits(e, C);
       const rapidBarrage = !!(it.wangFinalBarrage || hits.length >= 10);
       for (let hitIndex = 0; hitIndex < hits.length; hitIndex++) {
         if (e.hp <= 0 || e.intent.cat === 'stun') break;
         if (token !== actionToken) return;
-        if (leeAttack) await leeAttack.waitForImpact(hitIndex);
+        if (bossAttack) await bossAttack.waitForImpact(hitIndex);
         else {
           if (eEl) { eEl.classList.remove('lunge-left'); void eEl.offsetWidth; eEl.classList.add('lunge-left'); }
           await animSleep(rapidBarrage ? 42 : 110);
@@ -20775,24 +21702,24 @@ async function endPlayerTurn() {
         }
         renderCombat();
         if (G.hp <= 0) {
-          if (leeAttack) await leeAttack.finish();
+          if (bossAttack) await bossAttack.finish();
           if (token !== actionToken) return;
           isBusy = false;
           showEnding(false);
           return;
         }
         if (allEnemiesDefeated(C.enemies)) {
-          if (leeAttack) await leeAttack.finish();
+          if (bossAttack) await bossAttack.finish();
           else await animSleep(190);
           if (token !== actionToken) return;
           isBusy = false;
           winCombat();
           return;
         }
-        if (!leeAttack) await animSleep(rapidBarrage ? 55 : 165);
+        if (!bossAttack) await animSleep(rapidBarrage ? 55 : 165);
       }
-      if (leeAttack) {
-        await leeAttack.finish();
+      if (bossAttack) {
+        await bossAttack.finish();
         if (token !== actionToken) return;
       }
       if (it.wangFinalBarrage && e.hp > 0 && G.hp > 0) {
@@ -20824,11 +21751,17 @@ async function endPlayerTurn() {
         });
       }
       if (it.clockGain && e.hp > 0) {
+        e._autoOverheated = false;
         e.clockCharge = Math.min(3, (e.clockCharge || 0) + it.clockGain);
+        syncBossVisualStates(e, eEl);
       }
       if (it.automatonDischarge && e.hp > 0) {
         e.clockCharge = 0;
+        e._autoOverheated = true;
         e.vuln = (e.vuln || 0) + 2;
+        syncBossVisualStates(e, eEl);
+        await playBossFieldEffect('auto_steam', eEl, token);
+        if (token !== actionToken) return;
         popUnitText(eEl, '♨️ 過熱散熱 · 易傷 +2', '#fb923c');
       }
     } else if (it.cat === 'stun') {
@@ -20895,6 +21828,27 @@ async function endPlayerTurn() {
           C.nextTurnExtraDraw += 1;
         }
       }
+      if (e.behavior === 'boss' && it.bruteForce) {
+        await playBossFieldEffect('colossus_overdrive', eEl, token);
+        if (token !== actionToken) return;
+      }
+      if (e.behavior === 'boss_ddos' && it.coreInitial) {
+        await playBossFieldEffect('ddos_charge', eEl, token);
+        if (token !== actionToken) return;
+      }
+      if (e.behavior === 'hc_boss_inquisitor' && it.healToHalf) {
+        await playBossFieldEffect('inq_rollback', eEl, token);
+        if (token !== actionToken) return;
+        e._inqSanctified = true;
+      }
+      if (e.behavior === 'hc_boss_inquisitor' && it.skillName === '律法威儀') {
+        await playBossFieldEffect('inq_barrier', eEl, token);
+        if (token !== actionToken) return;
+      }
+      if (e.behavior === 'hc_boss_twin_sun' && it.skillName === '曜日蓄鋒') {
+        await playBossFieldEffect('sun_charge', eEl, token);
+        if (token !== actionToken) return;
+      }
       if (it.coreInitial) e.coreProtocol = it.coreInitial;
       if (it.bruteForce) {
         e.bruteForce = it.bruteForce;
@@ -20921,6 +21875,7 @@ async function endPlayerTurn() {
         gainedIntangible = true;
       }
       pulseAura(eEl, it.buffIntangible ? 'aura-pulse-purple' : 'aura-pulse-gold');
+      syncBossVisualStates(e, eEl);
       const popMsg = it.healToHalf ? `⏳ 律法回溯 +${hasteHealed}HP +${it.blk || 0}盾`
         : it.coreInitial ? '核心協議 ' + it.coreInitial : it.bruteForce ? `暴力破解 · 力量 +${it.bruteForce}` : it.buffIntangible ? '👻 無實體!'
         : it.allAllyStr ? `全體力量+${it.allAllyStr}${it.blk ? ` 盾+${it.blk}` : ''}`
@@ -20947,7 +21902,37 @@ async function endPlayerTurn() {
         });
       }
       if (it.clockGain) {
+        e._autoOverheated = false;
         e.clockCharge = Math.min(3, (e.clockCharge || 0) + it.clockGain);
+        syncBossVisualStates(e, eEl);
+      }
+      if (e.behavior === 'boss' && it.forcedSort) {
+        await playBossFieldEffect('colossus_clamp', hEl, token);
+        if (token !== actionToken) return;
+      } else if (e.behavior === 'boss_mitm' && it.skillName === '封包劫持') {
+        await playBossFieldEffect('mitm_phase', eEl, token);
+        if (token !== actionToken) return;
+      } else if (e.behavior === 'boss_ddos' && it.skillName === '洪流淹沒') {
+        await playBossFieldEffect('ddos_flood', hEl, token);
+        if (token !== actionToken) return;
+      } else if (e.behavior === 'hc_boss_inquisitor' && it.skillName === '公開審訊') {
+        await playBossFieldEffect('inq_interrogate', hEl, token);
+        if (token !== actionToken) return;
+      } else if (e.behavior === 'hc_boss_automaton' && it.skillName === '蒸汽封鎖') {
+        await playBossFieldEffect('auto_steam', eEl, token);
+        if (token !== actionToken) return;
+      } else if (e.behavior === 'hc_boss_automaton' && it.skillName === '發條超壓') {
+        await playBossFieldEffect('auto_overdrive', eEl, token);
+        if (token !== actionToken) return;
+      } else if (e.behavior === 'hc_boss_twin_moon' && it.allAllyBlock) {
+        await playBossFieldEffect('moon_veil', eEl, token);
+        if (token !== actionToken) return;
+      } else if (e.behavior === 'hc_boss_twin_moon' && it.skillName === '月蝕低語') {
+        await playBossFieldEffect('moon_whisper', hEl, token);
+        if (token !== actionToken) return;
+      } else if (e.behavior === 'rift_gatekeeper' && it.riftPhaseAction === 'eye') {
+        await playBossFieldEffect('rift_eye', hEl, token);
+        if (token !== actionToken) return;
       }
       const statusCardName = [...new Set(statusList)].map(id => GAME_DATA.cards[id]?.name || '').filter(Boolean).join('、');
       if (it.specialLeeChallenger) {
@@ -21025,7 +22010,19 @@ async function endPlayerTurn() {
     if (e.vuln > 0 && !it.automatonDischarge) e.vuln--;
     if (e.weak > 0) e.weak--;
     if (!gainedIntangible && e.intangible > 0) e.intangible--;
-    if (e.intent.cat !== 'stun' || it.cat === 'stun') rollEnemyIntent(e);
+    if (e.intent.cat !== 'stun' || it.cat === 'stun') {
+      if (e.behavior === 'rift_gatekeeper' && e.hp > 0) {
+        const order = ['mouth', 'eye', 'hand'];
+        const nextPhase = order[(order.indexOf(e.riftPhase || 'mouth') + 1) % order.length];
+        e.riftPhase = nextPhase;
+        syncBossVisualStates(e, eEl);
+        await playBossFieldEffect('rift_' + nextPhase, eEl, token);
+        if (token !== actionToken) return;
+        const pTxt = nextPhase === 'mouth' ? '🦷 裂口・吞噬' : (nextPhase === 'eye' ? '👁 裂眼・審視' : '🖐 裂爪・扼取');
+        popUnitText(eEl, `切換：${pTxt}`, nextPhase === 'mouth' ? '#ff2a6d' : (nextPhase === 'eye' ? '#67e8f9' : '#f8fafc'));
+      }
+      rollEnemyIntent(e);
+    }
   }
 
   if (token !== actionToken) return;
@@ -21043,6 +22040,9 @@ async function endPlayerTurn() {
   C.turnNum++;
   C.playedThisTurn = 0;
   C.drawLocked = false;
+  C.riftMouthLeft = 0;
+  C.riftEyeActive = false;
+  C.riftHandPenalty = false;
   if (C.pet?.hp > 0) {
     C.pet.maxHp++;
     C.pet.hp++;
@@ -21224,6 +22224,7 @@ async function endPlayerTurn() {
   await drawCardsAnimated(5 + extraDraw, token);
   if (token !== actionToken) return;
   if (allEnemiesDefeated(C.enemies)) { isBusy = false; winCombat(); return; }
+  applyRiftPhaseRuleToPlayer(C);
   const aiTotal = (C.powerCreativeAi || 0) + (C.powerCreativeAiUpgraded || 0);
   if (aiTotal > 0) {
     const neutralPool = availableCardTemplates().filter(c => c.hero === 'NEUTRAL' && ['common', 'uncommon', 'rare'].includes(c.rarity));
@@ -21453,7 +22454,7 @@ function renderCombat() {
     C.powerDesOverload, C.powerDesOverloadBlock, C.powerTdesEternal, C.powerTdesExploitWeakness, C.powerTdesVoid, C.powerTdesDraw,
     C.powerTdesAshStr, C.ashStrCounter, C.powerTdesQuarantine, C.powerTdesCounter,
     C.powerDesParity, C.powerTdesGate,
-    C.forcedSort, C.drawLocked, C.powerExhaustDraw, C.powerExhaustBlock, C.barricade, C.powerBlockDamage,
+    C.forcedSort, C.drawLocked, C.riftMouthLeft || 0, C.riftEyeActive ? 1 : 0, C.riftHandPenalty ? 1 : 0, C.powerExhaustDraw, C.powerExhaustBlock, C.barricade, C.powerBlockDamage,
     C.cheaterMode ? 1 : 0
   ].join('|');
   if (hb.dataset.sig !== hbSig) {
@@ -21461,8 +22462,8 @@ function renderCombat() {
     hb.innerHTML = '';
     const hbFrag = document.createDocumentFragment();
     if (C.cheaterMode) {
-      hbFrag.appendChild(createStatusBadge('mb-vuln', 'cheater_mode', '1.5×', '作弊型態', '📝',
-        '本場戰鬥受到的敵方傷害變為 <span class="hl-r">1.5 倍</span>。'));
+      hbFrag.appendChild(createStatusBadge('mb-vuln', 'cheater_mode', '1.25×', '作弊型態', '📝',
+        '本場戰鬥受到的敵方傷害變為 <span class="hl-r">1.25 倍</span>。'));
     }
     if (flankSurvivors.length === 2) {
       hbFrag.appendChild(createStatusBadge('mb-vuln', 'back_exposed', C.facingFlank === 'left' ? '←' : '→', '背對', '🔄',
@@ -21507,7 +22508,10 @@ function renderCombat() {
       hbFrag.appendChild(createStatusBadge('mb-mech', 'power_creative_ai', `+${aiCnt}`, '創造性AI', '🤖', `每回合開始時，隨機將 ${aiDescParts.join('、')} 加入手牌。`));
     }
     if (C.forcedSort > 0) hbFrag.appendChild(createStatusBadge('mb-weak', 'forced_sort', '1', '強制整理', '☣️', '本回合只能打出 1 張牌。'));
-    if (C.drawLocked) hbFrag.appendChild(createStatusBadge('mb-mech', 'draw_locked', '', '戰鬥專注', '⊘', '本回合不可再抽牌。'));
+    if (C.riftEyeActive) hbFrag.appendChild(createStatusBadge('mb-rift-eye', 'rift_eye', '', '裂眼・審視', '', '本回合無法額外抽牌。'));
+    else if (C.drawLocked) hbFrag.appendChild(createStatusBadge('mb-mech', 'draw_locked', '', '戰鬥專注', '⊘', '本回合不可再抽牌。'));
+    if ((C.riftMouthLeft || 0) > 0) hbFrag.appendChild(createStatusBadge('mb-rift-mouth', 'rift_mouth', String(C.riftMouthLeft), '裂口・吞噬', '', `本回合打出的前 <span class="hl-r">${C.riftMouthLeft}</span> 張攻擊／技能牌改為消耗。`));
+    if (C.riftHandPenalty) hbFrag.appendChild(createStatusBadge('mb-rift-hand', 'rift_hand', '+1', '裂爪・扼取', '', '本回合打出的非 0 費牌費用 <span class="hl-r">+1</span>（0 費與 X 費不受影響）。'));
     if (C.powerExhaustDraw > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'power_exhaust_draw', C.powerExhaustDraw, '通曉萬物', '📖', '每當你消耗 1 張牌，抽 ' + C.powerExhaustDraw + ' 張牌。'));
     if (C.powerExhaustBlock > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'power_exhaust_block', C.powerExhaustBlock, '無懼疼痛', '🔥', '每當你消耗 1 張牌，獲得 ' + C.powerExhaustBlock + ' 點格擋。'));
     if (C.barricade) hbFrag.appendChild(createStatusBadge('mb-mech', 'barricade', '', '壁壘', '🏰', '你的格擋不再隨回合切換消失。'));
@@ -21694,6 +22698,7 @@ function renderCombat() {
     u.classList.toggle('wang-intro-hidden', !!e._introHidden);
     u.classList.toggle('is-intangible', e.intangible > 0 || !!e.coreBurstTurn);
     u.classList.toggle('potion-targetable', pendingPotionSlot !== null && isEnemyTargetable(e));
+    syncBossVisualStates(e, u);
     if (hpWrapEl) hpWrapEl.style.visibility = '';
 
     let intentLabel = e.intent.label;
@@ -21807,14 +22812,16 @@ function renderCombat() {
       fan.appendChild(el);
     } else {
       el.dataset.handIdx = String(i);
-      const playable = !cardPlayBlockReason(card, C) && card.cost <= C.energy;
+      const playCost = getCardPlayCost(card, C);
+      const playable = !cardPlayBlockReason(card, C) && playCost <= C.energy;
       el.classList.toggle('playable', playable);
       el.classList.toggle('unplayable', !playable);
       el.classList.toggle('card-upgraded', !!card.upgraded);
       el.classList.toggle('card-entering', !!card._justDrawn);
       const orbEl = el.querySelector('.card-orb');
-      const nextOrb = isCardUnplayable(card) ? '✕' : (isXCostCard(card) ? 'X' : String(card.cost));
+      const nextOrb = isCardUnplayable(card) ? '✕' : (isXCostCard(card) ? 'X' : String(playCost));
       if (orbEl && orbEl.textContent !== nextOrb) orbEl.textContent = nextOrb;
+      if (orbEl) orbEl.classList.toggle('cost-raised', !isCardUnplayable(card) && !isXCostCard(card) && playCost > card.cost);
       const banEl = el.querySelector('.card-banner');
       if (banEl && banEl.textContent !== card.name) banEl.textContent = card.name;
       const bodyHtml = formatCardDescDynamic(card, null, true);
@@ -21986,11 +22993,13 @@ function winCombat() {
   const C = G.combat;
   G.battlesWon++;
   if (C.kind === 'elite') G.elitesDefeated = (G.elitesDefeated || 0) + 1;
-  if (C.kind === 'boss' || C.kind === 'final_boss' || C.kind === 'primordial_boss') G.bossesDefeated = (G.bossesDefeated || 0) + 1;
+  if (C.kind === 'boss' || C.kind === 'final_boss' || C.kind === 'rift_boss' || C.kind === 'primordial_boss') G.bossesDefeated = (G.bossesDefeated || 0) + 1;
   const emergencyHeal = G.relics.includes('rel_meat_bone') && G.hp <= G.maxHp * 0.5 ? 10 : 0;
   const victoryHeal = (G.relics.includes('rel_dh') ? 5 : 0) + (G.relics.includes('rel_ede') ? 5 : 0) + (C.aesRepair || 0);
-  G.hp = Math.min(G.maxHp, G.hp + emergencyHeal + victoryHeal);
+  const riftBossHeal = C.kind === 'rift_boss' ? Math.round(G.maxHp * 0.5) : 0;
+  G.hp = Math.min(G.maxHp, G.hp + emergencyHeal + victoryHeal + riftBossHeal);
   updateTopBar();
+  if (riftBossHeal > 0) showFsToast(`🌀 次元裂縫已封閉！回復 ${riftBossHeal} 點生命`);
 
   if (C.kind === 'primordial_boss') { showPrimordialWangEnding(); return; }
   if (C.kind === 'final_boss') {
@@ -22011,13 +23020,14 @@ function winCombat() {
     return;
   }
 
+  const isEliteLoot = (C.kind === 'elite' || C.kind === 'rift_boss');
   const pouchBonus = G.relics.includes('rel_coin_pouch') ? 12 : 0;
-  let rawGoldAmt = (C.kind === 'elite' ? (35 + Math.floor(Math.random() * 16)) : (12 + Math.floor(Math.random() * 14))) + pouchBonus;
+  let rawGoldAmt = (isEliteLoot ? (35 + Math.floor(Math.random() * 16)) : (12 + Math.floor(Math.random() * 14))) + pouchBonus;
   if (G.relics.includes('rel_golden_idol')) rawGoldAmt = Math.round(rawGoldAmt * 1.25);
   const goldAmt = applyAscGoldGain(rawGoldAmt);
   const items = [{ id: 'gold', type: 'gold', amount: goldAmt, label: `${goldAmt} 金幣`, icon: '🪙' }];
 
-  if (C.kind === 'elite') {
+  if (isEliteLoot) {
     const isPoodle = C.enemies.some(enemy => enemy.id === 'en_black_poodle');
     const got = isPoodle && !G.relics.includes('rel_black_poodle') ? GAME_DATA.relics.rel_black_poodle : rollRelicByRarity({ common: 30, uncommon: 45, rare: 25 });
     if (got) {
@@ -22029,7 +23039,7 @@ function winCombat() {
   // 藥水戰利品動態掉落（起始 40%，未掉落 +10%，掉落 -10%）
   if (typeof G.potionChance !== 'number') G.potionChance = 40;
   if (Math.random() * 100 < G.potionChance) {
-    const potWeights = (C.kind === 'elite')
+    const potWeights = isEliteLoot
       ? { common: 45, uncommon: 38, rare: 17 }
       : { common: 65, uncommon: 25, rare: 10 };
     const pot = rollPotionByRarity(potWeights);
@@ -22043,10 +23053,10 @@ function winCombat() {
   }
 
   // 普通戰：白 65% / 藍 30% / 金 5%（A3+ 金 3%）；精英戰：白 35% / 藍 45% / 金 20%（A3+ 金 10%）
-  const baseWeights = (C.kind === 'elite')
+  const baseWeights = isEliteLoot
     ? { common: 35, uncommon: 45, rare: 20 }
     : { common: 65, uncommon: 30, rare: 5 };
-  const weights = getAscAdjustedCardWeights(baseWeights, C.kind === 'elite' ? 'elite' : 'normal');
+  const weights = getAscAdjustedCardWeights(baseWeights, isEliteLoot ? 'elite' : 'normal');
   const picks = rollWeightedCards(G.hero.id, 3, weights, true);
   items.push({ id: 'cards', type: 'card_choice', cardIds: picks, upgradedIds: rollOfferedUpgrades(picks), label: '將 1 張卡牌加入牌組中', icon: '🃏' });
 
