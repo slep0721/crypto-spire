@@ -2,9 +2,9 @@
 
 以 *Slay the Spire* 風格製作的密碼學教學卡牌 Roguelike 遊戲，透過 **DES 衛士**、**3DES 堡壘** 與 **AES-256 矩陣師** 體驗真實加密演算法架構、雙變體章節路線與多階段首領決戰。
 
-## 🎬 官方宣傳影片（1080p 60 FPS 實機錄製）
+## 🎬 官方宣傳影片（v1.4.2 beta · AES-256 矩陣師開放遊玩｜1080p 60 FPS）
 
-[![Crypto Spire 官方宣傳影片 (1080p 60fps)](media/trailer-poster.jpg)](https://slep0721.github.io/crypto-spire/trailer.html)
+[![Crypto Spire 官方宣傳影片 (1080p 60fps · AES-256 矩陣師正式開放)](media/trailer-poster.jpg)](https://slep0721.github.io/crypto-spire/trailer.html)
 
 > ▶ **[線上立即觀看 1080p 60fps 高畫質宣傳片](https://slep0721.github.io/crypto-spire/trailer.html)** ｜ 📥 **[直接檢視 / 下載 MP4 檔案](https://github.com/slep0721/crypto-spire/releases/download/v1.4.2-beta/CryptoSpire-Trailer-1080p.mp4)**
 
