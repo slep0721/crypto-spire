@@ -14716,7 +14716,7 @@ const ENEMY_SKILL_SUMMARY = {
   boss_mitm:  '開場 1 層人工製品。重擊 → 棄牌堆塞干擾雜波並獲得力量 → 二連擊，偶數回合同時獲得 1 層無實體。',
   boss_ddos:  '首回合啟動核心協議，之後循環洪流淹沒、三連擊、格擋、力量 +2，且每個行動增加核心數值。生命歸零後進入無敵，在第二個敵方回合自爆。',
   final_boss: '【終焉首領｜終焉「CodeName:Lee」】：開場 2 層人工製品與終焉鎖界（每回合最多承受最大生命五分之一的生命傷害，無條件捨去）。第 1 回合施放「你才是挑戰者」往棄牌堆塞入全狀態牌並施加 99 虛弱與 99 易傷；隨後循環：3 連斬 → 終焉審判重擊 → 終焉覺醒（+2 力量與格擋）。',
-  rift_gatekeeper: '【終幕首領｜次元裂縫・守門人】：開場自帶 1 層人工製品，每回合依序於「裂口 → 裂眼 → 裂爪」三種型態間變形並施加回合限制：裂口（本回合前 2 張攻擊／技能牌改為消耗；發動「裂口雙咬」7×2，進階 Lv.4+ 為 9×2）→ 裂眼（本回合無法額外抽牌；施放「審視之眸」施加 1 層虛弱、1 層脆弱並往棄牌堆塞入 1 張「干擾雜波」）→ 裂爪（本回合非 0 費牌費用 +1；發動「扼取重擊」24 傷，進階 Lv.4+ 為 30 傷）。戰勝後回復 30% 最大生命並獲得終幕戰利品。',
+  rift_gatekeeper: '【終幕首領｜次元裂縫・守門人】：開場自帶 1 層人工製品，每回合依序於「裂口 → 裂眼 → 裂爪」三種型態間變形並施加回合限制：裂口（本回合前 2 張攻擊／技能牌改為消耗；發動「裂口雙咬」7×2，進階 Lv.4+ 為 9×2）→ 裂眼（本回合無法額外抽牌；施放「審視之眸」施加 1 層虛弱、1 層脆弱並往棄牌堆塞入 1 張「干擾雜波」）→ 裂爪（本回合非 0 費牌費用 +1；發動「扼取重擊」24 傷，進階 Lv.4+ 為 30 傷，並獲得 +1 力量）。戰勝後回復 30% 最大生命並獲得終幕戰利品。',
   boss_primordial_wang: '【終幕最終首領｜原初之王:王條悟】：開場自帶 6 層「安全碼」（受傷時降為 1 並消耗 1 層）與每回合限傷最大生命 1/5（133 點）；進場先手施放「你才是挑戰者+」（99 層易傷、99 層虛弱、99 層脆弱，並於抽牌堆與棄牌堆各塞入 2 張「干擾雜波」）。循環 3 次「離散之拳 45 → Rock\'n\'Roll 3×15 → 讓氣氛更加熱鬧一點吧!(力量+2、玩家易傷+1)」，若仍存活則施放「一切都結束了」(力量+99) 後接 15 連擊，撐過即勝。'
 };
 const RELIC_RAR_ZH = {
@@ -17980,9 +17980,10 @@ function rollEnemyIntent(e) {
     } else {
       e.intent = {
         ...mkAtk(hard ? 30 : 24, 1, true),
+        buffStr: 1,
         riftPhaseAction: 'hand',
         skillName: '扼取重擊',
-        tip: '【裂爪・扼取】本回合你打出的非 0 費牌費用 +1（0 費與 X 費不受影響）。'
+        tip: '【裂爪・扼取】本回合你打出的非 0 費牌費用 +1（0 費與 X 費不受影響）；攻擊後獲得 +1 力量。'
       };
     }
     return;
@@ -21845,7 +21846,7 @@ const ENEMY_TRAIT_INFO = {
   boss_ddos:  { title: '洪流彈幕', icon: '🌩️', desc: '核心協議隨回合增強。生命歸零後，在第二個敵方回合自爆。' },
   black_poodle: { title: '好戰黑貴賓', icon: '🐾', desc: '受到攻擊時獲得 <span class="hl-y">+1 力量</span>；首回合發動「低吼・猛撲」施加虛弱、脆弱並連擊，之後交替重擊與連擊。' },
   final_boss: { title: '終焉「CodeName:Lee」', icon: '👑', desc: '終焉的最終首領。具備 <span class="hl-b">終焉鎖界</span>（每回合最多承受最大生命五分之一的生命傷害，無條件捨去）；第 1 回合將施放專屬技「<span class="hl-y">你才是挑戰者</span>」，往棄牌堆塞入所有狀態牌並施加 99 層虛弱與 99 層易傷！' },
-  rift_gatekeeper: { title: '次元裂縫・三態封鎖', icon: '🌀', desc: '開場自帶 <span class="hl-b">1 層人工製品</span>，每回合依序於 <span class="hl-r">裂口</span>（前 2 張攻／技牌改為消耗）、<span class="hl-b">裂眼</span>（無法額外抽牌）與 <span class="hl-y">裂爪</span>（非 0 費牌費用 +1）之間變形壓制對手。' },
+  rift_gatekeeper: { title: '次元裂縫・三態封鎖', icon: '🌀', desc: '開場自帶 <span class="hl-b">1 層人工製品</span>，每回合依序於 <span class="hl-r">裂口</span>（前 2 張攻／技牌改為消耗）、<span class="hl-b">裂眼</span>（無法額外抽牌）與 <span class="hl-y">裂爪</span>（非 0 費牌費用 +1，攻擊後 +1 力量）之間變形壓制對手。' },
   boss_primordial_wang: { title: '原初之王・安全碼', icon: '👑', desc: '開場自帶 <span class="hl-b">6 層安全碼</span> 與每回合限傷最大生命 1/5；進場先手施放「<span class="hl-y">你才是挑戰者+</span>」施加 99 層易傷／虛弱／脆弱，並於抽牌堆與棄牌堆各塞入 2 張 <span class="hl-r">干擾雜波</span>！' }
 };
 
@@ -22000,8 +22001,9 @@ function showEnemyHoverInfo(e, unitEl) {
 
   // 守門人同時顯示敵方行動與本回合已套用的玩家限制。
   if (it.riftPhaseAction) {
+    const strengthGain = it.cat === 'attack' ? getEnemyAttackStrengthGain(e) : 0;
     const damage = it.cat === 'attack'
-      ? ` · <span class="hl-b">${formatEnemyAttackHits(getEnemyAttackHits(e, C))}</span> 點傷害` : '';
+      ? ` · <span class="hl-b">${formatEnemyAttackHits(getEnemyAttackHits(e, C))}</span> 點傷害${strengthGain ? ` · 力量 <span class="hl-y">+${strengthGain}</span>` : ''}` : '';
     const rule = it.riftPhaseAction === 'mouth'
       ? (C.riftMouthLeft > 0
           ? `【裂口・吞噬】接下來 <span class="hl-r">${C.riftMouthLeft}</span> 張攻擊／技能牌會消耗。`
