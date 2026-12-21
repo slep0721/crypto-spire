@@ -780,6 +780,20 @@ std::vector<GameEvent> buildEvents() {
             "", "", ""
         },
         {
+            "ev_beast_arena","異獸競技場",
+            "你暈了過去，醒來時已經處於人聲鼎沸的競技場中，眾人吆喝聲不斷，是生是死，你該如何選擇？",
+            "死命逃跑", "失去所有金幣，獲得 1 次卡牌獎勵", "arena_flee",
+            "小戰一場", "與兩隻強怪同時進行對戰，戰後獲得普通強怪的兩倍金幣", "arena_hard",
+            "死戰到底", "與兩隻菁英怪同時進行對戰，戰後獲得普通菁英戰的三倍金幣、1 次卡牌獎勵和 1 次金卡獎勵", "arena_elite"
+        },
+        {
+            "ev_arena_bounty","競技場賞金處",
+            "競技場的鐘聲響起。你把路上撿到的選手名冊送回櫃檯，出納員鬆了口氣，從保險箱取出三袋謝禮。「多虧了你，比賽能如期開場了！挑一袋吧。」",
+            "沉甸甸的錢袋", "獲得 {gold} 金幣", "bounty_coins",
+            "醫護隊的行囊", "獲得 {gold} 金幣，回復 {heal} 點生命", "bounty_aid",
+            "教練的錦囊", "獲得 {gold} 金幣，可從 3 張本職業卡牌中選 1 張", "bounty_cards"
+        },
+        {
             "ev_royal_bath","王的浴水場",
             "青銅浴池依然冒著蒸氣。池邊刻著一行字：飲上一口可恢復體力。若敢浸入池中，每多待一刻都要再付出一些代價。",
             "泡澡", "最大生命 +2，失去 6 點生命", "bath_soak",
@@ -937,9 +951,9 @@ std::vector<GameEvent> buildEvents() {
         },
         {
             "ev_hc_tavern","喧鬧的明文酒館",
-            "推開橡木門，壁爐火光與骰子碰撞聲迎面而來。角落的情報販子朝你舉起酒杯。",
-            "暢飲麥酒休整", "回復 14 點生命", "hc_tavern_rest",
-            "下注擲骰（花費 35 金幣）", "獲得 1 件隨機普通或罕見遺物", "hc_tavern_gamble",
+            "推開橡木門，壁爐裡的火燒得正旺。角落的情報販子向你招了招手。",
+            "在壁爐旁休整", "回復 14 點生命", "hc_tavern_rest",
+            "向商人購買補給（花費 35 金幣）", "獲得 1 件遺物，若無可用遺物則退還金幣", "hc_buy_supply",
             "交換街頭情報", "從 3 張本職業牌中挑選 1 張加入牌組", "hc_tavern_card"
         },
         {
@@ -1080,7 +1094,7 @@ std::vector<GameEvent> buildEvents() {
 
 std::vector<Potion> buildPotions() {
     return {
-        // 普通藥水 Common (6 種 — 商店 50 金幣)
+        // 普通藥水 Common (9 種 — 商店 50 金幣)
         {"pot_fire","火焰藥劑","common","enemy","flask","#ef4444","#fbbf24",false,50,
          "對 1 名敵人造成 18 點傷害。"},
         {"pot_block","鐵壁藥劑","common","self","round","#0284c7","#7dd3fc",false,50,
@@ -1093,7 +1107,13 @@ std::vector<Potion> buildPotions() {
          "給予 1 名敵人 3 層虛弱。"},
         {"pot_vuln","破防藥劑","common","enemy","flask","#ea580c","#fed7aa",false,50,
          "給予 1 名敵人 3 層易傷。"},
-        // 罕見藥水 Uncommon (5 種 — 商店 75 金幣)
+        {"pot_attack","攻擊藥水","common","self","diamond","#dc2626","#fda4af",false,50,
+         "從 3 張隨機本職業攻擊牌中選擇 1 張加入手牌，其本回合費用變為 0。"},
+        {"pot_skill","技能藥水","common","self","round","#16a34a","#86efac",false,50,
+         "從 3 張隨機本職業技能牌中選擇 1 張加入手牌，其本回合費用變為 0。"},
+        {"pot_power","能力藥水","common","self","bottle","#2563eb","#93c5fd",false,50,
+         "從 3 張隨機本職業能力牌中選擇 1 張加入手牌，其本回合費用變為 0。"},
+        // 罕見藥水 Uncommon (6 種 — 商店 75 金幣)
         {"pot_explosive","爆裂藥劑","uncommon","all_enemies","round","#dc2626","#fdba74",false,75,
          "對所有敵人造成 10 點傷害。"},
         {"pot_strength","狂力藥劑","uncommon","self","tall","#b91c1c","#fca5a5",false,75,
@@ -1104,6 +1124,8 @@ std::vector<Potion> buildPotions() {
          "消除手牌所有狀態牌，獲得 1 層人工製品與 6 點格擋。"},
         {"pot_memory","記憶藥劑","uncommon","self","tall","#6366f1","#c7d2fe",false,75,
          "抽 2 張牌，並使手牌中 1 張隨機可用牌本回合費用變為 0。"},
+        {"pot_colorless","無色藥水","uncommon","self","diamond","#cbd5e1","#ffffff",false,75,
+         "從 3 張隨機無色牌中選擇 1 張加入手牌，其本回合費用變為 0。"},
         // 稀有藥水 Rare (6 種 — 商店 100 金幣)
         {"pot_fairy","精靈瓶","rare","passive","bottle","#ec4899","#fbcfe8",false,100,
          "被動：當你即將陣亡時自動觸發，免死並回復 30% 最大生命（不可主動飲用）。"},
@@ -5144,44 +5166,667 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art::before {
 @keyframes leeCallout { 0%, 47% { opacity: 0; transform: translateY(10px); } 62%, 100% { opacity: 1; transform: none; } }
 
 .lee-attack { animation: leeCinemaEnvelope var(--lee-duration) linear both; }
-.lee-attack-veil { position: absolute; inset: 0; background: linear-gradient(115deg,#18092370,transparent 55%,#48102678); }
-.lee-heavy .lee-attack-veil { background: radial-gradient(ellipse at var(--strike-x) var(--strike-y),#71134415,#15061be0); }
+.lee-attack-veil {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at var(--strike-x) var(--strike-y), rgba(217,39,98,0.12), rgba(14,4,22,0.78) 62%, rgba(8,2,14,0.92));
+}
+.lee-heavy .lee-attack-veil {
+  background: radial-gradient(ellipse at var(--strike-x) var(--strike-y), rgba(253,224,71,0.12), rgba(102,14,48,0.52) 44%, rgba(10,3,16,0.92) 82%);
+}
 .lee-attack-name {
-  position: absolute; inset: 12vh 0 auto; color: #ffe1cf; font: 900 clamp(1.1rem, 4.6vmin, 3rem) var(--sts-serif);
-  text-align: center; text-shadow: 0 0 14px #d92762, 0 2px 5px #1c0416; letter-spacing: .2em;
+  position: absolute; inset: 10vh 0 auto; color: #fff0d8; font: 900 clamp(1.15rem, 4.6vmin, 2.9rem) var(--sts-serif);
+  text-align: center; text-shadow: 0 0 18px #ff2a6d, 0 0 36px rgba(250,204,21,0.58), 0 3px 8px #120312; letter-spacing: .24em;
+}
+.lee-attack-name::after {
+  content: ''; display: block; width: min(360px, 58vw); height: 2px; margin: 6px auto 0;
+  background: linear-gradient(90deg, transparent, #fde047 22%, #ff2a6d 50%, #fde047 78%, transparent);
+  box-shadow: 0 0 12px #ff2a6d;
 }
 .lee-impact { position: absolute; left: var(--strike-x); top: var(--strike-y); }
-.lee-impact i { position: absolute; display: block; }
+.lee-impact i, .lee-impact svg { position: absolute; display: block; pointer-events: none; }
+.lee-impact-flash {
+  position: absolute; inset: 0; opacity: 0; pointer-events: none;
+  background: radial-gradient(circle at var(--strike-x) var(--strike-y), rgba(255,250,235,0.88), rgba(255,42,109,0.34) 36%, transparent 70%);
+  animation: leeImpactFlash .34s var(--delay, 0ms) ease-out both;
+}
+@keyframes leeImpactFlash {
+  0% { opacity: 0; }
+  18% { opacity: .95; }
+  100% { opacity: 0; }
+}
+.lee-slash-svg {
+  left: 0; top: 0; width: clamp(210px, 44vmin, 480px); height: clamp(104px, 22vmin, 230px);
+  translate: -50% -50%; rotate: var(--angle);
+  filter: drop-shadow(0 0 12px #ff2a6d) drop-shadow(0 0 24px rgba(253,224,71,0.75));
+  animation: leeCrescentCleave var(--slash-d, 440ms) var(--delay) cubic-bezier(.16,.9,.28,1) both;
+}
+@keyframes leeCrescentCleave {
+  0% { opacity: 0; transform: translateX(34%) scale(.38, .55); }
+  22% { opacity: 1; transform: translateX(0) scale(1.06, 1.05); }
+  58% { opacity: .92; transform: translateX(-10%) scale(1.14, .82); }
+  100% { opacity: 0; transform: translateX(-28%) scale(1.26, .28); }
+}
 .lee-attack-slash {
-  left: 0; top: 0; width: clamp(120px, 29vmin, 340px); height: clamp(12px, 3vmin, 28px);
-  translate: -50% -50%; rotate: var(--angle); transform-origin: 85% 50%;
-  clip-path: polygon(0 56%, 64% 7%, 100% 0, 76% 70%, 28% 100%);
-  background: linear-gradient(90deg, #ac174e00, #e12680df 24%, #ffc1c6 64%, #fff4e0 94%);
-  animation: leeSlashStroke .4s var(--delay) ease-out both;
+  left: 0; top: 0; width: clamp(190px, 42vmin, 460px); height: clamp(8px, 1.8vmin, 18px);
+  translate: -50% -50%; rotate: var(--angle);
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #ff2a6d 16%, #fde047 50%, #ffffff 78%, transparent);
+  box-shadow: 0 0 20px #ff2a6d, 0 0 36px rgba(253,224,71,0.7);
+  animation: leeSlashStroke var(--slash-d, 420ms) var(--delay) ease-out both;
 }
-@keyframes leeSlashStroke { 0% { opacity: 0; transform: translateX(28%) scaleX(.3); } 22% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateX(-21%) scaleX(1.18); } }
-.lee-judgment-charge, .lee-judgment-wave {
-  width: clamp(90px, 24vmin, 235px); aspect-ratio: 1; translate: -50% -50%;
-  border: 2px solid #f596bf; border-radius: 50%; box-shadow: 0 0 28px #ed477cac;
+@keyframes leeSlashStroke {
+  0% { opacity: 0; transform: translateX(26%) scaleX(.22); }
+  20% { opacity: 1; transform: scaleX(1.04) scaleY(1.25); }
+  100% { opacity: 0; transform: translateX(-22%) scaleX(1.28) scaleY(.12); }
 }
-.lee-judgment-charge { animation: leeJudgmentCharge var(--judgment-impact) ease-in both; background: radial-gradient(circle, #ff967142 14%, transparent 65%); }
-.lee-judgment-wave { animation: leeJudgmentWave .67s var(--judgment-impact) ease-out both; }
+.lee-slash-ring {
+  left: 0; top: 0; width: clamp(92px, 22vmin, 220px); aspect-ratio: 1;
+  translate: -50% -50%; border-radius: 50%;
+  border: 2.5px solid #fde047;
+  box-shadow: 0 0 24px #ff2a6d, inset 0 0 18px rgba(255,42,109,0.5);
+  animation: leeSlashRing .44s var(--delay) ease-out both;
+}
+@keyframes leeSlashRing {
+  0% { opacity: 0; transform: scale(.22); }
+  22% { opacity: .95; }
+  100% { opacity: 0; transform: scale(1.65); }
+}
+.lee-finisher-rift {
+  left: 0; top: 0; width: 120vw; height: clamp(14px, 3vmin, 28px);
+  translate: -50% -50%;
+  background: linear-gradient(90deg, transparent, #9f1239 10%, #ff2a6d 28%, #fde047 46%, #ffffff 50%, #fde047 54%, #ff2a6d 72%, #9f1239 90%, transparent);
+  box-shadow: 0 0 34px #ff2a6d, 0 0 60px rgba(253,224,71,0.85);
+  animation: leeFinisherRift .58s var(--delay) cubic-bezier(.12,.88,.2,1) both;
+}
+@keyframes leeFinisherRift {
+  0% { opacity: 0; transform: scaleX(.06) scaleY(2.2); }
+  16% { opacity: 1; transform: scaleX(1) scaleY(1.3); }
+  55% { opacity: .95; transform: scaleX(1.06) scaleY(.52); }
+  100% { opacity: 0; transform: scaleX(1.12) scaleY(.04); }
+}
+.lee-spark {
+  left: 0; top: 0; width: clamp(16px, 3.6vmin, 34px); height: 3px; border-radius: 999px;
+  translate: -50% -50%; rotate: var(--sp-a);
+  background: linear-gradient(90deg, #ff2a6d, #fde047 60%, #ffffff);
+  box-shadow: 0 0 10px #fde047;
+  animation: leeSparkFly .46s var(--delay) ease-out both;
+}
+@keyframes leeSparkFly {
+  0% { opacity: 0; transform: translateX(0) scaleX(.35); }
+  16% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(var(--sp-r, 120px)) scaleX(.15); }
+}
+.lee-seal-svg {
+  left: 0; top: 0; width: clamp(180px, 36vmin, 360px); height: clamp(180px, 36vmin, 360px);
+  translate: -50% -50%;
+  filter: drop-shadow(0 0 18px rgba(255,42,109,0.85)) drop-shadow(0 0 28px rgba(253,224,71,0.5));
+  animation: leeSealLock var(--judgment-impact) cubic-bezier(.22,.65,.3,1) both;
+}
+.lee-seal-svg .seal-outer { transform-origin: 120px 120px; animation: leeSealSpin var(--judgment-impact) linear both; }
+.lee-seal-svg .seal-inner { transform-origin: 120px 120px; animation: leeSealSpinRev var(--judgment-impact) linear both; }
+@keyframes leeSealLock {
+  0% { opacity: 0; transform: scale(1.65); }
+  24% { opacity: .96; transform: scale(1.08); }
+  88% { opacity: 1; transform: scale(.86); }
+  100% { opacity: 0; transform: scale(.42); }
+}
+@keyframes leeSealSpin { from { transform: rotate(0deg); } to { transform: rotate(150deg); } }
+@keyframes leeSealSpinRev { from { transform: rotate(0deg); } to { transform: rotate(-190deg); } }
+.lee-sightline {
+  bottom: 0; left: 0; width: 6px; height: 100vh; translate: -50% 0;
+  background: linear-gradient(180deg, rgba(255,42,109,0), #ff2a6d 30%, #fde047 85%, #ffffff);
+  box-shadow: 0 0 18px #ff2a6d, 0 0 32px #fde047;
+  animation: leeSightline var(--judgment-impact) ease-in both;
+}
+@keyframes leeSightline {
+  0% { opacity: 0; transform: scaleX(3.2); }
+  35% { opacity: .85; transform: scaleX(1); }
+  92% { opacity: 1; transform: scaleX(.35); }
+  100% { opacity: 0; transform: scaleX(4.5); }
+}
+.lee-judgment-charge, .lee-judgment-wave, .lee-judgment-wave-2 {
+  width: clamp(110px, 26vmin, 260px); aspect-ratio: 1; translate: -50% -50%;
+  border: 2.5px solid #fde047; border-radius: 50%; box-shadow: 0 0 30px #ff2a6d, inset 0 0 24px rgba(253,224,71,0.45);
+}
+.lee-judgment-charge { animation: leeJudgmentCharge var(--judgment-impact) ease-in both; background: radial-gradient(circle, rgba(253,224,71,0.38) 12%, rgba(255,42,109,0.22) 48%, transparent 70%); }
+.lee-judgment-wave { animation: leeJudgmentWave .74s var(--judgment-impact) ease-out both; }
+.lee-judgment-wave-2 {
+  border-color: #ff2a6d; border-width: 3.5px;
+  animation: leeJudgmentWave .82s calc(var(--judgment-impact) + 75ms) ease-out both;
+}
 .lee-judgment-beam {
-  bottom: -12vh; width: clamp(38px, 14vmin, 160px); height: 85vh; translate: -50% 0;
-  background: linear-gradient(90deg, #d4125e00, #eb3768 22%, #ffcaab 43%, #ffeedd 50%, #ff779c 70%, #d4125e00);
-  clip-path: polygon(30% 0, 82% 0, 75% 69%, 100% 100%, 0 100%, 23% 68%);
-  animation: leeJudgmentBeam .76s var(--judgment-impact) ease-out both;
+  bottom: -14vh; width: clamp(92px, 22vmin, 236px); height: 112vh; translate: -50% 0;
+  background: linear-gradient(90deg, transparent, rgba(159,18,57,0.7) 12%, #ff2a6d 26%, #fb923c 38%, #fef08a 46%, #ffffff 50%, #fef08a 54%, #fb923c 62%, #ff2a6d 74%, rgba(159,18,57,0.7) 88%, transparent);
+  box-shadow: 0 0 55px #ff2a6d, 0 0 95px rgba(253,224,71,0.68);
+  clip-path: polygon(22% 0, 78% 0, 86% 74%, 100% 100%, 0 100%, 14% 74%);
+  animation: leeJudgmentBeam .88s var(--judgment-impact) cubic-bezier(.15,.85,.25,1) both;
 }
-@keyframes leeJudgmentCharge { from { opacity: 0; transform: scale(1.3); } to { opacity: .9; transform: scale(.45); } }
-@keyframes leeJudgmentWave { 0% { opacity: .86; transform: scale(.46); } 100% { opacity: 0; transform: scale(1.95); } }
-@keyframes leeJudgmentBeam { 0% { opacity: 0; transform: scaleX(.3); } 18% { opacity: .88; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(.15); } }
+.lee-judgment-core {
+  bottom: -12vh; width: clamp(32px, 7.6vmin, 82px); height: 112vh; translate: -50% 0;
+  background: linear-gradient(90deg, transparent, #fef08a 24%, #ffffff 50%, #fef08a 76%, transparent);
+  animation: leeJudgmentCore .76s var(--judgment-impact) ease-out both;
+}
+.lee-ground-cracks {
+  left: 0; top: 18px; width: clamp(220px, 44vmin, 440px); height: clamp(110px, 22vmin, 220px);
+  translate: -50% -50%;
+  filter: drop-shadow(0 0 10px #ff2a6d) drop-shadow(0 0 22px #fde047);
+  animation: leeCrackBloom .86s var(--judgment-impact) ease-out both;
+}
+@keyframes leeJudgmentCharge { from { opacity: 0; transform: scale(1.45); } to { opacity: .95; transform: scale(.38); } }
+@keyframes leeJudgmentWave { 0% { opacity: .94; transform: scale(.36); } 100% { opacity: 0; transform: scale(2.35); } }
+@keyframes leeJudgmentBeam {
+  0% { opacity: 0; transform: scaleX(.18) scaleY(.45); transform-origin: 50% 0%; }
+  14% { opacity: 1; transform: scaleX(1.14) scaleY(1); transform-origin: 50% 0%; }
+  54% { opacity: .94; transform: scaleX(.92) scaleY(1); }
+  100% { opacity: 0; transform: scaleX(.08) scaleY(1); }
+}
+@keyframes leeJudgmentCore {
+  0% { opacity: 0; transform: scaleX(.2); }
+  16% { opacity: 1; transform: scaleX(1.25); }
+  100% { opacity: 0; transform: scaleX(.05); }
+}
+@keyframes leeCrackBloom {
+  0% { opacity: 0; transform: scale(.32); }
+  18% { opacity: 1; transform: scale(1.06); }
+  70% { opacity: .88; transform: scale(1.12); }
+  100% { opacity: 0; transform: scale(1.18); }
+}
+
+/* ===== 原初之王：王條悟 專屬最終頭目攻擊動畫 ===== */
+.wang-attack {
+  position: fixed; inset: 0; z-index: 120; pointer-events: none; overflow: hidden;
+  animation: wangAttackEnvelope var(--wang-duration) linear both;
+}
+.wang-attack.is-aborting { transition: opacity .16s ease-out; opacity: 0 !important; }
+@keyframes wangAttackEnvelope {
+  0% { opacity: 0; }
+  6% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.wang-attack-veil {
+  position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(0deg, rgba(0,240,255,0.03) 0 2px, transparent 2px 5px),
+    radial-gradient(circle at var(--strike-x) var(--strike-y), rgba(255,42,109,0.14), rgba(9,5,17,0.74) 56%, rgba(4,2,10,0.92));
+}
+.wang-final .wang-attack-veil {
+  background:
+    repeating-linear-gradient(0deg, rgba(255,42,109,0.08) 0 2px, rgba(0,240,255,0.05) 2px 4px, transparent 4px 8px),
+    radial-gradient(circle at var(--strike-x) var(--strike-y), rgba(255,255,255,0.12), rgba(26,4,22,0.82) 48%, rgba(3,1,8,0.96));
+}
+.wang-attack-flash {
+  position: absolute; inset: 0; opacity: 0; pointer-events: none;
+  background: radial-gradient(circle at var(--strike-x) var(--strike-y), rgba(255,255,255,0.9), rgba(0,240,255,0.42) 30%, rgba(255,42,109,0.34) 58%, transparent 80%);
+  animation: wangFlashHit var(--fl-d, 260ms) var(--delay, 0ms) ease-out both;
+}
+@keyframes wangFlashHit {
+  0% { opacity: 0; }
+  18% { opacity: .94; }
+  100% { opacity: 0; }
+}
+.wang-impact { position: absolute; left: var(--strike-x); top: var(--strike-y); }
+.wang-impact i, .wang-impact svg, .wang-impact span { position: absolute; display: block; pointer-events: none; }
+.wang-fist-lock {
+  left: 0; top: 0; width: clamp(160px, 34vmin, 320px); height: clamp(160px, 34vmin, 320px);
+  translate: -50% -50%;
+  filter: drop-shadow(-3px 0 0 #00f0ff) drop-shadow(3px 0 0 #ff2a6d);
+  animation: wangFistLock var(--fist-impact) cubic-bezier(.2,.72,.28,1) both;
+}
+@keyframes wangFistLock {
+  0% { opacity: 0; transform: scale(1.75) rotate(-18deg); }
+  35% { opacity: .95; transform: scale(1.06) rotate(4deg); }
+  85% { opacity: 1; transform: scale(.74) rotate(0deg); }
+  100% { opacity: 0; transform: scale(.45); }
+}
+.wang-fist-svg {
+  left: 0; top: 0; width: clamp(185px, 36vmin, 350px); height: clamp(185px, 36vmin, 350px);
+  translate: -50% -50%;
+  filter: drop-shadow(-6px 2px 0 rgba(0,240,255,0.85)) drop-shadow(6px -2px 0 rgba(255,42,109,0.9)) drop-shadow(0 0 26px rgba(255,42,109,0.7));
+  animation: wangFistMeteor var(--fist-slam-d, 740ms) var(--fist-start, 180ms) cubic-bezier(.16,.88,.22,1) both;
+}
+@keyframes wangFistMeteor {
+  0% { opacity: 0; transform: translate(190px, -170px) scale(.42) rotate(24deg); }
+  28% { opacity: 1; transform: translate(115px, -105px) scale(.76) rotate(14deg); }
+  42% { opacity: 1; transform: translate(-8px, 6px) scale(1.24) rotate(-8deg); }
+  54% { opacity: 1; transform: translate(6px, -4px) scale(1.08) rotate(-2deg); }
+  76% { opacity: .9; transform: translate(0, 0) scale(1.02); }
+  100% { opacity: 0; transform: translate(-18px, 14px) scale(1.28); }
+}
+.wang-cracks-svg {
+  left: 0; top: 0; width: clamp(240px, 48vmin, 480px); height: clamp(240px, 48vmin, 480px);
+  translate: -50% -50%;
+  filter: drop-shadow(-3px 0 0 #00f0ff) drop-shadow(3px 0 0 #ff2a6d) drop-shadow(0 0 14px #ffffff);
+  animation: wangCrackShatter .78s var(--fist-impact) ease-out both;
+}
+@keyframes wangCrackShatter {
+  0% { opacity: 0; transform: scale(.25); }
+  12% { opacity: 1; transform: scale(1.04); }
+  72% { opacity: .9; transform: scale(1.1); }
+  100% { opacity: 0; transform: scale(1.2); }
+}
+.wang-ring-cyan, .wang-ring-crimson {
+  left: 0; top: 0; width: clamp(110px, 26vmin, 260px); aspect-ratio: 1;
+  border-radius: 50%;
+  animation: wangShockRing var(--ring-d, 580ms) var(--delay, 0ms) ease-out both;
+}
+.wang-ring-cyan {
+  translate: calc(-50% - 6px) calc(-50% - 3px);
+  border: 3px solid #00f0ff; box-shadow: 0 0 24px #00f0ff, inset 0 0 18px rgba(0,240,255,0.38);
+}
+.wang-ring-crimson {
+  translate: calc(-50% + 6px) calc(-50% + 3px);
+  border: 3px solid #ff2a6d; box-shadow: 0 0 24px #ff2a6d, inset 0 0 18px rgba(255,42,109,0.42);
+}
+@keyframes wangShockRing {
+  0% { opacity: 0; transform: scale(.24); }
+  16% { opacity: .96; }
+  100% { opacity: 0; transform: scale(2.45); }
+}
+.wang-glitch-shard {
+  left: 0; top: 0; translate: -50% -50%;
+  font: 900 11px/1 monospace; color: var(--sh-c, #00f0ff);
+  padding: 2px 5px; background: rgba(9,5,17,0.85);
+  border: 1px solid var(--sh-c, #00f0ff);
+  box-shadow: 0 0 10px var(--sh-c, #00f0ff);
+  animation: wangShardBlast .62s var(--delay, 0ms) cubic-bezier(.15,.8,.25,1) both;
+}
+@keyframes wangShardBlast {
+  0% { opacity: 0; transform: translate(0, 0) scale(.4) rotate(0deg); }
+  14% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--sx, 110px), var(--sy, -90px)) scale(.85) rotate(var(--sr, 45deg)); }
+}
+.wang-eq-ring {
+  left: 0; top: 0; width: clamp(170px, 36vmin, 340px); aspect-ratio: 1;
+  translate: -50% -50%; border-radius: 50%;
+  border: 3px dashed #00f0ff;
+  box-shadow: 0 0 28px rgba(0,240,255,0.7), inset 0 0 26px rgba(255,42,109,0.42);
+  animation: wangEqPulse var(--wang-duration) linear both;
+}
+@keyframes wangEqPulse {
+  0% { opacity: 0; transform: scale(.45) rotate(0deg); }
+  10% { opacity: .92; transform: scale(1.06) rotate(45deg); }
+  25% { transform: scale(.88) rotate(110deg); }
+  45% { transform: scale(1.16) rotate(195deg); }
+  65% { transform: scale(.94) rotate(280deg); }
+  84% { opacity: .95; transform: scale(1.24) rotate(360deg); }
+  100% { opacity: 0; transform: scale(1.65) rotate(420deg); }
+}
+.wang-rock-slash {
+  left: 0; top: 0; width: clamp(170px, 38vmin, 420px); height: clamp(7px, 1.5vmin, 14px);
+  translate: -50% -50%; rotate: var(--angle);
+  background: linear-gradient(90deg, transparent, var(--rk-c, #00f0ff) 18%, #ffffff 50%, var(--rk-c2, #ff2a6d) 82%, transparent);
+  box-shadow: -3px 0 12px #00f0ff, 3px 0 14px #ff2a6d;
+  animation: wangRockTear .26s var(--delay) cubic-bezier(.14,.88,.24,1) both;
+}
+.wang-rock-slash.is-final {
+  width: clamp(230px, 52vmin, 580px); height: clamp(10px, 2.2vmin, 20px);
+  box-shadow: -5px 0 18px #00f0ff, 5px 0 22px #ff2a6d, 0 0 32px #ffffff;
+}
+@keyframes wangRockTear {
+  0% { opacity: 0; transform: translate(var(--ox, 38px), var(--oy, 0px)) scaleX(.18) scaleY(2.2); }
+  24% { opacity: 1; transform: translate(0, 0) scaleX(1.06) scaleY(1.15); }
+  100% { opacity: 0; transform: translate(calc(var(--ox, 38px) * -0.7), var(--oy, 0px)) scaleX(1.3) scaleY(.08); }
+}
+.wang-rock-bolt {
+  left: 0; top: 0; width: clamp(150px, 32vmin, 310px); height: clamp(150px, 32vmin, 310px);
+  translate: -50% -50%; rotate: var(--angle, 0deg);
+  filter: drop-shadow(-2px 0 0 #00f0ff) drop-shadow(2px 0 0 #ff2a6d) drop-shadow(0 0 10px #ffffff);
+  animation: wangBoltFlash .24s var(--delay) ease-out both;
+}
+@keyframes wangBoltFlash {
+  0% { opacity: 0; transform: scale(.65); }
+  22% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 0; transform: scale(1.22); }
+}
+.wang-final-halo {
+  left: 0; top: 0; width: clamp(230px, 48vmin, 480px); height: clamp(230px, 48vmin, 480px);
+  translate: -50% -50%;
+  filter: drop-shadow(-4px 0 0 #00f0ff) drop-shadow(4px 0 0 #ff2a6d);
+  animation: wangFinalHalo var(--wang-duration) linear both;
+}
+@keyframes wangFinalHalo {
+  0% { opacity: 0; transform: scale(.3) rotate(0deg); }
+  12% { opacity: .92; transform: scale(1.02) rotate(40deg); }
+  84% { opacity: 1; transform: scale(1.14) rotate(320deg); }
+  94% { opacity: 1; transform: scale(1.48) rotate(365deg); }
+  100% { opacity: 0; transform: scale(2.1) rotate(400deg); }
+}
+.wang-tear-bar {
+  position: absolute; left: 0; width: 100%; height: var(--th, 4px); top: var(--ty, 50%);
+  background: linear-gradient(90deg, transparent, #00f0ff 22%, #ffffff 50%, #ff2a6d 78%, transparent);
+  opacity: 0;
+  animation: wangTearSweep .32s var(--delay) ease-out both;
+}
+@keyframes wangTearSweep {
+  0% { opacity: 0; transform: translateX(-28%) scaleY(1.8); }
+  25% { opacity: .88; transform: translateX(6%) scaleY(1); }
+  100% { opacity: 0; transform: translateX(26%) scaleY(.2); }
+}
+.wang-final-collapse {
+  left: 0; top: 0; width: clamp(260px, 60vmin, 620px); height: clamp(260px, 60vmin, 620px);
+  translate: -50% -50%;
+  filter: drop-shadow(-6px 0 0 #00f0ff) drop-shadow(6px 0 0 #ff2a6d) drop-shadow(0 0 38px #ffffff);
+  animation: wangFinalCollapse .62s var(--climax-delay) cubic-bezier(.12,.85,.22,1) both;
+}
+@keyframes wangFinalCollapse {
+  0% { opacity: 0; transform: scale(.12) rotate(-25deg); }
+  20% { opacity: 1; transform: scale(1.12) rotate(10deg); }
+  62% { opacity: .92; transform: scale(1.36) rotate(24deg); }
+  100% { opacity: 0; transform: scale(1.85) rotate(42deg); }
+}
+
+/* ===== 終焉「CodeName:Lee」終焉覺醒專屬動畫 ===== */
+.enemy-unit.lee-awaken-surge {
+  animation: leeAwakenBodySurge .95s ease-out both;
+}
+@keyframes leeAwakenBodySurge {
+  0% { filter: brightness(1); transform: scale(1); }
+  28% { filter: brightness(1.75) drop-shadow(0 0 22px #fde047) drop-shadow(0 0 36px #ff2a6d); transform: scale(1.09) translateY(-6px); }
+  68% { filter: brightness(1.32) drop-shadow(0 0 18px #ff2a6d); transform: scale(1.04) translateY(-3px); }
+  100% { filter: brightness(1); transform: scale(1); }
+}
+.lee-awaken-fx {
+  position: fixed; inset: 0; z-index: 120; pointer-events: none; overflow: hidden;
+  animation: leeCinemaEnvelope var(--aw-dur, 1120ms) linear both;
+}
+.lee-awaken-veil {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at var(--bx) var(--by), rgba(253,224,71,0.14), rgba(114,16,48,0.44) 44%, rgba(10,3,16,0.82) 82%);
+}
+.lee-awaken-anchor, .lee-awaken-hero { position: absolute; left: var(--bx); top: var(--by); }
+.lee-awaken-hero { left: var(--hx); top: var(--hy); }
+.lee-awaken-anchor i, .lee-awaken-anchor svg, .lee-awaken-hero i { position: absolute; display: block; pointer-events: none; }
+.lee-awaken-pillar {
+  bottom: -60px; left: 0; width: clamp(96px, 20vmin, 210px); height: 92vh; translate: -50% 0;
+  background: linear-gradient(90deg, transparent, rgba(255,42,109,0.58) 18%, rgba(253,224,71,0.88) 44%, #ffffff 50%, rgba(253,224,71,0.88) 56%, rgba(255,42,109,0.58) 82%, transparent);
+  box-shadow: 0 0 46px rgba(255,42,109,0.75), 0 0 72px rgba(253,224,71,0.5);
+  animation: leeAwakenPillar var(--aw-dur, 1120ms) cubic-bezier(.16,.84,.28,1) both;
+}
+@keyframes leeAwakenPillar {
+  0% { opacity: 0; transform: scaleX(.18) scaleY(.25); transform-origin: 50% 100%; }
+  22% { opacity: .96; transform: scaleX(1.12) scaleY(1); transform-origin: 50% 100%; }
+  65% { opacity: .82; transform: scaleX(.76) scaleY(1); }
+  100% { opacity: 0; transform: scaleX(.06) scaleY(1.06); }
+}
+.lee-awaken-crown {
+  left: 0; top: 0; width: clamp(180px, 34vmin, 340px); height: clamp(180px, 34vmin, 340px);
+  translate: -50% -50%;
+  filter: drop-shadow(0 0 16px #ff2a6d) drop-shadow(0 0 26px rgba(253,224,71,0.65));
+  animation: leeAwakenCrown var(--aw-dur, 1120ms) ease-out both;
+}
+.lee-awaken-crown .cw-spin { transform-origin: 120px 120px; animation: leeSealSpin var(--aw-dur, 1120ms) linear both; }
+.lee-awaken-crown .ccw-spin { transform-origin: 120px 120px; animation: leeSealSpinRev var(--aw-dur, 1120ms) linear both; }
+@keyframes leeAwakenCrown {
+  0% { opacity: 0; transform: scale(.45); }
+  24% { opacity: 1; transform: scale(1.06); }
+  76% { opacity: .9; transform: scale(1.12); }
+  100% { opacity: 0; transform: scale(1.36); }
+}
+.lee-awaken-shield {
+  left: 0; top: 0; width: clamp(160px, 30vmin, 290px); height: clamp(160px, 30vmin, 290px);
+  translate: -50% -50%;
+  filter: drop-shadow(0 0 18px #fde047);
+  animation: leeAwakenShield .82s var(--aw-burst, 280ms) cubic-bezier(.16,.88,.24,1) both;
+}
+@keyframes leeAwakenShield {
+  0% { opacity: 0; transform: scale(.55); }
+  26% { opacity: 1; transform: scale(1.08); }
+  72% { opacity: .88; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.18); }
+}
+.lee-awaken-wave, .lee-awaken-wave-2 {
+  left: 0; top: 0; width: clamp(110px, 24vmin, 230px); aspect-ratio: 1;
+  translate: -50% -50%; border-radius: 50%;
+  border: 3px solid #fde047; box-shadow: 0 0 28px #ff2a6d, inset 0 0 22px rgba(253,224,71,0.4);
+  animation: leeJudgmentWave .74s var(--aw-burst, 280ms) ease-out both;
+}
+.lee-awaken-wave-2 {
+  border-color: #ff2a6d; border-width: 3.5px;
+  animation: leeJudgmentWave .84s calc(var(--aw-burst, 280ms) + 95ms) ease-out both;
+}
+.lee-awaken-ember {
+  left: var(--ex, 0px); top: var(--ey, 40px); width: var(--esz, 6px); height: var(--esz, 6px);
+  border-radius: 50%; background: var(--ec, #fde047); box-shadow: 0 0 12px var(--ec, #fde047);
+  animation: leeAwakenEmber .88s var(--delay, 80ms) ease-out both;
+}
+@keyframes leeAwakenEmber {
+  0% { opacity: 0; transform: translate(0, 26px) scale(.4); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--edx, 14px), -170px) scale(1.15); }
+}
+.lee-awaken-pressure {
+  left: 0; top: 0; width: clamp(110px, 24vmin, 220px); aspect-ratio: 1;
+  translate: -50% -50%; border-radius: 50%;
+  border: 3px solid #ff2a6d; background: radial-gradient(circle, rgba(255,42,109,0.28), transparent 68%);
+  box-shadow: 0 0 24px #ff2a6d;
+  animation: leePressureHero .58s var(--aw-debuff, 460ms) ease-out both;
+}
+@keyframes leePressureHero {
+  0% { opacity: 0; transform: scale(1.65); }
+  30% { opacity: .95; transform: scale(.82); }
+  100% { opacity: 0; transform: scale(1.38); }
+}
+
+/* ===== 原初之王：王條悟「讓氣氛更加熱鬧一點吧!」專屬動畫 ===== */
+.enemy-unit.wang-hype-groove {
+  animation: wangHypeGroove .96s ease-in-out both;
+}
+@keyframes wangHypeGroove {
+  0%,100% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+  22% { transform: scale(1.1) translateY(-8px) rotate(-3deg); filter: brightness(1.45) drop-shadow(-4px 0 14px #00f0ff) drop-shadow(4px 0 14px #ff2a6d); }
+  50% { transform: scale(1.13) translateY(-10px) rotate(3deg); filter: brightness(1.65) drop-shadow(-6px 0 18px #fde047) drop-shadow(6px 0 18px #ff2a6d); }
+  76% { transform: scale(1.08) translateY(-5px) rotate(-2deg); filter: brightness(1.4) drop-shadow(0 0 18px #00f0ff); }
+}
+.wang-hype-fx {
+  position: fixed; inset: 0; z-index: 120; pointer-events: none; overflow: hidden;
+  animation: wangAttackEnvelope var(--wh-dur, 1180ms) linear both;
+}
+.wang-hype-veil {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at var(--bx) var(--by), rgba(255,42,109,0.16), rgba(14,6,30,0.62) 55%, rgba(6,2,16,0.86));
+}
+.wang-hype-spot {
+  position: absolute; top: -12vh; left: var(--sx, 20%); width: clamp(110px, 22vw, 280px); height: 125vh;
+  transform-origin: 50% 0%;
+  background: linear-gradient(180deg, var(--sc, rgba(0,240,255,0.52)), rgba(255,255,255,0.06) 62%, transparent 94%);
+  clip-path: polygon(36% 0, 64% 0, 100% 100%, 0 100%);
+  mix-blend-mode: screen;
+  animation: wangSpotSweep var(--wh-dur, 1180ms) ease-in-out both;
+}
+@keyframes wangSpotSweep {
+  0% { opacity: 0; transform: rotate(var(--a0, -28deg)); }
+  14% { opacity: .9; }
+  50% { opacity: .95; transform: rotate(var(--a1, 22deg)); }
+  84% { opacity: .82; transform: rotate(var(--a2, -14deg)); }
+  100% { opacity: 0; transform: rotate(var(--a2, -14deg)); }
+}
+.wang-hype-anchor, .wang-hype-hero { position: absolute; left: var(--bx); top: var(--by); }
+.wang-hype-hero { left: var(--hx); top: var(--hy); }
+.wang-hype-anchor i, .wang-hype-anchor svg, .wang-hype-anchor span, .wang-hype-hero i { position: absolute; display: block; pointer-events: none; }
+.wang-hype-eq {
+  left: 0; top: 0; width: clamp(200px, 40vmin, 390px); height: clamp(200px, 40vmin, 390px);
+  translate: -50% -50%;
+  filter: drop-shadow(-3px 0 0 #00f0ff) drop-shadow(3px 0 0 #ff2a6d) drop-shadow(0 0 16px rgba(253,224,71,0.6));
+  animation: wangHypeEq var(--wh-dur, 1180ms) ease-out both;
+}
+@keyframes wangHypeEq {
+  0% { opacity: 0; transform: scale(.45) rotate(0deg); }
+  16% { opacity: 1; transform: scale(1.06) rotate(32deg); }
+  38% { transform: scale(.94) rotate(78deg); }
+  58% { opacity: 1; transform: scale(1.16) rotate(135deg); }
+  80% { transform: scale(1.02) rotate(190deg); }
+  100% { opacity: 0; transform: scale(1.42) rotate(240deg); }
+}
+.wang-hype-wave {
+  left: 0; top: 0; width: clamp(110px, 24vmin, 240px); aspect-ratio: 1;
+  translate: -50% -50%; border-radius: 50%;
+  border: 3px solid var(--wc, #00f0ff);
+  box-shadow: 0 0 24px var(--wc, #00f0ff), inset 0 0 16px var(--wc, #00f0ff);
+  animation: wangShockRing .64s var(--delay, 120ms) ease-out both;
+}
+.wang-hype-confetti {
+  left: 0; top: 0; translate: -50% -50%;
+  font: 900 13px/1 monospace; color: var(--cc, #fde047);
+  text-shadow: 0 0 10px var(--cc, #fde047), 0 0 4px #000;
+  animation: wangHypeConfetti .88s var(--delay, 120ms) cubic-bezier(.14,.84,.28,1) both;
+}
+@keyframes wangHypeConfetti {
+  0% { opacity: 0; transform: translate(0, 0) scale(.35) rotate(0deg); }
+  16% { opacity: 1; }
+  74% { opacity: .92; }
+  100% { opacity: 0; transform: translate(var(--cx, 120px), var(--cy, -110px)) scale(1.05) rotate(var(--cr, 140deg)); }
+}
+.wang-hype-debuff {
+  left: 0; top: 0; width: clamp(120px, 26vmin, 250px); aspect-ratio: 1;
+  translate: -50% -50%; border-radius: 50%;
+  border: 3px dashed #ff2a6d;
+  box-shadow: -4px 0 18px #00f0ff, 4px 0 22px #ff2a6d, inset 0 0 24px rgba(255,42,109,0.34);
+  animation: wangHypeDebuff .62s var(--wh-debuff, 520ms) ease-out both;
+}
+@keyframes wangHypeDebuff {
+  0% { opacity: 0; transform: scale(1.85) rotate(0deg); }
+  30% { opacity: 1; transform: scale(.86) rotate(45deg); }
+  100% { opacity: 0; transform: scale(1.36) rotate(110deg); }
+}
+
+/* ===== 角色陣亡動畫（金鑰碎裂・防線瓦解） ===== */
+.hero-unit.hero-dying-impact {
+  animation: heroDeathJolt .26s cubic-bezier(.2,.9,.3,1) both;
+}
+.hero-unit.hero-dying-impact #hero-sprite {
+  filter: brightness(2.3) drop-shadow(0 0 18px #ff2a6d);
+}
+@keyframes heroDeathJolt {
+  0% { transform: translate3d(0,0,0) scale(1); }
+  25% { transform: translate3d(-16px,-6px,0) scale(1.07) rotate(-6deg); }
+  60% { transform: translate3d(11px,4px,0) scale(.96) rotate(3deg); }
+  100% { transform: translate3d(-4px,2px,0) scale(.98); }
+}
+.hero-unit.hero-dying-collapse #hero-sprite {
+  animation: heroDeathCollapse var(--hd-collapse-d, 760ms) cubic-bezier(.42,.04,.68,1) forwards;
+}
+@keyframes heroDeathCollapse {
+  0% { opacity: 1; transform: translate3d(0,0,0) rotate(0deg) scale(1); filter: brightness(1.6) saturate(1.2); }
+  24% { opacity: .94; transform: translate3d(-14px,6px,0) rotate(-12deg) scale(.95); filter: grayscale(.65) brightness(.75) drop-shadow(0 0 12px #ef4444); }
+  62% { opacity: .52; transform: translate3d(-24px,24px,0) rotate(-22deg) scale(.84); filter: grayscale(.95) brightness(.42); }
+  100% { opacity: 0; transform: translate3d(-30px,42px,0) rotate(-28deg) scale(.68); filter: grayscale(1) brightness(.18); }
+}
+.hero-death-overlay {
+  position: fixed; inset: 0; z-index: 135; pointer-events: none; overflow: hidden;
+  --hd-accent: #f87171; --hd-accent2: #fde047;
+}
+.hero-death-flash {
+  position: absolute; inset: 0; opacity: 0;
+  background: radial-gradient(circle at var(--dx) var(--dy), rgba(255,244,244,0.92), rgba(220,38,38,0.52) 34%, rgba(15,4,8,0.45) 75%);
+  animation: heroDeathFlash .34s ease-out both;
+}
+@keyframes heroDeathFlash {
+  0% { opacity: 0; }
+  16% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.hero-death-veil {
+  position: absolute; inset: 0; opacity: 0;
+  background: radial-gradient(circle at var(--dx) var(--dy), rgba(40,6,14,0.22), rgba(10,3,8,0.88) 54%, rgba(4,2,6,0.97));
+  animation: heroDeathVeil var(--hd-dur, 1350ms) ease-in-out both;
+}
+@keyframes heroDeathVeil {
+  0% { opacity: 0; }
+  16% { opacity: .72; }
+  78% { opacity: .94; }
+  100% { opacity: 1; }
+}
+.hero-death-anchor { position: absolute; left: var(--dx); top: var(--dy); }
+.hero-death-anchor i, .hero-death-anchor svg, .hero-death-anchor span { position: absolute; display: block; pointer-events: none; }
+.hero-death-cracks {
+  left: 0; top: 0; width: clamp(190px, 38vmin, 360px); height: clamp(190px, 38vmin, 360px);
+  translate: -50% -50%;
+  filter: drop-shadow(0 0 10px #ef4444) drop-shadow(0 0 18px var(--hd-accent));
+  animation: heroDeathCracks .82s ease-out both;
+}
+@keyframes heroDeathCracks {
+  0% { opacity: 0; transform: scale(.35); }
+  15% { opacity: 1; transform: scale(1.04); }
+  66% { opacity: .88; transform: scale(1.1); }
+  100% { opacity: 0; transform: scale(1.22); }
+}
+.hero-death-ring, .hero-death-ring-2 {
+  left: 0; top: 0; width: clamp(92px, 22vmin, 210px); aspect-ratio: 1;
+  translate: -50% -50%; border-radius: 50%;
+  border: 2.5px solid var(--hd-accent);
+  box-shadow: 0 0 24px #ef4444, inset 0 0 18px rgba(239,68,68,0.4);
+  animation: heroDeathRing .72s .08s ease-out both;
+}
+.hero-death-ring-2 {
+  border-color: var(--hd-accent2); border-width: 2px;
+  animation: heroDeathRing .84s .18s ease-out both;
+}
+@keyframes heroDeathRing {
+  0% { opacity: 0; transform: scale(.24); }
+  18% { opacity: .95; }
+  100% { opacity: 0; transform: scale(2.2); }
+}
+.hero-death-shard {
+  left: 0; top: 0; translate: -50% -50%;
+  width: var(--sz, 14px); height: var(--sz, 14px);
+  clip-path: polygon(50% 0%, 100% 42%, 72% 100%, 14% 78%);
+  background: linear-gradient(135deg, #ffffff, var(--sh-c, #f87171) 52%, #7f1d1d);
+  box-shadow: 0 0 12px var(--sh-c, #ef4444);
+  animation: heroDeathShard .86s var(--delay, 120ms) cubic-bezier(.16,.84,.3,1) both;
+}
+.hero-death-hex {
+  left: 0; top: 0; translate: -50% -50%;
+  font: 900 11px/1 monospace; color: #fecaca; letter-spacing: .08em;
+  text-shadow: 0 0 8px #ef4444;
+  animation: heroDeathShard .92s var(--delay, 160ms) ease-out both;
+}
+@keyframes heroDeathShard {
+  0% { opacity: 0; transform: translate(0, 0) scale(.35) rotate(0deg); }
+  14% { opacity: 1; }
+  74% { opacity: .82; }
+  100% { opacity: 0; transform: translate(var(--sx, 90px), var(--sy, -70px)) scale(.55) rotate(var(--sr, 120deg)); }
+}
+.hero-death-stamp {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 16px 34px; border-radius: 12px;
+  background: linear-gradient(90deg, rgba(16,4,8,0), rgba(32,6,14,0.92) 18%, rgba(32,6,14,0.92) 82%, rgba(16,4,8,0));
+  border-top: 1.5px solid rgba(248,113,113,0.75);
+  border-bottom: 1.5px solid rgba(248,113,113,0.75);
+  box-shadow: 0 0 40px rgba(220,38,38,0.42);
+  animation: heroDeathStamp var(--hd-stamp-d, 760ms) var(--hd-stamp-delay, 560ms) ease-out both;
+}
+.hero-death-stamp-title {
+  font: 900 clamp(1.25rem, 4.2vmin, 2.35rem) var(--sts-serif); color: #fee2e2; letter-spacing: .32em;
+  text-shadow: 0 0 18px #ef4444, 0 2px 6px #000;
+}
+.hero-death-stamp-sub {
+  font: 800 clamp(0.68rem, 1.5vmin, 0.88rem) monospace; color: #fca5a5; letter-spacing: .24em;
+}
+@keyframes heroDeathStamp {
+  0% { opacity: 0; transform: translate(-50%, -44%) scale(.92); }
+  28% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1.03); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .enemy-unit.lee-awakened > .lee-combat-art { animation: none; }
   .lee-transform-sigil, .lee-transform-surge, .lee-transform-embers, .lee-transform-wave { display: none; }
   .lee-transform-old { animation-name: leeOldDissolve; }
   .lee-transform-new { animation-name: leeNewDissolve; }
   .lee-transform-copy { animation-name: leeNewDissolve; }
-  .lee-attack-slash, .lee-judgment-charge, .lee-judgment-wave, .lee-judgment-beam { animation-name: leeQuietImpact; }
+  .lee-attack-slash, .lee-slash-svg, .lee-slash-ring, .lee-finisher-rift, .lee-spark,
+  .lee-seal-svg, .lee-sightline, .lee-judgment-charge, .lee-judgment-wave, .lee-judgment-wave-2,
+  .lee-judgment-beam, .lee-judgment-core, .lee-ground-cracks,
+  .wang-fist-lock, .wang-fist-svg, .wang-cracks-svg, .wang-ring-cyan, .wang-ring-crimson,
+  .wang-glitch-shard, .wang-eq-ring, .wang-rock-slash, .wang-rock-bolt, .wang-final-halo,
+  .wang-tear-bar, .wang-final-collapse, .lee-awaken-pillar, .lee-awaken-crown, .lee-awaken-shield,
+  .lee-awaken-wave, .lee-awaken-wave-2, .lee-awaken-ember, .lee-awaken-pressure,
+  .wang-hype-spot, .wang-hype-eq, .wang-hype-wave, .wang-hype-confetti, .wang-hype-debuff,
+  .hero-death-cracks, .hero-death-ring, .hero-death-ring-2,
+  .hero-death-shard, .hero-death-hex { animation-name: leeQuietImpact; }
+  .hero-unit.hero-dying-impact, .enemy-unit.lee-awaken-surge, .enemy-unit.wang-hype-groove { animation: none; }
 }
 @keyframes leeOldDissolve { 0%, 43% { opacity: 1; } 54%, 100% { opacity: 0; } }
 @keyframes leeNewDissolve { 0%, 43% { opacity: 0; } 56%, 100% { opacity: 1; } }
@@ -6071,7 +6716,7 @@ void writeHTMLBody(std::ofstream& out) {
     <button class="home-menu-btn" onclick="openHomeStats()">🏆 遊玩紀錄</button>
     <button class="home-menu-btn" onclick="openSettingsModal()">⚙️ 遊戲設定</button>
   </nav>
-  <div class="home-version">CRYPTO SPIRE · v1.4.2 beta</div>
+  <div class="home-version">CRYPTO SPIRE · v1.4.2</div>
 </section>
 
 <dialog id="beta-info-dialog" class="beta-info-dialog">
@@ -10139,6 +10784,97 @@ function getEventCGSVG(evId) {
       </g>
     </svg>`;
   }
+  if (evId === 'ev_beast_arena') {
+    return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="異獸競技場：火把照耀的石造鬥技場看台與鐵柵異獸籠門">
+      <defs>
+        <radialGradient id="cgArenaSky" cx="50%" cy="30%" r="72%">
+          <stop offset="0%" stop-color="#7c2d12"/>
+          <stop offset="48%" stop-color="#3b111c"/>
+          <stop offset="100%" stop-color="#120912"/>
+        </radialGradient>
+        <linearGradient id="cgArenaSand" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#5c3d28"/>
+          <stop offset="55%" stop-color="#3c2618"/>
+          <stop offset="100%" stop-color="#1f120b"/>
+        </linearGradient>
+        <radialGradient id="cgTorch" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fef08a"/>
+          <stop offset="48%" stop-color="#f97316" stop-opacity="0.72"/>
+          <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="340" height="270" fill="url(#cgArenaSky)"/>
+      <!-- 層疊看台與沸騰觀眾剪影 -->
+      <path d="M0 94 Q170 54 340 94 V182 H0 Z" fill="#23121c" stroke="#64363d" stroke-width="1.6"/>
+      <path d="M0 116 Q170 82 340 116" fill="none" stroke="#4c262f" stroke-width="2"/>
+      <path d="M0 140 Q170 110 340 140" fill="none" stroke="#4c262f" stroke-width="2"/>
+      <g fill="#120810">
+        <circle cx="24" cy="94" r="6"/><circle cx="42" cy="89" r="6"/><circle cx="62" cy="85" r="6"/><circle cx="84" cy="81" r="6"/>
+        <circle cx="110" cy="77" r="6"/><circle cx="136" cy="74" r="6"/><circle cx="170" cy="73" r="6"/><circle cx="204" cy="74" r="6"/>
+        <circle cx="230" cy="77" r="6"/><circle cx="256" cy="81" r="6"/><circle cx="278" cy="85" r="6"/><circle cx="298" cy="89" r="6"/><circle cx="316" cy="94" r="6"/>
+        <circle cx="34" cy="114" r="6.5"/><circle cx="60" cy="108" r="6.5"/><circle cx="92" cy="102" r="6.5"/>
+        <circle cx="248" cy="102" r="6.5"/><circle cx="280" cy="108" r="6.5"/><circle cx="306" cy="114" r="6.5"/>
+      </g>
+      <!-- 拱門鐵柵獸籠 -->
+      <path d="M112 184 V120 Q170 84 228 120 V184 Z" fill="#09050c" stroke="#78503c" stroke-width="4"/>
+      <g stroke="#64748b" stroke-width="3">
+        <line x1="130" y1="112" x2="130" y2="174"/><line x1="148" y1="104" x2="148" y2="174"/>
+        <line x1="170" y1="100" x2="170" y2="174"/><line x1="192" y1="104" x2="192" y2="174"/>
+        <line x1="210" y1="112" x2="210" y2="174"/>
+        <line x1="114" y1="136" x2="226" y2="136"/><line x1="114" y1="160" x2="226" y2="160"/>
+      </g>
+      <!-- 籠內兩對猩紅與青光異獸雙眼 -->
+      <g>
+        <ellipse cx="144" cy="148" rx="5.5" ry="2.6" fill="#ff2a6d"/><ellipse cx="159" cy="148" rx="5.5" ry="2.6" fill="#ff2a6d"/>
+        <ellipse cx="186" cy="144" rx="5.5" ry="2.6" fill="#38bdf8"/><ellipse cx="201" cy="144" rx="5.5" ry="2.6" fill="#38bdf8"/>
+      </g>
+      <!-- 兩側火盆與烈焰 -->
+      <circle cx="58" cy="138" r="34" fill="url(#cgTorch)"/><circle cx="282" cy="138" r="34" fill="url(#cgTorch)"/>
+      <path d="M46 154 H70 L66 196 H50 Z M270 154 H294 L290 196 H274 Z" fill="#291d24" stroke="#9a6b4c" stroke-width="2"/>
+      <path d="M58 120 Q68 136 64 152 H52 Q48 136 58 120 Z" fill="#f97316"/><path d="M58 129 Q63 140 61 152 H55 Q53 140 58 129 Z" fill="#fef08a"/>
+      <path d="M282 120 Q292 136 288 152 H276 Q272 136 282 120 Z" fill="#f97316"/><path d="M282 129 Q287 140 285 152 H279 Q277 140 282 129 Z" fill="#fef08a"/>
+      <!-- 沙地與交叉戰刃印記 -->
+      <path d="M0 182 Q170 168 340 182 V270 H0 Z" fill="url(#cgArenaSand)"/>
+      <ellipse cx="170" cy="222" rx="112" ry="28" fill="none" stroke="#9a6b4c" stroke-opacity="0.45" stroke-width="2.2" stroke-dasharray="10 6"/>
+      <path d="M134 212 L206 238 M206 212 L134 238" stroke="#f87171" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+      <g transform="translate(12,12)">
+        <rect width="92" height="20" rx="4" fill="#180a10" fill-opacity="0.88" stroke="#f97316" stroke-width="1.2"/>
+        <text x="46" y="13.5" text-anchor="middle" font-family="Consolas, monospace" font-size="8.5" font-weight="900" fill="#fde68a" letter-spacing="0.8">BEAST ARENA</text>
+      </g>
+    </svg>`;
+  }
+  if (evId === 'ev_arena_bounty') {
+    const coins = [[54,209,4],[107,220,2],[238,213,6],[277,225,3]].map(([x,y,n]) =>
+      Array.from({length:n}, (_,i) => `<g transform="translate(${x} ${y-i*6})">
+        <ellipse cy="3" rx="19" ry="6" fill="#a7551c" stroke="#5f3116"/>
+        <ellipse rx="19" ry="6" fill="url(#prizeGold)" stroke="#fff2ae"/>
+        <ellipse rx="12" ry="3.4" fill="none" stroke="#b56721"/></g>`).join('')).join('');
+    return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="競技場賞金處的桂冠錢袋、選手名冊與金幣">
+      <defs>
+        <radialGradient id="prizeSky" cy="85%"><stop stop-color="#ffcc72"/><stop offset=".52" stop-color="#aa5055"/><stop offset="1" stop-color="#251637"/></radialGradient>
+        <linearGradient id="prizeGold" x2=".9" y2=".5"><stop stop-color="#bc6014"/><stop offset=".45" stop-color="#ffdf75"/><stop offset=".72" stop-color="#fff4c0"/><stop offset="1" stop-color="#da861d"/></linearGradient>
+        <linearGradient id="prizeSilk"><stop stop-color="#561736"/><stop offset=".4" stop-color="#c53944"/><stop offset="1" stop-color="#461436"/></linearGradient>
+      </defs>
+      <rect width="340" height="270" fill="url(#prizeSky)"/>
+      <circle cx="168" cy="102" r="62" fill="#ffe3a0" opacity=".55"/>
+      <path d="M0 144V0H340V144H303V118C303 -15 37 -15 37 118V144Z" fill="#21132c" stroke="#bb7841" stroke-width="5"/>
+      <path d="M0 95Q170 162 340 95V171H0Z" fill="#493046" stroke="#ffd997" stroke-width="3"/>
+      <path d="M0 120Q170 184 340 120V175H0Z" fill="#251931"/>
+      <g fill="#801e3d" stroke="#f9c06d" stroke-width="2"><path d="M14 0H69V115L41 94L14 115Z"/><path d="M271 0H326V115L299 94L271 115Z"/></g>
+      <path d="M41 25L54 50L41 75L28 50Z M299 25L312 50L299 75L286 50Z" fill="url(#prizeGold)"/>
+      <path d="M0 155H340V270H0Z" fill="#522c2b"/><path d="M0 158H340M0 239H340" stroke="#b57742" stroke-width="5"/>
+      <path d="M0 252H340" stroke="#291627" stroke-width="23"/>
+      <g transform="rotate(-16 85 169)"><rect x="47" y="134" width="88" height="66" rx="5" fill="#f4cd8b" stroke="#9b5428" stroke-width="3"/>
+        <path d="M59 148H117M59 157H105M59 166H120M59 175H96" stroke="#8b5536" stroke-width="3"/><circle cx="109" cy="184" r="10" fill="#9c2d39"/></g>
+      <ellipse cx="173" cy="218" rx="88" ry="12" fill="#1d0c1b" opacity=".7"/>
+      <path d="M147 112L127 76Q144 65 163 77Q179 58 212 74L193 112C251 154 253 220 172 219C89 220 91 157 147 112Z" fill="url(#prizeSilk)" stroke="#ffba65" stroke-width="3"/>
+      <path d="M146 111Q170 118 195 110M146 105Q171 112 195 104M190 112Q222 112 226 141" fill="none" stroke="#ffc05e" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="170" cy="168" r="31" fill="#69212e" stroke="url(#prizeGold)" stroke-width="4"/>
+      <path d="M170 142L187 168L170 194L153 168Z" fill="url(#prizeGold)"/><path d="M170 155L177 168L170 181L163 168Z" fill="#843221"/>
+      ${coins}
+      <path d="M248 109L251 124L263 127L251 130L248 146L245 130L233 127L245 124Z M89 85L91 94L100 96L91 98L89 108L87 98L78 96L87 94Z" fill="#fff8c8"/>
+    </svg>`;
+  }
   if (evId === 'ev_black_poodle') {
     return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="黑貴賓：一隻黑貴賓站在塔內石階上">
       <defs><radialGradient id="poodleCgLight" cx="52%" cy="39%" r="68%"><stop stop-color="#7e5a63"/><stop offset=".55" stop-color="#312438"/><stop offset="1" stop-color="#130f1b"/></radialGradient></defs>
@@ -11629,7 +12365,7 @@ function getActDisplayName(act = (G ? G.act : 1)) {
 }
 const UNKNOWN_ROOM_WEIGHTS = { enemy: 10, treasure: 2, shop: 3 };
 const EVENT_MIN_FLOOR = {
-  ev_black_poodle: 4, ev_assembly_court: 4, ev_face_fear: 8,
+  ev_black_poodle: 4, ev_assembly_court: 4, ev_beast_arena: 5, ev_arena_bounty: 3, ev_face_fear: 8,
   ev_oracle: 4, ev_shrine: 4, ev_shadow_duel: 5,
   ev_council_ghosts: 5, ev_vampires: 5, ev_cursed_tome: 5, ev_sensory_stone: 4,
   ev_hc_sewer_gate: 8, ev_hc_archives: 4, ev_hc_bazaar_mirror: 4, ev_hc_alley_duel: 5,
@@ -12995,30 +13731,30 @@ function getAscensionData() {
   try {
     const raw = localStorage.getItem(ASC_KEY);
     const data = raw ? JSON.parse(raw) : {};
-    return {
-      DES: Number(data.DES) || 0,
-      '3DES': Number(data['3DES']) || 0,
-      AES: Number(data.AES) || 0
-    };
+    const shared = Math.min(
+      MAX_ASCENSION_LEVEL,
+      Math.max(0, Number(data.shared) || 0, Number(data.DES) || 0, Number(data['3DES']) || 0, Number(data.AES) || 0)
+    );
+    return { DES: shared, '3DES': shared, AES: shared, shared };
   } catch (e) {
-    return { DES: 0, '3DES': 0, AES: 0 };
+    return { DES: 0, '3DES': 0, AES: 0, shared: 0 };
   }
 }
 
 function getHeroMaxAscension(hid) {
   const data = getAscensionData();
-  return Math.min(MAX_ASCENSION_LEVEL, Math.max(0, data[hid] || 0));
+  return Math.min(MAX_ASCENSION_LEVEL, Math.max(0, data.shared || data[hid] || 0));
 }
 
 function unlockAscensionForHero(hid) {
   if (!hid) return 0;
   const data = getAscensionData();
-  const cur = data[hid] || 0;
+  const cur = data.shared || 0;
   const playedAsc = (G && G.ascension) ? G.ascension : 0;
   const target = Math.min(MAX_ASCENSION_LEVEL, Math.max(cur, playedAsc + 1));
   if (target > cur) {
-    data[hid] = target;
-    try { localStorage.setItem(ASC_KEY, JSON.stringify(data)); } catch (e) {}
+    const next = { DES: target, '3DES': target, AES: target, shared: target };
+    try { localStorage.setItem(ASC_KEY, JSON.stringify(next)); } catch (e) {}
     return target;
   }
   return 0;
@@ -13028,22 +13764,23 @@ function getDreadData() {
   try {
     const raw = localStorage.getItem(DREAD_KEY);
     const data = raw ? JSON.parse(raw) : {};
-    return { DES: !!data.DES, '3DES': !!data['3DES'], AES: !!data.AES };
+    const unlocked = !!(data.shared || data.DES || data['3DES'] || data.AES);
+    return { DES: unlocked, '3DES': unlocked, AES: unlocked, shared: unlocked };
   } catch (e) {
-    return { DES: false, '3DES': false, AES: false };
+    return { DES: false, '3DES': false, AES: false, shared: false };
   }
 }
 
 function isDreadUnlocked(hid) {
-  return !!getDreadData()[hid];
+  return !!getDreadData().shared;
 }
 
 function unlockDreadForHero(hid) {
   if (!hid) return false;
   const data = getDreadData();
-  if (data[hid]) return false;
-  data[hid] = true;
-  try { localStorage.setItem(DREAD_KEY, JSON.stringify(data)); } catch (e) {}
+  if (data.shared) return false;
+  const next = { DES: true, '3DES': true, AES: true, shared: true };
+  try { localStorage.setItem(DREAD_KEY, JSON.stringify(next)); } catch (e) {}
   return true;
 }
 
@@ -13051,22 +13788,23 @@ function getEndingData() {
   try {
     const raw = localStorage.getItem(ENDING_KEY);
     const data = raw ? JSON.parse(raw) : {};
-    return { DES: !!data.DES, '3DES': !!data['3DES'], AES: !!data.AES };
+    const unlocked = !!(data.shared || data.DES || data['3DES'] || data.AES);
+    return { DES: unlocked, '3DES': unlocked, AES: unlocked, shared: unlocked };
   } catch (e) {
-    return { DES: false, '3DES': false, AES: false };
+    return { DES: false, '3DES': false, AES: false, shared: false };
   }
 }
 
 function isEndingUnlocked(hid) {
-  return !!getEndingData()[hid];
+  return !!getEndingData().shared;
 }
 
 function unlockEndingForHero(hid) {
   if (!hid) return false;
   const data = getEndingData();
-  if (data[hid]) return false;
-  data[hid] = true;
-  try { localStorage.setItem(ENDING_KEY, JSON.stringify(data)); } catch (e) {}
+  if (data.shared) return false;
+  const next = { DES: true, '3DES': true, AES: true, shared: true };
+  try { localStorage.setItem(ENDING_KEY, JSON.stringify(next)); } catch (e) {}
   return true;
 }
 
@@ -14405,6 +15143,53 @@ async function executePotionEffect(slotIdx, targetEnemyIdx = -1) {
     drawCount = 1;
     pulseAura(hEl, 'aura-pulse-gold');
     popUnitText(hEl, '⚙️ 人工製品 +1!', '#fde047');
+  } else if (p.id === 'pot_attack' || p.id === 'pot_skill' || p.id === 'pot_power' || p.id === 'pot_colorless') {
+    const rng = C.combatRng ? () => C.combatRng() : () => Math.random();
+    const isColorless = p.id === 'pot_colorless';
+    const wantType = p.id === 'pot_attack' ? 'attack' : (p.id === 'pot_skill' ? 'skill' : 'power');
+    let pool = isColorless
+      ? availableCardTemplates().filter(c => c.hero === 'NEUTRAL' && c.type !== 'status' && c.type !== 'curse' && c.rarity !== 'event')
+      : availableCardTemplates().filter(c => c.hero === G.hero.id && c.type === wantType && ['common', 'uncommon', 'rare'].includes(c.rarity));
+    if (!isColorless && pool.length < 3) {
+      pool = availableCardTemplates().filter(c => c.hero === G.hero.id && c.type === wantType && c.type !== 'status' && c.type !== 'curse');
+    }
+    const shuffled = pool.slice();
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      const tmp = shuffled[i]; shuffled[i] = shuffled[j]; shuffled[j] = tmp;
+    }
+    const offers = shuffled.slice(0, 3).map(tmpl => cloneCard(tmpl.id));
+    if (offers.length > 0) {
+      markCardsSeen(offers.map(c => c.id));
+      const titleMap = {
+        pot_attack: '⚔️ 攻擊藥水：選擇 1 張加入手牌（本回合 0 費）',
+        pot_skill: '🛡️ 技能藥水：選擇 1 張加入手牌（本回合 0 費）',
+        pot_power: '✨ 能力藥水：選擇 1 張加入手牌（本回合 0 費）',
+        pot_colorless: '💎 無色藥水：選擇 1 張加入手牌（本回合 0 費）'
+      };
+      const picked = await chooseCombatCard(titleMap[p.id], offers, false);
+      if (token !== actionToken || !G || !G.combat) return;
+      if (picked) {
+        if (!isXCostCard(picked) && !isCardUnplayable(picked)) {
+          picked._turnFreeOrig = picked.cost;
+          picked.cost = 0;
+        }
+        if (C.hand.length < HAND_LIMIT) {
+          picked._justDrawn = true;
+          C.hand.push(picked);
+          pulseAura(hEl, p.id === 'pot_attack' ? 'aura-pulse-gold' : (p.id === 'pot_skill' ? 'aura-pulse-green' : 'aura-pulse-blue'));
+          popUnitText(hEl, `🧪 ${picked.name} (本回0費)`, '#fde047');
+          setTimeout(() => { if (G && G.combat) G.combat.hand.forEach(c => { c._justDrawn = false; }); }, 260);
+        } else {
+          if (typeof picked._turnFreeOrig === 'number') {
+            picked.cost = picked._turnFreeOrig;
+            delete picked._turnFreeOrig;
+          }
+          C.discardPile.push(picked);
+          popUnitText(hEl, `手牌已滿，${picked.name} 置入棄牌堆`, '#94a3b8');
+        }
+      }
+    }
   }
 
   renderCombat();
@@ -14420,7 +15205,10 @@ async function executePotionEffect(slotIdx, targetEnemyIdx = -1) {
       const pool = cands.length > 0 ? cands : C.hand.filter(c => c.type !== 'status' && c.type !== 'curse');
       if (pool.length > 0) {
         const pick = pool[Math.floor((C.combatRng ? C.combatRng() : Math.random()) * pool.length)];
-        pick.cost = 0;
+        if (!isXCostCard(pick) && !isCardUnplayable(pick)) {
+          if (typeof pick._turnFreeOrig !== 'number') pick._turnFreeOrig = pick.cost;
+          pick.cost = 0;
+        }
         popUnitText(hEl, `🧪 ${pick.name} 0費!`, '#a5b4fc');
         renderCombat();
       }
@@ -14788,11 +15576,11 @@ function renderAscensionSelector(hid) {
   const label = endingEnabled ? '🌌 結局' : (dreadEnabled ? '👁️ 恐懼模式' : `A${selectedAscension}`);
   const rule = ASCENSION_RULES[selectedAscension];
   const description = endingEnabled
-    ? '最高難度：含恐懼模式全部負面增益，擊敗第二幕 CodeName:Lee 後開啟終幕「???」。'
+    ? '最高難度：含恐懼模式全部負面增益，擊敗第二幕 CodeName:Lee 後開啟終幕「???」。（全職業共用解鎖）'
     : dreadEnabled
-    ? (canEnding ? '沿用 A5 的強化，並在兩幕追加首領的支配。（按 ▶ 可切換至「結局」模式）' : '沿用 A5 的強化，並在兩幕追加首領的支配。通關此模式後解鎖「結局」。')
+    ? (canEnding ? '沿用 A5 的強化，並在兩幕追加首領的支配。（按 ▶ 可切換至「結局」模式，全職業共用）' : '沿用 A5 的強化，並在兩幕追加首領的支配。任意職業通關此模式後全職業解鎖「結局」。')
     : rule ? `【${rule.name}】${rule.desc}`
-    : max === 0 ? '以此角色通關後解鎖 A1。' : '基礎難度。';
+    : max === 0 ? '任意職業通關後全職業解鎖 A1。' : '基礎難度（全職業共用難度進度）。';
   box.classList.toggle('active', selectedAscension > 0);
   box.classList.toggle('dread-active', dreadEnabled && !endingEnabled);
   box.classList.toggle('ending-active', endingEnabled);
@@ -16386,7 +17174,7 @@ function enterMapNode(nodeId) {
   } else {
     const isHumanCity = !!(G && G.act === 1 && G.act1Variant === 'human_city');
     const actEvents = GAME_DATA.events.filter(e =>
-      e.id === 'ev_black_poodle' || e.id === 'ev_assembly_court' || (isHumanCity ? e.id.startsWith('ev_hc_') : !e.id.startsWith('ev_hc_'))
+      e.id === 'ev_black_poodle' || e.id === 'ev_assembly_court' || e.id === 'ev_beast_arena' || e.id === 'ev_arena_bounty' || (isHumanCity ? e.id.startsWith('ev_hc_') : !e.id.startsWith('ev_hc_'))
     );
     const eligible = actEvents.filter(e => G.floor >= (EVENT_MIN_FLOOR[e.id] || 1));
     let pool = eligible.filter(e => !G.usedEvents.includes(e.id));
@@ -16611,6 +17399,67 @@ function createEncounterRoomData(kind, bossPhase = 1, forcedEnemy = null) {
 
   const combatSeed = (Math.floor(Math.random() * 0xFFFFFFFF) >>> 0) || 1;
   return { kind, enemies, consumedLament: (G.lamentCharges > 0), bossPhase: (kind === 'boss' ? bossPhase : 0), combatSeed };
+}
+
+function createArenaEncounterRoomData(mode) {
+  const kind = mode === 'elite' ? 'elite' : 'enemy';
+  const ratio = G.floor / G.map.totalFloors;
+  const asc4 = ((G.ascension || 0) >= 4);
+  const isHumanCity = (G.act === 1 && G.act1Variant === 'human_city');
+  const spawnUnit = (id, scale) => {
+    const t = getEnemyTmpl(id);
+    const hpMul = asc4 ? (kind === 'elite' ? 1.32 : 1.25) : 1;
+    let hp;
+    if (G.lamentCharges > 0) hp = 1;
+    else if (id === 'en_kpa') hp = asc4 ? 128 : 100;
+    else hp = Math.round(t.baseHp * scale * hpMul);
+    const baseAtkScaled = Math.round(t.baseAtk * (0.94 + ratio * 0.28));
+    let atk = asc4 ? Math.max(baseAtkScaled + 1, Math.round(baseAtkScaled * 1.26)) : baseAtkScaled;
+    if (id === 'en_kpa') atk = asc4 ? 17 : 14;
+    const blkMul = asc4 ? 1.15 : 1;
+    const isMingen = (id === 'en_kpa') && (Math.random() < 0.5);
+    const unit = {
+      ...t,
+      name: isMingen ? '名恩獵手' : t.name,
+      art: isMingen ? 'elite_mingen_sleep' : t.art,
+      isMingenVariant: isMingen,
+      mingenAwake: false,
+      uid: Math.random().toString(36).slice(2),
+      hp, maxHp: Math.max(hp, 1),
+      atk,
+      blkBase: Math.round(t.baseBlk * scale * blkMul),
+      block: 0, vuln: 0, weak: 0, poison: 0, str: 0,
+      artifact: t.initArtifact || 0, intangible: 0,
+      hasImprint: id === 'en_kpa', imprint: 0,
+      turn: 0, intent: null
+    };
+    if (id === 'en_cpa') unit.cpaRole = 'a';
+    return unit;
+  };
+  let pool;
+  let scale;
+  if (mode === 'elite') {
+    pool = isHumanCity
+      ? ['en_hc_sentinel', 'en_hc_puppeteer', 'en_hc_council_judge']
+      : ['en_kpa', 'en_cpa', 'en_nemesis'];
+    scale = 0.96 + ratio * 0.24;
+  } else {
+    pool = isHumanCity
+      ? ['en_hc_knight', 'en_hc_phisher', 'en_hc_alchemist', 'en_hc_bell', 'en_hc_thug', 'en_hc_sniper', 'en_hc_carriage']
+      : ['en_jam', 'en_forge', 'en_cca', 'en_hound', 'en_sentry', 'en_wraith', 'en_golem'];
+    scale = 0.96 + ratio * 0.18;
+  }
+  const pickedIds = shuffle(pool).slice(0, 2);
+  const enemies = pickedIds.map(id => spawnUnit(id, scale));
+  const combatSeed = (Math.floor(Math.random() * 0xFFFFFFFF) >>> 0) || 1;
+  return {
+    kind,
+    enemies,
+    consumedLament: (G.lamentCharges > 0),
+    bossPhase: 0,
+    combatSeed,
+    arenaReward: mode === 'elite' ? 'elite' : 'hard'
+  };
 }
 
 function getAllStatusCardIds() {
@@ -17230,6 +18079,7 @@ async function startCombatFromSnapshot(roomData) {
 
   G.combat = {
     kind: roomData.kind,
+    arenaReward: roomData.arenaReward || null,
     bossPhase: roomData.bossPhase || (roomData.kind === 'boss' ? 1 : 0),
     bossBgmStarted: false,
     kpaBgmStarted: false,
@@ -17730,8 +18580,8 @@ function setLeeAwakenedPortrait(img) {
 
 const LEE_CINEMATIC_MS = 3150;
 const LEE_ATTACK_TIMING = {
-  triple: { duration: 1500, impacts: [360, 690, 1030] },
-  heavy: { duration: 1800, impacts: [980] }
+  triple: { duration: 1680, impacts: [340, 680, 1080] },
+  heavy: { duration: 2050, impacts: [1060] }
 };
 
 async function playLeeTransformation(title, token, onReveal = null) {
@@ -17775,32 +18625,507 @@ async function playLeeTransformation(title, token, onReveal = null) {
 function beginLeeAttackAnimation(isHeavy, target) {
   const move = isHeavy ? 'heavy' : 'triple';
   if (typeof playLeeVoice === 'function') playLeeVoice(isHeavy ? 'lee_s_judgment' : 'lee_s_triple');
-  const { duration, impacts } = LEE_ATTACK_TIMING[move];
+  const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const scale = reduced ? 0.46 : (fastModeEnabled ? 0.64 : 1);
+  const base = LEE_ATTACK_TIMING[move];
+  const duration = Math.round(base.duration * scale);
+  const impacts = base.impacts.map(t => Math.round(t * scale));
   const effect = document.createElement('div');
   effect.className = 'lee-cinematic lee-attack lee-' + move;
   effect.setAttribute('aria-hidden', 'true');
   effect.style.setProperty('--lee-duration', duration + 'ms');
-  const anchor = target.getBoundingClientRect();
+  const anchor = target ? target.getBoundingClientRect() : { left: window.innerWidth * 0.25, top: window.innerHeight * 0.45, width: 120, height: 140 };
   effect.style.setProperty('--strike-x', (anchor.left + anchor.width * 0.5) + 'px');
   effect.style.setProperty('--strike-y', (anchor.top + anchor.height * 0.46) + 'px');
+
+  let impactMarkup = '';
+  let flashMarkup = '';
+  if (isHeavy) {
+    const jImp = Math.max(120, impacts[0] - Math.round(65 * scale));
+    effect.style.setProperty('--judgment-impact', jImp + 'ms');
+    const runeTicks = Array.from({ length: 12 }, (_, idx) => {
+      const a = (idx * 30) * Math.PI / 180;
+      return `<line x1="${(120 + Math.cos(a) * 86).toFixed(1)}" y1="${(120 + Math.sin(a) * 86).toFixed(1)}" x2="${(120 + Math.cos(a) * 104).toFixed(1)}" y2="${(120 + Math.sin(a) * 104).toFixed(1)}" stroke="${idx % 3 === 0 ? '#fde047' : '#ff2a6d'}" stroke-width="${idx % 3 === 0 ? 3 : 1.8}"/>`;
+    }).join('');
+    const sparks = Array.from({ length: 10 }, (_, i) => {
+      const a = -150 + i * 33;
+      const r = 95 + (i % 3) * 44;
+      return `<i class="lee-spark" style="--delay:${jImp + 35 + (i % 4) * 24}ms;--sp-a:${a}deg;--sp-r:${r}px;"></i>`;
+    }).join('');
+    flashMarkup = `<div class="lee-impact-flash" style="--delay:${jImp}ms;"></div>`;
+    impactMarkup = `
+      <i class="lee-sightline"></i>
+      <i class="lee-judgment-charge"></i>
+      <svg class="lee-seal-svg" viewBox="0 0 240 240">
+        <g class="seal-outer">
+          <circle cx="120" cy="120" r="106" fill="none" stroke="#ff2a6d" stroke-width="2.4" stroke-dasharray="16 8"/>
+          <polygon points="120,14 212,67 212,173 120,226 28,173 28,67" fill="none" stroke="#fde047" stroke-width="2.2" opacity="0.9"/>
+          ${runeTicks}
+        </g>
+        <g class="seal-inner">
+          <circle cx="120" cy="120" r="72" fill="none" stroke="#fef08a" stroke-width="2"/>
+          <polygon points="120,44 186,158 54,158" fill="none" stroke="#ff2a6d" stroke-width="2.2"/>
+          <polygon points="120,196 186,82 54,82" fill="none" stroke="#fde047" stroke-width="1.8" opacity="0.85"/>
+          <circle cx="120" cy="120" r="16" fill="none" stroke="#ffffff" stroke-width="2"/>
+        </g>
+      </svg>
+      <i class="lee-judgment-beam"></i>
+      <i class="lee-judgment-core"></i>
+      <svg class="lee-ground-cracks" viewBox="0 0 360 180">
+        <g fill="none" stroke-linecap="round">
+          <path d="M180 90 L118 52 L62 42 M180 90 L248 56 L306 44 M180 90 L98 112 L34 134 M180 90 L264 114 L328 136 M180 90 L146 146 L122 172 M180 90 L218 144 L244 170 M180 90 L180 34 L164 12" stroke="#ff2a6d" stroke-width="5.5" opacity="0.72"/>
+          <path d="M180 90 L118 52 L62 42 M180 90 L248 56 L306 44 M180 90 L98 112 L34 134 M180 90 L264 114 L328 136 M180 90 L146 146 L122 172 M180 90 L218 144 L244 170 M180 90 L180 34 L164 12" stroke="#fef08a" stroke-width="2.2"/>
+        </g>
+      </svg>
+      <i class="lee-judgment-wave"></i>
+      <i class="lee-judgment-wave-2"></i>
+      ${sparks}`;
+  } else {
+    const angles = [-32, 28, 0];
+    const slashD = Math.round(430 * scale);
+    flashMarkup = `<div class="lee-impact-flash" style="--delay:${Math.max(0, impacts[2] - 30)}ms;"></div>`;
+    const slashes = impacts.map((impact, index) => {
+      const d = Math.max(0, impact - Math.round(75 * scale));
+      const ang = angles[index];
+      const gradId = 'leeSlG_' + index;
+      return `
+        <svg class="lee-slash-svg" style="--delay:${d}ms;--angle:${ang}deg;--slash-d:${slashD}ms;" viewBox="0 0 360 170">
+          <defs><linearGradient id="${gradId}" x1="0" y1="0.5" x2="1" y2="0.5"><stop offset="0%" stop-color="#ff2a6d" stop-opacity="0"/><stop offset="28%" stop-color="#ff2a6d"/><stop offset="66%" stop-color="#fde047"/><stop offset="94%" stop-color="#ffffff"/></linearGradient></defs>
+          <path d="M18 134 Q184 18 346 42 Q212 68 58 152 Z" fill="url(#${gradId})"/>
+          <path d="M36 128 Q186 28 340 44" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/>
+        </svg>
+        <i class="lee-attack-slash" style="--delay:${d + 25}ms;--angle:${ang}deg;--slash-d:${slashD}ms;"></i>
+        <i class="lee-slash-ring" style="--delay:${d + 35}ms;"></i>`;
+    }).join('');
+    const finDelay = Math.max(0, impacts[2] - Math.round(45 * scale));
+    const sparks = Array.from({ length: 8 }, (_, i) => {
+      const a = -140 + i * 40;
+      const r = 85 + (i % 2) * 52;
+      return `<i class="lee-spark" style="--delay:${finDelay + 25 + (i % 3) * 20}ms;--sp-a:${a}deg;--sp-r:${r}px;"></i>`;
+    }).join('');
+    impactMarkup = `${slashes}<i class="lee-finisher-rift" style="--delay:${finDelay}ms;"></i>${sparks}`;
+  }
+
   effect.innerHTML = `
     <div class="lee-attack-veil"></div>
-    <div class="lee-attack-name">${isHeavy ? '終焉審判' : '終焉三連斬'}</div>
-    <div class="lee-impact">${isHeavy
-      ? '<i class="lee-judgment-charge"></i><i class="lee-judgment-beam"></i><i class="lee-judgment-wave"></i>'
-      : impacts.map((impact, index) => `<i class="lee-attack-slash" style="--delay:${impact - 80}ms;--angle:${[-34, 30, -5][index]}deg"></i>`).join('')}
-    </div>`;
-  if (isHeavy) effect.style.setProperty('--judgment-impact', (impacts[0] - 70) + 'ms');
+    ${flashMarkup}
+    <div class="lee-attack-name">${isHeavy ? '終 焉 審 判' : '終 焉 三 連 斬'}</div>
+    <div class="lee-impact">${impactMarkup}</div>`;
   const started = performance.now();
   document.body.appendChild(effect);
   const waitUntil = ms => sleep(Math.max(0, started + ms - performance.now()));
   return {
-    waitForImpact: index => waitUntil(impacts[index]),
-    finish: async () => {
-      await waitUntil(duration);
+    waitForImpact: index => waitUntil(impacts[Math.min(index, impacts.length - 1)]),
+    finish: async (aborted = false) => {
+      if (aborted) {
+        effect.style.transition = 'opacity .16s ease-out';
+        effect.style.opacity = '0';
+        await sleep(160);
+      } else {
+        await waitUntil(duration);
+      }
       effect.remove();
     }
   };
+}
+
+function beginWangAttackAnimation(intent, target) {
+  if (!intent || typeof document === 'undefined' || !document.body) return null;
+  const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const scale = reduced ? 0.48 : (fastModeEnabled ? 0.64 : 1);
+  const move = intent.wangFinalBarrage ? 'final' : (intent.wangMove === 'rock' ? 'rock' : 'fist');
+  const anchor = target ? target.getBoundingClientRect() : { left: window.innerWidth * 0.25, top: window.innerHeight * 0.45, width: 120, height: 140 };
+  const strikeX = anchor.left + anchor.width * 0.5;
+  const strikeY = anchor.top + anchor.height * 0.46;
+
+  let impacts = [];
+  let duration = 1120;
+  let markup = '';
+  let extraLayer = '';
+
+  if (move === 'fist') {
+    const imp = Math.round(460 * scale);
+    impacts = [imp];
+    duration = Math.round(1180 * scale);
+    const slamStart = Math.round(160 * scale);
+    const slamDur = Math.round(760 * scale);
+    const tags = ['0xFF', 'NULL', 'ERR!', '0101', 'VOID', 'SYS', '0x45', 'DROP', 'HALT', 'BREACH'];
+    const shards = tags.map((txt, i) => {
+      const a = (i / tags.length) * Math.PI * 2 + 0.25;
+      const dist = 105 + (i % 3) * 44;
+      const sx = Math.round(Math.cos(a) * dist);
+      const sy = Math.round(Math.sin(a) * dist);
+      const col = i % 3 === 0 ? '#00f0ff' : (i % 3 === 1 ? '#ff2a6d' : '#f8fafc');
+      return `<span class="wang-glitch-shard" style="--delay:${imp + (i % 4) * 20}ms;--sx:${sx}px;--sy:${sy}px;--sr:${(i % 2 ? 1 : -1) * (18 + i * 7)}deg;--sh-c:${col};">${txt}</span>`;
+    }).join('');
+    extraLayer = `<div class="wang-attack-flash" style="--delay:${imp - 20}ms;--fl-d:${Math.round(340 * scale)}ms;"></div>`;
+    markup = `
+      <svg class="wang-fist-lock" style="--fist-impact:${imp}ms;" viewBox="0 0 220 220">
+        <path d="M22 66 V22 H66 M154 22 H198 V66 M198 154 V198 H154 M66 198 H22 V154" fill="none" stroke="#00f0ff" stroke-width="4.5"/>
+        <circle cx="110" cy="110" r="68" fill="none" stroke="#ff2a6d" stroke-width="2.5" stroke-dasharray="14 10"/>
+        <line x1="110" y1="24" x2="110" y2="54" stroke="#ffffff" stroke-width="2.5"/>
+        <line x1="110" y1="166" x2="110" y2="196" stroke="#ffffff" stroke-width="2.5"/>
+        <line x1="24" y1="110" x2="54" y2="110" stroke="#ffffff" stroke-width="2.5"/>
+        <line x1="166" y1="110" x2="196" y2="110" stroke="#ffffff" stroke-width="2.5"/>
+      </svg>
+      <svg class="wang-cracks-svg" style="--fist-impact:${imp}ms;" viewBox="0 0 320 320">
+        <g fill="none" stroke-linecap="round">
+          <path d="M160 160 L96 78 L42 52 M160 160 L236 86 L286 48 M160 160 L64 168 L18 192 M160 160 L256 172 L304 198 M160 160 L114 246 L72 296 M160 160 L214 244 L262 294 M160 160 L166 56 L184 18" stroke="#090511" stroke-width="7"/>
+          <path d="M160 160 L96 78 L42 52 M160 160 L236 86 L286 48 M160 160 L64 168 L18 192 M160 160 L256 172 L304 198 M160 160 L114 246 L72 296 M160 160 L214 244 L262 294 M160 160 L166 56 L184 18" stroke="#ffffff" stroke-width="2.8"/>
+          <polygon points="160,118 202,146 190,194 134,196 118,148" stroke="#00f0ff" stroke-width="2.2" opacity="0.85"/>
+          <polygon points="160,88 228,136 208,218 116,222 92,140" stroke="#ff2a6d" stroke-width="1.8" opacity="0.72"/>
+        </g>
+      </svg>
+      <svg class="wang-fist-svg" style="--fist-start:${slamStart}ms;--fist-slam-d:${slamDur}ms;" viewBox="0 0 220 220">
+        <defs><linearGradient id="wangFistG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#67e8f9"/><stop offset="48%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ff2a6d"/></linearGradient></defs>
+        <g fill="#090511" stroke="url(#wangFistG)" stroke-width="4" stroke-linejoin="miter">
+          <path d="M54 94 L72 52 L106 46 L142 52 L176 74 L184 114 L162 152 L120 174 L68 164 L44 130 Z"/>
+          <path d="M72 52 L88 106 M106 46 L116 106 M142 52 L144 108"/>
+          <path d="M46 118 L106 104 L126 122 L88 148 L52 142 Z" fill="#140822"/>
+          <path d="M168 70 L206 38 L214 68 L178 102 Z" fill="#1a0928"/>
+        </g>
+        <g fill="#ffffff">
+          <polygon points="72,56 96,52 92,66 68,68"/>
+          <polygon points="108,50 134,54 128,68 104,64"/>
+          <polygon points="142,58 166,70 158,82 136,70"/>
+        </g>
+      </svg>
+      <i class="wang-ring-cyan" style="--delay:${imp}ms;--ring-d:${Math.round(580 * scale)}ms;"></i>
+      <i class="wang-ring-crimson" style="--delay:${imp + 30}ms;--ring-d:${Math.round(620 * scale)}ms;"></i>
+      ${shards}`;
+  } else if (move === 'rock') {
+    const start = Math.round(170 * scale);
+    const step = Math.round(80 * scale);
+    for (let i = 0; i < 15; i++) impacts.push(start + i * step);
+    duration = impacts[14] + Math.round(360 * scale);
+    const angles = [-48, 34, -22, 54, -60, 18, -36, 42, -12, 62, -44, 26, -56, 38, 0];
+    const slashes = impacts.map((t, i) => {
+      const cyanFirst = i % 2 === 0;
+      const d = Math.max(0, t - Math.round(48 * scale));
+      const ox = (i % 2 === 0 ? 44 : -44);
+      const oy = ((i % 5) - 2) * 14;
+      return `<i class="wang-rock-slash" style="--delay:${d}ms;--angle:${angles[i]}deg;--ox:${ox}px;--oy:${oy}px;--rk-c:${cyanFirst ? '#00f0ff' : '#ff2a6d'};--rk-c2:${cyanFirst ? '#ff2a6d' : '#00f0ff'};"></i>`;
+    }).join('');
+    const bolts = [2, 6, 10, 14].map((idx, k) => {
+      const d = Math.max(0, impacts[idx] - Math.round(35 * scale));
+      return `<svg class="wang-rock-bolt" style="--delay:${d}ms;--angle:${[-24, 32, -46, 12][k]}deg;" viewBox="0 0 180 180"><path d="M18 32 L78 72 L58 94 L118 116 L96 138 L164 156" fill="none" stroke="${k % 2 ? '#ff2a6d' : '#00f0ff'}" stroke-width="5" stroke-linejoin="miter"/><path d="M18 32 L78 72 L58 94 L118 116 L96 138 L164 156" fill="none" stroke="#ffffff" stroke-width="2.2"/></svg>`;
+    }).join('');
+    const fin = impacts[14];
+    extraLayer = `<div class="wang-attack-flash" style="--delay:${fin - 15}ms;--fl-d:${Math.round(320 * scale)}ms;"></div>`;
+    markup = `
+      <i class="wang-eq-ring"></i>
+      ${slashes}
+      ${bolts}
+      <i class="wang-ring-cyan" style="--delay:${fin}ms;--ring-d:${Math.round(460 * scale)}ms;"></i>
+      <i class="wang-ring-crimson" style="--delay:${fin + 35}ms;--ring-d:${Math.round(500 * scale)}ms;"></i>`;
+  } else {
+    let cur = Math.round(230 * scale);
+    for (let i = 0; i < 15; i++) {
+      impacts.push(cur);
+      const step = i === 13 ? Math.round(170 * scale) : Math.round(Math.max(58, 96 - i * 2.8) * scale);
+      cur += step;
+    }
+    const climax = impacts[14];
+    duration = climax + Math.round(540 * scale);
+    const slashes = impacts.map((t, i) => {
+      const d = Math.max(0, t - Math.round(50 * scale));
+      const ang = ((i * 47) % 160) - 80;
+      const cyanFirst = i % 2 === 0;
+      return `<i class="wang-rock-slash is-final" style="--delay:${d}ms;--angle:${ang}deg;--ox:${cyanFirst ? 56 : -56}px;--oy:${((i % 3) - 1) * 16}px;--rk-c:${cyanFirst ? '#00f0ff' : '#ff2a6d'};--rk-c2:${cyanFirst ? '#ff2a6d' : '#00f0ff'};"></i>`;
+    }).join('');
+    const tears = [0, 3, 6, 9, 12, 14].map((idx, k) => {
+      const d = Math.max(0, impacts[idx] - Math.round(20 * scale));
+      return `<div class="wang-tear-bar" style="--delay:${d}ms;--ty:${18 + k * 13}%;--th:${idx === 14 ? 10 : 4}px;"></div>`;
+    }).join('');
+    extraLayer = `
+      ${tears}
+      <div class="wang-attack-flash" style="--delay:${impacts[7]}ms;--fl-d:${Math.round(220 * scale)}ms;"></div>
+      <div class="wang-attack-flash" style="--delay:${climax - 20}ms;--fl-d:${Math.round(460 * scale)}ms;"></div>`;
+    markup = `
+      <svg class="wang-final-halo" viewBox="0 0 280 280">
+        <circle cx="140" cy="140" r="122" fill="none" stroke="#00f0ff" stroke-width="3" stroke-dasharray="22 10"/>
+        <circle cx="140" cy="140" r="96" fill="none" stroke="#ff2a6d" stroke-width="2.5" stroke-dasharray="10 14"/>
+        <polygon points="140,16 248,140 140,264 32,140" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.82"/>
+      </svg>
+      ${slashes}
+      <svg class="wang-final-collapse" style="--climax-delay:${Math.max(0, climax - Math.round(45 * scale))}ms;" viewBox="0 0 320 320">
+        <polygon points="160,8 184,126 312,160 184,194 160,312 136,194 8,160 136,126" fill="#ffffff"/>
+        <polygon points="160,44 178,136 276,160 178,184 160,276 142,184 44,160 142,136" fill="#090511" stroke="#00f0ff" stroke-width="3"/>
+        <circle cx="160" cy="160" r="34" fill="#ff2a6d"/>
+        <circle cx="160" cy="160" r="16" fill="#ffffff"/>
+      </svg>
+      <i class="wang-ring-cyan" style="--delay:${climax}ms;--ring-d:${Math.round(540 * scale)}ms;"></i>
+      <i class="wang-ring-crimson" style="--delay:${climax + 40}ms;--ring-d:${Math.round(600 * scale)}ms;"></i>`;
+  }
+
+  const fx = document.createElement('div');
+  fx.className = 'wang-attack wang-' + move;
+  fx.setAttribute('aria-hidden', 'true');
+  fx.style.setProperty('--wang-duration', duration + 'ms');
+  fx.style.setProperty('--strike-x', strikeX + 'px');
+  fx.style.setProperty('--strike-y', strikeY + 'px');
+  fx.innerHTML = `<div class="wang-attack-veil"></div>${extraLayer}<div class="wang-impact">${markup}</div>`;
+  const started = performance.now();
+  document.body.appendChild(fx);
+  const waitUntil = ms => sleep(Math.max(0, started + ms - performance.now()));
+  return {
+    waitForImpact: index => waitUntil(impacts[Math.min(index, impacts.length - 1)]),
+    finish: async (aborted = false) => {
+      if (aborted) {
+        fx.classList.add('is-aborting');
+        await sleep(160);
+      } else {
+        await waitUntil(duration);
+      }
+      fx.remove();
+    }
+  };
+}
+
+async function playLeeAwakenAnimation(bossEl, heroEl, opts = {}, token = actionToken) {
+  if (typeof document === 'undefined' || !document.body) return token === actionToken;
+  const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const scale = reduced ? 0.4 : (fastModeEnabled ? 0.62 : 1);
+  const durMs = Math.round(1120 * scale);
+  const burstMs = Math.round(280 * scale);
+  const debuffMs = Math.round(460 * scale);
+  const br = bossEl ? bossEl.getBoundingClientRect() : { left: window.innerWidth * 0.72, top: window.innerHeight * 0.44, width: 140, height: 160 };
+  const hr = heroEl ? heroEl.getBoundingClientRect() : { left: window.innerWidth * 0.24, top: window.innerHeight * 0.46, width: 120, height: 140 };
+  const bx = br.left + br.width * 0.5;
+  const by = br.top + br.height * 0.48;
+  const hx = hr.left + hr.width * 0.5;
+  const hy = hr.top + hr.height * 0.48;
+
+  const embers = Array.from({ length: 12 }, (_, i) => {
+    const ex = Math.round(((i / 11) - 0.5) * 150);
+    const ey = 25 + (i % 3) * 18;
+    const edx = Math.round(((i % 2 ? 1 : -1)) * (12 + (i % 4) * 9));
+    const ec = i % 3 === 0 ? '#fde047' : (i % 3 === 1 ? '#ff2a6d' : '#fffbeb');
+    return `<i class="lee-awaken-ember" style="--ex:${ex}px;--ey:${ey}px;--edx:${edx}px;--esz:${5 + (i % 3) * 2}px;--ec:${ec};--delay:${Math.round((60 + (i % 5) * 55) * scale)}ms;"></i>`;
+  }).join('');
+  const crownTicks = Array.from({ length: 8 }, (_, idx) => {
+    const a = (idx * 45) * Math.PI / 180;
+    return `<line x1="${(120 + Math.cos(a) * 82).toFixed(1)}" y1="${(120 + Math.sin(a) * 82).toFixed(1)}" x2="${(120 + Math.cos(a) * 106).toFixed(1)}" y2="${(120 + Math.sin(a) * 106).toFixed(1)}" stroke="${idx % 2 === 0 ? '#fde047' : '#ff2a6d'}" stroke-width="${idx % 2 === 0 ? 3 : 2}"/>`;
+  }).join('');
+
+  const fx = document.createElement('div');
+  fx.className = 'lee-awaken-fx';
+  fx.setAttribute('aria-hidden', 'true');
+  fx.style.setProperty('--aw-dur', durMs + 'ms');
+  fx.style.setProperty('--aw-burst', burstMs + 'ms');
+  fx.style.setProperty('--aw-debuff', debuffMs + 'ms');
+  fx.style.setProperty('--bx', bx + 'px');
+  fx.style.setProperty('--by', by + 'px');
+  fx.style.setProperty('--hx', hx + 'px');
+  fx.style.setProperty('--hy', hy + 'px');
+  fx.innerHTML = `
+    <div class="lee-awaken-veil"></div>
+    <div class="lee-awaken-anchor">
+      <i class="lee-awaken-pillar"></i>
+      <svg class="lee-awaken-crown" viewBox="0 0 240 240">
+        <g class="cw-spin">
+          <circle cx="120" cy="120" r="102" fill="none" stroke="#ff2a6d" stroke-width="2.4" stroke-dasharray="18 8"/>
+          <polygon points="120,16 208,68 208,172 120,224 32,172 32,68" fill="none" stroke="#fde047" stroke-width="2.2"/>
+          ${crownTicks}
+        </g>
+        <g class="ccw-spin">
+          <circle cx="120" cy="120" r="68" fill="none" stroke="#fef08a" stroke-width="2"/>
+          <polygon points="120,42 188,158 52,158" fill="none" stroke="#ff2a6d" stroke-width="2.2"/>
+          <polygon points="120,198 188,82 52,82" fill="none" stroke="#fde047" stroke-width="1.8"/>
+        </g>
+      </svg>
+      <svg class="lee-awaken-shield" viewBox="0 0 220 220">
+        <polygon points="110,16 192,62 192,158 110,204 28,158 28,62" fill="rgba(253,224,71,0.14)" stroke="#fde047" stroke-width="3.2"/>
+        <polygon points="110,32 178,70 178,150 110,188 42,150 42,70" fill="none" stroke="#ff2a6d" stroke-width="2" stroke-dasharray="10 6"/>
+      </svg>
+      <i class="lee-awaken-wave"></i>
+      <i class="lee-awaken-wave-2"></i>
+      ${embers}
+    </div>
+    ${opts.hasDebuff ? '<div class="lee-awaken-hero"><i class="lee-awaken-pressure"></i></div>' : ''}`;
+
+  if (bossEl) {
+    bossEl.classList.remove('lee-awaken-surge');
+    void bossEl.offsetWidth;
+    bossEl.classList.add('lee-awaken-surge');
+  }
+  document.body.appendChild(fx);
+  try {
+    await sleep(durMs);
+    return token === actionToken;
+  } finally {
+    fx.remove();
+    bossEl?.classList.remove('lee-awaken-surge');
+  }
+}
+
+async function playWangHypeAnimation(bossEl, heroEl, token = actionToken) {
+  if (typeof document === 'undefined' || !document.body) return token === actionToken;
+  const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const scale = reduced ? 0.42 : (fastModeEnabled ? 0.62 : 1);
+  const durMs = Math.round(1180 * scale);
+  const debuffMs = Math.round(520 * scale);
+  const br = bossEl ? bossEl.getBoundingClientRect() : { left: window.innerWidth * 0.72, top: window.innerHeight * 0.44, width: 140, height: 160 };
+  const hr = heroEl ? heroEl.getBoundingClientRect() : { left: window.innerWidth * 0.24, top: window.innerHeight * 0.46, width: 120, height: 140 };
+  const bx = br.left + br.width * 0.5;
+  const by = br.top + br.height * 0.48;
+  const hx = hr.left + hr.width * 0.5;
+  const hy = hr.top + hr.height * 0.48;
+
+  const eqBars = Array.from({ length: 24 }, (_, idx) => {
+    const a = (idx * 15) * Math.PI / 180;
+    const len = 18 + ((idx * 17) % 28);
+    const r1 = 82;
+    const r2 = r1 + len;
+    const col = idx % 3 === 0 ? '#00f0ff' : (idx % 3 === 1 ? '#ff2a6d' : '#fde047');
+    return `<line x1="${(140 + Math.cos(a) * r1).toFixed(1)}" y1="${(140 + Math.sin(a) * r1).toFixed(1)}" x2="${(140 + Math.cos(a) * r2).toFixed(1)}" y2="${(140 + Math.sin(a) * r2).toFixed(1)}" stroke="${col}" stroke-width="5" stroke-linecap="round"/>`;
+  }).join('');
+  const syms = ['♪', '★', '⚡', '+STR', '♫', '✦', 'HYPE', '★', '♪', '⚡', '✦', '2X', '♫', '★', '⚡', '♪'];
+  const confetti = syms.map((s, i) => {
+    const a = (i / syms.length) * Math.PI * 2 + 0.14;
+    const dist = 108 + (i % 3) * 46;
+    const col = i % 3 === 0 ? '#00f0ff' : (i % 3 === 1 ? '#ff2a6d' : '#fde047');
+    return `<span class="wang-hype-confetti" style="--delay:${Math.round((90 + (i % 5) * 48) * scale)}ms;--cx:${Math.round(Math.cos(a) * dist)}px;--cy:${Math.round(Math.sin(a) * dist)}px;--cr:${(i % 2 ? 1 : -1) * (80 + i * 19)}deg;--cc:${col};">${s}</span>`;
+  }).join('');
+
+  const fx = document.createElement('div');
+  fx.className = 'wang-hype-fx';
+  fx.setAttribute('aria-hidden', 'true');
+  fx.style.setProperty('--wh-dur', durMs + 'ms');
+  fx.style.setProperty('--wh-debuff', debuffMs + 'ms');
+  fx.style.setProperty('--bx', bx + 'px');
+  fx.style.setProperty('--by', by + 'px');
+  fx.style.setProperty('--hx', hx + 'px');
+  fx.style.setProperty('--hy', hy + 'px');
+  fx.innerHTML = `
+    <div class="wang-hype-veil"></div>
+    <div class="wang-hype-spot" style="--sx:16%;--sc:rgba(0,240,255,0.44);--a0:-26deg;--a1:18deg;--a2:-10deg;"></div>
+    <div class="wang-hype-spot" style="--sx:52%;--sc:rgba(253,224,71,0.36);--a0:16deg;--a1:-22deg;--a2:12deg;"></div>
+    <div class="wang-hype-spot" style="--sx:80%;--sc:rgba(255,42,109,0.48);--a0:28deg;--a1:-18deg;--a2:14deg;"></div>
+    <div class="wang-hype-anchor">
+      <svg class="wang-hype-eq" viewBox="0 0 280 280">
+        <circle cx="140" cy="140" r="76" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-dasharray="12 8"/>
+        <circle cx="140" cy="140" r="60" fill="rgba(255,42,109,0.12)" stroke="#00f0ff" stroke-width="2"/>
+        ${eqBars}
+      </svg>
+      <i class="wang-hype-wave" style="--delay:${Math.round(140 * scale)}ms;--wc:#00f0ff;"></i>
+      <i class="wang-hype-wave" style="--delay:${Math.round(380 * scale)}ms;--wc:#ff2a6d;"></i>
+      <i class="wang-hype-wave" style="--delay:${Math.round(620 * scale)}ms;--wc:#fde047;"></i>
+      ${confetti}
+    </div>
+    <div class="wang-hype-hero"><i class="wang-hype-debuff"></i></div>`;
+
+  if (bossEl) {
+    bossEl.classList.remove('wang-hype-groove');
+    void bossEl.offsetWidth;
+    bossEl.classList.add('wang-hype-groove');
+  }
+  document.body.appendChild(fx);
+  try {
+    await sleep(durMs);
+    return token === actionToken;
+  } finally {
+    fx.remove();
+    bossEl?.classList.remove('wang-hype-groove');
+  }
+}
+
+async function playHeroDeathAnimation(token = actionToken) {
+  if (typeof document === 'undefined' || !document.body) return token === actionToken;
+  const hEl = document.getElementById('hero-unit');
+  if (!hEl) return token === actionToken;
+  const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const scale = reduced ? 0.36 : (fastModeEnabled ? 0.58 : 1);
+  const totalMs = Math.round(1380 * scale);
+  const impactMs = Math.round(200 * scale);
+  const collapseMs = Math.round(760 * scale);
+  const stampDelay = Math.round(520 * scale);
+  const stampDur = Math.round(760 * scale);
+
+  const hid = G?.hero?.id || 'DES';
+  const accent = hid === 'AES' ? '#34d399' : (hid === '3DES' ? '#38bdf8' : '#f87171');
+  const accent2 = hid === 'AES' ? '#67e8f9' : (hid === '3DES' ? '#fde047' : '#fbbf24');
+  const spr = document.getElementById('hero-sprite') || hEl;
+  const rect = spr.getBoundingClientRect();
+  const dx = rect.width > 0 ? (rect.left + rect.width * 0.5) : window.innerWidth * 0.25;
+  const dy = rect.height > 0 ? (rect.top + rect.height * 0.5) : window.innerHeight * 0.48;
+
+  const shards = Array.from({ length: 12 }, (_, i) => {
+    const a = (i / 12) * Math.PI * 2 + 0.18;
+    const dist = 76 + (i % 3) * 42;
+    const sx = Math.round(Math.cos(a) * dist);
+    const sy = Math.round(Math.sin(a) * dist + 22);
+    const col = i % 3 === 0 ? accent : (i % 3 === 1 ? accent2 : '#ef4444');
+    return `<i class="hero-death-shard" style="--delay:${Math.round((110 + (i % 4) * 32) * scale)}ms;--sz:${10 + (i % 4) * 4}px;--sx:${sx}px;--sy:${sy}px;--sr:${(i % 2 ? 1 : -1) * (90 + i * 24)}deg;--sh-c:${col};"></i>`;
+  }).join('');
+  const hexes = ['KEY_LOST', '0x00', 'ERR', 'BROKEN'].map((label, i) => {
+    const pos = [[-96, -72], [92, -64], [-82, 54], [88, 48]][i];
+    return `<span class="hero-death-hex" style="--delay:${Math.round((150 + i * 45) * scale)}ms;--sx:${pos[0]}px;--sy:${pos[1]}px;--sr:${(i % 2 ? 10 : -10)}deg;">${label}</span>`;
+  }).join('');
+
+  const ov = document.createElement('div');
+  ov.className = 'hero-death-overlay';
+  ov.setAttribute('aria-hidden', 'true');
+  ov.style.setProperty('--dx', dx + 'px');
+  ov.style.setProperty('--dy', dy + 'px');
+  ov.style.setProperty('--hd-accent', accent);
+  ov.style.setProperty('--hd-accent2', accent2);
+  ov.style.setProperty('--hd-dur', totalMs + 'ms');
+  ov.style.setProperty('--hd-stamp-delay', stampDelay + 'ms');
+  ov.style.setProperty('--hd-stamp-d', stampDur + 'ms');
+  ov.innerHTML = `
+    <div class="hero-death-flash"></div>
+    <div class="hero-death-veil"></div>
+    <div class="hero-death-anchor">
+      <svg class="hero-death-cracks" viewBox="0 0 240 240">
+        <g fill="none" stroke-linecap="round">
+          <path d="M120 120 L74 58 L36 38 M120 120 L172 62 L212 42 M120 120 L54 128 L18 148 M120 120 L186 132 L222 152 M120 120 L84 186 L58 218 M120 120 L158 184 L188 216" stroke="#7f1d1d" stroke-width="6.5"/>
+          <path d="M120 120 L74 58 L36 38 M120 120 L172 62 L212 42 M120 120 L54 128 L18 148 M120 120 L186 132 L222 152 M120 120 L84 186 L58 218 M120 120 L158 184 L188 216" stroke="#fee2e2" stroke-width="2.4"/>
+          <polygon points="120,84 152,108 140,148 98,148 88,108" stroke="${accent}" stroke-width="2.2" opacity="0.88"/>
+        </g>
+      </svg>
+      <i class="hero-death-ring"></i>
+      <i class="hero-death-ring-2"></i>
+      ${shards}
+      ${hexes}
+    </div>
+    <div class="hero-death-stamp">
+      <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M13 18 V12 A7 7 0 0 1 26 9" fill="none" stroke="#fca5a5" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M8 18 H32 V34 H8 Z" fill="rgba(127,29,29,0.72)" stroke="#f87171" stroke-width="2.4"/>
+        <path d="M23 15 L17 25 L23 26 L16 36" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="hero-death-stamp-title">防 線 瓦 解</div>
+      <div class="hero-death-stamp-sub">ENCRYPTION BROKEN</div>
+    </div>`;
+
+  hEl.style.setProperty('--hd-collapse-d', collapseMs + 'ms');
+  hEl.classList.remove('hero-dying-impact', 'hero-dying-collapse');
+  void hEl.offsetWidth;
+  hEl.classList.add('hero-dying-impact');
+  document.body.appendChild(ov);
+
+  try {
+    await sleep(impactMs);
+    if (token !== actionToken) return false;
+    hEl.classList.remove('hero-dying-impact');
+    hEl.classList.add('hero-dying-collapse');
+    await sleep(Math.max(120, totalMs - impactMs));
+    return token === actionToken;
+  } finally {
+    ov.remove();
+    hEl.classList.remove('hero-dying-impact', 'hero-dying-collapse');
+  }
+}
+
+async function triggerCombatDefeat(token = actionToken) {
+  if (!G || G.runRecorded) return;
+  if (G.tutorial) { isBusy = false; finishTutorial(false); return; }
+  isBusy = true;
+  await playHeroDeathAnimation(token);
+  if (token !== actionToken) return;
+  isBusy = false;
+  showEnding(false);
 }
 
 async function playMingenAwakening(enemy, token = actionToken) {
@@ -20776,8 +22101,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
       const cost = calcTungstenLoss(hpLoss[card.id]);
       G.hp = Math.max(0, G.hp - cost);
       if (G.hp <= 0 && !trySaveFromDeath(document.getElementById('hero-unit'))) {
-        isBusy = false;
-        showEnding(false);
+        await triggerCombatDefeat(token);
         return;
       }
       break;
@@ -21447,10 +22771,12 @@ async function endPlayerTurn() {
   const keepAllHand = !!C.aesRetainHand;
   await resolveEndTurnCurses(C, token, { retainAll: keepAllHand });
   if (token !== actionToken || !G || !G.combat) return;
-  if (G.hp <= 0) { isBusy = false; showEnding(false); return; }
+  if (G.hp <= 0) { await triggerCombatDefeat(token); return; }
 
-  // 還原「匯流排殘影」本回合暫時降為 0 費的手牌費用
-  C.hand.forEach(c => { if (typeof c._turnFreeOrig === 'number') { c.cost = c._turnFreeOrig; delete c._turnFreeOrig; } });
+  // 還原本回合暫時降為 0 費的卡牌費用（藥水／匯流排殘影／位元風暴）
+  [C.hand, C.discardPile, C.drawPile].forEach(pile => {
+    pile.forEach(c => { if (typeof c._turnFreeOrig === 'number') { c.cost = c._turnFreeOrig; delete c._turnFreeOrig; } });
+  });
   const prevTurnPlayed = C.playedThisTurn;
   const carriedEnergy = G.relics.includes('rel_ice_cream') ? C.energy : 0;
 
@@ -21493,9 +22819,9 @@ async function endPlayerTurn() {
     if (token !== actionToken) return;
     await triggerBurnStatusCard(bc, token);
     if (token !== actionToken) return;
-    if (G.hp <= 0) { isBusy = false; showEnding(false); return; }
+    if (G.hp <= 0) { await triggerCombatDefeat(token); return; }
   }
-  if (G.hp <= 0) { isBusy = false; showEnding(false); return; }
+  if (G.hp <= 0) { await triggerCombatDefeat(token); return; }
 
   if (C.pet?.hp > 0) {
     damageRandomEnemy(C, C.pet.damage, true);
@@ -21546,7 +22872,7 @@ async function endPlayerTurn() {
       popUnitText(hero, damage ? `-${damage}` : '核心自爆已格擋', damage ? '#ef4444' : '#38bdf8');
       e.coreBurstTurn = null;
       renderCombat();
-      if (G.hp <= 0 && !trySaveFromDeath(hero)) { isBusy = false; showEnding(false); return; }
+      if (G.hp <= 0 && !trySaveFromDeath(hero)) { await triggerCombatDefeat(token); return; }
       continue;
     }
     if (e.hp <= 0) continue;
@@ -21644,6 +22970,8 @@ async function endPlayerTurn() {
       }
       const bossAttack = e.id === 'en_final_boss'
         ? beginLeeAttackAnimation(it.nuke, hEl)
+        : e.id === 'en_primordial_wang'
+        ? beginWangAttackAnimation(it, hEl)
         : beginBossAttackAnimation(e, it, hEl);
       const hits = getEnemyAttackHits(e, C);
       const rapidBarrage = !!(it.wangFinalBarrage || hits.length >= 10);
@@ -21672,7 +23000,10 @@ async function endPlayerTurn() {
         const bufferAbsorbed = C.aesBuffer > 0 && rem > 0;
         const petAbsorbed = !bufferAbsorbed && C.pet?.hp > 0 && rem > 0;
         rem = absorbCombatHpDamage(C, rem);
-        spawnSlashVFX(hEl, '#ef4444');
+        const slashCol = e.id === 'en_primordial_wang'
+          ? (hitIndex % 2 === 0 ? '#00f0ff' : '#ff2a6d')
+          : (e.id === 'en_final_boss' ? '#fde047' : '#ef4444');
+        spawnSlashVFX(hEl, slashCol);
         if (rem > 0) {
           G.hp = Math.max(0, G.hp - rem);
           popUnitText(hEl, `-${rem}`, '#ef4444');
@@ -21702,10 +23033,9 @@ async function endPlayerTurn() {
         }
         renderCombat();
         if (G.hp <= 0) {
-          if (bossAttack) await bossAttack.finish();
+          if (bossAttack) await bossAttack.finish(true);
           if (token !== actionToken) return;
-          isBusy = false;
-          showEnding(false);
+          await triggerCombatDefeat(token);
           return;
         }
         if (allEnemiesDefeated(C.enemies)) {
@@ -21808,11 +23138,17 @@ async function endPlayerTurn() {
         const wangSub = it.vuln > 0 ? `力量 +${it.buffStr} · 玩家易傷 +${it.vuln}` : `力量 +${it.buffStr}`;
         const ok = await playWangSkillCutin(it.skillName, wangSub, token);
         if (!ok) return;
+        if (it.skillName.startsWith('讓氣氛更加熱鬧一點吧')) {
+          const hypeOk = await playWangHypeAnimation(eEl, hEl, token);
+          if (!hypeOk) return;
+        }
       }
       if (it.skillName === '終焉覺醒') {
         const subTxt = `+${it.buffStr} 力量 · +${it.blk} 格擋`;
         const ok = await playLeeSkillCutin(it.skillName, subTxt, token);
         if (!ok) return;
+        const awOk = await playLeeAwakenAnimation(eEl, hEl, { hasDebuff: !!(it.frail || it.vuln), cleanse: !!it.cleanse }, token);
+        if (!awOk) return;
         if (it.cleanse) e.weak = e.vuln = e.poison = 0;
         if (it.artifact) e.artifact += it.artifact;
       }
@@ -22119,7 +23455,7 @@ async function endPlayerTurn() {
       G.hp = Math.max(0, G.hp - damage);
       spawnPoisonSplashVfx(heroEl, damage >= 6);
       popUnitText(heroEl, `侵蝕 −${damage} HP`, '#86efac');
-      if (G.hp <= 0 && !trySaveFromDeath(heroEl)) { isBusy = false; showEnding(false); return; }
+      if (G.hp <= 0 && !trySaveFromDeath(heroEl)) { await triggerCombatDefeat(token); return; }
     } else if (poisonDamage === 0) {
       popUnitText(heroEl, '🔩 鎢桿免傷!', '#38bdf8');
     }
@@ -22896,7 +24232,7 @@ function rollWeightedCards(heroId, count, weights, isBattleReward = false) {
 
   for (let i = 0; i < count; i++) {
     const r = Math.random() * 100;
-    const rareChance = Math.max(0, weights.rare + (isBattleReward ? G.cardRareOffset : 0));
+    const rareChance = Math.max(0, weights.rare + (isBattleReward ? (G.cardRareOffset || 0) : 0));
     const targetRarity = (r < rareChance) ? 'rare'
       : (r < rareChance + weights.uncommon) ? 'uncommon' : 'common';
 
@@ -23020,7 +24356,47 @@ function winCombat() {
     return;
   }
 
-  const isEliteLoot = (C.kind === 'elite' || C.kind === 'rift_boss');
+  if (C.kind === 'rift_boss') {
+    openRiftGatekeeperLoot();
+    return;
+  }
+
+  if (C.arenaReward === 'hard') {
+    const pouchBonus = G.relics.includes('rel_coin_pouch') ? 12 : 0;
+    let rawGoldAmt = (12 + Math.floor(Math.random() * 14)) + pouchBonus;
+    if (G.relics.includes('rel_golden_idol')) rawGoldAmt = Math.round(rawGoldAmt * 1.25);
+    const goldAmt = applyAscGoldGain(rawGoldAmt) * 2;
+    const items = [{ id: 'gold', type: 'gold', amount: goldAmt, label: `${goldAmt} 金幣（競技場雙倍賞金）`, icon: '🪙' }];
+    openLootScreen({ title: '異獸競技場 · 戰勝賞金', items, battle: true }, true);
+    return;
+  }
+
+  if (C.arenaReward === 'elite') {
+    const pouchBonus = G.relics.includes('rel_coin_pouch') ? 12 : 0;
+    let rawGoldAmt = (35 + Math.floor(Math.random() * 16)) + pouchBonus;
+    if (G.relics.includes('rel_golden_idol')) rawGoldAmt = Math.round(rawGoldAmt * 1.25);
+    const goldAmt = applyAscGoldGain(rawGoldAmt) * 3;
+    const items = [{ id: 'gold', type: 'gold', amount: goldAmt, label: `${goldAmt} 金幣（競技場三倍賞金）`, icon: '🪙' }];
+    const eliteWeights = getAscAdjustedCardWeights({ common: 35, uncommon: 45, rare: 20 }, 'elite');
+    const picks = rollWeightedCards(G.hero.id, 3, eliteWeights, true);
+    items.push({ id: 'cards', type: 'card_choice', cardIds: picks, upgradedIds: rollOfferedUpgrades(picks), label: '將 1 張卡牌加入牌組中', icon: '🃏' });
+    const rarePicks = rollWeightedCards(G.hero.id, 3, { common: 0, uncommon: 0, rare: 100 }, false);
+    if (rarePicks.length) {
+      items.push({
+        id: 'arena_rare_card',
+        type: 'card_choice',
+        cardIds: rarePicks,
+        upgradedIds: rollOfferedUpgrades(rarePicks),
+        modalTitle: '🌟 競技場金卡獎勵：選擇 1 張金卡加入牌組',
+        label: '將 1 張金卡加入牌組中',
+        icon: '🌟'
+      });
+    }
+    openLootScreen({ title: '異獸競技場 · 死戰稱霸！', items, battle: true }, true);
+    return;
+  }
+
+  const isEliteLoot = (C.kind === 'elite');
   const pouchBonus = G.relics.includes('rel_coin_pouch') ? 12 : 0;
   let rawGoldAmt = (isEliteLoot ? (35 + Math.floor(Math.random() * 16)) : (12 + Math.floor(Math.random() * 14))) + pouchBonus;
   if (G.relics.includes('rel_golden_idol')) rawGoldAmt = Math.round(rawGoldAmt * 1.25);
@@ -23065,14 +24441,49 @@ function winCombat() {
 
 function openEndingPostLeeLoot() {
   const items = [];
-  // 3 瓶藥水獎勵
-  for (let i = 0; i < 3; i++) {
-    const pot = rollPotionByRarity({ common: 30, uncommon: 40, rare: 30 });
+  const pouchBonus = G.relics.includes('rel_coin_pouch') ? 12 : 0;
+  let rawGoldAmt = 85 + Math.floor(Math.random() * 26) + pouchBonus;
+  if (G.relics.includes('rel_golden_idol')) rawGoldAmt = Math.round(rawGoldAmt * 1.25);
+  const goldAmt = applyAscGoldGain(rawGoldAmt);
+  items.push({ id: 'gold', type: 'gold', amount: goldAmt, label: `${goldAmt} 金幣`, icon: '🪙' });
+
+  const rarePicks = rollWeightedCards(G.hero.id, 3, { common: 0, uncommon: 0, rare: 100 }, false);
+  if (rarePicks.length) {
+    items.push({
+      id: 'post_lee_rare_card',
+      type: 'card_choice',
+      cardIds: rarePicks,
+      upgradedIds: rollOfferedUpgrades(rarePicks),
+      modalTitle: '🌟 選擇 1 張金卡加入牌組',
+      label: '將 1 張金卡加入牌組中',
+      icon: '🌟'
+    });
+  }
+
+  openLootScreen({ title: '終焉戰利品 · 迎向最終之幕', items, battle: false, postLeeEnding: true }, true);
+}
+
+function openRiftGatekeeperLoot() {
+  const items = [];
+  const pouchBonus = G.relics.includes('rel_coin_pouch') ? 12 : 0;
+  let rawGoldAmt = 35 + Math.floor(Math.random() * 16) + pouchBonus;
+  if (G.relics.includes('rel_golden_idol')) rawGoldAmt = Math.round(rawGoldAmt * 1.25);
+  const goldAmt = applyAscGoldGain(rawGoldAmt);
+  items.push({ id: 'gold', type: 'gold', amount: goldAmt, label: `${goldAmt} 金幣`, icon: '🪙' });
+
+  // 藥水戰利品動態掉落（比照菁英戰）
+  if (typeof G.potionChance !== 'number') G.potionChance = 40;
+  if (Math.random() * 100 < G.potionChance) {
+    const pot = rollPotionByRarity({ common: 45, uncommon: 38, rare: 17 });
     if (pot) {
       markPotionsSeen([pot.id]);
-      items.push({ id: `end_pot_${i}_${pot.id}`, type: 'potion', potionId: pot.id, label: pot.name, desc: pot.desc });
+      items.push({ id: 'potion_' + pot.id, type: 'potion', potionId: pot.id, label: pot.name, desc: pot.desc });
+      G.potionChance = Math.max(0, G.potionChance - 10);
     }
+  } else {
+    G.potionChance = Math.min(100, G.potionChance + 10);
   }
+
   // 3 個遺物獎勵（避免重複）
   const usedRelics = new Set(G.relics);
   for (let i = 0; i < 3; i++) {
@@ -23090,9 +24501,10 @@ function openEndingPostLeeLoot() {
     markRelicsSeen([got.id]);
     items.push({ id: `end_rel_${i}_${got.id}`, type: 'relic', relicId: got.id, label: got.name, desc: got.desc, icon: got.icon });
   }
-  // 4 個特殊升級卡牌自選獎勵（DES + 3DES 全職業金/藍/白卡池 ＋ 無色卡池）
+
+  // 4 個特殊升級卡牌自選獎勵（DES + 3DES + AES 全職業金/藍/白卡池 ＋ 無色卡池）
   const allHeroCards = availableCardTemplates().filter(c =>
-    (c.hero === 'DES' || c.hero === '3DES') && c.type !== 'status' && c.type !== 'curse'
+    (c.hero === 'DES' || c.hero === '3DES' || c.hero === 'AES') && c.type !== 'status' && c.type !== 'curse'
   );
   const rareIds = allHeroCards.filter(c => c.rarity === 'rare').map(c => c.id);
   const uncommonIds = allHeroCards.filter(c => c.rarity === 'uncommon').map(c => c.id);
@@ -23102,18 +24514,18 @@ function openEndingPostLeeLoot() {
   ).map(c => c.id);
   if (rareIds.length) items.push({
     id: 'end_card_rare', type: 'card_choice', cardIds: rareIds, allUpgraded: true,
-    modalTitle: '🌟 自選 1 張升級金卡（DES / 3DES）',
-    label: '自選 1 張升級金卡（DES / 3DES 全池）', icon: '🌟'
+    modalTitle: '🌟 自選 1 張升級金卡（DES / 3DES / AES）',
+    label: '自選 1 張升級金卡（全職業三色池）', icon: '🌟'
   });
   if (uncommonIds.length) items.push({
     id: 'end_card_uncommon', type: 'card_choice', cardIds: uncommonIds, allUpgraded: true,
-    modalTitle: '🔷 自選 1 張升級藍卡（DES / 3DES）',
-    label: '自選 1 張升級藍卡（DES / 3DES 全池）', icon: '🔷'
+    modalTitle: '🔷 自選 1 張升級藍卡（DES / 3DES / AES）',
+    label: '自選 1 張升級藍卡（全職業三色池）', icon: '🔷'
   });
   if (commonIds.length) items.push({
     id: 'end_card_common', type: 'card_choice', cardIds: commonIds, allUpgraded: true,
-    modalTitle: '⚪ 自選 1 張升級白卡（DES / 3DES）',
-    label: '自選 1 張升級白卡（DES / 3DES 全池）', icon: '⚪'
+    modalTitle: '⚪ 自選 1 張升級白卡（DES / 3DES / AES）',
+    label: '自選 1 張升級白卡（全職業三色池）', icon: '⚪'
   });
   if (neutralIds.length) items.push({
     id: 'end_card_neutral', type: 'card_choice', cardIds: neutralIds, allUpgraded: true,
@@ -23121,7 +24533,7 @@ function openEndingPostLeeLoot() {
     label: '自選 1 張升級無色卡（無色全池）', icon: '💎'
   });
 
-  openLootScreen({ title: '終焉戰利品 · 迎向最終之幕', items, battle: false, postLeeEnding: true }, true);
+  openLootScreen({ title: '次元裂縫戰利品 · 終幕試煉', items, battle: true }, true);
 }
 
 function generateChestLoot() {
@@ -24130,7 +25542,7 @@ const EVENT_CURSE_BY_ACTION = {
 };
 const EVENT_GOLD_COSTS = {
   upgrade_2: 30, forge_pick_45: 45, buy_relic_75: 75, transform_40: 40, serp_remove: 50, stone_mask: 60,
-  hc_fountain_wish: 25, hc_tavern_gamble: 35, hc_apoth_heal: 40, hc_mirror_relic: 45, hc_beggar_remove: 45
+  hc_fountain_wish: 25, hc_buy_supply: 35, hc_apoth_heal: 40, hc_mirror_relic: 45, hc_beggar_remove: 45,
 };
 const EVENT_HP_COSTS = {
   get_bloodkey: 8, get_otp: 6, get_cipher_tome: 5, get_rsa_9: 9, gi_take_hp: 12, ghost_potion: 7,
@@ -24139,6 +25551,7 @@ const EVENT_HP_COSTS = {
 };
 
 function eventUnavailable(act) {
+  if (act === 'bounty_aid' && G.hp >= G.maxHp) return '生命值已滿';
   if (G.gold < (EVENT_GOLD_COSTS[act] || 0)) return '金幣不足';
   if (G.hp <= (EVENT_HP_COSTS[act] || 0)) return '生命值不足';
   if (['upgrade_2', 'forge_pick_45', 'lw_upgrade', 'hc_foundry_forge'].includes(act) &&
@@ -24289,6 +25702,13 @@ function openEventRelicPreviewModal(relicId, curseId = null) {
   document.getElementById('card-modal').classList.add('open');
 }
 
+const BOUNTY_GOLD = { bounty_coins: 100, bounty_aid: 65, bounty_cards: 45 };
+function arenaBounty(action) {
+  const gold = applyAscGoldGain(BOUNTY_GOLD[action] + (G.relics.includes('rel_mirror') ? 35 : 0));
+  const heal = action === 'bounty_aid' ? Math.max(0, Math.min(12, G.maxHp - G.hp)) : 0;
+  return { gold, heal };
+}
+
 function openEventFromId(evId, doSave = false, eventSeed = null) {
   const ev = GAME_DATA.events.find(e => e.id === evId) || GAME_DATA.events[0];
   hideEventCardHoverPreview();
@@ -24318,7 +25738,13 @@ function openEventFromId(evId, doSave = false, eventSeed = null) {
     { t: '繼續泡澡', s: '最大生命 +' + (2 + G.bathVisits) + '，失去 ' + (6 + G.bathVisits) + ' 點生命', a: 'bath_soak' },
     { t: '離開浴場', s: '', a: 'leave' }
   ] : ev.opts.filter(option => option.a);
+  let bountyClaimed = false;
   eventOptions.forEach(o => {
+    if (ev.id === 'ev_arena_bounty') {
+      const { gold, heal } = arenaBounty(o.a);
+      const description = o.a === 'bounty_aid' && !heal ? '獲得 {gold} 金幣' : o.s;
+      o = { ...o, s: description.replace('{gold}', gold).replace('{heal}', heal) };
+    }
     const b = document.createElement('button');
     b.className = 'sts-choice-bar';
     const previewCid = EVENT_ACTION_CARD_PREVIEW[o.a];
@@ -24364,6 +25790,10 @@ function openEventFromId(evId, doSave = false, eventSeed = null) {
     }
     b.onclick = () => {
       if (unavailable) return;
+      if (ev.id === 'ev_arena_bounty') {
+        if (bountyClaimed) return;
+        bountyClaimed = true;
+      }
       hideEventCardHoverPreview();
       runEventAction(o.a);
     };
@@ -24414,6 +25844,49 @@ function runEventAction(act) {
   }
   if (act === 'poodle_fight') {
     const room = createEncounterRoomData('elite', 1, 'en_black_poodle');
+    saveFloorSnapshot('combat', room);
+    startCombatFromSnapshot(room);
+    return;
+  }
+  if (Object.prototype.hasOwnProperty.call(BOUNTY_GOLD, act)) {
+    const { gold, heal } = arenaBounty(act);
+    G.gold += gold;
+    G.hp += heal;
+    if (act === 'bounty_cards') {
+      updateTopBar();
+      const weights = getAscAdjustedCardWeights({ common: 65, uncommon: 30, rare: 5 }, 'normal');
+      const picks = rollWeightedCards(G.hero.id, 3, weights);
+      openLootScreen({
+        title: `教練的錦囊 · 已領取 ${gold} 金幣`, battle: false,
+        items: [{ id: 'bounty_cards', type: 'card_choice', cardIds: picks,
+          upgradedIds: rollOfferedUpgrades(picks), label: '挑選 1 張卡牌加入牌組', icon: '🃏' }]
+      }, true);
+    } else {
+      saveFloorSnapshot('map');
+      showEventResult(`你領到了 ${gold} 金幣${heal ? '，並回復了 ' + heal + ' 點生命' : ''}。`);
+    }
+    return;
+  }
+  if (act === 'arena_flee') {
+    const lost = G.gold;
+    G.gold = 0;
+    updateTopBar();
+    const weights = getAscAdjustedCardWeights({ common: 65, uncommon: 30, rare: 5 }, 'normal');
+    const picks = rollWeightedCards(G.hero.id, 3, weights, true);
+    const items = [{
+      id: 'arena_flee_cards',
+      type: 'card_choice',
+      cardIds: picks,
+      upgradedIds: rollOfferedUpgrades(picks),
+      label: '將 1 張卡牌加入牌組中',
+      icon: '🃏'
+    }];
+    showFsToast(lost > 0 ? `🏃 你丟下全部 ${lost} 金幣逃出競技場！` : '🏃 你趁亂逃出了競技場！');
+    openLootScreen({ title: '死命逃跑 · 卡牌獎勵', items, battle: false }, true);
+    return;
+  }
+  if (act === 'arena_hard' || act === 'arena_elite') {
+    const room = createArenaEncounterRoomData(act === 'arena_elite' ? 'elite' : 'hard');
     saveFloorSnapshot('combat', room);
     startCombatFromSnapshot(room);
     return;
@@ -24863,16 +26336,16 @@ function runEventAction(act) {
     const restored = Math.min(14, G.maxHp - G.hp);
     G.hp += restored;
     msg = `在明文酒館稍作歇息，回復了 ${restored} 點生命！`;
-  } else if (act === 'hc_tavern_gamble') {
+  } else if (act === 'hc_buy_supply') {
     G.gold -= EVENT_GOLD_COSTS[act];
     const got = rollRelicByRarity({ common: 55, uncommon: 40, rare: 5 }, rng);
-    if (got) { grantRelic(got.id); msg = `花費 35 金幣擲骰獲勝，贏得遺物【${got.icon} ${got.name}】！`; }
-    else { G.gold += 70; msg = '花費 35 金幣擲骰獲勝，改得 70 金幣彩金！'; }
+    if (got) { grantRelic(got.id); msg = `購入遺物【${got.icon} ${got.name}】！`; }
+    else { G.gold += EVENT_GOLD_COSTS[act]; msg = '補給已售罄，商人退還了金幣。'; }
   } else if (act === 'hc_tavern_card') {
     const heroPool = availableCardTemplates().filter(c => c.hero === G.hero.id && ['common', 'uncommon', 'rare'].includes(c.rarity));
     const picks = shuffle(heroPool, rng).slice(0, 3).map(c => cloneCard(c.id));
     markCardsSeen(picks.map(c => c.id));
-    openCustomCardModal('🍺 從 3 張街頭情報卡牌挑選 1 張加入牌組', picks, picked => {
+    openCustomCardModal('📜 從 3 張街頭情報卡牌挑選 1 張加入牌組', picks, picked => {
       addCardToDeck(picked);
       closeCardModal();
       spawnCardToDeckFly(picked);
@@ -25263,13 +26736,13 @@ function showEnding(victory, towerKnockdown = false, unlockedDread = false, unlo
     const baseTxt = `${towerKnockdown ? '你被終焉「CodeName:Lee」擊倒。<br>' : ''}總耗時 ${elapsed} ｜ 勝場 ${G.battlesWon} ｜ 收集遺物 ${G.relics.length} 件 ｜ 牌組 ${G.deck.length} 張`;
     let badges = '';
     if (unlockedAsc > 0) {
-      badges += `<br><span style="display:inline-block;margin-top:8px;padding:4px 14px;border-radius:999px;background:rgba(153,27,27,0.55);border:1.5px solid #f87171;color:#fde68a;font-weight:900;">🔥 已為【${G.hero.name}】解鎖進階模式 Lv.${unlockedAsc}！</span>`;
+      badges += `<br><span style="display:inline-block;margin-top:8px;padding:4px 14px;border-radius:999px;background:rgba(153,27,27,0.55);border:1.5px solid #f87171;color:#fde68a;font-weight:900;">🔥 已為全職業解鎖進階模式 Lv.${unlockedAsc}！</span>`;
     }
     if (unlockedDread) {
-      badges += `<br><span style="display:inline-block;margin-top:8px;padding:4px 14px;border-radius:999px;background:rgba(88,28,135,0.72);border:1.5px solid #e879f9;color:#fae8ff;font-weight:900;">👁️ 已為【${G.hero.name}】解鎖【恐懼模式】！</span>`;
+      badges += `<br><span style="display:inline-block;margin-top:8px;padding:4px 14px;border-radius:999px;background:rgba(88,28,135,0.72);border:1.5px solid #e879f9;color:#fae8ff;font-weight:900;">👁️ 已為全職業解鎖【恐懼模式】！</span>`;
     }
     if (unlockedEnding) {
-      badges += `<br><span style="display:inline-block;margin-top:8px;padding:4px 14px;border-radius:999px;background:linear-gradient(90deg,rgba(76,5,25,0.88),rgba(30,27,75,0.88));border:1.5px solid #ff2a6d;color:#ffe4ec;font-weight:900;box-shadow:0 0 14px rgba(255,42,109,0.5);">🌌 已為【${G.hero.name}】解鎖最高難度【結局】！</span>`;
+      badges += `<br><span style="display:inline-block;margin-top:8px;padding:4px 14px;border-radius:999px;background:linear-gradient(90deg,rgba(76,5,25,0.88),rgba(30,27,75,0.88));border:1.5px solid #ff2a6d;color:#ffe4ec;font-weight:900;box-shadow:0 0 14px rgba(255,42,109,0.5);">🌌 已為全職業解鎖最高難度【結局】！</span>`;
     }
     subEl.innerHTML = baseTxt + badges;
   } else {
@@ -25561,7 +27034,7 @@ int main() {
         << "<meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n"
         << "<meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\">\n"
         << "<meta name=\"theme-color\" content=\"#0a0d14\">\n"
-        << "<title>Crypto Spire · 密碼學尖塔 v1.4.2 beta</title>\n"
+        << "<title>Crypto Spire · 密碼學尖塔 v1.4.2</title>\n"
         << "<style>\n";
     writeCSS(out);
     out << "</style>\n"
