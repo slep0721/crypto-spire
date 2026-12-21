@@ -2501,12 +2501,14 @@ html.android-low-power .mingen-tf-embers { display: none; }
 }
 /* 終焉「CodeName:Lee」專屬技能全螢幕特寫動畫 */
 .lee-skill-cutin {
+  --cutin-dur: 1.38s;
   position: fixed; inset: 0; z-index: 155; pointer-events: none;
   display: flex; align-items: center; justify-content: center; overflow: hidden;
+  contain: layout style paint;
   background: radial-gradient(ellipse at 65% 50%, rgba(136, 19, 55, 0.56) 0%, rgba(16, 6, 12, 0.84) 72%);
-  animation: leeCutinFade 1.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: leeCutinFade var(--cutin-dur, 1.38s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
-body.fast-mode .lee-skill-cutin { animation-duration: 0.78s; }
+body.fast-mode .lee-skill-cutin { --cutin-dur: 0.78s; }
 .lee-skill-cutin.tone-awaken {
   background: radial-gradient(ellipse at 65% 50%, rgba(166, 98, 22, 0.52) 0%, rgba(18, 10, 8, 0.82) 72%);
 }
@@ -2516,18 +2518,16 @@ body.fast-mode .lee-skill-cutin { animation-duration: 0.78s; }
   border-top: 2.5px solid #e8c76e; border-bottom: 2.5px solid #e8c76e;
   box-shadow: 0 0 42px rgba(204, 36, 68, 0.55);
   display: flex; align-items: center; justify-content: center; gap: clamp(14px, 3vw, 38px);
-  animation: leeBandSlide 1.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: leeBandSlide var(--cutin-dur, 1.38s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
-body.fast-mode .lee-cutin-band { animation-duration: 0.78s; }
 .lee-skill-cutin.tone-awaken .lee-cutin-band {
   background: linear-gradient(90deg, rgba(20, 12, 8, 0.94) 0%, rgba(92, 46, 14, 0.95) 55%, rgba(20, 12, 8, 0.92) 100%);
   box-shadow: 0 0 42px rgba(216, 165, 58, 0.55);
 }
 .lee-cutin-portrait {
   height: clamp(110px, 30vh, 230px); width: auto; flex-shrink: 0;
-  animation: leePortraitRush 1.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: leePortraitRush var(--cutin-dur, 1.38s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
-body.fast-mode .lee-cutin-portrait { animation-duration: 0.78s; }
 .lee-cutin-copy { text-align: left; max-width: min(560px, 64vw); }
 .lee-cutin-kicker {
   font-size: clamp(0.76rem, 1.8vw, 0.95rem); font-weight: 900; font-family: var(--sts-serif);
@@ -2545,7 +2545,7 @@ body.fast-mode .lee-cutin-portrait { animation-duration: 0.78s; }
 .lee-cutin-ring {
   position: absolute; width: min(56vw, 420px); height: min(56vw, 420px); border-radius: 50%;
   border: 3px solid rgba(244, 63, 94, 0.72); pointer-events: none;
-  animation: leeRingExpand 1.15s ease-out forwards;
+  animation: leeRingExpand calc(var(--cutin-dur, 1.38s) * 0.88) ease-out forwards;
 }
 @keyframes leeCutinFade {
   0%   { opacity: 0; }
@@ -2575,7 +2575,7 @@ body.fast-mode .lee-cutin-portrait { animation-duration: 0.78s; }
   --inq-dur: 1.68s;
   position: fixed; inset: 0; z-index: 160; pointer-events: none;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(6px, 1.4vh, 14px);
-  overflow: hidden;
+  overflow: hidden; contain: layout style paint;
   background: radial-gradient(circle at 50% 46%, rgba(127, 29, 29, 0.56) 0%, rgba(28, 7, 12, 0.84) 52%, rgba(8, 3, 6, 0.92) 100%);
   animation: inqOverlayFade var(--inq-dur) cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
@@ -2811,109 +2811,117 @@ body.fast-mode .inquisitor-scale-cutin { --inq-dur: 0.94s; }
 
 /* 2. 首領攻擊與場地特效（同步命中幀，不遮擋戰鬥畫面） */
 .boss-attack-fx, .boss-field-fx {
+  --fx-scale: 1;
   position: fixed; inset: 0; z-index: 152; pointer-events: none; overflow: hidden;
+  contain: layout style paint;
 }
 .boss-fx-anchor {
   position: absolute; left: var(--fx-x, 50%); top: var(--fx-y, 50%);
   width: 0; height: 0;
 }
-.boss-fx-anchor i, .boss-fx-anchor svg { position: absolute; display: block; }
+.boss-fx-anchor i, .boss-fx-anchor svg { position: absolute; display: block; overflow: visible; }
 /* 巨像重槌 / 鎖箍 / 暈眩破防 */
 .bfx-slam-pillar {
   left: -58px; bottom: -18px; width: 116px; height: 68vh;
+  transform-origin: center bottom;
   background: linear-gradient(180deg, rgba(127,29,29,0), rgba(220,38,38,0.75) 55%, #fef08a);
   clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%);
-  animation: bfxPillarDrop var(--fx-d, 0.52s) var(--fx-delay, 0s) ease-out both;
+  animation: bfxPillarDrop var(--fx-d, calc(0.52s * var(--fx-scale, 1))) var(--fx-delay, 0s) ease-out both;
 }
 .bfx-shockwave {
-  left: 0; top: 0; width: 180px; height: 180px; translate: -50% -50%;
+  left: 0; top: 0; width: 180px; height: 180px;
   border-radius: 50%; border: 4px solid var(--fx-c, #ef4444);
   box-shadow: 0 0 24px var(--fx-c, #ef4444), inset 0 0 18px var(--fx-c2, #fde047);
-  animation: bfxWaveOut var(--fx-d, 0.48s) var(--fx-delay, 0s) ease-out both;
+  animation: bfxWaveOut var(--fx-d, calc(0.46s * var(--fx-scale, 1))) var(--fx-delay, 0s) ease-out both;
 }
 .bfx-slash {
-  left: 0; top: 0; width: clamp(130px, 28vmin, 310px); height: clamp(14px, 3.2vmin, 30px);
-  translate: -50% -50%; rotate: var(--angle, -28deg);
+  left: 0; top: 0; width: clamp(120px, 28vmin, 310px); height: clamp(14px, 3.2vmin, 30px);
   clip-path: polygon(0 54%, 64% 6%, 100% 0, 74% 72%, 26% 100%);
   background: linear-gradient(90deg, transparent, var(--fx-c, #38bdf8) 28%, #ffffff 72%, var(--fx-c2, #f0abfc));
   filter: drop-shadow(0 0 10px var(--fx-c, #38bdf8));
-  animation: bfxSlashSwipe 0.36s var(--fx-delay, 0s) ease-out both;
+  animation: bfxSlashSwipe var(--fx-d, calc(0.34s * var(--fx-scale, 1))) var(--fx-delay, 0s) ease-out both;
 }
 .bfx-packet-bolt {
   left: 0; top: 0; width: clamp(80px, 22vw, 220px); height: 12px;
-  translate: -50% -50%; rotate: var(--angle, 0deg);
   background: linear-gradient(90deg, transparent, var(--fx-c, #f97316) 45%, #fef9c3 100%);
   clip-path: polygon(0 40%, 84% 0, 100% 50%, 84% 100%, 0 60%);
   filter: drop-shadow(0 0 8px var(--fx-c, #f97316));
-  animation: bfxBoltDash 0.32s var(--fx-delay, 0s) ease-out both;
+  animation: bfxBoltDash var(--fx-d, calc(0.32s * var(--fx-scale, 1))) var(--fx-delay, 0s) ease-out both;
+}
+.boss-attack-fx.from-left .bfx-packet-bolt {
+  animation-name: bfxBoltDashRight;
 }
 .bfx-clamp-bars {
-  position: absolute; left: 50%; top: 50%; width: 150px; height: 168px; translate: -50% -50%;
+  position: absolute; left: 50%; top: 50%; width: 150px; height: 168px;
   background: repeating-linear-gradient(90deg, #dc2626 0 10px, transparent 10px 36px);
   border-top: 8px solid #fef08a; border-bottom: 8px solid #fef08a;
   box-shadow: 0 0 28px rgba(220,38,38,0.85);
-  animation: bfxClampSlam 0.62s ease-out both;
+  animation: bfxClampSlam var(--fx-d, calc(0.54s * var(--fx-scale, 1))) var(--fx-delay, 0s) ease-out both;
 }
 .bfx-steam-cloud {
-  left: 0; top: 0; width: 160px; height: 160px; translate: -50% -50%; border-radius: 50%;
+  left: 0; top: 0; width: 160px; height: 160px; border-radius: 50%;
   background: radial-gradient(circle, rgba(224,242,254,0.85), rgba(103,232,249,0.45) 45%, transparent 74%);
-  animation: bfxWaveOut 0.62s var(--fx-delay, 0s) ease-out both;
+  animation: bfxWaveOut var(--fx-d, calc(0.52s * var(--fx-scale, 1))) var(--fx-delay, 0s) ease-out both;
 }
 .bfx-shield-dome {
-  left: 0; top: 0; width: 205px; height: 215px; translate: -50% -50%; border-radius: 50%;
+  left: 0; top: 0; width: 205px; height: 215px; border-radius: 50%;
   border: 3px solid var(--fx-c, #fde047);
   background: radial-gradient(circle, transparent 42%, var(--fx-bg, rgba(250,204,21,0.34)) 82%, transparent 100%);
   box-shadow: 0 0 26px var(--fx-c, #fde047);
-  animation: bfxWaveOut 0.64s ease-out both;
+  animation: bfxWaveOut var(--fx-d, calc(0.52s * var(--fx-scale, 1))) var(--fx-delay, 0s) ease-out both;
 }
 .bfx-flood-lane {
   position: fixed; right: -220px; top: var(--fy, 40%); width: 240px; height: 18px;
   background: linear-gradient(90deg, transparent, #f97316 40%, #fef08a);
   clip-path: polygon(0 45%, 86% 0, 100% 50%, 86% 100%, 0 55%);
-  animation: bfxFloodSweep 0.56s var(--fx-delay, 0s) cubic-bezier(0.22,1,0.36,1) both;
+  animation: bfxFloodSweep var(--fx-d, calc(0.52s * var(--fx-scale, 1))) var(--fx-delay, 0s) cubic-bezier(0.22,1,0.36,1) both;
+}
+.boss-field-fx.from-left .bfx-flood-lane {
+  right: auto; left: -220px;
+  animation-name: bfxFloodSweepRight;
 }
 .bfx-gavel-cross {
-  left: 0; top: 0; width: 190px; height: 190px; translate: -50% -50%;
-  animation: bfxGavelStamp 0.62s cubic-bezier(0.16,1,0.3,1) both;
+  left: 0; top: 0; width: 190px; height: 190px;
+  animation: bfxGavelStamp var(--fx-d, calc(0.58s * var(--fx-scale, 1))) var(--fx-delay, 0s) cubic-bezier(0.16,1,0.3,1) both;
 }
 .bfx-crescent-ripple {
-  left: 0; top: 0; width: 190px; height: 190px; translate: -50% -50%; border-radius: 50%;
+  left: 0; top: 0; width: 190px; height: 190px; border-radius: 50%;
   border: 4px solid #c084fc; border-right-color: transparent;
   box-shadow: 0 0 24px rgba(192,132,252,0.75);
-  animation: bfxMoonSpin 0.66s ease-out both;
+  animation: bfxMoonSpin var(--fx-d, calc(0.54s * var(--fx-scale, 1))) var(--fx-delay, 0s) ease-out both;
 }
 .bfx-supernova {
-  left: 0; top: 0; width: 320px; height: 320px; translate: -50% -50%; border-radius: 50%;
+  left: 0; top: 0; width: 320px; height: 320px; border-radius: 50%;
   background: radial-gradient(circle, #ffffff 0%, #fef08a 26%, #f97316 58%, transparent 78%);
-  animation: bfxWaveOut 0.65s ease-out both;
+  animation: bfxWaveOut var(--fx-d, calc(0.54s * var(--fx-scale, 1))) var(--fx-delay, 0s) ease-out both;
 }
 .bfx-core-implode {
-  left: 0; top: 0; width: 220px; height: 220px; translate: -50% -50%; border-radius: 50%;
+  left: 0; top: 0; width: 220px; height: 220px; border-radius: 50%;
   border: 4px dashed #fde047;
   box-shadow: 0 0 24px #f97316, inset 0 0 24px rgba(249,115,22,0.52);
-  animation: bfxCoreImplode 0.46s cubic-bezier(0.22,1,0.36,1) both;
+  animation: bfxCoreImplode var(--fx-d, calc(0.46s * var(--fx-scale, 1))) var(--fx-delay, 0s) cubic-bezier(0.22,1,0.36,1) both;
 }
 .bfx-core-bolt {
-  left: 0; top: 0; width: 170px; height: 170px; translate: -50% -50%;
-  animation: bfxCoreSpark 0.46s ease-out both;
+  left: 0; top: 0; width: 170px; height: 170px;
+  animation: bfxCoreSpark var(--fx-d, calc(0.46s * var(--fx-scale, 1))) var(--fx-delay, 0s) ease-out both;
 }
 .enemy-unit.ddos-core-surging > svg {
   filter: drop-shadow(0 0 22px rgba(254,240,138,0.98)) drop-shadow(0 0 36px rgba(249,115,22,0.92)) brightness(1.38) !important;
-  animation: bossDdosSurge 0.46s ease-out !important;
+  animation: bossDdosSurge calc(0.46s * var(--fx-scale, 1)) ease-out !important;
 }
 .mini-badge.core-surge {
   animation: ddosBadgePop 0.52s cubic-bezier(0.22,1,0.36,1);
   box-shadow: 0 0 14px #fde047, 0 0 24px rgba(249,115,22,0.85) !important;
 }
 @keyframes bfxCoreImplode {
-  0%   { opacity: 0; transform: scale3d(1.48,1.48,1) rotate(0deg); }
-  45%  { opacity: 1; transform: scale3d(0.72,0.72,1) rotate(65deg); }
-  100% { opacity: 0; transform: scale3d(0.22,0.22,1) rotate(125deg); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) scale3d(1.48,1.48,1) rotate(0deg); }
+  45%  { opacity: 1; transform: translate3d(-50%,-50%,0) scale3d(0.72,0.72,1) rotate(65deg); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) scale3d(0.22,0.22,1) rotate(125deg); }
 }
 @keyframes bfxCoreSpark {
-  0%, 15% { opacity: 0; transform: scale3d(0.5,0.5,1); }
-  48%     { opacity: 1; transform: scale3d(1.12,1.12,1) rotate(12deg); }
-  100%    { opacity: 0; transform: scale3d(1.38,1.38,1) rotate(22deg); }
+  0%, 15% { opacity: 0; transform: translate3d(-50%,-50%,0) scale3d(0.5,0.5,1); }
+  48%     { opacity: 1; transform: translate3d(-50%,-50%,0) scale3d(1.12,1.12,1) rotate(12deg); }
+  100%    { opacity: 0; transform: translate3d(-50%,-50%,0) scale3d(1.38,1.38,1) rotate(22deg); }
 }
 @keyframes bossDdosSurge {
   0%   { transform: scale3d(1,1,1); }
@@ -2926,46 +2934,56 @@ body.fast-mode .inquisitor-scale-cutin { --inq-dur: 0.94s; }
   100% { transform: scale3d(1,1,1); }
 }
 @keyframes bfxPillarDrop {
-  0%   { opacity: 0; transform: scale3d(0.45,0.15,1) translate3d(0,-30%,0); transform-origin: center bottom; }
+  0%   { opacity: 0; transform: scale3d(0.45,0.15,1) translate3d(0,-30%,0); }
   22%  { opacity: 1; transform: scale3d(1.08,1,1) translate3d(0,0,0); }
   100% { opacity: 0; transform: scale3d(0.25,1.05,1); }
 }
 @keyframes bfxWaveOut {
-  0%   { opacity: 0; transform: scale3d(0.25,0.25,1); }
-  24%  { opacity: 0.96; transform: scale3d(0.75,0.75,1); }
-  100% { opacity: 0; transform: scale3d(1.55,1.55,1); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) scale3d(0.25,0.25,1); }
+  24%  { opacity: 0.96; transform: translate3d(-50%,-50%,0) scale3d(0.75,0.75,1); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) scale3d(1.55,1.55,1); }
 }
 @keyframes bfxSlashSwipe {
-  0%   { opacity: 0; transform: translateX(30%) scaleX(0.3); }
-  25%  { opacity: 1; transform: none; }
-  100% { opacity: 0; transform: translateX(-24%) scaleX(1.16); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) rotate(var(--angle, -28deg)) translate3d(30%,0,0) scaleX(0.3); }
+  25%  { opacity: 1; transform: translate3d(-50%,-50%,0) rotate(var(--angle, -28deg)); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) rotate(var(--angle, -28deg)) translate3d(-24%,0,0) scaleX(1.16); }
 }
 @keyframes bfxBoltDash {
-  0%   { opacity: 0; transform: translate3d(120px, -24px, 0) scaleX(0.4); }
-  35%  { opacity: 1; transform: translate3d(-12px, 0, 0) scaleX(1); }
-  100% { opacity: 0; transform: translate3d(-70px, 8px, 0) scaleX(0.6); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) rotate(var(--angle, 0deg)) translate3d(120px,-24px,0) scaleX(0.4); }
+  35%  { opacity: 1; transform: translate3d(-50%,-50%,0) rotate(var(--angle, 0deg)) translate3d(-12px,0,0) scaleX(1); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) rotate(var(--angle, 0deg)) translate3d(-70px,8px,0) scaleX(0.6); }
+}
+@keyframes bfxBoltDashRight {
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) rotate(var(--angle, 0deg)) translate3d(-120px,-24px,0) scaleX(0.4); }
+  35%  { opacity: 1; transform: translate3d(-50%,-50%,0) rotate(var(--angle, 0deg)) translate3d(12px,0,0) scaleX(1); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) rotate(var(--angle, 0deg)) translate3d(70px,8px,0) scaleX(0.6); }
 }
 @keyframes bfxClampSlam {
-  0%   { opacity: 0; transform: scale3d(1.4,0.2,1); }
-  28%  { opacity: 1; transform: scale3d(0.95,1.02,1); }
-  74%  { opacity: 0.92; transform: scale3d(1,1,1); }
-  100% { opacity: 0; transform: scale3d(0.9,0.9,1); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) scale3d(1.4,0.2,1); }
+  28%  { opacity: 1; transform: translate3d(-50%,-50%,0) scale3d(0.95,1.02,1); }
+  74%  { opacity: 0.92; transform: translate3d(-50%,-50%,0) scale3d(1,1,1); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) scale3d(0.9,0.9,1); }
 }
 @keyframes bfxFloodSweep {
   0%   { opacity: 0; transform: translate3d(0,0,0); }
   20%  { opacity: 0.95; }
   100% { opacity: 0; transform: translate3d(-115vw, 0, 0); }
 }
+@keyframes bfxFloodSweepRight {
+  0%   { opacity: 0; transform: translate3d(0,0,0); }
+  20%  { opacity: 0.95; }
+  100% { opacity: 0; transform: translate3d(115vw, 0, 0); }
+}
 @keyframes bfxGavelStamp {
-  0%   { opacity: 0; transform: scale3d(1.7,1.7,1) rotate(-18deg); }
-  28%  { opacity: 1; transform: scale3d(0.96,0.96,1) rotate(0deg); }
-  76%  { opacity: 0.9; transform: scale3d(1,1,1); }
-  100% { opacity: 0; transform: scale3d(0.85,0.85,1); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) scale3d(1.7,1.7,1) rotate(-18deg); }
+  28%  { opacity: 1; transform: translate3d(-50%,-50%,0) scale3d(0.96,0.96,1) rotate(0deg); }
+  76%  { opacity: 0.9; transform: translate3d(-50%,-50%,0) scale3d(1,1,1); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) scale3d(0.85,0.85,1); }
 }
 @keyframes bfxMoonSpin {
-  0%   { opacity: 0; transform: scale3d(0.4,0.4,1) rotate(-40deg); }
-  32%  { opacity: 0.92; transform: scale3d(0.95,0.95,1) rotate(50deg); }
-  100% { opacity: 0; transform: scale3d(1.45,1.45,1) rotate(140deg); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) scale3d(0.4,0.4,1) rotate(-40deg); }
+  32%  { opacity: 0.92; transform: translate3d(-50%,-50%,0) scale3d(0.95,0.95,1) rotate(50deg); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) scale3d(1.45,1.45,1) rotate(140deg); }
 }
 @media (prefers-reduced-motion: reduce) {
   .bfx-crescent-ripple, .enemy-unit[class*="boss-"] > svg { animation: none !important; }
@@ -3265,7 +3283,7 @@ body.fast-mode .inquisitor-scale-cutin { --inq-dur: 0.94s; }
 .mb-mech { border-color: rgba(212, 172, 82, 0.78); background: rgba(44, 33, 14, 0.88); }
 .mb-ghost { border-color: rgba(218, 212, 198, 0.88); background: rgba(58, 56, 52, 0.9); box-shadow: 0 0 8px rgba(218, 212, 198, 0.35), 0 2px 6px rgba(0,0,0,0.78); }
 .hero-unit.is-intangible #hero-sprite svg,
-.enemy-unit.is-intangible > svg {
+.enemy-unit.is-intangible:not(.boss-mitm-phase) > svg {
   opacity: 0.56;
   filter: saturate(0.42) brightness(1.18);
 }
@@ -4111,7 +4129,10 @@ body.fast-mode #turn-banner.play {
   border: 1.5px solid #6b5b44; display: grid; place-items: center; overflow: hidden; padding: 4px;
 }
 .enemy-enc-art svg { max-width: 68px; max-height: 68px; width: auto; height: auto; }
-.enemy-enc-item.unseen .enemy-enc-art svg { filter: brightness(0.14) contrast(1.4); opacity: 0.75; }
+.enemy-enc-art img { max-width: 68px !important; max-height: 68px !important; width: auto !important; height: auto !important; object-fit: contain; }
+.enemy-enc-art .rift-rune-eye, .enemy-enc-art .rift-rune-hand { display: none; }
+.enemy-enc-item.unseen .enemy-enc-art svg,
+.enemy-enc-item.unseen .enemy-enc-art img { filter: brightness(0.14) contrast(1.4) !important; opacity: 0.75; }
 .enemy-enc-stats { display: flex; flex-wrap: wrap; gap: 5px; margin: 5px 0; }
 .enemy-stat-chip {
   font-size: 0.7rem; font-weight: 800; padding: 1px 7px; border-radius: 4px;
@@ -4341,7 +4362,9 @@ body.fast-mode #turn-banner.play {
 .loot-ribbon::after  { right: -34px; border-radius: 0 6px 18px 0; transform: skewY(-8deg); }
 
 .loot-box {
-  width: min(350px, 86vw); min-height: 330px; padding: 38px 22px 28px;
+  width: min(380px, 86vw); min-height: 330px; max-height: calc(var(--app-h, 100dvh) - 185px);
+  overflow-y: auto; touch-action: pan-y; overscroll-behavior: contain;
+  padding: 38px 22px 28px;
   background: linear-gradient(180deg, #2d373c 0%, #232c30 85%, #1c2428 100%);
   border: 2px solid #5c513e; border-radius: 5px 5px 10px 10px;
   box-shadow: inset 0 0 26px rgba(0,0,0,0.5), 0 18px 50px rgba(0,0,0,0.92);
@@ -4349,7 +4372,7 @@ body.fast-mode #turn-banner.play {
   contain: layout style; animation: stsPopIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .loot-item-btn {
-  width: 100%; display: flex; align-items: center; gap: 14px;
+  width: 100%; flex-shrink: 0; display: flex; align-items: center; gap: 14px;
   padding: 13px 16px; border-radius: 5px; cursor: pointer;
   background: linear-gradient(180deg, #54646b 0%, #414f56 100%);
   border: 1.5px solid #7c8d94; color: #f6efe0;
@@ -4379,6 +4402,13 @@ body.fast-mode #turn-banner.play {
   position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
   font-size: 0.9rem; color: #c7bba4; text-shadow: 0 1px 4px #000; z-index: 30;
   text-align: center; width: 90vw;
+}
+@media (max-width: 720px) and (min-height: 561px) {
+  .loot-backdrop { justify-content: flex-start; padding: calc(64px + var(--safe-t)) 12px calc(92px + var(--safe-b)); }
+  .loot-ribbon { min-width: min(300px, 84vw); padding: 9px 28px; font-size: 1.2rem; letter-spacing: 2px; }
+  .loot-box { max-height: calc(var(--app-h, 100dvh) - 245px - var(--safe-t) - var(--safe-b)); min-height: 220px; }
+  .loot-skip-arrow { right: max(18px, var(--safe-r)); bottom: calc(18px + var(--safe-b)); padding: 11px 28px 11px 22px; font-size: 1rem; }
+  .loot-tip { display: none; }
 }
 
 /* 寶箱物件畫面 */
@@ -5011,7 +5041,7 @@ html.is-native-apk #btn-fs-float,
 html.is-native-apk #btn-set-fs,
 html.is-native-apk #fs-mobile-banner { display: none !important; }
 
-html.android-low-power :is(#hero-sprite > svg, .enemy-unit > svg, .enemy-intent, .lee-combat-art, #neow-whale) {
+html.android-low-power :is(#hero-sprite > svg, .enemy-unit:not([class*="boss-"]) > svg, .enemy-intent, .lee-combat-art, #neow-whale) {
   animation: none;
 }
 html.android-low-power :is(.map-node.reachable, #chest-stage-btn) {
@@ -5084,7 +5114,7 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art::before {
 
 .lee-cinematic {
   position: fixed; inset: 0; overflow: hidden; z-index: 155; pointer-events: none;
-  isolation: isolate;
+  isolation: isolate; contain: layout style paint;
 }
 .lee-transformation {
   background: radial-gradient(ellipse at 50% 52%, #552041 0%, #180c24 37%, #07040df5 73%);
@@ -5110,7 +5140,7 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art::before {
   animation: leeNewForm var(--lee-duration) both;
 }
 .lee-transform-sigil, .lee-transform-wave, .lee-transform-surge, .lee-transform-embers {
-  position: absolute; top: 48%; left: 50%; translate: -50% -50%; aspect-ratio: 1;
+  position: absolute; top: 48%; left: 50%; aspect-ratio: 1;
   will-change: transform, opacity;
 }
 .lee-transform-sigil {
@@ -5163,193 +5193,209 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art::before {
   100% { opacity: 1; transform: scale3d(1.09,1.09,1); }
 }
 @keyframes leeSigilRise {
-  0% { opacity: 0; transform: scale(.65) rotate(-25deg); }
-  43% { opacity: .95; transform: scale(1) rotate(25deg); }
-  100% { opacity: .24; transform: scale(1.33) rotate(70deg); }
+  0% { opacity: 0; transform: translate3d(-50%,-50%,0) scale(.65) rotate(-25deg); }
+  43% { opacity: .95; transform: translate3d(-50%,-50%,0) scale(1) rotate(25deg); }
+  100% { opacity: .24; transform: translate3d(-50%,-50%,0) scale(1.33) rotate(70deg); }
 }
 @keyframes leePressure {
-  0%, 24% { opacity: 0; transform: scale(.65); }
-  54% { opacity: .91; transform: scale(1.1); }
-  100% { opacity: .45; transform: scale(1.5) rotate(55deg); }
+  0%, 24% { opacity: 0; transform: translate3d(-50%,-50%,0) scale(.65); }
+  54% { opacity: .91; transform: translate3d(-50%,-50%,0) scale(1.1); }
+  100% { opacity: .45; transform: translate3d(-50%,-50%,0) scale(1.5) rotate(55deg); }
 }
-@keyframes leeEmbersLift { from { opacity: .25; transform: translateY(12%) scale(.75); } to { opacity: .85; transform: translateY(-16%) scale(1.35); } }
+@keyframes leeEmbersLift { from { opacity: .25; transform: translate3d(-50%,calc(-50% + 12%),0) scale(.75); } to { opacity: .85; transform: translate3d(-50%,calc(-50% - 16%),0) scale(1.35); } }
 @keyframes leeTransformWave {
-  0%, 44% { opacity: 0; transform: scale(.3); }
-  50% { opacity: .8; transform: scale(.46); }
-  83%, 100% { opacity: 0; transform: scale(1.75); }
+  0%, 44% { opacity: 0; transform: translate3d(-50%,-50%,0) scale(.3); }
+  50% { opacity: .8; transform: translate3d(-50%,-50%,0) scale(.46); }
+  83%, 100% { opacity: 0; transform: translate3d(-50%,-50%,0) scale(1.75); }
 }
 @keyframes leeCallout { 0%, 47% { opacity: 0; transform: translateY(10px); } 62%, 100% { opacity: 1; transform: none; } }
 
 .lee-attack { animation: leeCinemaEnvelope var(--lee-duration) linear both; }
 .lee-attack-veil {
   position: absolute; inset: 0;
-  background: radial-gradient(circle at var(--strike-x) var(--strike-y), rgba(217,39,98,0.12), rgba(14,4,22,0.78) 62%, rgba(8,2,14,0.92));
+  background: radial-gradient(circle at var(--strike-x) var(--strike-y), rgba(217,39,98,0.12), rgba(14,4,22,0.68) 62%, rgba(8,2,14,0.84));
 }
 .lee-heavy .lee-attack-veil {
-  background: radial-gradient(ellipse at var(--strike-x) var(--strike-y), rgba(253,224,71,0.12), rgba(102,14,48,0.52) 44%, rgba(10,3,16,0.92) 82%);
+  background: radial-gradient(ellipse at var(--strike-x) var(--strike-y), rgba(253,224,71,0.12), rgba(102,14,48,0.46) 44%, rgba(10,3,16,0.84) 82%);
 }
 .lee-attack-name {
-  position: absolute; inset: 10vh 0 auto; color: #fff0d8; font: 900 clamp(1.15rem, 4.6vmin, 2.9rem) var(--sts-serif);
-  text-align: center; text-shadow: 0 0 18px #ff2a6d, 0 0 36px rgba(250,204,21,0.58), 0 3px 8px #120312; letter-spacing: .24em;
+  position: absolute; top: max(46px, 8.5vh); left: 0; right: 0; z-index: 5;
+  color: #fff0d8; font: 900 clamp(1.05rem, 4.4vmin, 2.75rem) var(--sts-serif);
+  text-align: center; text-shadow: 0 0 14px #ff2a6d, 0 0 28px rgba(250,204,21,0.52), 0 3px 8px #120312; letter-spacing: .24em;
 }
 .lee-attack-name::after {
-  content: ''; display: block; width: min(360px, 58vw); height: 2px; margin: 6px auto 0;
+  content: ''; display: block; width: min(340px, 54vw); height: 2px; margin: 5px auto 0;
   background: linear-gradient(90deg, transparent, #fde047 22%, #ff2a6d 50%, #fde047 78%, transparent);
-  box-shadow: 0 0 12px #ff2a6d;
+  box-shadow: 0 0 10px #ff2a6d;
 }
-.lee-impact { position: absolute; left: var(--strike-x); top: var(--strike-y); }
-.lee-impact i, .lee-impact svg { position: absolute; display: block; pointer-events: none; }
+@media (max-height: 460px) {
+  .lee-attack-name { top: 40px; font-size: clamp(0.95rem, 4.2vmin, 1.45rem); letter-spacing: .18em; }
+}
+.lee-impact { position: absolute; left: var(--strike-x); top: var(--strike-y); width: 0; height: 0; z-index: 2; }
+.lee-impact i, .lee-impact svg { position: absolute; display: block; pointer-events: none; overflow: visible; }
 .lee-impact-flash {
-  position: absolute; inset: 0; opacity: 0; pointer-events: none;
-  background: radial-gradient(circle at var(--strike-x) var(--strike-y), rgba(255,250,235,0.88), rgba(255,42,109,0.34) 36%, transparent 70%);
-  animation: leeImpactFlash .34s var(--delay, 0ms) ease-out both;
+  position: absolute; inset: 0; opacity: 0; pointer-events: none; z-index: 3;
+  background: radial-gradient(circle at var(--strike-x) var(--strike-y), rgba(255,250,235,0.82), rgba(255,42,109,0.3) 36%, transparent 68%);
+  animation: leeImpactFlash calc(340ms * var(--lee-scale, 1)) var(--delay, 0ms) ease-out both;
 }
 @keyframes leeImpactFlash {
   0% { opacity: 0; }
-  18% { opacity: .95; }
+  18% { opacity: .92; }
   100% { opacity: 0; }
 }
 .lee-slash-svg {
-  left: 0; top: 0; width: clamp(210px, 44vmin, 480px); height: clamp(104px, 22vmin, 230px);
-  translate: -50% -50%; rotate: var(--angle);
-  filter: drop-shadow(0 0 12px #ff2a6d) drop-shadow(0 0 24px rgba(253,224,71,0.75));
+  left: 0; top: 0; width: var(--lee-slash-w, clamp(130px, 38vmin, 440px)); height: var(--lee-slash-h, clamp(62px, 18vmin, 208px));
+  filter: drop-shadow(0 0 10px #ff2a6d) drop-shadow(0 0 18px rgba(253,224,71,0.68));
   animation: leeCrescentCleave var(--slash-d, 440ms) var(--delay) cubic-bezier(.16,.9,.28,1) both;
 }
 @keyframes leeCrescentCleave {
-  0% { opacity: 0; transform: translateX(34%) scale(.38, .55); }
-  22% { opacity: 1; transform: translateX(0) scale(1.06, 1.05); }
-  58% { opacity: .92; transform: translateX(-10%) scale(1.14, .82); }
-  100% { opacity: 0; transform: translateX(-28%) scale(1.26, .28); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) rotate(var(--angle, 0deg)) translate3d(26%,0,0) scale(.42, .58); }
+  22%  { opacity: 1; transform: translate3d(-50%,-50%,0) rotate(var(--angle, 0deg)) translate3d(0,0,0) scale(1.04, 1.04); }
+  58%  { opacity: .92; transform: translate3d(-50%,-50%,0) rotate(var(--angle, 0deg)) translate3d(-8%,0,0) scale(1.1, .84); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) rotate(var(--angle, 0deg)) translate3d(-18%,0,0) scale(1.16, .28); }
 }
 .lee-attack-slash {
-  left: 0; top: 0; width: clamp(190px, 42vmin, 460px); height: clamp(8px, 1.8vmin, 18px);
-  translate: -50% -50%; rotate: var(--angle);
+  left: 0; top: 0; width: var(--lee-line-w, clamp(120px, 38vmin, 420px)); height: clamp(7px, 1.6vmin, 16px);
   border-radius: 999px;
   background: linear-gradient(90deg, transparent, #ff2a6d 16%, #fde047 50%, #ffffff 78%, transparent);
-  box-shadow: 0 0 20px #ff2a6d, 0 0 36px rgba(253,224,71,0.7);
+  box-shadow: 0 0 16px #ff2a6d, 0 0 28px rgba(253,224,71,0.65);
   animation: leeSlashStroke var(--slash-d, 420ms) var(--delay) ease-out both;
 }
 @keyframes leeSlashStroke {
-  0% { opacity: 0; transform: translateX(26%) scaleX(.22); }
-  20% { opacity: 1; transform: scaleX(1.04) scaleY(1.25); }
-  100% { opacity: 0; transform: translateX(-22%) scaleX(1.28) scaleY(.12); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) rotate(var(--angle, 0deg)) translate3d(20%,0,0) scaleX(.24); }
+  20%  { opacity: 1; transform: translate3d(-50%,-50%,0) rotate(var(--angle, 0deg)) scaleX(1.02) scaleY(1.22); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) rotate(var(--angle, 0deg)) translate3d(-16%,0,0) scaleX(1.14) scaleY(.12); }
 }
 .lee-slash-ring {
-  left: 0; top: 0; width: clamp(92px, 22vmin, 220px); aspect-ratio: 1;
-  translate: -50% -50%; border-radius: 50%;
+  left: 0; top: 0; width: var(--lee-ring-s, clamp(72px, 20vmin, 200px)); aspect-ratio: 1;
+  border-radius: 50%;
   border: 2.5px solid #fde047;
-  box-shadow: 0 0 24px #ff2a6d, inset 0 0 18px rgba(255,42,109,0.5);
-  animation: leeSlashRing .44s var(--delay) ease-out both;
+  box-shadow: 0 0 20px #ff2a6d, inset 0 0 16px rgba(255,42,109,0.46);
+  animation: leeSlashRing calc(440ms * var(--lee-scale, 1)) var(--delay) ease-out both;
 }
 @keyframes leeSlashRing {
-  0% { opacity: 0; transform: scale(.22); }
-  22% { opacity: .95; }
-  100% { opacity: 0; transform: scale(1.65); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) scale(.24); }
+  22%  { opacity: .95; }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) scale(1.58); }
 }
 .lee-finisher-rift {
-  left: 0; top: 0; width: 120vw; height: clamp(14px, 3vmin, 28px);
-  translate: -50% -50%;
+  position: absolute; left: 0; top: var(--strike-y); width: 100%; height: clamp(12px, 2.8vmin, 26px); z-index: 3;
   background: linear-gradient(90deg, transparent, #9f1239 10%, #ff2a6d 28%, #fde047 46%, #ffffff 50%, #fde047 54%, #ff2a6d 72%, #9f1239 90%, transparent);
-  box-shadow: 0 0 34px #ff2a6d, 0 0 60px rgba(253,224,71,0.85);
-  animation: leeFinisherRift .58s var(--delay) cubic-bezier(.12,.88,.2,1) both;
+  box-shadow: 0 0 24px #ff2a6d, 0 0 42px rgba(253,224,71,0.78);
+  animation: leeFinisherRift calc(580ms * var(--lee-scale, 1)) var(--delay) cubic-bezier(.12,.88,.2,1) both;
 }
 @keyframes leeFinisherRift {
-  0% { opacity: 0; transform: scaleX(.06) scaleY(2.2); }
-  16% { opacity: 1; transform: scaleX(1) scaleY(1.3); }
-  55% { opacity: .95; transform: scaleX(1.06) scaleY(.52); }
-  100% { opacity: 0; transform: scaleX(1.12) scaleY(.04); }
+  0%   { opacity: 0; transform: translate3d(0,-50%,0) scaleX(.08) scaleY(2.1); }
+  16%  { opacity: 1; transform: translate3d(0,-50%,0) scaleX(1) scaleY(1.25); }
+  55%  { opacity: .95; transform: translate3d(0,-50%,0) scaleX(1.02) scaleY(.52); }
+  100% { opacity: 0; transform: translate3d(0,-50%,0) scaleX(1.04) scaleY(.04); }
 }
 .lee-spark {
-  left: 0; top: 0; width: clamp(16px, 3.6vmin, 34px); height: 3px; border-radius: 999px;
-  translate: -50% -50%; rotate: var(--sp-a);
+  left: 0; top: 0; width: clamp(14px, 3.2vmin, 30px); height: 3px; border-radius: 999px;
   background: linear-gradient(90deg, #ff2a6d, #fde047 60%, #ffffff);
-  box-shadow: 0 0 10px #fde047;
-  animation: leeSparkFly .46s var(--delay) ease-out both;
+  box-shadow: 0 0 8px #fde047;
+  animation: leeSparkFly calc(460ms * var(--lee-scale, 1)) var(--delay) ease-out both;
 }
 @keyframes leeSparkFly {
-  0% { opacity: 0; transform: translateX(0) scaleX(.35); }
-  16% { opacity: 1; }
-  100% { opacity: 0; transform: translateX(var(--sp-r, 120px)) scaleX(.15); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) rotate(var(--sp-a, 0deg)) translate3d(0,0,0) scaleX(.35); }
+  16%  { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) rotate(var(--sp-a, 0deg)) translate3d(var(--sp-r, 96px),0,0) scaleX(.15); }
 }
 .lee-seal-svg {
-  left: 0; top: 0; width: clamp(180px, 36vmin, 360px); height: clamp(180px, 36vmin, 360px);
-  translate: -50% -50%;
-  filter: drop-shadow(0 0 18px rgba(255,42,109,0.85)) drop-shadow(0 0 28px rgba(253,224,71,0.5));
+  left: 0; top: 0; width: var(--lee-seal-s, clamp(104px, 32vmin, 340px)); height: var(--lee-seal-s, clamp(104px, 32vmin, 340px));
+  filter: drop-shadow(0 0 14px rgba(255,42,109,0.82)) drop-shadow(0 0 22px rgba(253,224,71,0.46));
   animation: leeSealLock var(--judgment-impact) cubic-bezier(.22,.65,.3,1) both;
 }
 .lee-seal-svg .seal-outer { transform-origin: 120px 120px; animation: leeSealSpin var(--judgment-impact) linear both; }
 .lee-seal-svg .seal-inner { transform-origin: 120px 120px; animation: leeSealSpinRev var(--judgment-impact) linear both; }
 @keyframes leeSealLock {
-  0% { opacity: 0; transform: scale(1.65); }
-  24% { opacity: .96; transform: scale(1.08); }
-  88% { opacity: 1; transform: scale(.86); }
-  100% { opacity: 0; transform: scale(.42); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) scale(1.48); }
+  24%  { opacity: .96; transform: translate3d(-50%,-50%,0) scale(1.04); }
+  88%  { opacity: 1; transform: translate3d(-50%,-50%,0) scale(.84); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) scale(.42); }
 }
 @keyframes leeSealSpin { from { transform: rotate(0deg); } to { transform: rotate(150deg); } }
 @keyframes leeSealSpinRev { from { transform: rotate(0deg); } to { transform: rotate(-190deg); } }
 .lee-sightline {
-  bottom: 0; left: 0; width: 6px; height: 100vh; translate: -50% 0;
-  background: linear-gradient(180deg, rgba(255,42,109,0), #ff2a6d 30%, #fde047 85%, #ffffff);
-  box-shadow: 0 0 18px #ff2a6d, 0 0 32px #fde047;
+  top: calc(var(--strike-y) * -1); left: 0; width: 5px; height: calc(var(--strike-y) + var(--lee-beam-drop, 36px));
+  transform-origin: 50% 0%;
+  background: linear-gradient(180deg, rgba(255,42,109,0), #ff2a6d 30%, #fde047 82%, #ffffff 94%, transparent 100%);
+  box-shadow: 0 0 14px #ff2a6d, 0 0 24px #fde047;
   animation: leeSightline var(--judgment-impact) ease-in both;
 }
 @keyframes leeSightline {
-  0% { opacity: 0; transform: scaleX(3.2); }
-  35% { opacity: .85; transform: scaleX(1); }
-  92% { opacity: 1; transform: scaleX(.35); }
-  100% { opacity: 0; transform: scaleX(4.5); }
+  0%   { opacity: 0; transform: translate3d(-50%,0,0) scaleX(2.6); }
+  35%  { opacity: .85; transform: translate3d(-50%,0,0) scaleX(1); }
+  92%  { opacity: 1; transform: translate3d(-50%,0,0) scaleX(.35); }
+  100% { opacity: 0; transform: translate3d(-50%,0,0) scaleX(3.2); }
 }
 .lee-judgment-charge, .lee-judgment-wave, .lee-judgment-wave-2 {
-  width: clamp(110px, 26vmin, 260px); aspect-ratio: 1; translate: -50% -50%;
-  border: 2.5px solid #fde047; border-radius: 50%; box-shadow: 0 0 30px #ff2a6d, inset 0 0 24px rgba(253,224,71,0.45);
+  width: var(--lee-wave-s, clamp(80px, 22vmin, 220px)); aspect-ratio: 1;
+  border: 2.5px solid #fde047; border-radius: 50%; box-shadow: 0 0 22px #ff2a6d, inset 0 0 18px rgba(253,224,71,0.42);
 }
 .lee-judgment-charge { animation: leeJudgmentCharge var(--judgment-impact) ease-in both; background: radial-gradient(circle, rgba(253,224,71,0.38) 12%, rgba(255,42,109,0.22) 48%, transparent 70%); }
-.lee-judgment-wave { animation: leeJudgmentWave .74s var(--judgment-impact) ease-out both; }
+.lee-judgment-wave { animation: leeJudgmentWave calc(740ms * var(--lee-scale, 1)) var(--judgment-impact) ease-out both; }
 .lee-judgment-wave-2 {
   border-color: #ff2a6d; border-width: 3.5px;
-  animation: leeJudgmentWave .82s calc(var(--judgment-impact) + 75ms) ease-out both;
+  animation: leeJudgmentWave calc(820ms * var(--lee-scale, 1)) calc(var(--judgment-impact) + 75ms * var(--lee-scale, 1)) ease-out both;
 }
 .lee-judgment-beam {
-  bottom: -14vh; width: clamp(92px, 22vmin, 236px); height: 112vh; translate: -50% 0;
-  background: linear-gradient(90deg, transparent, rgba(159,18,57,0.7) 12%, #ff2a6d 26%, #fb923c 38%, #fef08a 46%, #ffffff 50%, #fef08a 54%, #fb923c 62%, #ff2a6d 74%, rgba(159,18,57,0.7) 88%, transparent);
-  box-shadow: 0 0 55px #ff2a6d, 0 0 95px rgba(253,224,71,0.68);
-  clip-path: polygon(22% 0, 78% 0, 86% 74%, 100% 100%, 0 100%, 14% 74%);
-  animation: leeJudgmentBeam .88s var(--judgment-impact) cubic-bezier(.15,.85,.25,1) both;
+  top: calc(var(--strike-y) * -1); left: 0;
+  width: var(--lee-beam-w, clamp(72px, 20vmin, 210px));
+  height: calc(var(--strike-y) + var(--lee-beam-drop, 38px));
+  transform-origin: 50% 0%;
+  background: linear-gradient(90deg, transparent 0%, rgba(159,18,57,0.45) 14%, #ff2a6d 28%, #fb923c 39%, #fef08a 46%, #ffffff 50%, #fef08a 54%, #fb923c 61%, #ff2a6d 72%, rgba(159,18,57,0.45) 86%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, #000 10%, #000 80%, transparent 100%);
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, #000 10%, #000 80%, transparent 100%);
+  animation: leeJudgmentBeam calc(880ms * var(--lee-scale, 1)) var(--judgment-impact) cubic-bezier(.15,.85,.25,1) both;
 }
 .lee-judgment-core {
-  bottom: -12vh; width: clamp(32px, 7.6vmin, 82px); height: 112vh; translate: -50% 0;
+  top: calc(var(--strike-y) * -1); left: 0;
+  width: var(--lee-core-w, clamp(24px, 7vmin, 74px));
+  height: calc(var(--strike-y) + var(--lee-beam-drop, 38px));
+  transform-origin: 50% 0%;
   background: linear-gradient(90deg, transparent, #fef08a 24%, #ffffff 50%, #fef08a 76%, transparent);
-  animation: leeJudgmentCore .76s var(--judgment-impact) ease-out both;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, #000 12%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, #000 12%, #000 82%, transparent 100%);
+  animation: leeJudgmentCore calc(760ms * var(--lee-scale, 1)) var(--judgment-impact) ease-out both;
+}
+.lee-beam-impact-cap {
+  left: 0; top: var(--lee-beam-drop, 32px);
+  width: calc(var(--lee-beam-w, 140px) * 1.45); height: calc(var(--lee-beam-w, 140px) * 0.56);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.96) 0%, rgba(254,240,138,0.85) 28%, rgba(255,42,109,0.56) 62%, transparent 100%);
+  animation: leeCrackBloom calc(820ms * var(--lee-scale, 1)) var(--judgment-impact) ease-out both;
 }
 .lee-ground-cracks {
-  left: 0; top: 18px; width: clamp(220px, 44vmin, 440px); height: clamp(110px, 22vmin, 220px);
-  translate: -50% -50%;
-  filter: drop-shadow(0 0 10px #ff2a6d) drop-shadow(0 0 22px #fde047);
-  animation: leeCrackBloom .86s var(--judgment-impact) ease-out both;
+  left: 0; top: var(--lee-beam-drop, 28px);
+  width: var(--lee-crack-w, clamp(134px, 40vmin, 420px)); height: var(--lee-crack-h, clamp(67px, 20vmin, 210px));
+  filter: drop-shadow(0 0 8px #ff2a6d) drop-shadow(0 0 16px #fde047);
+  animation: leeCrackBloom calc(860ms * var(--lee-scale, 1)) var(--judgment-impact) ease-out both;
 }
-@keyframes leeJudgmentCharge { from { opacity: 0; transform: scale(1.45); } to { opacity: .95; transform: scale(.38); } }
-@keyframes leeJudgmentWave { 0% { opacity: .94; transform: scale(.36); } 100% { opacity: 0; transform: scale(2.35); } }
+@keyframes leeJudgmentCharge { from { opacity: 0; transform: translate3d(-50%,-50%,0) scale(1.4); } to { opacity: .95; transform: translate3d(-50%,-50%,0) scale(.38); } }
+@keyframes leeJudgmentWave { 0% { opacity: .94; transform: translate3d(-50%,-50%,0) scale(.36); } 100% { opacity: 0; transform: translate3d(-50%,-50%,0) scale(1.96); } }
 @keyframes leeJudgmentBeam {
-  0% { opacity: 0; transform: scaleX(.18) scaleY(.45); transform-origin: 50% 0%; }
-  14% { opacity: 1; transform: scaleX(1.14) scaleY(1); transform-origin: 50% 0%; }
-  54% { opacity: .94; transform: scaleX(.92) scaleY(1); }
-  100% { opacity: 0; transform: scaleX(.08) scaleY(1); }
+  0%   { opacity: 0; transform: translate3d(-50%,0,0) scaleX(.18) scaleY(.45); }
+  14%  { opacity: 1; transform: translate3d(-50%,0,0) scaleX(1.1) scaleY(1); }
+  54%  { opacity: .94; transform: translate3d(-50%,0,0) scaleX(.9) scaleY(1); }
+  100% { opacity: 0; transform: translate3d(-50%,0,0) scaleX(.08) scaleY(1); }
 }
 @keyframes leeJudgmentCore {
-  0% { opacity: 0; transform: scaleX(.2); }
-  16% { opacity: 1; transform: scaleX(1.25); }
-  100% { opacity: 0; transform: scaleX(.05); }
+  0%   { opacity: 0; transform: translate3d(-50%,0,0) scaleX(.2); }
+  16%  { opacity: 1; transform: translate3d(-50%,0,0) scaleX(1.22); }
+  100% { opacity: 0; transform: translate3d(-50%,0,0) scaleX(.05); }
 }
 @keyframes leeCrackBloom {
-  0% { opacity: 0; transform: scale(.32); }
-  18% { opacity: 1; transform: scale(1.06); }
-  70% { opacity: .88; transform: scale(1.12); }
-  100% { opacity: 0; transform: scale(1.18); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) scale(.32); }
+  18%  { opacity: 1; transform: translate3d(-50%,-50%,0) scale(1.04); }
+  70%  { opacity: .88; transform: translate3d(-50%,-50%,0) scale(1.08); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) scale(1.14); }
 }
 
 /* ===== 原初之王：王條悟 專屬最終頭目攻擊動畫 ===== */
 .wang-attack {
   position: fixed; inset: 0; z-index: 120; pointer-events: none; overflow: hidden;
+  contain: layout style paint;
   animation: wangAttackEnvelope var(--wang-duration) linear both;
 }
 .wang-attack.is-aborting { transition: opacity .16s ease-out; opacity: 0 !important; }
@@ -5362,347 +5408,643 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art::before {
 .wang-attack-veil {
   position: absolute; inset: 0;
   background:
-    repeating-linear-gradient(0deg, rgba(0,240,255,0.03) 0 2px, transparent 2px 5px),
-    radial-gradient(circle at var(--strike-x) var(--strike-y), rgba(255,42,109,0.14), rgba(9,5,17,0.74) 56%, rgba(4,2,10,0.92));
+    repeating-linear-gradient(0deg, rgba(0,240,255,0.025) 0 2px, transparent 2px 6px),
+    radial-gradient(circle at var(--strike-x) var(--strike-y), rgba(255,42,109,0.12), rgba(9,5,17,0.58) 56%, rgba(4,2,10,0.76));
 }
 .wang-final .wang-attack-veil {
   background:
-    repeating-linear-gradient(0deg, rgba(255,42,109,0.08) 0 2px, rgba(0,240,255,0.05) 2px 4px, transparent 4px 8px),
-    radial-gradient(circle at var(--strike-x) var(--strike-y), rgba(255,255,255,0.12), rgba(26,4,22,0.82) 48%, rgba(3,1,8,0.96));
+    repeating-linear-gradient(0deg, rgba(255,42,109,0.05) 0 2px, rgba(0,240,255,0.03) 2px 4px, transparent 4px 9px),
+    radial-gradient(circle at var(--strike-x) var(--strike-y), rgba(255,255,255,0.1), rgba(26,4,22,0.62) 48%, rgba(3,1,8,0.8));
 }
 .wang-attack-flash {
   position: absolute; inset: 0; opacity: 0; pointer-events: none;
-  background: radial-gradient(circle at var(--strike-x) var(--strike-y), rgba(255,255,255,0.9), rgba(0,240,255,0.42) 30%, rgba(255,42,109,0.34) 58%, transparent 80%);
+  background: radial-gradient(circle at var(--strike-x) var(--strike-y), rgba(255,255,255,0.84), rgba(0,240,255,0.36) 30%, rgba(255,42,109,0.28) 58%, transparent 78%);
   animation: wangFlashHit var(--fl-d, 260ms) var(--delay, 0ms) ease-out both;
 }
 @keyframes wangFlashHit {
   0% { opacity: 0; }
-  18% { opacity: .94; }
+  18% { opacity: .92; }
   100% { opacity: 0; }
 }
-.wang-impact { position: absolute; left: var(--strike-x); top: var(--strike-y); }
-.wang-impact i, .wang-impact svg, .wang-impact span { position: absolute; display: block; pointer-events: none; }
+.wang-impact { position: absolute; left: var(--strike-x); top: var(--strike-y); width: 0; height: 0; }
+.wang-impact i, .wang-impact svg, .wang-impact span { position: absolute; display: block; pointer-events: none; overflow: visible; }
 .wang-fist-lock {
-  left: 0; top: 0; width: clamp(160px, 34vmin, 320px); height: clamp(160px, 34vmin, 320px);
-  translate: -50% -50%;
+  left: 0; top: 0; width: var(--wang-lock-s, clamp(104px, 30vmin, 300px)); height: var(--wang-lock-s, clamp(104px, 30vmin, 300px));
   filter: drop-shadow(-3px 0 0 #00f0ff) drop-shadow(3px 0 0 #ff2a6d);
   animation: wangFistLock var(--fist-impact) cubic-bezier(.2,.72,.28,1) both;
 }
 @keyframes wangFistLock {
-  0% { opacity: 0; transform: scale(1.75) rotate(-18deg); }
-  35% { opacity: .95; transform: scale(1.06) rotate(4deg); }
-  85% { opacity: 1; transform: scale(.74) rotate(0deg); }
-  100% { opacity: 0; transform: scale(.45); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) scale(1.52) rotate(-18deg); }
+  35%  { opacity: .95; transform: translate3d(-50%,-50%,0) scale(1.04) rotate(4deg); }
+  85%  { opacity: 1; transform: translate3d(-50%,-50%,0) scale(.74) rotate(0deg); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) scale(.45); }
 }
 .wang-fist-svg {
-  left: 0; top: 0; width: clamp(185px, 36vmin, 350px); height: clamp(185px, 36vmin, 350px);
-  translate: -50% -50%;
-  filter: drop-shadow(-6px 2px 0 rgba(0,240,255,0.85)) drop-shadow(6px -2px 0 rgba(255,42,109,0.9)) drop-shadow(0 0 26px rgba(255,42,109,0.7));
+  left: 0; top: 0; width: var(--wang-fist-s, clamp(114px, 32vmin, 320px)); height: var(--wang-fist-s, clamp(114px, 32vmin, 320px));
+  filter: drop-shadow(0 0 18px rgba(255,42,109,0.68));
   animation: wangFistMeteor var(--fist-slam-d, 740ms) var(--fist-start, 180ms) cubic-bezier(.16,.88,.22,1) both;
 }
 @keyframes wangFistMeteor {
-  0% { opacity: 0; transform: translate(190px, -170px) scale(.42) rotate(24deg); }
-  28% { opacity: 1; transform: translate(115px, -105px) scale(.76) rotate(14deg); }
-  42% { opacity: 1; transform: translate(-8px, 6px) scale(1.24) rotate(-8deg); }
-  54% { opacity: 1; transform: translate(6px, -4px) scale(1.08) rotate(-2deg); }
-  76% { opacity: .9; transform: translate(0, 0) scale(1.02); }
-  100% { opacity: 0; transform: translate(-18px, 14px) scale(1.28); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) translate3d(var(--wang-fist-dx, 140px), var(--wang-fist-dy, -110px), 0) scale(.44) rotate(24deg); }
+  28%  { opacity: 1; transform: translate3d(-50%,-50%,0) translate3d(calc(var(--wang-fist-dx, 140px) * 0.56), calc(var(--wang-fist-dy, -110px) * 0.56), 0) scale(.76) rotate(14deg); }
+  42%  { opacity: 1; transform: translate3d(-50%,-50%,0) translate3d(-6px, 4px, 0) scale(1.14) rotate(-8deg); }
+  54%  { opacity: 1; transform: translate3d(-50%,-50%,0) translate3d(4px, -3px, 0) scale(1.04) rotate(-2deg); }
+  76%  { opacity: .9; transform: translate3d(-50%,-50%,0) scale(1); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) translate3d(-10px, 8px, 0) scale(1.16); }
 }
 .wang-cracks-svg {
-  left: 0; top: 0; width: clamp(240px, 48vmin, 480px); height: clamp(240px, 48vmin, 480px);
-  translate: -50% -50%;
-  filter: drop-shadow(-3px 0 0 #00f0ff) drop-shadow(3px 0 0 #ff2a6d) drop-shadow(0 0 14px #ffffff);
-  animation: wangCrackShatter .78s var(--fist-impact) ease-out both;
+  left: 0; top: 0; width: var(--wang-cracks-s, clamp(130px, 42vmin, 440px)); height: var(--wang-cracks-s, clamp(130px, 42vmin, 440px));
+  filter: drop-shadow(0 0 10px rgba(255,255,255,0.68));
+  animation: wangCrackShatter calc(720ms * var(--wang-scale, 1)) var(--fist-impact) ease-out both;
 }
 @keyframes wangCrackShatter {
-  0% { opacity: 0; transform: scale(.25); }
-  12% { opacity: 1; transform: scale(1.04); }
-  72% { opacity: .9; transform: scale(1.1); }
-  100% { opacity: 0; transform: scale(1.2); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) scale(.25); }
+  12%  { opacity: 1; transform: translate3d(-50%,-50%,0) scale(1.02); }
+  72%  { opacity: .9; transform: translate3d(-50%,-50%,0) scale(1.08); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) scale(1.14); }
 }
 .wang-ring-cyan, .wang-ring-crimson {
-  left: 0; top: 0; width: clamp(110px, 26vmin, 260px); aspect-ratio: 1;
+  left: 0; top: 0; width: var(--wang-ring-s, clamp(72px, 22vmin, 220px)); aspect-ratio: 1;
   border-radius: 50%;
   animation: wangShockRing var(--ring-d, 580ms) var(--delay, 0ms) ease-out both;
 }
 .wang-ring-cyan {
-  translate: calc(-50% - 6px) calc(-50% - 3px);
-  border: 3px solid #00f0ff; box-shadow: 0 0 24px #00f0ff, inset 0 0 18px rgba(0,240,255,0.38);
+  left: -5px; top: -2px;
+  border: 3px solid #00f0ff; box-shadow: 0 0 20px #00f0ff, inset 0 0 14px rgba(0,240,255,0.36);
 }
 .wang-ring-crimson {
-  translate: calc(-50% + 6px) calc(-50% + 3px);
-  border: 3px solid #ff2a6d; box-shadow: 0 0 24px #ff2a6d, inset 0 0 18px rgba(255,42,109,0.42);
+  left: 5px; top: 2px;
+  border: 3px solid #ff2a6d; box-shadow: 0 0 20px #ff2a6d, inset 0 0 14px rgba(255,42,109,0.4);
 }
 @keyframes wangShockRing {
-  0% { opacity: 0; transform: scale(.24); }
-  16% { opacity: .96; }
-  100% { opacity: 0; transform: scale(2.45); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) scale(.24); }
+  16%  { opacity: .96; }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) scale(1.96); }
 }
 .wang-glitch-shard {
-  left: 0; top: 0; translate: -50% -50%;
-  font: 900 11px/1 monospace; color: var(--sh-c, #00f0ff);
+  left: 0; top: 0;
+  font: 900 clamp(9px, 1.6vmin, 11px)/1 monospace; color: var(--sh-c, #00f0ff);
   padding: 2px 5px; background: rgba(9,5,17,0.85);
   border: 1px solid var(--sh-c, #00f0ff);
-  box-shadow: 0 0 10px var(--sh-c, #00f0ff);
-  animation: wangShardBlast .62s var(--delay, 0ms) cubic-bezier(.15,.8,.25,1) both;
+  box-shadow: 0 0 8px var(--sh-c, #00f0ff);
+  animation: wangShardBlast calc(620ms * var(--wang-scale, 1)) var(--delay, 0ms) cubic-bezier(.15,.8,.25,1) both;
 }
 @keyframes wangShardBlast {
-  0% { opacity: 0; transform: translate(0, 0) scale(.4) rotate(0deg); }
-  14% { opacity: 1; }
-  100% { opacity: 0; transform: translate(var(--sx, 110px), var(--sy, -90px)) scale(.85) rotate(var(--sr, 45deg)); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) scale(.4) rotate(0deg); }
+  14%  { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(calc(-50% + var(--sx, 90px)), calc(-50% + var(--sy, -70px)), 0) scale(.85) rotate(var(--sr, 45deg)); }
 }
 .wang-eq-ring {
-  left: 0; top: 0; width: clamp(170px, 36vmin, 340px); aspect-ratio: 1;
-  translate: -50% -50%; border-radius: 50%;
+  left: 0; top: 0; width: var(--wang-eq-s, clamp(106px, 32vmin, 320px)); aspect-ratio: 1;
+  border-radius: 50%;
   border: 3px dashed #00f0ff;
-  box-shadow: 0 0 28px rgba(0,240,255,0.7), inset 0 0 26px rgba(255,42,109,0.42);
+  box-shadow: 0 0 22px rgba(0,240,255,0.65), inset 0 0 20px rgba(255,42,109,0.4);
   animation: wangEqPulse var(--wang-duration) linear both;
 }
 @keyframes wangEqPulse {
-  0% { opacity: 0; transform: scale(.45) rotate(0deg); }
-  10% { opacity: .92; transform: scale(1.06) rotate(45deg); }
-  25% { transform: scale(.88) rotate(110deg); }
-  45% { transform: scale(1.16) rotate(195deg); }
-  65% { transform: scale(.94) rotate(280deg); }
-  84% { opacity: .95; transform: scale(1.24) rotate(360deg); }
-  100% { opacity: 0; transform: scale(1.65) rotate(420deg); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) scale(.45) rotate(0deg); }
+  10%  { opacity: .92; transform: translate3d(-50%,-50%,0) scale(1.04) rotate(45deg); }
+  25%  { transform: translate3d(-50%,-50%,0) scale(.88) rotate(110deg); }
+  45%  { transform: translate3d(-50%,-50%,0) scale(1.12) rotate(195deg); }
+  65%  { transform: translate3d(-50%,-50%,0) scale(.94) rotate(280deg); }
+  84%  { opacity: .95; transform: translate3d(-50%,-50%,0) scale(1.18) rotate(360deg); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) scale(1.48) rotate(420deg); }
 }
 .wang-rock-slash {
-  left: 0; top: 0; width: clamp(170px, 38vmin, 420px); height: clamp(7px, 1.5vmin, 14px);
-  translate: -50% -50%; rotate: var(--angle);
+  left: 0; top: 0; width: var(--wang-slash-w, clamp(118px, 34vmin, 400px)); height: clamp(6px, 1.4vmin, 13px);
   background: linear-gradient(90deg, transparent, var(--rk-c, #00f0ff) 18%, #ffffff 50%, var(--rk-c2, #ff2a6d) 82%, transparent);
-  box-shadow: -3px 0 12px #00f0ff, 3px 0 14px #ff2a6d;
-  animation: wangRockTear .26s var(--delay) cubic-bezier(.14,.88,.24,1) both;
+  box-shadow: -3px 0 10px #00f0ff, 3px 0 12px #ff2a6d;
+  animation: wangRockTear calc(260ms * var(--wang-scale, 1)) var(--delay) cubic-bezier(.14,.88,.24,1) both;
 }
 .wang-rock-slash.is-final {
-  width: clamp(230px, 52vmin, 580px); height: clamp(10px, 2.2vmin, 20px);
-  box-shadow: -5px 0 18px #00f0ff, 5px 0 22px #ff2a6d, 0 0 32px #ffffff;
+  width: var(--wang-slash-w, clamp(134px, 44vmin, 520px)); height: clamp(8px, 1.9vmin, 18px);
+  box-shadow: -4px 0 14px #00f0ff, 4px 0 16px #ff2a6d, 0 0 22px #ffffff;
 }
 @keyframes wangRockTear {
-  0% { opacity: 0; transform: translate(var(--ox, 38px), var(--oy, 0px)) scaleX(.18) scaleY(2.2); }
-  24% { opacity: 1; transform: translate(0, 0) scaleX(1.06) scaleY(1.15); }
-  100% { opacity: 0; transform: translate(calc(var(--ox, 38px) * -0.7), var(--oy, 0px)) scaleX(1.3) scaleY(.08); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) rotate(var(--angle, 0deg)) translate3d(var(--ox, 28px), var(--oy, 0px), 0) scaleX(.2) scaleY(2.1); }
+  24%  { opacity: 1; transform: translate3d(-50%,-50%,0) rotate(var(--angle, 0deg)) translate3d(0, 0, 0) scaleX(1.04) scaleY(1.12); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) rotate(var(--angle, 0deg)) translate3d(calc(var(--ox, 28px) * -0.6), var(--oy, 0px), 0) scaleX(1.16) scaleY(.08); }
 }
 .wang-rock-bolt {
-  left: 0; top: 0; width: clamp(150px, 32vmin, 310px); height: clamp(150px, 32vmin, 310px);
-  translate: -50% -50%; rotate: var(--angle, 0deg);
-  filter: drop-shadow(-2px 0 0 #00f0ff) drop-shadow(2px 0 0 #ff2a6d) drop-shadow(0 0 10px #ffffff);
-  animation: wangBoltFlash .24s var(--delay) ease-out both;
+  left: 0; top: 0; width: var(--wang-bolt-s, clamp(102px, 28vmin, 290px)); height: var(--wang-bolt-s, clamp(102px, 28vmin, 290px));
+  filter: drop-shadow(0 0 8px rgba(255,255,255,0.75));
+  animation: wangBoltFlash calc(240ms * var(--wang-scale, 1)) var(--delay) ease-out both;
 }
 @keyframes wangBoltFlash {
-  0% { opacity: 0; transform: scale(.65); }
-  22% { opacity: 1; transform: scale(1.08); }
-  100% { opacity: 0; transform: scale(1.22); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) rotate(var(--angle, 0deg)) scale(.65); }
+  22%  { opacity: 1; transform: translate3d(-50%,-50%,0) rotate(var(--angle, 0deg)) scale(1.06); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) rotate(var(--angle, 0deg)) scale(1.16); }
 }
 .wang-final-halo {
-  left: 0; top: 0; width: clamp(230px, 48vmin, 480px); height: clamp(230px, 48vmin, 480px);
-  translate: -50% -50%;
-  filter: drop-shadow(-4px 0 0 #00f0ff) drop-shadow(4px 0 0 #ff2a6d);
+  left: 0; top: 0; width: var(--wang-halo-s, clamp(114px, 40vmin, 440px)); height: var(--wang-halo-s, clamp(114px, 40vmin, 440px));
+  filter: drop-shadow(0 0 12px rgba(255,42,109,0.58));
   animation: wangFinalHalo var(--wang-duration) linear both;
 }
 @keyframes wangFinalHalo {
-  0% { opacity: 0; transform: scale(.3) rotate(0deg); }
-  12% { opacity: .92; transform: scale(1.02) rotate(40deg); }
-  84% { opacity: 1; transform: scale(1.14) rotate(320deg); }
-  94% { opacity: 1; transform: scale(1.48) rotate(365deg); }
-  100% { opacity: 0; transform: scale(2.1) rotate(400deg); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) scale(.3) rotate(0deg); }
+  12%  { opacity: .92; transform: translate3d(-50%,-50%,0) scale(1.0) rotate(40deg); }
+  84%  { opacity: 1; transform: translate3d(-50%,-50%,0) scale(1.1) rotate(320deg); }
+  94%  { opacity: 1; transform: translate3d(-50%,-50%,0) scale(1.36) rotate(365deg); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) scale(1.7) rotate(400deg); }
 }
 .wang-tear-bar {
-  position: absolute; left: 0; width: 100%; height: var(--th, 4px); top: var(--ty, 50%);
+  position: absolute; left: 0; width: 100%; height: var(--th, 4px); top: var(--ty, 46%);
   background: linear-gradient(90deg, transparent, #00f0ff 22%, #ffffff 50%, #ff2a6d 78%, transparent);
   opacity: 0;
-  animation: wangTearSweep .32s var(--delay) ease-out both;
+  animation: wangTearSweep calc(320ms * var(--wang-scale, 1)) var(--delay) ease-out both;
 }
 @keyframes wangTearSweep {
-  0% { opacity: 0; transform: translateX(-28%) scaleY(1.8); }
-  25% { opacity: .88; transform: translateX(6%) scaleY(1); }
-  100% { opacity: 0; transform: translateX(26%) scaleY(.2); }
+  0%   { opacity: 0; transform: translate3d(-24%,0,0) scaleY(1.8); }
+  25%  { opacity: .88; transform: translate3d(5%,0,0) scaleY(1); }
+  100% { opacity: 0; transform: translate3d(22%,0,0) scaleY(.2); }
 }
 .wang-final-collapse {
-  left: 0; top: 0; width: clamp(260px, 60vmin, 620px); height: clamp(260px, 60vmin, 620px);
-  translate: -50% -50%;
-  filter: drop-shadow(-6px 0 0 #00f0ff) drop-shadow(6px 0 0 #ff2a6d) drop-shadow(0 0 38px #ffffff);
-  animation: wangFinalCollapse .62s var(--climax-delay) cubic-bezier(.12,.85,.22,1) both;
+  left: 0; top: 0; width: var(--wang-collapse-s, clamp(122px, 48vmin, 500px)); height: var(--wang-collapse-s, clamp(122px, 48vmin, 500px));
+  filter: drop-shadow(0 0 22px rgba(255,255,255,0.82));
+  animation: wangFinalCollapse calc(580ms * var(--wang-scale, 1)) var(--climax-delay) cubic-bezier(.12,.85,.22,1) both;
 }
 @keyframes wangFinalCollapse {
-  0% { opacity: 0; transform: scale(.12) rotate(-25deg); }
-  20% { opacity: 1; transform: scale(1.12) rotate(10deg); }
-  62% { opacity: .92; transform: scale(1.36) rotate(24deg); }
-  100% { opacity: 0; transform: scale(1.85) rotate(42deg); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) scale(.14) rotate(-25deg); }
+  20%  { opacity: 1; transform: translate3d(-50%,-50%,0) scale(1.06) rotate(10deg); }
+  62%  { opacity: .92; transform: translate3d(-50%,-50%,0) scale(1.26) rotate(24deg); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) scale(1.56) rotate(42deg); }
 }
 
 /* ===== 終焉「CodeName:Lee」終焉覺醒專屬動畫 ===== */
 .enemy-unit.lee-awaken-surge {
-  animation: leeAwakenBodySurge .95s ease-out both;
+  animation: leeAwakenBodySurge calc(950ms * var(--aw-scale, 1)) ease-out both;
 }
 @keyframes leeAwakenBodySurge {
-  0% { filter: brightness(1); transform: scale(1); }
-  28% { filter: brightness(1.75) drop-shadow(0 0 22px #fde047) drop-shadow(0 0 36px #ff2a6d); transform: scale(1.09) translateY(-6px); }
-  68% { filter: brightness(1.32) drop-shadow(0 0 18px #ff2a6d); transform: scale(1.04) translateY(-3px); }
+  0%   { filter: brightness(1); transform: scale(1); }
+  28%  { filter: brightness(1.68) drop-shadow(0 0 18px #fde047); transform: scale(1.08) translate3d(0,-5px,0); }
+  68%  { filter: brightness(1.28) drop-shadow(0 0 14px #ff2a6d); transform: scale(1.03) translate3d(0,-2px,0); }
   100% { filter: brightness(1); transform: scale(1); }
 }
 .lee-awaken-fx {
   position: fixed; inset: 0; z-index: 120; pointer-events: none; overflow: hidden;
-  animation: leeCinemaEnvelope var(--aw-dur, 1120ms) linear both;
+  contain: layout style paint;
+  animation: leeCinemaEnvelope var(--aw-dur, 1240ms) linear both;
 }
 .lee-awaken-veil {
   position: absolute; inset: 0;
-  background: radial-gradient(circle at var(--bx) var(--by), rgba(253,224,71,0.14), rgba(114,16,48,0.44) 44%, rgba(10,3,16,0.82) 82%);
+  background: radial-gradient(circle at var(--bx) var(--by), rgba(253,224,71,0.14), rgba(114,16,48,0.42) 44%, rgba(10,3,16,0.78) 82%);
 }
-.lee-awaken-anchor, .lee-awaken-hero { position: absolute; left: var(--bx); top: var(--by); }
+.lee-awaken-anchor, .lee-awaken-hero { position: absolute; left: var(--bx); top: var(--by); width: 0; height: 0; }
 .lee-awaken-hero { left: var(--hx); top: var(--hy); }
-.lee-awaken-anchor i, .lee-awaken-anchor svg, .lee-awaken-hero i { position: absolute; display: block; pointer-events: none; }
+.lee-awaken-anchor i, .lee-awaken-anchor svg, .lee-awaken-hero i { position: absolute; display: block; pointer-events: none; overflow: visible; }
 .lee-awaken-pillar {
-  bottom: -60px; left: 0; width: clamp(96px, 20vmin, 210px); height: 92vh; translate: -50% 0;
+  bottom: -40px; left: 0; width: var(--aw-pillar-w, clamp(76px, 18vmin, 200px)); height: 92vh;
+  transform-origin: 50% 100%;
   background: linear-gradient(90deg, transparent, rgba(255,42,109,0.58) 18%, rgba(253,224,71,0.88) 44%, #ffffff 50%, rgba(253,224,71,0.88) 56%, rgba(255,42,109,0.58) 82%, transparent);
-  box-shadow: 0 0 46px rgba(255,42,109,0.75), 0 0 72px rgba(253,224,71,0.5);
-  animation: leeAwakenPillar var(--aw-dur, 1120ms) cubic-bezier(.16,.84,.28,1) both;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 88%, transparent 100%);
+  animation: leeAwakenPillar var(--aw-dur, 1240ms) cubic-bezier(.16,.84,.28,1) both;
 }
 @keyframes leeAwakenPillar {
-  0% { opacity: 0; transform: scaleX(.18) scaleY(.25); transform-origin: 50% 100%; }
-  22% { opacity: .96; transform: scaleX(1.12) scaleY(1); transform-origin: 50% 100%; }
-  65% { opacity: .82; transform: scaleX(.76) scaleY(1); }
-  100% { opacity: 0; transform: scaleX(.06) scaleY(1.06); }
+  0%   { opacity: 0; transform: translate3d(-50%,0,0) scaleX(.18) scaleY(.25); }
+  22%  { opacity: .96; transform: translate3d(-50%,0,0) scaleX(1.1) scaleY(1); }
+  65%  { opacity: .82; transform: translate3d(-50%,0,0) scaleX(.76) scaleY(1); }
+  100% { opacity: 0; transform: translate3d(-50%,0,0) scaleX(.06) scaleY(1.06); }
 }
 .lee-awaken-crown {
-  left: 0; top: 0; width: clamp(180px, 34vmin, 340px); height: clamp(180px, 34vmin, 340px);
-  translate: -50% -50%;
-  filter: drop-shadow(0 0 16px #ff2a6d) drop-shadow(0 0 26px rgba(253,224,71,0.65));
-  animation: leeAwakenCrown var(--aw-dur, 1120ms) ease-out both;
+  left: 0; top: 0; width: var(--aw-crown-s, clamp(114px, 32vmin, 320px)); height: var(--aw-crown-s, clamp(114px, 32vmin, 320px));
+  filter: drop-shadow(0 0 14px #ff2a6d) drop-shadow(0 0 22px rgba(253,224,71,0.58));
+  animation: leeAwakenCrown var(--aw-dur, 1240ms) ease-out both;
 }
-.lee-awaken-crown .cw-spin { transform-origin: 120px 120px; animation: leeSealSpin var(--aw-dur, 1120ms) linear both; }
-.lee-awaken-crown .ccw-spin { transform-origin: 120px 120px; animation: leeSealSpinRev var(--aw-dur, 1120ms) linear both; }
+.lee-awaken-crown .cw-spin { transform-origin: 120px 120px; animation: leeSealSpin var(--aw-dur, 1240ms) linear both; }
+.lee-awaken-crown .ccw-spin { transform-origin: 120px 120px; animation: leeSealSpinRev var(--aw-dur, 1240ms) linear both; }
 @keyframes leeAwakenCrown {
-  0% { opacity: 0; transform: scale(.45); }
-  24% { opacity: 1; transform: scale(1.06); }
-  76% { opacity: .9; transform: scale(1.12); }
-  100% { opacity: 0; transform: scale(1.36); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) scale(.45); }
+  24%  { opacity: 1; transform: translate3d(-50%,-50%,0) scale(1.04); }
+  76%  { opacity: .9; transform: translate3d(-50%,-50%,0) scale(1.1); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) scale(1.3); }
 }
 .lee-awaken-shield {
-  left: 0; top: 0; width: clamp(160px, 30vmin, 290px); height: clamp(160px, 30vmin, 290px);
-  translate: -50% -50%;
-  filter: drop-shadow(0 0 18px #fde047);
-  animation: leeAwakenShield .82s var(--aw-burst, 280ms) cubic-bezier(.16,.88,.24,1) both;
+  left: 0; top: 0; width: var(--aw-shield-s, clamp(104px, 28vmin, 270px)); height: var(--aw-shield-s, clamp(104px, 28vmin, 270px));
+  filter: drop-shadow(0 0 14px #fde047);
+  animation: leeAwakenShield calc(820ms * var(--aw-scale, 1)) var(--aw-burst, 280ms) cubic-bezier(.16,.88,.24,1) both;
 }
 @keyframes leeAwakenShield {
-  0% { opacity: 0; transform: scale(.55); }
-  26% { opacity: 1; transform: scale(1.08); }
-  72% { opacity: .88; transform: scale(1); }
-  100% { opacity: 0; transform: scale(1.18); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) scale(.55); }
+  26%  { opacity: 1; transform: translate3d(-50%,-50%,0) scale(1.06); }
+  72%  { opacity: .88; transform: translate3d(-50%,-50%,0) scale(1); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) scale(1.16); }
 }
 .lee-awaken-wave, .lee-awaken-wave-2 {
-  left: 0; top: 0; width: clamp(110px, 24vmin, 230px); aspect-ratio: 1;
-  translate: -50% -50%; border-radius: 50%;
-  border: 3px solid #fde047; box-shadow: 0 0 28px #ff2a6d, inset 0 0 22px rgba(253,224,71,0.4);
-  animation: leeJudgmentWave .74s var(--aw-burst, 280ms) ease-out both;
+  left: 0; top: 0; width: var(--aw-wave-s, clamp(80px, 22vmin, 210px)); aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid #fde047; box-shadow: 0 0 22px #ff2a6d, inset 0 0 18px rgba(253,224,71,0.4);
+  animation: leeJudgmentWave calc(740ms * var(--aw-scale, 1)) var(--aw-burst, 280ms) ease-out both;
 }
 .lee-awaken-wave-2 {
   border-color: #ff2a6d; border-width: 3.5px;
-  animation: leeJudgmentWave .84s calc(var(--aw-burst, 280ms) + 95ms) ease-out both;
+  animation: leeJudgmentWave calc(820ms * var(--aw-scale, 1)) calc(var(--aw-burst, 280ms) + 95ms * var(--aw-scale, 1)) ease-out both;
 }
 .lee-awaken-ember {
   left: var(--ex, 0px); top: var(--ey, 40px); width: var(--esz, 6px); height: var(--esz, 6px);
-  border-radius: 50%; background: var(--ec, #fde047); box-shadow: 0 0 12px var(--ec, #fde047);
-  animation: leeAwakenEmber .88s var(--delay, 80ms) ease-out both;
+  border-radius: 50%; background: var(--ec, #fde047); box-shadow: 0 0 10px var(--ec, #fde047);
+  animation: leeAwakenEmber calc(840ms * var(--aw-scale, 1)) var(--delay, 80ms) ease-out both;
 }
 @keyframes leeAwakenEmber {
-  0% { opacity: 0; transform: translate(0, 26px) scale(.4); }
-  20% { opacity: 1; }
-  100% { opacity: 0; transform: translate(var(--edx, 14px), -170px) scale(1.15); }
+  0%   { opacity: 0; transform: translate3d(0, 24px, 0) scale(.4); }
+  20%  { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(var(--edx, 14px), -140px, 0) scale(1.12); }
 }
 .lee-awaken-pressure {
-  left: 0; top: 0; width: clamp(110px, 24vmin, 220px); aspect-ratio: 1;
-  translate: -50% -50%; border-radius: 50%;
+  left: 0; top: 0; width: var(--aw-hero-s, clamp(80px, 22vmin, 200px)); aspect-ratio: 1;
+  border-radius: 50%;
   border: 3px solid #ff2a6d; background: radial-gradient(circle, rgba(255,42,109,0.28), transparent 68%);
-  box-shadow: 0 0 24px #ff2a6d;
-  animation: leePressureHero .58s var(--aw-debuff, 460ms) ease-out both;
+  box-shadow: 0 0 20px #ff2a6d;
+  animation: leePressureHero calc(580ms * var(--aw-scale, 1)) var(--aw-debuff, 460ms) ease-out both;
 }
 @keyframes leePressureHero {
-  0% { opacity: 0; transform: scale(1.65); }
-  30% { opacity: .95; transform: scale(.82); }
-  100% { opacity: 0; transform: scale(1.38); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) scale(1.52); }
+  30%  { opacity: .95; transform: translate3d(-50%,-50%,0) scale(.82); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) scale(1.32); }
 }
 
 /* ===== 原初之王：王條悟「讓氣氛更加熱鬧一點吧!」專屬動畫 ===== */
 .enemy-unit.wang-hype-groove {
-  animation: wangHypeGroove .96s ease-in-out both;
+  animation: wangHypeGroove calc(960ms * var(--wh-scale, 1)) ease-in-out both;
 }
 @keyframes wangHypeGroove {
   0%,100% { transform: scale(1) rotate(0deg); filter: brightness(1); }
-  22% { transform: scale(1.1) translateY(-8px) rotate(-3deg); filter: brightness(1.45) drop-shadow(-4px 0 14px #00f0ff) drop-shadow(4px 0 14px #ff2a6d); }
-  50% { transform: scale(1.13) translateY(-10px) rotate(3deg); filter: brightness(1.65) drop-shadow(-6px 0 18px #fde047) drop-shadow(6px 0 18px #ff2a6d); }
-  76% { transform: scale(1.08) translateY(-5px) rotate(-2deg); filter: brightness(1.4) drop-shadow(0 0 18px #00f0ff); }
+  22% { transform: scale(1.08) translate3d(0,-7px,0) rotate(-3deg); filter: brightness(1.4) drop-shadow(0 0 12px #00f0ff); }
+  50% { transform: scale(1.11) translate3d(0,-9px,0) rotate(3deg); filter: brightness(1.55) drop-shadow(0 0 14px #ff2a6d); }
+  76% { transform: scale(1.06) translate3d(0,-4px,0) rotate(-2deg); filter: brightness(1.32) drop-shadow(0 0 12px #00f0ff); }
 }
 .wang-hype-fx {
   position: fixed; inset: 0; z-index: 120; pointer-events: none; overflow: hidden;
-  animation: wangAttackEnvelope var(--wh-dur, 1180ms) linear both;
+  contain: layout style paint;
+  animation: wangAttackEnvelope var(--wh-dur, 1300ms) linear both;
 }
 .wang-hype-veil {
   position: absolute; inset: 0;
-  background: radial-gradient(circle at var(--bx) var(--by), rgba(255,42,109,0.16), rgba(14,6,30,0.62) 55%, rgba(6,2,16,0.86));
+  background: radial-gradient(circle at var(--bx) var(--by), rgba(255,42,109,0.16), rgba(14,6,30,0.56) 55%, rgba(6,2,16,0.8));
 }
 .wang-hype-spot {
-  position: absolute; top: -12vh; left: var(--sx, 20%); width: clamp(110px, 22vw, 280px); height: 125vh;
+  position: absolute; top: -12vh; left: var(--sx, 20%); width: clamp(100px, 20vw, 260px); height: 125vh;
   transform-origin: 50% 0%;
-  background: linear-gradient(180deg, var(--sc, rgba(0,240,255,0.52)), rgba(255,255,255,0.06) 62%, transparent 94%);
+  background: linear-gradient(180deg, var(--sc, rgba(0,240,255,0.48)), rgba(255,255,255,0.05) 62%, transparent 94%);
   clip-path: polygon(36% 0, 64% 0, 100% 100%, 0 100%);
   mix-blend-mode: screen;
-  animation: wangSpotSweep var(--wh-dur, 1180ms) ease-in-out both;
+  animation: wangSpotSweep var(--wh-dur, 1300ms) ease-in-out both;
 }
+html.android-low-power .wang-hype-spot { mix-blend-mode: normal; opacity: 0.72; }
 @keyframes wangSpotSweep {
-  0% { opacity: 0; transform: rotate(var(--a0, -28deg)); }
-  14% { opacity: .9; }
-  50% { opacity: .95; transform: rotate(var(--a1, 22deg)); }
-  84% { opacity: .82; transform: rotate(var(--a2, -14deg)); }
+  0%   { opacity: 0; transform: rotate(var(--a0, -28deg)); }
+  14%  { opacity: .88; }
+  50%  { opacity: .94; transform: rotate(var(--a1, 22deg)); }
+  84%  { opacity: .8; transform: rotate(var(--a2, -14deg)); }
   100% { opacity: 0; transform: rotate(var(--a2, -14deg)); }
 }
-.wang-hype-anchor, .wang-hype-hero { position: absolute; left: var(--bx); top: var(--by); }
+.wang-hype-anchor, .wang-hype-hero { position: absolute; left: var(--bx); top: var(--by); width: 0; height: 0; }
 .wang-hype-hero { left: var(--hx); top: var(--hy); }
-.wang-hype-anchor i, .wang-hype-anchor svg, .wang-hype-anchor span, .wang-hype-hero i { position: absolute; display: block; pointer-events: none; }
+.wang-hype-anchor i, .wang-hype-anchor svg, .wang-hype-anchor span, .wang-hype-hero i { position: absolute; display: block; pointer-events: none; overflow: visible; }
 .wang-hype-eq {
-  left: 0; top: 0; width: clamp(200px, 40vmin, 390px); height: clamp(200px, 40vmin, 390px);
-  translate: -50% -50%;
-  filter: drop-shadow(-3px 0 0 #00f0ff) drop-shadow(3px 0 0 #ff2a6d) drop-shadow(0 0 16px rgba(253,224,71,0.6));
-  animation: wangHypeEq var(--wh-dur, 1180ms) ease-out both;
+  left: 0; top: 0; width: var(--wh-eq-s, clamp(118px, 34vmin, 360px)); height: var(--wh-eq-s, clamp(118px, 34vmin, 360px));
+  filter: drop-shadow(0 0 14px rgba(253,224,71,0.55));
+  animation: wangHypeEq var(--wh-dur, 1300ms) ease-out both;
 }
 @keyframes wangHypeEq {
-  0% { opacity: 0; transform: scale(.45) rotate(0deg); }
-  16% { opacity: 1; transform: scale(1.06) rotate(32deg); }
-  38% { transform: scale(.94) rotate(78deg); }
-  58% { opacity: 1; transform: scale(1.16) rotate(135deg); }
-  80% { transform: scale(1.02) rotate(190deg); }
-  100% { opacity: 0; transform: scale(1.42) rotate(240deg); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) scale(.45) rotate(0deg); }
+  16%  { opacity: 1; transform: translate3d(-50%,-50%,0) scale(1.04) rotate(32deg); }
+  38%  { transform: translate3d(-50%,-50%,0) scale(.94) rotate(78deg); }
+  58%  { opacity: 1; transform: translate3d(-50%,-50%,0) scale(1.12) rotate(135deg); }
+  80%  { transform: translate3d(-50%,-50%,0) scale(1.02) rotate(190deg); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) scale(1.36) rotate(240deg); }
 }
 .wang-hype-wave {
-  left: 0; top: 0; width: clamp(110px, 24vmin, 240px); aspect-ratio: 1;
-  translate: -50% -50%; border-radius: 50%;
+  left: 0; top: 0; width: var(--wh-wave-s, clamp(76px, 22vmin, 220px)); aspect-ratio: 1;
+  border-radius: 50%;
   border: 3px solid var(--wc, #00f0ff);
-  box-shadow: 0 0 24px var(--wc, #00f0ff), inset 0 0 16px var(--wc, #00f0ff);
-  animation: wangShockRing .64s var(--delay, 120ms) ease-out both;
+  box-shadow: 0 0 20px var(--wc, #00f0ff), inset 0 0 14px var(--wc, #00f0ff);
+  animation: wangShockRing calc(640ms * var(--wh-scale, 1)) var(--delay, 120ms) ease-out both;
 }
 .wang-hype-confetti {
-  left: 0; top: 0; translate: -50% -50%;
-  font: 900 13px/1 monospace; color: var(--cc, #fde047);
-  text-shadow: 0 0 10px var(--cc, #fde047), 0 0 4px #000;
-  animation: wangHypeConfetti .88s var(--delay, 120ms) cubic-bezier(.14,.84,.28,1) both;
+  left: 0; top: 0;
+  font: 900 clamp(10px, 1.8vmin, 13px)/1 monospace; color: var(--cc, #fde047);
+  text-shadow: 0 0 8px var(--cc, #fde047), 0 0 4px #000;
+  animation: wangHypeConfetti calc(860ms * var(--wh-scale, 1)) var(--delay, 120ms) cubic-bezier(.14,.84,.28,1) both;
 }
 @keyframes wangHypeConfetti {
-  0% { opacity: 0; transform: translate(0, 0) scale(.35) rotate(0deg); }
-  16% { opacity: 1; }
-  74% { opacity: .92; }
-  100% { opacity: 0; transform: translate(var(--cx, 120px), var(--cy, -110px)) scale(1.05) rotate(var(--cr, 140deg)); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) scale(.35) rotate(0deg); }
+  16%  { opacity: 1; }
+  74%  { opacity: .92; }
+  100% { opacity: 0; transform: translate3d(calc(-50% + var(--cx, 100px)), calc(-50% + var(--cy, -90px)), 0) scale(1.02) rotate(var(--cr, 140deg)); }
 }
 .wang-hype-debuff {
-  left: 0; top: 0; width: clamp(120px, 26vmin, 250px); aspect-ratio: 1;
-  translate: -50% -50%; border-radius: 50%;
+  left: 0; top: 0; width: var(--wh-hero-s, clamp(80px, 22vmin, 220px)); aspect-ratio: 1;
+  border-radius: 50%;
   border: 3px dashed #ff2a6d;
-  box-shadow: -4px 0 18px #00f0ff, 4px 0 22px #ff2a6d, inset 0 0 24px rgba(255,42,109,0.34);
-  animation: wangHypeDebuff .62s var(--wh-debuff, 520ms) ease-out both;
+  box-shadow: -4px 0 16px #00f0ff, 4px 0 18px #ff2a6d, inset 0 0 20px rgba(255,42,109,0.34);
+  animation: wangHypeDebuff calc(620ms * var(--wh-scale, 1)) var(--wh-debuff, 520ms) ease-out both;
 }
 @keyframes wangHypeDebuff {
-  0% { opacity: 0; transform: scale(1.85) rotate(0deg); }
-  30% { opacity: 1; transform: scale(.86) rotate(45deg); }
-  100% { opacity: 0; transform: scale(1.36) rotate(110deg); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) scale(1.68) rotate(0deg); }
+  30%  { opacity: 1; transform: translate3d(-50%,-50%,0) scale(.86) rotate(45deg); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) scale(1.32) rotate(110deg); }
+}
+
+/* ===== 原初之王：王條悟「一切都結束了（+99 力量）」雜訊坍縮動畫 ===== */
+.enemy-unit.wang-allend-collapse {
+  animation: wangAllEndBody var(--wa-dur, 1520ms) cubic-bezier(.2,.84,.28,1) both;
+}
+@keyframes wangAllEndBody {
+  0%   { transform: scale(1) translate3d(0,0,0); filter: brightness(1); }
+  18%  { transform: scale(.96) translate3d(-4px,1px,0); filter: brightness(1.35) drop-shadow(-6px 0 0 #00f0ff) drop-shadow(6px 0 0 #ff2a6d); }
+  38%  { transform: scale(.88) translate3d(5px,-2px,0) skewX(-5deg); filter: brightness(1.65) contrast(1.4) drop-shadow(-9px 0 0 #00f0ff) drop-shadow(9px 0 0 #ff2a6d); }
+  54%  { transform: scale(.82) translate3d(-3px,1px,0) skewX(6deg); filter: brightness(2.2) contrast(1.8) drop-shadow(0 0 26px #ffffff); }
+  66%  { transform: scale(1.16) translate3d(0,-6px,0); filter: brightness(1.9) drop-shadow(-6px 0 22px #00f0ff) drop-shadow(6px 0 26px #ff2a6d); }
+  84%  { transform: scale(1.06) translate3d(0,-2px,0); filter: brightness(1.32) drop-shadow(0 0 18px #ff2a6d); }
+  100% { transform: scale(1) translate3d(0,0,0); filter: brightness(1); }
+}
+.wang-allend-fx {
+  position: fixed; inset: 0; z-index: 148; pointer-events: none; overflow: hidden;
+  contain: layout style paint;
+  animation: wangAttackEnvelope var(--wa-dur, 1520ms) linear both;
+}
+.wang-allend-veil {
+  position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,42,109,0.06) 0 2px, rgba(0,240,255,0.04) 2px 4px, transparent 4px 7px),
+    radial-gradient(circle at var(--bx) var(--by), rgba(9,4,18,0.18), rgba(14,4,22,0.72) 48%, rgba(3,1,8,0.92) 86%);
+}
+.wang-allend-noise {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  mix-blend-mode: screen; opacity: 0;
+}
+html.android-low-power .wang-allend-noise { mix-blend-mode: normal; }
+.wang-allend-flash {
+  position: absolute; inset: 0; opacity: 0;
+  background: radial-gradient(circle at var(--bx) var(--by), rgba(255,255,255,0.95), rgba(0,240,255,0.44) 28%, rgba(255,42,109,0.42) 56%, transparent 82%);
+  animation: wangFlashHit calc(380ms * var(--wa-scale, 1)) var(--wa-climax, 880ms) ease-out both;
+}
+.wang-allend-tear {
+  position: absolute; left: 0; width: 100%; height: var(--th, 4px); top: var(--ty, 50%);
+  background: linear-gradient(90deg, transparent, #00f0ff 18%, #ffffff 50%, #ff2a6d 82%, transparent);
+  box-shadow: 0 0 14px #ff2a6d, 0 0 10px #00f0ff;
+  opacity: 0;
+  animation: wangAllEndTear calc(320ms * var(--wa-scale, 1)) var(--delay, 820ms) ease-out both;
+}
+@keyframes wangAllEndTear {
+  0%   { opacity: 0; transform: translateX(var(--tx, -24%)) scaleY(2.2); }
+  25%  { opacity: .94; transform: translateX(0) scaleY(1.1); }
+  100% { opacity: 0; transform: translateX(calc(var(--tx, -24%) * -1)) scaleY(.12); }
+}
+.wang-allend-anchor, .wang-allend-hero { position: absolute; left: var(--bx); top: var(--by); width: 0; height: 0; }
+.wang-allend-hero { left: var(--hx); top: var(--hy); }
+.wang-allend-anchor i, .wang-allend-anchor svg, .wang-allend-anchor span, .wang-allend-hero i {
+  position: absolute; display: block; pointer-events: none; overflow: visible;
+}
+.wang-allend-pull-ring {
+  left: 0; top: 0; width: var(--wa-ring, clamp(104px, 28vmin, 268px)); aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px dashed var(--rc, #00f0ff);
+  box-shadow: 0 0 20px var(--rc, #00f0ff), inset 0 0 18px var(--rc2, rgba(255,42,109,0.48));
+  animation: wangAllEndPull calc(840ms * var(--wa-scale, 1)) var(--delay, 0ms) cubic-bezier(.42,.04,.86,.42) both;
+}
+@keyframes wangAllEndPull {
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) scale(1.56) rotate(0deg); }
+  18%  { opacity: .94; transform: translate3d(-50%,-50%,0) scale(1.34) rotate(calc(var(--rot, 160deg) * 0.22)); }
+  88%  { opacity: 1; transform: translate3d(-50%,-50%,0) scale(.22) rotate(var(--rot, 160deg)); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) scale(.04) rotate(var(--rot, 160deg)); }
+}
+.wang-allend-singularity {
+  left: 0; top: 0; width: var(--wa-core, clamp(86px, 22vmin, 228px)); height: var(--wa-core, clamp(86px, 22vmin, 228px));
+  filter: drop-shadow(-4px 0 8px #00f0ff) drop-shadow(4px 0 10px #ff2a6d);
+  animation: wangAllEndCore var(--wa-dur, 1520ms) cubic-bezier(.22,.82,.26,1) both;
+}
+@keyframes wangAllEndCore {
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) scale(1.32) rotate(-24deg); }
+  22%  { opacity: .92; transform: translate3d(-50%,-50%,0) scale(.92) rotate(20deg); }
+  54%  { opacity: 1; transform: translate3d(-50%,-50%,0) scale(.24) rotate(130deg); }
+  62%  { opacity: 1; transform: translate3d(-50%,-50%,0) scale(1.26) rotate(175deg); }
+  84%  { opacity: .78; transform: translate3d(-50%,-50%,0) scale(1.08) rotate(210deg); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) scale(1.42) rotate(245deg); }
+}
+.wang-allend-shard {
+  left: 0; top: 0;
+  font: 900 clamp(9px, 1.65vmin, 12px)/1 monospace;
+  color: var(--sc, #00f0ff);
+  padding: 2px 5px; background: rgba(9,5,17,0.9);
+  border: 1px solid var(--sc, #00f0ff);
+  box-shadow: 0 0 10px var(--sc, #00f0ff);
+  animation: wangAllEndSuck calc(760ms * var(--wa-scale, 1)) var(--delay, 0ms) cubic-bezier(.52,.04,.88,.36) both;
+}
+@keyframes wangAllEndSuck {
+  0%   { opacity: 0; transform: translate3d(calc(-50% + var(--sx, 140px)), calc(-50% + var(--sy, -90px)), 0) scale(1.04) rotate(var(--sr, 28deg)); }
+  18%  { opacity: 1; }
+  86%  { opacity: .96; transform: translate3d(calc(-50% + var(--sx, 140px) * 0.14), calc(-50% + var(--sy, -90px) * 0.14), 0) scale(.58) rotate(0deg); }
+  100% { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(.12) rotate(calc(var(--sr, 28deg) * -1)); }
+}
+.wang-allend-blast-c, .wang-allend-blast-r {
+  left: 0; top: 0; width: var(--wa-blast, clamp(90px, 22vmin, 230px)); aspect-ratio: 1;
+  border-radius: 50%;
+  animation: wangShockRing calc(620ms * var(--wa-scale, 1)) var(--wa-climax, 880ms) ease-out both;
+}
+.wang-allend-blast-c {
+  left: -5px; top: -2px;
+  border: 3.5px solid #00f0ff; box-shadow: 0 0 24px #00f0ff, inset 0 0 18px rgba(0,240,255,0.42);
+}
+.wang-allend-blast-r {
+  left: 5px; top: 2px;
+  border: 3.5px solid #ff2a6d; box-shadow: 0 0 24px #ff2a6d, inset 0 0 18px rgba(255,42,109,0.45);
+  animation-delay: calc(var(--wa-climax, 880ms) + 45ms * var(--wa-scale, 1));
+}
+.wang-allend-hero-ring {
+  left: 0; top: 0; width: var(--wa-hring, clamp(86px, 22vmin, 220px)); aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid #ff2a6d;
+  box-shadow: -4px 0 18px #00f0ff, 4px 0 22px #ff2a6d, inset 0 0 24px rgba(255,42,109,0.34);
+  animation: wangHypeDebuff calc(580ms * var(--wa-scale, 1)) calc(var(--wa-climax, 880ms) + 60ms * var(--wa-scale, 1)) ease-out both;
+}
+
+/* ===== 原初之王：王條悟 終局消逝動畫 ===== */
+.enemy-unit.wang-dissolving .enemy-intent,
+.enemy-unit.wang-dissolving .unit-hp-wrap,
+.enemy-unit.wang-dissolving .unit-badges,
+.enemy-unit.wang-dissolving .unit-name {
+  opacity: 0 !important;
+  transition: opacity calc(320ms * var(--wd-scale, 1)) ease-out;
+}
+.enemy-unit.wang-dissolving .wang-primordial-ring-outer,
+.enemy-unit.wang-dissolving .wang-primordial-ring-inner {
+  animation: wangRingShatter calc(1150ms * var(--wd-scale, 1)) cubic-bezier(.18,.84,.28,1) forwards !important;
+}
+.enemy-unit.wang-dissolving .wang-primordial-glow {
+  animation: wangGlowVanish calc(1300ms * var(--wd-scale, 1)) ease-out forwards !important;
+}
+.enemy-unit.wang-dissolving .wang-primordial-canvas {
+  opacity: 0;
+  transition: opacity calc(550ms * var(--wd-scale, 1)) ease-out;
+}
+.enemy-unit.wang-dissolving .wang-primordial-portrait {
+  -webkit-mask-image: radial-gradient(ellipse 68% 74% at 50% 48%, #000 50%, transparent 98%);
+  mask-image: radial-gradient(ellipse 68% 74% at 50% 48%, #000 50%, transparent 98%);
+  animation: wangPortraitDissolve var(--wd-dur, 2150ms) cubic-bezier(.22,.68,.3,1) forwards !important;
+}
+.enemy-unit.wang-dissolving .wang-primordial-glitch-r {
+  animation: wangPortraitSplitR var(--wd-dur, 2150ms) steps(1, end) forwards !important;
+}
+.enemy-unit.wang-dissolving .wang-primordial-glitch-c {
+  animation: wangPortraitSplitC var(--wd-dur, 2150ms) steps(1, end) forwards !important;
+}
+.enemy-unit.wang-dissolved-gone {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+@keyframes wangRingShatter {
+  0%   { opacity: 1; transform: translate3d(-50%, -50%, 0) scale(1) rotate(0deg); filter: brightness(1); }
+  26%  { opacity: 1; transform: translate3d(-50%, -50%, 0) scale(1.22) rotate(55deg); filter: brightness(2.2) drop-shadow(0 0 18px #ffffff); }
+  100% { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(1.75) rotate(170deg); filter: blur(4px); }
+}
+@keyframes wangGlowVanish {
+  0%   { opacity: .95; transform: scale(1.1); }
+  30%  { opacity: 1; transform: scale(1.4); }
+  100% { opacity: 0; transform: scale(.08); }
+}
+@keyframes wangPortraitDissolve {
+  0%   { opacity: 1; transform: translate3d(0,0,0) scale(1); filter: brightness(1); }
+  12%  { opacity: .96; transform: translate3d(-8px,2px,0) skewX(-7deg) scale(1.03); filter: brightness(1.8) contrast(1.5) drop-shadow(-8px 0 0 #00f0ff) drop-shadow(8px 0 0 #ff2a6d); }
+  24%  { opacity: .82; transform: translate3d(7px,-3px,0) skewX(6deg) scale(1.01); filter: brightness(2.05) contrast(1.7) drop-shadow(7px 0 0 #00f0ff) drop-shadow(-7px 0 0 #ff2a6d); }
+  38%  { opacity: .34; transform: translate3d(-4px,-8px,0) scale(.98); filter: brightness(2.4) saturate(1.4) blur(.8px); }
+  52%, 100% { opacity: 0; transform: translate3d(0,-16px,0) scale(.9); filter: brightness(3) blur(2px); }
+}
+@keyframes wangPortraitSplitR {
+  0%, 100% { opacity: 0; transform: translate3d(0,0,0); }
+  8%   { opacity: .78; transform: translate3d(14px,-3px,0); clip-path: inset(8% 0 64% 0); }
+  20%  { opacity: .82; transform: translate3d(-16px,2px,0); clip-path: inset(38% 0 32% 0); }
+  32%  { opacity: .64; transform: translate3d(18px,-5px,0); clip-path: inset(60% 0 10% 0); }
+  46%  { opacity: 0; }
+}
+@keyframes wangPortraitSplitC {
+  0%, 100% { opacity: 0; transform: translate3d(0,0,0); }
+  10%  { opacity: .78; transform: translate3d(-14px,2px,0); clip-path: inset(22% 0 48% 0); }
+  22%  { opacity: .82; transform: translate3d(16px,-3px,0); clip-path: inset(54% 0 18% 0); }
+  34%  { opacity: .58; transform: translate3d(-18px,4px,0); clip-path: inset(12% 0 62% 0); }
+  48%  { opacity: 0; }
+}
+.wang-dissolve-fx {
+  position: fixed; inset: 0; z-index: 148; pointer-events: none; overflow: hidden;
+  contain: layout style paint;
+}
+.wang-dis-veil {
+  position: absolute; inset: 0; opacity: 0;
+  background: radial-gradient(circle at var(--bx) var(--by), rgba(255,42,109,0.2), rgba(10,4,20,0.58) 46%, rgba(4,2,10,0.82) 86%);
+  animation: wangDisVeil var(--wd-dur, 2150ms) ease-in-out both;
+}
+@keyframes wangDisVeil {
+  0%   { opacity: 0; }
+  16%  { opacity: .92; }
+  72%  { opacity: .76; }
+  100% { opacity: 0; }
+}
+.wang-dis-noise {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  mix-blend-mode: screen; opacity: 0;
+}
+html.android-low-power .wang-dis-noise { mix-blend-mode: normal; }
+.wang-dis-anchor { position: absolute; left: var(--bx); top: var(--by); width: 0; height: 0; }
+.wang-dis-anchor i, .wang-dis-anchor span, .wang-dis-anchor .wang-dis-strip { position: absolute; display: block; pointer-events: none; }
+.wang-dis-strip {
+  left: 0; top: 0;
+  width: var(--pw, 150px); height: var(--ph, 200px);
+  clip-path: inset(var(--top-pct, 0%) 0 var(--bot-pct, 80%) 0);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 13%, #000 87%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 13%, #000 87%, transparent 100%);
+  opacity: 0;
+  filter: drop-shadow(-4px 0 0 rgba(0,240,255,0.85)) drop-shadow(4px 0 0 rgba(255,42,109,0.85));
+  animation: wangDisStrip calc(1220ms * var(--wd-scale, 1)) var(--delay, 160ms) cubic-bezier(.2,.76,.26,1) both;
+}
+.wang-dis-strip img {
+  width: 100%; height: 100%; object-fit: contain; display: block;
+}
+@keyframes wangDisStrip {
+  0%   { opacity: 0; transform: translate3d(-50%, -50%, 0) scaleX(1); }
+  12%  { opacity: .96; transform: translate3d(calc(-50% + var(--dx0, -10px)), -50%, 0) scaleX(1.03); }
+  48%  { opacity: .86; transform: translate3d(calc(-50% + var(--dx1, 44px)), calc(-50% + var(--dy1, -10px)), 0) scaleX(1.14) skewX(var(--sk, -10deg)); }
+  78%  { opacity: .48; transform: translate3d(calc(-50% + var(--dx2, 84px)), calc(-50% + var(--dy2, -26px)), 0) scaleX(1.28) scaleY(.45); }
+  100% { opacity: 0; transform: translate3d(calc(-50% + var(--dx2, 96px)), calc(-50% + var(--dy2, -38px)), 0) scaleX(.15) scaleY(.05); }
+}
+.wang-dis-slice {
+  left: 0; top: var(--sy, 0px);
+  width: var(--sw, 180px); height: var(--sh, 9px);
+  background: linear-gradient(90deg, transparent, #00f0ff 16%, #ffffff 50%, #ff2a6d 84%, transparent);
+  box-shadow: -4px 0 12px #00f0ff, 4px 0 12px #ff2a6d;
+  opacity: 0;
+  animation: wangDisSlice calc(860ms * var(--wd-scale, 1)) var(--delay, 120ms) cubic-bezier(.16,.84,.28,1) both;
+}
+@keyframes wangDisSlice {
+  0%   { opacity: 0; transform: translate3d(-50%, -50%, 0) scaleX(.2); }
+  18%  { opacity: .96; transform: translate3d(calc(-50% + var(--dx0, -14px)), -50%, 0) scaleX(1.08); }
+  66%  { opacity: .76; transform: translate3d(calc(-50% + var(--dx1, 56px)), calc(-50% - 12px), 0) scaleX(.84); }
+  100% { opacity: 0; transform: translate3d(calc(-50% + var(--dx2, 98px)), calc(-50% - 28px), 0) scaleX(.06); }
+}
+.wang-dis-mote {
+  left: var(--mx, 0px); top: var(--my, 0px);
+  width: var(--msz, 7px); height: var(--msz, 7px);
+  background: var(--mc, #00f0ff);
+  box-shadow: 0 0 10px var(--mc, #00f0ff);
+  opacity: 0;
+  animation: wangDisMote calc(1280ms * var(--wd-scale, 1)) var(--delay, 220ms) cubic-bezier(.14,.74,.26,1) both;
+}
+.wang-dis-mote.is-glyph {
+  width: auto; height: auto; background: rgba(9,5,17,0.72);
+  padding: 1px 4px; border: 1px solid var(--mc, #ff2a6d);
+  box-shadow: 0 0 8px var(--mc, #ff2a6d);
+  font: 900 clamp(9px, 1.55vmin, 12px)/1 monospace;
+  color: var(--mc, #ff2a6d);
+  text-shadow: -1.5px 0 6px #00f0ff, 1.5px 0 6px #ff2a6d;
+}
+@keyframes wangDisMote {
+  0%   { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(.35) rotate(0deg); }
+  16%  { opacity: 1; transform: translate3d(calc(-50% + var(--mdx, 30px) * 0.18), calc(-50% - 16px), 0) scale(1.1) rotate(var(--mr, 35deg)); }
+  74%  { opacity: .82; }
+  100% { opacity: 0; transform: translate3d(calc(-50% + var(--mdx, 45px)), calc(-50% + var(--mdy, -150px)), 0) scale(.18) rotate(calc(var(--mr, 35deg) * 2.4)); }
+}
+.wang-dis-rift-close {
+  left: 0; top: 0;
+  width: var(--wd-rift-w, clamp(34px, 7vmin, 62px)); height: var(--wd-rift-h, clamp(150px, 38vh, 320px));
+  background: linear-gradient(180deg, transparent, #67e8f9 14%, #ffffff 50%, #ff2a6d 86%, transparent);
+  clip-path: polygon(48% 0%, 64% 12%, 34% 25%, 70% 39%, 26% 52%, 74% 66%, 34% 80%, 58% 92%, 46% 100%, 40% 92%, 24% 80%, 60% 66%, 18% 52%, 58% 39%, 22% 25%, 50% 12%, 40% 0%);
+  box-shadow: 0 0 24px #ffffff, 0 0 42px #ff2a6d, 0 0 42px #00f0ff;
+  opacity: 0;
+  animation: wangDisRiftClose calc(980ms * var(--wd-scale, 1)) var(--wd-close, 980ms) cubic-bezier(.16,.86,.24,1) both;
+}
+@keyframes wangDisRiftClose {
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) scaleX(2.2) scaleY(.55); }
+  24%  { opacity: 1; transform: translate3d(-50%,-50%,0) scaleX(1.12) scaleY(1.04); }
+  66%  { opacity: .95; transform: translate3d(-50%,-50%,0) scaleX(.42) scaleY(1.08); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) scaleX(0) scaleY(.18); }
+}
+.wang-dis-crt-line {
+  left: 0; top: 0;
+  width: var(--wd-crt-w, clamp(160px, 44vw, 460px)); height: 5px;
+  background: linear-gradient(90deg, transparent, #00f0ff 22%, #ffffff 50%, #ff2a6d 78%, transparent);
+  box-shadow: 0 0 24px #ffffff, 0 0 38px #00f0ff, 0 0 38px #ff2a6d;
+  opacity: 0;
+  animation: wangDisCrtSnap calc(560ms * var(--wd-scale, 1)) var(--wd-snap, 1460ms) cubic-bezier(.18,.88,.24,1) both;
+}
+@keyframes wangDisCrtSnap {
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) scaleX(.15) scaleY(3.4); }
+  24%  { opacity: 1; transform: translate3d(-50%,-50%,0) scaleX(1.08) scaleY(1.4); }
+  68%  { opacity: .92; transform: translate3d(-50%,-50%,0) scaleX(.32) scaleY(.7); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) scaleX(0) scaleY(0); }
+}
+.wang-dis-ring-c, .wang-dis-ring-r {
+  left: 0; top: 0; width: var(--wd-ring, clamp(96px, 24vmin, 240px)); aspect-ratio: 1;
+  border-radius: 50%;
+  animation: wangShockRing calc(740ms * var(--wd-scale, 1)) var(--wd-snap, 1460ms) ease-out both;
+}
+.wang-dis-ring-c {
+  left: -5px; top: -2px;
+  border: 2.5px solid #00f0ff; box-shadow: 0 0 24px #00f0ff;
+}
+.wang-dis-ring-r {
+  left: 5px; top: 2px;
+  border: 2.5px solid #ff2a6d; box-shadow: 0 0 24px #ff2a6d;
+  animation-delay: calc(var(--wd-snap, 1460ms) + 55ms * var(--wd-scale, 1));
 }
 
 /* ===== 角色陣亡動畫（金鑰碎裂・防線瓦解） ===== */
@@ -5729,6 +6071,7 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art::before {
 }
 .hero-death-overlay {
   position: fixed; inset: 0; z-index: 135; pointer-events: none; overflow: hidden;
+  contain: layout style paint;
   --hd-accent: #f87171; --hd-accent2: #fde047;
 }
 .hero-death-flash {
@@ -5752,25 +6095,24 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art::before {
   78% { opacity: .94; }
   100% { opacity: 1; }
 }
-.hero-death-anchor { position: absolute; left: var(--dx); top: var(--dy); }
-.hero-death-anchor i, .hero-death-anchor svg, .hero-death-anchor span { position: absolute; display: block; pointer-events: none; }
+.hero-death-anchor { position: absolute; left: var(--dx); top: var(--dy); width: 0; height: 0; }
+.hero-death-anchor i, .hero-death-anchor svg, .hero-death-anchor span { position: absolute; display: block; pointer-events: none; overflow: visible; }
 .hero-death-cracks {
-  left: 0; top: 0; width: clamp(190px, 38vmin, 360px); height: clamp(190px, 38vmin, 360px);
-  translate: -50% -50%;
+  left: 0; top: 0; width: clamp(140px, 34vmin, 340px); height: clamp(140px, 34vmin, 340px);
   filter: drop-shadow(0 0 10px #ef4444) drop-shadow(0 0 18px var(--hd-accent));
   animation: heroDeathCracks .82s ease-out both;
 }
 @keyframes heroDeathCracks {
-  0% { opacity: 0; transform: scale(.35); }
-  15% { opacity: 1; transform: scale(1.04); }
-  66% { opacity: .88; transform: scale(1.1); }
-  100% { opacity: 0; transform: scale(1.22); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) scale(.35); }
+  15%  { opacity: 1; transform: translate3d(-50%,-50%,0) scale(1.04); }
+  66%  { opacity: .88; transform: translate3d(-50%,-50%,0) scale(1.1); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) scale(1.22); }
 }
 .hero-death-ring, .hero-death-ring-2 {
-  left: 0; top: 0; width: clamp(92px, 22vmin, 210px); aspect-ratio: 1;
-  translate: -50% -50%; border-radius: 50%;
+  left: 0; top: 0; width: clamp(82px, 20vmin, 200px); aspect-ratio: 1;
+  border-radius: 50%;
   border: 2.5px solid var(--hd-accent);
-  box-shadow: 0 0 24px #ef4444, inset 0 0 18px rgba(239,68,68,0.4);
+  box-shadow: 0 0 22px #ef4444, inset 0 0 16px rgba(239,68,68,0.4);
   animation: heroDeathRing .72s .08s ease-out both;
 }
 .hero-death-ring-2 {
@@ -5778,29 +6120,29 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art::before {
   animation: heroDeathRing .84s .18s ease-out both;
 }
 @keyframes heroDeathRing {
-  0% { opacity: 0; transform: scale(.24); }
-  18% { opacity: .95; }
-  100% { opacity: 0; transform: scale(2.2); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) scale(.24); }
+  18%  { opacity: .95; }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) scale(2.0); }
 }
 .hero-death-shard {
-  left: 0; top: 0; translate: -50% -50%;
+  left: 0; top: 0;
   width: var(--sz, 14px); height: var(--sz, 14px);
   clip-path: polygon(50% 0%, 100% 42%, 72% 100%, 14% 78%);
   background: linear-gradient(135deg, #ffffff, var(--sh-c, #f87171) 52%, #7f1d1d);
-  box-shadow: 0 0 12px var(--sh-c, #ef4444);
+  box-shadow: 0 0 10px var(--sh-c, #ef4444);
   animation: heroDeathShard .86s var(--delay, 120ms) cubic-bezier(.16,.84,.3,1) both;
 }
 .hero-death-hex {
-  left: 0; top: 0; translate: -50% -50%;
+  left: 0; top: 0;
   font: 900 11px/1 monospace; color: #fecaca; letter-spacing: .08em;
   text-shadow: 0 0 8px #ef4444;
   animation: heroDeathShard .92s var(--delay, 160ms) ease-out both;
 }
 @keyframes heroDeathShard {
-  0% { opacity: 0; transform: translate(0, 0) scale(.35) rotate(0deg); }
-  14% { opacity: 1; }
-  74% { opacity: .82; }
-  100% { opacity: 0; transform: translate(var(--sx, 90px), var(--sy, -70px)) scale(.55) rotate(var(--sr, 120deg)); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) scale(.35) rotate(0deg); }
+  14%  { opacity: 1; }
+  74%  { opacity: .82; }
+  100% { opacity: 0; transform: translate3d(calc(-50% + var(--sx, 90px)), calc(-50% + var(--sy, -70px)), 0) scale(.55) rotate(var(--sr, 120deg)); }
 }
 .hero-death-stamp {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
@@ -5825,6 +6167,31 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art::before {
   100% { opacity: 1; transform: translate(-50%, -50%) scale(1.03); }
 }
 
+/* 行動裝置／APK 低功耗 GPU 動畫加速：移除昂貴多層 SVG drop-shadow 模糊與過度 box-shadow，避免破圖與掉幀 */
+html.android-low-power :is(
+  .lee-slash-svg, .lee-seal-svg, .lee-ground-cracks,
+  .wang-fist-lock, .wang-fist-svg, .wang-cracks-svg, .wang-rock-bolt, .wang-final-halo, .wang-final-collapse,
+  .lee-awaken-crown, .lee-awaken-shield, .wang-hype-eq, .wang-allend-singularity,
+  .hero-death-cracks, .bfx-slash, .bfx-packet-bolt,
+  .bfx-rift-jaw, .bfx-rift-eye-beam, .bfx-rift-claw, .bfx-rift-rake, .bfx-rift-shard-burst, .bfx-rift-shard-ring
+) {
+  filter: none !important;
+}
+html.android-low-power .wang-dis-strip { filter: none !important; }
+html.android-low-power :is(.lee-finisher-rift, .wang-rock-slash, .wang-rock-slash.is-final, .wang-dis-rift-close, .wang-dis-crt-line) {
+  box-shadow: 0 0 10px rgba(255,42,109,0.68);
+}
+html.android-low-power :is(.wang-ring-cyan, .wang-ring-crimson, .wang-allend-pull-ring, .wang-allend-blast-c, .wang-allend-blast-r, .lee-slash-ring, .lee-judgment-wave, .lee-judgment-wave-2, .lee-awaken-wave, .lee-awaken-wave-2, .wang-hype-wave) {
+  box-shadow: 0 0 10px currentColor;
+}
+html.android-low-power body.vfx-active :is(.wang-primordial-ring-outer, .wang-primordial-ring-inner, .wang-primordial-glow, .wang-primordial-glitch-r, .wang-primordial-glitch-c) {
+  animation-play-state: paused !important;
+}
+html.android-low-power .wang-primordial-glitch-r,
+html.android-low-power .wang-primordial-glitch-c {
+  filter: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .enemy-unit.lee-awakened > .lee-combat-art { animation: none; }
   .lee-transform-sigil, .lee-transform-surge, .lee-transform-embers, .lee-transform-wave { display: none; }
@@ -5833,15 +6200,21 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art::before {
   .lee-transform-copy { animation-name: leeNewDissolve; }
   .lee-attack-slash, .lee-slash-svg, .lee-slash-ring, .lee-finisher-rift, .lee-spark,
   .lee-seal-svg, .lee-sightline, .lee-judgment-charge, .lee-judgment-wave, .lee-judgment-wave-2,
-  .lee-judgment-beam, .lee-judgment-core, .lee-ground-cracks,
+  .lee-judgment-beam, .lee-judgment-core, .lee-beam-impact-cap, .lee-ground-cracks,
   .wang-fist-lock, .wang-fist-svg, .wang-cracks-svg, .wang-ring-cyan, .wang-ring-crimson,
   .wang-glitch-shard, .wang-eq-ring, .wang-rock-slash, .wang-rock-bolt, .wang-final-halo,
   .wang-tear-bar, .wang-final-collapse, .lee-awaken-pillar, .lee-awaken-crown, .lee-awaken-shield,
   .lee-awaken-wave, .lee-awaken-wave-2, .lee-awaken-ember, .lee-awaken-pressure,
   .wang-hype-spot, .wang-hype-eq, .wang-hype-wave, .wang-hype-confetti, .wang-hype-debuff,
+  .wang-allend-tear, .wang-allend-pull-ring, .wang-allend-singularity, .wang-allend-shard,
+  .wang-allend-blast-c, .wang-allend-blast-r, .wang-allend-hero-ring,
+  .wang-dis-strip, .wang-dis-slice, .wang-dis-mote, .wang-dis-rift-close, .wang-dis-crt-line, .wang-dis-ring-c, .wang-dis-ring-r,
   .hero-death-cracks, .hero-death-ring, .hero-death-ring-2,
   .hero-death-shard, .hero-death-hex { animation-name: leeQuietImpact; }
-  .hero-unit.hero-dying-impact, .enemy-unit.lee-awaken-surge, .enemy-unit.wang-hype-groove { animation: none; }
+  .hero-unit.hero-dying-impact, .enemy-unit.lee-awaken-surge, .enemy-unit.wang-hype-groove, .enemy-unit.wang-allend-collapse { animation: none; }
+  .enemy-unit.wang-dissolving .wang-primordial-portrait { animation-name: leeOldDissolve !important; }
+  .enemy-unit.wang-dissolving .wang-primordial-glitch-r,
+  .enemy-unit.wang-dissolving .wang-primordial-glitch-c { animation: none !important; opacity: 0 !important; }
 }
 @keyframes leeOldDissolve { 0%, 43% { opacity: 1; } 54%, 100% { opacity: 0; } }
 @keyframes leeNewDissolve { 0%, 43% { opacity: 0; } 56%, 100% { opacity: 1; } }
@@ -6000,93 +6373,93 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art::before {
   50%      { transform: rotate(2.5deg) scale(1.03) translateY(-3px); }
 }
 .bfx-rift-jaw {
-  left: 0; top: 0; width: 196px; height: 84px; translate: -50% -50%;
-  filter: drop-shadow(-3px 0 10px rgba(0,240,255,0.72)) drop-shadow(3px 0 12px rgba(255,42,109,0.86));
-  animation: bfxJawTop 0.56s cubic-bezier(0.18,0.9,0.28,1) both;
+  left: 0; top: 0; width: var(--jaw-w, clamp(114px, 34vmin, 196px)); height: var(--jaw-h, clamp(49px, 14.5vmin, 84px));
+  filter: drop-shadow(-3px 0 8px rgba(0,240,255,0.72)) drop-shadow(3px 0 10px rgba(255,42,109,0.86));
+  animation: bfxJawTop var(--fx-d, calc(0.54s * var(--fx-scale, 1))) var(--fx-delay, 0s) cubic-bezier(0.18,0.9,0.28,1) both;
 }
 .bfx-rift-jaw.bot {
-  transform: scaleY(-1);
   animation-name: bfxJawBot;
 }
 .bfx-rift-seam-flash {
-  left: 0; top: 0; width: 220px; height: 8px; translate: -50% -50%;
+  left: 0; top: 0; width: var(--rift-seam-w, clamp(128px, 38vmin, 220px)); height: 8px;
   background: linear-gradient(90deg, transparent, #00f0ff 18%, #ffffff 50%, #ff2a6d 82%, transparent);
   clip-path: polygon(0 50%, 12% 18%, 26% 72%, 44% 8%, 56% 92%, 74% 22%, 88% 76%, 100% 50%, 88% 92%, 72% 48%, 54% 100%, 42% 36%, 24% 88%, 10% 42%);
   box-shadow: 0 0 16px #fff, 0 0 28px #00f0ff, 0 0 32px #ff2a6d;
-  animation: bfxRiftSeam 0.56s ease-out both;
+  animation: bfxRiftSeam var(--fx-d, calc(0.54s * var(--fx-scale, 1))) var(--fx-delay, 0s) ease-out both;
 }
 .bfx-rift-eye-beam {
-  left: 0; top: 0; width: 228px; height: 128px; translate: -50% -50%;
+  left: 0; top: 0; width: var(--rift-eye-w, clamp(134px, 40vmin, 228px)); height: var(--rift-eye-h, clamp(75px, 22.4vmin, 128px));
   filter: drop-shadow(-3px 0 12px rgba(0,240,255,0.85)) drop-shadow(3px 0 12px rgba(255,42,109,0.75));
-  animation: bfxEyeOpen 0.6s cubic-bezier(0.16,1,0.3,1) both;
+  animation: bfxEyeOpen var(--fx-d, calc(0.56s * var(--fx-scale, 1))) var(--fx-delay, 0s) cubic-bezier(0.16,1,0.3,1) both;
 }
 .bfx-rift-claw {
-  left: 0; top: 0; width: 204px; height: 204px; translate: -50% -50%;
+  left: 0; top: 0; width: var(--rift-claw-s, clamp(118px, 34vmin, 204px)); height: var(--rift-claw-s, clamp(118px, 34vmin, 204px));
   transform-origin: 50% 78%;
-  filter: drop-shadow(-3px 0 12px rgba(0,240,255,0.78)) drop-shadow(3px 0 14px rgba(255,42,109,0.85));
-  animation: bfxClawSwipe var(--fx-d, 0.64s) cubic-bezier(0.22,0.88,0.32,1) both;
+  filter: drop-shadow(-3px 0 10px rgba(0,240,255,0.78)) drop-shadow(3px 0 12px rgba(255,42,109,0.85));
+  animation: bfxClawSwipe var(--fx-d, calc(0.6s * var(--fx-scale, 1))) var(--fx-delay, 0s) cubic-bezier(0.22,0.88,0.32,1) both;
 }
 .bfx-rift-rake {
-  left: 0; top: 0; width: 256px; height: 216px; translate: -50% -50%;
+  left: 0; top: 0; width: var(--rift-rake-w, clamp(144px, 42vmin, 256px)); height: var(--rift-rake-h, clamp(122px, 35.5vmin, 216px));
+  transform: translate3d(-50%, -50%, 0);
   filter: drop-shadow(-3px 0 10px rgba(0,240,255,0.82)) drop-shadow(3px 0 12px rgba(255,42,109,0.86));
-  animation: bfxRakeFade var(--fx-d, 0.64s) ease-out both;
+  animation: bfxRakeFade var(--fx-d, calc(0.6s * var(--fx-scale, 1))) var(--fx-delay, 0s) ease-out both;
 }
 .bfx-rift-rake .rake-path {
   stroke-dasharray: 290;
   stroke-dashoffset: 290;
-  animation: bfxRakeDraw var(--fx-d, 0.64s) cubic-bezier(0.16,0.92,0.28,1) both;
+  animation: bfxRakeDraw var(--fx-d, calc(0.6s * var(--fx-scale, 1))) var(--fx-delay, 0s) cubic-bezier(0.16,0.92,0.28,1) both;
 }
-.bfx-rift-rake .rake-path.d2 { animation-delay: 0.03s; }
-.bfx-rift-rake .rake-path.d3 { animation-delay: 0.05s; }
-.bfx-rift-rake .rake-path.d4 { animation-delay: 0.07s; }
+.bfx-rift-rake .rake-path.d2 { animation-delay: calc(var(--fx-delay, 0s) + 0.03s * var(--fx-scale, 1)); }
+.bfx-rift-rake .rake-path.d3 { animation-delay: calc(var(--fx-delay, 0s) + 0.05s * var(--fx-scale, 1)); }
+.bfx-rift-rake .rake-path.d4 { animation-delay: calc(var(--fx-delay, 0s) + 0.07s * var(--fx-scale, 1)); }
 .bfx-rift-shard-burst {
-  left: 0; top: 0; width: 176px; height: 176px; translate: -50% -50%;
+  left: 0; top: 0; width: var(--rift-ring-s, clamp(104px, 30vmin, 176px)); height: var(--rift-ring-s, clamp(104px, 30vmin, 176px));
   background: linear-gradient(135deg, #67e8f9 0%, #ffffff 50%, #ff2a6d 100%);
   clip-path: polygon(50% 0%, 58% 36%, 100% 50%, 58% 64%, 50% 100%, 42% 64%, 0% 50%, 42% 36%);
   opacity: 0;
   filter: drop-shadow(-4px 0 10px #00f0ff) drop-shadow(4px 0 10px #ff2a6d);
-  animation: bfxRiftBurst var(--fx-d, 0.54s) cubic-bezier(0.16,1,0.3,1) var(--fx-delay, 0s) both;
+  animation: bfxRiftBurst var(--fx-d, calc(0.5s * var(--fx-scale, 1))) cubic-bezier(0.16,1,0.3,1) var(--fx-delay, 0s) both;
 }
 .bfx-rift-shard-ring {
-  left: 0; top: 0; width: 184px; height: 184px; translate: -50% -50%;
+  left: 0; top: 0; width: var(--rift-ring-s, clamp(108px, 31vmin, 184px)); height: var(--rift-ring-s, clamp(108px, 31vmin, 184px));
   clip-path: polygon(50% 2%, 98% 50%, 50% 98%, 2% 50%, 50% 2%, 50% 14%, 14% 50%, 50% 86%, 86% 50%, 50% 14%);
   background: linear-gradient(180deg, #67e8f9, #ffffff 50%, #ff2a6d);
   filter: drop-shadow(-3px 0 8px #00f0ff) drop-shadow(3px 0 8px #ff2a6d);
-  animation: bfxRiftRing var(--fx-d, 0.54s) ease-out var(--fx-delay, 0s) both;
+  animation: bfxRiftRing var(--fx-d, calc(0.48s * var(--fx-scale, 1))) ease-out var(--fx-delay, 0s) both;
 }
 @keyframes bfxJawTop {
-  0%   { opacity: 0; transform: translate3d(-4px, -68px, 0) scale(0.88); }
-  22%  { opacity: 1; transform: translate3d(3px, -30px, 0) scale(1.04); }
-  44%  { opacity: 1; transform: translate3d(0, -10px, 0) scale(1.06); }
-  72%  { opacity: 0.96; transform: translate3d(-2px, -18px, 0) scale(1); }
-  100% { opacity: 0; transform: translate3d(2px, -46px, 0) scale(0.92); }
+  0%   { opacity: 0; transform: translate3d(calc(-50% - 4px), calc(-50% - var(--jaw-open, 50px)), 0) scale(0.88); }
+  22%  { opacity: 1; transform: translate3d(calc(-50% + 3px), calc(-50% - var(--jaw-open, 50px) * 0.46), 0) scale(1.03); }
+  44%  { opacity: 1; transform: translate3d(-50%, calc(-50% - var(--jaw-snap, 9px)), 0) scale(1.05); }
+  72%  { opacity: 0.96; transform: translate3d(calc(-50% - 2px), calc(-50% - var(--jaw-snap, 9px) * 1.7), 0) scale(1); }
+  100% { opacity: 0; transform: translate3d(calc(-50% + 2px), calc(-50% - var(--jaw-open, 50px) * 0.72), 0) scale(0.92); }
 }
 @keyframes bfxJawBot {
-  0%   { opacity: 0; transform: translate3d(4px, 68px, 0) scaleY(-0.88); }
-  22%  { opacity: 1; transform: translate3d(-3px, 30px, 0) scaleY(-1.04); }
-  44%  { opacity: 1; transform: translate3d(0, 10px, 0) scaleY(-1.06); }
-  72%  { opacity: 0.96; transform: translate3d(2px, 18px, 0) scaleY(-1); }
-  100% { opacity: 0; transform: translate3d(-2px, 46px, 0) scaleY(-0.92); }
+  0%   { opacity: 0; transform: translate3d(calc(-50% + 4px), calc(-50% + var(--jaw-open, 50px)), 0) scaleY(-0.88); }
+  22%  { opacity: 1; transform: translate3d(calc(-50% - 3px), calc(-50% + var(--jaw-open, 50px) * 0.46), 0) scaleY(-1.03); }
+  44%  { opacity: 1; transform: translate3d(-50%, calc(-50% + var(--jaw-snap, 9px)), 0) scaleY(-1.05); }
+  72%  { opacity: 0.96; transform: translate3d(calc(-50% + 2px), calc(-50% + var(--jaw-snap, 9px) * 1.7), 0) scaleY(-1); }
+  100% { opacity: 0; transform: translate3d(calc(-50% - 2px), calc(-50% + var(--jaw-open, 50px) * 0.72), 0) scaleY(-0.92); }
 }
 @keyframes bfxRiftSeam {
-  0%, 30% { opacity: 0; transform: scale3d(0.2, 0.6, 1); }
-  46%     { opacity: 1; transform: scale3d(1.16, 2.2, 1); }
-  72%     { opacity: 0.82; transform: scale3d(1.02, 1.0, 1); }
-  100%    { opacity: 0; transform: scale3d(1.28, 0.3, 1); }
+  0%, 30% { opacity: 0; transform: translate3d(-50%,-50%,0) scale3d(0.2, 0.6, 1); }
+  46%     { opacity: 1; transform: translate3d(-50%,-50%,0) scale3d(1.16, 2.2, 1); }
+  72%     { opacity: 0.82; transform: translate3d(-50%,-50%,0) scale3d(1.02, 1.0, 1); }
+  100%    { opacity: 0; transform: translate3d(-50%,-50%,0) scale3d(1.28, 0.3, 1); }
 }
 @keyframes bfxEyeOpen {
-  0%   { opacity: 0; transform: scale3d(0.32, 0.06, 1) translateX(-4px); }
-  20%  { opacity: 1; transform: scale3d(1.1, 1.06, 1) translateX(3px); }
-  36%  { opacity: 1; transform: scale3d(0.98, 1, 1) translateX(-2px); }
-  72%  { opacity: 0.96; transform: scale3d(1.02, 0.95, 1) translateX(0); }
-  100% { opacity: 0; transform: scale3d(1.24, 0.06, 1) translateX(3px); }
+  0%   { opacity: 0; transform: translate3d(calc(-50% - 4px),-50%,0) scale3d(0.32, 0.06, 1); }
+  20%  { opacity: 1; transform: translate3d(calc(-50% + 3px),-50%,0) scale3d(1.1, 1.06, 1); }
+  36%  { opacity: 1; transform: translate3d(calc(-50% - 2px),-50%,0) scale3d(0.98, 1, 1); }
+  72%  { opacity: 0.96; transform: translate3d(-50%,-50%,0) scale3d(1.02, 0.95, 1); }
+  100% { opacity: 0; transform: translate3d(calc(-50% + 3px),-50%,0) scale3d(1.24, 0.06, 1); }
 }
 @keyframes bfxClawSwipe {
-  0%   { opacity: 0; transform: translate3d(88px, -74px, 0) rotate(36deg) scale3d(0.92, 0.92, 1); }
-  18%  { opacity: 1; transform: translate3d(96px, -82px, 0) rotate(44deg) scale3d(1.06, 1.06, 1); }
-  36%  { opacity: 1; transform: translate3d(-4px, 4px, 0) rotate(-18deg) scale3d(1.22, 1.08, 1); }
-  56%  { opacity: 0.96; transform: translate3d(-86px, 68px, 0) rotate(-52deg) scale3d(1.06, 0.96, 1); }
-  100% { opacity: 0; transform: translate3d(-118px, 94px, 0) rotate(-64deg) scale3d(0.84, 0.84, 1); }
+  0%   { opacity: 0; transform: translate3d(calc(-50% + 88px), calc(-50% - 74px), 0) rotate(36deg) scale3d(0.92, 0.92, 1); }
+  18%  { opacity: 1; transform: translate3d(calc(-50% + 96px), calc(-50% - 82px), 0) rotate(44deg) scale3d(1.06, 1.06, 1); }
+  36%  { opacity: 1; transform: translate3d(calc(-50% - 4px), calc(-50% + 4px), 0) rotate(-18deg) scale3d(1.22, 1.08, 1); }
+  56%  { opacity: 0.96; transform: translate3d(calc(-50% - 86px), calc(-50% + 68px), 0) rotate(-52deg) scale3d(1.06, 0.96, 1); }
+  100% { opacity: 0; transform: translate3d(calc(-50% - 118px), calc(-50% + 94px), 0) rotate(-64deg) scale3d(0.84, 0.84, 1); }
 }
 @keyframes bfxRakeDraw {
   0%, 16% { stroke-dashoffset: 290; }
@@ -6099,13 +6472,13 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art::before {
   100%    { opacity: 0; }
 }
 @keyframes bfxRiftBurst {
-  0%   { opacity: 0; transform: scale(0.24) rotate(0deg); }
-  30%  { opacity: 0.92; transform: scale(0.95) rotate(8deg); }
-  100% { opacity: 0; transform: scale(1.38) rotate(14deg); }
+  0%   { opacity: 0; transform: translate3d(-50%,-50%,0) scale(0.24) rotate(0deg); }
+  30%  { opacity: 0.92; transform: translate3d(-50%,-50%,0) scale(0.95) rotate(8deg); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) scale(1.38) rotate(14deg); }
 }
 @keyframes bfxRiftRing {
-  0%   { opacity: 0.95; transform: scale(0.32) rotate(0deg); }
-  100% { opacity: 0; transform: scale(1.34) rotate(-6deg); }
+  0%   { opacity: 0.95; transform: translate3d(-50%,-50%,0) scale(0.32) rotate(0deg); }
+  100% { opacity: 0; transform: translate3d(-50%,-50%,0) scale(1.34) rotate(-6deg); }
 }
 .sts-card .card-orb.cost-raised {
   background: radial-gradient(circle at 35% 32%, #ff5c8a, #9f1239 70%, #4c0519) !important;
@@ -10251,6 +10624,7 @@ function startLeeCombatFx() {
   leeFxCleanup = () => window.removeEventListener('resize', onResize);
 
   let lastTs = performance.now();
+  let lastDraw = 0;
   let lastWave = lastTs;
   let elapsed = 0;
 
@@ -10259,8 +10633,13 @@ function startLeeCombatFx() {
       stopLeeCombatFx();
       return;
     }
-    // 不人為限幀：完全貼合螢幕原生刷新率（60Hz / 90Hz / 120Hz）以 Delta-Time 流暢運行！
     leeFxRaf = requestAnimationFrame(drawFrame);
+    if (document.hidden) { lastTs = now; return; }
+    const vfxBusy = activeFullscreenVfxCount > 0;
+    if (lowPower && vfxBusy) { lastTs = now; return; }
+    const minInterval = vfxBusy ? 50 : (lowPower ? 33 : 0);
+    if (minInterval > 0 && (now - lastDraw) < minInterval) return;
+    lastDraw = now;
     const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) * 0.001));
     lastTs = now;
     elapsed += dt;
@@ -10460,7 +10839,7 @@ function startVoidCombatFx() {
   voidFxCleanup = () => window.removeEventListener('resize', syncVoidSize);
 
   let lastDraw = 0;
-  const frameInterval = lowPower ? 33 : 28;
+  const frameInterval = lowPower ? 42 : 28;
 
   const drawFrame = (now) => {
     if (getActiveSceneTheme() !== 'void' || currentScreenId !== 'scr-combat') {
@@ -10468,7 +10847,11 @@ function startVoidCombatFx() {
       return;
     }
     voidFxRaf = requestAnimationFrame(drawFrame);
-    if (now - lastDraw < frameInterval) return;
+    if (document.hidden) return;
+    const vfxBusy = activeFullscreenVfxCount > 0;
+    if (lowPower && vfxBusy) return;
+    const targetInterval = vfxBusy ? 66 : frameInterval;
+    if (now - lastDraw < targetInterval) return;
     lastDraw = now;
     ctx.clearRect(0, 0, w, h);
 
@@ -14333,7 +14716,8 @@ const ENEMY_SKILL_SUMMARY = {
   boss_mitm:  '開場 1 層人工製品。重擊 → 棄牌堆塞干擾雜波並獲得力量 → 二連擊，偶數回合同時獲得 1 層無實體。',
   boss_ddos:  '首回合啟動核心協議，之後循環洪流淹沒、三連擊、格擋、力量 +2，且每個行動增加核心數值。生命歸零後進入無敵，在第二個敵方回合自爆。',
   final_boss: '【終焉首領｜終焉「CodeName:Lee」】：開場 2 層人工製品與終焉鎖界（每回合最多承受最大生命五分之一的生命傷害，無條件捨去）。第 1 回合施放「你才是挑戰者」往棄牌堆塞入全狀態牌並施加 99 虛弱與 99 易傷；隨後循環：3 連斬 → 終焉審判重擊 → 終焉覺醒（+2 力量與格擋）。',
-  boss_primordial_wang: '【終幕最終首領｜原初之王:王條悟】：開場自帶 6 層「安全碼」（受傷時降為 1 並消耗 1 層）與每回合限傷最大生命 1/5（133 點）；進場先手施放「你才是挑戰者+」（99 層易傷、99 層虛弱、99 層脆弱）。循環 3 次「離散之拳 45 → Rock\'n\'Roll 3×15 → 讓氣氛更加熱鬧一點吧!(力量+2、玩家易傷+1)」，若仍存活則施放「一切都結束了」(力量+99) 後接 15 連擊，撐過即勝。'
+  rift_gatekeeper: '【終幕首領｜次元裂縫・守門人】：開場自帶 1 層人工製品，每回合依序於「裂口 → 裂眼 → 裂爪」三種型態間變形並施加回合限制：裂口（本回合前 2 張攻擊／技能牌改為消耗；發動「裂口雙咬」7×2，進階 Lv.4+ 為 9×2）→ 裂眼（本回合無法額外抽牌；施放「審視之眸」施加 1 層虛弱、1 層脆弱並往棄牌堆塞入 1 張「干擾雜波」）→ 裂爪（本回合非 0 費牌費用 +1；發動「扼取重擊」24 傷，進階 Lv.4+ 為 30 傷）。戰勝後回復 30% 最大生命並獲得終幕戰利品。',
+  boss_primordial_wang: '【終幕最終首領｜原初之王:王條悟】：開場自帶 6 層「安全碼」（受傷時降為 1 並消耗 1 層）與每回合限傷最大生命 1/5（133 點）；進場先手施放「你才是挑戰者+」（99 層易傷、99 層虛弱、99 層脆弱，並於抽牌堆與棄牌堆各塞入 2 張「干擾雜波」）。循環 3 次「離散之拳 45 → Rock\'n\'Roll 3×15 → 讓氣氛更加熱鬧一點吧!(力量+2、玩家易傷+1)」，若仍存活則施放「一切都結束了」(力量+99) 後接 15 連擊，撐過即勝。'
 };
 const RELIC_RAR_ZH = {
   starter: '初始遺物', common: '普通遺物', uncommon: '罕見遺物',
@@ -18400,6 +18784,8 @@ function getExhaustFxSprites() {
   return exhaustFxSprites;
 }
 
+let exhaustFxScale = 1;
+let exhaustFxResizeBound = false;
 function ensureExhaustFxCanvas() {
   if (!exhaustFxCanvas || !exhaustFxCanvas.isConnected) {
     exhaustFxCanvas = document.createElement('canvas');
@@ -18415,6 +18801,11 @@ function ensureExhaustFxCanvas() {
   if (exhaustFxCanvas.width !== cw || exhaustFxCanvas.height !== ch) {
     exhaustFxCanvas.width = cw; exhaustFxCanvas.height = ch;
   }
+  exhaustFxScale = scale;
+  if (!exhaustFxResizeBound) {
+    exhaustFxResizeBound = true;
+    window.addEventListener('resize', () => { if (exhaustFxCanvas && exhaustFxCanvas.isConnected) ensureExhaustFxCanvas(); });
+  }
   return { scale, cw, ch };
 }
 
@@ -18425,9 +18816,10 @@ function stepExhaustFxLoop(now) {
     return;
   }
   exhaustFxRaf = requestAnimationFrame(stepExhaustFxLoop);
+  if (document.hidden) { exhaustFxLastTs = now; return; }
   const dt = Math.min(0.05, Math.max(0.001, (now - exhaustFxLastTs) * 0.001));
   exhaustFxLastTs = now;
-  const { scale, cw, ch } = ensureExhaustFxCanvas();
+  const cw = exhaustFxCanvas.width, ch = exhaustFxCanvas.height, scale = exhaustFxScale;
   const ctx = exhaustFxCtx;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, cw, ch);
@@ -18599,6 +18991,47 @@ function setLeeAwakenedPortrait(img) {
   img.src = LEE_AWAKENED_PORTRAIT;
 }
 
+let activeFullscreenVfxCount = 0;
+function enterFullscreenVfx() {
+  activeFullscreenVfxCount++;
+  if (typeof document !== 'undefined' && document.body) document.body.classList.add('vfx-active');
+}
+function leaveFullscreenVfx() {
+  activeFullscreenVfxCount = Math.max(0, activeFullscreenVfxCount - 1);
+  if (activeFullscreenVfxCount === 0 && typeof document !== 'undefined' && document.body) {
+    document.body.classList.remove('vfx-active');
+  }
+}
+function triggerUnitClassAnim(el, cls) {
+  if (!el || !el.isConnected) return;
+  if (!el.classList.contains(cls)) {
+    el.classList.add(cls);
+    return;
+  }
+  el.classList.remove(cls);
+  requestAnimationFrame(() => { if (el.isConnected) el.classList.add(cls); });
+}
+function updateHeroVitalsFast(C) {
+  if (!G || !C) return;
+  const hpWrap = document.getElementById('hero-hp-wrap');
+  const hpFill = document.getElementById('hero-hp-fill');
+  const hpPoison = document.getElementById('hero-hp-poison');
+  const hpTxt = document.getElementById('hero-hp-txt');
+  const hpBlkShield = document.getElementById('hero-block-shield');
+  const hpBlkVal = document.getElementById('hero-block-val');
+  if (hpWrap) hpWrap.classList.toggle('has-block', C.block > 0);
+  if (hpFill) {
+    hpFill.style.width = `${(G.hp / G.maxHp) * 100}%`;
+    hpFill.classList.toggle('shielded', C.block > 0);
+    applyHpBarPoisonPreview(hpWrap, hpFill, hpPoison, G.hp, G.maxHp, C.poison, calcUpcomingHeroPoisonDmg(C));
+  }
+  if (hpTxt) hpTxt.textContent = `${G.hp}/${G.maxHp}`;
+  if (hpBlkShield && hpBlkVal) {
+    hpBlkShield.classList.toggle('show', C.block > 0);
+    hpBlkVal.textContent = C.block;
+  }
+}
+
 const LEE_CINEMATIC_MS = 3150;
 const LEE_ATTACK_TIMING = {
   triple: { duration: 1680, impacts: [340, 680, 1080] },
@@ -18631,13 +19064,18 @@ async function playLeeTransformation(title, token, onReveal = null) {
       <strong>${title}</strong>
     </div>`;
   setLeeAwakenedPortrait(effect.querySelector('.lee-transform-new'));
+  enterFullscreenVfx();
   document.body.appendChild(effect);
-  const revealAt = Math.round(LEE_CINEMATIC_MS * 0.84);
-  await sleep(revealAt);
-  if (token !== actionToken) { effect.remove(); return false; }
-  if (typeof onReveal === 'function') onReveal();
-  await sleep(LEE_CINEMATIC_MS - revealAt);
-  effect.remove();
+  try {
+    const revealAt = Math.round(LEE_CINEMATIC_MS * 0.84);
+    await sleep(revealAt);
+    if (token !== actionToken) return false;
+    if (typeof onReveal === 'function') onReveal();
+    await sleep(LEE_CINEMATIC_MS - revealAt);
+  } finally {
+    effect.remove();
+    leaveFullscreenVfx();
+  }
   if (token !== actionToken) return false;
   await voiceDone;
   return token === actionToken;
@@ -18651,26 +19089,54 @@ function beginLeeAttackAnimation(isHeavy, target) {
   const base = LEE_ATTACK_TIMING[move];
   const duration = Math.round(base.duration * scale);
   const impacts = base.impacts.map(t => Math.round(t * scale));
+  const vw = Math.max(320, window.innerWidth || 960);
+  const vh = Math.max(240, window.innerHeight || 540);
+  const sprEl = (target && target.id === 'hero-unit') ? (target.querySelector('#hero-sprite') || target) : target;
+  const anchor = sprEl ? sprEl.getBoundingClientRect() : { left: vw * 0.25, top: vh * 0.45, width: 100, height: 120 };
+  const strikeX = Math.max(44, Math.min(vw - 44, anchor.width > 0 ? (anchor.left + anchor.width * 0.5) : vw * 0.25));
+  const strikeY = Math.max(48, Math.min(vh - 64, anchor.height > 0 ? (anchor.top + anchor.height * 0.5) : vh * 0.45));
+  const edgePad = 10;
+  const maxHalfW = Math.max(48, Math.min(strikeX - edgePad, vw - strikeX - edgePad));
+  const maxHalfH = Math.max(48, Math.min(strikeY - edgePad, vh - strikeY - edgePad));
+  const safeR = Math.min(maxHalfW, maxHalfH);
+  const uid = ++aesVfxUid;
+
   const effect = document.createElement('div');
   effect.className = 'lee-cinematic lee-attack lee-' + move;
   effect.setAttribute('aria-hidden', 'true');
   effect.style.setProperty('--lee-duration', duration + 'ms');
-  const anchor = target ? target.getBoundingClientRect() : { left: window.innerWidth * 0.25, top: window.innerHeight * 0.45, width: 120, height: 140 };
-  effect.style.setProperty('--strike-x', (anchor.left + anchor.width * 0.5) + 'px');
-  effect.style.setProperty('--strike-y', (anchor.top + anchor.height * 0.46) + 'px');
+  effect.style.setProperty('--lee-scale', String(scale));
+  effect.style.setProperty('--strike-x', strikeX + 'px');
+  effect.style.setProperty('--strike-y', strikeY + 'px');
 
   let impactMarkup = '';
   let flashMarkup = '';
   if (isHeavy) {
     const jImp = Math.max(120, impacts[0] - Math.round(65 * scale));
+    const hpWrap = target?.querySelector?.('.unit-hp-wrap');
+    const hpTop = hpWrap ? hpWrap.getBoundingClientRect().top : (anchor.bottom + 8);
+    const beamDrop = Math.round(Math.max(22, Math.min(54, (anchor.height || 90) * 0.44, Math.max(22, hpTop - strikeY - 2))));
+    const beamW = Math.round(Math.max(66, Math.min(204, Math.min(vw, vh) * 0.21, maxHalfW * 1.46)));
+    const coreW = Math.round(beamW * 0.36);
+    const sealS = Math.round(Math.max(96, Math.min(330, (safeR * 2) / 1.54)));
+    const crackW = Math.round(Math.max(118, Math.min(410, maxHalfW * 1.66)));
+    const crackH = Math.round(crackW * 0.5);
+    const waveS = Math.round(Math.max(68, Math.min(210, (safeR * 2) / 2.04)));
     effect.style.setProperty('--judgment-impact', jImp + 'ms');
+    effect.style.setProperty('--lee-beam-w', beamW + 'px');
+    effect.style.setProperty('--lee-core-w', coreW + 'px');
+    effect.style.setProperty('--lee-beam-drop', beamDrop + 'px');
+    effect.style.setProperty('--lee-seal-s', sealS + 'px');
+    effect.style.setProperty('--lee-crack-w', crackW + 'px');
+    effect.style.setProperty('--lee-crack-h', crackH + 'px');
+    effect.style.setProperty('--lee-wave-s', waveS + 'px');
     const runeTicks = Array.from({ length: 12 }, (_, idx) => {
       const a = (idx * 30) * Math.PI / 180;
       return `<line x1="${(120 + Math.cos(a) * 86).toFixed(1)}" y1="${(120 + Math.sin(a) * 86).toFixed(1)}" x2="${(120 + Math.cos(a) * 104).toFixed(1)}" y2="${(120 + Math.sin(a) * 104).toFixed(1)}" stroke="${idx % 3 === 0 ? '#fde047' : '#ff2a6d'}" stroke-width="${idx % 3 === 0 ? 3 : 1.8}"/>`;
     }).join('');
     const sparks = Array.from({ length: 10 }, (_, i) => {
       const a = -150 + i * 33;
-      const r = 95 + (i % 3) * 44;
+      const r = Math.round(Math.min(safeR * 0.82, 72 + (i % 3) * 34));
       return `<i class="lee-spark" style="--delay:${jImp + 35 + (i % 4) * 24}ms;--sp-a:${a}deg;--sp-r:${r}px;"></i>`;
     }).join('');
     flashMarkup = `<div class="lee-impact-flash" style="--delay:${jImp}ms;"></div>`;
@@ -18692,6 +19158,7 @@ function beginLeeAttackAnimation(isHeavy, target) {
       </svg>
       <i class="lee-judgment-beam"></i>
       <i class="lee-judgment-core"></i>
+      <i class="lee-beam-impact-cap"></i>
       <svg class="lee-ground-cracks" viewBox="0 0 360 180">
         <g fill="none" stroke-linecap="round">
           <path d="M180 90 L118 52 L62 42 M180 90 L248 56 L306 44 M180 90 L98 112 L34 134 M180 90 L264 114 L328 136 M180 90 L146 146 L122 172 M180 90 L218 144 L244 170 M180 90 L180 34 L164 12" stroke="#ff2a6d" stroke-width="5.5" opacity="0.72"/>
@@ -18702,29 +19169,38 @@ function beginLeeAttackAnimation(isHeavy, target) {
       <i class="lee-judgment-wave-2"></i>
       ${sparks}`;
   } else {
+    const slashW = Math.round(Math.max(114, Math.min(430, Math.min(vw, vh) * 0.42, maxHalfW * 1.4, maxHalfH * 2.1)));
+    const slashH = Math.round(slashW * 0.47);
+    const lineW = Math.round(Math.max(108, Math.min(410, maxHalfW * 1.48)));
+    const ringS = Math.round(Math.max(66, Math.min(196, (safeR * 2) / 1.64)));
+    effect.style.setProperty('--lee-slash-w', slashW + 'px');
+    effect.style.setProperty('--lee-slash-h', slashH + 'px');
+    effect.style.setProperty('--lee-line-w', lineW + 'px');
+    effect.style.setProperty('--lee-ring-s', ringS + 'px');
     const angles = [-32, 28, 0];
     const slashD = Math.round(430 * scale);
-    flashMarkup = `<div class="lee-impact-flash" style="--delay:${Math.max(0, impacts[2] - 30)}ms;"></div>`;
+    const finDelay = Math.max(0, impacts[2] - Math.round(45 * scale));
+    flashMarkup = `<div class="lee-impact-flash" style="--delay:${Math.max(0, impacts[2] - 30)}ms;"></div><i class="lee-finisher-rift" style="--delay:${finDelay}ms;"></i>`;
     const slashes = impacts.map((impact, index) => {
       const d = Math.max(0, impact - Math.round(75 * scale));
       const ang = angles[index];
-      const gradId = 'leeSlG_' + index;
+      const gradId = `leeSlG_${uid}_${index}`;
       return `
         <svg class="lee-slash-svg" style="--delay:${d}ms;--angle:${ang}deg;--slash-d:${slashD}ms;" viewBox="0 0 360 170">
           <defs><linearGradient id="${gradId}" x1="0" y1="0.5" x2="1" y2="0.5"><stop offset="0%" stop-color="#ff2a6d" stop-opacity="0"/><stop offset="28%" stop-color="#ff2a6d"/><stop offset="66%" stop-color="#fde047"/><stop offset="94%" stop-color="#ffffff"/></linearGradient></defs>
+          <path d="M18 134 Q184 18 346 42 Q212 68 58 152 Z" fill="#ff2a6d" opacity="0.34" transform="translate(0,4)"/>
           <path d="M18 134 Q184 18 346 42 Q212 68 58 152 Z" fill="url(#${gradId})"/>
           <path d="M36 128 Q186 28 340 44" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/>
         </svg>
         <i class="lee-attack-slash" style="--delay:${d + 25}ms;--angle:${ang}deg;--slash-d:${slashD}ms;"></i>
         <i class="lee-slash-ring" style="--delay:${d + 35}ms;"></i>`;
     }).join('');
-    const finDelay = Math.max(0, impacts[2] - Math.round(45 * scale));
     const sparks = Array.from({ length: 8 }, (_, i) => {
       const a = -140 + i * 40;
-      const r = 85 + (i % 2) * 52;
+      const r = Math.round(Math.min(safeR * 0.82, 70 + (i % 2) * 42));
       return `<i class="lee-spark" style="--delay:${finDelay + 25 + (i % 3) * 20}ms;--sp-a:${a}deg;--sp-r:${r}px;"></i>`;
     }).join('');
-    impactMarkup = `${slashes}<i class="lee-finisher-rift" style="--delay:${finDelay}ms;"></i>${sparks}`;
+    impactMarkup = `${slashes}${sparks}`;
   }
 
   effect.innerHTML = `
@@ -18733,11 +19209,22 @@ function beginLeeAttackAnimation(isHeavy, target) {
     <div class="lee-attack-name">${isHeavy ? '終 焉 審 判' : '終 焉 三 連 斬'}</div>
     <div class="lee-impact">${impactMarkup}</div>`;
   const started = performance.now();
+  enterFullscreenVfx();
   document.body.appendChild(effect);
+  let cleaned = false;
+  const cleanup = () => {
+    if (cleaned) return;
+    cleaned = true;
+    effect.remove();
+    leaveFullscreenVfx();
+  };
   const waitUntil = ms => sleep(Math.max(0, started + ms - performance.now()));
   return {
+    impacts,
+    scale,
     waitForImpact: index => waitUntil(impacts[Math.min(index, impacts.length - 1)]),
     finish: async (aborted = false) => {
+      if (cleaned) return;
       if (aborted) {
         effect.style.transition = 'opacity .16s ease-out';
         effect.style.opacity = '0';
@@ -18745,7 +19232,7 @@ function beginLeeAttackAnimation(isHeavy, target) {
       } else {
         await waitUntil(duration);
       }
-      effect.remove();
+      cleanup();
     }
   };
 }
@@ -18755,9 +19242,23 @@ function beginWangAttackAnimation(intent, target) {
   const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const scale = reduced ? 0.48 : (fastModeEnabled ? 0.64 : 1);
   const move = intent.wangFinalBarrage ? 'final' : (intent.wangMove === 'rock' ? 'rock' : 'fist');
-  const anchor = target ? target.getBoundingClientRect() : { left: window.innerWidth * 0.25, top: window.innerHeight * 0.45, width: 120, height: 140 };
-  const strikeX = anchor.left + anchor.width * 0.5;
-  const strikeY = anchor.top + anchor.height * 0.46;
+  const vw = Math.max(320, window.innerWidth || 960);
+  const vh = Math.max(240, window.innerHeight || 540);
+  const sprEl = (target && target.id === 'hero-unit') ? (target.querySelector('#hero-sprite') || target) : target;
+  const anchor = sprEl ? sprEl.getBoundingClientRect() : { left: vw * 0.25, top: vh * 0.45, width: 100, height: 120 };
+  const strikeX = Math.max(44, Math.min(vw - 44, anchor.width > 0 ? (anchor.left + anchor.width * 0.5) : vw * 0.25));
+  const strikeY = Math.max(48, Math.min(vh - 64, anchor.height > 0 ? (anchor.top + anchor.height * 0.5) : vh * 0.45));
+  const edgePad = 10;
+  const maxHalfW = Math.max(48, Math.min(strikeX - edgePad, vw - strikeX - edgePad));
+  const maxHalfH = Math.max(48, Math.min(strikeY - edgePad, vh - strikeY - edgePad));
+  const safeR = Math.min(maxHalfW, maxHalfH);
+  const ringS = Math.round(Math.max(66, Math.min(210, (safeR * 2) / 2.02)));
+  const uid = ++aesVfxUid;
+
+  const fx = document.createElement('div');
+  fx.className = 'wang-attack wang-' + move;
+  fx.setAttribute('aria-hidden', 'true');
+  fx.style.setProperty('--wang-ring-s', ringS + 'px');
 
   let impacts = [];
   let duration = 1120;
@@ -18770,18 +19271,32 @@ function beginWangAttackAnimation(intent, target) {
     duration = Math.round(1180 * scale);
     const slamStart = Math.round(160 * scale);
     const slamDur = Math.round(760 * scale);
+    const lockS = Math.round(Math.max(94, Math.min(290, (safeR * 2) / 1.56)));
+    const fistS = Math.round(Math.max(104, Math.min(310, Math.min(vw, vh) * 0.34, safeR * 1.62)));
+    const cracksS = Math.round(Math.max(114, Math.min(430, (safeR * 2) / 1.18)));
+    const fistDx = Math.round(Math.max(44, Math.min(175, vw - strikeX - fistS * 0.55)));
+    const fistDy = -Math.round(Math.max(36, Math.min(150, strikeY - fistS * 0.52)));
+    fx.style.setProperty('--wang-lock-s', lockS + 'px');
+    fx.style.setProperty('--wang-fist-s', fistS + 'px');
+    fx.style.setProperty('--wang-fist-dx', fistDx + 'px');
+    fx.style.setProperty('--wang-fist-dy', fistDy + 'px');
+    fx.style.setProperty('--wang-cracks-s', cracksS + 'px');
     const tags = ['0xFF', 'NULL', 'ERR!', '0101', 'VOID', 'SYS', '0x45', 'DROP', 'HALT', 'BREACH'];
     const shards = tags.map((txt, i) => {
       const a = (i / tags.length) * Math.PI * 2 + 0.25;
-      const dist = 105 + (i % 3) * 44;
-      const sx = Math.round(Math.cos(a) * dist);
-      const sy = Math.round(Math.sin(a) * dist);
+      const dist = Math.min(safeR * 0.88, 86 + (i % 3) * 34);
+      const sx = Math.round(Math.max(34 - strikeX, Math.min(vw - 34 - strikeX, Math.cos(a) * dist)));
+      const sy = Math.round(Math.max(22 - strikeY, Math.min(vh - 22 - strikeY, Math.sin(a) * dist)));
       const col = i % 3 === 0 ? '#00f0ff' : (i % 3 === 1 ? '#ff2a6d' : '#f8fafc');
       return `<span class="wang-glitch-shard" style="--delay:${imp + (i % 4) * 20}ms;--sx:${sx}px;--sy:${sy}px;--sr:${(i % 2 ? 1 : -1) * (18 + i * 7)}deg;--sh-c:${col};">${txt}</span>`;
     }).join('');
+    const fistG = `wangFistG_${uid}`;
+    const crackPath = 'M160 160 L96 78 L42 52 M160 160 L236 86 L286 48 M160 160 L64 168 L18 192 M160 160 L256 172 L304 198 M160 160 L114 246 L72 296 M160 160 L214 244 L262 294 M160 160 L166 56 L184 18';
+    const fistOutline = 'M54 94 L72 52 L106 46 L142 52 L176 74 L184 114 L162 152 L120 174 L68 164 L44 130 Z';
     extraLayer = `<div class="wang-attack-flash" style="--delay:${imp - 20}ms;--fl-d:${Math.round(340 * scale)}ms;"></div>`;
     markup = `
       <svg class="wang-fist-lock" style="--fist-impact:${imp}ms;" viewBox="0 0 220 220">
+        <path d="M22 66 V22 H66 M154 22 H198 V66 M198 154 V198 H154 M66 198 H22 V154" fill="none" stroke="#ff2a6d" stroke-width="4.5" opacity="0.52" transform="translate(3,0)"/>
         <path d="M22 66 V22 H66 M154 22 H198 V66 M198 154 V198 H154 M66 198 H22 V154" fill="none" stroke="#00f0ff" stroke-width="4.5"/>
         <circle cx="110" cy="110" r="68" fill="none" stroke="#ff2a6d" stroke-width="2.5" stroke-dasharray="14 10"/>
         <line x1="110" y1="24" x2="110" y2="54" stroke="#ffffff" stroke-width="2.5"/>
@@ -18791,16 +19306,20 @@ function beginWangAttackAnimation(intent, target) {
       </svg>
       <svg class="wang-cracks-svg" style="--fist-impact:${imp}ms;" viewBox="0 0 320 320">
         <g fill="none" stroke-linecap="round">
-          <path d="M160 160 L96 78 L42 52 M160 160 L236 86 L286 48 M160 160 L64 168 L18 192 M160 160 L256 172 L304 198 M160 160 L114 246 L72 296 M160 160 L214 244 L262 294 M160 160 L166 56 L184 18" stroke="#090511" stroke-width="7"/>
-          <path d="M160 160 L96 78 L42 52 M160 160 L236 86 L286 48 M160 160 L64 168 L18 192 M160 160 L256 172 L304 198 M160 160 L114 246 L72 296 M160 160 L214 244 L262 294 M160 160 L166 56 L184 18" stroke="#ffffff" stroke-width="2.8"/>
+          <path d="${crackPath}" stroke="#00f0ff" stroke-width="5.5" opacity="0.62" transform="translate(-3,0)"/>
+          <path d="${crackPath}" stroke="#ff2a6d" stroke-width="5.5" opacity="0.66" transform="translate(3,0)"/>
+          <path d="${crackPath}" stroke="#090511" stroke-width="6.5"/>
+          <path d="${crackPath}" stroke="#ffffff" stroke-width="2.6"/>
           <polygon points="160,118 202,146 190,194 134,196 118,148" stroke="#00f0ff" stroke-width="2.2" opacity="0.85"/>
           <polygon points="160,88 228,136 208,218 116,222 92,140" stroke="#ff2a6d" stroke-width="1.8" opacity="0.72"/>
         </g>
       </svg>
       <svg class="wang-fist-svg" style="--fist-start:${slamStart}ms;--fist-slam-d:${slamDur}ms;" viewBox="0 0 220 220">
-        <defs><linearGradient id="wangFistG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#67e8f9"/><stop offset="48%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ff2a6d"/></linearGradient></defs>
-        <g fill="#090511" stroke="url(#wangFistG)" stroke-width="4" stroke-linejoin="miter">
-          <path d="M54 94 L72 52 L106 46 L142 52 L176 74 L184 114 L162 152 L120 174 L68 164 L44 130 Z"/>
+        <defs><linearGradient id="${fistG}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#67e8f9"/><stop offset="48%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ff2a6d"/></linearGradient></defs>
+        <path d="${fistOutline}" fill="#00f0ff" opacity="0.48" transform="translate(-6,2)"/>
+        <path d="${fistOutline}" fill="#ff2a6d" opacity="0.52" transform="translate(6,-2)"/>
+        <g fill="#090511" stroke="url(#${fistG})" stroke-width="4" stroke-linejoin="miter">
+          <path d="${fistOutline}"/>
           <path d="M72 52 L88 106 M106 46 L116 106 M142 52 L144 108"/>
           <path d="M46 118 L106 104 L126 122 L88 148 L52 142 Z" fill="#140822"/>
           <path d="M168 70 L206 38 L214 68 L178 102 Z" fill="#1a0928"/>
@@ -18819,17 +19338,25 @@ function beginWangAttackAnimation(intent, target) {
     const step = Math.round(80 * scale);
     for (let i = 0; i < 15; i++) impacts.push(start + i * step);
     duration = impacts[14] + Math.round(360 * scale);
+    const eqS = Math.round(Math.max(98, Math.min(310, (safeR * 2) / 1.54)));
+    const slashW = Math.round(Math.max(108, Math.min(390, maxHalfW * 1.42, Math.min(vw, vh) * 0.36)));
+    const boltS = Math.round(Math.max(92, Math.min(280, (safeR * 2) / 1.24)));
+    const oxMag = Math.round(Math.min(36, slashW * 0.14));
+    const oyStep = Math.round(Math.min(12, maxHalfH * 0.09));
+    fx.style.setProperty('--wang-eq-s', eqS + 'px');
+    fx.style.setProperty('--wang-slash-w', slashW + 'px');
+    fx.style.setProperty('--wang-bolt-s', boltS + 'px');
     const angles = [-48, 34, -22, 54, -60, 18, -36, 42, -12, 62, -44, 26, -56, 38, 0];
     const slashes = impacts.map((t, i) => {
       const cyanFirst = i % 2 === 0;
       const d = Math.max(0, t - Math.round(48 * scale));
-      const ox = (i % 2 === 0 ? 44 : -44);
-      const oy = ((i % 5) - 2) * 14;
+      const ox = (i % 2 === 0 ? oxMag : -oxMag);
+      const oy = ((i % 5) - 2) * oyStep;
       return `<i class="wang-rock-slash" style="--delay:${d}ms;--angle:${angles[i]}deg;--ox:${ox}px;--oy:${oy}px;--rk-c:${cyanFirst ? '#00f0ff' : '#ff2a6d'};--rk-c2:${cyanFirst ? '#ff2a6d' : '#00f0ff'};"></i>`;
     }).join('');
     const bolts = [2, 6, 10, 14].map((idx, k) => {
       const d = Math.max(0, impacts[idx] - Math.round(35 * scale));
-      return `<svg class="wang-rock-bolt" style="--delay:${d}ms;--angle:${[-24, 32, -46, 12][k]}deg;" viewBox="0 0 180 180"><path d="M18 32 L78 72 L58 94 L118 116 L96 138 L164 156" fill="none" stroke="${k % 2 ? '#ff2a6d' : '#00f0ff'}" stroke-width="5" stroke-linejoin="miter"/><path d="M18 32 L78 72 L58 94 L118 116 L96 138 L164 156" fill="none" stroke="#ffffff" stroke-width="2.2"/></svg>`;
+      return `<svg class="wang-rock-bolt" style="--delay:${d}ms;--angle:${[-24, 32, -46, 12][k]}deg;" viewBox="0 0 180 180"><path d="M18 32 L78 72 L58 94 L118 116 L96 138 L164 156" fill="none" stroke="${k % 2 ? '#00f0ff' : '#ff2a6d'}" stroke-width="5" opacity="0.58" transform="translate(-3,0)"/><path d="M18 32 L78 72 L58 94 L118 116 L96 138 L164 156" fill="none" stroke="${k % 2 ? '#ff2a6d' : '#00f0ff'}" stroke-width="5" stroke-linejoin="miter"/><path d="M18 32 L78 72 L58 94 L118 116 L96 138 L164 156" fill="none" stroke="#ffffff" stroke-width="2.2"/></svg>`;
     }).join('');
     const fin = impacts[14];
     extraLayer = `<div class="wang-attack-flash" style="--delay:${fin - 15}ms;--fl-d:${Math.round(320 * scale)}ms;"></div>`;
@@ -18848,29 +19375,43 @@ function beginWangAttackAnimation(intent, target) {
     }
     const climax = impacts[14];
     duration = climax + Math.round(540 * scale);
+    const haloS = Math.round(Math.max(102, Math.min(420, (safeR * 2) / 1.74)));
+    const collapseS = Math.round(Math.max(112, Math.min(460, (safeR * 2) / 1.6)));
+    const slashW = Math.round(Math.max(118, Math.min(480, maxHalfW * 1.48, Math.min(vw, vh) * 0.44)));
+    const oxMag = Math.round(Math.min(42, slashW * 0.14));
+    const oyStep = Math.round(Math.min(14, maxHalfH * 0.1));
+    fx.style.setProperty('--wang-halo-s', haloS + 'px');
+    fx.style.setProperty('--wang-collapse-s', collapseS + 'px');
+    fx.style.setProperty('--wang-slash-w', slashW + 'px');
     const slashes = impacts.map((t, i) => {
       const d = Math.max(0, t - Math.round(50 * scale));
       const ang = ((i * 47) % 160) - 80;
       const cyanFirst = i % 2 === 0;
-      return `<i class="wang-rock-slash is-final" style="--delay:${d}ms;--angle:${ang}deg;--ox:${cyanFirst ? 56 : -56}px;--oy:${((i % 3) - 1) * 16}px;--rk-c:${cyanFirst ? '#00f0ff' : '#ff2a6d'};--rk-c2:${cyanFirst ? '#ff2a6d' : '#00f0ff'};"></i>`;
+      return `<i class="wang-rock-slash is-final" style="--delay:${d}ms;--angle:${ang}deg;--ox:${cyanFirst ? oxMag : -oxMag}px;--oy:${((i % 3) - 1) * oyStep}px;--rk-c:${cyanFirst ? '#00f0ff' : '#ff2a6d'};--rk-c2:${cyanFirst ? '#ff2a6d' : '#00f0ff'};"></i>`;
     }).join('');
+    // 限制撕裂光帶在主舞台安全區（16%–62%），避免壓住底部「結束回合」與能量球
+    const tearYs = [16, 25, 34, 43, 52, 61];
     const tears = [0, 3, 6, 9, 12, 14].map((idx, k) => {
       const d = Math.max(0, impacts[idx] - Math.round(20 * scale));
-      return `<div class="wang-tear-bar" style="--delay:${d}ms;--ty:${18 + k * 13}%;--th:${idx === 14 ? 10 : 4}px;"></div>`;
+      return `<div class="wang-tear-bar" style="--delay:${d}ms;--ty:${tearYs[k]}%;--th:${idx === 14 ? 8 : 4}px;"></div>`;
     }).join('');
     extraLayer = `
       ${tears}
       <div class="wang-attack-flash" style="--delay:${impacts[7]}ms;--fl-d:${Math.round(220 * scale)}ms;"></div>
       <div class="wang-attack-flash" style="--delay:${climax - 20}ms;--fl-d:${Math.round(460 * scale)}ms;"></div>`;
+    const starOuter = '160,8 184,126 312,160 184,194 160,312 136,194 8,160 136,126';
     markup = `
       <svg class="wang-final-halo" viewBox="0 0 280 280">
+        <circle cx="140" cy="140" r="122" fill="none" stroke="#ff2a6d" stroke-width="3" stroke-dasharray="22 10" opacity="0.52" transform="translate(4,0)"/>
         <circle cx="140" cy="140" r="122" fill="none" stroke="#00f0ff" stroke-width="3" stroke-dasharray="22 10"/>
         <circle cx="140" cy="140" r="96" fill="none" stroke="#ff2a6d" stroke-width="2.5" stroke-dasharray="10 14"/>
         <polygon points="140,16 248,140 140,264 32,140" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.82"/>
       </svg>
       ${slashes}
       <svg class="wang-final-collapse" style="--climax-delay:${Math.max(0, climax - Math.round(45 * scale))}ms;" viewBox="0 0 320 320">
-        <polygon points="160,8 184,126 312,160 184,194 160,312 136,194 8,160 136,126" fill="#ffffff"/>
+        <polygon points="${starOuter}" fill="#00f0ff" opacity="0.58" transform="translate(-7,0)"/>
+        <polygon points="${starOuter}" fill="#ff2a6d" opacity="0.62" transform="translate(7,0)"/>
+        <polygon points="${starOuter}" fill="#ffffff"/>
         <polygon points="160,44 178,136 276,160 178,184 160,276 142,184 44,160 142,136" fill="#090511" stroke="#00f0ff" stroke-width="3"/>
         <circle cx="160" cy="160" r="34" fill="#ff2a6d"/>
         <circle cx="160" cy="160" r="16" fill="#ffffff"/>
@@ -18879,26 +19420,35 @@ function beginWangAttackAnimation(intent, target) {
       <i class="wang-ring-crimson" style="--delay:${climax + 40}ms;--ring-d:${Math.round(600 * scale)}ms;"></i>`;
   }
 
-  const fx = document.createElement('div');
-  fx.className = 'wang-attack wang-' + move;
-  fx.setAttribute('aria-hidden', 'true');
   fx.style.setProperty('--wang-duration', duration + 'ms');
+  fx.style.setProperty('--wang-scale', String(scale));
   fx.style.setProperty('--strike-x', strikeX + 'px');
   fx.style.setProperty('--strike-y', strikeY + 'px');
   fx.innerHTML = `<div class="wang-attack-veil"></div>${extraLayer}<div class="wang-impact">${markup}</div>`;
   const started = performance.now();
+  enterFullscreenVfx();
   document.body.appendChild(fx);
+  let cleaned = false;
+  const cleanup = () => {
+    if (cleaned) return;
+    cleaned = true;
+    fx.remove();
+    leaveFullscreenVfx();
+  };
   const waitUntil = ms => sleep(Math.max(0, started + ms - performance.now()));
   return {
+    impacts,
+    scale,
     waitForImpact: index => waitUntil(impacts[Math.min(index, impacts.length - 1)]),
     finish: async (aborted = false) => {
+      if (cleaned) return;
       if (aborted) {
         fx.classList.add('is-aborting');
         await sleep(160);
       } else {
         await waitUntil(duration);
       }
-      fx.remove();
+      cleanup();
     }
   };
 }
@@ -18906,21 +19456,27 @@ function beginWangAttackAnimation(intent, target) {
 async function playLeeAwakenAnimation(bossEl, heroEl, opts = {}, token = actionToken) {
   if (typeof document === 'undefined' || !document.body) return token === actionToken;
   const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const scale = reduced ? 0.4 : (fastModeEnabled ? 0.62 : 1);
-  const durMs = Math.round(1120 * scale);
+  const scale = reduced ? 0.42 : (fastModeEnabled ? 0.62 : 1);
+  const durMs = Math.round(1240 * scale);
   const burstMs = Math.round(280 * scale);
   const debuffMs = Math.round(460 * scale);
-  const br = bossEl ? bossEl.getBoundingClientRect() : { left: window.innerWidth * 0.72, top: window.innerHeight * 0.44, width: 140, height: 160 };
-  const hr = heroEl ? heroEl.getBoundingClientRect() : { left: window.innerWidth * 0.24, top: window.innerHeight * 0.46, width: 120, height: 140 };
-  const bx = br.left + br.width * 0.5;
-  const by = br.top + br.height * 0.48;
-  const hx = hr.left + hr.width * 0.5;
-  const hy = hr.top + hr.height * 0.48;
+  const vw = Math.max(320, window.innerWidth || 960);
+  const vh = Math.max(240, window.innerHeight || 540);
+  const artEl = bossEl?.querySelector?.('.lee-combat-art') || bossEl;
+  const hSpr = heroEl?.querySelector?.('#hero-sprite') || heroEl;
+  const br = artEl ? artEl.getBoundingClientRect() : { left: vw * 0.72, top: vh * 0.44, width: 140, height: 160 };
+  const hr = hSpr ? hSpr.getBoundingClientRect() : { left: vw * 0.24, top: vh * 0.46, width: 100, height: 120 };
+  const bx = Math.max(48, Math.min(vw - 48, br.width > 0 ? (br.left + br.width * 0.5) : vw * 0.72));
+  const by = Math.max(48, Math.min(vh - 48, br.height > 0 ? (br.top + br.height * 0.48) : vh * 0.44));
+  const hx = Math.max(48, Math.min(vw - 48, hr.width > 0 ? (hr.left + hr.width * 0.5) : vw * 0.24));
+  const hy = Math.max(48, Math.min(vh - 48, hr.height > 0 ? (hr.top + hr.height * 0.5) : vh * 0.48));
+  const bSafeR = Math.max(50, Math.min(bx - 12, vw - bx - 12, by - 12, vh - by - 12));
+  const hSafeR = Math.max(48, Math.min(hx - 12, vw - hx - 12, hy - 12, vh - hy - 12));
 
   const embers = Array.from({ length: 12 }, (_, i) => {
-    const ex = Math.round(((i / 11) - 0.5) * 150);
-    const ey = 25 + (i % 3) * 18;
-    const edx = Math.round(((i % 2 ? 1 : -1)) * (12 + (i % 4) * 9));
+    const ex = Math.round(((i / 11) - 0.5) * Math.min(140, bSafeR * 1.4));
+    const ey = 20 + (i % 3) * 16;
+    const edx = Math.round(((i % 2 ? 1 : -1)) * (12 + (i % 4) * 8));
     const ec = i % 3 === 0 ? '#fde047' : (i % 3 === 1 ? '#ff2a6d' : '#fffbeb');
     return `<i class="lee-awaken-ember" style="--ex:${ex}px;--ey:${ey}px;--edx:${edx}px;--esz:${5 + (i % 3) * 2}px;--ec:${ec};--delay:${Math.round((60 + (i % 5) * 55) * scale)}ms;"></i>`;
   }).join('');
@@ -18933,8 +19489,14 @@ async function playLeeAwakenAnimation(bossEl, heroEl, opts = {}, token = actionT
   fx.className = 'lee-awaken-fx';
   fx.setAttribute('aria-hidden', 'true');
   fx.style.setProperty('--aw-dur', durMs + 'ms');
+  fx.style.setProperty('--aw-scale', String(scale));
   fx.style.setProperty('--aw-burst', burstMs + 'ms');
   fx.style.setProperty('--aw-debuff', debuffMs + 'ms');
+  fx.style.setProperty('--aw-pillar-w', Math.round(Math.max(66, Math.min(196, bSafeR * 1.35))) + 'px');
+  fx.style.setProperty('--aw-crown-s', Math.round(Math.max(96, Math.min(310, (bSafeR * 2) / 1.32))) + 'px');
+  fx.style.setProperty('--aw-shield-s', Math.round(Math.max(88, Math.min(260, (bSafeR * 2) / 1.24))) + 'px');
+  fx.style.setProperty('--aw-wave-s', Math.round(Math.max(66, Math.min(200, (bSafeR * 2) / 2.0))) + 'px');
+  fx.style.setProperty('--aw-hero-s', Math.round(Math.max(68, Math.min(196, (hSafeR * 2) / 1.56))) + 'px');
   fx.style.setProperty('--bx', bx + 'px');
   fx.style.setProperty('--by', by + 'px');
   fx.style.setProperty('--hx', hx + 'px');
@@ -18966,17 +19528,19 @@ async function playLeeAwakenAnimation(bossEl, heroEl, opts = {}, token = actionT
     ${opts.hasDebuff ? '<div class="lee-awaken-hero"><i class="lee-awaken-pressure"></i></div>' : ''}`;
 
   if (bossEl) {
-    bossEl.classList.remove('lee-awaken-surge');
-    void bossEl.offsetWidth;
-    bossEl.classList.add('lee-awaken-surge');
+    bossEl.style.setProperty('--aw-scale', String(scale));
+    triggerUnitClassAnim(bossEl, 'lee-awaken-surge');
   }
+  enterFullscreenVfx();
   document.body.appendChild(fx);
   try {
     await sleep(durMs);
     return token === actionToken;
   } finally {
     fx.remove();
+    leaveFullscreenVfx();
     bossEl?.classList.remove('lee-awaken-surge');
+    bossEl?.style.removeProperty('--aw-scale');
   }
 }
 
@@ -18984,14 +19548,20 @@ async function playWangHypeAnimation(bossEl, heroEl, token = actionToken) {
   if (typeof document === 'undefined' || !document.body) return token === actionToken;
   const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const scale = reduced ? 0.42 : (fastModeEnabled ? 0.62 : 1);
-  const durMs = Math.round(1180 * scale);
+  const durMs = Math.round(1300 * scale);
   const debuffMs = Math.round(520 * scale);
-  const br = bossEl ? bossEl.getBoundingClientRect() : { left: window.innerWidth * 0.72, top: window.innerHeight * 0.44, width: 140, height: 160 };
-  const hr = heroEl ? heroEl.getBoundingClientRect() : { left: window.innerWidth * 0.24, top: window.innerHeight * 0.46, width: 120, height: 140 };
-  const bx = br.left + br.width * 0.5;
-  const by = br.top + br.height * 0.48;
-  const hx = hr.left + hr.width * 0.5;
-  const hy = hr.top + hr.height * 0.48;
+  const vw = Math.max(320, window.innerWidth || 960);
+  const vh = Math.max(240, window.innerHeight || 540);
+  const artEl = bossEl?.querySelector?.('.wang-primordial-art') || bossEl;
+  const hSpr = heroEl?.querySelector?.('#hero-sprite') || heroEl;
+  const br = artEl ? artEl.getBoundingClientRect() : { left: vw * 0.72, top: vh * 0.44, width: 140, height: 160 };
+  const hr = hSpr ? hSpr.getBoundingClientRect() : { left: vw * 0.24, top: vh * 0.46, width: 100, height: 120 };
+  const bx = Math.max(48, Math.min(vw - 48, br.width > 0 ? (br.left + br.width * 0.5) : vw * 0.72));
+  const by = Math.max(48, Math.min(vh - 48, br.height > 0 ? (br.top + br.height * 0.48) : vh * 0.44));
+  const hx = Math.max(48, Math.min(vw - 48, hr.width > 0 ? (hr.left + hr.width * 0.5) : vw * 0.24));
+  const hy = Math.max(48, Math.min(vh - 48, hr.height > 0 ? (hr.top + hr.height * 0.5) : vh * 0.48));
+  const bSafeR = Math.max(50, Math.min(bx - 12, vw - bx - 12, by - 12, vh - by - 12));
+  const hSafeR = Math.max(48, Math.min(hx - 12, vw - hx - 12, hy - 12, vh - hy - 12));
 
   const eqBars = Array.from({ length: 24 }, (_, idx) => {
     const a = (idx * 15) * Math.PI / 180;
@@ -19004,16 +19574,22 @@ async function playWangHypeAnimation(bossEl, heroEl, token = actionToken) {
   const syms = ['♪', '★', '⚡', '+STR', '♫', '✦', 'HYPE', '★', '♪', '⚡', '✦', '2X', '♫', '★', '⚡', '♪'];
   const confetti = syms.map((s, i) => {
     const a = (i / syms.length) * Math.PI * 2 + 0.14;
-    const dist = 108 + (i % 3) * 46;
+    const dist = Math.min(bSafeR * 0.9, 92 + (i % 3) * 34);
+    const cx = Math.round(Math.max(24 - bx, Math.min(vw - 24 - bx, Math.cos(a) * dist)));
+    const cy = Math.round(Math.max(22 - by, Math.min(vh - 22 - by, Math.sin(a) * dist)));
     const col = i % 3 === 0 ? '#00f0ff' : (i % 3 === 1 ? '#ff2a6d' : '#fde047');
-    return `<span class="wang-hype-confetti" style="--delay:${Math.round((90 + (i % 5) * 48) * scale)}ms;--cx:${Math.round(Math.cos(a) * dist)}px;--cy:${Math.round(Math.sin(a) * dist)}px;--cr:${(i % 2 ? 1 : -1) * (80 + i * 19)}deg;--cc:${col};">${s}</span>`;
+    return `<span class="wang-hype-confetti" style="--delay:${Math.round((90 + (i % 5) * 48) * scale)}ms;--cx:${cx}px;--cy:${cy}px;--cr:${(i % 2 ? 1 : -1) * (80 + i * 19)}deg;--cc:${col};">${s}</span>`;
   }).join('');
 
   const fx = document.createElement('div');
   fx.className = 'wang-hype-fx';
   fx.setAttribute('aria-hidden', 'true');
   fx.style.setProperty('--wh-dur', durMs + 'ms');
+  fx.style.setProperty('--wh-scale', String(scale));
   fx.style.setProperty('--wh-debuff', debuffMs + 'ms');
+  fx.style.setProperty('--wh-eq-s', Math.round(Math.max(102, Math.min(340, (bSafeR * 2) / 1.38))) + 'px');
+  fx.style.setProperty('--wh-wave-s', Math.round(Math.max(66, Math.min(200, (bSafeR * 2) / 2.0))) + 'px');
+  fx.style.setProperty('--wh-hero-s', Math.round(Math.max(68, Math.min(200, (hSafeR * 2) / 1.72))) + 'px');
   fx.style.setProperty('--bx', bx + 'px');
   fx.style.setProperty('--by', by + 'px');
   fx.style.setProperty('--hx', hx + 'px');
@@ -19037,17 +19613,302 @@ async function playWangHypeAnimation(bossEl, heroEl, token = actionToken) {
     <div class="wang-hype-hero"><i class="wang-hype-debuff"></i></div>`;
 
   if (bossEl) {
-    bossEl.classList.remove('wang-hype-groove');
-    void bossEl.offsetWidth;
-    bossEl.classList.add('wang-hype-groove');
+    bossEl.style.setProperty('--wh-scale', String(scale));
+    triggerUnitClassAnim(bossEl, 'wang-hype-groove');
   }
+  enterFullscreenVfx();
   document.body.appendChild(fx);
   try {
     await sleep(durMs);
     return token === actionToken;
   } finally {
     fx.remove();
+    leaveFullscreenVfx();
     bossEl?.classList.remove('wang-hype-groove');
+    bossEl?.style.removeProperty('--wh-scale');
+  }
+}
+
+async function playWangAllEndAnimation(bossEl, heroEl, token = actionToken) {
+  if (typeof document === 'undefined' || !document.body) return token === actionToken;
+  const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const scale = reduced ? 0.44 : (fastModeEnabled ? 0.64 : 1);
+  const durMs = Math.round(1580 * scale);
+  const climaxMs = Math.round(880 * scale);
+  const vw = Math.max(320, window.innerWidth || 960);
+  const vh = Math.max(240, window.innerHeight || 540);
+  const artEl = bossEl?.querySelector('.wang-primordial-art') || bossEl;
+  const br = artEl ? artEl.getBoundingClientRect() : { left: vw * 0.72, top: vh * 0.44, width: 150, height: 180 };
+  const hr = heroEl ? heroEl.getBoundingClientRect() : { left: vw * 0.24, top: vh * 0.48, width: 120, height: 140 };
+  const bx = Math.max(48, Math.min(vw - 48, br.width > 0 ? (br.left + br.width * 0.5) : vw * 0.72));
+  const by = Math.max(48, Math.min(vh - 48, br.height > 0 ? (br.top + br.height * 0.48) : vh * 0.44));
+  const hx = Math.max(48, Math.min(vw - 48, hr.width > 0 ? (hr.left + hr.width * 0.5) : vw * 0.24));
+  const hy = Math.max(48, Math.min(vh - 48, hr.height > 0 ? (hr.top + hr.height * 0.48) : vh * 0.48));
+  const edgePad = 14;
+  const edgeSpace = Math.min(bx - edgePad, vw - bx - edgePad, by - edgePad, vh - by - edgePad);
+  const safeR = Math.max(54, Math.min(205, edgeSpace));
+  const ringSize = Math.round(Math.max(82, Math.min(256, (safeR * 2) / 1.62)));
+  const coreSize = Math.round(Math.max(70, Math.min(220, safeR * 1.24, Math.min(vw, vh) * 0.28)));
+  const blastSize = Math.round(Math.max(76, Math.min(226, safeR * 1.1)));
+  const hEdgeSpace = Math.min(hx - edgePad, vw - hx - edgePad, hy - edgePad, vh - hy - edgePad);
+  const heroRingSize = Math.round(Math.max(72, Math.min(210, hEdgeSpace * 1.32)));
+  const maxRx = Math.max(58, Math.min(210, Math.min(bx - 36, vw - bx - 36)));
+  const maxRy = Math.max(48, Math.min(165, Math.min(by - 28, vh - by - 28)));
+
+  const shardTags = ['0xFF', 'END', 'NULL', '+99', 'VOID', '0101', 'ERR!', 'SYS', 'HALT', '0x666', 'EOF', 'DROP', 'FATAL', 'CORE'];
+  const shards = shardTags.map((txt, i) => {
+    // 雙側漩渦夾角：避開正上方意圖文字與正下方名稱牌，集中自左右弧線坍縮吸入
+    const side = i % 2 === 0 ? 0 : 1;
+    const idxInSide = Math.floor(i / 2);
+    const spread = ((idxInSide / 6) - 0.5) * 2.15; // ±61.6° 雙側扇形
+    const a = side === 0 ? spread : (Math.PI + spread);
+    const radial = 0.68 + (i % 3) * 0.14;
+    const rawSx = Math.round(Math.cos(a) * maxRx * radial);
+    const rawSy = Math.round(Math.sin(a) * maxRy * radial);
+    const sx = Math.max(36 - bx, Math.min(vw - 36 - bx, rawSx));
+    const sy = Math.max(24 - by, Math.min(vh - 24 - by, rawSy));
+    const col = i % 3 === 0 ? '#00f0ff' : (i % 3 === 1 ? '#ff2a6d' : '#f8fafc');
+    return `<span class="wang-allend-shard" style="--delay:${Math.round((40 + (i % 5) * 32) * scale)}ms;--sx:${sx}px;--sy:${sy}px;--sr:${(i % 2 ? 1 : -1) * (16 + i * 5)}deg;--sc:${col};">${txt}</span>`;
+  }).join('');
+  const tears = [18, 34, 48, 63, 79].map((ty, k) => {
+    const delay = Math.max(0, climaxMs - Math.round((80 - k * 24) * scale));
+    const tx = k % 2 === 0 ? '-26%' : '26%';
+    return `<div class="wang-allend-tear" style="--delay:${delay}ms;--ty:${ty}%;--th:${k === 2 ? 8 : 4}px;--tx:${tx};"></div>`;
+  }).join('');
+
+  const fx = document.createElement('div');
+  fx.className = 'wang-allend-fx';
+  fx.setAttribute('aria-hidden', 'true');
+  fx.style.setProperty('--wa-dur', durMs + 'ms');
+  fx.style.setProperty('--wa-scale', String(scale));
+  fx.style.setProperty('--wa-climax', climaxMs + 'ms');
+  fx.style.setProperty('--wa-ring', ringSize + 'px');
+  fx.style.setProperty('--wa-core', coreSize + 'px');
+  fx.style.setProperty('--wa-blast', blastSize + 'px');
+  fx.style.setProperty('--wa-hring', heroRingSize + 'px');
+  fx.style.setProperty('--bx', bx + 'px');
+  fx.style.setProperty('--by', by + 'px');
+  fx.style.setProperty('--hx', hx + 'px');
+  fx.style.setProperty('--hy', hy + 'px');
+  fx.innerHTML = `
+    <div class="wang-allend-veil"></div>
+    <canvas class="wang-allend-noise"></canvas>
+    ${tears}
+    <div class="wang-allend-flash"></div>
+    <div class="wang-allend-anchor">
+      <i class="wang-allend-pull-ring" style="--delay:0ms;--rc:#00f0ff;--rc2:rgba(0,240,255,0.42);--rot:165deg;"></i>
+      <i class="wang-allend-pull-ring" style="--delay:${Math.round(90 * scale)}ms;--rc:#ff2a6d;--rc2:rgba(255,42,109,0.46);--rot:-185deg;"></i>
+      <i class="wang-allend-pull-ring" style="--delay:${Math.round(180 * scale)}ms;--rc:#ffffff;--rc2:rgba(255,255,255,0.34);--rot:210deg;"></i>
+      <svg class="wang-allend-singularity" viewBox="0 0 260 260">
+        <circle cx="130" cy="130" r="108" fill="none" stroke="#00f0ff" stroke-width="2.5" stroke-dasharray="16 10"/>
+        <circle cx="130" cy="130" r="82" fill="none" stroke="#ff2a6d" stroke-width="3" stroke-dasharray="8 12"/>
+        <polygon points="130,18 152,104 242,130 152,156 130,242 108,156 18,130 108,104" fill="#090511" stroke="#ffffff" stroke-width="2.4"/>
+        <circle cx="130" cy="130" r="32" fill="#05020a" stroke="#ff2a6d" stroke-width="3.5"/>
+        <circle cx="130" cy="130" r="14" fill="#ffffff"/>
+      </svg>
+      ${shards}
+      <i class="wang-allend-blast-c"></i>
+      <i class="wang-allend-blast-r"></i>
+    </div>
+    <div class="wang-allend-hero"><i class="wang-allend-hero-ring"></i></div>`;
+
+  if (bossEl) {
+    bossEl.style.setProperty('--wa-dur', durMs + 'ms');
+    bossEl.style.setProperty('--wa-scale', String(scale));
+    triggerUnitClassAnim(bossEl, 'wang-allend-collapse');
+  }
+  enterFullscreenVfx();
+  document.body.appendChild(fx);
+
+  let rafId = 0;
+  let stopped = false;
+  const noiseCanvas = fx.querySelector('.wang-allend-noise');
+  const noiseCtx = (!reduced && noiseCanvas) ? noiseCanvas.getContext('2d') : null;
+  if (noiseCtx) {
+    const startT = performance.now();
+    const lowP = document.documentElement.classList.contains('android-low-power');
+    const noiseInt = lowP ? 42 : 30;
+    let lastNoiseTs = 0;
+    const tickNoise = (now) => {
+      if (stopped || token !== actionToken || !fx.isConnected) return;
+      const p = Math.min(1, (now - startT) / Math.max(1, durMs));
+      if (!document.hidden && (now - lastNoiseTs >= noiseInt || lastNoiseTs === 0)) {
+        lastNoiseTs = now;
+        let intensity = 0;
+        if (p < 0.56) intensity = 0.08 + (p / 0.56) * 0.54;
+        else if (p < 0.66) intensity = 0.62 + ((p - 0.56) / 0.1) * 0.18;
+        else intensity = Math.max(0, 0.8 * (1 - (p - 0.66) / 0.34));
+        drawWangStaticFrame(noiseCanvas, noiseCtx, intensity, false);
+      }
+      if (p < 1) rafId = requestAnimationFrame(tickNoise);
+    };
+    rafId = requestAnimationFrame(tickNoise);
+  }
+
+  try {
+    await sleep(durMs);
+    return token === actionToken;
+  } finally {
+    stopped = true;
+    if (rafId) cancelAnimationFrame(rafId);
+    fx.remove();
+    leaveFullscreenVfx();
+    bossEl?.classList.remove('wang-allend-collapse');
+    bossEl?.style.removeProperty('--wa-dur');
+    bossEl?.style.removeProperty('--wa-scale');
+  }
+}
+
+async function playWangDissolveAnimation(boss, bossEl, token = actionToken) {
+  if (typeof document === 'undefined' || !document.body) return token === actionToken;
+  if (typeof clearWangDialogue === 'function') clearWangDialogue();
+  const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const scale = reduced ? 0.45 : (fastModeEnabled ? 0.68 : 1);
+  const durMs = Math.round(2220 * scale);
+  const closeMs = Math.round(920 * scale);
+  const snapMs = Math.round(1420 * scale);
+  const vw = Math.max(320, window.innerWidth || 960);
+  const vh = Math.max(240, window.innerHeight || 540);
+  const artEl = bossEl?.querySelector('.wang-primordial-art') || bossEl;
+  const portEl = bossEl?.querySelector('.wang-primordial-portrait') || artEl;
+  const br = artEl ? artEl.getBoundingClientRect() : { left: vw * 0.72, top: vh * 0.44, width: 160, height: 196 };
+  const pr = portEl ? portEl.getBoundingClientRect() : br;
+  const bw = br.width > 0 ? br.width : 160;
+  const bh = br.height > 0 ? br.height : 196;
+  const pw = pr.width > 0 ? pr.width : bw * 0.86;
+  const ph = pr.height > 0 ? pr.height : bh * 0.96;
+  const bx = Math.max(48, Math.min(vw - 48, pr.width > 0 ? (pr.left + pw * 0.5) : vw * 0.72));
+  const by = Math.max(48, Math.min(vh - 48, pr.height > 0 ? (pr.top + ph * 0.5) : vh * 0.44));
+  const edgeSpace = Math.min(bx - 14, vw - bx - 14, by - 14, vh - by - 14);
+  const maxTearX = Math.max(36, Math.min(92, Math.min(bx - 24, vw - bx - 24)));
+  const riftH = Math.round(Math.max(120, Math.min(320, ph * 1.42, Math.min(by - 14, vh - by - 14) * 1.9)));
+  const riftW = Math.round(Math.max(28, Math.min(58, pw * 0.36)));
+  const crtW = Math.round(Math.max(140, Math.min(440, Math.min(bx - 14, vw - bx - 14) * 1.92)));
+  const ringSz = Math.round(Math.max(82, Math.min(230, edgeSpace * 1.24)));
+
+  // 6 條真實人物橫向撕裂帶（交錯左右拉扯瓦解，徹底消除硬矩形外框）
+  const strips = Array.from({ length: 6 }, (_, i) => {
+    const topPct = Math.round((i / 6) * 100);
+    const botPct = Math.max(0, 100 - Math.round(((i + 1) / 6) * 100));
+    const dir = i % 2 === 0 ? 1 : -1;
+    const dx0 = Math.round(dir * -10);
+    const dx1 = Math.round(dir * Math.min(maxTearX * 0.58, 28 + (i % 3) * 12));
+    const dx2 = Math.round(dir * Math.min(maxTearX, 56 + (i % 3) * 18));
+    const dy1 = -Math.round(6 + (5 - i) * 3);
+    const dy2 = -Math.round(18 + (5 - i) * 5);
+    const sk = dir * -10;
+    const delay = Math.round((120 + (5 - i) * 65) * scale);
+    return `<div class="wang-dis-strip" style="--pw:${Math.round(pw)}px;--ph:${Math.round(ph)}px;--top-pct:${topPct}%;--bot-pct:${botPct}%;--dx0:${dx0}px;--dx1:${dx1}px;--dx2:${dx2}px;--dy1:${dy1}px;--dy2:${dy2}px;--sk:${sk}deg;--delay:${delay}ms;"><img src="${WANG_FORM2_PORTRAIT}" alt=""></div>`;
+  }).join('');
+
+  // 雙波次共 8 條高對比紅青橫向撕裂光帶（貫穿整個消逝中段）
+  const slices = Array.from({ length: 8 }, (_, i) => {
+    const wave = i < 4 ? 0 : 1;
+    const slot = i % 4;
+    const sy = Math.round((((slot + (wave ? 0.35 : 0)) / 3.6) - 0.5) * ph * 0.86);
+    const dir = i % 2 === 0 ? 1 : -1;
+    const sw = Math.round(Math.max(96, Math.min(Math.min(bx - 18, vw - bx - 18) * 1.85, pw * (1.06 + (i % 3) * 0.14))));
+    const sh = i % 2 === 0 ? 9 : 6;
+    const delay = Math.round((wave === 0 ? (90 + slot * 75) : (480 + slot * 95)) * scale);
+    return `<i class="wang-dis-slice" style="--sy:${sy}px;--sw:${sw}px;--sh:${sh}px;--dx0:${dir * -10}px;--dx1:${Math.round(dir * Math.min(maxTearX * 0.6, 44 + slot * 8))}px;--dx2:${Math.round(dir * Math.min(maxTearX, 78 + slot * 10))}px;--delay:${delay}ms;"></i>`;
+  }).join('');
+  const glyphPool = ['0xFF', '0x00', 'ERR', 'NULL', '∅', 'EOF', 'VOID'];
+  const motes = Array.from({ length: 28 }, (_, i) => {
+    const isGlyph = i % 4 === 0;
+    const col = i % 3 === 0 ? '#00f0ff' : (i % 3 === 1 ? '#ff2a6d' : '#ffffff');
+    const mx = Math.round((((i * 37) % 100) / 100 - 0.5) * pw * 0.9);
+    const my = Math.round((0.42 - (i / 27) * 0.88) * ph * 0.84);
+    const mdx = Math.round((((i * 53) % 100) / 100 - 0.5) * Math.min(150, vw * 0.24));
+    const mdy = -Math.round(72 + ((i * 29) % 96));
+    const delay = Math.round((120 + (i % 10) * 68) * scale);
+    const rot = (i % 2 ? 1 : -1) * (20 + (i % 6) * 16);
+    if (isGlyph) {
+      const ch = glyphPool[i % glyphPool.length];
+      return `<span class="wang-dis-mote is-glyph" style="--mx:${mx}px;--my:${my}px;--mdx:${mdx}px;--mdy:${mdy}px;--mc:${col};--mr:${rot}deg;--delay:${delay}ms;">${ch}</span>`;
+    }
+    const sz = 5 + (i % 4) * 3;
+    return `<i class="wang-dis-mote" style="--mx:${mx}px;--my:${my}px;--mdx:${mdx}px;--mdy:${mdy}px;--msz:${sz}px;--mc:${col};--mr:${rot}deg;--delay:${delay}ms;"></i>`;
+  }).join('');
+
+  const fx = document.createElement('div');
+  fx.className = 'wang-dissolve-fx';
+  fx.setAttribute('aria-hidden', 'true');
+  fx.style.setProperty('--wd-dur', durMs + 'ms');
+  fx.style.setProperty('--wd-scale', String(scale));
+  fx.style.setProperty('--wd-close', closeMs + 'ms');
+  fx.style.setProperty('--wd-snap', snapMs + 'ms');
+  fx.style.setProperty('--wd-rift-w', riftW + 'px');
+  fx.style.setProperty('--wd-rift-h', riftH + 'px');
+  fx.style.setProperty('--wd-crt-w', crtW + 'px');
+  fx.style.setProperty('--wd-ring', ringSz + 'px');
+  fx.style.setProperty('--bx', bx + 'px');
+  fx.style.setProperty('--by', by + 'px');
+  fx.innerHTML = `
+    <div class="wang-dis-veil"></div>
+    <canvas class="wang-dis-noise"></canvas>
+    <div class="wang-dis-anchor">
+      ${strips}
+      ${slices}
+      ${motes}
+      <i class="wang-dis-rift-close"></i>
+      <i class="wang-dis-crt-line"></i>
+      <i class="wang-dis-ring-c"></i>
+      <i class="wang-dis-ring-r"></i>
+    </div>`;
+
+  if (bossEl) {
+    popUnitText(bossEl, '原初之王崩解！', '#ff85a2');
+    bossEl.style.setProperty('--wd-dur', durMs + 'ms');
+    bossEl.style.setProperty('--wd-scale', String(scale));
+    bossEl.classList.remove('wang-dissolved-gone');
+    triggerUnitClassAnim(bossEl, 'wang-dissolving');
+  }
+  enterFullscreenVfx();
+  document.body.appendChild(fx);
+
+  let rafId = 0;
+  let stopped = false;
+  const noiseCanvas = fx.querySelector('.wang-dis-noise');
+  const noiseCtx = (!reduced && noiseCanvas) ? noiseCanvas.getContext('2d') : null;
+  if (noiseCtx) {
+    const startT = performance.now();
+    const lowP = document.documentElement.classList.contains('android-low-power');
+    const noiseInt = lowP ? 42 : 30;
+    let lastNoiseTs = 0;
+    const tickNoise = (now) => {
+      if (stopped || token !== actionToken || !fx.isConnected) return;
+      const p = Math.min(1, (now - startT) / Math.max(1, durMs));
+      if (p >= 0.9) {
+        noiseCtx.clearRect(0, 0, noiseCanvas.width, noiseCanvas.height);
+        return;
+      }
+      if (!document.hidden && (now - lastNoiseTs >= noiseInt || lastNoiseTs === 0)) {
+        lastNoiseTs = now;
+        let intensity = 0;
+        if (p < 0.28) intensity = (p / 0.28) * 0.42;
+        else if (p < 0.64) intensity = 0.42 - ((p - 0.28) / 0.36) * 0.14;
+        else intensity = Math.max(0, 0.28 * (1 - (p - 0.64) / 0.24));
+        drawWangStaticFrame(noiseCanvas, noiseCtx, intensity, false);
+      }
+      rafId = requestAnimationFrame(tickNoise);
+    };
+    rafId = requestAnimationFrame(tickNoise);
+  }
+
+  try {
+    await sleep(durMs);
+    return token === actionToken;
+  } finally {
+    stopped = true;
+    if (rafId) cancelAnimationFrame(rafId);
+    fx.remove();
+    leaveFullscreenVfx();
+    if (bossEl) {
+      bossEl.classList.remove('wang-dissolving');
+      bossEl.style.removeProperty('--wd-dur');
+      bossEl.style.removeProperty('--wd-scale');
+      if (token === actionToken) bossEl.classList.add('wang-dissolved-gone');
+    }
   }
 }
 
@@ -19217,11 +20078,16 @@ async function playLeeSkillCutin(title, sub, token = actionToken) {
   const waitMs = (title === '終焉覺醒')
     ? (fastModeEnabled ? 1050 : 1350)
     : (fastModeEnabled ? 760 : 1320);
-  wrap.style.animationDuration = waitMs + 'ms';
+  wrap.style.setProperty('--cutin-dur', waitMs + 'ms');
+  enterFullscreenVfx();
   document.body.appendChild(wrap);
-  await sleep(waitMs);
-  wrap.remove();
-  return token === actionToken;
+  try {
+    await sleep(waitMs);
+    return token === actionToken;
+  } finally {
+    wrap.remove();
+    leaveFullscreenVfx();
+  }
 }
 
 let wangDialogueHideTimer = 0;
@@ -19364,8 +20230,8 @@ function drawWangStaticFrame(canvas, ctx, intensity, darkVeil = true) {
   const lowPower = document.documentElement.classList.contains('android-low-power');
   const w = Math.max(1, window.innerWidth);
   const h = Math.max(1, window.innerHeight);
-  const dw = Math.min(w, lowPower ? 420 : 560);
-  const dh = Math.min(h, lowPower ? 240 : 315);
+  const dw = Math.min(w, lowPower ? 320 : 480);
+  const dh = Math.min(h, lowPower ? 180 : 270);
   if (canvas.width !== dw || canvas.height !== dh) {
     canvas.width = dw;
     canvas.height = dh;
@@ -19377,13 +20243,13 @@ function drawWangStaticFrame(canvas, ctx, intensity, darkVeil = true) {
     ctx.globalAlpha = Math.min(0.98, (intensity - 0.52) * 2.15);
     ctx.fillRect(0, 0, dw, dh);
   }
-  const blocks = Math.floor(lowPower ? (65 + intensity * 210) : (85 + intensity * 360));
+  const blocks = Math.floor(lowPower ? (46 + intensity * 120) : (64 + intensity * 210));
   const grayAlpha = 0.18 + intensity * 0.76;
   const pinkAlpha = 0.25 + intensity * 0.65;
   const cyanAlpha = 0.22 + intensity * 0.62;
   for (let i = 0; i < blocks; i++) {
-    const bw = 4 + Math.random() * (24 + intensity * 72);
-    const bh = 2 + Math.random() * (5 + intensity * 14);
+    const bw = 4 + Math.random() * (22 + intensity * 64);
+    const bh = 2 + Math.random() * (4 + intensity * 12);
     const bx = Math.random() * dw;
     const by = Math.random() * dh;
     const r = Math.random();
@@ -19400,7 +20266,7 @@ function drawWangStaticFrame(canvas, ctx, intensity, darkVeil = true) {
     ctx.fillRect(bx, by, bw, bh);
   }
   if (intensity > 0.35) {
-    const tears = Math.floor(intensity * (lowPower ? 6 : 9));
+    const tears = Math.floor(intensity * (lowPower ? 5 : 8));
     for (let t = 0; t < tears; t++) {
       ctx.fillStyle = (t & 1) === 0 ? '#ff2a6d' : '#00f0ff';
       ctx.globalAlpha = (t & 1) === 0 ? intensity * 0.45 : intensity * 0.4;
@@ -19413,13 +20279,19 @@ function drawWangStaticFrame(canvas, ctx, intensity, darkVeil = true) {
 function animateWangStaticRamp(canvas, fromVal, toVal, durationMs, token) {
   const ctx = canvas.getContext('2d');
   const start = performance.now();
+  const lowPower = document.documentElement.classList.contains('android-low-power');
+  const frameGap = lowPower ? 42 : 30;
+  let lastDraw = 0;
   return new Promise(resolve => {
     function step(now) {
       if (token !== actionToken) { resolve(false); return; }
       const p = Math.min(1, (now - start) / Math.max(1, durationMs));
-      const eased = fromVal < toVal ? (p * p * (3 - 2 * p)) : (1 - Math.pow(1 - p, 2));
-      const val = fromVal + (toVal - fromVal) * eased;
-      drawWangStaticFrame(canvas, ctx, val, true);
+      if (!document.hidden && (now - lastDraw >= frameGap || p >= 1 || lastDraw === 0)) {
+        lastDraw = now;
+        const eased = fromVal < toVal ? (p * p * (3 - 2 * p)) : (1 - Math.pow(1 - p, 2));
+        const val = fromVal + (toVal - fromVal) * eased;
+        drawWangStaticFrame(canvas, ctx, val, true);
+      }
       if (p < 1) requestAnimationFrame(step);
       else resolve(true);
     }
@@ -19469,6 +20341,7 @@ function startWangBossAuraLoop(canvas) {
   syncAuraSize();
   window.addEventListener('resize', syncAuraSize);
   let lastTs = performance.now();
+  let lastDraw = 0;
 
   function loop(now) {
     if (!canvas.isConnected) {
@@ -19476,6 +20349,12 @@ function startWangBossAuraLoop(canvas) {
       return;
     }
     requestAnimationFrame(loop);
+    if (document.hidden) { lastTs = now; return; }
+    const vfxBusy = activeFullscreenVfxCount > 0;
+    if (lowPower && vfxBusy) { lastTs = now; return; }
+    const minInterval = vfxBusy ? 50 : (lowPower ? 33 : 0);
+    if (minInterval > 0 && (now - lastDraw) < minInterval) return;
+    lastDraw = now;
     const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) * 0.001));
     lastTs = now;
     const fScale = dt * 60;
@@ -19695,96 +20574,95 @@ function syncBossVisualStates(e, eEl) {
   eEl.classList.toggle('rift-phase-hand', alive && e.behavior === 'rift_gatekeeper' && e.riftPhase === 'hand');
 }
 
-async function playBossFieldEffect(variant, anchorEl, token = actionToken) {
+async function playBossFieldEffect(variant, anchorEl, token = actionToken, opts = null) {
   if (typeof document === 'undefined' || !document.body) return token === actionToken;
   const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const rect = anchorEl ? anchorEl.getBoundingClientRect() : null;
   const x = rect ? (rect.left + rect.width * 0.5) : window.innerWidth * 0.5;
   const y = rect ? (rect.top + rect.height * 0.45) : window.innerHeight * 0.45;
+  const baseWaitMap = {
+    colossus_overdrive: 560, colossus_clamp: 580, colossus_stagger: 560,
+    mitm_phase: 480, mitm_hijack: 520,
+    ddos_flood: 720, ddos_charge: 540, ddos_critical: 600, ddos_burst: 640, ddos_shield: 540, ddos_overclock: 540,
+    inq_rollback: 580, inq_interrogate: 620, inq_barrier: 540,
+    auto_overdrive: 560, auto_steam: 600,
+    sun_charge: 560, moon_veil: 580, moon_whisper: 580, twin_eclipse: 580,
+    rift_mouth: 580, rift_eye: 600, rift_hand: 660
+  };
+  const waitMs = baseWaitMap[variant] || 560;
+  const fxScale = reduced ? Math.min(0.48, 260 / Math.max(260, waitMs)) : (fastModeEnabled ? 0.58 : 1);
+  const scMs = ms => Math.round(ms * fxScale) + 'ms';
   const fx = document.createElement('div');
-  fx.className = 'boss-field-fx boss-field-' + variant;
+  fx.className = 'boss-field-fx boss-field-' + variant + ((opts && opts.fromLeft) ? ' from-left' : '');
   fx.setAttribute('aria-hidden', 'true');
+  fx.style.setProperty('--fx-scale', String(fxScale));
   let inner = '';
-  let waitMs = 560;
   if (variant === 'colossus_overdrive') {
-    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-shockwave" style="--fx-c:#ef4444;--fx-c2:#fde047;"></i><i class="bfx-shockwave" style="--fx-c:#f59e0b;--fx-c2:#ef4444;--fx-delay:0.09s;"></i></div>`;
-    waitMs = 520;
+    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-shockwave" style="--fx-c:#ef4444;--fx-c2:#fde047;"></i><i class="bfx-shockwave" style="--fx-c:#f59e0b;--fx-c2:#ef4444;--fx-delay:${scMs(90)};"></i></div>`;
   } else if (variant === 'colossus_clamp') {
     inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-clamp-bars"></i><i class="bfx-shockwave" style="--fx-c:#dc2626;--fx-c2:#fde047;"></i></div>`;
   } else if (variant === 'colossus_stagger') {
-    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-shockwave" style="--fx-c:#fde047;--fx-c2:#f97316;"></i><i class="bfx-shockwave" style="--fx-c:#f87171;--fx-c2:#fde047;--fx-delay:0.09s;"></i></div>`;
-    waitMs = 520;
+    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-shockwave" style="--fx-c:#fde047;--fx-c2:#f97316;"></i><i class="bfx-shockwave" style="--fx-c:#f87171;--fx-c2:#fde047;--fx-delay:${scMs(90)};"></i></div>`;
   } else if (variant === 'mitm_phase') {
     inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-shockwave" style="--fx-c:#38bdf8;--fx-c2:#c026d3;"></i><i class="bfx-slash" style="--angle:-16deg;--fx-c:#38bdf8;--fx-c2:#f0abfc;"></i></div>`;
-    waitMs = 420;
+  } else if (variant === 'mitm_hijack') {
+    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-slash" style="--angle:-28deg;--fx-c:#38bdf8;--fx-c2:#e0f2fe;"></i><i class="bfx-slash" style="--angle:28deg;--fx-c:#c026d3;--fx-c2:#f0abfc;--fx-delay:${scMs(75)};"></i><i class="bfx-shockwave" style="--fx-c:#fde047;--fx-c2:#c026d3;--fx-delay:${scMs(55)};"></i></div>`;
   } else if (variant === 'ddos_flood') {
-    inner = [24, 34, 44, 54, 64].map((fy, i) => `<i class="bfx-flood-lane" style="--fy:${fy}%;--fx-delay:${(i * 0.055).toFixed(3)}s;"></i>`).join('');
-    waitMs = 640;
+    inner = [24, 34, 44, 54, 64].map((fy, i) => `<i class="bfx-flood-lane" style="--fy:${fy}%;--fx-delay:${scMs(i * 55)};"></i>`).join('');
   } else if (variant === 'ddos_charge') {
     inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;">
       <i class="bfx-core-implode"></i>
-      <i class="bfx-shockwave" style="--fx-c:#f97316;--fx-c2:#fde047;--fx-d:0.46s;--fx-delay:0.14s;"></i>
+      <i class="bfx-shockwave" style="--fx-c:#f97316;--fx-c2:#fde047;--fx-d:${scMs(420)};--fx-delay:${scMs(110)};"></i>
       <svg class="bfx-core-bolt" viewBox="0 0 160 160"><path d="M84 18 L58 76 H82 L68 142 L106 72 H80 Z" fill="none" stroke="#fef08a" stroke-width="5" stroke-linejoin="round"/></svg>
     </div>`;
-    waitMs = 480;
+  } else if (variant === 'ddos_shield') {
+    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-shield-dome" style="--fx-c:#fb923c;--fx-bg:rgba(249,115,22,0.34);"></i><i class="bfx-shockwave" style="--fx-c:#fde047;--fx-c2:#f97316;--fx-delay:${scMs(70)};"></i></div>`;
+  } else if (variant === 'ddos_overclock') {
+    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-shockwave" style="--fx-c:#f97316;--fx-c2:#fde047;"></i><i class="bfx-shockwave" style="--fx-c:#fde047;--fx-c2:#ef4444;--fx-delay:${scMs(80)};"></i><svg class="bfx-core-bolt" viewBox="0 0 160 160"><path d="M84 18 L58 76 H82 L68 142 L106 72 H80 Z" fill="none" stroke="#fde047" stroke-width="5" stroke-linejoin="round"/></svg></div>`;
   } else if (variant === 'ddos_critical') {
-    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-shockwave" style="--fx-c:#ef4444;--fx-c2:#fef08a;--fx-d:0.5s;"></i><i class="bfx-shockwave" style="--fx-c:#f97316;--fx-c2:#ef4444;--fx-d:0.5s;--fx-delay:0.12s;"></i><i class="bfx-core-implode"></i></div>`;
-    waitMs = 560;
+    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-shockwave" style="--fx-c:#ef4444;--fx-c2:#fef08a;--fx-d:${scMs(480)};"></i><i class="bfx-shockwave" style="--fx-c:#f97316;--fx-c2:#ef4444;--fx-d:${scMs(480)};--fx-delay:${scMs(110)};"></i><i class="bfx-core-implode"></i></div>`;
   } else if (variant === 'inq_rollback') {
     inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-shield-dome" style="--fx-c:#fde047;--fx-bg:rgba(250,204,21,0.34);"></i><i class="bfx-crescent-ripple" style="border-color:#fde047;border-right-color:transparent;"></i></div>`;
-    waitMs = 560;
   } else if (variant === 'auto_overdrive') {
-    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-core-implode" style="border-color:#67e8f9;box-shadow:0 0 22px #f59e0b;"></i><i class="bfx-shockwave" style="--fx-c:#f59e0b;--fx-c2:#67e8f9;--fx-delay:0.08s;"></i></div>`;
-    waitMs = 540;
+    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-core-implode" style="border-color:#67e8f9;box-shadow:0 0 22px #f59e0b;"></i><i class="bfx-shockwave" style="--fx-c:#f59e0b;--fx-c2:#67e8f9;--fx-delay:${scMs(80)};"></i></div>`;
   } else if (variant === 'twin_eclipse') {
     inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-shockwave" style="--fx-c:#f472b6;--fx-c2:#fde047;"></i><i class="bfx-crescent-ripple" style="border-color:#fde047;border-right-color:transparent;"></i></div>`;
-    waitMs = 560;
   } else if (variant === 'rift_mouth') {
     inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;">
       <svg class="bfx-rift-jaw" viewBox="0 0 196 84"><defs><linearGradient id="fxRiftM" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#67e8f9"/><stop offset="50%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ff2a6d"/></linearGradient></defs><polygon points="6,14 190,14 166,46 144,24 126,70 108,28 98,78 88,28 70,70 52,24 30,46" fill="#00f0ff" opacity="0.45" transform="translate(-4,-1)"/><polygon points="6,14 190,14 166,46 144,24 126,70 108,28 98,78 88,28 70,70 52,24 30,46" fill="#ff2a6d" opacity="0.52" transform="translate(4,1)"/><polygon points="10,16 186,16 164,44 144,22 126,68 108,26 98,76 88,26 70,68 52,22 32,44" fill="#090511" stroke="url(#fxRiftM)" stroke-width="3.2" stroke-linejoin="miter"/></svg>
       <svg class="bfx-rift-jaw bot" viewBox="0 0 196 84"><polygon points="6,14 190,14 166,46 144,24 126,70 108,28 98,78 88,28 70,70 52,24 30,46" fill="#00f0ff" opacity="0.45" transform="translate(-4,-1)"/><polygon points="6,14 190,14 166,46 144,24 126,70 108,28 98,78 88,28 70,70 52,24 30,46" fill="#ff2a6d" opacity="0.52" transform="translate(4,1)"/><polygon points="10,16 186,16 164,44 144,22 126,68 108,26 98,76 88,26 70,68 52,22 32,44" fill="#090511" stroke="url(#fxRiftM)" stroke-width="3.2" stroke-linejoin="miter"/></svg>
       <i class="bfx-rift-seam-flash"></i>
-      <i class="bfx-rift-shard-ring" style="--fx-d:0.54s;"></i>
+      <i class="bfx-rift-shard-ring" style="--fx-d:${scMs(520)};"></i>
     </div>`;
-    waitMs = 580;
   } else if (variant === 'rift_eye') {
     inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;">
       <svg class="bfx-rift-eye-beam" viewBox="0 0 228 128"><defs><linearGradient id="fxRiftEH" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#67e8f9"/><stop offset="50%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ff2a6d"/></linearGradient><linearGradient id="fxRiftEV" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#67e8f9"/><stop offset="50%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ff2a6d"/></linearGradient></defs><line x1="0" y1="64" x2="38" y2="64" stroke="#00f0ff" stroke-width="3"/><line x1="190" y1="64" x2="228" y2="64" stroke="#ff2a6d" stroke-width="3"/><polygon points="28,64 78,24 114,10 150,24 200,64 150,104 114,118 78,104" fill="#00f0ff" opacity="0.4" transform="translate(-5,0)"/><polygon points="28,64 78,24 114,10 150,24 200,64 150,104 114,118 78,104" fill="#ff2a6d" opacity="0.45" transform="translate(5,0)"/><polygon points="32,64 80,26 114,14 148,26 196,64 148,102 114,114 80,102" fill="#090511" stroke="url(#fxRiftEH)" stroke-width="3.6" stroke-linejoin="miter"/><polygon points="114,18 148,64 114,110 80,64" fill="url(#fxRiftEV)" stroke="#ffffff" stroke-width="2"/><polygon points="114,24 126,46 108,64 124,82 114,104 104,82 119,64 102,46" fill="#090511"/><polygon points="114,34 120,52 112,64 118,76 114,94 109,76 115,64 108,52" fill="#ffffff" opacity="0.92"/></svg>
-      <i class="bfx-rift-shard-burst" style="--fx-d:0.56s;--fx-delay:0.06s;"></i>
+      <i class="bfx-rift-shard-burst" style="--fx-d:${scMs(520)};--fx-delay:${scMs(60)};"></i>
     </div>`;
-    waitMs = 600;
   } else if (variant === 'rift_hand') {
     inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;">
       <svg class="bfx-rift-rake" viewBox="0 0 256 216"><defs><linearGradient id="fxRakeG" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#67e8f9"/><stop offset="50%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ff2a6d"/></linearGradient></defs><g fill="none" stroke-linecap="round"><path class="rake-path" d="M206 18 Q134 52 38 142" stroke="#00f0ff" stroke-width="11" opacity="0.52" transform="translate(-4,-2)"/><path class="rake-path d2" d="M222 42 Q144 78 48 168" stroke="#00f0ff" stroke-width="13" opacity="0.52" transform="translate(-4,-2)"/><path class="rake-path d3" d="M232 68 Q154 106 60 190" stroke="#00f0ff" stroke-width="12" opacity="0.52" transform="translate(-4,-2)"/><path class="rake-path d4" d="M238 98 Q168 134 86 204" stroke="#00f0ff" stroke-width="9" opacity="0.48" transform="translate(-4,-2)"/><path class="rake-path" d="M206 18 Q134 52 38 142" stroke="#ff2a6d" stroke-width="11" opacity="0.56" transform="translate(4,2)"/><path class="rake-path d2" d="M222 42 Q144 78 48 168" stroke="#ff2a6d" stroke-width="13" opacity="0.56" transform="translate(4,2)"/><path class="rake-path d3" d="M232 68 Q154 106 60 190" stroke="#ff2a6d" stroke-width="12" opacity="0.56" transform="translate(4,2)"/><path class="rake-path d4" d="M238 98 Q168 134 86 204" stroke="#ff2a6d" stroke-width="9" opacity="0.52" transform="translate(4,2)"/><path class="rake-path" d="M206 18 Q134 52 38 142" stroke="#090511" stroke-width="7"/><path class="rake-path d2" d="M222 42 Q144 78 48 168" stroke="#090511" stroke-width="9"/><path class="rake-path d3" d="M232 68 Q154 106 60 190" stroke="#090511" stroke-width="8"/><path class="rake-path d4" d="M238 98 Q168 134 86 204" stroke="#090511" stroke-width="6"/><path class="rake-path" d="M206 18 Q134 52 38 142" stroke="url(#fxRakeG)" stroke-width="3.2"/><path class="rake-path d2" d="M222 42 Q144 78 48 168" stroke="url(#fxRakeG)" stroke-width="4"/><path class="rake-path d3" d="M232 68 Q154 106 60 190" stroke="url(#fxRakeG)" stroke-width="3.6"/><path class="rake-path d4" d="M238 98 Q168 134 86 204" stroke="url(#fxRakeG)" stroke-width="2.6"/></g></svg>
       <svg class="bfx-rift-claw" viewBox="0 0 190 202"><defs><linearGradient id="fxRiftHV" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#67e8f9"/><stop offset="48%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ff2a6d"/></linearGradient><linearGradient id="fxRiftHH" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#67e8f9"/><stop offset="50%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ff2a6d"/></linearGradient></defs><g transform="translate(-4,1)" fill="#00f0ff" opacity="0.38"><path d="M74 156 L82 198 L95 182 L106 200 L118 156 L128 118 L112 96 L82 96 L64 118 Z"/><path d="M68 134 C50 130 34 118 28 96 C26 88 22 80 18 76 C28 76 38 82 44 92 C48 100 54 110 70 116 Z"/><path d="M74 106 C64 84 54 64 48 44 C45 34 40 24 32 18 C46 20 56 29 62 42 C68 58 76 76 88 98 Z"/><path d="M92 98 C88 72 86 48 86 26 C86 16 82 8 76 4 C92 4 100 14 102 28 C104 48 104 72 106 98 Z"/><path d="M110 102 C116 78 124 54 130 34 C133 24 132 15 128 10 C142 14 146 25 142 38 C136 58 130 82 122 108 Z"/><path d="M124 116 C138 98 152 84 162 68 C166 60 166 52 164 47 C174 52 178 62 172 74 C162 92 148 110 130 130 Z"/></g><g transform="translate(4,-1)" fill="#ff2a6d" opacity="0.44"><path d="M74 156 L82 198 L95 182 L106 200 L118 156 L128 118 L112 96 L82 96 L64 118 Z"/><path d="M68 134 C50 130 34 118 28 96 C26 88 22 80 18 76 C28 76 38 82 44 92 C48 100 54 110 70 116 Z"/><path d="M74 106 C64 84 54 64 48 44 C45 34 40 24 32 18 C46 20 56 29 62 42 C68 58 76 76 88 98 Z"/><path d="M92 98 C88 72 86 48 86 26 C86 16 82 8 76 4 C92 4 100 14 102 28 C104 48 104 72 106 98 Z"/><path d="M110 102 C116 78 124 54 130 34 C133 24 132 15 128 10 C142 14 146 25 142 38 C136 58 130 82 122 108 Z"/><path d="M124 116 C138 98 152 84 162 68 C166 60 166 52 164 47 C174 52 178 62 172 74 C162 92 148 110 130 130 Z"/></g><g fill="#090511" stroke="url(#fxRiftHV)" stroke-width="2.8" stroke-linejoin="miter"><path d="M74 156 L82 198 L95 182 L106 200 L118 156 L128 120 L114 96 L80 96 L64 118 Z"/><path d="M68 134 C50 130 34 118 28 96 C26 88 22 80 18 76 C28 76 38 82 44 92 C48 100 54 110 70 116 Z"/><path d="M74 106 C64 84 54 64 48 44 C45 34 40 24 32 18 C46 20 56 29 62 42 C68 58 76 76 88 98 Z"/><path d="M92 98 C88 72 86 48 86 26 C86 16 82 8 76 4 C92 4 100 14 102 28 C104 48 104 72 106 98 Z"/><path d="M110 102 C116 78 124 54 130 34 C133 24 132 15 128 10 C142 14 146 25 142 38 C136 58 130 82 122 108 Z"/><path d="M124 116 C138 98 152 84 162 68 C166 60 166 52 164 47 C174 52 178 62 172 74 C162 92 148 110 130 130 Z"/></g><g fill="#ffffff"><path d="M18 76 C26 76 35 80 41 88 L33 93 C28 86 24 81 18 76 Z"/><path d="M32 18 C44 19 52 26 58 37 L48 41 C44 31 39 23 32 18 Z"/><path d="M76 4 C89 4 97 12 100 24 L88 26 C86 15 82 9 76 4 Z"/><path d="M128 10 C140 13 144 22 142 33 L131 30 C133 21 132 14 128 10 Z"/><path d="M164 47 C173 51 177 59 173 70 L163 65 C166 58 166 52 164 47 Z"/></g><g stroke="url(#fxRiftHH)" stroke-width="1.8" fill="none"><path d="M76 116 Q95 108 116 118"/><path d="M72 132 Q96 144 120 130"/></g></svg>
-      <i class="bfx-rift-shard-ring" style="--fx-d:0.56s;--fx-delay:0.18s;"></i>
+      <i class="bfx-rift-shard-ring" style="--fx-d:${scMs(480)};--fx-delay:${scMs(160)};"></i>
     </div>`;
-    waitMs = 640;
   } else if (variant === 'ddos_burst') {
-    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-supernova"></i><i class="bfx-shockwave" style="--fx-c:#fef08a;--fx-c2:#f97316;--fx-delay:0.06s;"></i></div>`;
-    waitMs = 620;
+    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-supernova"></i><i class="bfx-shockwave" style="--fx-c:#fef08a;--fx-c2:#f97316;--fx-delay:${scMs(60)};"></i></div>`;
   } else if (variant === 'inq_interrogate') {
     inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><svg class="bfx-gavel-cross" viewBox="0 0 180 180"><circle cx="90" cy="90" r="76" fill="rgba(127,29,29,0.28)" stroke="#eab308" stroke-width="5"/><path d="M90 22 V158 M34 72 H146" stroke="#fef08a" stroke-width="11" stroke-linecap="round"/><path d="M90 22 V158 M34 72 H146" stroke="#991b1b" stroke-width="5" stroke-linecap="round"/></svg></div>`;
-    waitMs = 620;
   } else if (variant === 'inq_barrier') {
     inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-shield-dome" style="--fx-c:#fde047;--fx-bg:rgba(250,204,21,0.38);"></i></div>`;
-    waitMs = 520;
   } else if (variant === 'auto_steam') {
-    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-steam-cloud"></i><i class="bfx-steam-cloud" style="--fx-delay:0.1s;"></i><i class="bfx-shield-dome" style="--fx-c:#67e8f9;--fx-bg:rgba(56,189,248,0.28);"></i></div>`;
-    waitMs = 560;
+    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-steam-cloud"></i><i class="bfx-steam-cloud" style="--fx-delay:${scMs(95)};"></i><i class="bfx-shield-dome" style="--fx-c:#67e8f9;--fx-bg:rgba(56,189,248,0.28);"></i></div>`;
   } else if (variant === 'sun_charge') {
     inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-slam-pillar" style="background:linear-gradient(180deg,rgba(245,158,11,0),rgba(253,224,71,0.72) 55%,#ffffff);"></i><i class="bfx-shockwave" style="--fx-c:#fde047;--fx-c2:#f59e0b;"></i></div>`;
-    waitMs = 520;
   } else if (variant === 'moon_veil') {
     inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-shield-dome" style="--fx-c:#c084fc;--fx-bg:rgba(99,102,241,0.38);"></i><i class="bfx-crescent-ripple"></i></div>`;
-    waitMs = 560;
   } else if (variant === 'moon_whisper') {
-    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-crescent-ripple"></i><i class="bfx-shockwave" style="--fx-c:#818cf8;--fx-c2:#c084fc;--fx-delay:0.08s;"></i></div>`;
-    waitMs = 560;
+    inner = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;"><i class="bfx-crescent-ripple"></i><i class="bfx-shockwave" style="--fx-c:#818cf8;--fx-c2:#c084fc;--fx-delay:${scMs(80)};"></i></div>`;
   }
   fx.innerHTML = inner;
   document.body.appendChild(fx);
-  const actualWait = reduced ? Math.min(260, waitMs) : (fastModeEnabled ? Math.round(waitMs * 0.56) : waitMs);
+  const actualWait = Math.round(waitMs * fxScale);
   await sleep(actualWait);
   fx.remove();
   return token === actionToken;
@@ -19797,81 +20675,118 @@ function beginBossAttackAnimation(enemy, intent, targetEl) {
   const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const scale = reduced ? 0.42 : (fastModeEnabled ? 0.62 : 1);
   const rect = targetEl.getBoundingClientRect();
-  const x = rect.left + rect.width * 0.5;
-  const y = rect.top + rect.height * 0.45;
+  const sprEl = targetEl.id === 'hero-unit' ? (targetEl.querySelector('#hero-sprite') || targetEl) : targetEl;
+  const sprRect = sprEl.getBoundingClientRect();
+  const vw = Math.max(320, window.innerWidth || 960);
+  const vh = Math.max(240, window.innerHeight || 540);
+  const x = (b === 'rift_gatekeeper' && sprRect.width > 0) ? (sprRect.left + sprRect.width * 0.5) : (rect.left + rect.width * 0.5);
+  const y = (b === 'rift_gatekeeper' && sprRect.height > 0) ? (sprRect.top + sprRect.height * 0.5) : (rect.top + rect.height * 0.45);
+  let anchorVars = '';
   let impacts = [220];
   let duration = 560;
   let markup = '';
 
   if (b === 'boss') {
     if (intent.nuke) {
-      impacts = [280]; duration = 680;
+      impacts = [280]; duration = 740;
       markup = `<i class="bfx-slam-pillar" style="--fx-d:${Math.round(520 * scale)}ms;"></i><i class="bfx-shockwave" style="--fx-c:#ef4444;--fx-c2:#fde047;--fx-delay:${Math.round(240 * scale)}ms;"></i>`;
     } else {
-      impacts = [210, 460]; duration = 740;
+      impacts = [210, 460]; duration = 780;
       markup = `<i class="bfx-slash" style="--angle:-22deg;--fx-c:#dc2626;--fx-c2:#fde047;--fx-delay:${Math.round(150 * scale)}ms;"></i><i class="bfx-slash" style="--angle:20deg;--fx-c:#f59e0b;--fx-c2:#ef4444;--fx-delay:${Math.round(400 * scale)}ms;"></i>`;
     }
   } else if (b === 'boss_mitm') {
     if (intent.nuke) {
-      impacts = [260]; duration = 640;
+      impacts = [260]; duration = 720;
       markup = `<i class="bfx-slash" style="--angle:-36deg;--fx-c:#38bdf8;--fx-c2:#e0f2fe;--fx-delay:${Math.round(180 * scale)}ms;"></i><i class="bfx-slash" style="--angle:36deg;--fx-c:#c026d3;--fx-c2:#f0abfc;--fx-delay:${Math.round(205 * scale)}ms;"></i><i class="bfx-shockwave" style="--fx-c:#fde047;--fx-c2:#c026d3;--fx-delay:${Math.round(220 * scale)}ms;"></i>`;
     } else {
-      impacts = [190, 420]; duration = 680;
+      impacts = [190, 420]; duration = 740;
       markup = `<i class="bfx-slash" style="--angle:-24deg;--fx-c:#38bdf8;--fx-c2:#7dd3fc;--fx-delay:${Math.round(130 * scale)}ms;"></i><i class="bfx-slash" style="--angle:24deg;--fx-c:#c026d3;--fx-c2:#f0abfc;--fx-delay:${Math.round(360 * scale)}ms;"></i>`;
     }
   } else if (b === 'boss_ddos') {
-    impacts = [160, 340, 520]; duration = 780;
+    impacts = [160, 340, 520]; duration = 800;
     markup = impacts.map((t, i) => `<i class="bfx-packet-bolt" style="--angle:${[-12, 0, 10][i]}deg;--fx-c:#f97316;--fx-delay:${Math.round((t - 80) * scale)}ms;"></i>`).join('');
   } else if (b === 'hc_boss_inquisitor') {
     if (intent.nuke) {
-      impacts = [290]; duration = 700;
+      impacts = [290]; duration = 760;
       markup = `<i class="bfx-slam-pillar" style="background:linear-gradient(180deg,rgba(153,27,27,0),rgba(234,179,8,0.8) 52%,#fef9c3);--fx-d:${Math.round(540 * scale)}ms;"></i><i class="bfx-shockwave" style="--fx-c:#fde047;--fx-c2:#dc2626;--fx-delay:${Math.round(250 * scale)}ms;"></i>`;
     } else {
-      impacts = [160, 340, 520]; duration = 780;
+      impacts = [160, 340, 520]; duration = 820;
       markup = impacts.map((t, i) => `<i class="bfx-slash" style="--angle:${[-34, 28, -4][i]}deg;--fx-c:#eab308;--fx-c2:#fef9c3;--fx-delay:${Math.round((t - 70) * scale)}ms;"></i>`).join('');
     }
   } else if (b === 'hc_boss_automaton') {
     if (intent.automatonDischarge) {
       impacts = [240]; duration = 760;
-      markup = `<i class="bfx-slam-pillar" style="left:-72px;width:144px;background:linear-gradient(180deg,rgba(8,47,73,0),rgba(103,232,249,0.85) 55%,#fef08a);--fx-d:${Math.round(560 * scale)}ms;"></i><i class="bfx-supernova" style="--fx-delay:${Math.round(180 * scale)}ms;"></i>`;
+      markup = `<i class="bfx-slam-pillar" style="left:-72px;width:144px;background:linear-gradient(180deg,rgba(8,47,73,0),rgba(103,232,249,0.85) 55%,#fef08a);--fx-d:${Math.round(560 * scale)}ms;"></i><i class="bfx-supernova" style="--fx-d:${Math.round(540 * scale)}ms;--fx-delay:${Math.round(180 * scale)}ms;"></i>`;
     } else {
-      impacts = [190, 420]; duration = 680;
+      impacts = [190, 420]; duration = 740;
       markup = `<i class="bfx-slash" style="--angle:-28deg;--fx-c:#f59e0b;--fx-c2:#67e8f9;--fx-delay:${Math.round(130 * scale)}ms;"></i><i class="bfx-slash" style="--angle:26deg;--fx-c:#67e8f9;--fx-c2:#fef08a;--fx-delay:${Math.round(360 * scale)}ms;"></i>`;
     }
   } else if (b === 'hc_boss_twin_sun') {
     if (intent.nuke) {
-      impacts = [280]; duration = 660;
+      impacts = [280]; duration = 720;
       markup = `<i class="bfx-slam-pillar" style="background:linear-gradient(180deg,rgba(245,158,11,0),rgba(253,224,71,0.88) 54%,#ffffff);--fx-d:${Math.round(520 * scale)}ms;"></i><i class="bfx-shockwave" style="--fx-c:#fde047;--fx-c2:#f59e0b;--fx-delay:${Math.round(230 * scale)}ms;"></i>`;
     } else {
-      impacts = [180, 400]; duration = 660;
+      impacts = [180, 400]; duration = 720;
       markup = `<i class="bfx-slash" style="--angle:-32deg;--fx-c:#f59e0b;--fx-c2:#fef9c3;--fx-delay:${Math.round(120 * scale)}ms;"></i><i class="bfx-slash" style="--angle:32deg;--fx-c:#fde047;--fx-c2:#ffffff;--fx-delay:${Math.round(340 * scale)}ms;"></i>`;
     }
   } else if (b === 'hc_boss_twin_moon') {
-    impacts = [190, 410]; duration = 680;
+    impacts = [190, 410]; duration = 720;
     markup = `<i class="bfx-packet-bolt" style="--angle:-16deg;--fx-c:#c084fc;--fx-delay:${Math.round(110 * scale)}ms;"></i><i class="bfx-packet-bolt" style="--angle:14deg;--fx-c:#38bdf8;--fx-delay:${Math.round(330 * scale)}ms;"></i>`;
   } else if (b === 'rift_gatekeeper') {
+    const sw = sprRect.width > 0 ? sprRect.width : rect.width;
+    const sh = sprRect.height > 0 ? sprRect.height : rect.height;
+    const maxHalfW = Math.max(54, Math.min(x - 14, vw - x - 14));
+    const maxHalfH = Math.max(40, Math.min(y - 14, vh - y - 14));
+    const hpWrap = targetEl.querySelector('.unit-hp-wrap');
+    const hpTop = hpWrap ? hpWrap.getBoundingClientRect().top : (sprRect.bottom + 8);
+    const spaceToHp = Math.max(36, hpTop - y - 4);
+    const jawW = Math.round(Math.max(104, Math.min(196, sw * 1.46, maxHalfW * 1.78)));
+    const jawH = Math.round(jawW * (84 / 196));
+    const jawSnap = Math.round(Math.max(5, Math.min(10, jawH * 0.12, spaceToHp - jawH * 0.52)));
+    const jawOpen = Math.round(Math.max(jawSnap + 12, Math.min(52, sh * 0.34, maxHalfH - jawH * 0.5, spaceToHp - jawH * 0.34)));
+    const seamW = Math.round(Math.min(220, jawW * 1.1, maxHalfW * 1.88));
+    const ringS = Math.round(Math.max(94, Math.min(184, jawW * 0.92, maxHalfH * 1.65)));
+    const clawS = Math.round(Math.max(108, Math.min(204, Math.max(sw, sh) * 1.38, maxHalfW * 1.82, maxHalfH * 1.82)));
+    const rakeW = Math.round(Math.max(128, Math.min(256, clawS * 1.24, maxHalfW * 1.9)));
+    const rakeH = Math.round(rakeW * (216 / 256));
+    anchorVars = `--jaw-w:${jawW}px;--jaw-h:${jawH}px;--jaw-open:${jawOpen}px;--jaw-snap:${jawSnap}px;--rift-seam-w:${seamW}px;--rift-ring-s:${ringS}px;--rift-claw-s:${clawS}px;--rift-rake-w:${rakeW}px;--rift-rake-h:${rakeH}px;`;
+    const uid = ++aesVfxUid;
     if (intent.nuke) {
-      impacts = [235]; duration = 700;
-      markup = `<svg class="bfx-rift-rake" style="--fx-d:${Math.round(640 * scale)}ms;" viewBox="0 0 256 216"><defs><linearGradient id="fxAtkRakeG" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#67e8f9"/><stop offset="50%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ff2a6d"/></linearGradient></defs><g fill="none" stroke-linecap="round"><path class="rake-path" d="M206 18 Q134 52 38 142" stroke="#00f0ff" stroke-width="11" opacity="0.52" transform="translate(-4,-2)"/><path class="rake-path d2" d="M222 42 Q144 78 48 168" stroke="#00f0ff" stroke-width="13" opacity="0.52" transform="translate(-4,-2)"/><path class="rake-path d3" d="M232 68 Q154 106 60 190" stroke="#00f0ff" stroke-width="12" opacity="0.52" transform="translate(-4,-2)"/><path class="rake-path d4" d="M238 98 Q168 134 86 204" stroke="#00f0ff" stroke-width="9" opacity="0.48" transform="translate(-4,-2)"/><path class="rake-path" d="M206 18 Q134 52 38 142" stroke="#ff2a6d" stroke-width="11" opacity="0.56" transform="translate(4,2)"/><path class="rake-path d2" d="M222 42 Q144 78 48 168" stroke="#ff2a6d" stroke-width="13" opacity="0.56" transform="translate(4,2)"/><path class="rake-path d3" d="M232 68 Q154 106 60 190" stroke="#ff2a6d" stroke-width="12" opacity="0.56" transform="translate(4,2)"/><path class="rake-path d4" d="M238 98 Q168 134 86 204" stroke="#ff2a6d" stroke-width="9" opacity="0.52" transform="translate(4,2)"/><path class="rake-path" d="M206 18 Q134 52 38 142" stroke="#090511" stroke-width="7"/><path class="rake-path d2" d="M222 42 Q144 78 48 168" stroke="#090511" stroke-width="9"/><path class="rake-path d3" d="M232 68 Q154 106 60 190" stroke="#090511" stroke-width="8"/><path class="rake-path d4" d="M238 98 Q168 134 86 204" stroke="#090511" stroke-width="6"/><path class="rake-path" d="M206 18 Q134 52 38 142" stroke="url(#fxAtkRakeG)" stroke-width="3.2"/><path class="rake-path d2" d="M222 42 Q144 78 48 168" stroke="url(#fxAtkRakeG)" stroke-width="4"/><path class="rake-path d3" d="M232 68 Q154 106 60 190" stroke="url(#fxAtkRakeG)" stroke-width="3.6"/><path class="rake-path d4" d="M238 98 Q168 134 86 204" stroke="url(#fxAtkRakeG)" stroke-width="2.6"/></g></svg><svg class="bfx-rift-claw" style="--fx-d:${Math.round(640 * scale)}ms;" viewBox="0 0 190 202"><defs><linearGradient id="fxAtkHV" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#67e8f9"/><stop offset="48%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ff2a6d"/></linearGradient><linearGradient id="fxAtkHH" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#67e8f9"/><stop offset="50%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ff2a6d"/></linearGradient></defs><g transform="translate(-4,1)" fill="#00f0ff" opacity="0.38"><path d="M74 156 L82 198 L95 182 L106 200 L118 156 L128 118 L112 96 L82 96 L64 118 Z"/><path d="M68 134 C50 130 34 118 28 96 C26 88 22 80 18 76 C28 76 38 82 44 92 C48 100 54 110 70 116 Z"/><path d="M74 106 C64 84 54 64 48 44 C45 34 40 24 32 18 C46 20 56 29 62 42 C68 58 76 76 88 98 Z"/><path d="M92 98 C88 72 86 48 86 26 C86 16 82 8 76 4 C92 4 100 14 102 28 C104 48 104 72 106 98 Z"/><path d="M110 102 C116 78 124 54 130 34 C133 24 132 15 128 10 C142 14 146 25 142 38 C136 58 130 82 122 108 Z"/><path d="M124 116 C138 98 152 84 162 68 C166 60 166 52 164 47 C174 52 178 62 172 74 C162 92 148 110 130 130 Z"/></g><g transform="translate(4,-1)" fill="#ff2a6d" opacity="0.44"><path d="M74 156 L82 198 L95 182 L106 200 L118 156 L128 118 L112 96 L82 96 L64 118 Z"/><path d="M68 134 C50 130 34 118 28 96 C26 88 22 80 18 76 C28 76 38 82 44 92 C48 100 54 110 70 116 Z"/><path d="M74 106 C64 84 54 64 48 44 C45 34 40 24 32 18 C46 20 56 29 62 42 C68 58 76 76 88 98 Z"/><path d="M92 98 C88 72 86 48 86 26 C86 16 82 8 76 4 C92 4 100 14 102 28 C104 48 104 72 106 98 Z"/><path d="M110 102 C116 78 124 54 130 34 C133 24 132 15 128 10 C142 14 146 25 142 38 C136 58 130 82 122 108 Z"/><path d="M124 116 C138 98 152 84 162 68 C166 60 166 52 164 47 C174 52 178 62 172 74 C162 92 148 110 130 130 Z"/></g><g fill="#090511" stroke="url(#fxAtkHV)" stroke-width="2.8" stroke-linejoin="miter"><path d="M74 156 L82 198 L95 182 L106 200 L118 156 L128 120 L114 96 L80 96 L64 118 Z"/><path d="M68 134 C50 130 34 118 28 96 C26 88 22 80 18 76 C28 76 38 82 44 92 C48 100 54 110 70 116 Z"/><path d="M74 106 C64 84 54 64 48 44 C45 34 40 24 32 18 C46 20 56 29 62 42 C68 58 76 76 88 98 Z"/><path d="M92 98 C88 72 86 48 86 26 C86 16 82 8 76 4 C92 4 100 14 102 28 C104 48 104 72 106 98 Z"/><path d="M110 102 C116 78 124 54 130 34 C133 24 132 15 128 10 C142 14 146 25 142 38 C136 58 130 82 122 108 Z"/><path d="M124 116 C138 98 152 84 162 68 C166 60 166 52 164 47 C174 52 178 62 172 74 C162 92 148 110 130 130 Z"/></g><g fill="#ffffff"><path d="M18 76 C26 76 35 80 41 88 L33 93 C28 86 24 81 18 76 Z"/><path d="M32 18 C44 19 52 26 58 37 L48 41 C44 31 39 23 32 18 Z"/><path d="M76 4 C89 4 97 12 100 24 L88 26 C86 15 82 9 76 4 Z"/><path d="M128 10 C140 13 144 22 142 33 L131 30 C133 21 132 14 128 10 Z"/><path d="M164 47 C173 51 177 59 173 70 L163 65 C166 58 166 52 164 47 Z"/></g><g stroke="url(#fxAtkHH)" stroke-width="1.8" fill="none"><path d="M76 116 Q95 108 116 118"/><path d="M72 132 Q96 144 120 130"/></g></svg><i class="bfx-rift-shard-burst" style="--fx-d:${Math.round(520 * scale)}ms;--fx-delay:${Math.round(180 * scale)}ms;"></i>`;
+      impacts = [235]; duration = 720;
+      markup = `<svg class="bfx-rift-rake" style="--fx-d:${Math.round(620 * scale)}ms;" viewBox="0 0 256 216"><defs><linearGradient id="fxAtkRakeG_${uid}" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#67e8f9"/><stop offset="50%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ff2a6d"/></linearGradient></defs><g fill="none" stroke-linecap="round"><path class="rake-path" d="M206 18 Q134 52 38 142" stroke="#00f0ff" stroke-width="11" opacity="0.52" transform="translate(-4,-2)"/><path class="rake-path d2" d="M222 42 Q144 78 48 168" stroke="#00f0ff" stroke-width="13" opacity="0.52" transform="translate(-4,-2)"/><path class="rake-path d3" d="M232 68 Q154 106 60 190" stroke="#00f0ff" stroke-width="12" opacity="0.52" transform="translate(-4,-2)"/><path class="rake-path d4" d="M238 98 Q168 134 86 204" stroke="#00f0ff" stroke-width="9" opacity="0.48" transform="translate(-4,-2)"/><path class="rake-path" d="M206 18 Q134 52 38 142" stroke="#ff2a6d" stroke-width="11" opacity="0.56" transform="translate(4,2)"/><path class="rake-path d2" d="M222 42 Q144 78 48 168" stroke="#ff2a6d" stroke-width="13" opacity="0.56" transform="translate(4,2)"/><path class="rake-path d3" d="M232 68 Q154 106 60 190" stroke="#ff2a6d" stroke-width="12" opacity="0.56" transform="translate(4,2)"/><path class="rake-path d4" d="M238 98 Q168 134 86 204" stroke="#ff2a6d" stroke-width="9" opacity="0.52" transform="translate(4,2)"/><path class="rake-path" d="M206 18 Q134 52 38 142" stroke="#090511" stroke-width="7"/><path class="rake-path d2" d="M222 42 Q144 78 48 168" stroke="#090511" stroke-width="9"/><path class="rake-path d3" d="M232 68 Q154 106 60 190" stroke="#090511" stroke-width="8"/><path class="rake-path d4" d="M238 98 Q168 134 86 204" stroke="#090511" stroke-width="6"/><path class="rake-path" d="M206 18 Q134 52 38 142" stroke="url(#fxAtkRakeG_${uid})" stroke-width="3.2"/><path class="rake-path d2" d="M222 42 Q144 78 48 168" stroke="url(#fxAtkRakeG_${uid})" stroke-width="4"/><path class="rake-path d3" d="M232 68 Q154 106 60 190" stroke="url(#fxAtkRakeG_${uid})" stroke-width="3.6"/><path class="rake-path d4" d="M238 98 Q168 134 86 204" stroke="url(#fxAtkRakeG_${uid})" stroke-width="2.6"/></g></svg><svg class="bfx-rift-claw" style="--fx-d:${Math.round(620 * scale)}ms;" viewBox="0 0 190 202"><defs><linearGradient id="fxAtkHV_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#67e8f9"/><stop offset="48%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ff2a6d"/></linearGradient><linearGradient id="fxAtkHH_${uid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#67e8f9"/><stop offset="50%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ff2a6d"/></linearGradient></defs><g transform="translate(-4,1)" fill="#00f0ff" opacity="0.38"><path d="M74 156 L82 198 L95 182 L106 200 L118 156 L128 118 L112 96 L82 96 L64 118 Z"/><path d="M68 134 C50 130 34 118 28 96 C26 88 22 80 18 76 C28 76 38 82 44 92 C48 100 54 110 70 116 Z"/><path d="M74 106 C64 84 54 64 48 44 C45 34 40 24 32 18 C46 20 56 29 62 42 C68 58 76 76 88 98 Z"/><path d="M92 98 C88 72 86 48 86 26 C86 16 82 8 76 4 C92 4 100 14 102 28 C104 48 104 72 106 98 Z"/><path d="M110 102 C116 78 124 54 130 34 C133 24 132 15 128 10 C142 14 146 25 142 38 C136 58 130 82 122 108 Z"/><path d="M124 116 C138 98 152 84 162 68 C166 60 166 52 164 47 C174 52 178 62 172 74 C162 92 148 110 130 130 Z"/></g><g transform="translate(4,-1)" fill="#ff2a6d" opacity="0.44"><path d="M74 156 L82 198 L95 182 L106 200 L118 156 L128 118 L112 96 L82 96 L64 118 Z"/><path d="M68 134 C50 130 34 118 28 96 C26 88 22 80 18 76 C28 76 38 82 44 92 C48 100 54 110 70 116 Z"/><path d="M74 106 C64 84 54 64 48 44 C45 34 40 24 32 18 C46 20 56 29 62 42 C68 58 76 76 88 98 Z"/><path d="M92 98 C88 72 86 48 86 26 C86 16 82 8 76 4 C92 4 100 14 102 28 C104 48 104 72 106 98 Z"/><path d="M110 102 C116 78 124 54 130 34 C133 24 132 15 128 10 C142 14 146 25 142 38 C136 58 130 82 122 108 Z"/><path d="M124 116 C138 98 152 84 162 68 C166 60 166 52 164 47 C174 52 178 62 172 74 C162 92 148 110 130 130 Z"/></g><g fill="#090511" stroke="url(#fxAtkHV_${uid})" stroke-width="2.8" stroke-linejoin="miter"><path d="M74 156 L82 198 L95 182 L106 200 L118 156 L128 120 L114 96 L80 96 L64 118 Z"/><path d="M68 134 C50 130 34 118 28 96 C26 88 22 80 18 76 C28 76 38 82 44 92 C48 100 54 110 70 116 Z"/><path d="M74 106 C64 84 54 64 48 44 C45 34 40 24 32 18 C46 20 56 29 62 42 C68 58 76 76 88 98 Z"/><path d="M92 98 C88 72 86 48 86 26 C86 16 82 8 76 4 C92 4 100 14 102 28 C104 48 104 72 106 98 Z"/><path d="M110 102 C116 78 124 54 130 34 C133 24 132 15 128 10 C142 14 146 25 142 38 C136 58 130 82 122 108 Z"/><path d="M124 116 C138 98 152 84 162 68 C166 60 166 52 164 47 C174 52 178 62 172 74 C162 92 148 110 130 130 Z"/></g><g fill="#ffffff"><path d="M18 76 C26 76 35 80 41 88 L33 93 C28 86 24 81 18 76 Z"/><path d="M32 18 C44 19 52 26 58 37 L48 41 C44 31 39 23 32 18 Z"/><path d="M76 4 C89 4 97 12 100 24 L88 26 C86 15 82 9 76 4 Z"/><path d="M128 10 C140 13 144 22 142 33 L131 30 C133 21 132 14 128 10 Z"/><path d="M164 47 C173 51 177 59 173 70 L163 65 C166 58 166 52 164 47 Z"/></g><g stroke="url(#fxAtkHH_${uid})" stroke-width="1.8" fill="none"><path d="M76 116 Q95 108 116 118"/><path d="M72 132 Q96 144 120 130"/></g></svg><i class="bfx-rift-shard-burst" style="--fx-d:${Math.round(520 * scale)}ms;--fx-delay:${Math.round(180 * scale)}ms;"></i>`;
     } else {
-      impacts = [190, 420]; duration = 680;
-      markup = `<i class="bfx-slash" style="--angle:-28deg;--fx-c:#67e8f9;--fx-c2:#ffffff;--fx-delay:${Math.round(110 * scale)}ms;"></i><i class="bfx-slash" style="--angle:28deg;--fx-c:#ff2a6d;--fx-c2:#00f0ff;--fx-delay:${Math.round(330 * scale)}ms;"></i><i class="bfx-rift-shard-ring" style="--fx-d:0.5s;--fx-delay:${Math.round(210 * scale)}ms;"></i>`;
+      impacts = [210, 470]; duration = 820;
+      const jawD = Math.round(480 * scale);
+      const mkBite = (delayMs, gid) =>
+        `<svg class="bfx-rift-jaw" style="--fx-d:${jawD}ms;--fx-delay:${delayMs}ms;" viewBox="0 0 196 84"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#67e8f9"/><stop offset="50%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ff2a6d"/></linearGradient></defs><polygon points="6,14 190,14 166,46 144,24 126,70 108,28 98,78 88,28 70,70 52,24 30,46" fill="#00f0ff" opacity="0.45" transform="translate(-4,-1)"/><polygon points="6,14 190,14 166,46 144,24 126,70 108,28 98,78 88,28 70,70 52,24 30,46" fill="#ff2a6d" opacity="0.52" transform="translate(4,1)"/><polygon points="10,16 186,16 164,44 144,22 126,68 108,26 98,76 88,26 70,68 52,22 32,44" fill="#090511" stroke="url(#${gid})" stroke-width="3.2" stroke-linejoin="miter"/></svg>` +
+        `<svg class="bfx-rift-jaw bot" style="--fx-d:${jawD}ms;--fx-delay:${delayMs}ms;" viewBox="0 0 196 84"><polygon points="6,14 190,14 166,46 144,24 126,70 108,28 98,78 88,28 70,70 52,24 30,46" fill="#00f0ff" opacity="0.45" transform="translate(-4,-1)"/><polygon points="6,14 190,14 166,46 144,24 126,70 108,28 98,78 88,28 70,70 52,24 30,46" fill="#ff2a6d" opacity="0.52" transform="translate(4,1)"/><polygon points="10,16 186,16 164,44 144,22 126,68 108,26 98,76 88,26 70,68 52,22 32,44" fill="#090511" stroke="url(#${gid})" stroke-width="3.2" stroke-linejoin="miter"/></svg>` +
+        `<i class="bfx-rift-seam-flash" style="--fx-d:${jawD}ms;--fx-delay:${delayMs}ms;"></i>`;
+      markup = mkBite(0, `fxAtkRiftM1_${uid}`)
+        + mkBite(Math.round(255 * scale), `fxAtkRiftM2_${uid}`)
+        + `<i class="bfx-rift-shard-ring" style="--fx-d:${Math.round(440 * scale)}ms;--fx-delay:${Math.round(160 * scale)}ms;"></i>`
+        + `<i class="bfx-rift-shard-ring" style="--fx-d:${Math.round(440 * scale)}ms;--fx-delay:${Math.round(360 * scale)}ms;"></i>`;
     }
   }
 
   impacts = impacts.map(t => Math.round(t * scale));
   duration = Math.round(duration * scale);
   const fx = document.createElement('div');
-  fx.className = 'boss-attack-fx boss-atk-' + b;
+  fx.className = 'boss-attack-fx boss-atk-' + b + (enemy.flank === 'left' ? ' from-left' : '');
   fx.setAttribute('aria-hidden', 'true');
-  fx.innerHTML = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;">${markup}</div>`;
+  fx.style.setProperty('--fx-scale', String(scale));
+  fx.innerHTML = `<div class="boss-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;${anchorVars}">${markup}</div>`;
   const started = performance.now();
   document.body.appendChild(fx);
+  let cleaned = false;
   const waitUntil = ms => sleep(Math.max(0, started + ms - performance.now()));
   return {
+    impacts,
+    scale,
     waitForImpact: index => waitUntil(impacts[Math.min(index, impacts.length - 1)]),
-    finish: async () => {
-      await waitUntil(duration);
+    finish: async (aborted = false) => {
+      if (cleaned) return;
+      if (!aborted) await waitUntil(duration);
+      cleaned = true;
       fx.remove();
     }
   };
@@ -19895,11 +20810,16 @@ async function playWangSkillCutin(title, sub, token = actionToken) {
   const waitMs = vInfo
     ? (fastModeEnabled ? vInfo.fastHoldMs : vInfo.minHoldMs)
     : (fastModeEnabled ? 820 : 1450);
-  wrap.style.animationDuration = waitMs + 'ms';
+  wrap.style.setProperty('--cutin-dur', waitMs + 'ms');
+  enterFullscreenVfx();
   document.body.appendChild(wrap);
-  await sleep(waitMs);
-  wrap.remove();
-  return token === actionToken;
+  try {
+    await sleep(waitMs);
+    return token === actionToken;
+  } finally {
+    wrap.remove();
+    leaveFullscreenVfx();
+  }
 }
 
 async function playWangFinalBossIntro(boss, token) {
@@ -19977,12 +20897,13 @@ async function playWangFinalBossIntro(boss, token) {
     callout.classList.remove('show');
     cleanup();
 
-    // 階段 5：先手施放「你才是挑戰者+」（99 層易傷、99 層虛弱、99 層脆弱）
-    const cutinOk = await playWangSkillCutin('你才是挑戰者+', '易傷 +99 · 虛弱 +99 · 脆弱 +99', token);
+    // 階段 5：先手施放「你才是挑戰者+」（99 層易傷、99 層虛弱、99 層脆弱，並於抽牌堆與棄牌堆各塞入 2 張「干擾雜波」）
+    const cutinOk = await playWangSkillCutin('你才是挑戰者+', '易傷 +99 · 虛弱 +99 · 脆弱 +99 · 抽／棄牌堆各 +2 干擾雜波', token);
     if (!cutinOk || token !== actionToken) return false;
 
     const C = G.combat;
     const hEl = document.getElementById('hero-unit');
+    const bossEl = document.getElementById('enemy-' + boss.uid);
     const debuffs = [['vuln', 99, '易傷'], ['weak', 99, '虛弱'], ['frail', 99, '脆弱']];
     const applied = [];
     let blocked = 0;
@@ -20005,7 +20926,15 @@ async function playWangFinalBossIntro(boss, token) {
       showHeroEffectAnim('你才是挑戰者+', txt, 'debuff');
     }
     renderCombat();
-    await sleep(reduced ? 500 : 1100);
+    await animSleep(reduced ? 220 : 380);
+    if (token !== actionToken) return false;
+
+    markCardsSeen(['st_daze']);
+    for (const dest of ['draw', 'draw', 'discard', 'discard']) {
+      await injectStatusCard('st_daze', dest, bossEl, token);
+      if (token !== actionToken) return false;
+    }
+    await sleep(reduced ? 220 : 480);
     return token === actionToken;
   } catch (err) {
     cleanup();
@@ -20064,7 +20993,11 @@ async function injectStatusCard(cardId, dest, sourceEl, token) {
   if (token !== actionToken || !G || !G.combat) return;
 
   if (dest === 'draw') {
-    const idx = Math.floor((C.shuffleRng ? C.shuffleRng() : Math.random()) * (C.drawPile.length + 1));
+    let upper = C.drawPile.length;
+    if (C.turnNum === 1 && (C.combatDrawnCount || 0) === 0) {
+      while (upper > 0 && C.drawPile[upper - 1]?.innate) upper--;
+    }
+    const idx = Math.floor((C.shuffleRng ? C.shuffleRng() : Math.random()) * (upper + 1));
     C.drawPile.splice(idx, 0, cardObj);
   } else if (dest === 'hand' && C.hand.length < HAND_LIMIT) {
     C.hand.push(cardObj);
@@ -20910,7 +21843,10 @@ const ENEMY_TRAIT_INFO = {
   boss:       { title: '暴力破解', icon: '🖥️', desc: '首回合對自己啟動暴力破解並獲得力量，之後每次重擊後也獲得力量。自戰鬥開始累計受到足夠生命傷害時清空力量並眩暈一回合。' },
   boss_mitm:  { title: '中間人攔截', icon: '🎭', desc: '開場自帶 1 層人工製品。循環重擊、封包劫持、二連擊，並在偶數回合獲得無實體。' },
   boss_ddos:  { title: '洪流彈幕', icon: '🌩️', desc: '核心協議隨回合增強。生命歸零後，在第二個敵方回合自爆。' },
-  final_boss: { title: '終焉「CodeName:Lee」', icon: '👑', desc: '終焉的最終首領。具備 <span class="hl-b">終焉鎖界</span>（每回合最多承受最大生命五分之一的生命傷害，無條件捨去）；第 1 回合將施放專屬技「<span class="hl-y">你才是挑戰者</span>」，往棄牌堆塞入所有狀態牌並施加 99 層虛弱與 99 層易傷！' }
+  black_poodle: { title: '好戰黑貴賓', icon: '🐾', desc: '受到攻擊時獲得 <span class="hl-y">+1 力量</span>；首回合發動「低吼・猛撲」施加虛弱、脆弱並連擊，之後交替重擊與連擊。' },
+  final_boss: { title: '終焉「CodeName:Lee」', icon: '👑', desc: '終焉的最終首領。具備 <span class="hl-b">終焉鎖界</span>（每回合最多承受最大生命五分之一的生命傷害，無條件捨去）；第 1 回合將施放專屬技「<span class="hl-y">你才是挑戰者</span>」，往棄牌堆塞入所有狀態牌並施加 99 層虛弱與 99 層易傷！' },
+  rift_gatekeeper: { title: '次元裂縫・三態封鎖', icon: '🌀', desc: '開場自帶 <span class="hl-b">1 層人工製品</span>，每回合依序於 <span class="hl-r">裂口</span>（前 2 張攻／技牌改為消耗）、<span class="hl-b">裂眼</span>（無法額外抽牌）與 <span class="hl-y">裂爪</span>（非 0 費牌費用 +1）之間變形壓制對手。' },
+  boss_primordial_wang: { title: '原初之王・安全碼', icon: '👑', desc: '開場自帶 <span class="hl-b">6 層安全碼</span> 與每回合限傷最大生命 1/5；進場先手施放「<span class="hl-y">你才是挑戰者+</span>」施加 99 層易傷／虛弱／脆弱，並於抽牌堆與棄牌堆各塞入 2 張 <span class="hl-r">干擾雜波</span>！' }
 };
 
 function positionInfoPopup(anchorRect) {
@@ -23043,88 +23979,129 @@ async function endPlayerTurn() {
         : beginBossAttackAnimation(e, it, hEl);
       const hits = getEnemyAttackHits(e, C);
       const rapidBarrage = !!(it.wangFinalBarrage || hits.length >= 10);
-      for (let hitIndex = 0; hitIndex < hits.length; hitIndex++) {
-        if (e.hp <= 0 || e.intent.cat === 'stun') break;
-        if (token !== actionToken) return;
-        if (bossAttack) await bossAttack.waitForImpact(hitIndex);
-        else {
-          if (eEl) { eEl.classList.remove('lunge-left'); void eEl.offsetWidth; eEl.classList.add('lunge-left'); }
-          await animSleep(rapidBarrage ? 42 : 110);
-        }
-        const raw = hits[hitIndex];
-        if (token !== actionToken) return;
+      const lungeTimers = [];
+      let bossAttackDone = false;
+      const triggerEnemyLunge = () => {
+        if (!eEl || !eEl.isConnected || token !== actionToken) return;
+        triggerUnitClassAnim(eEl, 'lunge-left');
+      };
+      const clearBossLunges = () => { while (lungeTimers.length) clearTimeout(lungeTimers.pop()); };
+      if (bossAttack && eEl) {
+        const lungeScale = bossAttack.scale || 1;
+        const peakLead = Math.round(135 * lungeScale);
+        const lungeImpacts = Array.isArray(bossAttack.impacts) && bossAttack.impacts.length
+          ? (rapidBarrage ? [bossAttack.impacts[0]] : bossAttack.impacts.slice(0, hits.length))
+          : [0];
+        lungeImpacts.forEach(impMs => {
+          const delay = Math.max(0, impMs - peakLead);
+          if (delay <= 16) triggerEnemyLunge();
+          else lungeTimers.push(setTimeout(triggerEnemyLunge, delay));
+        });
+      }
+      try {
+        for (let hitIndex = 0; hitIndex < hits.length; hitIndex++) {
+          if (e.hp <= 0 || e.intent.cat === 'stun') break;
+          if (token !== actionToken) return;
+          if (bossAttack) await bossAttack.waitForImpact(hitIndex);
+          else {
+            triggerEnemyLunge();
+            await animSleep(rapidBarrage ? 42 : 110);
+          }
+          const raw = hits[hitIndex];
+          if (token !== actionToken) return;
 
-        let rem = raw;
-        if (C.block > 0) {
-          const abs = Math.min(C.block, rem);
-          C.block -= abs; rem -= abs;
-        }
-        const blockedAll = (rem === 0);
-        if (rem >= 2 && rem <= 5 && G.relics.includes('rel_torii_gate')) {
-          rem = 1;
-          popUnitText(hEl, '⛩️ 鳥居減傷→1', '#fbbf24');
-        }
-        rem = calcTungstenLoss(rem);
-        const bufferAbsorbed = C.aesBuffer > 0 && rem > 0;
-        const petAbsorbed = !bufferAbsorbed && C.pet?.hp > 0 && rem > 0;
-        rem = absorbCombatHpDamage(C, rem);
-        const slashCol = e.id === 'en_primordial_wang'
-          ? (hitIndex % 2 === 0 ? '#00f0ff' : '#ff2a6d')
-          : (e.id === 'en_final_boss' ? '#fde047' : '#ef4444');
-        spawnSlashVFX(hEl, slashCol);
-        if (rem > 0) {
-          G.hp = Math.max(0, G.hp - rem);
-          popUnitText(hEl, `-${rem}`, '#ef4444');
-          hEl.classList.remove('shake'); void hEl.offsetWidth; hEl.classList.add('shake');
-          if (G.hp <= 0) trySaveFromDeath(hEl);
-          if (G.hp > 0 && C.aesStatic > 0) {
-            for (let s = 0; s < C.aesStatic; s++) {
-              await channelAesNode('sub', token);
-              if (token !== actionToken || !G || !G.combat) return;
-              if (allEnemiesDefeated(C.enemies)) break;
+          let rem = raw;
+          if (C.block > 0) {
+            const abs = Math.min(C.block, rem);
+            C.block -= abs; rem -= abs;
+          }
+          const blockedAll = (rem === 0);
+          let needFullRender = !rapidBarrage || hitIndex === hits.length - 1;
+          if (rem >= 2 && rem <= 5 && G.relics.includes('rel_torii_gate')) {
+            rem = 1;
+            popUnitText(hEl, '⛩️ 鳥居減傷→1', '#fbbf24');
+          }
+          rem = calcTungstenLoss(rem);
+          const bufferAbsorbed = C.aesBuffer > 0 && rem > 0;
+          const petAbsorbed = !bufferAbsorbed && C.pet?.hp > 0 && rem > 0;
+          if (bufferAbsorbed || petAbsorbed) needFullRender = true;
+          rem = absorbCombatHpDamage(C, rem);
+          const slashCol = e.id === 'en_primordial_wang'
+            ? (hitIndex % 2 === 0 ? '#00f0ff' : '#ff2a6d')
+            : (e.id === 'en_final_boss' ? '#fde047' : '#ef4444');
+          if (!rapidBarrage || !bossAttack) spawnSlashVFX(hEl, slashCol);
+          if (rem > 0) {
+            G.hp = Math.max(0, G.hp - rem);
+            popUnitText(hEl, `-${rem}`, '#ef4444');
+            if (!rapidBarrage || hitIndex % 3 === 0 || hitIndex === hits.length - 1) {
+              triggerUnitClassAnim(hEl, 'shake');
+            }
+            if (G.hp <= 0) { trySaveFromDeath(hEl); needFullRender = true; }
+            if (G.hp > 0 && C.aesStatic > 0) {
+              needFullRender = true;
+              for (let s = 0; s < C.aesStatic; s++) {
+                await channelAesNode('sub', token);
+                if (token !== actionToken || !G || !G.combat) return;
+                if (allEnemiesDefeated(C.enemies)) break;
+              }
+            }
+          } else if (!petAbsorbed && !bufferAbsorbed) {
+            if (!rapidBarrage || hitIndex % 2 === 0 || hitIndex === hits.length - 1) {
+              popUnitText(hEl, blockedAll ? '格擋!' : '🔩 鎢桿免傷!', '#38bdf8');
+              pulseAura(hEl, 'aura-pulse-blue');
+            }
+            if (blockedAll && G.relics.includes('rel_zero') && raw > 0) {
+              hitEnemy(e, 6, true);
+              needFullRender = true;
             }
           }
-        } else if (!petAbsorbed && !bufferAbsorbed) {
-          popUnitText(hEl, blockedAll ? '格擋!' : '🔩 鎢桿免傷!', '#38bdf8');
-          pulseAura(hEl, 'aura-pulse-blue');
-          if (blockedAll && G.relics.includes('rel_zero') && raw > 0) {
-            hitEnemy(e, 6, true);
+          if (G.relics.includes('rel_thorn_fw') && raw > 0 && e.hp > 0) {
+            hitEnemy(e, 3, true);
+            needFullRender = true;
           }
+          if (C.powerTdesCounter > 0 && raw > 0 && e.hp > 0) {
+            const cntDmg = (blockedAll ? 11 : 6) * C.powerTdesCounter;
+            hitEnemy(e, cntDmg, true);
+            popUnitText(hEl, `🛡️ 反擊 ${cntDmg}!`, '#38bdf8');
+            needFullRender = true;
+          }
+          if (needFullRender || G.hp <= 0 || allEnemiesDefeated(C.enemies)) renderCombat();
+          else updateHeroVitalsFast(C);
+          if (G.hp <= 0) {
+            if (bossAttack) { bossAttackDone = true; await bossAttack.finish(true); }
+            if (token !== actionToken) return;
+            await triggerCombatDefeat(token);
+            return;
+          }
+          if (allEnemiesDefeated(C.enemies)) {
+            if (bossAttack) { bossAttackDone = true; await bossAttack.finish(); }
+            else await animSleep(190);
+            if (token !== actionToken) return;
+            isBusy = false;
+            winCombat();
+            return;
+          }
+          if (!bossAttack) await animSleep(rapidBarrage ? 55 : 165);
         }
-        if (G.relics.includes('rel_thorn_fw') && raw > 0 && e.hp > 0) {
-          hitEnemy(e, 3, true);
+      } finally {
+        clearBossLunges();
+        if (bossAttack && !bossAttackDone && token !== actionToken) {
+          bossAttackDone = true;
+          bossAttack.finish(true);
         }
-        if (C.powerTdesCounter > 0 && raw > 0 && e.hp > 0) {
-          const cntDmg = (blockedAll ? 11 : 6) * C.powerTdesCounter;
-          hitEnemy(e, cntDmg, true);
-          popUnitText(hEl, `🛡️ 反擊 ${cntDmg}!`, '#38bdf8');
-        }
-        renderCombat();
-        if (G.hp <= 0) {
-          if (bossAttack) await bossAttack.finish(true);
-          if (token !== actionToken) return;
-          await triggerCombatDefeat(token);
-          return;
-        }
-        if (allEnemiesDefeated(C.enemies)) {
-          if (bossAttack) await bossAttack.finish();
-          else await animSleep(190);
-          if (token !== actionToken) return;
-          isBusy = false;
-          winCombat();
-          return;
-        }
-        if (!bossAttack) await animSleep(rapidBarrage ? 55 : 165);
       }
-      if (bossAttack) {
+      if (bossAttack && !bossAttackDone) {
+        bossAttackDone = true;
         await bossAttack.finish();
         if (token !== actionToken) return;
       }
       if (it.wangFinalBarrage && e.hp > 0 && G.hp > 0) {
+        C._wangDissolvePlayed = true;
+        await playWangDissolveAnimation(e, eEl, token);
+        if (token !== actionToken) return;
         e.hp = 0;
-        popUnitText(eEl, '原初之王崩解！', '#ff85a2');
         renderCombat();
-        await animSleep(480);
+        await animSleep(220);
         if (token !== actionToken) return;
         isBusy = false;
         winCombat();
@@ -23167,6 +24144,10 @@ async function endPlayerTurn() {
       popUnitText(eEl, '眩暈', '#f0d788');
       await animSleep(380);
     } else if (it.cat === 'defend') {
+      if (e.behavior === 'boss_ddos') {
+        await playBossFieldEffect('ddos_shield', eEl, token);
+        if (token !== actionToken) return;
+      }
       if (it.allAllyBlock) {
         C.enemies.forEach(ally => {
           if (ally.hp > 0) {
@@ -23209,6 +24190,9 @@ async function endPlayerTurn() {
         if (it.skillName.startsWith('讓氣氛更加熱鬧一點吧')) {
           const hypeOk = await playWangHypeAnimation(eEl, hEl, token);
           if (!hypeOk) return;
+        } else if (it.skillName === '一切都結束了') {
+          const collapseOk = await playWangAllEndAnimation(eEl, hEl, token);
+          if (!collapseOk) return;
         }
       }
       if (it.skillName === '終焉覺醒') {
@@ -23237,7 +24221,16 @@ async function endPlayerTurn() {
         if (token !== actionToken) return;
       }
       if (e.behavior === 'boss_ddos' && it.coreInitial) {
+        if (eEl) {
+          eEl.classList.remove('ddos-core-surging');
+          void eEl.offsetWidth;
+          eEl.classList.add('ddos-core-surging');
+        }
         await playBossFieldEffect('ddos_charge', eEl, token);
+        eEl?.classList.remove('ddos-core-surging');
+        if (token !== actionToken) return;
+      } else if (e.behavior === 'boss_ddos' && it.buffStr > 0) {
+        await playBossFieldEffect('ddos_overclock', eEl, token);
         if (token !== actionToken) return;
       }
       if (e.behavior === 'hc_boss_inquisitor' && it.healToHalf) {
@@ -23286,6 +24279,14 @@ async function endPlayerTurn() {
         : (it.skillName === '終焉覺醒' ? `👑 力量+${it.buffStr} 盾+${it.blk}` : `力量+${it.buffStr}${it.blk ? ` 盾+${it.blk}` : ''}`);
       popUnitText(eEl, popMsg, it.buffIntangible ? '#e2e8f0' : '#fbbf24');
       renderCombat();
+      if (e.behavior === 'boss_ddos' && it.coreInitial) {
+        const coreBadge = eEl?.querySelector('.mini-badge[data-icon-key="core_protocol"]');
+        if (coreBadge) {
+          coreBadge.classList.remove('core-surge');
+          void coreBadge.offsetWidth;
+          coreBadge.classList.add('core-surge');
+        }
+      }
       await animSleep(320);
     } else if (it.cat === 'debuff') {
       const skillName = it.skillName || '負面干擾';
@@ -23314,10 +24315,10 @@ async function endPlayerTurn() {
         await playBossFieldEffect('colossus_clamp', hEl, token);
         if (token !== actionToken) return;
       } else if (e.behavior === 'boss_mitm' && it.skillName === '封包劫持') {
-        await playBossFieldEffect('mitm_phase', eEl, token);
+        await playBossFieldEffect('mitm_hijack', hEl, token);
         if (token !== actionToken) return;
       } else if (e.behavior === 'boss_ddos' && it.skillName === '洪流淹沒') {
-        await playBossFieldEffect('ddos_flood', hEl, token);
+        await playBossFieldEffect('ddos_flood', hEl, token, { fromLeft: e.flank === 'left' });
         if (token !== actionToken) return;
       } else if (e.behavior === 'hc_boss_inquisitor' && it.skillName === '公開審訊') {
         await playBossFieldEffect('inq_interrogate', hEl, token);
@@ -24395,7 +25396,7 @@ function winCombat() {
   if (C.kind === 'boss' || C.kind === 'final_boss' || C.kind === 'rift_boss' || C.kind === 'primordial_boss') G.bossesDefeated = (G.bossesDefeated || 0) + 1;
   const emergencyHeal = G.relics.includes('rel_meat_bone') && G.hp <= G.maxHp * 0.5 ? 10 : 0;
   const victoryHeal = (G.relics.includes('rel_dh') ? 5 : 0) + (G.relics.includes('rel_ede') ? 5 : 0) + (C.aesRepair || 0);
-  const riftBossHeal = C.kind === 'rift_boss' ? Math.round(G.maxHp * 0.5) : 0;
+  const riftBossHeal = C.kind === 'rift_boss' ? Math.round(G.maxHp * 0.3) : 0;
   G.hp = Math.min(G.maxHp, G.hp + emergencyHeal + victoryHeal + riftBossHeal);
   updateTopBar();
   if (riftBossHeal > 0) showFsToast(`🌀 次元裂縫已封閉！回復 ${riftBossHeal} 點生命`);
@@ -24547,6 +25548,15 @@ function openRiftGatekeeperLoot() {
     G.potionChance = Math.min(100, G.potionChance + 10);
   }
 
+  // 終幕裂縫額外獎勵：3 罐隨機藥水
+  for (let i = 0; i < 3; i++) {
+    const pot = rollPotionByRarity({ common: 45, uncommon: 38, rare: 17 });
+    if (pot) {
+      markPotionsSeen([pot.id]);
+      items.push({ id: `end_pot_${i}_${pot.id}`, type: 'potion', potionId: pot.id, label: pot.name, desc: pot.desc });
+    }
+  }
+
   // 3 個遺物獎勵（避免重複）
   const usedRelics = new Set(G.relics);
   for (let i = 0; i < 3; i++) {
@@ -24565,30 +25575,31 @@ function openRiftGatekeeperLoot() {
     items.push({ id: `end_rel_${i}_${got.id}`, type: 'relic', relicId: got.id, label: got.name, desc: got.desc, icon: got.icon });
   }
 
-  // 4 個特殊升級卡牌自選獎勵（DES + 3DES + AES 全職業金/藍/白卡池 ＋ 無色卡池）
-  const allHeroCards = availableCardTemplates().filter(c =>
-    (c.hero === 'DES' || c.hero === '3DES' || c.hero === 'AES') && c.type !== 'status' && c.type !== 'curse'
+  // 4 個特殊升級卡牌自選獎勵（本職業金/藍/白卡池 ＋ 無色卡池）
+  const heroId = G.hero.id;
+  const heroCards = availableCardTemplates().filter(c =>
+    c.hero === heroId && c.type !== 'status' && c.type !== 'curse'
   );
-  const rareIds = allHeroCards.filter(c => c.rarity === 'rare').map(c => c.id);
-  const uncommonIds = allHeroCards.filter(c => c.rarity === 'uncommon').map(c => c.id);
-  const commonIds = allHeroCards.filter(c => c.rarity === 'common').map(c => c.id);
+  const rareIds = heroCards.filter(c => c.rarity === 'rare').map(c => c.id);
+  const uncommonIds = heroCards.filter(c => c.rarity === 'uncommon').map(c => c.id);
+  const commonIds = heroCards.filter(c => c.rarity === 'common').map(c => c.id);
   const neutralIds = availableCardTemplates().filter(c =>
     c.hero === 'NEUTRAL' && c.type !== 'status' && c.type !== 'curse' && c.rarity !== 'event'
   ).map(c => c.id);
   if (rareIds.length) items.push({
     id: 'end_card_rare', type: 'card_choice', cardIds: rareIds, allUpgraded: true,
-    modalTitle: '🌟 自選 1 張升級金卡（DES / 3DES / AES）',
-    label: '自選 1 張升級金卡（全職業三色池）', icon: '🌟'
+    modalTitle: `🌟 自選 1 張升級金卡（${heroId} 職業池）`,
+    label: `自選 1 張升級金卡（${heroId} 職業池）`, icon: '🌟'
   });
   if (uncommonIds.length) items.push({
     id: 'end_card_uncommon', type: 'card_choice', cardIds: uncommonIds, allUpgraded: true,
-    modalTitle: '🔷 自選 1 張升級藍卡（DES / 3DES / AES）',
-    label: '自選 1 張升級藍卡（全職業三色池）', icon: '🔷'
+    modalTitle: `🔷 自選 1 張升級藍卡（${heroId} 職業池）`,
+    label: `自選 1 張升級藍卡（${heroId} 職業池）`, icon: '🔷'
   });
   if (commonIds.length) items.push({
     id: 'end_card_common', type: 'card_choice', cardIds: commonIds, allUpgraded: true,
-    modalTitle: '⚪ 自選 1 張升級白卡（DES / 3DES / AES）',
-    label: '自選 1 張升級白卡（全職業三色池）', icon: '⚪'
+    modalTitle: `⚪ 自選 1 張升級白卡（${heroId} 職業池）`,
+    label: `自選 1 張升級白卡（${heroId} 職業池）`, icon: '⚪'
   });
   if (neutralIds.length) items.push({
     id: 'end_card_neutral', type: 'card_choice', cardIds: neutralIds, allUpgraded: true,
@@ -26891,6 +27902,23 @@ async function showPrimordialWangEnding() {
     <div style="font-size:0.76rem;color:#ff85a2;opacity:0.92;">
       WORLD_SEED_CONSUMED · DIGEST: ${scoreInfo.cipherHex}
     </div>`;
+  // 若玩家在最終 15 連擊前以傷害擊殺王條悟，同樣播放專屬消逝動畫再進入謝幕表
+  const wangCombat = G.combat;
+  if (wangCombat && !wangCombat._wangDissolvePlayed) {
+    const wangUnit = Array.isArray(wangCombat.enemies)
+      ? wangCombat.enemies.find(en => en && en.id === 'en_primordial_wang')
+      : null;
+    const wangEl = wangUnit ? document.getElementById('enemy-' + wangUnit.uid) : null;
+    if (wangUnit && wangEl) {
+      wangCombat._wangDissolvePlayed = true;
+      wangEl.classList.remove('enemy-dead');
+      wangEl.removeAttribute('aria-hidden');
+      await playWangDissolveAnimation(wangUnit, wangEl, token);
+      if (token !== actionToken) return;
+      wangEl.classList.add('enemy-dead');
+      wangEl.setAttribute('aria-hidden', 'true');
+    }
+  }
   // 結局模式下：先播放捲動式謝幕表（可略過），播畢或略過後才跳結算畫面
   if (typeof playCreditsRoll === 'function') {
     await playCreditsRoll({ mode: 'ending', token });
