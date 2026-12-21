@@ -6,7 +6,7 @@
 
 [![Crypto Spire 官方宣傳影片 (1080p 60fps · AES-256 矩陣師正式開放)](media/trailer-poster.jpg)](https://slep0721.github.io/crypto-spire/trailer.html)
 
-> ▶ **[線上觀看宣傳片（1 分 02 秒）](https://slep0721.github.io/crypto-spire/trailer.html)** ｜ 📥 **[下載 v1.4.2 宣傳片 MP4](https://slep0721.github.io/crypto-spire/media/CryptoSpire-Trailer-1080p.mp4?v=1.4.2)**
+> ▶ **[線上觀看宣傳片（1 分 02 秒）](https://slep0721.github.io/crypto-spire/trailer.html)** ｜ 📥 **[下載 v1.4.2 宣傳片 MP4](https://slep0721.github.io/crypto-spire/media/CryptoSpire-Trailer-1080p.mp4?v=1.4.2-e0fabd6a)**
 
 ---
 
