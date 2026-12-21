@@ -3300,6 +3300,11 @@ body.fast-mode .inquisitor-scale-cutin { --inq-dur: 0.94s; }
   font-size: 0.9rem; line-height: 1.52; color: var(--sts-ivory); font-weight: 600;
   text-shadow: 0 1px 3px #000;
 }
+@media (max-height: 540px) {
+  .sts-tip-card.rift-tip { padding: 5px 9px; }
+  .rift-tip .sts-tip-title { margin-bottom: 2px; font-size: 0.9rem; }
+  .rift-tip .sts-tip-body { font-size: 0.8rem; line-height: 1.32; }
+}
 .hl-y { color: #edd182; font-weight: 800; }
 .hl-b { color: #9ad2e3; font-weight: 900; }
 .hl-r { color: #eda39a; font-weight: 800; }
@@ -12365,6 +12370,7 @@ const MAX_ASCENSION_LEVEL = 5;
 const SEALED_HERO = null;
 const SEALED_HERO_MESSAGE = '';
 const HAND_LIMIT = 10;
+const BASE_TURN_DRAW = 5;
 const ACT_NAMES = { 1: '密文迴廊', 2: '終焉', 3: '???' };
 const ACT1_CORRIDOR_BOSSES = ['en_boss', 'en_boss_mitm', 'en_boss_ddos'];
 const ACT1_HUMAN_CITY_BOSSES = ['en_hc_boss_inquisitor', 'en_hc_boss_automaton', 'en_hc_boss_twin_sun'];
@@ -15088,7 +15094,7 @@ async function executePotionEffect(slotIdx, targetEnemyIdx = -1) {
     popUnitText(hEl, '🧪 +12盾', '#38bdf8');
   } else if (p.id === 'pot_swift') {
     drawCount = 3;
-    popUnitText(hEl, '🧪 抽 3 張!', '#2dd4bf');
+    if (!C.riftEyeActive) popUnitText(hEl, '🧪 抽 3 張!', '#2dd4bf');
   } else if (p.id === 'pot_energy') {
     C.energy += 2;
     pulseAura(hEl, 'aura-pulse-gold');
@@ -18222,10 +18228,10 @@ async function startCombatFromSnapshot(roomData) {
     if (allEnemiesDefeated(G.combat.enemies)) { isBusy = false; winCombat(); return; }
   }
 
-  const initDraw = 5 + (G.relics.includes('rel_ip') ? 1 : 0) + (G.relics.includes('rel_wang_draw') ? 2 : 0);
-  await drawCardsAnimated(Math.max(initDraw, innateCards.length), token, Math.max(HAND_LIMIT, innateCards.length));
-  if (token !== actionToken) return;
   applyRiftPhaseRuleToPlayer(G.combat);
+  const initDraw = BASE_TURN_DRAW + (G.relics.includes('rel_ip') ? 1 : 0) + (G.relics.includes('rel_wang_draw') ? 2 : 0);
+  await drawCardsAnimated(Math.max(initDraw, innateCards.length), token, Math.max(HAND_LIMIT, innateCards.length), BASE_TURN_DRAW);
+  if (token !== actionToken) return;
 
   // 事件遺物：秘典索引（開戰將 1 張隨機 0 費本職業能力牌加入手牌）
   if (G.relics.includes('rel_enchiridion')) {
@@ -18298,9 +18304,14 @@ function activateCheaterMode(C) {
   }
 }
 
-async function drawCardsAnimated(n, token, handLimit = HAND_LIMIT) {
+async function drawCardsAnimated(n, token, handLimit = HAND_LIMIT, baseDraw = 0) {
   const C = G.combat;
-  if (C.drawLocked) return;
+  // 裂眼只放行回合基本抽牌，連鎖抽牌與遺物加抽也不能超出此數量。
+  if (C.drawLocked && !(C.riftEyeActive && baseDraw > 0)) {
+    if (C.riftEyeActive && n > 0) popUnitText(document.getElementById('hero-unit'), '裂眼：無法額外抽牌', '#67e8f9');
+    return;
+  }
+  if (C.riftEyeActive) n = Math.min(n, baseDraw);
   const drawBtn = document.getElementById('btn-draw-pile');
   for (let i = 0; i < n; i++) {
     if (token !== actionToken || !G || !G.combat) return;
@@ -18329,14 +18340,14 @@ async function drawCardsAnimated(n, token, handLimit = HAND_LIMIT) {
     if (card.type === 'status' && !C.packetBufferUsed && G.relics.includes('rel_packet_buffer')) {
       C.packetBufferUsed = true;
       gainPlayerBlock(C, 4);
-      n++;
-      popUnitText(document.getElementById('hero-unit'), '🧰 封包緩衝 +4盾 +1牌', '#38bdf8');
+      if (!C.riftEyeActive) n++;
+      popUnitText(document.getElementById('hero-unit'), C.riftEyeActive ? '🧰 封包緩衝 +4盾' : '🧰 封包緩衝 +4盾 +1牌', '#38bdf8');
     }
     if ((card.type === 'status' || card.type === 'curse') && C.powerTdesQuarantine > 0) {
-      n += C.powerTdesQuarantine;
+      if (!C.riftEyeActive) n += C.powerTdesQuarantine;
       const qDmg = C.powerTdesQuarantine * 8;
       C.enemies.forEach(en => { if (en.hp > 0) hitEnemy(en, qDmg, false, false); });
-      popUnitText(document.getElementById('hero-unit'), `🚨 緊急隔離 ${qDmg}傷 +${C.powerTdesQuarantine}牌`, '#38bdf8');
+      popUnitText(document.getElementById('hero-unit'), `🚨 緊急隔離 ${qDmg}傷` + (C.riftEyeActive ? '' : ` +${C.powerTdesQuarantine}牌`), '#38bdf8');
     }
     if (drawBtn) {
       drawBtn.classList.remove('pulse'); void drawBtn.offsetWidth; drawBtn.classList.add('pulse');
@@ -19654,7 +19665,7 @@ function applyRiftPhaseRuleToPlayer(C) {
   const heroEl = document.getElementById('hero-unit');
   if (phase === 'mouth') {
     C.riftMouthLeft = 2;
-    if (heroEl) popUnitText(heroEl, '裂口：前 2 張牌消耗', '#ff5c8a');
+    if (heroEl) popUnitText(heroEl, '裂口：前 2 張攻擊／技能牌消耗', '#ff5c8a');
   } else if (phase === 'eye') {
     C.drawLocked = true;
     C.riftEyeActive = true;
@@ -21008,14 +21019,60 @@ function showHeroHoverInfo(heroEl, allowDuringDrag = false) {
   positionInfoPopup(heroEl.getBoundingClientRect());
 }
 
+function bindEnemyInfo(unit, index) {
+  let hold = null;
+  const show = () => {
+    const enemy = G?.combat?.enemies[index];
+    if (!unit.isConnected || currentScreenId !== 'scr-combat' || !isEnemyTargetable(enemy)) return;
+    if (activeDrag || activePotionDrag || potionAimActive) return;
+    showEnemyHoverInfo(enemy, unit);
+  };
+  const stop = ev => {
+    if (!hold || (ev && ev.pointerId !== hold.id)) return;
+    clearTimeout(hold.timer);
+    hold = null;
+    hideInfoPopup();
+  };
+  // Touch browsers can synthesize mouseenter on release. Only hover for a real mouse.
+  unit.addEventListener('pointerenter', ev => {
+    if (ev.pointerType === 'mouse') show();
+  });
+  unit.addEventListener('pointerdown', ev => {
+    if (ev.pointerType === 'mouse' || !ev.isPrimary || ev.target.closest('.mini-badge')) return;
+    if (isBusy || activeDrag || activePotionDrag || potionAimActive) return;
+    stop();
+    hold = { id: ev.pointerId, x: ev.clientX, y: ev.clientY,
+      timer: setTimeout(() => { if (!isBusy) show(); }, 300) };
+  });
+  unit.addEventListener('pointermove', ev => {
+    if (hold && Math.hypot(ev.clientX - hold.x, ev.clientY - hold.y) > 12) stop(ev);
+  });
+  unit.addEventListener('pointerup', stop);
+  unit.addEventListener('pointercancel', stop);
+  unit.addEventListener('pointerleave', ev => {
+    if (ev.pointerType === 'mouse') hideInfoPopup();
+    else stop(ev);
+  });
+  unit.addEventListener('contextmenu', ev => { if (hold) ev.preventDefault(); });
+}
+
 function showEnemyHoverInfo(e, unitEl) {
   if (activeDrag || !G || !G.combat || (e.hp <= 0 && !e.coreBurstTurn)) return;
   const C = G.combat;
   const it = e.intent;
   const cards = [];
 
-  // 卡片 1：意圖卡 (完全仿圖1 上方卡片)
-  if (it.cat === 'attack') {
+  // 守門人同時顯示敵方行動與本回合已套用的玩家限制。
+  if (it.riftPhaseAction) {
+    const damage = it.cat === 'attack'
+      ? ` · <span class="hl-b">${formatEnemyAttackHits(getEnemyAttackHits(e, C))}</span> 點傷害` : '';
+    const rule = it.riftPhaseAction === 'mouth'
+      ? (C.riftMouthLeft > 0
+          ? `【裂口・吞噬】接下來 <span class="hl-r">${C.riftMouthLeft}</span> 張攻擊／技能牌會消耗。`
+          : '【裂口・吞噬】本回合已觸發完畢。')
+      : it.tip;
+    cards.push({ title: e.name, icon: it.icon, body: `<span class="hl-y">${it.skillName}</span>${damage}<br>${rule}` });
+  } else if (it.cat === 'attack') {
     const dmgText = `<span class="hl-b">${formatEnemyAttackHits(getEnemyAttackHits(e, C))}</span>`;
     const strengthGain = getEnemyAttackStrengthGain(e);
     const extras = [];
@@ -21089,7 +21146,7 @@ function showEnemyHoverInfo(e, unitEl) {
 
   const pop = document.getElementById('sts-info-popup');
   pop.innerHTML = cards.map(c => `
-    <div class="sts-tip-card">
+    <div class="sts-tip-card${it.riftPhaseAction ? ' rift-tip' : ''}">
       <div class="sts-tip-title"><span>${c.title}</span><span>${c.icon}</span></div>
       <div class="sts-tip-body">${c.body}</div>
     </div>`).join('');
@@ -21193,8 +21250,8 @@ function createStatusBadge(cls, iconKey, countText, title, icon, descHtml) {
     if (statusHoldTimer) { clearTimeout(statusHoldTimer); statusHoldTimer = null; }
     hideInfoPopup();
   };
-  sp.addEventListener('mouseenter', ev => { ev.stopPropagation(); showTip(); });
-  sp.addEventListener('mouseleave', stopHold);
+  sp.addEventListener('pointerenter', ev => { if (ev.pointerType === 'mouse') showTip(); });
+  sp.addEventListener('pointerleave', stopHold);
   sp.addEventListener('pointerdown', ev => {
     ev.stopPropagation();
     if (statusHoldTimer) clearTimeout(statusHoldTimer);
@@ -21745,9 +21802,9 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
     shouldEcho = (C.aesEcho > 0 && C.aesEchoUsedThisTurn < C.aesEcho && card.type !== 'status' && card.type !== 'curse');
     if (shouldEcho) C.aesEchoUsedThisTurn++;
     gainPlayerBlock(C, C.powerTdesEternal);
-    if (card.type !== 'power' && card.type !== 'status' && card.type !== 'curse' && !card.exhaust && (C.riftMouthLeft || 0) > 0) {
+    if ((card.type === 'attack' || card.type === 'skill') && C.riftMouthLeft > 0) {
       C.riftMouthLeft--;
-      riftForcedExhaust = true;
+      riftForcedExhaust = !card.exhaust;
       popUnitText(document.getElementById('hero-unit'), '🦷 裂口吞噬！', '#fda4af');
     }
 
@@ -21838,7 +21895,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
     const baseDmg = calcCardRawDmg(card, target);
     const targets = card.aoe ? C.enemies.filter(isEnemyTargetable) : (target ? [target] : []);
     const targetWasAlive = !!(target && target.hp > 0);
-    const triggerNecro = attackHits > 0 && (isXCostCard(card) ? xSpent : card.cost) >= 2 && G.relics.includes('rel_necronomicon') && !C.necroUsed;
+    const triggerNecro = attackHits > 0 && (isXCostCard(card) ? xSpent : playCost) >= 2 && G.relics.includes('rel_necronomicon') && !C.necroUsed;
     if (triggerNecro) C.necroUsed = true;
     const passes = triggerNecro ? 2 : 1;
     for (let pass = 0; pass < passes; pass++) {
@@ -22744,6 +22801,7 @@ async function endPlayerTurn() {
   if (G.tutorial && !['end', 'practice'].includes(G.tutorial.phase)) return;
   const token = actionToken;
   isBusy = true;
+  hideInfoPopup();
   cancelCardDrag();
   if (typeof clearWangDialogue === 'function') clearWangDialogue();
   if (typeof stopWangVoice === 'function' && (!wangVoiceCurrentKey || !wangVoiceCurrentKey.startsWith('lee_'))) stopWangVoice();
@@ -23386,9 +23444,8 @@ async function endPlayerTurn() {
   C.turnNum++;
   C.playedThisTurn = 0;
   C.drawLocked = false;
-  C.riftMouthLeft = 0;
-  C.riftEyeActive = false;
-  C.riftHandPenalty = false;
+  // 在回合開始的遺物、抽牌和手牌渲染之前套用新型態。
+  applyRiftPhaseRuleToPlayer(C);
   if (C.pet?.hp > 0) {
     C.pet.maxHp++;
     C.pet.hp++;
@@ -23410,13 +23467,13 @@ async function endPlayerTurn() {
   if (G.relics.includes('rel_quantum') && C.turnNum % 3 === 0) {
     C.energy += 1;
     extraDraw += 1;
-    popUnitText(document.getElementById('hero-unit'), '⚛️ +1能 +1牌', '#38bdf8');
+    popUnitText(document.getElementById('hero-unit'), C.riftEyeActive ? '⚛️ +1能' : '⚛️ +1能 +1牌', '#38bdf8');
   }
   if (G.relics.includes('rel_cache_line') && C.turnNum === 2) {
     C.energy += 1;
     popUnitText(document.getElementById('hero-unit'), '📦 +1能量', '#fde047');
   }
-  if (G.relics.includes('rel_pocketwatch') && prevTurnPlayed <= 3) {
+  if (!C.riftEyeActive && G.relics.includes('rel_pocketwatch') && prevTurnPlayed <= 3) {
     extraDraw += 2;
     popUnitText(document.getElementById('hero-unit'), '⌚ 同步計時 +2牌', '#fde047');
   }
@@ -23424,7 +23481,7 @@ async function endPlayerTurn() {
   if (G.relics.includes('rel_cipher_tome') && C.turnNum === 2) {
     tomeBlk = 4;
     extraDraw += 1;
-    popUnitText(document.getElementById('hero-unit'), '📘 +4盾 +1牌', '#38bdf8');
+    popUnitText(document.getElementById('hero-unit'), C.riftEyeActive ? '📘 +4盾' : '📘 +4盾 +1牌', '#38bdf8');
   }
   let hornBlk = 0;
   if (G.relics.includes('rel_horn_cleat') && C.turnNum === 2) {
@@ -23434,7 +23491,7 @@ async function endPlayerTurn() {
   const gateTriggers = C.tdesStage === 1 ? C.powerTdesGate : 0;
   if (gateTriggers > 0) {
     extraDraw += gateTriggers;
-    popUnitText(document.getElementById('hero-unit'), `三重鑄門 +${gateTriggers * 5}盾 +${gateTriggers}牌`, '#c084fc');
+    popUnitText(document.getElementById('hero-unit'), `三重鑄門 +${gateTriggers * 5}盾` + (C.riftEyeActive ? '' : ` +${gateTriggers}牌`), '#c084fc');
   }
   const blockCarryLimit = (C.powerDesParity * 16) + (C.powerRetain * 12);
   const retainedBlk = C.barricade ? C.block : G.relics.includes('rel_calipers')
@@ -23567,10 +23624,9 @@ async function endPlayerTurn() {
     }
   }
 
-  await drawCardsAnimated(5 + extraDraw, token);
+  await drawCardsAnimated(BASE_TURN_DRAW + extraDraw, token, HAND_LIMIT, BASE_TURN_DRAW);
   if (token !== actionToken) return;
   if (allEnemiesDefeated(C.enemies)) { isBusy = false; winCombat(); return; }
-  applyRiftPhaseRuleToPlayer(C);
   const aiTotal = (C.powerCreativeAi || 0) + (C.powerCreativeAiUpgraded || 0);
   if (aiTotal > 0) {
     const neutralPool = availableCardTemplates().filter(c => c.hero === 'NEUTRAL' && ['common', 'uncommon', 'rare'].includes(c.rarity));
@@ -23684,7 +23740,8 @@ function fitCardText(card) {
 }
 
 function buildCardElement(c, onClickFn, staticMode = false, handIdx = -1, liveMode = false, targetEnemy = null, suppressLinked = false) {
-  const playable = staticMode || (G && G.combat && !cardPlayBlockReason(c, G.combat) && c.cost <= G.combat.energy);
+  const playCost = getCardPlayCost(c, !staticMode || liveMode ? G?.combat : null);
+  const playable = staticMode || (G && G.combat && !cardPlayBlockReason(c, G.combat) && playCost <= G.combat.energy);
   const colorCls = c.type === 'curse' ? 'c-curse'
     : c.type === 'status' ? 'c-status'
     : c.hero === 'DES' ? 'c-des'
@@ -23705,7 +23762,7 @@ function buildCardElement(c, onClickFn, staticMode = false, handIdx = -1, liveMo
   div.dataset.bodyHtml = bodyHtml;
   div.dataset.cardFitKey = `${c.id}${c.upgraded ? '+' : ''}:${bodyHtml.length}`;
   div.innerHTML = `
-    <div class="card-orb">${isCardUnplayable(c) ? '✕' : (isXCostCard(c) ? 'X' : c.cost)}</div>
+    <div class="card-orb${playCost > c.cost ? ' cost-raised' : ''}">${isCardUnplayable(c) ? '✕' : (isXCostCard(c) ? 'X' : playCost)}</div>
     <div class="card-banner">${c.name}</div>
     <div class="card-art-frame">
       <div class="card-art-clip">${getCardArtSVG(c.art)}</div>
@@ -24012,11 +24069,7 @@ function renderCombat() {
       }
       const wangCanvas = u.querySelector('.wang-primordial-canvas');
       if (wangCanvas) startWangBossAuraLoop(wangCanvas);
-      u.addEventListener('mouseenter', () => {
-        const cur = G?.combat?.enemies[eIdx];
-        if (isEnemyTargetable(cur)) showEnemyHoverInfo(cur, u);
-      });
-      u.addEventListener('mouseleave', () => hideInfoPopup());
+      bindEnemyInfo(u, eIdx);
       ew.appendChild(u);
     });
   }
