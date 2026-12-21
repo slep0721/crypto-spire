@@ -42,6 +42,16 @@ html, body {
 }
 button { touch-action: manipulation; font-family: inherit; }
 
+/* Keep the iOS page stationary. Scrollable panels still own their vertical gestures. */
+html.ios-web body { position: fixed; inset: 0; touch-action: pan-x; }
+html.ios-web :is(.parchment-wrap, .room-center, .modal-inner, .settings-box,
+    .home-menu, #select-info, .neow-choices, .beta-info-dialog) {
+  overscroll-behavior-y: none;
+}
+html.ios-standalone :is(#tb-fs-btn, #btn-fs-float, #btn-set-fs, #fs-mobile-banner) {
+  display: none !important;
+}
+
 /* ==================== 頂部遊戲狀態列（原版鍛鐵橫條） ==================== */
 #sts-topbar {
   display: none; position: fixed; top: 0; left: 0; right: 0; height: 46px; z-index: 60;
@@ -5451,7 +5461,7 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
 <!-- 主頁／選角專用全螢幕按鈕、手機橫屏提示與通知 -->
 <button id="btn-fs-float" onclick="toggleFullscreen()" title="切換全螢幕模式">⛶ 全螢幕</button>
 <div id="fs-mobile-banner" onclick="toggleFullscreen()">
-  <span>⛶ 點此進入全螢幕（隱藏瀏覽器工具列）</span>
+  <span id="fs-banner-label">⛶ 點此進入全螢幕（隱藏瀏覽器工具列）</span>
   <button class="fs-banner-x" onclick="event.stopPropagation();dismissFsBanner();" title="關閉提示">✕</button>
 </div>
 <div id="fs-toast"></div>
@@ -26071,9 +26081,59 @@ Status: Force terminating application...</div>
 
 // 防止平板 / 手機雙擊放大，並提供全螢幕模式＋精準可視高度同步
 let fsBannerDismissed = false;
+const iosWeb = /iPhone|iPad|iPod/i.test(navigator.userAgent || '') ||
+  (/Macintosh/i.test(navigator.userAgent || '') && navigator.maxTouchPoints > 1);
+const iosStandalone = iosWeb && (navigator.standalone || window.matchMedia?.('(display-mode: standalone)').matches);
+let offerFullscreenRestore = false;
 
 function isFullscreenActive() {
-  return !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement || window.navigator.standalone);
+  return !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement || window.navigator.standalone || iosStandalone);
+}
+
+function installIOSScrollGuard() {
+  document.documentElement.classList.add('ios-web');
+  if (iosStandalone) document.documentElement.classList.add('ios-standalone');
+
+  // Safari can pass a pull at the top of a panel to the page. Only cancel
+  // downward overscroll; let WebKit handle momentum and horizontal controls.
+  let touch = null;
+  let panels = [];
+  const reset = () => { touch = null; panels = []; };
+  document.addEventListener('touchstart', e => {
+    reset();
+    if (e.touches.length !== 1) return;
+    touch = e.touches[0];
+    for (let el = e.target; el && el !== document.body; el = el.parentElement) {
+      if (el.scrollHeight > el.clientHeight && /^(auto|scroll)$/.test(getComputedStyle(el).overflowY)) {
+        panels.push(el);
+      }
+    }
+  }, { capture: true, passive: true });
+  document.addEventListener('touchmove', e => {
+    if (!touch || e.touches.length !== 1) return;
+    const next = e.touches[0];
+    const dx = next.clientX - touch.clientX;
+    const dy = next.clientY - touch.clientY;
+    touch = next;
+    if (e.cancelable && dy > Math.abs(dx) && !panels.some(el => el.scrollTop > 0)) {
+      e.preventDefault();
+    }
+  }, { capture: true, passive: false });
+  document.addEventListener('touchend', reset, { capture: true, passive: true });
+  document.addEventListener('touchcancel', reset, { capture: true, passive: true });
+
+  // iPadOS also has a native dismiss gesture outside the DOM. Re-entry
+  // requires a user tap, so offer it without interrupting the current turn.
+  let wasFullscreen = isFullscreenActive();
+  const onChange = () => {
+    const active = isFullscreenActive();
+    if (active === wasFullscreen) return;
+    wasFullscreen = active;
+    offerFullscreenRestore = !active && !fsBannerDismissed;
+    updateFullscreenUI();
+  };
+  document.addEventListener('fullscreenchange', onChange);
+  document.addEventListener('webkitfullscreenchange', onChange);
 }
 
 function showFsToast(msg) {
@@ -26087,6 +26147,7 @@ function showFsToast(msg) {
 
 function dismissFsBanner() {
   fsBannerDismissed = true;
+  offerFullscreenRestore = false;
   const b = document.getElementById('fs-mobile-banner');
   if (b) b.classList.remove('show');
 }
@@ -26125,15 +26186,25 @@ function updateFullscreenUI() {
     const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
     const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
     const isShortLandscape = (vw > vh && vh < 480);
-    bn.classList.toggle('show', !G?.tutorial && currentScreenId !== 'scr-tower-epilogue' && !fs && !fsBannerDismissed && isShortLandscape);
+    bn.classList.toggle('show', !G?.tutorial && currentScreenId !== 'scr-tower-epilogue' && !fs && !fsBannerDismissed && (isShortLandscape || offerFullscreenRestore));
+    if (iosWeb) {
+      const label = document.getElementById('fs-banner-label');
+      const text = offerFullscreenRestore ? '⛶ 點此恢復全螢幕' : '⛶ 點此進入全螢幕';
+      if (label.textContent !== text) label.textContent = text;
+    }
   }
 }
 
 async function toggleFullscreen() {
+  if (iosStandalone) return;
   try {
     if (isFullscreenActive()) {
-      if (document.exitFullscreen) await document.exitFullscreen();
-      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      if (iosWeb) dismissFsBanner();
+      if (!document.fullscreenElement && document.webkitFullscreenElement && document.webkitExitFullscreen) {
+        await document.webkitExitFullscreen();
+      } else if (document.exitFullscreen) {
+        await document.exitFullscreen();
+      }
     } else {
       const el = document.documentElement;
       if (el.requestFullscreen) {
@@ -26141,9 +26212,12 @@ async function toggleFullscreen() {
       } else if (el.webkitRequestFullscreen) {
         el.webkitRequestFullscreen();
       } else {
-        showFsToast('此瀏覽器不支援網頁全螢幕；iOS Safari 請點分享鍵 →「加入主畫面」即可全螢幕遊玩！');
+        showFsToast(iosWeb
+          ? '請在 Safari 點「分享」→「加入主畫面」，從主畫面開啟遊戲，避免下滑退出。'
+          : '此瀏覽器不支援網頁全螢幕。');
         return;
       }
+      if (iosWeb) fsBannerDismissed = false;
       if (screen.orientation && screen.orientation.lock) {
         screen.orientation.lock('landscape').catch(() => {});
       }
@@ -26166,6 +26240,7 @@ function syncAppViewportHeight() {
 }
 
 function installTouchZoomGuard() {
+  if (iosWeb) installIOSScrollGuard();
   document.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });
   document.addEventListener('gesturechange', e => e.preventDefault(), { passive: false });
   document.addEventListener('dblclick', e => e.preventDefault(), { passive: false });
