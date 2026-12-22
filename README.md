@@ -15,10 +15,20 @@
 | 平台 | 連結與說明 |
 |---|---|
 | 🌐 **網頁版（免安裝）** | [https://slep0721.github.io/crypto-spire/](https://slep0721.github.io/crypto-spire/) |
-| 🪟 **Windows 獨立執行版** | [下載 v1.4.2 (`CryptoSpire-v1.4.2-Windows.zip`)](https://github.com/slep0721/crypto-spire/releases/tag/v1.4.2) — 解壓後雙擊 `CryptoSpire.exe` 即可遊玩 |
-| 📱 **Android 手機版** | [下載 v1.4.2 (`CryptoSpire-v1.4.2.apk`)](https://github.com/slep0721/crypto-spire/releases/tag/v1.4.2) |
+| 🪟 **Windows 獨立執行版** | [下載 v1.4.3 beta (`CryptoSpire-v1.4.3-beta-Windows.zip`)](https://github.com/slep0721/crypto-spire/releases/tag/v1.4.3-beta) — 解壓後雙擊 `CryptoSpire.exe` 即可遊玩 |
+| 📱 **Android 手機版** | [下載 v1.4.3 beta (`CryptoSpire-v1.4.3-beta.apk`)](https://github.com/slep0721/crypto-spire/releases/tag/v1.4.3-beta) |
 
 ---
+
+## v1.4.3 beta 更新
+
+- **介面與動畫修正**：修正名恩獵手第 1→2 回合覺醒動畫在手機端的錯位問題；長按敵人、玩家與狀態資訊時自動多欄縮放並限制於畫面內，不再超出螢幕。
+- **遊玩紀錄修正**：修正跨章節與 AES-256 攀爬層數統計與實際遊玩不一致的問題，並校正舊存檔紀錄與最後交戰敵人名稱顯示。
+- **戰鬥與地圖體驗**：
+  - 補齊終幕首領「你才是挑戰者+」專屬技能動畫。
+  - 重製敵人「街巷竊密賊」：攻擊時竊取金幣，偷滿一定金額（或無金可偷）後將架盾掩護並在下回合捲款烙跑，逃跑前擊殺可全額奪回。
+  - 「國立臺灣海洋大學」開局祝福混入新遺物「**飛鞋**」，可跨路線選擇地圖節點 2 次。
+  - AES-256 卡牌「**陣列擴容**」移除 6 格槽位上限，矩陣槽位改為故障機器人風格的自適應圓環／多環排列。
 
 ## v1.4.2 修正（12 月 22 日）
 
