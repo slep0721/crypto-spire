@@ -1,0 +1,280 @@
+name: Build & Release (Windows + Android)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag or version label (e.g. v1.4.4-beta; leave blank for dry-run)'
+        required: false
+        default: ''
+      version_code:
+        description: 'Optional Android versionCode override (leave blank for auto monotonic)'
+        required: false
+        default: ''
+      publish_release:
+        description: 'Publish/update GitHub Release (false = build & verify artifacts only)'
+        type: boolean
+        required: false
+        default: false
+      prerelease:
+        description: 'Mark GitHub Release as pre-release'
+        type: choice
+        options:
+          - auto
+          - 'true'
+          - 'false'
+        default: auto
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Verify 3-file sync & unit tests
+        run: |
+          node scripts/sync_and_verify.cjs --check
+          node scripts/run_tests.cjs
+
+      - name: Resolve release metadata
+        id: meta
+        run: |
+          set -euo pipefail
+          JSON_CODE=$(node -e "console.log(JSON.parse(require('fs').readFileSync('android/version.json','utf8')).versionCode)")
+          JSON_NAME=$(node -e "console.log(JSON.parse(require('fs').readFileSync('android/version.json','utf8')).versionName)")
+
+          if [ "${{ github.event_name }}" = "push" ]; then
+            TAG="${GITHUB_REF_NAME}"
+            PUBLISH="true"
+            PRE_MODE="auto"
+            INPUT_CODE=""
+          else
+            TAG="${{ github.event.inputs.tag }}"
+            PUBLISH="${{ github.event.inputs.publish_release }}"
+            PRE_MODE="${{ github.event.inputs.prerelease }}"
+            INPUT_CODE="${{ github.event.inputs.version_code }}"
+            if [ -z "$TAG" ]; then
+              TAG="v${JSON_NAME}-ci.${{ github.run_number }}"
+            fi
+          fi
+
+          VERSION_NAME="${TAG#v}"
+          AUTO_CODE=$((40 + ${{ github.run_number }}))
+          if [ -n "$INPUT_CODE" ]; then
+            VERSION_CODE="$INPUT_CODE"
+          elif [ "$JSON_CODE" -ge "$AUTO_CODE" ]; then
+            VERSION_CODE="$JSON_CODE"
+          else
+            VERSION_CODE="$AUTO_CODE"
+          fi
+
+          if [ "$PRE_MODE" = "auto" ]; then
+            if [[ "$TAG" == *-* ]]; then
+              IS_PRE="true"
+            else
+              IS_PRE="false"
+            fi
+          else
+            IS_PRE="$PRE_MODE"
+          fi
+
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+          echo "version_code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+          echo "publish=$PUBLISH" >> "$GITHUB_OUTPUT"
+          echo "prerelease=$IS_PRE" >> "$GITHUB_OUTPUT"
+          echo "Resolved: tag=$TAG versionName=$VERSION_NAME versionCode=$VERSION_CODE publish=$PUBLISH prerelease=$IS_PRE"
+
+      - name: Build Windows ZIP
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.meta.outputs.tag }}"
+          OUT_DIR="$RUNNER_TEMP/release-out"
+          STAGE_ROOT="$RUNNER_TEMP/win-stage"
+          WIN_DIR="$STAGE_ROOT/CryptoSpire-${TAG}-Windows"
+
+          mkdir -p "$OUT_DIR" "$WIN_DIR/game"
+          cp windows/CryptoSpire.exe "$WIN_DIR/CryptoSpire.exe"
+          cp index.html "$WIN_DIR/game/index.html"
+          cp -r assets "$WIN_DIR/game/assets"
+
+          (cd "$STAGE_ROOT" && zip -qr "$OUT_DIR/CryptoSpire-${TAG}-Windows.zip" "CryptoSpire-${TAG}-Windows")
+          ls -lh "$OUT_DIR/CryptoSpire-${TAG}-Windows.zip"
+
+      - name: Build, sign & verify Android APK
+        env:
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_CERT_SHA256: ${{ secrets.ANDROID_CERT_SHA256 }}
+        run: |
+          set -euo pipefail
+          if [ -z "$ANDROID_KEYSTORE_B64" ] || [ -z "$ANDROID_KEYSTORE_PASS" ]; then
+            echo "::error::Missing ANDROID_KEYSTORE_B64 or ANDROID_KEYSTORE_PASS secret."
+            exit 1
+          fi
+
+          TAG="${{ steps.meta.outputs.tag }}"
+          VERSION_NAME="${{ steps.meta.outputs.version_name }}"
+          VERSION_CODE="${{ steps.meta.outputs.version_code }}"
+          KEY_ALIAS="${ANDROID_KEY_ALIAS:-cryptospire-next}"
+
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          BUILD_TOOLS=$(ls -d "$SDK_ROOT/build-tools"/* | sort -V | tail -n 1)
+          if [ -f "$SDK_ROOT/platforms/android-34/android.jar" ]; then
+            ANDROID_JAR="$SDK_ROOT/platforms/android-34/android.jar"
+          else
+            ANDROID_JAR=$(ls -d "$SDK_ROOT/platforms"/android-*/android.jar | sort -V | tail -n 1)
+          fi
+          echo "Using build-tools: $BUILD_TOOLS"
+          echo "Using android.jar: $ANDROID_JAR"
+
+          WORK="$RUNNER_TEMP/apk-work"
+          OUT_DIR="$RUNNER_TEMP/release-out"
+          mkdir -p "$WORK/res_extracted" "$OUT_DIR"
+
+          sed -e "s/__VERSION_CODE__/${VERSION_CODE}/g" \
+              -e "s/__VERSION_NAME__/${VERSION_NAME}/g" \
+              android/AndroidManifest.xml.tmpl > "$WORK/AndroidManifest.xml"
+
+          "$BUILD_TOOLS/aapt2" compile --dir android/res -o "$WORK/resources.zip"
+          "$BUILD_TOOLS/aapt2" link -o "$WORK/resource-base.apk" -I "$ANDROID_JAR" \
+            --manifest "$WORK/AndroidManifest.xml" "$WORK/resources.zip"
+
+          unzip -q "$WORK/resource-base.apk" -d "$WORK/res_extracted"
+
+          node scripts/build_apk_zip.cjs \
+            "$WORK/res_extracted" \
+            android/classes.dex \
+            index.html \
+            assets \
+            "$WORK/unsigned.apk"
+
+          "$BUILD_TOOLS/zipalign" -f 4 "$WORK/unsigned.apk" "$WORK/aligned.apk"
+
+          KS_PATH="$RUNNER_TEMP/keystore.p12"
+          printf '%s' "$ANDROID_KEYSTORE_B64" | base64 -d > "$KS_PATH"
+          chmod 600 "$KS_PATH"
+
+          java -jar "$BUILD_TOOLS/lib/apksigner.jar" sign \
+            --ks "$KS_PATH" \
+            --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass env:ANDROID_KEYSTORE_PASS \
+            --out "$WORK/signed.apk" \
+            "$WORK/aligned.apk"
+
+          # 1. Verify signature & certificate digest
+          VERIFY_OUT=$(java -jar "$BUILD_TOOLS/lib/apksigner.jar" verify --verbose --print-certs "$WORK/signed.apk")
+          echo "$VERIFY_OUT"
+          ACTUAL_CERT=$(printf '%s\n' "$VERIFY_OUT" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p' | head -n 1 | tr '[:upper:]' '[:lower:]')
+          if [ -n "${ANDROID_CERT_SHA256:-}" ]; then
+            EXPECTED_CERT=$(printf '%s' "$ANDROID_CERT_SHA256" | tr '[:upper:]' '[:lower:]')
+            if [ "$ACTUAL_CERT" != "$EXPECTED_CERT" ]; then
+              echo "::error::Certificate SHA-256 mismatch! actual=$ACTUAL_CERT expected=$EXPECTED_CERT"
+              exit 1
+            fi
+            echo "[OK] Signer certificate SHA-256 matches production key."
+          fi
+
+          # 2. Verify 4-byte alignment & STORED resources.arsc / classes.dex / mipmaps
+          ALIGN_OUT=$("$BUILD_TOOLS/zipalign" -c -v 4 "$WORK/signed.apk")
+          ARSC_LINE=$(printf '%s\n' "$ALIGN_OUT" | grep 'resources\.arsc' || true)
+          DEX_LINE=$(printf '%s\n' "$ALIGN_OUT" | grep 'classes\.dex' || true)
+          if [ -z "$ARSC_LINE" ] || echo "$ARSC_LINE" | grep -q 'compressed' || ! echo "$ARSC_LINE" | grep -q '(OK)'; then
+            echo "::error::resources.arsc alignment/store check failed: $ARSC_LINE"
+            exit 1
+          fi
+          if [ -z "$DEX_LINE" ] || echo "$DEX_LINE" | grep -q 'compressed' || ! echo "$DEX_LINE" | grep -q '(OK)'; then
+            echo "::error::classes.dex alignment/store check failed: $DEX_LINE"
+            exit 1
+          fi
+          if printf '%s\n' "$ALIGN_OUT" | grep -E 'res/mipmap-.*compressed'; then
+            echo "::error::mipmap icons must be STORED uncompressed!"
+            exit 1
+          fi
+          echo "[OK] zipalign & STORED checks passed."
+
+          # 3. Verify badging (package, versionCode, versionName, MainActivity)
+          BADGING=$("$BUILD_TOOLS/aapt2" dump badging "$WORK/signed.apk")
+          echo "$BADGING" | head -n 5
+          echo "$BADGING" | grep -q "package: name='com.cryptospire.next' versionCode='${VERSION_CODE}' versionName='${VERSION_NAME}'"
+          echo "$BADGING" | grep -q "launchable-activity: name='com.cryptospire.next.MainActivity'"
+          echo "[OK] Badging metadata verified."
+
+          # 4. Verify embedded index.html SHA-256 & asset file count
+          REPO_SHA=$(sha256sum index.html | awk '{print $1}')
+          APK_SHA=$(unzip -p "$WORK/signed.apk" assets/index.html | sha256sum | awk '{print $1}')
+          if [ "$REPO_SHA" != "$APK_SHA" ]; then
+            echo "::error::Embedded index.html SHA mismatch! repo=$REPO_SHA apk=$APK_SHA"
+            exit 1
+          fi
+          REPO_ASSETS=$(find assets -type f | wc -l | tr -d ' ')
+          APK_ASSETS=$(unzip -Z1 "$WORK/signed.apk" 'assets/assets/*' | wc -l | tr -d ' ')
+          if [ "$REPO_ASSETS" != "$APK_ASSETS" ]; then
+            echo "::error::Asset count mismatch! repo=$REPO_ASSETS apk=$APK_ASSETS"
+            exit 1
+          fi
+          echo "[OK] Embedded index.html SHA-256 and $APK_ASSETS assets verified."
+
+          cp "$WORK/signed.apk" "$OUT_DIR/CryptoSpire-${TAG}.apk"
+          if [ -f "$WORK/signed.apk.idsig" ]; then
+            cp "$WORK/signed.apk.idsig" "$OUT_DIR/CryptoSpire-${TAG}.apk.idsig"
+          fi
+
+      - name: Cleanup keystore from runner temp
+        if: always()
+        run: rm -f "$RUNNER_TEMP/keystore.p12"
+
+      - name: Generate SHA256SUMS.txt
+        run: |
+          set -euo pipefail
+          OUT_DIR="$RUNNER_TEMP/release-out"
+          (cd "$OUT_DIR" && sha256sum CryptoSpire-*.zip CryptoSpire-*.apk > SHA256SUMS.txt)
+          cat "$OUT_DIR/SHA256SUMS.txt"
+
+      - name: Upload workflow build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: CryptoSpire-${{ steps.meta.outputs.tag }}
+          path: ${{ runner.temp }}/release-out/*
+          retention-days: 14
+
+      - name: Publish GitHub Release
+        if: steps.meta.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.meta.outputs.tag }}"
+          IS_PRE="${{ steps.meta.outputs.prerelease }}"
+          OUT_DIR="$RUNNER_TEMP/release-out"
+
+          FILES=("$OUT_DIR/CryptoSpire-${TAG}-Windows.zip" "$OUT_DIR/CryptoSpire-${TAG}.apk" "$OUT_DIR/SHA256SUMS.txt")
+          if [ -f "$OUT_DIR/CryptoSpire-${TAG}.apk.idsig" ]; then
+            FILES+=("$OUT_DIR/CryptoSpire-${TAG}.apk.idsig")
+          fi
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${FILES[@]}" --clobber
+          else
+            PRE_FLAG=()
+            if [ "$IS_PRE" = "true" ]; then
+              PRE_FLAG=(--prerelease)
+            fi
+            gh release create "$TAG" "${FILES[@]}" \
+              --title "Crypto Spire ${TAG}" \
+              --generate-notes \
+              "${PRE_FLAG[@]}"
+          fi

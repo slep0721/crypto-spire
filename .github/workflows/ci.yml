@@ -1,0 +1,25 @@
+name: CI Verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Verify 3-file sync & JS syntax
+        run: node scripts/sync_and_verify.cjs --check
+
+      - name: Run unit & regression tests
+        run: node scripts/run_tests.cjs

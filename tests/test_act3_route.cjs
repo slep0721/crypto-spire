@@ -1,0 +1,75 @@
+const fs = require('fs');
+const vm = require('vm');
+const assert = require('assert');
+
+const html = fs.readFileSync(require('path').resolve(__dirname, '..', 'index.html'), 'utf8');
+const mainJs = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
+  .map(m => m[1])
+  .reduce((a, b) => (b.length > a.length ? b : a), '');
+
+const elMap = new Map();
+const makeEl = (id = '') => ({
+  id, children: [], dataset: {}, textContent: '', innerHTML: '',
+  style: { setProperty() {} },
+  classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } },
+  setAttribute() {}, removeAttribute() {}, addEventListener() {},
+  appendChild(c) { this.children.push(c); return c; },
+  querySelector() { return null; }, querySelectorAll() { return []; },
+  getBoundingClientRect() { return { left: 0, top: 0, width: 100, height: 100 }; }
+});
+const ctx = {
+  console, Math, Date, JSON, Object, Array, Set, Map, Number, String, Boolean, RegExp, Error, Promise,
+  setTimeout: () => 1, clearTimeout: () => {}, setInterval: () => 1, clearInterval: () => {},
+  requestAnimationFrame: () => 1, cancelAnimationFrame: () => {},
+  performance: { now: () => 0 },
+  Audio: function() { return { play: () => Promise.resolve(), pause: () => {}, addEventListener() {}, removeEventListener() {} }; },
+  Image: function() { return {}; },
+  localStorage: { getItem: () => null, setItem: () => {} },
+  location: { protocol: 'http:' }, navigator: { userAgent: '', standalone: false },
+  window: { innerWidth: 1280, innerHeight: 720, addEventListener() {}, removeEventListener() {}, matchMedia: () => ({ matches: false, addEventListener() {} }) },
+  document: {
+    body: makeEl('body'), documentElement: makeEl('html'), visibilityState: 'visible',
+    getElementById: id => { if (!elMap.has(id)) elMap.set(id, makeEl(id)); return elMap.get(id); },
+    createElement: () => makeEl(), createElementNS: () => makeEl(), createDocumentFragment: () => makeEl(),
+    querySelector: () => null, querySelectorAll: () => [], addEventListener() {}, removeEventListener() {}
+  }
+};
+ctx.window.document = ctx.document;
+ctx.window.navigator = ctx.navigator;
+ctx.window.location = ctx.location;
+ctx.globalThis = ctx;
+vm.createContext(ctx);
+vm.runInContext(mainJs, ctx);
+
+const map = vm.runInContext('buildFinalEndingMap()', ctx);
+assert.strictEqual(map.totalFloors, 5, 'totalFloors must be 5');
+assert.deepStrictEqual(
+  ['1-2', '2-2', '3-2', '4-2', '5-2'].map(k => map.nodes[k].type),
+  ['treasure', 'shop', 'rift_boss', 'rest', 'primordial_boss'],
+  'Act 3 route sequence mismatch'
+);
+assert.strictEqual(
+  JSON.stringify(map.edges),
+  JSON.stringify([
+    { from: '1-2', to: '2-2' },
+    { from: '2-2', to: '3-2' },
+    { from: '3-2', to: '4-2' },
+    { from: '4-2', to: '5-2' }
+  ]),
+  'Act 3 edges mismatch'
+);
+assert(!html.includes('商人 → 火堆 → ???'), 'Old Act 3 route banner text must be removed');
+assert(!html.includes('終幕夾擊菁英戰：'), 'Act 3 elite spoiler label must be removed');
+assert(html.includes('次元裂縫'), 'Act 3 rift node label must be 次元裂縫');
+
+const room = vm.runInContext(`
+  G = { act: 3, ascension: 0, floor: 3, act3BossPair: null, lamentCharges: 0, map: buildFinalEndingMap(), relics: [], deck: [] };
+  createEncounterRoomData('rift_boss');
+`, ctx);
+assert.strictEqual(room.enemies.length, 1, 'Act 3 rift_boss must spawn 1 gatekeeper');
+assert.strictEqual(room.enemies[0].id, 'en_rift_gatekeeper');
+assert.strictEqual(room.enemies[0].hp, 240);
+assert.strictEqual(room.enemies[0].artifact, 1);
+assert.strictEqual(room.enemies[0].riftPhase, 'mouth');
+
+console.log('ALL ACT 3 5-FLOOR ROUTE TESTS PASSED:', room.enemies.map(e => `${e.name}(${e.hp}HP)`).join(' + '));

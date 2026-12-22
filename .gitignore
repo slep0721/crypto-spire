@@ -1,6 +1,14 @@
 *.exe
+!windows/CryptoSpire.exe
 *.o
 *.obj
+*.apk
+*.idsig
+*.p12
+*.jks
+*.keystore
+*.dpapi
+dist/
 .DS_Store
 Thumbs.db
 恐懼模式-Boss數值.md
