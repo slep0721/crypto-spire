@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="sky01" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#07111e"/>
+      <stop offset="48%" stop-color="#0d2238"/>
+      <stop offset="82%" stop-color="#16354d"/>
+      <stop offset="100%" stop-color="#0a1624"/>
+    </linearGradient>
+    <radialGradient id="ntouHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.54"/>
+      <stop offset="48%" stop-color="#1d4ed8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#07111e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="keyGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="spire01" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b3532"/>
+      <stop offset="50%" stop-color="#1f1c1d"/>
+      <stop offset="100%" stop-color="#0d0b0d"/>
+    </linearGradient>
+    <linearGradient id="sea01" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c2842"/>
+      <stop offset="55%" stop-color="#07192c"/>
+      <stop offset="100%" stop-color="#040c16"/>
+    </linearGradient>
+    <linearGradient id="stone01" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c3545"/>
+      <stop offset="100%" stop-color="#111621"/>
+    </linearGradient>
+    <linearGradient id="gold01" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="45%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 基隆海灣夜空與星辰 -->
+  <rect width="1280" height="720" fill="url(#sky01)"/>
+  <g fill="#e2f1ff" opacity="0.65">
+    <circle cx="112" cy="78" r="1.8"/><circle cx="238" cy="124" r="1.4"/><circle cx="340" cy="66" r="2.1"/>
+    <circle cx="485" cy="96" r="1.5"/><circle cx="628" cy="54" r="1.7"/><circle cx="774" cy="112" r="2.2"/>
+    <circle cx="912" cy="70" r="1.6"/><circle cx="1055" cy="130" r="1.9"/><circle cx="1186" cy="84" r="1.5"/>
+    <circle cx="176" cy="202" r="1.3"/><circle cx="696" cy="186" r="1.4"/><circle cx="1128" cy="198" r="1.6"/>
+  </g>
+  <!-- 幾何二進位星軌（環繞左側海大校徽立繪區） -->
+  <circle cx="450" cy="252" r="265" fill="url(#ntouHalo)"/>
+  <g fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1.6">
+    <circle cx="450" cy="252" r="218" stroke-dasharray="10 10"/>
+    <circle cx="450" cy="252" r="258" stroke-dasharray="4 12"/>
+  </g>
+
+  <!-- 遠景海灣山稜與密碼學尖塔剪影（延續主頁尖塔幾何風格） -->
+  <path d="M0 478 L145 392 L295 438 L495 372 L695 432 L890 374 L1080 416 L1280 362 L1280 510 L0 510 Z" fill="#0c1928" opacity="0.92"/>
+  <g>
+    <path d="M978 510 L1008 158 L1036 62 L1064 158 L1094 510 Z" fill="url(#spire01)" stroke="#5c5244" stroke-width="2.5"/>
+    <path d="M1000 232 H1072 M994 328 H1078 M986 426 H1086" stroke="#0d0b0d" stroke-width="3.5" opacity="0.72"/>
+    <circle cx="1036" cy="108" r="10" fill="#fde047" opacity="0.9"/>
+    <circle cx="1036" cy="108" r="44" fill="#f59e0b" opacity="0.22"/>
+    <path d="M926 510 L940 288 L954 248 L968 288 L976 510 Z" fill="#17171f" stroke="#3b3a44" stroke-width="2"/>
+    <path d="M1098 510 L1108 298 L1122 260 L1136 298 L1148 510 Z" fill="#17171f" stroke="#3b3a44" stroke-width="2"/>
+  </g>
+
+  <!-- 校門牌樓幾何石柱剪影（作為海大標誌下方底座） -->
+  <g opacity="0.88">
+    <rect x="236" y="388" width="428" height="22" rx="4" fill="#162a42" stroke="#38bdf8" stroke-width="2"/>
+    <rect x="262" y="410" width="26" height="92" fill="#102033" stroke="#38bdf8" stroke-width="1.6"/>
+    <rect x="360" y="410" width="22" height="92" fill="#102033" stroke="#38bdf8" stroke-width="1.6"/>
+    <rect x="518" y="410" width="22" height="92" fill="#102033" stroke="#38bdf8" stroke-width="1.6"/>
+    <rect x="612" y="410" width="26" height="92" fill="#102033" stroke="#38bdf8" stroke-width="1.6"/>
+  </g>
+
+  <!-- 海面與幾何波光 -->
+  <rect x="0" y="490" width="1280" height="230" fill="url(#sea01)"/>
+  <g fill="none" stroke="#38bdf8" stroke-linecap="round">
+    <path d="M0 516 Q160 500 320 516 T640 516 T960 516 T1280 516" stroke-width="2.4" opacity="0.45"/>
+    <path d="M40 550 Q210 534 380 550 T740 550 T1100 550" stroke-width="2" opacity="0.32"/>
+    <path d="M120 588 Q290 572 460 588 T820 588 T1180 588" stroke-width="1.8" opacity="0.22"/>
+  </g>
+  <polygon points="330,490 570,490 640,720 260,720" fill="#38bdf8" opacity="0.1"/>
+
+  <!-- 前景黑曜石碼頭與登塔旅人 -->
+  <polygon points="668,720 752,584 1068,584 1148,720" fill="url(#stone01)" stroke="#475569" stroke-width="3"/>
+  <polygon points="752,584 1068,584 1044,616 776,616" fill="#334155" stroke="#64748b" stroke-width="2"/>
+  <g transform="translate(868, 446)">
+    <ellipse cx="44" cy="148" rx="46" ry="9" fill="#000" opacity="0.55"/>
+    <path d="M22 44 C10 78 6 118 10 144 L44 134 L76 144 C78 114 72 78 62 44 Z" fill="#1e293b" stroke="#0b101b" stroke-width="3"/>
+    <path d="M24 38 C28 14 58 14 62 38 L52 50 L34 50 Z" fill="#1e293b" stroke="#7dd3fc" stroke-width="2"/>
+    <path d="M22 58 L-24 44 L-18 56 L22 72 Z" fill="#334155" stroke="#0b101b" stroke-width="2.5"/>
+  </g>
+
+  <!-- 初始祝福金鑰與光束 -->
+  <g transform="translate(772, 448)">
+    <circle cx="0" cy="0" r="64" fill="url(#keyGlow)"/>
+    <g stroke="#451a03" stroke-width="2.2" fill="url(#gold01)">
+      <circle cx="-18" cy="0" r="16"/>
+      <circle cx="-18" cy="0" r="6" fill="#0d2238"/>
+      <rect x="-4" y="-5" width="44" height="10" rx="3"/>
+      <rect x="20" y="5" width="7" height="12" rx="1"/>
+      <rect x="31" y="5" width="7" height="9" rx="1"/>
+    </g>
+    <line x1="-186" y1="-112" x2="-36" y2="-8" stroke="#fde047" stroke-width="2.2" stroke-dasharray="6 6" opacity="0.78"/>
+  </g>
+
+  <text x="640" y="684" text-anchor="middle" fill="#7dd3fc" opacity="0.78" font-family="monospace" font-size="17" font-weight="800" letter-spacing="5">NTOU · INITIAL BLESSING OF THE CRYPTO SPIRE</text>
+  <rect x="14" y="14" width="1252" height="692" rx="10" fill="none" stroke="#7dd3fc" stroke-opacity="0.28" stroke-width="2"/>
+</svg>

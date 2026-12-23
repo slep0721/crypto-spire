@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg07" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#05020a"/>
+      <stop offset="52%" stop-color="#13061d"/>
+      <stop offset="100%" stop-color="#040208"/>
+    </linearGradient>
+    <radialGradient id="riftAura07" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff2a6d" stop-opacity="0.38"/>
+      <stop offset="48%" stop-color="#00f0ff" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#05020a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="riftSeamH" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#67e8f9"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ff2a6d"/>
+    </linearGradient>
+    <linearGradient id="riftSeamV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#67e8f9"/>
+      <stop offset="48%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ff2a6d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 異次元裂縫暗域（嚴格對齊遊戲內 rift_gatekeeper 雙色差鋸齒幾何風格） -->
+  <rect width="1280" height="720" fill="url(#bg07)"/>
+  <circle cx="640" cy="350" r="420" fill="url(#riftAura07)"/>
+
+  <!-- 背景撕裂石柱與空間裂痕 -->
+  <g stroke="#2a1238" stroke-width="3" fill="#0d0615">
+    <rect x="64" y="42" width="92" height="636"/>
+    <rect x="1124" y="42" width="92" height="636"/>
+  </g>
+  <g fill="none" stroke-width="3">
+    <path d="M156 162 L352 248 L272 346 L422 418" stroke="#67e8f9" opacity="0.65"/>
+    <path d="M164 166 L360 252 L280 350 L430 422" stroke="#ff2a6d" opacity="0.55"/>
+    <path d="M1124 146 L944 236 L1018 338 L858 416" stroke="#ff2a6d" opacity="0.65"/>
+    <path d="M1116 150 L936 240 L1010 342 L850 420" stroke="#67e8f9" opacity="0.55"/>
+  </g>
+
+  <!-- 飄浮錯誤視窗與崩壞資料格 -->
+  <g>
+    <g transform="translate(194, 108)">
+      <rect width="166" height="92" rx="6" fill="#0c0818" stroke="#67e8f9" stroke-width="2" opacity="0.88"/>
+      <rect width="166" height="22" rx="4" fill="#1e1136"/>
+      <text x="12" y="15" fill="#67e8f9" font-family="monospace" font-size="11" font-weight="800">ERR::ZERO_DAY_0x07</text>
+      <line x1="12" y1="40" x2="132" y2="40" stroke="#ff2a6d" stroke-width="3"/>
+      <line x1="12" y1="58" x2="108" y2="58" stroke="#67e8f9" stroke-width="2"/>
+      <line x1="12" y1="74" x2="144" y2="74" stroke="#f0abfc" stroke-width="2"/>
+    </g>
+    <g transform="translate(920, 444)">
+      <rect width="176" height="94" rx="6" fill="#0c0818" stroke="#ff2a6d" stroke-width="2" opacity="0.88"/>
+      <rect width="176" height="22" rx="4" fill="#2e0c20"/>
+      <text x="12" y="15" fill="#ff2a6d" font-family="monospace" font-size="11" font-weight="800">DREAD::RIFT_OVERFLOW</text>
+      <line x1="12" y1="42" x2="148" y2="42" stroke="#67e8f9" stroke-width="3"/>
+      <line x1="12" y1="60" x2="116" y2="60" stroke="#ffffff" stroke-width="2"/>
+      <line x1="12" y1="76" x2="136" y2="76" stroke="#ff2a6d" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- 中央主體：次元裂縫・守門人三型態融合（裂眼上＋裂爪左右＋裂口下） -->
+  <!-- 1. 裂眼（上方杏菱裂口＋縱裂鋸齒虹膜，忠實還原遊戲內 rift-rune-eye） -->
+  <g transform="translate(640, 224) scale(1.65)">
+    <path d="M0 -82 L6 -44 Q52 -32 90 0 Q52 32 6 44 L0 82 L-6 44 Q-52 32 -90 0 Q-52 -32 -6 -44 Z" fill="#00f0ff" opacity="0.34" transform="translate(-4,0)"/>
+    <path d="M0 -82 L6 -44 Q52 -32 90 0 Q52 32 6 44 L0 82 L-6 44 Q-52 32 -90 0 Q-52 -32 -6 -44 Z" fill="#ff2a6d" opacity="0.4" transform="translate(4,0)"/>
+    <path d="M0 -80 L5 -42 L44 -26 L88 0 L44 26 L5 42 L0 80 L-5 42 L-44 26 L-88 0 L-44 -26 L-5 -42 Z" fill="#090511" stroke="url(#riftSeamH)" stroke-width="2.8"/>
+    <path d="M-70 0 L-34 -26 L0 -36 L34 -26 L70 0 L34 26 L0 36 L-34 26 Z" fill="#150624" stroke="#67e8f9" stroke-width="1.6"/>
+    <!-- 縱向鋸齒瞳孔 -->
+    <polygon points="0,-32 18,0 0,32 -18,0" fill="#ff2a6d" opacity="0.9"/>
+    <polygon points="0,-24 6,-6 12,0 6,6 0,24 -6,6 -12,0 -6,-6" fill="#ffffff"/>
+    <polygon points="0,-16 3,0 0,16 -3,0" fill="#090511"/>
+  </g>
+
+  <!-- 2. 左右「裂爪」撕開裂縫邊緣 -->
+  <g fill="#090511" stroke="url(#riftSeamV)" stroke-width="3.2" stroke-linejoin="miter">
+    <!-- 左裂爪 -->
+    <path d="M350 326 L444 294 L496 318 L434 334 L488 358 L424 370 L476 402 L392 406 L340 374 Z"/>
+    <!-- 右裂爪 -->
+    <path d="M930 326 L836 294 L784 318 L846 334 L792 358 L856 370 L804 402 L888 406 L940 374 Z"/>
+  </g>
+
+  <!-- 3. 下方「裂口」鋸齒獠牙深淵顎（忠實還原遊戲內 rift-rune-mouth） -->
+  <g transform="translate(640, 486) scale(1.72)">
+    <polygon points="0,-54 46,-36 78,0 46,36 0,54 -46,36 -78,0 -46,-36" fill="#00f0ff" opacity="0.28" transform="translate(-4,1)"/>
+    <polygon points="0,-54 46,-36 78,0 46,36 0,54 -46,36 -78,0 -46,-36" fill="#ff2a6d" opacity="0.34" transform="translate(4,-1)"/>
+    <polygon points="0,-52 44,-34 74,0 44,34 0,52 -44,34 -74,0 -44,-34" fill="#090511" stroke="url(#riftSeamH)" stroke-width="2.8"/>
+    <!-- 尖銳白牙 -->
+    <polygon points="-44,-4 -36,-22 -30,-4" fill="#ffffff"/>
+    <polygon points="-18,-2 -12,-26 -6,-2" fill="#ffffff"/>
+    <polygon points="0,-4 -5,-28 5,-28" fill="#ffffff"/>
+    <polygon points="6,-2 12,-26 18,-2" fill="#ffffff"/>
+    <polygon points="30,-4 36,-22 44,-4" fill="#ffffff"/>
+    <polygon points="-44,4 -36,22 -30,4" fill="#ffffff"/>
+    <polygon points="-18,2 -12,26 -6,2" fill="#ffffff"/>
+    <polygon points="0,4 -5,28 5,28" fill="#ffffff"/>
+    <polygon points="6,2 12,26 18,2" fill="#ffffff"/>
+    <polygon points="30,4 36,22 44,4" fill="#ffffff"/>
+  </g>
+
+  <text x="640" y="684" text-anchor="middle" fill="#f0abfc" opacity="0.84" font-family="monospace" font-size="17" font-weight="800" letter-spacing="6">DREAD MODE · RIFT GATEKEEPER · MOUTH / EYE / CLAW</text>
+  <rect x="14" y="14" width="1252" height="692" rx="10" fill="none" stroke="#ff2a6d" stroke-opacity="0.38" stroke-width="2"/>
+</svg>

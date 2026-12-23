@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0a0d14">
-<title>Crypto Spire · 密碼學尖塔 v1.4.3 beta</title>
+<title>Crypto Spire · 密碼學尖塔 v1.4.3</title>
 <style>
 
 :root {
@@ -6022,6 +6022,525 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
 }
 /* 沉睡意圖樣式 */
 .enemy-intent.intent-sleep { color: #a5b4fc; text-shadow: 0 2px 8px rgba(99, 102, 241, 0.72); }
+
+/* ==================== 職業專屬遺物標籤 ==================== */
+.relic-hero-tag {
+  display: inline-block; font-size: 0.66rem; font-weight: 800;
+  padding: 1px 6px; border-radius: 999px; margin-left: 5px;
+  vertical-align: middle; letter-spacing: 0.4px;
+}
+.relic-hero-tag.rh-DES  { background: rgba(194, 120, 40, 0.28); color: #fcd34d; border: 1px solid rgba(232, 199, 110, 0.55); }
+.relic-hero-tag.rh-3DES { background: rgba(124, 77, 156, 0.30); color: #e9d5ff; border: 1px solid rgba(191, 160, 217, 0.58); }
+.relic-hero-tag.rh-AES  { background: rgba(44, 107, 124, 0.32); color: #7dd3fc; border: 1px solid rgba(130, 186, 204, 0.58); }
+
+/* ==================== 主頁故事線按鈕與 NEW 徽章 ==================== */
+.home-btn-row {
+  display: inline-flex; align-items: center; gap: 10px;
+}
+.timeline-new-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 2px 8px; border-radius: 999px;
+  font-family: var(--sts-sans); font-size: 0.68rem; font-weight: 900; letter-spacing: 0.8px;
+  color: #1c1306;
+  background: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%);
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.75);
+  animation: tlBadgePulse 1.8s ease-in-out infinite;
+}
+@keyframes tlBadgePulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 10px rgba(251, 191, 36, 0.65); }
+  50% { transform: scale(1.08); box-shadow: 0 0 18px rgba(253, 224, 71, 0.95); }
+}
+
+/* ==================== 紀元故事線全螢幕畫面 (StS 2 Timeline 風格) ==================== */
+#scr-timeline {
+  background:
+    radial-gradient(ellipse at 50% 18%, rgba(56, 189, 248, 0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 20% 85%, rgba(194, 120, 40, 0.14) 0%, transparent 50%),
+    radial-gradient(ellipse at 82% 82%, rgba(168, 85, 247, 0.15) 0%, transparent 52%),
+    linear-gradient(180deg, #090b10 0%, #10131b 52%, #090a0e 100%);
+  display: none; flex-direction: column; overflow: hidden;
+  padding: max(12px, var(--safe-t)) max(16px, var(--safe-r)) max(14px, var(--safe-b)) max(16px, var(--safe-l));
+}
+#scr-timeline.active { display: flex; }
+.tl-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 6px 4px 12px; border-bottom: 1px solid rgba(216, 181, 102, 0.25);
+  flex-shrink: 0; z-index: 5;
+}
+.tl-header-center { text-align: center; flex: 1; min-width: 0; }
+.tl-title {
+  font-family: var(--sts-serif); font-size: clamp(1.15rem, 2.6vw, 1.75rem);
+  font-weight: 900; letter-spacing: 3px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.85));
+}
+.tl-title-text {
+  background: linear-gradient(180deg, #fef3c7 0%, #d9b259 60%, #9a6b21 100%);
+  -webkit-background-clip: text; color: transparent;
+}
+.tl-subtitle {
+  font-size: 0.78rem; color: #94a3b8; letter-spacing: 1px; margin-top: 2px;
+}
+.tl-progress-pill {
+  padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 800;
+  color: #fde68a; background: rgba(30, 24, 15, 0.82);
+  border: 1px solid rgba(217, 178, 89, 0.45); white-space: nowrap;
+}
+.tl-stage {
+  position: relative; flex: 1; min-height: 0;
+  display: flex; align-items: stretch; overflow: hidden;
+}
+.tl-nav-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 8;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(15, 20, 30, 0.86); color: #fde68a;
+  border: 1.5px solid rgba(217, 178, 89, 0.55); cursor: pointer;
+  font-size: 1.15rem; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.tl-nav-arrow:hover { background: rgba(217, 178, 89, 0.25); transform: translateY(-50%) scale(1.08); }
+.tl-nav-arrow.left { left: 4px; }
+.tl-nav-arrow.right { right: 4px; }
+.tl-track-viewport {
+  width: 100%; height: 100%; overflow-x: auto; overflow-y: hidden;
+  display: flex; align-items: center;
+  padding: 6px 46px; scrollbar-width: thin;
+  scrollbar-color: rgba(217, 178, 89, 0.45) rgba(15, 23, 42, 0.35);
+  cursor: grab; user-select: none; -webkit-overflow-scrolling: touch;
+}
+.tl-track-viewport.dragging { cursor: grabbing; }
+.tl-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, 198px);
+  grid-template-rows: auto auto;
+  column-gap: 44px;
+  row-gap: 18px;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  margin: auto 0;
+  padding: 26px 16px;
+  min-width: max-content;
+}
+.tl-links-svg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 1; overflow: visible;
+}
+.tl-branch-badge {
+  position: absolute; z-index: 2; pointer-events: none;
+  font-size: 0.68rem; font-weight: 800; letter-spacing: 0.8px;
+  padding: 2px 10px; border-radius: 999px; white-space: nowrap;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  color: #cbd5e1;
+}
+.tl-branch-badge.branch-cipher {
+  top: 2px; left: 260px;
+  color: #7dd3fc; border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(8, 28, 48, 0.88);
+}
+.tl-branch-badge.branch-city {
+  bottom: 2px; left: 382px;
+  color: #fdba74; border-color: rgba(251, 146, 60, 0.45);
+  background: rgba(45, 20, 10, 0.88);
+}
+.tl-node-wrap {
+  position: relative; z-index: 3; width: 198px; flex-shrink: 0;
+  display: flex; flex-direction: column; align-items: center;
+}
+.tl-era-chip {
+  font-family: var(--sts-serif); font-size: 0.66rem; font-weight: 800;
+  letter-spacing: 0.8px; padding: 2px 8px; border-radius: 999px;
+  margin-bottom: 5px; white-space: nowrap;
+  background: rgba(15, 23, 42, 0.9); color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+.tl-node-wrap.unlocked .tl-era-chip {
+  color: #fde68a; border-color: rgba(217, 178, 89, 0.6);
+  background: rgba(32, 24, 14, 0.94);
+}
+.tl-card {
+  width: 100%; border-radius: 10px; overflow: hidden; cursor: pointer;
+  background: linear-gradient(180deg, rgba(22, 26, 36, 0.96) 0%, rgba(12, 14, 21, 0.98) 100%);
+  border: 1.5px solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  text-align: left; padding: 0; color: inherit;
+  display: flex; flex-direction: column;
+}
+.tl-card:hover { transform: translateY(-3px) scale(1.02); }
+.tl-node-wrap.unlocked .tl-card {
+  border-color: var(--tl-accent, #d9b259);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.7), 0 0 14px color-mix(in srgb, var(--tl-accent, #d9b259) 32%, transparent);
+}
+.tl-node-wrap.unread .tl-card {
+  animation: tlNodeGlow 2s ease-in-out infinite;
+}
+@keyframes tlNodeGlow {
+  0%, 100% { box-shadow: 0 8px 22px rgba(0, 0, 0, 0.7), 0 0 12px rgba(251, 191, 36, 0.45); }
+  50% { box-shadow: 0 8px 26px rgba(0, 0, 0, 0.78), 0 0 24px rgba(253, 224, 71, 0.9); }
+}
+.tl-thumb-box {
+  position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden;
+  background: #0a0c12; flex-shrink: 0;
+}
+.tl-thumb-img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+.tl-node-wrap.unlocked .tl-card:hover .tl-thumb-img { transform: scale(1.05); }
+.tl-node-wrap.locked .tl-thumb-img {
+  filter: grayscale(1) brightness(0.18) blur(4px);
+  transform: scale(1.08);
+}
+.tl-lock-overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 2px;
+  background: radial-gradient(circle, rgba(15, 23, 42, 0.45) 0%, rgba(7, 9, 14, 0.84) 100%);
+  color: #94a3b8;
+}
+.tl-lock-ico { font-size: 1.3rem; filter: drop-shadow(0 2px 6px #000); }
+.tl-lock-txt { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.8px; color: #cbd5e1; }
+.tl-unread-pill {
+  position: absolute; top: 6px; right: 6px;
+  padding: 1px 7px; border-radius: 999px; font-size: 0.62rem; font-weight: 900;
+  color: #1c1306; background: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%);
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.7);
+}
+.tl-card-body { padding: 6px 9px 8px; min-width: 0; }
+.tl-card-title {
+  font-family: var(--sts-serif); font-size: 0.78rem; font-weight: 900;
+  color: #fef3c7; line-height: 1.25;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.tl-node-wrap.locked .tl-card-title { color: #94a3b8; }
+.tl-card-sub {
+  font-size: 0.66rem; color: #cbd5e1; line-height: 1.3; margin-top: 2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.tl-node-wrap.locked .tl-card-sub { color: #64748b; }
+.tl-card-status {
+  margin-top: 4px; font-size: 0.64rem; font-weight: 800;
+  color: #4ade80; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.tl-node-wrap.locked .tl-card-status { color: #94a3b8; font-weight: 700; }
+.tl-footer-hint {
+  text-align: center; font-size: 0.75rem; color: #94a3b8;
+  padding-top: 6px; flex-shrink: 0;
+}
+
+/* ==================== 故事線 CG 閱讀彈窗與大圖檢視 ==================== */
+.tl-reader-box {
+  width: min(860px, 95vw); max-height: calc(var(--app-h, 100dvh) - 28px);
+  overflow-y: auto; border-radius: 14px; padding: 16px 20px 18px;
+  background: linear-gradient(180deg, #141824 0%, #0b0d14 100%);
+  border: 1.5px solid rgba(217, 178, 89, 0.5);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
+  color: #e2e8f0;
+}
+.tl-reader-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  margin-bottom: 12px;
+}
+.tl-reader-era {
+  font-size: 0.76rem; font-weight: 800; letter-spacing: 1.4px;
+  color: #fbbf24; margin-bottom: 3px;
+}
+.tl-reader-title {
+  font-family: var(--sts-serif); font-size: clamp(1.18rem, 2.5vw, 1.55rem);
+  font-weight: 900; color: #fef3c7; line-height: 1.25;
+}
+.tl-reader-sub { font-size: 0.84rem; color: #94a3b8; margin-top: 2px; }
+.tl-cg-frame {
+  position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px;
+  overflow: hidden; border: 1.5px solid rgba(217, 178, 89, 0.42);
+  background: #07090f; margin-bottom: 14px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+}
+.tl-cg-frame.zoomable { cursor: zoom-in; }
+.tl-cg-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tl-cg-zoom-hint {
+  position: absolute; right: 10px; bottom: 8px;
+  padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+  background: rgba(9, 11, 16, 0.78); color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.2); pointer-events: none;
+}
+.tl-reader-cond {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px; border-radius: 8px; font-size: 0.8rem; font-weight: 700;
+  margin-bottom: 12px;
+  background: rgba(34, 197, 94, 0.14); color: #86efac;
+  border: 1px solid rgba(74, 222, 128, 0.35);
+}
+.tl-reader-cond.locked {
+  background: rgba(148, 163, 184, 0.12); color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.35);
+}
+.tl-story-prose {
+  font-size: 0.95rem; line-height: 1.85; color: #e2e8f0;
+  background: rgba(15, 20, 31, 0.68); border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 10px; padding: 14px 16px;
+}
+.tl-story-prose p { margin: 0 0 11px; }
+.tl-story-prose p:last-child { margin-bottom: 0; }
+.tl-story-quote {
+  margin-top: 12px; padding: 10px 14px; border-left: 3px solid #d9b259;
+  background: rgba(217, 178, 89, 0.08); border-radius: 0 8px 8px 0;
+  font-family: var(--sts-serif); font-style: italic; color: #fde68a; font-size: 0.9rem;
+}
+.tl-reader-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-top: 14px; flex-wrap: wrap;
+}
+.tl-lightbox-inner {
+  width: min(1120px, 95vw); max-height: 94dvh; display: flex; flex-direction: column;
+  align-items: center; gap: 10px;
+}
+.tl-lightbox-stage {
+  position: relative; width: min(1080px, 94vw, calc(80dvh * 16 / 9));
+  aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden;
+  border: 2px solid rgba(217, 178, 89, 0.55); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.9);
+  background: #07090f;
+}
+.tl-lightbox-stage > img.tl-cg-bg {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.tl-cg-portrait {
+  position: absolute; pointer-events: none; user-select: none;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+.tl-cg-portrait.p-ntou {
+  left: 35.2%; top: 35%; transform: translate(-50%, -50%);
+  width: 44%; height: auto; object-fit: contain;
+  background: rgba(248, 250, 252, 0.95); padding: 2.2% 3%;
+  border-radius: 10px; border: 2px solid #7dd3fc;
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.65), 0 8px 22px rgba(0, 0, 0, 0.72);
+}
+.tl-cg-portrait.p-lee {
+  left: 50%; bottom: 8%; transform: translateX(-50%);
+  height: 82%; width: auto; max-width: 58%; object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(244, 63, 94, 0.75)) drop-shadow(0 0 22px rgba(56, 189, 248, 0.55)) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.85));
+}
+.tl-cg-portrait.p-wang {
+  left: 50%; bottom: 8%; transform: translateX(-50%);
+  height: 80%; width: auto; max-width: 54%; object-fit: contain;
+  filter: drop-shadow(0 0 12px rgba(255, 42, 109, 0.85)) drop-shadow(0 0 24px rgba(0, 240, 255, 0.65)) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.85));
+}
+.tl-node-wrap.locked .tl-cg-portrait,
+.tl-cg-frame.is-locked .tl-cg-portrait {
+  filter: grayscale(1) brightness(0.14) blur(6px) !important;
+  opacity: 0.75;
+}
+.tl-node-wrap.unlocked .tl-card:hover .tl-cg-portrait.p-ntou { transform: translate(-50%, -50%) scale(1.04); }
+.tl-node-wrap.unlocked .tl-card:hover .tl-cg-portrait.p-lee,
+.tl-node-wrap.unlocked .tl-card:hover .tl-cg-portrait.p-wang { transform: translateX(-50%) scale(1.04); }
+.tl-lightbox-cap {
+  color: #fef3c7; font-family: var(--sts-serif); font-size: 0.95rem;
+  font-weight: 800; text-shadow: 0 2px 8px #000; text-align: center;
+}
+
+@media (max-width: 720px) and (orientation: portrait) {
+  .tl-header { flex-wrap: wrap; padding: 2px 2px 6px; gap: 6px; }
+  .tl-header-center { order: -1; flex-basis: 100%; }
+  .tl-subtitle { font-size: 0.72rem; }
+  .tl-nav-arrow { width: 30px; height: 30px; font-size: 1rem; opacity: 0.85; }
+  .tl-track-viewport { padding: 4px 18px; }
+  .tl-track {
+    grid-template-columns: repeat(8, 178px);
+    column-gap: 36px; row-gap: 16px; padding: 24px 12px;
+  }
+  .tl-node-wrap { width: 178px; }
+  .tl-branch-badge.branch-cipher { top: 2px; left: 226px; }
+  .tl-branch-badge.branch-city { bottom: 2px; left: 326px; }
+  .tl-footer-hint { font-size: 0.7rem; padding-top: 4px; }
+  .tl-reader-box { padding: 12px 14px 14px; }
+  .tl-story-prose { font-size: 0.9rem; line-height: 1.75; padding: 11px 12px; }
+}
+@media (max-height: 600px) and (min-height: 481px) {
+  .tl-header { padding: 2px 4px 6px; }
+  .tl-subtitle { display: none; }
+  .tl-track {
+    grid-template-columns: repeat(8, 176px);
+    column-gap: 36px; row-gap: 12px; padding: 22px 14px;
+  }
+  .tl-node-wrap { width: 176px; }
+  .tl-card-sub { display: none; }
+}
+@media (max-height: 480px) {
+  #scr-timeline { padding: 6px max(12px, var(--safe-r)) 6px max(12px, var(--safe-l)); }
+  .tl-header { padding: 0 4px 5px; }
+  .tl-title { font-size: 1.02rem; letter-spacing: 1.5px; }
+  .tl-subtitle, .tl-footer-hint, .tl-branch-badge { display: none; }
+  .tl-nav-arrow { width: 30px; height: 30px; font-size: 1rem; }
+  .tl-track-viewport { padding: 2px 38px; }
+  .tl-track {
+    grid-template-columns: repeat(8, 212px);
+    column-gap: 34px; row-gap: 12px; padding: 4px 8px;
+  }
+  .tl-node-wrap { width: 212px; }
+  .tl-era-chip { font-size: 0.58rem; padding: 1px 6px; margin-bottom: 3px; }
+  .tl-card { flex-direction: row; align-items: stretch; height: 84px; border-radius: 8px; }
+  .tl-thumb-box { width: 92px; height: 100%; aspect-ratio: auto; }
+  .tl-lock-ico { font-size: 1rem; }
+  .tl-lock-txt { font-size: 0.56rem; }
+  .tl-unread-pill { top: 4px; right: 4px; font-size: 0.54rem; padding: 1px 5px; }
+  .tl-card-body {
+    flex: 1; padding: 5px 7px; display: flex; flex-direction: column; justify-content: center;
+  }
+  .tl-card-title {
+    font-size: 0.72rem; white-space: normal;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  }
+  .tl-card-sub, .tl-card-status, .tl-rw-prefix { display: none; }
+  .tl-card-reward-chip { margin-top: 4px; padding: 1px 5px; font-size: 0.6rem; }
+  .tl-reader-box { padding: 10px 14px; }
+  .tl-cg-frame { max-height: 46dvh; width: auto; margin-inline: auto; }
+}
+
+/* ==================== 故事線玩法解鎖獎勵卡片與圖鑑標籤 ==================== */
+.relic-tl-tag {
+  display: inline-block; font-size: 0.66rem; font-weight: 800;
+  padding: 1px 6px; border-radius: 999px; margin-left: 5px;
+  vertical-align: middle; letter-spacing: 0.4px;
+  background: rgba(217, 178, 89, 0.22); color: #fde68a;
+  border: 1px solid rgba(251, 191, 36, 0.55);
+}
+.tl-card-reward-chip {
+  margin-top: 6px; padding: 3px 8px; border-radius: 6px;
+  font-size: 0.7rem; font-weight: 800; line-height: 1.3;
+  color: #fde68a; background: rgba(217, 178, 89, 0.14);
+  border: 1px solid rgba(217, 178, 89, 0.36);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.tl-node-wrap.locked .tl-card-reward-chip {
+  color: #94a3b8; background: rgba(148, 163, 184, 0.10);
+  border-color: rgba(148, 163, 184, 0.25);
+}
+.tl-reward-box {
+  margin-top: 14px; padding: 13px 15px; border-radius: 12px;
+  background: linear-gradient(135deg, rgba(32, 26, 14, 0.92) 0%, rgba(15, 22, 34, 0.94) 100%);
+  border: 1.5px solid rgba(251, 191, 36, 0.52);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 0 18px rgba(251, 191, 36, 0.08);
+}
+.tl-reward-box.locked {
+  background: rgba(15, 20, 31, 0.78);
+  border-color: rgba(148, 163, 184, 0.28);
+  box-shadow: none;
+}
+.tl-reward-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  flex-wrap: wrap; margin-bottom: 10px;
+}
+.tl-reward-title {
+  font-family: var(--sts-serif); font-size: 0.96rem; font-weight: 900; color: #fde68a;
+}
+.tl-reward-box.locked .tl-reward-title { color: #cbd5e1; }
+.tl-reward-status {
+  font-size: 0.72rem; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+  background: rgba(34, 197, 94, 0.18); color: #86efac;
+  border: 1px solid rgba(74, 222, 128, 0.45);
+}
+.tl-reward-box.locked .tl-reward-status {
+  background: rgba(148, 163, 184, 0.14); color: #94a3b8;
+  border-color: rgba(148, 163, 184, 0.3);
+}
+.tl-reward-content {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+}
+.tl-reward-relic-ico {
+  width: 56px; height: 56px; border-radius: 12px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; background: rgba(15, 23, 42, 0.85);
+  border: 1.5px solid rgba(251, 191, 36, 0.48);
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.25);
+}
+.tl-reward-info { flex: 1; min-width: 190px; }
+.tl-reward-item-name {
+  font-size: 1rem; font-weight: 900; color: #fef3c7; margin-bottom: 4px;
+}
+.tl-reward-item-desc {
+  font-size: 0.86rem; color: #cbd5e1; line-height: 1.55;
+}
+.tl-reward-item-note {
+  font-size: 0.75rem; color: #94a3b8; margin-top: 6px;
+}
+.tl-reward-card-preview {
+  flex-shrink: 0; transform: scale(0.86); transform-origin: left center;
+  margin: -14px -12px -14px 0;
+}
+
+/* ==================== 進度密文備份彈窗 (匯出 / 匯入) ==================== */
+.backup-box {
+  width: min(620px, 95vw); max-height: calc(var(--app-h, 100dvh) - 24px);
+  overflow-y: auto; text-align: left; gap: 12px; padding: 18px 20px;
+}
+.backup-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.backup-summary-pills {
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.backup-pill {
+  padding: 3px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 800;
+  background: rgba(30, 41, 59, 0.85); color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+}
+.backup-section {
+  background: rgba(15, 20, 31, 0.78); border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 10px; padding: 12px 13px; display: flex; flex-direction: column; gap: 8px;
+}
+.backup-section-title {
+  font-family: var(--sts-serif); font-size: 0.95rem; font-weight: 900; color: #fde68a;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.backup-section-hint {
+  font-size: 0.78rem; color: #94a3b8; line-height: 1.5; margin: 0;
+}
+.backup-textarea {
+  width: 100%; min-height: 76px; max-height: 132px; resize: vertical;
+  border-radius: 8px; padding: 9px 10px; box-sizing: border-box;
+  background: #070a10; color: #7dd3fc; border: 1.5px solid rgba(56, 189, 248, 0.35);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.76rem; line-height: 1.45; word-break: break-all;
+}
+.backup-textarea:focus {
+  outline: none; border-color: #fde047; box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.22);
+}
+.backup-actions {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.backup-status {
+  padding: 8px 11px; border-radius: 8px; font-size: 0.8rem; line-height: 1.5;
+  display: none;
+}
+.backup-status.show { display: block; }
+.backup-status.ok {
+  background: rgba(34, 197, 94, 0.15); color: #86efac;
+  border: 1px solid rgba(74, 222, 128, 0.42);
+}
+.backup-status.err {
+  background: rgba(239, 68, 68, 0.16); color: #fca5a5;
+  border: 1px solid rgba(248, 113, 113, 0.45);
+}
+.backup-status.info {
+  background: rgba(56, 189, 248, 0.14); color: #bae6fd;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
+@media (max-width: 520px) {
+  .backup-box { padding: 12px 13px; gap: 9px; }
+  .backup-section { padding: 10px; }
+  .backup-textarea { min-height: 64px; font-size: 0.72rem; }
+  .tl-reward-card-preview { transform: scale(0.76); margin: -24px -22px -24px 0; }
+}
+@media (max-height: 480px) {
+  .backup-box { padding: 10px 14px; gap: 7px; }
+  .backup-textarea { min-height: 48px; max-height: 76px; }
+  .tl-reward-box { padding: 9px 11px; margin-top: 10px; }
+  .tl-reward-card-preview { transform: scale(0.72); margin: -26px -26px -26px 0; }
+}
 </style>
 </head>
 <body>
@@ -6092,13 +6611,70 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
       <span class="home-save-meta" id="home-save-meta"></span>
     </button>
     <button class="home-menu-btn" onclick="goToCharacterSelect()">⚔️ 開始遊戲</button>
+    <button class="home-menu-btn" id="home-btn-timeline" onclick="openStoryTimeline()">
+      <span class="home-btn-row"><span>📜 故事線</span><span class="timeline-new-badge" id="timeline-new-badge" style="display:none;">NEW</span></span>
+    </button>
     <button class="home-menu-btn" onclick="openTutorial()">🎓 新手教學</button>
     <button class="home-menu-btn" onclick="openHomeCompendium()">📖 百科大全</button>
     <button class="home-menu-btn" onclick="openHomeStats()">🏆 遊玩紀錄</button>
     <button class="home-menu-btn" onclick="openSettingsModal()">⚙️ 遊戲設定</button>
   </nav>
-  <div class="home-version">CRYPTO SPIRE · v1.4.3 beta</div>
+  <div class="home-version">CRYPTO SPIRE · v1.4.3</div>
 </section>
+
+<!-- 0.5 紀元故事線畫面 (仿 Slay the Spire 2 Timeline) -->
+<section id="scr-timeline" class="screen">
+  <div class="tl-header">
+    <button class="action-btn" onclick="closeStoryTimeline()">← 返回主頁</button>
+    <div class="tl-header-center">
+      <div class="tl-title"><span>📜</span><span class="tl-title-text">密碼學尖塔 · 故事線</span></div>
+      <div class="tl-subtitle">達成冒險里程碑，逐一解鎖密碼學紀元檔案、專屬 CG 與尖塔限定卡／遺物</div>
+    </div>
+    <div class="tl-progress-pill" id="tl-progress-pill">已解鎖 0 / 10</div>
+  </div>
+  <div class="tl-stage">
+    <button class="tl-nav-arrow left" type="button" aria-label="向左捲動時間軸" onclick="scrollTimelineTrack(-1)">‹</button>
+    <div class="tl-track-viewport" id="tl-track-viewport">
+      <div class="tl-track" id="tl-track">
+        <svg class="tl-links-svg" id="tl-links-svg" aria-hidden="true"></svg>
+      </div>
+    </div>
+    <button class="tl-nav-arrow right" type="button" aria-label="向右捲動時間軸" onclick="scrollTimelineTrack(1)">›</button>
+  </div>
+  <div class="tl-footer-hint">左右拖曳或滑動瀏覽分支紀元節點；點擊節點可閱讀故事、檢視大圖與查看解鎖獎勵</div>
+</section>
+
+<!-- 故事線 CG 閱讀器彈窗 -->
+<div class="modal-bg" id="timeline-reader-modal" onclick="if(event.target===this)closeTimelineReader()">
+  <div class="tl-reader-box" role="dialog" aria-modal="true" aria-labelledby="tl-reader-title">
+    <div class="tl-reader-head">
+      <div>
+        <div class="tl-reader-era" id="tl-reader-era"></div>
+        <h2 class="tl-reader-title" id="tl-reader-title"></h2>
+        <div class="tl-reader-sub" id="tl-reader-sub"></div>
+      </div>
+      <button class="action-btn" onclick="closeTimelineReader()">關閉</button>
+    </div>
+    <div class="tl-cg-frame" id="tl-cg-frame"></div>
+    <div class="tl-reader-cond" id="tl-reader-cond"></div>
+    <div class="tl-story-prose" id="tl-story-prose"></div>
+    <div id="tl-reward-slot"></div>
+    <div class="tl-reader-nav">
+      <button class="action-btn" id="tl-btn-prev" onclick="navTimelineEpoch(-1)">← 上一紀元</button>
+      <span id="tl-reader-index" style="font-size:0.82rem;color:#94a3b8;font-weight:700;"></span>
+      <button class="action-btn" id="tl-btn-next" onclick="navTimelineEpoch(1)">下一紀元 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- 故事線 CG 全螢幕燈箱 -->
+<div class="modal-bg" id="timeline-lightbox-modal" onclick="closeTimelineLightbox()">
+  <div class="tl-lightbox-inner" onclick="event.stopPropagation()">
+    <div class="tl-lightbox-stage" id="tl-lightbox-stage"></div>
+    <div class="tl-lightbox-cap" id="tl-lightbox-cap"></div>
+    <button class="action-btn" onclick="closeTimelineLightbox()">關閉預覽</button>
+  </div>
+</div>
 
 <dialog id="beta-info-dialog" class="beta-info-dialog">
   <h2 id="beta-info-title"></h2>
@@ -6621,8 +7197,45 @@ Y(s) = H(s)X(s)
     <button class="action-btn" id="btn-set-fast" onclick="toggleFastMode()">⚡ 極速戰鬥：關閉</button>
     <button class="action-btn" id="btn-set-fs" onclick="toggleFullscreen()">⛶ 切換全螢幕模式</button>
     <button class="action-btn" onclick="openCompendiumFromSettings()">📖 百科大全</button>
+    <button class="action-btn" id="btn-set-backup" onclick="openBackupModal()">🔐 進度密文備份（匯出／匯入）</button>
     <button class="action-btn" id="btn-set-save" onclick="saveAndQuit()">💾 儲存並退出</button>
     <button class="action-btn danger" id="btn-set-abandon" onclick="abandonRun()">🏳️ 放棄本局遊戲</button>
+  </div>
+</div>
+
+<!-- 進度密文備份彈窗（跨網頁 / Windows / Android APK 同步） -->
+<div class="modal-bg" id="backup-modal" onclick="if(event.target===this)closeBackupModal()">
+  <div class="settings-box backup-box" role="dialog" aria-modal="true" aria-labelledby="backup-modal-title">
+    <div class="backup-head">
+      <h2 id="backup-modal-title" style="color:#fde047;margin:0;font-size:1.18rem;">🔐 進度密文備份</h2>
+      <button class="action-btn" onclick="closeBackupModal()">關閉</button>
+    </div>
+    <p class="backup-section-hint">將你的進階／恐懼／結局解鎖、故事線、百科圖鑑與遊玩紀錄編碼為帶完整性校驗和的密文碼，方便在網頁、Windows 與 Android APK 之間跨裝置同步。</p>
+    <div class="backup-summary-pills" id="backup-current-pills"></div>
+
+    <div class="backup-section">
+      <div class="backup-section-title">
+        <span>📤 匯出目前進度密文碼</span>
+        <span id="backup-export-len" style="font-size:0.74rem;color:#94a3b8;font-family:var(--sts-sans);"></span>
+      </div>
+      <textarea id="backup-export-text" class="backup-textarea" readonly spellcheck="false" aria-label="匯出的進度密文碼"></textarea>
+      <div class="backup-actions">
+        <button class="action-btn primary" type="button" onclick="copyBackupCipherCode()">📋 複製密文碼</button>
+        <button class="action-btn" type="button" onclick="refreshBackupExport()">🔄 重新產生</button>
+      </div>
+    </div>
+
+    <div class="backup-section">
+      <div class="backup-section-title">
+        <span>📥 匯入進度密文碼</span>
+      </div>
+      <textarea id="backup-import-text" class="backup-textarea" spellcheck="false" placeholder="在此貼上 CSBK1. 開頭的進度密文碼..." oninput="onBackupImportInput()" aria-label="貼上進度密文碼"></textarea>
+      <div id="backup-status-msg" class="backup-status"></div>
+      <div class="backup-actions">
+        <button class="action-btn primary" type="button" id="btn-backup-merge" onclick="applyBackupImport(true)">🔀 智慧合併進度（推薦）</button>
+        <button class="action-btn danger" type="button" id="btn-backup-overwrite" onclick="applyBackupImport(false)">♻️ 完整覆蓋還原</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -6898,6 +7511,11 @@ const GAME_DATA = {
     "uni_r_apotheosis":{"id":"uni_r_apotheosis","name":"全軍鍛造","hero":"NEUTRAL","type":"skill","rarity":"rare","art":"uni_r_apotheosis","cost":2,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":true,"ethereal":false,"eternal":false,"special":"uni_upgrade_all","desc":"本場戰鬥中，將手牌與牌堆中所有卡牌升級！消耗。"},
     "uni_r_phantom_cloak":{"id":"uni_r_phantom_cloak","name":"虛空斗篷","hero":"NEUTRAL","type":"skill","rarity":"rare","art":"uni_r_phantom_cloak","cost":1,"damage":0,"hits":0,"block":6,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":true,"ethereal":true,"eternal":false,"special":"uni_intangible_1","desc":"獲得 6 點格擋與 1 層無實體。虛無。消耗。"},
     "uni_r_bookworm":{"id":"uni_r_bookworm","name":"博覽群書","hero":"NEUTRAL","type":"attack","rarity":"rare","art":"uni_r_bookworm","cost":2,"damage":10,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":true,"ethereal":false,"eternal":false,"special":"beta_bookworm","desc":"造成 10 點傷害。斬殺敵人時，永久升級牌組中隨機 1 張牌。消耗。"},
+    "uni_c_ntou_blessing":{"id":"uni_c_ntou_blessing","name":"海大祝福","hero":"NEUTRAL","type":"skill","rarity":"common","art":"uni_c_ntou_blessing","unlockEpoch":"ep_01_ntou","cost":0,"damage":0,"hits":0,"block":4,"draw":1,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":true,"ethereal":false,"eternal":false,"special":"none","desc":"獲得 4 點格擋，抽 1 張牌。消耗。"},
+    "uni_u_triple_verify":{"id":"uni_u_triple_verify","name":"三重校驗","hero":"NEUTRAL","type":"skill","rarity":"uncommon","art":"uni_u_triple_verify","unlockEpoch":"ep_03_3des","cost":1,"damage":0,"hits":0,"block":6,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"uni_triple_verify","desc":"獲得 6 點格擋；若本回合已打出過至少 2 張牌，額外獲得 6 點格擋並抽 1 張牌。"},
+    "uni_u_plaintext_pact":{"id":"uni_u_plaintext_pact","name":"明文契約","hero":"NEUTRAL","type":"skill","rarity":"uncommon","art":"uni_u_plaintext_pact","unlockEpoch":"ep_05_human_city_origin","cost":0,"damage":0,"hits":0,"block":0,"draw":2,"energyGain":1,"vuln":0,"weak":0,"aoe":false,"exhaust":true,"ethereal":false,"eternal":false,"special":"uni_self_vuln_1","desc":"抽 2 張牌，獲得 1 點能量，給予自身 1 層易傷。消耗。"},
+    "uni_r_dawn_bell":{"id":"uni_r_dawn_bell","name":"破曉鐘鳴","hero":"NEUTRAL","type":"attack","rarity":"rare","art":"uni_r_dawn_bell","unlockEpoch":"ep_05_human_city","cost":1,"damage":10,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":1,"weak":1,"aoe":true,"exhaust":false,"ethereal":false,"eternal":false,"special":"uni_dawn_bell","desc":"對全體敵人造成 10 點傷害，給予 1 層虛弱與 1 層易傷；若目標有格擋則傷害加倍。"},
+    "uni_r_safety_code":{"id":"uni_r_safety_code","name":"安全碼護盾","hero":"NEUTRAL","type":"skill","rarity":"rare","art":"uni_r_safety_code","unlockEpoch":"ep_08_primordial_wang","cost":1,"damage":0,"hits":0,"block":8,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":true,"ethereal":false,"eternal":false,"special":"uni_safety_code","desc":"獲得 8 點格擋與 1 層絕對緩衝（抵禦下次生命傷害）。消耗。"},
     "evc_apparition":{"id":"evc_apparition","name":"零知識幻影","hero":"NEUTRAL","type":"skill","rarity":"event","art":"evc_apparition","cost":1,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":true,"ethereal":true,"eternal":false,"special":"uni_intangible_1","desc":"獲得 1 層無實體。虛無。消耗。"},
     "evc_bite":{"id":"evc_bite","name":"流量噬咬","hero":"NEUTRAL","type":"attack","rarity":"event","art":"evc_bite","cost":1,"damage":7,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"evc_bite_heal","desc":"造成 7 點傷害，回復 2 點生命。"},
     "evc_jax":{"id":"evc_jax","name":"超頻注入","hero":"NEUTRAL","type":"skill","rarity":"event","art":"evc_jax","cost":0,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"evc_jax_str","desc":"失去 3 點生命，獲得 2 點力量。"},
@@ -6988,7 +7606,21 @@ const GAME_DATA = {
     "rel_vip":{"id":"rel_vip","name":"CA 貴賓憑證","rarity":"shop","icon":"💳","desc":"商店中所有卡牌、遺物與移牌服務享 75 折優惠。","price":120},
     "rel_abacus":{"id":"rel_abacus","name":"模數算盤","rarity":"shop","icon":"🧮","desc":"每當棄牌堆洗回抽牌堆時，獲得 6 點格擋。","price":140},
     "rel_keyring":{"id":"rel_keyring","name":"萬用鑰匙圈","rarity":"shop","icon":"🗝️","desc":"每場戰鬥第 1 回合抽牌後，隨機 1 張手牌本場費用變為 0。","price":155},
-    "rel_hourglass":{"id":"rel_hourglass","name":"密文沙漏","rarity":"shop","icon":"⏳","desc":"每回合開始時，對所有敵人造成 3 點穿透傷害。","price":145}
+    "rel_hourglass":{"id":"rel_hourglass","name":"密文沙漏","rarity":"shop","icon":"⏳","desc":"每回合開始時，對所有敵人造成 3 點穿透傷害。","price":145},
+    "rel_des_sbox":{"id":"rel_des_sbox","name":"S-Box 替換盒","rarity":"common","hero":"DES","icon":"🎛️","desc":"【DES 專屬】每回合首次切換至 R 態時，下張攻擊傷害 +4；每回合首次切換至 L 態時，獲得 5 點格擋。","price":120},
+    "rel_des_feistel_wheel":{"id":"rel_des_feistel_wheel","name":"費斯妥光輪","rarity":"uncommon","hero":"DES","icon":"☸️","desc":"【DES 專屬】單回合內累計切換姿態達 3 次時，獲得 1 點能量並抽 1 張牌（每回合限 1 次）。","price":165},
+    "rel_des_56key_prism":{"id":"rel_des_56key_prism","name":"56-bit 密鑰稜鏡","rarity":"rare","hero":"DES","icon":"🔶","desc":"【DES 專屬】每回合開始時依目前姿態強化：處於 R 態獲得 2 點暫時力量；處於 L 態獲得 6 點格擋並抽 1 張牌。","price":230},
+    "rel_tdes_triple_lock":{"id":"rel_tdes_triple_lock","name":"三重聯鎖扣","rarity":"common","hero":"3DES","icon":"🔐","desc":"【3DES 專屬】每完成 1 次 E→D→E 循環時，對隨機敵人造成 6 點穿透傷害，並額外獲得 2 點格擋。","price":120},
+    "rel_tdes_ember_kiln":{"id":"rel_tdes_ember_kiln","name":"灰燼熔爐","rarity":"uncommon","hero":"3DES","icon":"🌋","desc":"【3DES 專屬】每場戰鬥中，每累計消耗 3 張牌（含虛無牌），立即獲得 1 點能量與 6 點格擋（回合末觸發則能量延至下回合）。","price":165},
+    "rel_tdes_bastion_seal":{"id":"rel_tdes_bastion_seal","name":"168-bit 堡壘聖印","rarity":"rare","hero":"3DES","icon":"🏰","desc":"【3DES 專屬】每回合結束時若格擋 ≥ 15，本場戰鬥獲得 1 點敏捷（每戰最多 4 點），且下回合開始時保留最多 10 點格擋。","price":230},
+    "rel_aes_sbox_capacitor":{"id":"rel_aes_sbox_capacitor","name":"矩陣電容","rarity":"common","hero":"AES","icon":"🔷","desc":"【AES 專屬】每場戰鬥開始時，矩陣槽位上限 +1，並立即裝載 1 枚【盾】節點。","price":120},
+    "rel_aes_round_clock":{"id":"rel_aes_round_clock","name":"輪鑰諧振器","rarity":"uncommon","hero":"AES","icon":"📡","desc":"【AES 專屬】每場戰鬥中，每累計激發 3 次矩陣節點，本場戰鬥獲得 +1 運算力並抽 1 張牌。","price":165},
+    "rel_aes_galois_core":{"id":"rel_aes_galois_core","name":"伽羅瓦超矩陣","rarity":"rare","hero":"AES","icon":"🌌","desc":"【AES 專屬】每回合結束時若矩陣槽位已滿，最左側節點額外觸發 1 次被動效果，並使下回合開始時額外獲得 1 點能量。","price":235},
+    "rel_tl_corridor_charm":{"id":"rel_tl_corridor_charm","name":"迴廊校驗符","rarity":"common","unlockEpoch":"ep_02_corridor","icon":"💎","desc":"【故事線解鎖】每當你抽到狀態牌或詛咒牌時，對隨機敵人造成 4 點穿透傷害。","price":115},
+    "rel_tl_feistel_gear":{"id":"rel_tl_feistel_gear","name":"費斯妥齒輪","rarity":"common","unlockEpoch":"ep_02_des","icon":"⚙️","desc":"【故事線解鎖】每場戰鬥第 1 回合打出的第 1 張攻擊牌與第 1 張技能牌，各自額外抽 1 張牌。","price":115},
+    "rel_tl_galois_astrolabe":{"id":"rel_tl_galois_astrolabe","name":"伽羅瓦星盤","rarity":"uncommon","unlockEpoch":"ep_04_aes","icon":"🧭","desc":"【故事線解鎖】每場戰鬥第 1 回合抽牌後，隨機使手牌中 1 張費用大於 0 的牌本場戰鬥費用 -1。","price":165},
+    "rel_tl_lee_shades":{"id":"rel_tl_lee_shades","name":"銀藍墨鏡","rarity":"rare","unlockEpoch":"ep_06_codename_lee","icon":"🕶️","desc":"【故事線解鎖】每回合開始時若身上帶有任一負面狀態（易傷／虛弱／脆弱／侵蝕），獲得 1 點能量並抽 1 張牌。","price":230},
+    "rel_tl_rift_prism":{"id":"rel_tl_rift_prism","name":"裂縫稜鏡","rarity":"rare","unlockEpoch":"ep_07_dread_rift","icon":"🔮","desc":"【故事線解鎖】每場戰鬥第 1 與第 2 回合開始時，隨機將 1 張 0 費的無色牌加入手牌（本場戰鬥有效）。","price":235}
   },
   potions: {
     "pot_fire":{"id":"pot_fire","name":"火焰藥劑","rarity":"common","target":"enemy","shape":"flask","color1":"#ef4444","color2":"#fbbf24","outOfCombat":false,"price":50,"desc":"對 1 名敵人造成 18 點傷害。"},
@@ -9101,6 +9733,36 @@ function getCardArtSVG(art) {
       <path d="M65 16 C54 16 48 26 48 38 C56 42 74 42 82 38 C82 26 76 16 65 16 Z" fill="#0f172a" stroke="#a855f7" stroke-width="1.8"/>
       <circle cx="59" cy="28" r="2.6" fill="#38bdf8"/><circle cx="71" cy="28" r="2.6" fill="#38bdf8"/>
       <path d="M24 44 Q42 36 52 46 M78 46 Q90 36 108 44" stroke="#c084fc" stroke-width="2" fill="none" opacity="0.72"/>
+    `),
+    uni_c_ntou_blessing: wrap('uni_c_ntou_blessing','#0c2848','#061428','#38bdf8',65,38,`
+      <circle cx="65" cy="36" r="25" fill="#0f3d82" stroke="#bae6fd" stroke-width="2.4"/>
+      <path d="M46 30 C54 34 59 42 68 38 C76 34 81 26 90 28 C82 36 74 44 64 46 C55 47 50 40 46 30 Z" fill="#f8fafc"/>
+      <path d="M49 42 C57 46 64 49 74 44 C81 40 86 36 90 38 C82 47 73 54 62 55 C55 55 51 50 49 42 Z" fill="#bae6fd"/>
+      <circle cx="65" cy="36" r="31" fill="none" stroke="#fde047" stroke-width="1.4" stroke-dasharray="6 4" opacity="0.7"/>
+    `),
+    uni_u_triple_verify: wrap('uni_u_triple_verify','#221038','#0e0619','#c084fc',65,38,`
+      <polygon points="65,8 94,20 90,52 65,68 40,52 36,20" fill="rgba(147,51,234,0.28)" stroke="#e9d5ff" stroke-width="2.2"/>
+      <polygon points="65,16 86,25 83,49 65,60 47,49 44,25" fill="rgba(88,28,135,0.55)" stroke="#f0abfc" stroke-width="1.8"/>
+      <path d="M54 38 L62 46 L78 28" fill="none" stroke="#fef08a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    `),
+    uni_u_plaintext_pact: wrap('uni_u_plaintext_pact','#331e0d','#140a05','#fb923c',65,38,`
+      <rect x="38" y="10" width="54" height="54" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+      <line x1="46" y1="22" x2="84" y2="22" stroke="#92400e" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="46" y1="32" x2="78" y2="32" stroke="#b45309" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="46" y1="42" x2="82" y2="42" stroke="#b45309" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="76" cy="52" r="9" fill="#dc2626" stroke="#fde047" stroke-width="2"/>
+      <path d="M72 52 L75 55 L81 49" fill="none" stroke="#fef3c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    `),
+    uni_r_dawn_bell: wrap('uni_r_dawn_bell','#3b1c12','#170a09','#fbbf24',65,38,`
+      <path d="M65 12 C48 12 42 26 40 46 L32 56 H98 L90 46 C88 26 82 12 65 12 Z" fill="#d97706" stroke="#fef3c7" stroke-width="2.2"/>
+      <circle cx="65" cy="60" r="6" fill="#fef08a" stroke="#78350f" stroke-width="1.8"/>
+      <path d="M22 28 Q16 38 22 48 M108 28 Q114 38 108 48" stroke="#fde047" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M14 22 Q6 38 14 54 M116 22 Q124 38 116 54" stroke="#fb923c" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.72"/>
+    `),
+    uni_r_safety_code: wrap('uni_r_safety_code','#160726','#061420','#00f0ff',65,38,`
+      <polygon points="65,8 92,23 92,53 65,68 38,53 38,23" fill="rgba(0,240,255,0.16)" stroke="#00f0ff" stroke-width="2.6"/>
+      <polygon points="65,17 83,27 83,49 65,59 47,49 47,27" fill="rgba(255,42,109,0.22)" stroke="#ff2a6d" stroke-width="2"/>
+      <polygon points="65,27 74,38 65,49 56,38" fill="#fef08a"/>
     `),
 
     // ==================== 事件專屬卡（4 張專屬插畫） ====================
@@ -12439,6 +13101,11 @@ function upgradeCardObj(c) {
     tdes_r_barricade:  { cost: -1 },
     tdes_r_block_power:{ desc: '每次獲得格擋時，對隨機敵人造成 8 點傷害。' },
     uni_r_bookworm:    { cost: -1, dmg: 4 },
+    uni_c_ntou_blessing: { blk: 2, draw: 1 },
+    uni_u_triple_verify: { blk: 2, desc: '獲得 8 點格擋；若本回合已打出過至少 2 張牌，額外獲得 8 點格擋並抽 1 張牌。' },
+    uni_u_plaintext_pact: { draw: 1 },
+    uni_r_dawn_bell:   { dmg: 4, weak: 1, vuln: 1 },
+    uni_r_safety_code: { cost: -1 },
     evc_apparition:   { ethereal: false, desc: '獲得 1 層無實體。消耗。' },
     evc_bite:         { dmg: 2, desc: '造成 9 點傷害，回復 3 點生命。' },
     evc_jax:          { desc: '失去 3 點生命，獲得 3 點力量。' },
@@ -12526,6 +13193,7 @@ function showScreen(id) {
   if (typeof syncDungeonBackdrops === 'function') syncDungeonBackdrops();
   if (typeof syncBgmForScreen === 'function') syncBgmForScreen(id);
   if (id === 'scr-home' && typeof refreshHomeSplash === 'function') refreshHomeSplash();
+  if (id === 'scr-home' && typeof refreshHomeTimelineBadge === 'function') refreshHomeTimelineBadge();
   if (id === 'scr-shop' && typeof fitShopCarpet === 'function') requestAnimationFrame(fitShopCarpet);
 }
 
@@ -12985,7 +13653,7 @@ function getBossBgmTrackKey(combat) {
 }
 
 function getDesiredBgmKeyForScreen(screenId) {
-  if (screenId === 'scr-home' || screenId === 'scr-select') return 'title';
+  if (screenId === 'scr-home' || screenId === 'scr-select' || screenId === 'scr-timeline') return 'title';
   if (screenId === 'scr-tower-epilogue') return 'boss_lee';
   if (screenId === 'scr-combat' && G && G.combat) {
     if (G.combat.kind === 'boss' || G.combat.kind === 'final_boss' || G.combat.kind === 'primordial_boss' || G.combat.kind === 'rift_boss') {
@@ -13471,7 +14139,429 @@ function openSettingsModal() {
 
 function closeSettingsModal() {
   closeAbandonConfirmModal();
+  closeBackupModal();
   document.getElementById('settings-modal').classList.remove('open');
+}
+
+// ==================== 進度密文備份（CSBK1 匯出／校驗／智慧合併／覆蓋還原） ====================
+const BACKUP_CODE_PREFIX = 'CSBK1';
+let backupOverwriteArmed = false;
+
+function backupUtf8ToBase64Url(str) {
+  let bytes;
+  if (typeof TextEncoder !== 'undefined') {
+    bytes = new TextEncoder().encode(str);
+  } else {
+    const bin = unescape(encodeURIComponent(str));
+    bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  }
+  let binStr = '';
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binStr += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  }
+  const b64 = (typeof btoa === 'function')
+    ? btoa(binStr)
+    : (typeof Buffer !== 'undefined' ? Buffer.from(bytes).toString('base64') : '');
+  return b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function backupBase64UrlToUtf8(b64url) {
+  let b64 = String(b64url || '').replace(/-/g, '+').replace(/_/g, '/');
+  while (b64.length % 4) b64 += '=';
+  let bytes;
+  if (typeof atob === 'function') {
+    const bin = atob(b64);
+    bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  } else if (typeof Buffer !== 'undefined') {
+    bytes = new Uint8Array(Buffer.from(b64, 'base64'));
+  } else {
+    throw new Error('環境不支援 Base64 解碼');
+  }
+  if (typeof TextDecoder !== 'undefined') {
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  }
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return decodeURIComponent(escape(bin));
+}
+
+function computeBackupChecksum(payloadB64) {
+  const input = 'CryptoSpire::CSBK1::' + String(payloadB64 || '');
+  let h = 0x811c9dc5;
+  for (let i = 0; i < input.length; i++) {
+    h ^= input.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  h ^= h >>> 16;
+  h = Math.imul(h, 0x85ebca6b);
+  h ^= h >>> 13;
+  h = Math.imul(h, 0xc2b2ae35);
+  h ^= h >>> 16;
+  return (h >>> 0).toString(16).toUpperCase().padStart(8, '0');
+}
+
+function readRawStatsForBackup() {
+  try {
+    const raw = localStorage.getItem(STATS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        return {
+          plays: Math.max(0, Number(parsed.plays) || 0),
+          wins: Math.max(0, Number(parsed.wins) || 0),
+          bestFloor: (parsed.bestFloor && typeof parsed.bestFloor === 'object') ? { ...parsed.bestFloor } : {},
+          bestTimeSec: (typeof parsed.bestTimeSec === 'number' && Number.isFinite(parsed.bestTimeSec)) ? parsed.bestTimeSec : null,
+          bestScore: Math.max(0, Number(parsed.bestScore) || 0),
+          runs: Array.isArray(parsed.runs) ? parsed.runs.slice(0, 40) : []
+        };
+      }
+    }
+  } catch (e) {}
+  return { plays: 0, wins: 0, bestFloor: {}, bestTimeSec: null, bestScore: 0, runs: [] };
+}
+
+function collectProgressSnapshotForBackup() {
+  if (typeof evaluateStoryTimelineUnlocks === 'function') evaluateStoryTimelineUnlocks();
+  const st = readRawStatsForBackup();
+  const asc = typeof getAscensionData === 'function' ? getAscensionData() : { DES: 0, '3DES': 0, AES: 0, shared: 0 };
+  const drd = typeof getDreadData === 'function' ? getDreadData() : { DES: false, '3DES': false, AES: false, shared: false };
+  const end = typeof getEndingData === 'function' ? getEndingData() : { DES: false, '3DES': false, AES: false, shared: false };
+  const tl = typeof getTimelineState === 'function' ? getTimelineState() : { unlocked: [], viewed: [] };
+  const sc = typeof getSeenCardSet === 'function' ? [...getSeenCardSet()] : [];
+  const sr = typeof getSeenRelicSet === 'function' ? [...getSeenRelicSet()] : [];
+  const sp = typeof getSeenPotionSet === 'function' ? [...getSeenPotionSet()] : [];
+  const se = typeof getSeenEnemySet === 'function' ? [...getSeenEnemySet()] : [];
+  return {
+    v: 1,
+    ts: Date.now(),
+    st,
+    asc: { shared: asc.shared || 0, DES: asc.DES || 0, '3DES': asc['3DES'] || 0, AES: asc.AES || 0 },
+    drd: { shared: !!drd.shared, DES: !!drd.DES, '3DES': !!drd['3DES'], AES: !!drd.AES },
+    end: { shared: !!end.shared, DES: !!end.DES, '3DES': !!end['3DES'], AES: !!end.AES },
+    sc,
+    sr,
+    sp,
+    se,
+    tl: { unlocked: tl.unlocked || [], viewed: tl.viewed || [] },
+    cfg: {
+      fast: fastModeEnabled ? 1 : 0,
+      vol: Math.round((typeof bgmVolume === 'number' ? bgmVolume : 0.7) * 100),
+      mute: bgmMuted ? 1 : 0
+    }
+  };
+}
+
+function summarizeBackupPayload(data) {
+  const norm = id => (id === 'ep_01_whale' ? 'ep_01_ntou' : id);
+  const st = (data && data.st && typeof data.st === 'object') ? data.st : {};
+  const ascObj = (data && data.asc && typeof data.asc === 'object') ? data.asc : {};
+  const maxAsc = Math.min(
+    typeof MAX_ASCENSION_LEVEL === 'number' ? MAX_ASCENSION_LEVEL : 5,
+    Math.max(0, Number(ascObj.shared) || 0, Number(ascObj.DES) || 0, Number(ascObj['3DES']) || 0, Number(ascObj.AES) || 0)
+  );
+  const dread = !!(data?.drd && (data.drd.shared || data.drd.DES || data.drd['3DES'] || data.drd.AES));
+  const ending = !!(data?.end && (data.end.shared || data.end.DES || data.end['3DES'] || data.end.AES));
+  const tlUnlocked = new Set(Array.isArray(data?.tl?.unlocked) ? data.tl.unlocked.map(norm) : []);
+  tlUnlocked.add('ep_01_ntou');
+  return {
+    plays: Math.max(0, Number(st.plays) || 0),
+    wins: Math.max(0, Number(st.wins) || 0),
+    bestScore: Math.max(0, Number(st.bestScore) || 0),
+    asc: maxAsc,
+    dread,
+    ending,
+    timelineUnlocked: tlUnlocked.size,
+    seenCards: Array.isArray(data?.sc) ? new Set(data.sc).size : 0,
+    seenRelics: Array.isArray(data?.sr) ? new Set(data.sr).size : 0,
+    seenPotions: Array.isArray(data?.sp) ? new Set(data.sp).size : 0,
+    seenEnemies: Array.isArray(data?.se) ? new Set(data.se).size : 0,
+    ts: Number(data?.ts) || 0
+  };
+}
+
+function exportProgressCipherCode() {
+  const snap = collectProgressSnapshotForBackup();
+  const payloadB64 = backupUtf8ToBase64Url(JSON.stringify(snap));
+  const checksum = computeBackupChecksum(payloadB64);
+  return `${BACKUP_CODE_PREFIX}.${payloadB64}.${checksum}`;
+}
+
+function parseProgressCipherCode(raw) {
+  const cleaned = String(raw || '').replace(/\s+/g, '');
+  if (!cleaned) return { ok: false, error: '請先貼上 CSBK1. 開頭的進度密文碼。' };
+  const parts = cleaned.split('.');
+  if (parts.length !== 3 || parts[0] !== BACKUP_CODE_PREFIX || !parts[1] || !parts[2]) {
+    return { ok: false, error: '密文碼格式不符：應為「CSBK1.<內容>.<8位校驗碼>」。' };
+  }
+  const expected = computeBackupChecksum(parts[1]);
+  if (parts[2].toUpperCase() !== expected) {
+    return { ok: false, error: '校驗和驗證失敗：密文碼可能複製不完整或已遭修改。' };
+  }
+  try {
+    const jsonStr = backupBase64UrlToUtf8(parts[1]);
+    const data = JSON.parse(jsonStr);
+    if (!data || typeof data !== 'object' || data.v !== 1) {
+      return { ok: false, error: '不支援的備份版本或資料結構損毀。' };
+    }
+    return { ok: true, data, summary: summarizeBackupPayload(data) };
+  } catch (e) {
+    return { ok: false, error: '密文碼解碼失敗：內容已損毀。' };
+  }
+}
+
+function importProgressCipherCode(raw, opts = { merge: true }) {
+  const parsed = parseProgressCipherCode(raw);
+  if (!parsed.ok) return parsed;
+  const imp = parsed.data;
+  const merge = opts ? (opts.merge !== false) : true;
+  const normEp = id => (id === 'ep_01_whale' ? 'ep_01_ntou' : id);
+  const maxAscCap = typeof MAX_ASCENSION_LEVEL === 'number' ? MAX_ASCENSION_LEVEL : 5;
+
+  const impAscShared = Math.min(maxAscCap, Math.max(0, Number(imp.asc?.shared) || 0, Number(imp.asc?.DES) || 0, Number(imp.asc?.['3DES']) || 0, Number(imp.asc?.AES) || 0));
+  const impDread = !!(imp.drd && (imp.drd.shared || imp.drd.DES || imp.drd['3DES'] || imp.drd.AES));
+  const impEnding = !!(imp.end && (imp.end.shared || imp.end.DES || imp.end['3DES'] || imp.end.AES));
+  const impSc = Array.isArray(imp.sc) ? imp.sc.filter(x => typeof x === 'string') : [];
+  const impSr = Array.isArray(imp.sr) ? imp.sr.filter(x => typeof x === 'string') : [];
+  const impSp = Array.isArray(imp.sp) ? imp.sp.filter(x => typeof x === 'string') : [];
+  const impSe = Array.isArray(imp.se) ? imp.se.filter(x => typeof x === 'string') : [];
+  const impTlU = Array.isArray(imp.tl?.unlocked) ? imp.tl.unlocked.filter(x => typeof x === 'string').map(normEp) : [];
+  const impTlV = Array.isArray(imp.tl?.viewed) ? imp.tl.viewed.filter(x => typeof x === 'string').map(normEp) : [];
+  const impSt = (imp.st && typeof imp.st === 'object') ? imp.st : {};
+  const impRuns = Array.isArray(impSt.runs) ? impSt.runs.filter(r => r && typeof r === 'object') : [];
+
+  let nextStats, nextAscVal, nextDreadVal, nextEndingVal, nextSc, nextSr, nextSp, nextSe, nextTl;
+  if (merge) {
+    const curSt = readRawStatsForBackup();
+    const curAsc = typeof getAscensionData === 'function' ? getAscensionData() : { shared: 0 };
+    const curDread = typeof getDreadData === 'function' ? getDreadData() : { shared: false };
+    const curEnding = typeof getEndingData === 'function' ? getEndingData() : { shared: false };
+    const curTl = typeof getTimelineState === 'function' ? getTimelineState() : { unlocked: [], viewed: [] };
+
+    nextAscVal = Math.min(maxAscCap, Math.max(curAsc.shared || 0, impAscShared));
+    nextDreadVal = !!(curDread.shared || impDread);
+    nextEndingVal = !!(curEnding.shared || impEnding);
+
+    nextSc = [...new Set([...(typeof getSeenCardSet === 'function' ? getSeenCardSet() : []), ...impSc])];
+    nextSr = [...new Set([...(typeof getSeenRelicSet === 'function' ? getSeenRelicSet() : []), ...impSr])];
+    nextSp = [...new Set([...(typeof getSeenPotionSet === 'function' ? getSeenPotionSet() : []), ...impSp])];
+    nextSe = [...new Set([...(typeof getSeenEnemySet === 'function' ? getSeenEnemySet() : []), ...impSe])];
+    nextTl = {
+      unlocked: [...new Set([...(curTl.unlocked || []).map(normEp), ...impTlU])],
+      viewed: [...new Set([...(curTl.viewed || []).map(normEp), ...impTlV])]
+    };
+
+    const runMap = new Map();
+    const runKey = r => `${r.date || 0}|${r.hero || ''}|${r.score || 0}|${r.floor || 0}|${r.act || 1}|${r.victory ? 1 : 0}`;
+    for (const r of [...(curSt.runs || []), ...impRuns]) {
+      if (!r || typeof r !== 'object') continue;
+      const k = runKey(r);
+      if (!runMap.has(k)) runMap.set(k, r);
+    }
+    const mergedRuns = [...runMap.values()].sort((a, b) => (Number(b.date) || 0) - (Number(a.date) || 0)).slice(0, 100);
+    const mergedBestFloor = { ...(curSt.bestFloor || {}) };
+    if (impSt.bestFloor && typeof impSt.bestFloor === 'object') {
+      for (const [hid, fl] of Object.entries(impSt.bestFloor)) {
+        mergedBestFloor[hid] = Math.max(Number(mergedBestFloor[hid]) || 0, Number(fl) || 0);
+      }
+    }
+    const times = [curSt.bestTimeSec, impSt.bestTimeSec].filter(t => typeof t === 'number' && Number.isFinite(t) && t >= 0);
+    nextStats = {
+      plays: Math.max(curSt.plays || 0, Number(impSt.plays) || 0, mergedRuns.length),
+      wins: Math.max(curSt.wins || 0, Number(impSt.wins) || 0, mergedRuns.filter(r => r.victory).length),
+      bestFloor: mergedBestFloor,
+      bestTimeSec: times.length > 0 ? Math.min(...times) : null,
+      bestScore: Math.max(curSt.bestScore || 0, Number(impSt.bestScore) || 0),
+      runs: mergedRuns
+    };
+  } else {
+    nextAscVal = impAscShared;
+    nextDreadVal = impDread;
+    nextEndingVal = impEnding;
+    nextSc = [...new Set(impSc)];
+    nextSr = [...new Set(impSr)];
+    nextSp = [...new Set(impSp)];
+    nextSe = [...new Set(impSe)];
+    nextTl = { unlocked: [...new Set(impTlU)], viewed: [...new Set(impTlV)] };
+    nextStats = {
+      plays: Math.max(0, Number(impSt.plays) || 0),
+      wins: Math.max(0, Number(impSt.wins) || 0),
+      bestFloor: (impSt.bestFloor && typeof impSt.bestFloor === 'object') ? { ...impSt.bestFloor } : {},
+      bestTimeSec: (typeof impSt.bestTimeSec === 'number' && Number.isFinite(impSt.bestTimeSec)) ? impSt.bestTimeSec : null,
+      bestScore: Math.max(0, Number(impSt.bestScore) || 0),
+      runs: impRuns.slice(0, 100)
+    };
+    if (imp.cfg && typeof imp.cfg === 'object') {
+      if (typeof imp.cfg.fast === 'number') {
+        fastModeEnabled = !!imp.cfg.fast;
+        try { localStorage.setItem(FAST_MODE_KEY, fastModeEnabled ? '1' : '0'); } catch (e) {}
+      }
+      if (typeof imp.cfg.vol === 'number' && Number.isFinite(imp.cfg.vol)) {
+        bgmVolume = Math.max(0, Math.min(1, imp.cfg.vol / 100));
+        try { localStorage.setItem(BGM_VOL_KEY, bgmVolume.toFixed(2)); } catch (e) {}
+      }
+      if (typeof imp.cfg.mute === 'number') {
+        bgmMuted = !!imp.cfg.mute;
+        try { localStorage.setItem(BGM_MUTE_KEY, bgmMuted ? '1' : '0'); } catch (e) {}
+      }
+    }
+  }
+
+  try {
+    localStorage.setItem(STATS_KEY, JSON.stringify(nextStats));
+    localStorage.setItem(ASC_KEY, JSON.stringify({ DES: nextAscVal, '3DES': nextAscVal, AES: nextAscVal, shared: nextAscVal }));
+    localStorage.setItem(DREAD_KEY, JSON.stringify({ DES: nextDreadVal, '3DES': nextDreadVal, AES: nextDreadVal, shared: nextDreadVal }));
+    localStorage.setItem(ENDING_KEY, JSON.stringify({ DES: nextEndingVal, '3DES': nextEndingVal, AES: nextEndingVal, shared: nextEndingVal }));
+    localStorage.setItem(SEEN_KEY, JSON.stringify(nextSc));
+    localStorage.setItem(SEEN_RELIC_KEY, JSON.stringify(nextSr));
+    localStorage.setItem(SEEN_POTION_KEY, JSON.stringify(nextSp));
+    localStorage.setItem(SEEN_ENEMY_KEY, JSON.stringify(nextSe));
+    localStorage.setItem(TIMELINE_KEY, JSON.stringify(nextTl));
+  } catch (e) {
+    return { ok: false, error: '寫入本機儲存空間失敗，請確認瀏覽器未封鎖 localStorage。' };
+  }
+
+  try { if (typeof evaluateStoryTimelineUnlocks === 'function') evaluateStoryTimelineUnlocks(); } catch (e) {}
+  try { if (typeof refreshHomeTimelineBadge === 'function') refreshHomeTimelineBadge(); } catch (e) {}
+  try { if (typeof refreshHomeSplash === 'function') refreshHomeSplash(); } catch (e) {}
+  try { if (typeof updateBgmUI === 'function') updateBgmUI(); } catch (e) {}
+  try { if (typeof syncFastModeUI === 'function') syncFastModeUI(); } catch (e) {}
+  try { if (currentScreenId === 'scr-timeline' && typeof renderStoryTimeline === 'function') renderStoryTimeline(); } catch (e) {}
+
+  return { ok: true, merged: merge, summary: summarizeBackupPayload(collectProgressSnapshotForBackup()) };
+}
+
+function setBackupStatus(msg, cls = 'info') {
+  const el = document.getElementById('backup-status-msg');
+  if (!el) return;
+  if (!msg) {
+    el.className = 'backup-status';
+    el.textContent = '';
+    return;
+  }
+  el.className = `backup-status show ${cls}`;
+  el.textContent = msg;
+}
+
+function renderBackupCurrentPills() {
+  const box = document.getElementById('backup-current-pills');
+  if (!box) return;
+  const s = summarizeBackupPayload(collectProgressSnapshotForBackup());
+  const totalEp = Array.isArray(STORY_TIMELINE) ? STORY_TIMELINE.length : 10;
+  const modeLbl = s.ending ? '🌌 結局已解鎖' : (s.dread ? '👁️ 恐懼已解鎖' : `🔥 進階 Lv.${s.asc}`);
+  box.innerHTML = [
+    `🎮 ${s.plays} 局（🏆 ${s.wins} 通關）`,
+    modeLbl,
+    `📜 故事線 ${s.timelineUnlocked}/${totalEp}`,
+    `🃏 卡牌 ${s.seenCards} · 🏺 遺物 ${s.seenRelics}`
+  ].map(txt => `<span class="backup-pill">${txt}</span>`).join('');
+}
+
+function refreshBackupExport() {
+  const code = exportProgressCipherCode();
+  const ta = document.getElementById('backup-export-text');
+  const lenEl = document.getElementById('backup-export-len');
+  if (ta) ta.value = code;
+  if (lenEl) lenEl.textContent = `長度 ${code.length} 字元 · 含 32-bit 校驗碼`;
+  renderBackupCurrentPills();
+}
+
+function resetBackupOverwriteArm() {
+  backupOverwriteArmed = false;
+  const btn = document.getElementById('btn-backup-overwrite');
+  if (btn) btn.textContent = '♻️ 完整覆蓋還原';
+}
+
+function openBackupModal() {
+  resetBackupOverwriteArm();
+  refreshBackupExport();
+  const impTa = document.getElementById('backup-import-text');
+  if (impTa) impTa.value = '';
+  setBackupStatus('');
+  const modal = document.getElementById('backup-modal');
+  if (modal) modal.classList.add('open');
+}
+
+function closeBackupModal() {
+  resetBackupOverwriteArm();
+  const modal = document.getElementById('backup-modal');
+  if (modal) modal.classList.remove('open');
+}
+
+async function copyBackupCipherCode() {
+  const ta = document.getElementById('backup-export-text');
+  const code = ta ? ta.value : exportProgressCipherCode();
+  let copied = false;
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      await navigator.clipboard.writeText(code);
+      copied = true;
+    }
+  } catch (e) {}
+  if (!copied && ta) {
+    try {
+      ta.focus();
+      ta.select();
+      copied = document.execCommand('copy');
+    } catch (e) {}
+  }
+  if (copied) {
+    setBackupStatus('✓ 已複製進度密文碼！你可以直接貼到手機、電腦或 Android APK 中匯入同步。', 'ok');
+  } else {
+    setBackupStatus('請長按或全選上方密文碼手動複製（瀏覽器限制自動寫入剪貼簿）。', 'info');
+  }
+}
+
+function onBackupImportInput() {
+  resetBackupOverwriteArm();
+  const ta = document.getElementById('backup-import-text');
+  const val = ta ? ta.value.trim() : '';
+  if (!val) { setBackupStatus(''); return; }
+  const res = parseProgressCipherCode(val);
+  if (!res.ok) {
+    setBackupStatus(`⚠️ ${res.error}`, 'err');
+    return;
+  }
+  const s = res.summary;
+  const totalEp = Array.isArray(STORY_TIMELINE) ? STORY_TIMELINE.length : 10;
+  const modeLbl = s.ending ? '結局已解鎖' : (s.dread ? '恐懼已解鎖' : `進階 Lv.${s.asc}`);
+  setBackupStatus(
+    `✓ 校驗通過｜遊玩 ${s.plays} 局 · 通關 ${s.wins} 次 · ${modeLbl} · 故事線 ${s.timelineUnlocked}/${totalEp} · 卡牌 ${s.seenCards} / 遺物 ${s.seenRelics}`,
+    'info'
+  );
+}
+
+function applyBackupImport(merge) {
+  const ta = document.getElementById('backup-import-text');
+  const raw = ta ? ta.value : '';
+  const check = parseProgressCipherCode(raw);
+  if (!check.ok) {
+    resetBackupOverwriteArm();
+    setBackupStatus(`⚠️ ${check.error}`, 'err');
+    return;
+  }
+  if (!merge && !backupOverwriteArmed) {
+    backupOverwriteArmed = true;
+    const btn = document.getElementById('btn-backup-overwrite');
+    if (btn) btn.textContent = '⚠️ 再按一次確認覆蓋本機進度';
+    setBackupStatus('⚠️ 完整覆蓋會以匯入檔取代本機紀錄（進行中戰鬥存檔不受影響）；若確定請再點一次「確認覆蓋」。', 'err');
+    return;
+  }
+  resetBackupOverwriteArm();
+  const res = importProgressCipherCode(raw, { merge });
+  if (!res.ok) {
+    setBackupStatus(`⚠️ ${res.error}`, 'err');
+    return;
+  }
+  refreshBackupExport();
+  const s = res.summary;
+  const totalEp = Array.isArray(STORY_TIMELINE) ? STORY_TIMELINE.length : 10;
+  setBackupStatus(
+    `✓ ${merge ? '智慧合併完成' : '完整覆蓋還原完成'}！目前進度：${s.plays} 局（${s.wins} 通關）｜故事線 ${s.timelineUnlocked}/${totalEp}｜遺物圖鑑 ${s.seenRelics} 件。`,
+    'ok'
+  );
 }
 
 function openAbandonConfirmModal() {
@@ -13524,9 +14614,37 @@ function confirmAbandonRun() {
 }
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && document.getElementById('abandon-confirm-modal')?.classList.contains('open')) {
-    e.preventDefault();
-    closeAbandonConfirmModal();
+  if (e.key === 'Escape') {
+    if (document.getElementById('backup-modal')?.classList.contains('open')) {
+      e.preventDefault();
+      closeBackupModal();
+      return;
+    }
+    if (document.getElementById('abandon-confirm-modal')?.classList.contains('open')) {
+      e.preventDefault();
+      closeAbandonConfirmModal();
+      return;
+    }
+    if (document.getElementById('timeline-lightbox-modal')?.classList.contains('open')) {
+      e.preventDefault();
+      closeTimelineLightbox();
+      return;
+    }
+    if (document.getElementById('timeline-reader-modal')?.classList.contains('open')) {
+      e.preventDefault();
+      closeTimelineReader();
+      return;
+    }
+    if (currentScreenId === 'scr-timeline') {
+      e.preventDefault();
+      closeStoryTimeline();
+      return;
+    }
+  }
+  if (document.getElementById('timeline-reader-modal')?.classList.contains('open') &&
+      !document.getElementById('timeline-lightbox-modal')?.classList.contains('open')) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); navTimelineEpoch(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); navTimelineEpoch(1); }
   }
 });
 
@@ -13970,6 +15088,7 @@ function initHomeScreen() {
   </svg>`;
   refreshContinueButton();
   refreshHomeSplash();
+  refreshHomeTimelineBadge();
 }
 
 function goToCharacterSelect() {
@@ -13980,7 +15099,794 @@ function goToCharacterSelect() {
 function returnToHome() {
   clearHeroPreview();
   refreshContinueButton();
+  refreshHomeTimelineBadge();
   showScreen('scr-home');
+}
+
+// ==================== 紀元故事線系統 (仿 Slay the Spire 2 Timeline) ====================
+const TIMELINE_KEY = 'crypto_spire_timeline_v1';
+let activeTimelineEpochIdx = 0;
+let timelineDragBound = false;
+
+const STORY_TIMELINE = [
+  {
+    id: 'ep_01_ntou',
+    era: '紀元 0 · 黎明之前',
+    title: '國立臺灣海洋大學的密鑰之誓',
+    subtitle: '海大初始祝福與踏入密碼學尖塔的起點',
+    cg: 'assets/cg/cg_01_ntou_oath.svg',
+    overlay: { src: NEOW_NTOU_IMAGE, cls: 'p-ntou', alt: '國立臺灣海洋大學' },
+    accent: '#38bdf8',
+    gridCol: '1',
+    gridRow: '1 / 3',
+    parents: [],
+    reward: { type: 'card', id: 'uni_c_ntou_blessing' },
+    conditionText: '初始解鎖（踏上密碼學尖塔的起點）',
+    lockedHint: '當第一道密文在基隆海霧中甦醒，這段記憶便向所有攀塔者敞開。',
+    checkUnlock: () => true,
+    progressText: () => '已解鎖',
+    lore: [
+      '在所有通訊協定尚未命名的紀元裡，世界曾是一片毫無秘密的「明文之海」。每一句耳語、每一筆交易、每一道軍令都在風中裸露無遺，直到一座直插雲霄的黑曜石高塔從海灣深處升起——世人稱之為「密碼學尖塔」。',
+      '守望塔基與港灣的並非遠古海怪，而是矗立於海風與浪濤之間的「國立臺灣海洋大學」。每當新一屆旅人立於校門牌樓與碼頭祭壇之前，海大藍白乘風破浪的校徽便會在夜空中亮起，向願意踏入高塔的挑戰者賜下初始祝福與一枚微光金鑰。',
+      '無論旅人選擇修習經典對稱密鑰、三重加密堡壘，或是現代矩陣星盤，踏出校門前刻在石碑上的第一句訓誡始終未曾改變：「唯有真正理解並守住秘密之人，方有資格直面塔頂的主人。」'
+    ],
+    quote: '「帶著這份來自國立臺灣海洋大學的初始祝福出發吧——去看看密碼學尖塔的盡頭還藏著什麼考驗。」'
+  },
+  {
+    id: 'ep_02_corridor',
+    era: '紀元 I · 密文起點',
+    title: '密文迴廊的誕生',
+    subtitle: '十六道封包迷宮與第一幕地城的由來',
+    cg: 'assets/cg/cg_02_cipher_corridor.svg',
+    accent: '#38bdf8',
+    gridCol: '2',
+    gridRow: '1',
+    parents: ['ep_01_ntou'],
+    reward: { type: 'relic', id: 'rel_tl_corridor_charm' },
+    conditionText: '任一局抵達第 4 層以上、圖鑑累計發現 8 張卡牌，或完成任意 1 局冒險',
+    lockedHint: '塔基之下的十六條黑曜長廊，原本是為了封印明文洩漏而建的古老金庫，如今卻滿佈嗅探蟲與篡改魔像……',
+    checkUnlock: ctx => ctx.maxFloorAny >= 4 || ctx.seenCards >= 8 || ctx.plays >= 1,
+    progressText: ctx => `目前進度：最高第 ${ctx.maxFloorAny} / 4 層 ｜ 發現卡牌 ${ctx.seenCards} / 8`,
+    lore: [
+      '在人類尚未分裂出立場以前，第一批駐守港灣的密碼學築塔者將海灣底下的古舊機房摺疊成十六層互相嵌套的黑曜通道——這便是日後冒險者踏入高塔的第一道關卡「密文迴廊」。',
+      '迴廊最初的設計目的極其單純：把一切未經授權的竊聽與封包篡改阻隔在牆外。然而數百年間，無數殘缺的 WEP 雜訊、失控的流量嗅探蟲、假冒中繼的 MITM 幻影，甚至整台失控運轉的暴力破解巨像與 DDoS 洪流核心，都在廢棄管線裡自行滋生並佔據了十六道閘門。',
+      '從此以後，密文迴廊不再只是通往塔頂的通道，而是一場篩選合格密鑰守護者的殘酷初試：唯有學會清理雜訊、識破偽造封包、在攻守節奏間站穩腳步之人，才能走出這條幽藍發光的長廊。'
+    ],
+    quote: '「每一道封閉的石拱門背後，都藏著一段被篡改過卻尚未被識破的訊息。」'
+  },
+  {
+    id: 'ep_02_des',
+    era: '紀元 II · 1977',
+    title: '五十六位元的燃火',
+    subtitle: 'DES 衛士與十六輪費斯妥光輪的誕生',
+    cg: 'assets/cg/cg_02_des_feistel.svg',
+    accent: '#e8c76e',
+    gridCol: '3',
+    gridRow: '1',
+    parents: ['ep_02_corridor'],
+    reward: { type: 'relic', id: 'rel_tl_feistel_gear' },
+    conditionText: '完成任意 1 局遊戲（不論勝敗），或使用「DES 衛士」抵達第 6 層以上',
+    lockedHint: '據說第一位闖入密文迴廊的守衛，僅憑左右雙態與 56 位元金鑰便撐起了整個舊世代的防線……',
+    checkUnlock: ctx => ctx.plays >= 1 || (ctx.bestFloor.DES || 0) >= 6,
+    progressText: ctx => `目前進度：已完成 ${ctx.plays} 局 ｜ DES 最高第 ${ctx.bestFloor.DES || 0} / 6 層`,
+    lore: [
+      '1977 年，第一代標準對稱密鑰體系在烈火與黑石之間鑄成。被稱為「DES 衛士」的先驅者捨棄了繁複的咒文，只將靈魂一分為二——左半域化作冰藍盾印（L 態），右半域燃成赤金長刃（R 態）。',
+      '在密文迴廊的十六層試煉裡，衛士每一次出劍與舉盾都如費斯妥網路（Feistel Network）般精準交替：以一半資料為鑰、去混淆另一半的鋒芒，歷經十六輪置換與 S-Box 非線性替換，將原本單薄的明文鍛造成連監聽者也無從辨識的密文。',
+      '然而 56 位元的金鑰空間終究有限。當算力洪流與暴力破解巨像在深處甦醒時，衛士仍緊握火刃站在第一線——因為正是他燃起的火種，證明了對稱加密足以對抗整個黑暗世代。'
+    ],
+    quote: '「左守右攻，十六輪不息；即使五十六位元終將老去，這道火焰也不會先一步熄滅。」'
+  },
+  {
+    id: 'ep_03_3des',
+    era: '紀元 III · 1998',
+    title: '三重堡壘的餘燼',
+    subtitle: '3DES 堡壘與 E→D→E 不破循環',
+    cg: 'assets/cg/cg_03_3des_bastion.svg',
+    accent: '#c084fc',
+    gridCol: '4',
+    gridRow: '1',
+    parents: ['ep_02_des'],
+    reward: { type: 'card', id: 'uni_u_triple_verify' },
+    conditionText: '使用「3DES 堡壘」抵達第 8 層以上，或累計擊敗 3 隻菁英敵人',
+    lockedHint: '當單層防壁開始在暴力破解下龜裂，工匠們沒有拋棄舊裝甲，而是將它疊鑄了三次……',
+    checkUnlock: ctx => (ctx.bestFloor['3DES'] || 0) >= 8 || ctx.totalElites >= 3,
+    progressText: ctx => `目前進度：3DES 最高第 ${ctx.bestFloor['3DES'] || 0} / 8 層 ｜ 累計擊敗菁英 ${ctx.totalElites} / 3`,
+    lore: [
+      '當專為窮舉 56 位元而生的暴力破解機器橫掃迴廊，舊日的單重護壁終於出現裂痕。為了在不中斷既有通道的前提下守住尖塔中層，守備工匠將三副獨立金鑰疊合為一，鑄就了沉重而巍峨的「3DES 堡壘」。',
+      '他以加密（E）、解密（D）、再加密（E）的三段循環驅動 168 位元重甲——既保留了與舊世代 DES 的向下相容，又在每一次三步合攏的瞬間凝聚出厚實的紫曜光牆。凡是無力抵擋的殘缺雜訊與虛無頁籤，都被他直接投入熔爐化為灰燼，反哺成更堅不可摧的護盾。',
+      '世人嘲笑三重堡壘步履沉重、耗時六十四輪才肯邁出一步；但在無數場絕望的圍攻中，正是那面永不後退的三重高牆，替後來者爭取了尋找新標準的寶貴十年。'
+    ],
+    quote: '「加密、解密、再加密——讓他們撞上三次牆壁，直到餘燼將他們的攻勢吞沒。」'
+  },
+  {
+    id: 'ep_04_aes',
+    era: '紀元 IV · 2001',
+    title: '四乘四的星界矩陣',
+    subtitle: 'AES-256 矩陣師與 Rijndael 核心的覺醒',
+    cg: 'assets/cg/cg_04_aes_matrix.svg',
+    accent: '#22d3ee',
+    gridCol: '5',
+    gridRow: '1',
+    parents: ['ep_03_3des'],
+    reward: { type: 'relic', id: 'rel_tl_galois_astrolabe' },
+    conditionText: '使用「AES-256 矩陣師」抵達第 8 層以上，或圖鑑累計發現 15 件遺物',
+    lockedHint: '一場跨越大陸的公開競標最終選出了全新的幾何聖典：四列四行、四種節點，與無法窮舉的 256 位元深淵……',
+    checkUnlock: ctx => (ctx.bestFloor.AES || 0) >= 8 || ctx.seenRelics >= 15,
+    progressText: ctx => `目前進度：AES 最高第 ${ctx.bestFloor.AES || 0} / 8 層 ｜ 遺物發現 ${ctx.seenRelics} / 15`,
+    lore: [
+      '為了徹底告別舊時代的瓶頸，尖塔學者們展開了長達數年的公開評選，最終來自比利時學派的 Rijndael 結構脫穎而出，化身成為現代加密的巔峰——「AES-256 矩陣師」。',
+      '不同於費斯妥網路的左右拆分，矩陣師將整個狀態攤開成一座精密的 4×4 位元組星盤，同時操控四類共鳴節點：【刃】對應位元組替換（SubBytes）的精準穿刺，【盾】對應行移位（ShiftRows）的晶壁防線，【蝕】對應列混合（MixColumns）在伽羅瓦域上擴散的劇毒雪崩，【鑰】則源自輪密鑰加（AddRoundKey）源源不絕的能量湧流。',
+      '只要節點沿著矩陣軌道穩定運轉、運算力不斷疊加，即使把全宇宙的星辰化為算力，也無法在時間盡頭前暴力拆解這座 256 位元的星界聖殿。'
+    ],
+    quote: '「置換、移位、混合、加鑰——在四乘四的完美對稱裡，混沌本身就是最鋒利的秩序。」'
+  },
+  {
+    id: 'ep_05_human_city_origin',
+    era: '紀元 V · 明文紀事',
+    title: '人類之都的百年興衰',
+    subtitle: '從自由商港到明文憲章的黃金城邦史',
+    cg: 'assets/cg/cg_05_human_city_origin.svg',
+    accent: '#f59e0b',
+    gridCol: '2 / 4',
+    gridRow: '2',
+    parents: ['ep_01_ntou'],
+    reward: { type: 'card', id: 'uni_u_plaintext_pact' },
+    conditionText: '累計完成 2 局冒險，或在對局中曾遭遇任一名「人類之都」敵人',
+    lockedHint: '與陰幽的密文迴廊截然相反，另一批拒絕將秘密交給演算法的居民，在懸崖彼端築起了一座金碧輝煌卻毫無隱私的王城……',
+    checkUnlock: ctx => ctx.plays >= 2 || ctx.seenHumanCity,
+    progressText: ctx => `目前進度：已完成 ${ctx.plays} / 2 局 ｜ ${ctx.seenHumanCity ? '已踏入人類之都' : '尚未遭遇人類之都居民'}`,
+    lore: [
+      '當海灣學者們著手修築密文迴廊時，另一批畏懼「看不見的密文會滋生陰謀」的商會領袖與執政官選擇背道而馳。他們在海崖高台之上建立起一座通體白石與赤金尖頂的繁華城邦——「人類之都」，並立下第一部《明文憲章》：城內所有契約、帳簿、信件與稅錄皆須公開懸掛，不許使用任何暗號。',
+      '最初的五十年間，這座毫無秘密的太陽城確實迎來了前所未有的貿易盛世。白晝裡飛鴿銜信穿梭於市集拱廊，黃銅鐘塔準點為每筆交易背書。然而當財富逐漸集中至市集三議會手中，絕對透明成了少數人掌控全城的最強利器——稅吏靠公開帳本精準榨乾商販，偶劇師以城民的私密弱點牽線操縱輿論，而街巷扒手與明文鐵衛竟成了同一套秩序的兩面。',
+      '百年之後，昔日象徵光明的《明文憲章》已異化為窒息的牢籠。唯有在每個新週期的輪替中，敢於帶著密文徽記踏入城門的異鄉旅人，才會令這座驕傲的黃金王城再度感到戰慄。'
+    ],
+    quote: '「最初人們簽下明文契約，是為了換取彼此信任；直到百年後才發現，沒有鎖的門只方便了巡夜的稅吏。」'
+  },
+  {
+    id: 'ep_05_human_city',
+    era: '紀元 VI · 明文黃昏',
+    title: '人類之都的審判鐘聲',
+    subtitle: '明文審判官、鐘塔自動偶與日月雙子的落幕',
+    cg: 'assets/cg/cg_05_human_city.svg',
+    accent: '#fb923c',
+    gridCol: '4 / 6',
+    gridRow: '2',
+    parents: ['ep_05_human_city_origin'],
+    reward: { type: 'card', id: 'uni_r_dawn_bell' },
+    conditionText: '首次擊敗第一幕第 16 層首領（任一局擊敗首領、通關，或最高攀爬超過 16 層）',
+    lockedHint: '當外來者的密文火炬燃到王城高台，審判天秤、過載鐘塔與日月雙子終於同時響起戒嚴的暮鐘……',
+    checkUnlock: ctx => ctx.wins >= 1 || ctx.maxBossesInRun >= 1 || ctx.maxFloorAny > 16,
+    progressText: ctx => `目前進度：最高攀爬第 ${ctx.maxFloorAny} 層 ｜ 單局最多擊敗首領 ${ctx.maxBossesInRun} 位`,
+    lore: [
+      '跨越十六條佈滿探照燈與衛哨的大道後，踏入人類之都深處的旅人終將站在王城廣場的赤金晚霞之下。這裡沒有深淵怪獸，卻矗立著城邦最後的三道鐵律化身：手執天秤的明文審判官、日夜充能的鐘塔自動偶，以及在王座尖塔上輪流俯視全城的日月雙子星。',
+      '審判官每數滿十二次出招便強行奪回律法主導，鐘塔自動偶在齒輪過載時以大崩鳴震碎一切掩體，而烈日與月蝕雙子更是彼此呼應，誓言將任何私藏密鑰的異端驅逐出城邦之外。',
+      '然而當第一位高舉密文徽記的攀塔者敲碎黃金天秤的那一刻，人類之都百年未曾停歇的黃銅大鐘首次失準。在紛飛的契約碎頁之間，通往雲海之上終焉王座的階梯悄然開啟——原來無論是密文迴廊或人類之都，都只是塔頂守門者布下的雙重考場。'
+    ],
+    quote: '「他們說『身正不怕影子斜』，卻把每一盞燈都裝在了你的門鎖上。」'
+  },
+  {
+    id: 'ep_06_codename_lee',
+    era: '紀元 VII · 終焉王座',
+    title: '終焉：傳承我的精神',
+    subtitle: '塔頂守門者 CodeName:Lee 的最後考驗',
+    cg: 'assets/cg/cg_06_codename_lee.svg',
+    overlay: { src: LEE_AWAKENED_PORTRAIT, cls: 'p-lee', alt: '終焉「CodeName:Lee」' },
+    accent: '#60a5fa',
+    gridCol: '6',
+    gridRow: '1 / 3',
+    parents: ['ep_04_aes', 'ep_05_human_city'],
+    reward: { type: 'relic', id: 'rel_tl_lee_shades' },
+    conditionText: '曾與「終焉『CodeName:Lee』」交戰，或達成至少 1 次登頂通關',
+    lockedHint: '跨越第一幕的兩條道路後，風雪止息的王座殿裡，那位戴著墨鏡的男人始終靜靜等候著真正的挑戰者……',
+    checkUnlock: ctx => ctx.wins >= 1 || ctx.seenEnemies.has('en_final_boss') || ctx.encounteredIds.has('en_final_boss'),
+    progressText: ctx => `目前進度：通關次數 ${ctx.wins} 次 ｜ ${ctx.seenEnemies.has('en_final_boss') || ctx.encounteredIds.has('en_final_boss') ? '已遭遇 CodeName:Lee' : '尚未抵達終焉王座'}`,
+    lore: [
+      '越過十六層的雲海，不論來自幽暗的密文迴廊或是暮色的人類之都，所有登頂者的腳步都會在此交會——名為「終焉」的審判之階。在破敗卻莊嚴的黑曜石王座殿中央，終焉「CodeName:Lee」摘下冷漠的旁觀姿態，雙手化作護翼，以一句「你才是挑戰者」掀開全場最窒息的試煉。',
+      '終焉鎖界將每一回合能造成的傷害死死釘在極限之內；鋪天蓋地的干擾封包與雙重破防，考驗著旅人是否真正理解手牌結構、節奏與生存之道。這不是為了毀滅來者，而是守塔者用盡全力設下的畢業門檻。',
+      '當最後一縷銀藍密文光幕碎裂消散，CodeName:Lee 並沒有倒下，只是微笑著轉過身，將掌心那團溫熱的青金色火種交給了勝者——因為他比誰都清楚，在終焉王座的後方，還有更不可名狀的裂縫正在甦醒。'
+    ],
+    quote: '「能走到這裡已經足夠證明你的覺悟了。接下我的精神，去看看這座塔真正的源頭吧。」'
+  },
+  {
+    id: 'ep_07_dread_rift',
+    era: '紀元 VIII · 裂縫低語',
+    title: '恐懼支配與次元守門人',
+    subtitle: '高階進階之外的異變與裂口、裂眼、裂爪',
+    cg: 'assets/cg/cg_07_dread_rift.svg',
+    accent: '#f472b6',
+    gridCol: '7',
+    gridRow: '1 / 3',
+    parents: ['ep_06_codename_lee'],
+    reward: { type: 'relic', id: 'rel_tl_rift_prism' },
+    conditionText: '解鎖「恐懼模式」，或達成進階 Lv.1 以上解鎖',
+    lockedHint: '當尖塔察覺你已經熟悉了所有規則，它開始反過來篡改世界本身的參數——連空間都裂開了三道猙獰的縫隙……',
+    checkUnlock: ctx => ctx.anyDreadUnlocked || ctx.maxAscUnlocked >= 1,
+    progressText: ctx => `目前進度：最高已解鎖進階 Lv.${ctx.maxAscUnlocked} ｜ 恐懼模式：${ctx.anyDreadUnlocked ? '已解鎖' : '未解鎖'}`,
+    lore: [
+      '密碼學史上最危險的威脅從來不是已知的攻擊，而是藏在演算法實作縫隙裡的「零日漏洞（Zero-Day）」。當攀塔者一次次擊敗守衛、進階難度攀升至極限後，整座尖塔的底層架構終於在「恐懼模式」下發生畸變。',
+      '曾經敗退的首領殘影化作支配場域籠罩樓層，而在終焉之後被撕開的異次元通道入口，一尊沒有固定輪廓的「次元裂縫・守門人」甦醒了。牠在每回合之間於三種規則扭曲型態間切換：吞噬招式的「裂口」、封鎖抽牌視線的「裂眼」，以及強行抬高能耗的「裂爪」。',
+      '唯有在資源被剝奪、慣性被打破的絕境中仍能重組策略的旅人，才能穿過崩壞的錯誤視窗與安全碼光環，踏入那座連名稱都無法顯示的終幕領域——「???」。'
+    ],
+    quote: '「規則一旦被敵人改寫，你唯一能仰賴的，就只剩對系統本質的理解。」'
+  },
+  {
+    id: 'ep_08_primordial_wang',
+    era: '紀元 ∞ · 原初之王',
+    title: '你才是挑戰者：原初之境',
+    subtitle: '終幕「???」與原初之王：王條悟的最終對決',
+    cg: 'assets/cg/cg_08_primordial_wang.svg',
+    overlay: { src: WANG_FORM2_PORTRAIT, cls: 'p-wang', alt: '原初之王:王條悟' },
+    accent: '#ff2a6d',
+    gridCol: '8',
+    gridRow: '1 / 3',
+    parents: ['ep_07_dread_rift'],
+    reward: { type: 'card', id: 'uni_r_safety_code' },
+    conditionText: '解鎖「結局模式」，或在對局中遭遇／擊敗「原初之王:王條悟」',
+    lockedHint: '在所有密鑰、矩陣與安全碼的最盡頭，傳說中最初立下一切考驗的王者正等待著有人撐過那十五連擊的終局樂章……',
+    checkUnlock: ctx => ctx.anyEndingUnlocked || ctx.seenEnemies.has('en_primordial_wang') || ctx.encounteredIds.has('en_primordial_wang'),
+    progressText: ctx => `目前進度：結局模式：${ctx.anyEndingUnlocked ? '已解鎖' : '未解鎖'} ｜ ${ctx.seenEnemies.has('en_primordial_wang') || ctx.encounteredIds.has('en_primordial_wang') ? '已直面原初之王' : '尚未踏入終幕'}`,
+    lore: [
+      '穿越次元裂縫後，沒有石牆也沒有天空，只有無數條霓虹品紅與賽博青交織的離散數學雷霆在虛空中炸裂。端坐於崩碎黑曜階梯之上的，正是密碼學尖塔最古老的源頭——「原初之王：王條悟」。',
+      '六枚懸浮的「安全碼」神環替他隔絕一切輕率攻勢，開場一聲「你才是挑戰者+」更將九十九層破防與干擾雜波同時傾瀉而下。離散之拳撼動維度，Rock\'n\'Roll 的節奏讓整個戰場沸騰，直到「一切都結束了」將力量推至極致，迎來傾盡全力的最終十五連擊。',
+      '可這場近乎荒謬的終局，其實正是整座密碼學尖塔最浪漫的答案：無論演算法從 DES、3DES 演進到 AES-256，或是未來量子時代的新標準，真正讓防線永不崩塌的，從來不是某段冰冷的公式——而是明知強敵不可戰勝，卻依然選擇撐過最後一擊、寫下新紀元的每一位挑戰者。'
+    ],
+    quote: '「一切都結束了……還是說，屬於你的新紀元才正要開始？」'
+  }
+];
+
+function getEpochById(epochId) {
+  const norm = epochId === 'ep_01_whale' ? 'ep_01_ntou' : epochId;
+  return STORY_TIMELINE.find(ep => ep.id === norm) || null;
+}
+
+function getTimelineState() {
+  const norm = id => (id === 'ep_01_whale' ? 'ep_01_ntou' : id);
+  try {
+    const raw = localStorage.getItem(TIMELINE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        unlocked: Array.isArray(parsed.unlocked) ? [...new Set(parsed.unlocked.map(norm))] : [],
+        viewed: Array.isArray(parsed.viewed) ? [...new Set(parsed.viewed.map(norm))] : []
+      };
+    }
+  } catch (e) {}
+  return { unlocked: [], viewed: [] };
+}
+
+function saveTimelineState(st) {
+  try {
+    localStorage.setItem(TIMELINE_KEY, JSON.stringify({
+      unlocked: [...new Set(st.unlocked || [])],
+      viewed: [...new Set(st.viewed || [])]
+    }));
+  } catch (e) {}
+}
+
+function isEpochUnlocked(epochId) {
+  const norm = epochId === 'ep_01_whale' ? 'ep_01_ntou' : epochId;
+  if (norm === 'ep_01_ntou') return true;
+  const st = getTimelineState();
+  if (st.unlocked.includes(norm)) return true;
+  if (st.unlocked.length === 0) {
+    const ev = evaluateStoryTimelineUnlocks();
+    return ev.unlockedSet.has(norm);
+  }
+  return false;
+}
+
+function isItemUnlockedByTimeline(item) {
+  if (!item || !item.unlockEpoch) return true;
+  return isEpochUnlocked(item.unlockEpoch);
+}
+
+function getUnlockEpochInfo(item) {
+  if (!item || !item.unlockEpoch) return null;
+  const ep = getEpochById(item.unlockEpoch);
+  return ep ? { epoch: ep, unlocked: isEpochUnlocked(ep.id) } : null;
+}
+
+function formatTimelineRewardBadge(item) {
+  const info = getUnlockEpochInfo(item);
+  if (!info) return '';
+  return `<span class="relic-tl-tag" title="故事線解鎖：${info.epoch.era}｜${info.epoch.title}">📜 故事線</span>`;
+}
+
+function gatherTimelineContext() {
+  let st = { plays: 0, wins: 0, bestFloor: {}, runs: [] };
+  try {
+    const raw = localStorage.getItem(STATS_KEY);
+    if (raw) st = JSON.parse(raw);
+  } catch (e) {}
+  const runs = Array.isArray(st.runs) ? st.runs : [];
+  const bestFloor = { ...(st.bestFloor && typeof st.bestFloor === 'object' ? st.bestFloor : {}) };
+  let totalElites = 0;
+  let maxBossesInRun = 0;
+  const encounteredIds = new Set();
+  for (const r of runs) {
+    if (!r) continue;
+    if (r.hero) {
+      const tf = estimateClimbedFloors(r);
+      bestFloor[r.hero] = Math.max(bestFloor[r.hero] || 0, tf);
+    }
+    totalElites += Math.max(0, Number(r.elites) || 0);
+    maxBossesInRun = Math.max(maxBossesInRun, Number(r.bosses) || 0);
+    if (Array.isArray(r.encounter)) r.encounter.forEach(id => { if (id) encounteredIds.add(id); });
+  }
+  const maxFloorAny = Math.max(0, ...Object.values(bestFloor).map(v => Number(v) || 0));
+  const asc = typeof getAscensionData === 'function' ? getAscensionData() : {};
+  const dread = typeof getDreadData === 'function' ? getDreadData() : {};
+  const ending = typeof getEndingData === 'function' ? getEndingData() : {};
+  const maxAscUnlocked = Math.max(0, ...Object.values(asc).map(v => Number(v) || 0));
+  const anyDreadUnlocked = Object.values(dread).some(Boolean);
+  const anyEndingUnlocked = Object.values(ending).some(Boolean);
+  const seenCards = typeof getSeenCardSet === 'function' ? getSeenCardSet().size : 0;
+  const seenRelics = typeof getSeenRelicSet === 'function' ? getSeenRelicSet().size : 0;
+  const seenEnemies = typeof getSeenEnemySet === 'function' ? getSeenEnemySet() : new Set();
+  const seenHumanCity = [...seenEnemies, ...encounteredIds].some(id => String(id || '').startsWith('en_hc_'));
+  return {
+    plays: Math.max(0, Number(st.plays) || 0),
+    wins: Math.max(0, Number(st.wins) || 0),
+    bestFloor,
+    maxFloorAny,
+    totalElites,
+    maxBossesInRun,
+    encounteredIds,
+    maxAscUnlocked,
+    anyDreadUnlocked,
+    anyEndingUnlocked,
+    seenCards,
+    seenRelics,
+    seenEnemies,
+    seenHumanCity
+  };
+}
+
+function evaluateStoryTimelineUnlocks() {
+  const ctx = gatherTimelineContext();
+  const st = getTimelineState();
+  const unlockedSet = new Set(st.unlocked);
+  const viewedSet = new Set(st.viewed);
+  const newlyUnlocked = [];
+  for (const ep of STORY_TIMELINE) {
+    if (!unlockedSet.has(ep.id) && ep.checkUnlock(ctx)) {
+      unlockedSet.add(ep.id);
+      newlyUnlocked.push(ep);
+    }
+  }
+  const nextState = { unlocked: [...unlockedSet], viewed: [...viewedSet] };
+  if (newlyUnlocked.length > 0 || st.unlocked.length === 0) {
+    saveTimelineState(nextState);
+  }
+  const unreadCount = STORY_TIMELINE.filter(ep => unlockedSet.has(ep.id) && !viewedSet.has(ep.id)).length;
+  return { ctx, state: nextState, unlockedSet, viewedSet, newlyUnlocked, unreadCount };
+}
+
+function refreshHomeTimelineBadge() {
+  const badge = document.getElementById('timeline-new-badge');
+  if (!badge) return;
+  const { unreadCount } = evaluateStoryTimelineUnlocks();
+  if (unreadCount > 0) {
+    badge.textContent = unreadCount === 1 ? 'NEW' : `NEW ${unreadCount}`;
+    badge.style.display = 'inline-flex';
+  } else {
+    badge.style.display = 'none';
+  }
+}
+
+function initTimelineDragScroll() {
+  if (timelineDragBound) return;
+  const vp = document.getElementById('tl-track-viewport');
+  if (!vp || typeof vp.addEventListener !== 'function') return;
+  timelineDragBound = true;
+  let isDown = false;
+  let startX = 0;
+  let startLeft = 0;
+  let moved = 0;
+  let suppressClick = false;
+
+  vp.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'touch') return;
+    if (e.button !== 0) return;
+    isDown = true;
+    moved = 0;
+    startX = e.clientX;
+    startLeft = vp.scrollLeft;
+    vp.classList.add('dragging');
+  });
+  window.addEventListener('pointermove', e => {
+    if (!isDown) return;
+    const dx = e.clientX - startX;
+    moved = Math.max(moved, Math.abs(dx));
+    if (moved > 5) vp.scrollLeft = startLeft - dx;
+  });
+  const endDrag = () => {
+    if (!isDown) return;
+    isDown = false;
+    vp.classList.remove('dragging');
+    if (moved > 8) {
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 120);
+    }
+  };
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+  vp.addEventListener('click', e => {
+    if (suppressClick) {
+      e.preventDefault();
+      e.stopPropagation();
+      suppressClick = false;
+    }
+  }, true);
+  vp.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && vp.scrollWidth > vp.clientWidth) {
+      e.preventDefault();
+      vp.scrollLeft += e.deltaY;
+    }
+  }, { passive: false });
+  window.addEventListener('resize', () => {
+    if (currentScreenId === 'scr-timeline') {
+      requestAnimationFrame(() => drawTimelineLinks());
+    }
+  });
+}
+
+function openStoryTimeline() {
+  initTimelineDragScroll();
+  evaluateStoryTimelineUnlocks();
+  renderStoryTimeline();
+  showScreen('scr-timeline');
+  if (typeof requestAnimationFrame === 'function') {
+    requestAnimationFrame(() => drawTimelineLinks());
+    setTimeout(() => drawTimelineLinks(), 120);
+  }
+}
+
+function closeStoryTimeline() {
+  closeTimelineLightbox();
+  closeTimelineReader();
+  returnToHome();
+}
+
+function scrollTimelineTrack(dir) {
+  const vp = document.getElementById('tl-track-viewport');
+  if (!vp) return;
+  vp.scrollBy({ left: dir * 280, behavior: 'smooth' });
+}
+
+function buildTimelineCgMarkup(ep, isUnlocked, opts = {}) {
+  const isThumb = !!opts.thumb;
+  const imgCls = isThumb ? 'tl-thumb-img' : 'tl-cg-bg';
+  const lockedStyle = (!isThumb && !isUnlocked)
+    ? ' style="filter:grayscale(1) brightness(0.14) blur(6px);transform:scale(1.06);"'
+    : '';
+  const overlayHtml = ep.overlay
+    ? `<img class="tl-cg-portrait ${ep.overlay.cls}" src="${ep.overlay.src}" alt="${isUnlocked ? ep.overlay.alt : ''}"${isThumb ? ' loading="lazy"' : ''}>`
+    : '';
+  const bgHtml = `<img class="${imgCls}" src="${ep.cg}" alt="${isUnlocked ? ep.title : '未解鎖紀元'}"${isThumb ? ' loading="lazy"' : ''}${lockedStyle}>`;
+  return bgHtml + overlayHtml;
+}
+
+function getTimelineRewardSummary(ep) {
+  if (!ep || !ep.reward) return null;
+  if (ep.reward.type === 'card') {
+    const c = GAME_DATA.cards[ep.reward.id];
+    if (!c) return null;
+    return {
+      type: 'card',
+      item: c,
+      chipText: `🃏 <span class="tl-rw-prefix">解鎖卡：</span>${c.name}`,
+      lockedChipText: '🔒 <span class="tl-rw-prefix">獎勵：</span>限定無色卡'
+    };
+  }
+  if (ep.reward.type === 'relic') {
+    const r = GAME_DATA.relics[ep.reward.id];
+    if (!r) return null;
+    return {
+      type: 'relic',
+      item: r,
+      chipText: `${r.icon} <span class="tl-rw-prefix">解鎖遺物：</span>${r.name}`,
+      lockedChipText: '🔒 <span class="tl-rw-prefix">獎勵：</span>限定遺物'
+    };
+  }
+  return null;
+}
+
+function drawTimelineLinks(unlockedSetOverride = null) {
+  const track = document.getElementById('tl-track');
+  const svg = document.getElementById('tl-links-svg');
+  if (!track || !svg || typeof track.getBoundingClientRect !== 'function') return;
+  const tRect = track.getBoundingClientRect();
+  if (!tRect || tRect.width <= 0 || tRect.height <= 0) return;
+
+  const unlockedSet = unlockedSetOverride || new Set(getTimelineState().unlocked);
+  unlockedSet.add('ep_01_ntou');
+
+  const cardRects = new Map();
+  STORY_TIMELINE.forEach(ep => {
+    const node = track.querySelector(`.tl-node-wrap[data-epoch-id="${ep.id}"] .tl-card`);
+    if (node && typeof node.getBoundingClientRect === 'function') {
+      const r = node.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        cardRects.set(ep.id, {
+          left: r.left - tRect.left,
+          right: r.right - tRect.left,
+          midY: (r.top + r.bottom) / 2 - tRect.top
+        });
+      }
+    }
+  });
+
+  const vbW = Math.ceil(tRect.width);
+  const vbH = Math.ceil(tRect.height);
+  const parts = [
+    `<defs>
+      <filter id="tl-link-glow" filterUnits="userSpaceOnUse" x="-40" y="-40" width="${vbW + 80}" height="${vbH + 80}">
+        <feGaussianBlur stdDeviation="2.4" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>`
+  ];
+
+  STORY_TIMELINE.forEach(ep => {
+    const childBox = cardRects.get(ep.id);
+    if (!childBox || !Array.isArray(ep.parents)) return;
+    const childUnlocked = unlockedSet.has(ep.id);
+    ep.parents.forEach(pid => {
+      const parentBox = cardRects.get(pid);
+      if (!parentBox) return;
+      const parentUnlocked = unlockedSet.has(pid);
+      const x1 = parentBox.right + 1;
+      const y1 = parentBox.midY;
+      const x2 = childBox.left - 1;
+      const y2 = childBox.midY;
+      const span = Math.max(24, x2 - x1);
+      const cx1 = x1 + span * 0.52;
+      const cx2 = x2 - span * 0.52;
+      const d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${cx1.toFixed(1)} ${y1.toFixed(1)}, ${cx2.toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+      const bothUnlocked = parentUnlocked && childUnlocked;
+      const stroke = bothUnlocked
+        ? (ep.accent || '#f59e0b')
+        : parentUnlocked
+          ? 'rgba(217, 178, 89, 0.52)'
+          : 'rgba(148, 163, 184, 0.28)';
+      const width = bothUnlocked ? 2.6 : (parentUnlocked ? 2.0 : 1.5);
+      const dash = bothUnlocked ? '' : (parentUnlocked ? ' stroke-dasharray="6 4"' : ' stroke-dasharray="4 4"');
+      const flt = bothUnlocked ? ' filter="url(#tl-link-glow)"' : '';
+      parts.push(`<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round"${dash}${flt}/>`);
+      parts.push(`<circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="3" fill="${stroke}"/>`);
+      parts.push(`<circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="3.4" fill="${stroke}"/>`);
+    });
+  });
+
+  svg.setAttribute('viewBox', `0 0 ${Math.ceil(tRect.width)} ${Math.ceil(tRect.height)}`);
+  svg.innerHTML = parts.join('');
+}
+
+function renderStoryTimeline() {
+  const { ctx, unlockedSet, viewedSet } = evaluateStoryTimelineUnlocks();
+  const track = document.getElementById('tl-track');
+  const pill = document.getElementById('tl-progress-pill');
+  if (pill) pill.textContent = `已解鎖 ${unlockedSet.size} / ${STORY_TIMELINE.length}`;
+  if (!track) return;
+  track.innerHTML = `
+    <svg class="tl-links-svg" id="tl-links-svg" aria-hidden="true"></svg>
+    <div class="tl-branch-badge branch-cipher" aria-hidden="true">🗝️ 密文迴廊演進脈</div>
+    <div class="tl-branch-badge branch-city" aria-hidden="true">🏛️ 人類之都明文脈</div>
+  `;
+  STORY_TIMELINE.forEach((ep, idx) => {
+    const isUnlocked = unlockedSet.has(ep.id);
+    const isUnread = isUnlocked && !viewedSet.has(ep.id);
+    const rewardInfo = getTimelineRewardSummary(ep);
+    const wrap = document.createElement('div');
+    wrap.className = `tl-node-wrap ${isUnlocked ? 'unlocked' : 'locked'}${isUnread ? ' unread' : ''}`;
+    wrap.setAttribute('data-epoch-id', ep.id);
+    wrap.style.setProperty('--tl-accent', ep.accent);
+    if (ep.gridCol) wrap.style.gridColumn = ep.gridCol;
+    if (ep.gridRow) wrap.style.gridRow = ep.gridRow;
+    const rewardChipHtml = rewardInfo
+      ? `<div class="tl-card-reward-chip">${isUnlocked ? rewardInfo.chipText : rewardInfo.lockedChipText}</div>`
+      : '';
+    wrap.innerHTML = `
+      <div class="tl-era-chip">${ep.era}</div>
+      <button type="button" class="tl-card" data-epoch-idx="${idx}" onclick="openTimelineEpoch(${idx})">
+        <div class="tl-thumb-box">
+          ${buildTimelineCgMarkup(ep, isUnlocked, { thumb: true })}
+          ${isUnlocked ? '' : `<div class="tl-lock-overlay"><div class="tl-lock-ico">🔒</div><div class="tl-lock-txt">封印紀元</div></div>`}
+          ${isUnread ? '<span class="tl-unread-pill">NEW</span>' : ''}
+        </div>
+        <div class="tl-card-body">
+          <div class="tl-card-title">${isUnlocked ? ep.title : `？？？ · ${ep.era.split('·')[0].trim()}`}</div>
+          <div class="tl-card-sub">${isUnlocked ? ep.subtitle : ep.conditionText}</div>
+          ${rewardChipHtml}
+          <div class="tl-card-status">${isUnlocked ? '✨ 點擊閱讀故事與 CG' : `🔒 ${ep.progressText(ctx)}`}</div>
+        </div>
+      </button>
+    `;
+    track.appendChild(wrap);
+  });
+  if (typeof requestAnimationFrame === 'function') {
+    requestAnimationFrame(() => drawTimelineLinks(unlockedSet));
+  } else {
+    drawTimelineLinks(unlockedSet);
+  }
+}
+
+function renderTimelineRewardSlot(ep, isUnlocked) {
+  const slot = document.getElementById('tl-reward-slot');
+  if (!slot) return;
+  const rewardInfo = getTimelineRewardSummary(ep);
+  if (!rewardInfo) {
+    slot.innerHTML = '';
+    return;
+  }
+  const rarCardZh = { common: '普通白卡', uncommon: '罕見藍卡', rare: '稀有金卡' };
+  const rarRelicZh = typeof RELIC_RAR_ZH === 'object' ? RELIC_RAR_ZH : { common: '普通遺物', uncommon: '罕見遺物', rare: '稀有遺物' };
+
+  if (rewardInfo.type === 'card') {
+    const c = rewardInfo.item;
+    if (isUnlocked) {
+      slot.innerHTML = `
+        <div class="tl-reward-box">
+          <div class="tl-reward-head">
+            <div class="tl-reward-title">🎁 紀元玩法解鎖 · 無色卡</div>
+            <span class="tl-reward-status">✓ 已加入尖塔抽池</span>
+          </div>
+          <div class="tl-reward-content">
+            <div class="tl-reward-card-preview" id="tl-reward-card-mount"></div>
+            <div class="tl-reward-info">
+              <div class="tl-reward-item-name">${c.name} <span class="relic-tl-tag">${rarCardZh[c.rarity] || '無色卡'}</span></div>
+              <div class="tl-reward-item-desc">${c.desc}</div>
+              <div class="tl-reward-item-note">已解鎖此紀元！此無色卡現在可於商店、事件獎勵、無色藥水與創造性 AI 中出現。</div>
+            </div>
+          </div>
+        </div>
+      `;
+      const mount = document.getElementById('tl-reward-card-mount');
+      if (mount && typeof buildCardElement === 'function' && typeof cloneCard === 'function') {
+        mount.appendChild(buildCardElement(cloneCard(c.id), null, true));
+      }
+    } else {
+      slot.innerHTML = `
+        <div class="tl-reward-box locked">
+          <div class="tl-reward-head">
+            <div class="tl-reward-title">🎁 紀元解鎖獎勵 · 限定無色卡</div>
+            <span class="tl-reward-status">🔒 尚未解鎖</span>
+          </div>
+          <div class="tl-reward-content">
+            <div class="tl-reward-relic-ico" style="color:#64748b;">🃏</div>
+            <div class="tl-reward-info">
+              <div class="tl-reward-item-name" style="color:#94a3b8;">？？？ <span class="relic-tl-tag">${rarCardZh[c.rarity] || '無色卡'}</span></div>
+              <div class="tl-reward-item-desc">達成此紀元條件後，將永久開放 1 張主題無色卡進入尖塔商店、事件與無色卡池。</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    return;
+  }
+
+  if (rewardInfo.type === 'relic') {
+    const r = rewardInfo.item;
+    if (isUnlocked) {
+      slot.innerHTML = `
+        <div class="tl-reward-box">
+          <div class="tl-reward-head">
+            <div class="tl-reward-title">🎁 紀元玩法解鎖 · 尖塔遺物</div>
+            <span class="tl-reward-status">✓ 已加入尖塔遺物池</span>
+          </div>
+          <div class="tl-reward-content">
+            <div class="tl-reward-relic-ico">${typeof renderRelicIcon === 'function' ? renderRelicIcon(r) : r.icon}</div>
+            <div class="tl-reward-info">
+              <div class="tl-reward-item-name">${r.name} <span class="relic-rar-tag rt-${r.rarity}">${rarRelicZh[r.rarity] || r.rarity}</span></div>
+              <div class="tl-reward-item-desc">${r.desc}</div>
+              <div class="tl-reward-item-note">已解鎖此紀元！此遺物現在可於菁英戰、寶箱、事件與商店中掉落或購得。</div>
+            </div>
+          </div>
+        </div>
+      `;
+    } else {
+      slot.innerHTML = `
+        <div class="tl-reward-box locked">
+          <div class="tl-reward-head">
+            <div class="tl-reward-title">🎁 紀元解鎖獎勵 · 限定遺物</div>
+            <span class="tl-reward-status">🔒 尚未解鎖</span>
+          </div>
+          <div class="tl-reward-content">
+            <div class="tl-reward-relic-ico" style="color:#64748b;">❓</div>
+            <div class="tl-reward-info">
+              <div class="tl-reward-item-name" style="color:#94a3b8;">？？？ <span class="relic-rar-tag rt-${r.rarity}">${rarRelicZh[r.rarity] || r.rarity}</span></div>
+              <div class="tl-reward-item-desc">達成此紀元條件後，將永久開放 1 件主題遺物進入尖塔遺物掉落與商店池。</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  }
+}
+
+function openTimelineEpoch(idx) {
+  if (idx < 0 || idx >= STORY_TIMELINE.length) return;
+  activeTimelineEpochIdx = idx;
+  const ep = STORY_TIMELINE[idx];
+  const { ctx, state, unlockedSet, viewedSet } = evaluateStoryTimelineUnlocks();
+  const isUnlocked = unlockedSet.has(ep.id);
+  if (isUnlocked && !viewedSet.has(ep.id)) {
+    state.viewed.push(ep.id);
+    saveTimelineState(state);
+    refreshHomeTimelineBadge();
+    renderStoryTimeline();
+  }
+  const eraEl = document.getElementById('tl-reader-era');
+  const titleEl = document.getElementById('tl-reader-title');
+  const subEl = document.getElementById('tl-reader-sub');
+  const cgFrame = document.getElementById('tl-cg-frame');
+  const condEl = document.getElementById('tl-reader-cond');
+  const proseEl = document.getElementById('tl-story-prose');
+  const idxEl = document.getElementById('tl-reader-index');
+  const prevBtn = document.getElementById('tl-btn-prev');
+  const nextBtn = document.getElementById('tl-btn-next');
+
+  if (eraEl) eraEl.textContent = ep.era;
+  if (titleEl) titleEl.textContent = isUnlocked ? ep.title : `🔒 封印紀元（${ep.era}）`;
+  if (subEl) subEl.textContent = isUnlocked ? ep.subtitle : '達成下方解鎖條件後，即可展開此紀元的專屬 CG、密文檔案與尖塔解鎖獎勵';
+  if (cgFrame) {
+    cgFrame.classList.toggle('zoomable', isUnlocked);
+    cgFrame.classList.toggle('is-locked', !isUnlocked);
+    cgFrame.onclick = isUnlocked ? () => openTimelineLightbox(idx) : null;
+    cgFrame.innerHTML = isUnlocked
+      ? `${buildTimelineCgMarkup(ep, true)}<span class="tl-cg-zoom-hint">🔍 點擊檢視大圖</span>`
+      : `${buildTimelineCgMarkup(ep, false)}<div class="tl-lock-overlay"><div class="tl-lock-ico" style="font-size:2.4rem;">🔒</div><div class="tl-lock-txt" style="font-size:0.9rem;">尚未解鎖此紀元 CG</div></div>`;
+  }
+  if (condEl) {
+    condEl.className = 'tl-reader-cond' + (isUnlocked ? '' : ' locked');
+    condEl.textContent = isUnlocked
+      ? `✓ 解鎖條件已達成：${ep.conditionText}`
+      : `🔒 解鎖條件：${ep.conditionText}（${ep.progressText(ctx)}）`;
+  }
+  if (proseEl) {
+    if (isUnlocked) {
+      proseEl.innerHTML = ep.lore.map(p => `<p>${p}</p>`).join('') + (ep.quote ? `<div class="tl-story-quote">${ep.quote}</div>` : '');
+    } else {
+      proseEl.innerHTML = `<p style="color:#94a3b8;font-style:italic;">${ep.lockedHint}</p><p style="color:#64748b;font-size:0.86rem;">提示：在冒險中達成條件後，回到主頁的「故事線」即可自動解鎖並欣賞全幅 CG 與限定玩法獎勵。</p>`;
+    }
+  }
+  renderTimelineRewardSlot(ep, isUnlocked);
+  if (idxEl) idxEl.textContent = `${idx + 1} / ${STORY_TIMELINE.length}`;
+  if (prevBtn) prevBtn.disabled = idx <= 0;
+  if (nextBtn) nextBtn.disabled = idx >= STORY_TIMELINE.length - 1;
+  const modal = document.getElementById('timeline-reader-modal');
+  if (modal) modal.classList.add('open');
+}
+
+function closeTimelineReader() {
+  const modal = document.getElementById('timeline-reader-modal');
+  if (modal) modal.classList.remove('open');
+}
+
+function navTimelineEpoch(dir) {
+  const next = activeTimelineEpochIdx + dir;
+  if (next >= 0 && next < STORY_TIMELINE.length) openTimelineEpoch(next);
+}
+
+function openTimelineLightbox(epochIdxOrSrc, caption) {
+  const stage = document.getElementById('tl-lightbox-stage');
+  const cap = document.getElementById('tl-lightbox-cap');
+  const modal = document.getElementById('timeline-lightbox-modal');
+  if (typeof epochIdxOrSrc === 'number' && STORY_TIMELINE[epochIdxOrSrc]) {
+    const ep = STORY_TIMELINE[epochIdxOrSrc];
+    if (stage) stage.innerHTML = buildTimelineCgMarkup(ep, true);
+    if (cap) cap.textContent = `${ep.era}｜${ep.title}`;
+  } else if (typeof epochIdxOrSrc === 'string') {
+    if (stage) stage.innerHTML = `<img class="tl-cg-bg" src="${epochIdxOrSrc}" alt="故事 CG">`;
+    if (cap) cap.textContent = caption || '';
+  }
+  if (modal) modal.classList.add('open');
+}
+
+function closeTimelineLightbox() {
+  const modal = document.getElementById('timeline-lightbox-modal');
+  if (modal) modal.classList.remove('open');
 }
 
 function estimateClimbedFloors(runLike) {
@@ -14038,6 +15944,7 @@ function recordRunStats(victory, elapsedSec, finalScore = 0, opts = {}) {
     st.bestFloor[hid] = Math.max(st.bestFloor[hid] || 0, totalFloors);
     localStorage.setItem(STATS_KEY, JSON.stringify(st));
   } catch (e) {}
+  try { evaluateStoryTimelineUnlocks(); refreshHomeTimelineBadge(); } catch (e) {}
   return isNewBestScore;
 }
 
@@ -14294,9 +16201,24 @@ function calcTungstenLoss(amt) {
   return (G && G.relics && G.relics.includes('rel_tungsten_rod')) ? Math.max(0, amt - 1) : amt;
 }
 
+function isRelicAllowedForHero(relic, heroId = G?.hero?.id) {
+  if (!relic) return false;
+  if (!relic.hero) return true;
+  if (!heroId) return false;
+  return relic.hero === heroId;
+}
+
+function formatRelicHeroTag(relic) {
+  if (!relic || !relic.hero) return '';
+  const labels = { DES: 'DES 專屬', '3DES': '3DES 專屬', AES: 'AES 專屬' };
+  const label = labels[relic.hero] || `${relic.hero} 專屬`;
+  return `<span class="relic-hero-tag rh-${relic.hero}">${label}</span>`;
+}
+
 function rollRelicExact(rarity) {
+  const heroId = G?.hero?.id || null;
   const pool = Object.values(GAME_DATA.relics).filter(r =>
-    r.rarity === rarity && (!G || !G.relics.includes(r.id))
+    r.rarity === rarity && isRelicAllowedForHero(r, heroId) && isItemUnlockedByTimeline(r) && (!G || !G.relics.includes(r.id))
   );
   if (pool.length === 0) return null;
   return pool[Math.floor(Math.random() * pool.length)];
@@ -14304,8 +16226,13 @@ function rollRelicExact(rarity) {
 
 function rollRelicByRarity(weights, rng = Math.random) {
   const owned = new Set(G ? G.relics : []);
+  const heroId = G?.hero?.id || null;
   const allGeneral = Object.values(GAME_DATA.relics).filter(r =>
-    (r.rarity === 'common' || r.rarity === 'uncommon' || r.rarity === 'rare') && weights[r.rarity] > 0 && !owned.has(r.id)
+    (r.rarity === 'common' || r.rarity === 'uncommon' || r.rarity === 'rare') &&
+    weights[r.rarity] > 0 &&
+    isRelicAllowedForHero(r, heroId) &&
+    isItemUnlockedByTimeline(r) &&
+    !owned.has(r.id)
   );
   if (allGeneral.length === 0) return null;
   const roll = rng() * 100;
@@ -15031,7 +16958,7 @@ async function executePotionEffect(slotIdx, targetEnemyIdx = -1) {
     const isColorless = p.id === 'pot_colorless';
     const wantType = p.id === 'pot_attack' ? 'attack' : (p.id === 'pot_skill' ? 'skill' : 'power');
     let pool = isColorless
-      ? availableCardTemplates().filter(c => c.hero === 'NEUTRAL' && c.type !== 'status' && c.type !== 'curse' && c.rarity !== 'event')
+      ? availableCardTemplates().filter(c => c.hero === 'NEUTRAL' && c.type !== 'status' && c.type !== 'curse' && c.rarity !== 'event' && isItemUnlockedByTimeline(c))
       : availableCardTemplates().filter(c => c.hero === G.hero.id && c.type === wantType && ['common', 'uncommon', 'rare'].includes(c.rarity));
     if (!isColorless && pool.length < 3) {
       pool = availableCardTemplates().filter(c => c.hero === G.hero.id && c.type === wantType && c.type !== 'status' && c.type !== 'curse');
@@ -15307,6 +17234,8 @@ function renderRelicEncyclopedia() {
 
     list.forEach(r => {
       const isSeen = seen.has(r.id);
+      const tlInfo = getUnlockEpochInfo(r);
+      const tlBadge = formatTimelineRewardBadge(r);
       const item = document.createElement('div');
       item.className = 'relic-enc-item' + (isSeen ? '' : ' unseen');
       if (isSeen) {
@@ -15314,18 +17243,23 @@ function renderRelicEncyclopedia() {
           <div class="relic-enc-ico">${renderRelicIcon(r)}</div>
           <div>
             <div style="font-weight:800;font-size:0.92rem;color:#fef3c7;">
-              ${r.name}<span class="relic-rar-tag rt-${r.rarity}">${RELIC_RAR_ZH[r.rarity]}</span>
+              ${r.name}<span class="relic-rar-tag rt-${r.rarity}">${RELIC_RAR_ZH[r.rarity]}</span>${formatRelicHeroTag(r)}${tlBadge}
             </div>
             <div style="font-size:0.8rem;color:#cbd5e1;margin-top:4px;line-height:1.4;">${r.desc}</div>
           </div>`;
       } else {
+        const unseenHint = (tlInfo && !tlInfo.unlocked)
+          ? `🔒 需於故事線解鎖「${tlInfo.epoch.era}」後進入抽池`
+          : (tlInfo && tlInfo.unlocked)
+            ? `✓ 已於故事線解鎖（尚未於冒險中取得）`
+            : '尚未遇見此遺物';
         item.innerHTML = `
-          <div class="relic-enc-ico" style="color:#64748b;">❓</div>
+          <div class="relic-enc-ico" style="color:#64748b;">${tlInfo && !tlInfo.unlocked ? '🔒' : '❓'}</div>
           <div>
             <div style="font-weight:800;font-size:0.92rem;color:#94a3b8;">
-              ？？？<span class="relic-rar-tag rt-${r.rarity}">${RELIC_RAR_ZH[r.rarity]}</span>
+              ？？？<span class="relic-rar-tag rt-${r.rarity}">${RELIC_RAR_ZH[r.rarity]}</span>${formatRelicHeroTag(r)}${tlBadge}
             </div>
-            <div style="font-size:0.8rem;color:#64748b;margin-top:4px;font-style:italic;">尚未遇見此遺物</div>
+            <div style="font-size:0.8rem;color:${tlInfo && !tlInfo.unlocked ? '#fbbf24' : '#64748b'};margin-top:4px;font-style:italic;">${unseenHint}</div>
           </div>`;
       }
       grid.appendChild(item);
@@ -15352,16 +17286,23 @@ function buildUnseenCardElement(c) {
     : c.hero === 'AES' ? 'c-aes' : 'c-neutral';
   const rarCls = 'r-' + (c.rarity || 'common');
   const rarZh = { starter: '初始', common: '白卡', uncommon: '藍卡', rare: '金卡', event: '事件卡', curse: '詛咒' }[c.rarity] || '白卡';
+  const tlInfo = getUnlockEpochInfo(c);
+  const isTlLocked = !!(tlInfo && !tlInfo.unlocked);
+  const hintHtml = isTlLocked
+    ? `🔒 故事線封印卡<br>（需解鎖「${tlInfo.epoch.era}」後進入抽池）`
+    : tlInfo
+      ? `📜 故事線已解鎖<br>（在商店、事件或無色藥水中發現）`
+      : `尚未遇見此卡牌<br>${c.type === 'curse' ? '（在事件或進階模式中發現）' : '（在戰鬥、商店或事件中發現）'}`;
   const div = document.createElement('div');
   div.className = `sts-card sts-card-static ${colorCls} ${rarCls} card-unseen`;
   div.innerHTML = `
-    <div class="card-orb">?</div>
-    <div class="card-banner">？？？</div>
+    <div class="card-orb">${isTlLocked ? '🔒' : '?'}</div>
+    <div class="card-banner">${isTlLocked ? '故事線封印' : '？？？'}</div>
     <div class="card-art-frame">
-      <div style="font-size:2.2rem;font-weight:900;color:#64748b;">?</div>
-      <span class="card-type-pill">${rarZh}</span>
+      <div style="font-size:2.2rem;font-weight:900;color:${isTlLocked ? '#fbbf24' : '#64748b'};">${isTlLocked ? '🔒' : '?'}</div>
+      <span class="card-type-pill">${tlInfo ? '📜 ' + rarZh : rarZh}</span>
     </div>
-    <div class="card-body-box"><div class="card-body-text">尚未遇見此卡牌<br>${c.type === 'curse' ? '（在事件或進階模式中發現）' : '（在戰鬥、商店或事件中發現）'}</div></div>
+    <div class="card-body-box"><div class="card-body-text">${hintHtml}</div></div>
   `;
   return div;
 }
@@ -15646,6 +17587,10 @@ function updateTopBar() {
     if ((rid === 'rel_shuriken' || rid === 'rel_ornamental_fan') && G.combat) return String(G.combat.turnAtkCount || 0);
     if (rid === 'rel_kunai' && G.combat) return String(G.combat.turnSkillCount || 0);
     if (rid === 'rel_pocketwatch' && G.combat) return G.combat.playedThisTurn <= 3 ? String(G.combat.playedThisTurn) : '✕';
+    if (rid === 'rel_des_feistel_wheel' && G.combat) return G.combat.desWheelUsed ? '✓' : String(G.combat.turnStanceChanges || 0);
+    if (rid === 'rel_tdes_ember_kiln' && G.combat) return String((G.combat.tdesKilnCounter || 0) % 3);
+    if (rid === 'rel_tdes_bastion_seal' && G.combat) return String(G.combat.tdesBastionDexGained || 0);
+    if (rid === 'rel_aes_round_clock' && G.combat) return String((G.combat.aesEvokeCount || 0) % 3);
     return '';
   };
   const relicSig = G.relics.map(rid => rid + ':' + getRelicCounterVal(rid)).join('|');
@@ -15660,7 +17605,7 @@ function updateTopBar() {
       div.className = 'relic-icon';
       const cv = getRelicCounterVal(rid);
       const counter = cv !== '' ? `<span class="relic-counter">${cv}</span>` : '';
-      div.innerHTML = `${renderRelicIcon(r)}${counter}<div class="relic-tooltip"><strong style="color:#fde047;">${r.name}</strong> <span class="relic-rar-tag rt-${r.rarity}">${RELIC_RAR_ZH[r.rarity]}</span><br>${r.desc}</div>`;
+      div.innerHTML = `${renderRelicIcon(r)}${counter}<div class="relic-tooltip"><strong style="color:#fde047;">${r.name}</strong> <span class="relic-rar-tag rt-${r.rarity}">${RELIC_RAR_ZH[r.rarity]}</span>${formatRelicHeroTag(r)}<br>${r.desc}</div>`;
       frag.appendChild(div);
     });
     rBar.appendChild(frag);
@@ -18030,7 +19975,8 @@ async function startCombatFromSnapshot(roomData) {
   const startBlock = (G.relics.includes('rel_ca') ? 6 : 0)
     + (G.relics.includes('rel_panacea_core') ? 8 : 0)
     + (handshakeActive ? 10 : 0)
-    + (G.relics.includes('rel_load_balancer') ? Math.min(12, Math.max(0, enemies.length - 1) * 8) : 0);
+    + (G.relics.includes('rel_load_balancer') ? Math.min(12, Math.max(0, enemies.length - 1) * 8) : 0)
+    + (G.relics.includes('rel_des_56key_prism') ? 6 : 0);
 
   G.combat = {
     kind: roomData.kind,
@@ -18056,13 +20002,19 @@ async function startCombatFromSnapshot(roomData) {
     tempStr: G.relics.includes('rel_mutagen') ? 3 : 0,
     dexterity: 0, urnHealed: 0,
     artifact: startArtifact, intangible: 0, panaceaUsed: false,
-    firstAtkDone: false, firstSkillDone: false, phoenixUsed: false,
+    firstAtkDone: false, firstSkillDone: false, tlFeistelSkillDone: false, phoenixUsed: false,
     packetBufferUsed: false, cipherWedgeUsed: false, rollbackUsed: false, necroUsed: false, ringletUsed: false,
     desStance: 'L',
+    desSboxRUsed: false, desSboxLUsed: false, desWheelUsed: false,
     tdesStage: stage3, tdesPlayed: 0, drawLocked: false,
+    tdesKilnCounter: 0, tdesBastionDexGained: 0, tdesBastionRetain: false,
     powerExhaustDraw: 0, powerExhaustBlock: 0, powerBlockDamage: 0, barricade: false,
-    aesSlots: G.relics.includes('rel_fips') ? ['sub'] : [],
-    aesMaxSlots: 4, aesFocus: 0, aesBiasLoss: 0, aesBuffer: 0,
+    aesSlots: [
+      ...(G.relics.includes('rel_fips') ? ['sub'] : []),
+      ...(G.relics.includes('rel_aes_sbox_capacitor') ? ['shift'] : [])
+    ],
+    aesMaxSlots: 4 + (G.relics.includes('rel_aes_sbox_capacitor') ? 1 : 0),
+    aesFocus: 0, aesBiasLoss: 0, aesBuffer: 0, aesEvokeCount: 0,
     aesLoop: 0, aesStorm: 0, aesEcho: 0, aesEchoUsedThisTurn: 0,
     aesRepair: 0, aesStatic: 0, aesFullFocus: 0, aesRetainHand: false,
     aesFirstEvokeDone: false, aesEvokedThisTurn: false,
@@ -18168,9 +20120,11 @@ async function startCombatFromSnapshot(roomData) {
   }
 
   applyRiftPhaseRuleToPlayer(G.combat);
-  const initDraw = BASE_TURN_DRAW + (G.relics.includes('rel_ip') ? 1 : 0) + (G.relics.includes('rel_wang_draw') ? 2 : 0);
+  const leeShadesTurn1Draw = triggerLeeShadesIfDebuffed(G.combat);
+  const initDraw = BASE_TURN_DRAW + (G.relics.includes('rel_ip') ? 1 : 0) + (G.relics.includes('rel_wang_draw') ? 2 : 0) + (G.relics.includes('rel_des_56key_prism') ? 1 : 0) + leeShadesTurn1Draw;
   await drawCardsAnimated(Math.max(initDraw, innateCards.length), token, Math.max(HAND_LIMIT, innateCards.length), BASE_TURN_DRAW);
   if (token !== actionToken) return;
+  if (allEnemiesDefeated(G.combat.enemies)) { isBusy = false; winCombat(); return; }
 
   // 事件遺物：秘典索引（開戰將 1 張隨機 0 費本職業能力牌加入手牌）
   if (G.relics.includes('rel_enchiridion')) {
@@ -18225,10 +20179,54 @@ async function startCombatFromSnapshot(roomData) {
     }
   }
 
+  // 故事線遺物：伽羅瓦星盤（第 1 回合抽牌後隨機 1 張費用 > 0 的手牌本戰費用 -1）
+  if (G.relics.includes('rel_tl_galois_astrolabe') && G.combat.hand.length > 0) {
+    const costCards = G.combat.hand.filter(c => c.cost > 0 && !isXCostCard(c) && c.type !== 'status' && c.type !== 'curse');
+    if (costCards.length > 0) {
+      const pick = costCards[Math.floor((G.combat.combatRng ? G.combat.combatRng() : Math.random()) * costCards.length)];
+      pick.cost = Math.max(0, pick.cost - 1);
+      popUnitText(document.getElementById('hero-unit'), `🧭 ${pick.name} 費用-1!`, '#22d3ee');
+      renderCombat();
+    }
+  }
+
+  // 故事線遺物：裂縫稜鏡（第 1 與第 2 回合開始時隨機加入 1 張 0 費無色牌）
+  triggerRiftPrismReward(G.combat);
+
   isBusy = false;
   document.getElementById('btn-end-turn').disabled = false;
   if (typeof triggerWangTurnDialogue === 'function') triggerWangTurnDialogue(G.combat, token);
   if (G.tutorial) renderCombat();
+}
+
+function triggerLeeShadesIfDebuffed(C) {
+  if (!G || !C || !G.relics.includes('rel_tl_lee_shades')) return 0;
+  const hasDebuff = (C.vuln > 0 || C.weak > 0 || C.frail > 0 || C.poison > 0);
+  if (!hasDebuff) return 0;
+  C.energy += 1;
+  const extraDraw = C.riftEyeActive ? 0 : 1;
+  popUnitText(document.getElementById('hero-unit'), C.riftEyeActive ? '🕶️ 銀藍墨鏡 +1能' : '🕶️ 銀藍墨鏡 +1能 +1牌', '#60a5fa');
+  return extraDraw;
+}
+
+function triggerRiftPrismReward(C) {
+  if (!G || !C || !G.relics.includes('rel_tl_rift_prism')) return;
+  if (C.turnNum !== 1 && C.turnNum !== 2) return;
+  const neutralPool = availableCardTemplates().filter(c =>
+    c.hero === 'NEUTRAL' && ['common', 'uncommon', 'rare'].includes(c.rarity) && isItemUnlockedByTimeline(c)
+  );
+  if (neutralPool.length === 0) return;
+  const rng = C.combatRng ? () => C.combatRng() : () => Math.random();
+  const pick = neutralPool[Math.floor(rng() * neutralPool.length)];
+  const nc = cloneCard(pick.id);
+  if (!isXCostCard(nc)) nc.cost = 0;
+  nc._justDrawn = true;
+  markCardsSeen([nc.id]);
+  if (C.hand.length < HAND_LIMIT) C.hand.push(nc);
+  else C.discardPile.push(nc);
+  popUnitText(document.getElementById('hero-unit'), `🔮 裂縫稜鏡：${nc.name} 0費!`, '#f472b6');
+  renderCombat();
+  setTimeout(() => { if (G && G.combat) G.combat.hand.forEach(c => { c._justDrawn = false; }); }, 260);
 }
 
 function activateCheaterMode(C) {
@@ -18281,6 +20279,15 @@ async function drawCardsAnimated(n, token, handLimit = HAND_LIMIT, baseDraw = 0)
       gainPlayerBlock(C, 4);
       if (!C.riftEyeActive) n++;
       popUnitText(document.getElementById('hero-unit'), C.riftEyeActive ? '🧰 封包緩衝 +4盾' : '🧰 封包緩衝 +4盾 +1牌', '#38bdf8');
+    }
+    if ((card.type === 'status' || card.type === 'curse') && G.relics.includes('rel_tl_corridor_charm')) {
+      const alive = C.enemies.filter(en => en.hp > 0);
+      if (alive.length > 0) {
+        const rng = C.combatRng ? () => C.combatRng() : () => Math.random();
+        const t = alive[Math.floor(rng() * alive.length)];
+        hitEnemy(t, 4, true, false);
+        popUnitText(document.getElementById('hero-unit'), '💎 迴廊校驗 4穿透!', '#38bdf8');
+      }
     }
     if ((card.type === 'status' || card.type === 'curse') && C.powerTdesQuarantine > 0) {
       if (!C.riftEyeActive) n += C.powerTdesQuarantine;
@@ -18537,6 +20544,21 @@ function exhaustCard(card, showVfx = true, startX = 0, startY = 0, delayMs = 0) 
     C.urnHealed += addH;
     G.hp = Math.min(G.maxHp, G.hp + addH);
     popUnitText(document.getElementById('hero-unit'), `⚱️ +${addH}HP`, '#4ade80');
+  }
+  // 3DES 專屬遺物【灰燼熔爐】：每累計消耗 3 張牌，獲得 1 點能量與 6 點格擋（回合末能量延至下回合）
+  if (G.relics.includes('rel_tdes_ember_kiln')) {
+    C.tdesKilnCounter = (C.tdesKilnCounter || 0) + 1;
+    if (C.tdesKilnCounter % 3 === 0) {
+      gainPlayerBlock(C, 6);
+      if (C.inTurnEnd) {
+        C.nextTurnExtraEnergy += 1;
+        popUnitText(document.getElementById('hero-unit'), '🌋 灰燼熔爐 +6盾 下回+1能', '#f97316');
+      } else {
+        C.energy += 1;
+        pulseEnergyOrb(false);
+        popUnitText(document.getElementById('hero-unit'), '🌋 灰燼熔爐 +1能 +6盾', '#f97316');
+      }
+    }
   }
 }
 
@@ -21340,6 +23362,7 @@ function calcCardRawDmg(card, target = null) {
   if (card.special === 'des_draw_finisher') return card.damage + (C.combatDrawnCount || 0);
   if (card.special === 'tdes_ash_cut') return card.damage + C.exhaustPile.length * 2;
   if (card.special === 'tdes_ash_follow' && C.turnExhaustCount > 0) return card.damage + 2;
+  if (card.special === 'uni_dawn_bell' && target && target.block > 0) return card.damage * 2;
   return card.damage;
 }
 
@@ -22509,6 +24532,29 @@ function setDesStance(nextStance) {
         popUnitText(document.getElementById('hero-unit'), `⚡ 流轉架勢 +${C.powerDesFlow}牌`, '#fde047');
       }
     }
+    // DES 專屬遺物【S-Box 替換盒】：每回合首次切 R 下攻+4、首次切 L +5 盾
+    if (G.relics.includes('rel_des_sbox')) {
+      if (nextStance === 'R' && !C.desSboxRUsed) {
+        C.desSboxRUsed = true;
+        C.nextAtkBonus += 4;
+        popUnitText(document.getElementById('hero-unit'), '🎛️ S-Box 下攻+4', '#fbbf24');
+      } else if (nextStance === 'L' && !C.desSboxLUsed) {
+        C.desSboxLUsed = true;
+        gainPlayerBlock(C, 5);
+        popUnitText(document.getElementById('hero-unit'), '🎛️ S-Box +5盾', '#38bdf8');
+      }
+    }
+    // DES 專屬遺物【費斯妥光輪】：單回合累計切換姿態達 3 次，+1 能量並抽 1 張牌（每回合限 1 次）
+    if (G.relics.includes('rel_des_feistel_wheel') && !C.desWheelUsed && C.turnStanceChanges >= 3) {
+      C.desWheelUsed = true;
+      C.energy += 1;
+      pulseEnergyOrb(false);
+      if (!C.drawLocked && !C.riftEyeActive) {
+        if (C.inTurnEnd) C.nextTurnExtraDraw += 1;
+        else C.pendingCardDraw += 1;
+      }
+      popUnitText(document.getElementById('hero-unit'), C.riftEyeActive ? '☸️ 費斯妥光輪 +1能' : '☸️ 費斯妥光輪 +1能 +1牌', '#fde047');
+    }
   }
   C.desStance = nextStance;
 }
@@ -22521,6 +24567,13 @@ function count3DesCard(C) {
   const block = G.relics.includes('rel_ede') ? 4 : 0;
   gainPlayerBlock(C, block);
   if (block > 0) popUnitText(document.getElementById('hero-unit'), '循環完成 · +' + block + ' 格擋', '#c084fc');
+  // 3DES 專屬遺物【三重聯鎖扣】：完成 E→D→E 循環時對隨機敵人造成 6 點穿透傷害並額外 +2 格擋
+  if (G.relics.includes('rel_tdes_triple_lock')) {
+    gainPlayerBlock(C, 2);
+    const alive = C.enemies.filter(e => e.hp > 0);
+    if (alive.length > 0) hitEnemy(alive[Math.floor(C.combatRng() * alive.length)], 6, true);
+    popUnitText(document.getElementById('hero-unit'), '🔐 三重聯鎖 6傷 +2盾', '#e879f9');
+  }
 }
 
 function absorbCombatHpDamage(C, damage) {
@@ -22670,10 +24723,10 @@ async function triggerAesNodePassive(type, token, slotIdx = -1) {
 async function evokeAesNode(type, token, originRect = null) {
   const C = G && G.combat;
   if (!C || token !== actionToken) return;
-  const v = getAesNodeVals(C, type);
   const heroEl = document.getElementById('hero-unit');
   const origin = originRect || getAesSlotCenter(0);
   C.aesEvokedThisTurn = true;
+  C.aesEvokeCount = (C.aesEvokeCount || 0) + 1;
   if (G.relics.includes('rel_fips') && !C.aesFirstEvokeDone) {
     C.aesFirstEvokeDone = true;
     C.energy += 1;
@@ -22681,6 +24734,16 @@ async function evokeAesNode(type, token, originRect = null) {
     pulseEnergyOrb(false);
     popUnitText(heroEl, '💠 核心首激 +1能 +3盾', '#fde047');
   }
+  // AES 專屬遺物【輪鑰諧振器】：每累計激發 3 次矩陣節點，獲得 +1 運算力並抽 1 張牌
+  if (G.relics.includes('rel_aes_round_clock') && C.aesEvokeCount % 3 === 0) {
+    C.aesFocus += 1;
+    if (!C.drawLocked && !C.riftEyeActive) {
+      if (C.inTurnEnd) C.nextTurnExtraDraw += 1;
+      else C.pendingCardDraw += 1;
+    }
+    popUnitText(heroEl, C.riftEyeActive ? '📡 輪鑰諧振 +1運算力' : '📡 輪鑰諧振 +1運算力 +1牌', '#38bdf8');
+  }
+  const v = getAesNodeVals(C, type);
   pulseAesSlot(0, 'aes-evoking');
   if (type === 'sub') {
     const target = findAesNodeTarget(C, 'lowest');
@@ -22772,6 +24835,20 @@ async function triggerAesEndOfTurnNodes(token) {
     if (type === 'key') continue; // 鑰節點於我方回合開始時提供能量
     await triggerAesNodePassive(type, token, i);
     if (allEnemiesDefeated(C.enemies)) return;
+  }
+  // AES 專屬遺物【伽羅瓦超矩陣】：滿槽時最左側節點額外觸發 1 次被動，且下回合 +1 能量
+  if (G.relics.includes('rel_aes_galois_core') && C.aesSlots.length >= C.aesMaxSlots && C.aesSlots.length > 0) {
+    C.nextTurnExtraEnergy += 1;
+    const leadType = C.aesSlots[0];
+    if (leadType === 'key') {
+      const keyVal = getAesNodeVals(C, 'key').passive;
+      C.nextTurnExtraEnergy += keyVal;
+      popUnitText(document.getElementById('hero-unit'), `🌌 伽羅瓦超矩陣 下回+${1 + keyVal}能`, '#7dd3fc');
+    } else {
+      popUnitText(document.getElementById('hero-unit'), '🌌 伽羅瓦超矩陣 額外運算 · 下回+1能', '#7dd3fc');
+      await triggerAesNodePassive(leadType, token, 0);
+      if (token !== actionToken || !G || !G.combat) return;
+    }
   }
 }
 
@@ -22934,7 +25011,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
         if (token !== actionToken) return;
         heroEl.classList.remove('lunge'); void heroEl.offsetWidth; heroEl.classList.add('lunge');
         targets.forEach(t => {
-          if (t.hp > 0) hitEnemy(t, calcDmg(baseDmg, t), false, true, true);
+          if (t.hp > 0) hitEnemy(t, calcDmg(card.aoe ? calcCardRawDmg(card, t) : baseDmg, t), false, true, true);
           else if (t.coreBurstTurn && h === 0) popUnitText(document.getElementById('enemy-' + t.uid), '核心無敵', '#93c5fd');
         });
         renderCombat();
@@ -22947,6 +25024,10 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
     C.nextAtkBonus = 0;
     if (G.relics.includes('rel_whet_charm') && !C.firstAtkDone) {
       targets.forEach(t => { if (isEnemyTargetable(t)) applyEnemyDebuff(t, 'vuln', 1); });
+    }
+    if (C.turnNum === 1 && !C.firstAtkDone && G.relics.includes('rel_tl_feistel_gear') && !C.riftEyeActive) {
+      C.pendingCardDraw += 1;
+      popUnitText(document.getElementById('hero-unit'), '⚙️ 費斯妥齒輪 +1牌', '#e8c76e');
     }
     C.firstAtkDone = true;
 
@@ -22967,6 +25048,13 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
   }
 
   if (card.type === 'skill') {
+    if (C.turnNum === 1 && !C.tlFeistelSkillDone) {
+      C.tlFeistelSkillDone = true;
+      if (G.relics.includes('rel_tl_feistel_gear') && !C.riftEyeActive) {
+        C.pendingCardDraw += 1;
+        popUnitText(document.getElementById('hero-unit'), '⚙️ 費斯妥齒輪 +1牌', '#e8c76e');
+      }
+    }
     C.turnSkillCount++;
     if (G.relics.includes('rel_kunai') && C.turnSkillCount === 3) {
       gainPlayerBlock(C, 5);
@@ -23447,6 +25535,30 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
       popUnitText(document.getElementById('hero-unit'), `⚒️ 全軍鍛造 ×${upCnt}`, '#fde047');
       break;
     }
+    case 'uni_triple_verify': {
+      if (C.playedThisTurn >= 3) {
+        const bonusBlk = card.upgraded ? 8 : 6;
+        gainPlayerBlock(C, bonusBlk);
+        extraDrawAfter += 1;
+        pulseAura(document.getElementById('hero-unit'), 'aura-pulse-purple');
+        popUnitText(document.getElementById('hero-unit'), `✓ 三重校驗 +${bonusBlk}盾 +1牌`, '#c084fc');
+      }
+      break;
+    }
+    case 'uni_self_vuln_1': {
+      if (applyPlayerDebuff(C, 'vuln', 1)) {
+        popUnitText(document.getElementById('hero-unit'), '📜 明文代價 易傷 +1', '#fb923c');
+      } else {
+        popUnitText(document.getElementById('hero-unit'), '⚙️ 人工製品抵禦!', '#fde047');
+      }
+      break;
+    }
+    case 'uni_safety_code': {
+      C.aesBuffer += 1;
+      pulseAura(document.getElementById('hero-unit'), 'aura-pulse-blue');
+      popUnitText(document.getElementById('hero-unit'), '🛡️ 絕對緩衝 +1!', '#38bdf8');
+      break;
+    }
     case 'evc_bite_heal': {
       const hAmt = card.upgraded ? 3 : 2;
       G.hp = Math.min(G.maxHp, G.hp + hAmt);
@@ -23843,7 +25955,7 @@ async function endPlayerTurn() {
   if (C.tempStr > 0) {
     C.bonusStr -= C.tempStr;
     C.tempStr = 0;
-    popUnitText(document.getElementById('hero-unit'), '🧬 突變力量消退', '#94a3b8');
+    popUnitText(document.getElementById('hero-unit'), '⚡ 暫時力量消退', '#94a3b8');
   }
 
   // AES 狀態矩陣槽：回合結束時依序觸發所有【刃／盾／蝕】節點的被動效果
@@ -23855,6 +25967,17 @@ async function endPlayerTurn() {
     isBusy = false;
     winCombat();
     return;
+  }
+  // 3DES 專屬遺物【168-bit 堡壘聖印】：回合結束格擋 ≥ 15 時獲得 +1 敏捷（上限 4），下回保留最多 10 格擋
+  if (G.relics.includes('rel_tdes_bastion_seal') && C.block >= 15) {
+    C.tdesBastionRetain = true;
+    if ((C.tdesBastionDexGained || 0) < 4) {
+      C.tdesBastionDexGained = (C.tdesBastionDexGained || 0) + 1;
+      C.dexterity += 1;
+      popUnitText(document.getElementById('hero-unit'), '🏰 堡壘聖印 +1敏捷 · 保留10盾', '#c084fc');
+    } else {
+      popUnitText(document.getElementById('hero-unit'), '🏰 堡壘聖印 · 保留10盾', '#c084fc');
+    }
   }
 
   // 先扣除本回合用過的虛弱與脆弱，再結算手牌詛咒給下一回合的層數。
@@ -24585,6 +26708,9 @@ async function endPlayerTurn() {
   C.turnSkillCount = 0;
   C.turnExhaustCount = 0;
   C.turnStanceChanges = 0;
+  C.desSboxRUsed = false;
+  C.desSboxLUsed = false;
+  C.desWheelUsed = false;
   C.aesEvokedThisTurn = false;
   C.aesEchoUsedThisTurn = 0;
   C.packetBufferUsed = false;
@@ -24623,7 +26749,8 @@ async function endPlayerTurn() {
     extraDraw += gateTriggers;
     popUnitText(document.getElementById('hero-unit'), `三重鑄門 +${gateTriggers * 5}盾` + (C.riftEyeActive ? '' : ` +${gateTriggers}牌`), '#c084fc');
   }
-  const blockCarryLimit = (C.powerDesParity * 16) + (C.powerRetain * 12);
+  const blockCarryLimit = (C.powerDesParity * 16) + (C.powerRetain * 12) + (C.tdesBastionRetain ? 10 : 0);
+  C.tdesBastionRetain = false;
   const retainedBlk = C.barricade ? C.block : G.relics.includes('rel_calipers')
     ? Math.max(Math.min(blockCarryLimit, C.block), Math.max(0, C.block - 15))
     : Math.min(blockCarryLimit, C.block);
@@ -24636,6 +26763,18 @@ async function endPlayerTurn() {
     C.bonusStr += 1;
     C.dexterity += 1;
     popUnitText(document.getElementById('hero-unit'), '🔋 +8盾 +1力 +1敏捷', '#86efac');
+  }
+  // DES 專屬遺物【56-bit 密鑰稜鏡】：回合開始依目前姿態強化
+  if (G.relics.includes('rel_des_56key_prism')) {
+    if (C.desStance === 'R') {
+      C.bonusStr += 2;
+      C.tempStr += 2;
+      popUnitText(document.getElementById('hero-unit'), '🔶 密鑰稜鏡(R) +2暫時力量', '#fbbf24');
+    } else {
+      gainPlayerBlock(C, 6);
+      if (!C.riftEyeActive) extraDraw += 1;
+      popUnitText(document.getElementById('hero-unit'), C.riftEyeActive ? '🔶 密鑰稜鏡(L) +6盾' : '🔶 密鑰稜鏡(L) +6盾 +1牌', '#38bdf8');
+    }
   }
   if (C.powerDesBlade > 0) {
     C.bonusStr += C.powerDesBlade;
@@ -24754,12 +26893,14 @@ async function endPlayerTurn() {
     }
   }
 
+  extraDraw += triggerLeeShadesIfDebuffed(C);
+
   await drawCardsAnimated(BASE_TURN_DRAW + extraDraw, token, HAND_LIMIT, BASE_TURN_DRAW);
   if (token !== actionToken) return;
   if (allEnemiesDefeated(C.enemies)) { isBusy = false; winCombat(); return; }
   const aiTotal = (C.powerCreativeAi || 0) + (C.powerCreativeAiUpgraded || 0);
   if (aiTotal > 0) {
-    const neutralPool = availableCardTemplates().filter(c => c.hero === 'NEUTRAL' && ['common', 'uncommon', 'rare'].includes(c.rarity));
+    const neutralPool = availableCardTemplates().filter(c => c.hero === 'NEUTRAL' && ['common', 'uncommon', 'rare'].includes(c.rarity) && isItemUnlockedByTimeline(c));
     if (neutralPool.length > 0) {
       const addCreativeCard = (upgraded) => {
         const pick = neutralPool[Math.floor((C.combatRng ? C.combatRng() : Math.random()) * neutralPool.length)];
@@ -24777,6 +26918,7 @@ async function endPlayerTurn() {
       setTimeout(() => { if (G && G.combat) G.combat.hand.forEach(c => { c._justDrawn = false; }); }, 260);
     }
   }
+  triggerRiftPrismReward(C);
   if (G.tutorial?.phase === 'end') G.tutorial.phase = 'practice';
   isBusy = false;
   document.getElementById('btn-end-turn').disabled = false;
@@ -25456,7 +27598,7 @@ function rollWeightedCardsByType(heroId, cardType, count, weights) {
 // 無色卡（中立卡）專屬抽取：僅供商店與事件獎勵使用，絕不出現在戰鬥掉落
 function rollColorlessCards(count, weights = { common: 30, uncommon: 45, rare: 25 }, rng = Math.random) {
   const basePool = availableCardTemplates().filter(c =>
-    c.hero === 'NEUTRAL' && c.type !== 'status' && c.type !== 'curse' && c.rarity !== 'event'
+    c.hero === 'NEUTRAL' && c.type !== 'status' && c.type !== 'curse' && c.rarity !== 'event' && isItemUnlockedByTimeline(c)
   );
   const picked = [];
   const used = new Set();
@@ -25674,11 +27816,15 @@ function openRiftGatekeeperLoot() {
     }
   }
 
-  // 3 個遺物獎勵（避免重複）
+  // 3 個遺物獎勵（避免重複，並僅抽本職業可用遺物）
   const usedRelics = new Set(G.relics);
+  const heroIdForRelic = G.hero?.id || null;
   for (let i = 0; i < 3; i++) {
     const pool = Object.values(GAME_DATA.relics).filter(r =>
-      ['common', 'uncommon', 'rare'].includes(r.rarity) && !usedRelics.has(r.id)
+      ['common', 'uncommon', 'rare'].includes(r.rarity) &&
+      isRelicAllowedForHero(r, heroIdForRelic) &&
+      isItemUnlockedByTimeline(r) &&
+      !usedRelics.has(r.id)
     );
     if (pool.length === 0) break;
     const weights = { common: 25, uncommon: 40, rare: 35 };
@@ -25701,7 +27847,7 @@ function openRiftGatekeeperLoot() {
   const uncommonIds = heroCards.filter(c => c.rarity === 'uncommon').map(c => c.id);
   const commonIds = heroCards.filter(c => c.rarity === 'common').map(c => c.id);
   const neutralIds = availableCardTemplates().filter(c =>
-    c.hero === 'NEUTRAL' && c.type !== 'status' && c.type !== 'curse' && c.rarity !== 'event'
+    c.hero === 'NEUTRAL' && c.type !== 'status' && c.type !== 'curse' && c.rarity !== 'event' && isItemUnlockedByTimeline(c)
   ).map(c => c.id);
   if (rareIds.length) items.push({
     id: 'end_card_rare', type: 'card_choice', cardIds: rareIds, allUpgraded: true,
@@ -26072,8 +28218,12 @@ function generateShopData() {
   const relicIds = [];
   const shopRelic = rollRelicExact('shop');
   if (shopRelic) relicIds.push(shopRelic.id);
+  const heroIdForShop = G.hero?.id || null;
   const genPool = shuffle(Object.values(GAME_DATA.relics).filter(r =>
-    (r.rarity === 'common' || r.rarity === 'uncommon' || r.rarity === 'rare') && !G.relics.includes(r.id)
+    (r.rarity === 'common' || r.rarity === 'uncommon' || r.rarity === 'rare') &&
+    isRelicAllowedForHero(r, heroIdForShop) &&
+    isItemUnlockedByTimeline(r) &&
+    !G.relics.includes(r.id)
   ));
   while (relicIds.length < 3 && genPool.length > 0) {
     relicIds.push(genPool.pop().id);
@@ -28197,7 +30347,7 @@ function updateFullscreenUI() {
   const fs = isFullscreenActive();
   const topbarVisible = document.getElementById('sts-topbar')?.classList.contains('show');
   if (fl) {
-    fl.classList.toggle('hide', !!topbarVisible);
+    fl.classList.toggle('hide', !!topbarVisible || currentScreenId === 'scr-timeline');
     fl.textContent = fs ? '🗗 退出全螢幕' : '⛶ 全螢幕';
   }
   if (tb) tb.textContent = fs ? '🗗' : '⛶';
@@ -28206,7 +30356,7 @@ function updateFullscreenUI() {
     const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
     const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
     const isShortLandscape = (vw > vh && vh < 480);
-    bn.classList.toggle('show', !G?.tutorial && currentScreenId !== 'scr-tower-epilogue' && !fs && !fsBannerDismissed && (isShortLandscape || offerFullscreenRestore));
+    bn.classList.toggle('show', !G?.tutorial && currentScreenId !== 'scr-tower-epilogue' && currentScreenId !== 'scr-timeline' && !fs && !fsBannerDismissed && (isShortLandscape || offerFullscreenRestore));
     if (iosWeb) {
       const label = document.getElementById('fs-banner-label');
       const text = offerFullscreenRestore ? '⛶ 點此恢復全螢幕' : '⛶ 點此進入全螢幕';

@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="hcSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111524"/>
+      <stop offset="48%" stop-color="#221e30"/>
+      <stop offset="82%" stop-color="#452b30"/>
+      <stop offset="100%" stop-color="#24171c"/>
+    </linearGradient>
+    <radialGradient id="hcMoonHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fae8bc" stop-opacity="0.38"/>
+      <stop offset="50%" stop-color="#b4a2d8" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hcSunHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.58"/>
+      <stop offset="52%" stop-color="#ea580c" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hcTower" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#42394c"/>
+      <stop offset="55%" stop-color="#292330"/>
+      <stop offset="100%" stop-color="#14111a"/>
+    </linearGradient>
+    <radialGradient id="hcClock" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="68%" stop-color="#df9e3a"/>
+      <stop offset="100%" stop-color="#7c4a15"/>
+    </radialGradient>
+    <linearGradient id="hcGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="55%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 人類之都暮色天空（對齊 getHumanCitySceneSVG 色調） -->
+  <rect width="1280" height="720" fill="url(#hcSky)"/>
+  <g fill="#f6e7c8" opacity="0.58">
+    <circle cx="180" cy="72" r="2"/><circle cx="320" cy="112" r="1.5"/><circle cx="480" cy="64" r="1.8"/>
+    <circle cx="790" cy="74" r="2.1"/><circle cx="1110" cy="86" r="1.7"/><circle cx="1190" cy="148" r="1.5"/>
+  </g>
+  <g fill="#2d253c" opacity="0.46">
+    <path d="M120 198 Q280 164 460 190 Q560 202 640 186 V220 H120 Z"/>
+    <path d="M720 176 Q920 144 1100 172 Q1190 184 1280 166 V206 H720 Z"/>
+  </g>
+
+  <!-- 右上：王城雙子星（烈日日蝕＋月蝕雙環） -->
+  <g transform="translate(972, 166)">
+    <circle cx="-38" cy="-8" r="96" fill="url(#hcSunHalo)"/>
+    <circle cx="-38" cy="-8" r="38" fill="#1b1019" stroke="#fbbf24" stroke-width="5"/>
+    <g stroke="#fbbf24" stroke-width="3" stroke-linecap="round">
+      <line x1="-38" y1="-64" x2="-38" y2="-50"/><line x1="-38" y1="34" x2="-38" y2="48"/>
+      <line x1="-94" y1="-8" x2="-80" y2="-8"/><line x1="4" y1="-8" x2="18" y2="-8"/>
+      <line x1="-78" y1="-48" x2="-68" y2="-38"/><line x1="-8" y1="22" x2="2" y2="32"/>
+      <line x1="-78" y1="32" x2="-68" y2="22"/><line x1="-8" y1="-38" x2="2" y2="-48"/>
+    </g>
+    <circle cx="52" cy="14" r="78" fill="url(#hcMoonHalo)"/>
+    <path d="M62 -22 A36 36 0 1 0 62 50 A26 26 0 1 1 62 -22 Z" fill="#f7e9c6" stroke="#fde68a" stroke-width="2"/>
+    <circle cx="14" cy="4" r="92" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="8 8" opacity="0.55"/>
+  </g>
+
+  <!-- 左上：明文審判官「黃金天秤」法典徽記 -->
+  <g transform="translate(292, 186)" stroke="#78350f" stroke-width="2.2">
+    <circle cx="0" cy="0" r="108" fill="url(#hcSunHalo)" stroke="none"/>
+    <rect x="-4" y="-66" width="8" height="128" fill="url(#hcGold)"/>
+    <rect x="-34" y="56" width="68" height="12" rx="4" fill="url(#hcGold)"/>
+    <rect x="-86" y="-44" width="172" height="8" rx="3" fill="url(#hcGold)"/>
+    <circle cx="0" cy="-40" r="9" fill="#fef08a"/>
+    <!-- 左右秤盤 -->
+    <g fill="none" stroke="#fde68a" stroke-width="2">
+      <line x1="-74" y1="-36" x2="-96" y2="16"/><line x1="-74" y1="-36" x2="-52" y2="16"/>
+      <line x1="74" y1="-36" x2="52" y2="16"/><line x1="74" y1="-36" x2="96" y2="16"/>
+    </g>
+    <path d="M-104 16 Q-74 44 -44 16 Z" fill="url(#hcGold)"/>
+    <path d="M44 16 Q74 44 104 16 Z" fill="url(#hcGold)"/>
+  </g>
+
+  <!-- 遠景王城尖塔剪影 -->
+  <g fill="#171624" stroke="#0c0b14" stroke-width="2">
+    <polygon points="145,470 185,270 225,470"/><rect x="152" y="465" width="66" height="145"/>
+    <polygon points="270,485 325,340 380,485"/><rect x="278" y="480" width="94" height="130"/>
+    <polygon points="896,485 952,332 1008,485"/><rect x="904" y="480" width="96" height="130"/>
+    <polygon points="1048,470 1090,268 1132,470"/><rect x="1055" y="465" width="70" height="145"/>
+  </g>
+
+  <!-- 中央主建築：發條大鐘塔（呼應鐘塔自動偶與人類之都） -->
+  <g stroke="#0e0c14" stroke-width="3.5">
+    <polygon points="562,216 640,56 718,216" fill="#211d2a"/>
+    <rect x="546" y="216" width="188" height="354" fill="url(#hcTower)"/>
+    <polygon points="484,330 524,230 564,330" fill="#211d2a"/>
+    <rect x="492" y="330" width="64" height="240" fill="url(#hcTower)"/>
+    <polygon points="716,330 756,230 796,330" fill="#211d2a"/>
+    <rect x="724" y="330" width="64" height="240" fill="url(#hcTower)"/>
+    <!-- 巨大發光黃銅鐘面 -->
+    <circle cx="640" cy="300" r="56" fill="url(#hcClock)" stroke="#fde68a" stroke-width="4"/>
+    <circle cx="640" cy="300" r="44" fill="none" stroke="#78350f" stroke-width="2" stroke-dasharray="4 7"/>
+    <line x1="640" y1="300" x2="640" y2="264" stroke="#451a03" stroke-width="5" stroke-linecap="round"/>
+    <line x1="640" y1="300" x2="668" y2="316" stroke="#451a03" stroke-width="4" stroke-linecap="round"/>
+    <!-- 暴露的過載黃銅齒輪 -->
+    <g transform="translate(640, 418)" fill="none" stroke="#d99b38" stroke-width="5">
+      <circle r="34" stroke-dasharray="10 7"/>
+      <circle r="16" stroke-width="3"/>
+    </g>
+    <g transform="translate(592, 466)" fill="none" stroke="#b47a24" stroke-width="4">
+      <circle r="22" stroke-dasharray="8 6"/>
+    </g>
+    <!-- 城門拱洞 -->
+    <path d="M598 570 V496 Q640 456 682 496 V570 Z" fill="#0c0a12" stroke="#d99b38" stroke-width="2.5"/>
+  </g>
+
+  <!-- 中景城牆、尖頂民宅與明文暖黃街燈 -->
+  <g stroke="#0e0c14" stroke-width="3">
+    <rect x="0" y="484" width="1280" height="86" fill="#282330"/>
+    <!-- 城垛 -->
+    <path d="M0 484 H60 V466 H105 V484 H165 V466 H210 V484 H270 V466 H315 V484 H375 V466 H420 V484 H480 V466 H525 V484 M755 484 H800 V466 H845 V484 H905 V466 H950 V484 H1010 V466 H1055 V484 H1115 V466 H1160 V484 H1280" fill="#322b3b"/>
+    <!-- 兩側斜頂木屋 -->
+    <polygon points="18,570 96,490 174,570" fill="#22273a"/><rect x="34" y="566" width="124" height="110" fill="#2d2324"/>
+    <polygon points="1106,570 1184,490 1262,570" fill="#22273a"/><rect x="1122" y="566" width="124" height="110" fill="#2d2324"/>
+    <!-- 暖黃明文窗燈 -->
+    <g fill="#fbbf24" stroke="#78350f" stroke-width="1.5">
+      <rect x="58" y="592" width="22" height="28" rx="2"/><rect x="110" y="592" width="22" height="28" rx="2"/>
+      <rect x="1148" y="592" width="22" height="28" rx="2"/><rect x="1200" y="592" width="22" height="28" rx="2"/>
+      <rect x="516" y="378" width="16" height="24" rx="2"/><rect x="748" y="378" width="16" height="24" rx="2"/>
+    </g>
+  </g>
+
+  <!-- 石板廣場大道 -->
+  <polygon points="0,568 1280,568 1280,720 0,720" fill="#1e1f28" stroke="#3b3c4a" stroke-width="3"/>
+  <polygon points="598,568 682,568 820,720 460,720" fill="#2a2835" opacity="0.72"/>
+
+  <text x="640" y="686" text-anchor="middle" fill="#fde68a" opacity="0.8" font-family="monospace" font-size="17" font-weight="800" letter-spacing="6">HUMAN CITY · THE PLAINTEXT METROPOLIS</text>
+  <rect x="14" y="14" width="1252" height="692" rx="10" fill="none" stroke="#fb923c" stroke-opacity="0.32" stroke-width="2"/>
+</svg>

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg03" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#12091c"/>
+      <stop offset="52%" stop-color="#27133b"/>
+      <stop offset="100%" stop-color="#0a060f"/>
+    </linearGradient>
+    <radialGradient id="shieldAura03" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e879f9" stop-opacity="0.58"/>
+      <stop offset="50%" stop-color="#9333ea" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#12091c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tdBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9333ea"/>
+      <stop offset="48%" stop-color="#4c1d95"/>
+      <stop offset="100%" stop-color="#170b2b"/>
+    </linearGradient>
+    <linearGradient id="tdSteel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c4b5fd"/>
+      <stop offset="35%" stop-color="#5b21b6"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <radialGradient id="tdCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fae8ff"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="storm03" x1="1" y1="0" x2="0" y2="0.4">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#b91c1c" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 紫曜高牆夜幕 -->
+  <rect width="1280" height="720" fill="url(#bg03)"/>
+
+  <!-- 遠景崩裂高塔剪影 -->
+  <g fill="#140921" opacity="0.9">
+    <polygon points="48,590 88,240 128,590"/>
+    <polygon points="150,590 212,320 272,590"/>
+    <polygon points="1030,590 1110,275 1190,590"/>
+  </g>
+
+  <!-- 崩裂黑曜石橋面 -->
+  <polygon points="0,552 1280,552 1280,720 0,720" fill="#130b1c" stroke="#581c87" stroke-width="3"/>
+  <path d="M120 552 L90 720 M360 552 L320 720 M640 552 L640 720 M920 552 L970 720" stroke="#3b0764" stroke-width="2.5"/>
+
+  <!-- 三重 E→D→E 同心護壁法陣（抵擋右側暴力破解紅潮） -->
+  <circle cx="670" cy="355" r="290" fill="url(#shieldAura03)"/>
+  <g transform="translate(670, 355)" fill="none">
+    <ellipse rx="84" ry="236" stroke="#f0abfc" stroke-width="4.5" opacity="0.95"/>
+    <ellipse rx="134" ry="268" stroke="#c084fc" stroke-width="3.2" stroke-dasharray="18 8" opacity="0.82"/>
+    <ellipse rx="184" ry="292" stroke="#e8c76e" stroke-width="2.4" stroke-dasharray="10 10" opacity="0.68"/>
+  </g>
+  <!-- E-D-E 節點徽章 -->
+  <g font-family="serif" font-size="22" font-weight="900" text-anchor="middle">
+    <circle cx="670" cy="118" r="24" fill="#2e1065" stroke="#f0abfc" stroke-width="2.5"/>
+    <text x="670" y="126" fill="#fae8ff">E</text>
+    <circle cx="776" cy="355" r="24" fill="#2e1065" stroke="#e8c76e" stroke-width="2.5"/>
+    <text x="776" y="363" fill="#fef08a">D</text>
+    <circle cx="670" cy="590" r="24" fill="#2e1065" stroke="#f0abfc" stroke-width="2.5"/>
+    <text x="670" y="598" fill="#fae8ff">E</text>
+  </g>
+
+  <!-- 右側暴力破解猩紅亂流與鋸齒衝擊波 -->
+  <g>
+    <polygon points="1280,140 780,310 1280,220" fill="url(#storm03)"/>
+    <polygon points="1280,275 760,355 1280,388" fill="url(#storm03)"/>
+    <polygon points="1280,420 785,402 1280,535" fill="url(#storm03)"/>
+    <!-- 撞擊護壁碎裂紅方塊 -->
+    <g fill="#f87171" stroke="#fecaca" stroke-width="1">
+      <rect x="818" y="294" width="18" height="10" transform="rotate(-18 818 294)"/>
+      <rect x="854" y="344" width="26" height="8" transform="rotate(8 854 344)"/>
+      <rect x="812" y="392" width="16" height="12" transform="rotate(24 812 392)"/>
+      <rect x="920" y="254" width="32" height="9" transform="rotate(-12 920 254)"/>
+      <rect x="960" y="422" width="28" height="10" transform="rotate(15 960 422)"/>
+    </g>
+    <!-- 衝擊火花 -->
+    <circle cx="754" cy="355" r="18" fill="#fef08a" opacity="0.9"/>
+    <circle cx="754" cy="355" r="42" fill="#f0abfc" opacity="0.38"/>
+  </g>
+
+  <!-- 左側燃燒的「消耗牌」餘燼紙頁化作紫金護盾能量 -->
+  <g>
+    <g transform="translate(175, 452) rotate(-18)">
+      <rect width="52" height="70" rx="5" fill="#2b120e" stroke="#f97316" stroke-width="2.2"/>
+      <line x1="10" y1="20" x2="42" y2="20" stroke="#fbbf24" stroke-width="2"/>
+      <line x1="10" y1="34" x2="36" y2="34" stroke="#f97316" stroke-width="2"/>
+    </g>
+    <g transform="translate(244, 344) rotate(14)">
+      <rect width="46" height="62" rx="5" fill="#2e1065" stroke="#fbbf24" stroke-width="2.2"/>
+      <line x1="9" y1="18" x2="36" y2="18" stroke="#f0abfc" stroke-width="2"/>
+    </g>
+    <path d="M210 430 Q290 360 365 340 M270 340 Q320 290 388 300" fill="none" stroke="#f97316" stroke-width="3" stroke-dasharray="8 8" opacity="0.78"/>
+    <g fill="#fb923c">
+      <circle cx="235" cy="410" r="4"/><circle cx="298" cy="358" r="3"/><circle cx="195" cy="378" r="2.8"/><circle cx="315" cy="296" r="3.5"/>
+    </g>
+  </g>
+
+  <!-- 3DES 堡壘主角立繪（嚴格忠實於遊戲內 getHeroSpriteSVG('3DES') 紫曜重裝＋巨盾造型） -->
+  <g transform="translate(310, 185) scale(2.42)">
+    <ellipse cx="74" cy="160" rx="56" ry="12" fill="#000" opacity="0.72"/>
+    <path d="M38 60 C20 84 16 122 18 148 L46 138 L52 102 Z" fill="#2e1065" stroke="#140726" stroke-width="2.4"/>
+    <path d="M44 102 L40 150 H60 L62 106 Z M72 106 L74 150 H94 L90 102 Z" fill="#1e1b4b" stroke="#a855f7" stroke-width="2.2"/>
+    <path d="M34 52 L100 52 L92 106 L42 106 Z" fill="url(#tdBody)" stroke="#140726" stroke-width="2.8"/>
+    <path d="M44 66 H90 M48 80 H86 M52 94 H82" stroke="#d8b4fe" stroke-width="2" opacity="0.65"/>
+    <path d="M24 54 C30 38 52 38 58 54 L44 74 L26 68 Z" fill="url(#tdSteel)" stroke="#140726" stroke-width="2.4"/>
+    <!-- 聖騎士巨盾 -->
+    <path d="M88 46 L136 56 L130 118 L106 136 L82 114 Z" fill="url(#tdSteel)" stroke="#140726" stroke-width="3"/>
+    <path d="M93 53 L129 61 L124 114 L106 128 L88 110 Z" fill="none" stroke="#e9d5ff" stroke-width="2" opacity="0.78"/>
+    <circle cx="107" cy="88" r="24" fill="url(#tdCore)"/>
+    <circle cx="107" cy="88" r="12" fill="none" stroke="#f0abfc" stroke-width="2.6"/>
+    <polygon points="107,78 115,88 107,98 99,88" fill="#fae8ff"/>
+    <!-- 重裝頭盔與粉紫光縫 -->
+    <path d="M47 22 L68 10 L89 22 L87 52 L49 52 Z" fill="url(#tdSteel)" stroke="#140726" stroke-width="2.6"/>
+    <path d="M68 10 V52" stroke="#e9d5ff" stroke-width="1.8" opacity="0.55"/>
+    <rect x="54" y="33" width="28" height="7" rx="3" fill="#140726"/>
+    <rect x="57" y="35" width="22" height="3.5" rx="1.5" fill="#f0abfc"/>
+  </g>
+
+  <text x="640" y="676" text-anchor="middle" fill="#d8b4fe" opacity="0.78" font-family="monospace" font-size="18" font-weight="800" letter-spacing="6">3DES · 168-BIT E-D-E BASTION · 64 ROUNDS</text>
+  <rect x="14" y="14" width="1252" height="692" rx="10" fill="none" stroke="#c084fc" stroke-opacity="0.32" stroke-width="2"/>
+</svg>

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="hcoSky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e2942"/>
+      <stop offset="46%" stop-color="#3c2a24"/>
+      <stop offset="100%" stop-color="#140d18"/>
+    </linearGradient>
+    <radialGradient id="hcoDawn" cx="28%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.52"/>
+      <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hcoEyeGlow" cx="76%" cy="30%" r="42%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.36"/>
+      <stop offset="60%" stop-color="#7c3aed" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hcoScroll" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="55%" stop-color="#e7cf9d"/>
+      <stop offset="100%" stop-color="#b48a4e"/>
+    </linearGradient>
+    <linearGradient id="hcoWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b303a"/>
+      <stop offset="100%" stop-color="#161119"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 雙色歷史天幕：左側開城黃金晨光 → 右側鐵腕監控暮色 -->
+  <rect width="1280" height="720" fill="url(#hcoSky)"/>
+  <circle cx="340" cy="230" r="360" fill="url(#hcoDawn)"/>
+  <circle cx="960" cy="220" r="340" fill="url(#hcoEyeGlow)"/>
+
+  <!-- 歷史中軸分隔光柱 -->
+  <line x1="640" y1="42" x2="640" y2="646" stroke="#fde68a" stroke-opacity="0.34" stroke-width="2" stroke-dasharray="10 8"/>
+
+  <!-- 左半：建城初期的自由黃金市集、商船風帆與公開帳本 -->
+  <g>
+    <!-- 旭日與晴空微雲 -->
+    <circle cx="290" cy="186" r="46" fill="#fef08a" stroke="#f59e0b" stroke-width="4" opacity="0.9"/>
+    <!-- 早期圓頂商會與城橋 -->
+    <g fill="#2b2430" stroke="#785a32" stroke-width="2.4">
+      <path d="M124 440 Q210 340 296 440 Z"/>
+      <rect x="136" y="438" width="148" height="122"/>
+      <polygon points="318,452 388,370 458,452"/>
+      <rect x="330" y="450" width="116" height="110"/>
+    </g>
+    <!-- 暖黃商會窗格與自由旗幟 -->
+    <g fill="#fbbf24" opacity="0.9">
+      <rect x="172" y="468" width="24" height="34" rx="12"/><rect x="224" y="468" width="24" height="34" rx="12"/>
+      <rect x="358" y="476" width="20" height="28" rx="2"/><rect x="398" y="476" width="20" height="28" rx="2"/>
+    </g>
+    <!-- 帆船剪影 -->
+    <g transform="translate(86, 514)">
+      <path d="M0 24 H92 L78 44 H14 Z" fill="#451a03" stroke="#d97706" stroke-width="2"/>
+      <polygon points="44,20 44,-36 82,12" fill="#fef3c7" opacity="0.88"/>
+      <polygon points="38,20 38,-24 10,14" fill="#fde68a" opacity="0.78"/>
+    </g>
+  </g>
+
+  <!-- 右半：百年後墮落的市集三議會高牆、監視巨眼與鐵柵 -->
+  <g>
+    <!-- 三座議會尖塔與監視紋章 -->
+    <g fill="url(#hcoWall)" stroke="#0e0a12" stroke-width="3">
+      <polygon points="782,424 830,248 878,424"/><rect x="790" y="422" width="80" height="140"/>
+      <polygon points="908,396 966,184 1024,396"/><rect x="918" y="394" width="96" height="168"/>
+      <polygon points="1054,424 1102,248 1150,424"/><rect x="1062" y="422" width="80" height="140"/>
+    </g>
+    <!-- 懸於城邦上空的「明文監控之眼」 -->
+    <g transform="translate(966, 152)">
+      <path d="M-92 0 Q0 -58 92 0 Q0 58 -92 0 Z" fill="#180a1d" stroke="#fb923c" stroke-width="3"/>
+      <circle r="24" fill="#e11d48" stroke="#fde68a" stroke-width="2.5"/>
+      <polygon points="0,-16 7,0 0,16 -7,0" fill="#0b0509"/>
+      <!-- 掃描光束 -->
+      <polygon points="-24,24 24,24 150,396 -150,396" fill="#f43f5e" opacity="0.1"/>
+    </g>
+    <!-- 市集三議會旗幟（稅務／法官／傳令） -->
+    <g stroke="#d97706" stroke-width="2">
+      <polygon points="814,446 846,446 846,512 830,498 814,512" fill="#7c2d12"/>
+      <polygon points="950,430 982,430 982,504 966,488 950,504" fill="#4c1d95"/>
+      <polygon points="1086,446 1118,446 1118,512 1102,498 1086,512" fill="#881337"/>
+    </g>
+  </g>
+
+  <!-- 中央前景：展開的「明文法典」羊皮卷軸（左寫公開誓約，右被蓋上赤紅審查印） -->
+  <g transform="translate(640, 396)">
+    <rect x="-152" y="-120" width="304" height="238" rx="10" fill="url(#hcoScroll)" stroke="#78350f" stroke-width="4"/>
+    <rect x="-166" y="-134" width="332" height="24" rx="10" fill="#92400e" stroke="#fde68a" stroke-width="2.5"/>
+    <rect x="-166" y="108" width="332" height="24" rx="10" fill="#92400e" stroke="#fde68a" stroke-width="2.5"/>
+    <text x="0" y="-76" text-anchor="middle" fill="#451a03" font-family="serif" font-size="24" font-weight="900" letter-spacing="4">明文法典</text>
+    <g stroke="#78350f" stroke-width="2.4" opacity="0.72">
+      <line x1="-116" y1="-44" x2="116" y2="-44"/>
+      <line x1="-116" y1="-16" x2="104" y2="-16"/>
+      <line x1="-116" y1="12" x2="112" y2="12"/>
+      <line x1="-116" y1="40" x2="72" y2="40"/>
+    </g>
+    <!-- 裂開並轉為監控的赤紅審判蠟印 -->
+    <g transform="translate(68, 52)">
+      <circle r="34" fill="#991b1b" stroke="#fecaca" stroke-width="2.6"/>
+      <circle r="24" fill="none" stroke="#fde047" stroke-width="1.6" stroke-dasharray="4 3"/>
+      <text x="0" y="7" text-anchor="middle" fill="#fef08a" font-family="serif" font-size="16" font-weight="900">審查</text>
+    </g>
+  </g>
+
+  <!-- 城邦大地石階 -->
+  <polygon points="0,558 1280,558 1280,720 0,720" fill="#17141e" stroke="#473c4d" stroke-width="3"/>
+
+  <text x="640" y="684" text-anchor="middle" fill="#fde68a" opacity="0.82" font-family="monospace" font-size="17" font-weight="800" letter-spacing="5">CHRONICLE OF HUMAN CITY · FROM OPEN LEDGER TO SURVEILLANCE</text>
+  <rect x="14" y="14" width="1252" height="692" rx="10" fill="none" stroke="#fbbf24" stroke-opacity="0.32" stroke-width="2"/>
+</svg>

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg08" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#05020b"/>
+      <stop offset="48%" stop-color="#150621"/>
+      <stop offset="100%" stop-color="#06121e"/>
+    </linearGradient>
+    <radialGradient id="wangAura08" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#ff2a6d" stop-opacity="0.52"/>
+      <stop offset="42%" stop-color="#00f0ff" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#05020b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="neonRay" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00f0ff"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ff2a6d"/>
+    </linearGradient>
+    <linearGradient id="stair08" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2e243a"/>
+      <stop offset="100%" stop-color="#0d0914"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 終幕「???」異次元霓虹崩壞空間 -->
+  <rect width="1280" height="720" fill="url(#bg08)"/>
+  <circle cx="640" cy="336" r="410" fill="url(#wangAura08)"/>
+
+  <!-- 異次元透視網格與霓虹電弧 -->
+  <g stroke="#00f0ff" stroke-opacity="0.16" stroke-width="1.5">
+    <line x1="0" y1="540" x2="1280" y2="540"/>
+    <line x1="0" y1="600" x2="1280" y2="600"/>
+    <line x1="0" y1="664" x2="1280" y2="664"/>
+    <line x1="640" y1="360" x2="80" y2="720"/>
+    <line x1="640" y1="360" x2="340" y2="720"/>
+    <line x1="640" y1="360" x2="940" y2="720"/>
+    <line x1="640" y1="360" x2="1200" y2="720"/>
+  </g>
+
+  <!-- 漫天離散閃電與最終 15 連擊速度線 -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M0 198 L210 236 L176 266 L418 310" stroke="#ff2a6d" stroke-width="4.5" opacity="0.88"/>
+    <path d="M0 202 L214 240 L180 270 L422 314" stroke="#ffffff" stroke-width="1.6" opacity="0.7"/>
+    <path d="M1280 176 L1042 224 L1084 260 L856 306" stroke="#00f0ff" stroke-width="4.5" opacity="0.88"/>
+    <path d="M1280 180 L1038 228 L1080 264 L852 310" stroke="#ffffff" stroke-width="1.6" opacity="0.7"/>
+    <path d="M74 446 L296 392 L262 368 L442 344" stroke="#00f0ff" stroke-width="3" opacity="0.65"/>
+    <path d="M1210 462 L982 404 L1016 376 L836 346" stroke="#ff2a6d" stroke-width="3" opacity="0.65"/>
+  </g>
+
+  <!-- 崩碎懸浮黑曜石階梯 -->
+  <g fill="url(#stair08)" stroke="#4c3568" stroke-width="2.5">
+    <polygon points="480,552 800,552 848,582 432,582"/>
+    <polygon points="424,598 856,598 912,632 368,632"/>
+    <polygon points="354,648 926,648 996,720 284,720"/>
+    <!-- 懸浮碎岩 -->
+    <polygon points="154,304 226,288 242,326 172,338"/>
+    <polygon points="1038,292 1122,276 1138,314 1052,328"/>
+  </g>
+
+  <!-- 六枚懸浮「安全碼」六角光環（原初之王開場 6 層安全碼，環繞中央王條悟立繪） -->
+  <g fill="#06192a" fill-opacity="0.65" stroke="#00f0ff" stroke-width="4">
+    <g transform="translate(418, 174)">
+      <polygon points="0,-38 33,-19 33,19 0,38 -33,19 -33,-19"/>
+      <polygon points="0,-24 21,-12 21,12 0,24 -21,12 -21,-12" fill="none" stroke="#fef08a" stroke-width="1.8"/>
+    </g>
+    <g transform="translate(364, 326)">
+      <polygon points="0,-38 33,-19 33,19 0,38 -33,19 -33,-19"/>
+      <polygon points="0,-24 21,-12 21,12 0,24 -21,12 -21,-12" fill="none" stroke="#ff2a6d" stroke-width="1.8"/>
+    </g>
+    <g transform="translate(422, 474)">
+      <polygon points="0,-38 33,-19 33,19 0,38 -33,19 -33,-19"/>
+      <polygon points="0,-24 21,-12 21,12 0,24 -21,12 -21,-12" fill="none" stroke="#fef08a" stroke-width="1.8"/>
+    </g>
+    <g transform="translate(862, 174)">
+      <polygon points="0,-38 33,-19 33,19 0,38 -33,19 -33,-19"/>
+      <polygon points="0,-24 21,-12 21,12 0,24 -21,12 -21,-12" fill="none" stroke="#fef08a" stroke-width="1.8"/>
+    </g>
+    <g transform="translate(916, 326)">
+      <polygon points="0,-38 33,-19 33,19 0,38 -33,19 -33,-19"/>
+      <polygon points="0,-24 21,-12 21,12 0,24 -21,12 -21,-12" fill="none" stroke="#ff2a6d" stroke-width="1.8"/>
+    </g>
+    <g transform="translate(858, 474)">
+      <polygon points="0,-38 33,-19 33,19 0,38 -33,19 -33,-19"/>
+      <polygon points="0,-24 21,-12 21,12 0,24 -21,12 -21,-12" fill="none" stroke="#fef08a" stroke-width="1.8"/>
+    </g>
+  </g>
+
+  <!-- 中央王者光環背板（襯托原初之王：王條悟遊戲原立繪） -->
+  <g transform="translate(640, 322)" fill="none">
+    <circle r="214" stroke="url(#neonRay)" stroke-width="3.5" stroke-dasharray="20 8" opacity="0.88"/>
+    <circle r="176" stroke="#fde047" stroke-width="2" opacity="0.6"/>
+  </g>
+
+  <!-- 前景左側挑戰者背影剪影 -->
+  <g transform="translate(154, 466)">
+    <path d="M24 62 C6 112 -2 178 4 244 L86 226 L124 246 C126 184 114 114 96 62 Z" fill="#111524" stroke="#00f0ff" stroke-width="2.5"/>
+    <path d="M36 52 C42 20 82 20 88 52 L74 68 L48 68 Z" fill="#111524" stroke="#00f0ff" stroke-width="2.5"/>
+    <polygon points="94,104 216,42 224,52 104,118" fill="#bae6fd" stroke="#00f0ff" stroke-width="2"/>
+  </g>
+
+  <text x="640" y="688" text-anchor="middle" fill="#67e8f9" opacity="0.86" font-family="monospace" font-size="17" font-weight="800" letter-spacing="6">ACT III · PRIMORDIAL KING · YOU ARE THE CHALLENGER+</text>
+  <rect x="14" y="14" width="1252" height="692" rx="10" fill="none" stroke="#00f0ff" stroke-opacity="0.38" stroke-width="2"/>
+</svg>
