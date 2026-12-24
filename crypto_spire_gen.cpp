@@ -20300,14 +20300,9 @@ function enterMapNode(nodeId, opts = {}) {
     if (G.isMultiplayer && opts.fromMpServer) {
       if (MP.isHost || !MP.connected || mpOnlinePlayerCount() <= 1) {
         const roomData = createEncounterRoomData(roomType);
-        const scale = mpGetPartyHpScale();
-        if (scale > 1 && Array.isArray(roomData.enemies)) {
-          roomData.enemies.forEach(e => {
-            e.maxHp = Math.max(1, Math.round(e.maxHp * scale));
-            e.hp = e.maxHp;
-          });
-        }
-        roomData._mpPartyScale = scale;
+        roomData._mpPartyCount = Math.max(1, Math.min(4, mpOnlinePlayerCount() || MP.players.length || 1));
+        roomData._mpPartyScale = mpGetPartyHpScale(roomType, roomData._mpPartyCount);
+        roomData._mpBlockScale = mpGetPartyBlockScale(roomData._mpPartyCount);
         roomData._mpBroadcastInit = !!(MP.isHost && MP.connected);
         saveFloorSnapshot('combat', roomData);
         startCombatFromSnapshot(roomData);
@@ -21229,6 +21224,9 @@ async function startCombatFromSnapshot(roomData) {
       else if (act1Dread.id === 'dread_mitm' || act1Dread.id === 'dread_twins') e.artifact += 1;
       else if (act1Dread.id === 'dread_inquisitor') e.block += 10;
       else if (act1Dread.id === 'dread_automaton') { e.str += 1; e.block += 6; }
+    }
+    if (!mpCanonical && G.isMultiplayer && (roomData._mpPartyCount || 1) >= 2) {
+      mpApplyPartyEnemyScaling(e, roomData._mpPartyCount, roomData._mpPartyScale, roomData._mpBlockScale);
     }
     rollEnemyIntent(e);
   });
@@ -32737,9 +32735,41 @@ function mpOnlineAliveCount() {
   return MP.players.filter(p => p && p.online !== false && p.state?.alive !== false).length;
 }
 
-function mpGetPartyHpScale() {
-  const n = Math.max(1, Math.min(4, mpOnlinePlayerCount() || MP.players.length || 1));
-  return [1, 1, 1.75, 2.4, 3.0][n] || 1;
+function mpGetPartyHpScale(roomType = 'enemy', partyCount = null) {
+  const n = Math.max(1, Math.min(4, partyCount || mpOnlinePlayerCount() || MP.players.length || 1));
+  const isBossOrElite = ['elite', 'boss', 'final_boss', 'rift_boss', 'primordial_boss'].includes(roomType);
+  const table = isBossOrElite ? [1, 1, 2.3, 3.6, 5.0] : [1, 1, 2.0, 3.1, 4.2];
+  return table[n] || 1;
+}
+
+function mpGetPartyBlockScale(partyCount = null) {
+  const n = Math.max(1, Math.min(4, partyCount || mpOnlinePlayerCount() || MP.players.length || 1));
+  return [1, 1, 1.5, 2.25, 3.0][n] || 1;
+}
+
+function mpApplyPartyEnemyScaling(e, partyCount, hpScale, blockScale) {
+  const n = Math.max(1, Math.min(4, Number(partyCount) || 1));
+  if (!e || n < 2) return e;
+  const hScale = Number(hpScale) || 1;
+  const bScale = Number(blockScale) || mpGetPartyBlockScale(n);
+  if (hScale > 1 && e.maxHp !== 1) {
+    e.maxHp = Math.max(1, Math.round(e.maxHp * hScale));
+    e.hp = e.maxHp;
+    if (e.invincibleCap > 0) {
+      e.invincibleCap = Math.floor(e.maxHp / 5);
+      e.invincibleLeft = e.invincibleCap;
+    }
+    if (Number.isFinite(e.bruteThreshold)) {
+      e.bruteThreshold = Math.max(1, Math.round(e.bruteThreshold * hScale));
+    }
+  }
+  if (bScale > 1) {
+    if ((e.blkBase || 0) > 0) e.blkBase = Math.max(1, Math.round(e.blkBase * bScale));
+    if ((e.block || 0) > 0) e.block = Math.max(1, Math.round(e.block * bScale));
+  }
+  if ((e.artifact || 0) > 0) e.artifact = Math.min(8, e.artifact * n);
+  if ((e.safetyCode || 0) > 0) e.safetyCode = e.safetyCode * n;
+  return e;
 }
 
 function mpSerializeEnemy(e) {
@@ -32765,6 +32795,8 @@ function mpSerializeEnemy(e) {
     endingDominion: !!e.endingDominion,
     invincibleCap: e.invincibleCap || 0,
     invincibleLeft: e.invincibleLeft || 0,
+    bruteThreshold: Number.isFinite(e.bruteThreshold) ? e.bruteThreshold : null,
+    bruteDamage: Number.isFinite(e.bruteDamage) ? e.bruteDamage : null,
     coreProtocol: e.coreProtocol || 0,
     coreBurstTurn: e.coreBurstTurn || null,
     riftPhase: e.riftPhase || null,
@@ -32808,6 +32840,8 @@ function mpApplyRemoteEnemies(list) {
           endingDominion: !!remote.endingDominion,
           invincibleCap: remote.invincibleCap || 0,
           invincibleLeft: remote.invincibleLeft || 0,
+          bruteThreshold: Number.isFinite(remote.bruteThreshold) ? remote.bruteThreshold : local.bruteThreshold,
+          bruteDamage: Number.isFinite(remote.bruteDamage) ? remote.bruteDamage : local.bruteDamage,
           coreProtocol: remote.coreProtocol || 0,
           coreBurstTurn: remote.coreBurstTurn || null,
           riftPhase: remote.riftPhase || local.riftPhase,

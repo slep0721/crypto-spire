@@ -155,13 +155,35 @@ const setupBase = (isHost) => {
   ctx.MP.ws = { readyState: 1, send: (s) => sent.push(JSON.parse(s)) };
 };
 
-// 1. Party HP scaling
+// 1. Tiered Party HP / Block / Buff scaling
 setupBase(true);
-assert.strictEqual(sandbox.mpGetPartyHpScale(), 1.75, '2 players should scale enemy HP by 1.75x');
-ctx.MP.players.push({ playerId: 'p3', name: 'P3', heroId: '3DES', isHost: false, online: true, state: { hp: 78, maxHp: 78, alive: true } });
-assert.strictEqual(sandbox.mpGetPartyHpScale(), 2.4, '3 players should scale enemy HP by 2.4x');
-ctx.MP.players.push({ playerId: 'p4', name: 'P4', heroId: 'DES', isHost: false, online: true, state: { hp: 80, maxHp: 80, alive: true } });
-assert.strictEqual(sandbox.mpGetPartyHpScale(), 3.0, '4 players should scale enemy HP by 3.0x');
+assert.strictEqual(sandbox.mpGetPartyHpScale('enemy', 2), 2.0, '2P normal should scale HP by 2.0x');
+assert.strictEqual(sandbox.mpGetPartyHpScale('enemy', 3), 3.1, '3P normal should scale HP by 3.1x');
+assert.strictEqual(sandbox.mpGetPartyHpScale('enemy', 4), 4.2, '4P normal should scale HP by 4.2x');
+assert.strictEqual(sandbox.mpGetPartyHpScale('boss', 2), 2.3, '2P boss should scale HP by 2.3x');
+assert.strictEqual(sandbox.mpGetPartyHpScale('elite', 3), 3.6, '3P elite should scale HP by 3.6x');
+assert.strictEqual(sandbox.mpGetPartyHpScale('primordial_boss', 4), 5.0, '4P primordial boss should scale HP by 5.0x');
+assert.strictEqual(sandbox.mpGetPartyBlockScale(2), 1.5, '2P block scale should be 1.5x');
+assert.strictEqual(sandbox.mpGetPartyBlockScale(3), 2.25, '3P block scale should be 2.25x');
+assert.strictEqual(sandbox.mpGetPartyBlockScale(4), 3.0, '4P block scale should be 3.0x');
+
+const mockBoss = {
+  maxHp: 200, hp: 200, atk: 15, str: 2, blkBase: 10, block: 12,
+  artifact: 3, safetyCode: 6, bruteThreshold: 76, invincibleCap: 40, invincibleLeft: 40, intangible: 1
+};
+sandbox.mpApplyPartyEnemyScaling(mockBoss, 3, 3.6, 2.25);
+assert.strictEqual(mockBoss.maxHp, 720, '3P boss maxHp should scale to 720');
+assert.strictEqual(mockBoss.hp, 720, '3P boss hp should scale to 720');
+assert.strictEqual(mockBoss.invincibleCap, 144, 'invincibleCap should recompute as floor(maxHp/5)');
+assert.strictEqual(mockBoss.invincibleLeft, 144, 'invincibleLeft should match scaled cap');
+assert.strictEqual(mockBoss.bruteThreshold, 274, 'bruteThreshold should scale with hpScale');
+assert.strictEqual(mockBoss.blkBase, 23, 'blkBase should scale with blockScale');
+assert.strictEqual(mockBoss.block, 27, 'initial block should scale with blockScale');
+assert.strictEqual(mockBoss.artifact, 8, 'artifact should scale xN capped at 8');
+assert.strictEqual(mockBoss.safetyCode, 18, 'safetyCode should scale xN');
+assert.strictEqual(mockBoss.atk, 15, 'enemy atk must NOT scale');
+assert.strictEqual(mockBoss.str, 2, 'enemy str must NOT scale');
+assert.strictEqual(mockBoss.intangible, 1, 'enemy intangible must NOT scale');
 
 // 2. Host receives ENEMY_DELTA from teammate -> mutates canonical HP/debuff & broadcasts ENEMY_SYNC
 setupBase(true);
