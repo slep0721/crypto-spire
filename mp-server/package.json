@@ -1,0 +1,15 @@
+{
+  "name": "crypto-spire-mp-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Workers + SQLite Durable Objects relay server for Crypto Spire 2-4 player co-op PvE.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test test/room-logic.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

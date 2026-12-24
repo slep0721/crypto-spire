@@ -1,0 +1,326 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { GameRoomController } from '../src/room-logic.js';
+import {
+  EMPTY_ROOM_TTL_MS,
+  HOST_GRACE_MS,
+  isValidRoomCode,
+  generateRoomCode,
+  normalizeRoomCode,
+  sanitizeName
+} from '../src/protocol.js';
+
+class MockStorage {
+  constructor() {
+    this.map = new Map();
+    this.alarm = null;
+  }
+  async get(key) {
+    const val = this.map.get(key);
+    return val === undefined ? undefined : structuredClone(val);
+  }
+  async put(key, val) {
+    this.map.set(key, structuredClone(val));
+  }
+  async delete(key) {
+    this.map.delete(key);
+  }
+  async deleteAll() {
+    this.map.clear();
+    this.alarm = null;
+  }
+  async setAlarm(when) {
+    this.alarm = when;
+  }
+  async deleteAlarm() {
+    this.alarm = null;
+  }
+}
+
+class MockSocket {
+  constructor(name) {
+    this.name = name;
+    this.sent = [];
+    this.closed = null;
+    this.attachment = null;
+  }
+  send(data) {
+    if (this.closed) throw new Error('Socket closed');
+    this.sent.push(typeof data === 'string' && data.startsWith('{') ? JSON.parse(data) : data);
+  }
+  close(code, reason) {
+    this.closed = { code, reason };
+  }
+  serializeAttachment(val) {
+    this.attachment = structuredClone(val);
+  }
+  deserializeAttachment() {
+    return this.attachment ? structuredClone(this.attachment) : null;
+  }
+  lastOfType(type) {
+    for (let i = this.sent.length - 1; i >= 0; i--) {
+      const m = this.sent[i];
+      if (m && typeof m === 'object' && m.type === type) return m;
+    }
+    return null;
+  }
+  allOfType(type) {
+    return this.sent.filter(m => m && typeof m === 'object' && m.type === type);
+  }
+}
+
+function createHarness() {
+  const storage = new MockStorage();
+  const sockets = new Set();
+  let nowMs = 1_700_000_000_000;
+  let idSeq = 0;
+
+  const makeController = () => new GameRoomController({
+    storage,
+    getWebSockets: () => Array.from(sockets).filter(ws => !ws.closed),
+    setAlarm: (when) => storage.setAlarm(when),
+    deleteAlarm: () => storage.deleteAlarm(),
+    now: () => nowMs,
+    makeId: () => `p${++idSeq}`,
+    makeToken: () => `tok_${idSeq}_${Math.random().toString(36).slice(2, 8)}`,
+    makeSeed: () => 20261224
+  });
+
+  return {
+    storage,
+    sockets,
+    get now() { return nowMs; },
+    advance(ms) { nowMs += ms; },
+    makeController,
+    newSocket(label) {
+      const ws = new MockSocket(label);
+      sockets.add(ws);
+      return ws;
+    }
+  };
+}
+
+test('room code helpers enforce safe 4-char alphabet', () => {
+  for (let i = 0; i < 50; i++) {
+    const code = generateRoomCode();
+    assert.equal(isValidRoomCode(code), true, `Expected valid room code: ${code}`);
+    assert.equal(/[01IO]/.test(code), false);
+  }
+  assert.equal(normalizeRoomCode(' ab-3k '), 'AB3K');
+  assert.equal(isValidRoomCode('AB0K'), false);
+  assert.equal(sanitizeName('  玩家一號\n測試  ').length <= 16, true);
+});
+
+test('lobby flow: create, join up to 4, reject 5th, hero select, ready, start run', async () => {
+  const h = createHarness();
+  const ctrl = h.makeController();
+  await ctrl.initRoom('ABCD');
+
+  const clients = [];
+  for (let i = 0; i < 4; i++) {
+    const ws = h.newSocket(`c${i + 1}`);
+    const res = await ctrl.handleConnect(ws, {
+      roomCode: 'ABCD',
+      name: `朋友${i + 1}`,
+      heroId: ['DES', '3DES', 'AES', 'AES'][i]
+    });
+    assert.equal(res.ok, true);
+    clients.push({ ws, ...res });
+  }
+
+  // First player is host.
+  assert.equal(clients[0].ws.lastOfType('WELCOME').isHost, true);
+  assert.equal(clients[1].ws.lastOfType('WELCOME').isHost, false);
+
+  // 5th player rejected with ROOM_FULL (4002).
+  const extra = h.newSocket('extra');
+  const fullRes = await ctrl.handleConnect(extra, { roomCode: 'ABCD', name: '第五人' });
+  assert.equal(fullRes.ok, false);
+  assert.equal(fullRes.error, 'ROOM_FULL');
+  assert.equal(extra.closed?.code, 4002);
+
+  // Non-host cannot start run.
+  await ctrl.handleMessage(clients[1].ws, JSON.stringify({ type: 'START_RUN' }));
+  assert.equal(clients[1].ws.lastOfType('ERROR')?.code, 'HOST_ONLY');
+
+  // Hero switch & ready.
+  await ctrl.handleMessage(clients[1].ws, JSON.stringify({ type: 'SELECT_HERO', heroId: 'DES' }));
+  await ctrl.handleMessage(clients[1].ws, JSON.stringify({ type: 'SET_READY', ready: true }));
+  const roomUpd = clients[0].ws.lastOfType('ROOM_UPDATE');
+  const p2 = roomUpd.players.find(p => p.playerId === clients[1].playerId);
+  assert.equal(p2.heroId, 'DES');
+  assert.equal(p2.ready, true);
+
+  // Host starts run with deterministic shared seed.
+  await ctrl.handleMessage(clients[0].ws, JSON.stringify({
+    type: 'UPDATE_SETTINGS',
+    settings: { ascension: 3, dreadMode: true, endingMode: false, act1Variant: 'human_city' }
+  }));
+  await ctrl.handleMessage(clients[0].ws, JSON.stringify({ type: 'START_RUN' }));
+  for (const c of clients) {
+    const started = c.ws.lastOfType('RUN_STARTED');
+    assert.equal(started.seed, 20261224);
+    assert.equal(started.settings.ascension, 3);
+    assert.equal(started.settings.act1Variant, 'human_city');
+  }
+
+  // New stranger cannot join mid-run.
+  const late = h.newSocket('late');
+  const lateRes = await ctrl.handleConnect(late, { roomCode: 'ABCD', name: '遲到者' });
+  assert.equal(lateRes.ok, false);
+  assert.equal(late.closed?.code, 4003);
+});
+
+test('simultaneous turn ready, dead/offline handling, combat relay, and map vote', async () => {
+  const h = createHarness();
+  const ctrl = h.makeController();
+  await ctrl.initRoom('K7QM');
+
+  const p1 = h.newSocket('p1');
+  const p2 = h.newSocket('p2');
+  const p3 = h.newSocket('p3');
+  const r1 = await ctrl.handleConnect(p1, { roomCode: 'K7QM', name: 'Host', heroId: 'DES' });
+  const r2 = await ctrl.handleConnect(p2, { roomCode: 'K7QM', name: 'Ally2', heroId: 'AES' });
+  const r3 = await ctrl.handleConnect(p3, { roomCode: 'K7QM', name: 'Ally3', heroId: '3DES' });
+
+  await ctrl.handleMessage(p1, JSON.stringify({ type: 'START_RUN', seed: 999 }));
+
+  // Map vote and host enter node.
+  await ctrl.handleMessage(p2, JSON.stringify({ type: 'MAP_VOTE', nodeId: 'n_1_2' }));
+  assert.equal(p1.lastOfType('MAP_VOTES_UPDATE').votes[r2.playerId], 'n_1_2');
+  await ctrl.handleMessage(p1, JSON.stringify({
+    type: 'ENTER_NODE',
+    nodeId: 'n_1_2',
+    floor: 1,
+    act: 1,
+    roomKind: 'normal'
+  }));
+  assert.equal(p2.lastOfType('NODE_ENTERED').votesCleared, true);
+
+  // Player 3 is knocked out (alive: false) — only alive online players block End Turn.
+  await ctrl.handleMessage(p3, JSON.stringify({
+    type: 'PLAYER_STATE',
+    state: { hp: 0, maxHp: 78, block: 0, alive: false }
+  }));
+  await ctrl.handleMessage(p1, JSON.stringify({ type: 'TURN_READY', ready: true }));
+  assert.equal(p1.lastOfType('TURN_READY_UPDATE').allAliveReady, false);
+
+  await ctrl.handleMessage(p2, JSON.stringify({ type: 'TURN_READY', ready: true }));
+  const allReady = p1.lastOfType('TURN_READY_UPDATE');
+  assert.equal(allReady.allAliveReady, true);
+  assert.equal(allReady.aliveOnlineCount, 2);
+  assert.equal(allReady.readyAliveCount, 2);
+
+  // Unicast ENEMY_ACTION to host only (p3 should NOT receive it).
+  const p3CombatBefore = p3.allOfType('COMBAT_EVENT').length;
+  await ctrl.handleMessage(p2, JSON.stringify({
+    type: 'COMBAT_RELAY',
+    toPlayerId: r1.playerId,
+    event: 'ENEMY_ACTION',
+    payload: { targetIdx: 0, damage: 18 }
+  }));
+  assert.equal(p1.lastOfType('COMBAT_EVENT').event, 'ENEMY_ACTION');
+  assert.equal(p3.allOfType('COMBAT_EVENT').length, p3CombatBefore);
+
+  // Broadcast ROUND_START resets turnReady flags automatically.
+  await ctrl.handleMessage(p1, JSON.stringify({
+    type: 'COMBAT_RELAY',
+    event: 'ROUND_START',
+    payload: { round: 2 },
+    echo: true
+  }));
+  assert.equal(p2.lastOfType('COMBAT_EVENT').event, 'ROUND_START');
+  assert.equal(p1.lastOfType('COMBAT_EVENT').seq, 2);
+
+  // Plain-text ping fallback.
+  await ctrl.handleMessage(p2, 'ping');
+  assert.equal(p2.sent[p2.sent.length - 1], 'pong');
+
+  // Emote broadcasts to everyone.
+  await ctrl.handleMessage(p2, JSON.stringify({ type: 'EMOTE', emoteId: 'vuln', text: '我先上易傷！' }));
+  assert.equal(p1.lastOfType('EMOTE_EVENT').text, '我先上易傷！');
+});
+
+test('hibernation wake-up and reconnect token preserve room state and host snapshot', async () => {
+  const h = createHarness();
+  let ctrl = h.makeController();
+  await ctrl.initRoom('W4TZ');
+
+  const p1 = h.newSocket('p1');
+  const p2 = h.newSocket('p2');
+  const r1 = await ctrl.handleConnect(p1, { roomCode: 'W4TZ', name: '房主', heroId: 'AES' });
+  const r2 = await ctrl.handleConnect(p2, { roomCode: 'W4TZ', name: '夥伴', heroId: 'DES' });
+
+  await ctrl.handleMessage(p1, JSON.stringify({ type: 'START_RUN', seed: 4242 }));
+  await ctrl.handleMessage(p1, JSON.stringify({
+    type: 'HOST_SNAPSHOT',
+    snapshot: { floor: 5, enemies: [{ id: 'en_boss', hp: 310 }] }
+  }));
+  assert.equal(p1.lastOfType('HOST_SNAPSHOT_ACK').savedAt, h.now);
+
+  // Simulate Durable Object hibernation: destroy in-memory controller instance.
+  ctrl = h.makeController();
+
+  // P2 drops and reconnects using token after hibernation wake.
+  p2.close(1006, 'Network drop');
+  await ctrl.handleDisconnect(p2);
+
+  const p2New = h.newSocket('p2-rejoin');
+  const rejoin = await ctrl.handleConnect(p2New, {
+    roomCode: 'W4TZ',
+    playerId: r2.playerId,
+    token: r2.reconnectToken
+  });
+  assert.equal(rejoin.ok, true);
+  assert.equal(rejoin.isRejoin, true);
+  const welcome = p2New.lastOfType('WELCOME');
+  assert.equal(welcome.room.seed, 4242);
+  assert.equal(welcome.hostSnapshot.data.floor, 5);
+  assert.equal(welcome.players.length, 2);
+  assert.equal(welcome.players.find(p => p.playerId === r2.playerId).online, true);
+
+  // Host drops and grace period expires -> P2 promoted to host automatically.
+  p1.close(1006, 'Wifi drop');
+  await ctrl.handleDisconnect(p1);
+  assert.equal(ctrl.room.pendingHostMigrationAt, h.now + HOST_GRACE_MS);
+
+  h.advance(HOST_GRACE_MS + 100);
+  ctrl = h.makeController(); // another hibernation wake before alarm
+  await ctrl.handleAlarm();
+
+  assert.equal(p2New.lastOfType('HOST_CHANGED').hostId, r2.playerId);
+
+  // Now P2 (new host) can execute host-only action: RESTART_LOBBY.
+  await ctrl.handleMessage(p2New, JSON.stringify({ type: 'RESTART_LOBBY' }));
+  assert.equal(p2New.lastOfType('ROOM_UPDATE').room.status, 'lobby');
+});
+
+test('explicit LEAVE, KICK, and empty room TTL expiry cleanup', async () => {
+  const h = createHarness();
+  const ctrl = h.makeController();
+  await ctrl.initRoom('R8NP');
+
+  const p1 = h.newSocket('p1');
+  const p2 = h.newSocket('p2');
+  const p3 = h.newSocket('p3');
+  const r1 = await ctrl.handleConnect(p1, { roomCode: 'R8NP', name: 'A' });
+  const r2 = await ctrl.handleConnect(p2, { roomCode: 'R8NP', name: 'B' });
+  const r3 = await ctrl.handleConnect(p3, { roomCode: 'R8NP', name: 'C' });
+
+  // Host kicks P3.
+  await ctrl.handleMessage(p1, JSON.stringify({ type: 'KICK', targetPlayerId: r3.playerId }));
+  assert.equal(p3.lastOfType('KICKED')?.type, 'KICKED');
+  assert.equal(p3.closed?.code, 4005);
+  assert.equal(ctrl.room.playerOrder.length, 2);
+
+  // Host leaves explicitly -> P2 promoted immediately.
+  await ctrl.handleMessage(p1, JSON.stringify({ type: 'LEAVE' }));
+  assert.equal(p2.lastOfType('HOST_CHANGED').hostId, r2.playerId);
+  assert.equal(p2.lastOfType('PLAYER_LEFT').playerId, r1.playerId);
+
+  // Last player leaves -> empty room TTL alarm cleans storage completely.
+  await ctrl.handleMessage(p2, JSON.stringify({ type: 'LEAVE' }));
+  h.advance(EMPTY_ROOM_TTL_MS + 1000);
+  await ctrl.handleAlarm();
+  assert.equal(await h.storage.get('room'), undefined);
+});
