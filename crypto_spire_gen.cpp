@@ -7761,6 +7761,217 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
   .tl-reward-box { padding: 9px 11px; margin-top: 10px; }
   .tl-reward-card-preview { transform: scale(0.72); margin: -26px -26px -26px 0; }
 }
+/* ==================== 聯機模式大廳 & 共享地圖投票 ==================== */
+#scr-mp-lobby {
+  background:
+    radial-gradient(ellipse at 50% 15%, rgba(56, 189, 248, 0.14) 0%, transparent 52%),
+    radial-gradient(ellipse at 18% 82%, rgba(217, 178, 89, 0.14) 0%, transparent 50%),
+    linear-gradient(180deg, #0b0d14 0%, #111520 55%, #090b10 100%);
+  display: none; flex-direction: column; overflow: hidden;
+  padding: max(12px, var(--safe-t)) max(16px, var(--safe-r)) max(12px, var(--safe-b)) max(16px, var(--safe-l));
+  gap: 10px;
+}
+#scr-mp-lobby.active { display: flex; }
+.mp-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding-bottom: 8px; border-bottom: 1px solid rgba(216, 181, 102, 0.25); flex-shrink: 0;
+}
+.mp-header-center { text-align: center; flex: 1; min-width: 0; }
+.mp-title {
+  font-family: var(--sts-serif); font-size: clamp(1.1rem, 2.5vw, 1.65rem); font-weight: 900;
+  letter-spacing: 2px; color: #fef3c7; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+.mp-subtitle { font-size: 0.76rem; color: #94a3b8; margin-top: 2px; }
+.mp-conn-badge {
+  padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; white-space: nowrap;
+  border: 1px solid rgba(148, 163, 184, 0.35); background: rgba(15, 23, 42, 0.78); color: #cbd5e1;
+}
+.mp-conn-badge.online { border-color: rgba(74, 222, 128, 0.55); color: #86efac; background: rgba(20, 83, 45, 0.4); }
+.mp-conn-badge.busy { border-color: rgba(251, 191, 36, 0.55); color: #fde68a; background: rgba(120, 53, 15, 0.35); }
+.mp-conn-badge.offline { border-color: rgba(248, 113, 113, 0.45); color: #fca5a5; }
+.mp-status-bar {
+  flex-shrink: 0; text-align: center; padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 700;
+  background: rgba(30, 41, 59, 0.85); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0;
+}
+.mp-status-bar[data-kind="error"] { background: rgba(127, 29, 29, 0.55); border-color: rgba(248, 113, 113, 0.6); color: #fecaca; }
+.mp-status-bar[data-kind="ok"] { background: rgba(20, 83, 45, 0.48); border-color: rgba(74, 222, 128, 0.55); color: #bbf7d0; }
+
+.mp-entry-view {
+  flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow-y: auto;
+}
+.mp-panel {
+  width: min(560px, 100%); display: flex; flex-direction: column; gap: 12px;
+  padding: 18px 20px; border-radius: 14px;
+  background: linear-gradient(180deg, rgba(24, 28, 40, 0.92), rgba(14, 17, 26, 0.96));
+  border: 1px solid rgba(216, 181, 102, 0.4); box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+}
+.mp-field { display: flex; flex-direction: column; gap: 6px; }
+.mp-field label { font-size: 0.82rem; color: #fde68a; font-weight: 800; letter-spacing: 0.5px; }
+.mp-input {
+  width: 100%; padding: 9px 12px; border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.4); background: rgba(9, 13, 22, 0.9);
+  color: #f8fafc; font-size: 0.98rem; font-weight: 700; outline: none;
+}
+.mp-input:focus { border-color: #eab308; box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.25); }
+.mp-hero-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.mp-hero-pills.compact { gap: 6px; }
+.mp-hero-pill {
+  flex: 1 1 auto; min-width: 84px; padding: 7px 10px; border-radius: 8px; cursor: pointer;
+  border: 1px solid rgba(148, 163, 184, 0.35); background: rgba(15, 23, 42, 0.78);
+  color: #cbd5e1; font-size: 0.85rem; font-weight: 800; transition: all 0.14s ease;
+}
+.mp-hero-pill.active {
+  border-color: #facc15; background: rgba(161, 98, 7, 0.32); color: #fef08a;
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.28);
+}
+.mp-entry-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 2px; }
+.mp-create-btn { width: 100%; justify-content: center; padding: 10px 14px; font-size: 1rem; }
+.mp-join-row { display: flex; gap: 8px; align-items: stretch; }
+.mp-code-input {
+  flex: 1; text-transform: uppercase; letter-spacing: 5px; text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.15rem;
+}
+.mp-join-btn { flex: 0 0 auto; white-space: nowrap; }
+.mp-entry-tip {
+  font-size: 0.76rem; color: #94a3b8; line-height: 1.45;
+  padding-top: 4px; border-top: 1px dashed rgba(148, 163, 184, 0.22);
+}
+
+.mp-room-view {
+  flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; overflow: hidden;
+}
+.mp-room-strip {
+  flex-shrink: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 14px; border-radius: 10px;
+  background: rgba(19, 24, 36, 0.9); border: 1px solid rgba(216, 181, 102, 0.38);
+}
+.mp-code-group { display: inline-flex; align-items: center; gap: 8px; }
+.mp-code-label { font-size: 0.8rem; color: #94a3b8; font-weight: 700; }
+.mp-room-code-text {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.35rem; font-weight: 900; letter-spacing: 5px; color: #fde047;
+  user-select: text;
+}
+.mp-room-count {
+  padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
+  color: #cbd5e1; background: rgba(51, 65, 85, 0.65);
+}
+.mp-code-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.mp-mini-btn {
+  padding: 5px 10px; border-radius: 7px; border: 1px solid rgba(148, 163, 184, 0.4);
+  background: rgba(15, 23, 42, 0.85); color: #e2e8f0; font-size: 0.78rem; font-weight: 800;
+  cursor: pointer; white-space: nowrap;
+}
+.mp-mini-btn:hover { background: rgba(51, 65, 85, 0.85); }
+.mp-mini-btn.primary { border-color: #facc15; background: rgba(161, 98, 7, 0.55); color: #fef9c3; }
+.mp-mini-btn.danger { border-color: rgba(248, 113, 113, 0.45); color: #fca5a5; }
+
+.mp-player-grid {
+  flex: 1; min-height: 0; display: grid; gap: 10px; overflow-y: auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr)); align-content: center;
+}
+.mp-player-card {
+  position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+  min-height: 120px; padding: 12px; border-radius: 12px;
+  background: linear-gradient(160deg, rgba(25, 31, 46, 0.92), rgba(14, 18, 28, 0.96));
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+.mp-player-card.is-me { border-color: rgba(250, 204, 21, 0.65); box-shadow: 0 0 14px rgba(250, 204, 21, 0.16); }
+.mp-player-card.is-offline { opacity: 0.55; }
+.mp-player-card.empty {
+  align-items: center; justify-content: center; border-style: dashed;
+  color: #64748b; font-size: 0.84rem; font-weight: 700;
+}
+.mp-empty-plus { font-size: 1.5rem; line-height: 1; opacity: 0.6; }
+.mp-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
+.mp-player-name { font-size: 0.9rem; font-weight: 900; color: #f8fafc; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mp-player-name small { color: #fde68a; font-weight: 700; }
+.mp-ready-check { font-size: 1.15rem; line-height: 1; flex-shrink: 0; min-width: 1.2rem; text-align: right; }
+.mp-card-body { display: flex; align-items: center; gap: 10px; }
+.mp-hero-emblem { width: 46px; height: 46px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.mp-hero-emblem svg { width: 100%; height: 100%; }
+.mp-hero-meta { min-width: 0; }
+.mp-hero-name { font-size: 0.86rem; font-weight: 800; }
+.mp-hero-hp { font-size: 0.78rem; color: #cbd5e1; margin-top: 2px; }
+.mp-kick-btn {
+  position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%;
+  border: 1px solid rgba(248, 113, 113, 0.4); background: rgba(127, 29, 29, 0.65); color: #fecaca;
+  font-size: 0.68rem; font-weight: 900; cursor: pointer; display: none;
+}
+.mp-player-card:hover .mp-kick-btn, .mp-player-card:focus-within .mp-kick-btn { display: flex; align-items: center; justify-content: center; }
+.mp-emote-bubble {
+  position: absolute; top: -12px; left: 50%; transform: translateX(-50%); z-index: 4;
+  padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; white-space: nowrap;
+  background: #fef08a; color: #1c1917; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+.mp-room-controls {
+  flex-shrink: 0; display: flex; flex-direction: column; gap: 8px;
+  padding: 10px 12px; border-radius: 10px;
+  background: rgba(15, 20, 32, 0.9); border: 1px solid rgba(148, 163, 184, 0.28);
+}
+.mp-ctrl-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.mp-settings-inline { display: flex; gap: 10px; align-items: center; font-size: 0.8rem; color: #cbd5e1; font-weight: 700; }
+.mp-select {
+  margin-left: 4px; padding: 4px 8px; border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.4); background: #0f172a; color: #f8fafc; font-weight: 700;
+}
+.mp-emote-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.mp-action-group { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+.mp-ready-btn { min-width: 68px; font-size: 1.05rem; }
+.mp-ready-btn.active { border-color: #4ade80; background: rgba(20, 83, 45, 0.65); color: #dcfce7; }
+.mp-start-btn { white-space: nowrap; }
+
+/* 共享地圖投票圖釘與底部小隊列 */
+.mp-vote-pins {
+  position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+  display: inline-flex; gap: 2px; pointer-events: none; z-index: 6;
+}
+.mp-vote-chip {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: rgba(15, 23, 42, 0.95); border: 1.5px solid #fde047;
+  font-size: 0.62rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+.map-node.mp-voted-mine {
+  filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.85));
+}
+.mp-map-bar {
+  position: fixed; left: 50%; bottom: max(8px, var(--safe-b)); transform: translateX(-50%);
+  z-index: 42; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  max-width: calc(100vw - 16px); padding: 6px 10px; border-radius: 12px;
+  background: rgba(12, 16, 26, 0.92); border: 1px solid rgba(216, 181, 102, 0.48);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.62); backdrop-filter: blur(8px);
+}
+.mp-map-bar[hidden] { display: none; }
+.mp-map-left, .mp-map-right, .mp-map-allies { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.mp-map-ally {
+  position: relative; display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+  background: rgba(30, 41, 59, 0.85); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0;
+}
+.mp-map-ally.is-me { border-color: rgba(250, 204, 21, 0.65); }
+.mp-map-ally.is-offline { opacity: 0.5; }
+.mp-map-ally-hp { color: #fca5a5; font-size: 0.7rem; }
+.mp-map-emote {
+  position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+  padding: 1px 6px; border-radius: 999px; font-size: 0.68rem; background: #fef08a; color: #1c1917; white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .mp-player-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-height: 460px) {
+  .home-menu { bottom: 4%; gap: 3px; }
+  .home-menu-btn { padding-block: 4px; font-size: 0.9rem; }
+  #scr-mp-lobby { padding: max(6px, var(--safe-t)) max(10px, var(--safe-r)) max(6px, var(--safe-b)) max(10px, var(--safe-l)); gap: 6px; }
+  .mp-header { padding-bottom: 4px; }
+  .mp-subtitle { display: none; }
+  .mp-panel { padding: 10px 14px; gap: 8px; }
+  .mp-player-card { min-height: 76px; padding: 8px 10px; gap: 4px; }
+  .mp-hero-emblem { width: 34px; height: 34px; }
+  .mp-room-controls { padding: 6px 10px; gap: 5px; }
+}
 )CSS";
 }
 
@@ -7832,6 +8043,7 @@ void writeHTMLBody(std::ofstream& out) {
       <span class="home-save-meta" id="home-save-meta"></span>
     </button>
     <button class="home-menu-btn" onclick="goToCharacterSelect()">⚔️ 開始遊戲</button>
+    <button class="home-menu-btn" id="home-btn-mp" onclick="openMultiplayerLobby()">🌐 聯機模式</button>
     <button class="home-menu-btn" id="home-btn-timeline" onclick="openStoryTimeline()">
       <span class="home-btn-row"><span>📜 故事線</span><span class="timeline-new-badge" id="timeline-new-badge" style="display:none;">NEW</span></span>
     </button>
@@ -7863,6 +8075,106 @@ void writeHTMLBody(std::ofstream& out) {
     <button class="tl-nav-arrow right" type="button" aria-label="向右捲動時間軸" onclick="scrollTimelineTrack(1)">›</button>
   </div>
   <div class="tl-footer-hint">左右拖曳或滑動瀏覽分支紀元節點；點擊節點可閱讀故事、檢視大圖與查看解鎖獎勵</div>
+</section>
+
+<!-- 0.6 聯機模式大廳畫面 -->
+<section id="scr-mp-lobby" class="screen">
+  <div class="mp-header">
+    <button class="action-btn" type="button" onclick="closeMultiplayerLobby()">← 返回</button>
+    <div class="mp-header-center">
+      <div class="mp-title">🌐 聯機模式</div>
+      <div class="mp-subtitle">2–4 人連線共闖密碼學尖塔（跨網路隨開隨玩）</div>
+    </div>
+    <span class="mp-conn-badge offline" id="mp-conn-badge">未連線</span>
+  </div>
+
+  <div class="mp-status-bar" id="mp-status-bar" style="display:none;"></div>
+
+  <!-- 尚未進房：輸入暱稱、選職業、建立或加入房間 -->
+  <div class="mp-entry-view" id="mp-entry-view">
+    <div class="mp-panel">
+      <div class="mp-field">
+        <label for="mp-name-input">你的暱稱</label>
+        <input id="mp-name-input" class="mp-input" type="text" maxlength="16" placeholder="輸入暱稱（最多 16 字）" autocomplete="nickname">
+      </div>
+      <div class="mp-field">
+        <label>初始職業（可重複選擇）</label>
+        <div class="mp-hero-pills">
+          <button type="button" class="mp-hero-pill mp-entry-hero-btn active" data-hero="DES" onclick="mpPickEntryHero('DES')">⚔️ DES 衛士</button>
+          <button type="button" class="mp-hero-pill mp-entry-hero-btn" data-hero="3DES" onclick="mpPickEntryHero('3DES')">🛡️ 3DES 堡壘</button>
+          <button type="button" class="mp-hero-pill mp-entry-hero-btn" data-hero="AES" onclick="mpPickEntryHero('AES')">💠 AES-256</button>
+        </div>
+      </div>
+      <div class="mp-entry-actions">
+        <button type="button" class="action-btn primary mp-create-btn" onclick="mpCreateRoom()">🏠 建立房間</button>
+        <div class="mp-join-row">
+          <input id="mp-code-input" class="mp-input mp-code-input" type="text" maxlength="4" placeholder="4碼房號" autocapitalize="characters" autocomplete="off" onkeydown="if(event.key==='Enter')mpJoinRoom()">
+          <button type="button" class="action-btn mp-join-btn" onclick="mpJoinRoom()">加入房間</button>
+        </div>
+      </div>
+      <div class="mp-entry-tip">💡 目前版本支援：雲端房號組隊、共享隨機種子、同步地圖投票與隊友狀態；同場 2×2 共闘戰鬥將於下一階段接入。</div>
+    </div>
+  </div>
+
+  <!-- 已在房內：房號、4 人玩家格、設定、✅ 與開始 -->
+  <div class="mp-room-view" id="mp-room-view" style="display:none;">
+    <div class="mp-room-strip">
+      <div class="mp-code-group">
+        <span class="mp-code-label">房號</span>
+        <span class="mp-room-code-text" id="mp-room-code-text">----</span>
+        <span class="mp-room-count" id="mp-room-count">1 / 4</span>
+      </div>
+      <div class="mp-code-actions">
+        <button type="button" class="mp-mini-btn" onclick="mpCopyRoomCode()">📋 複製房號</button>
+        <button type="button" class="mp-mini-btn" onclick="mpCopyInviteLink()">🔗 邀請連結</button>
+        <button type="button" class="mp-mini-btn danger" onclick="mpLeaveRoom(false)">離開房間</button>
+      </div>
+    </div>
+
+    <div class="mp-player-grid" id="mp-player-grid"></div>
+
+    <div class="mp-room-controls">
+      <div class="mp-ctrl-row">
+        <div class="mp-hero-pills compact">
+          <button type="button" class="mp-hero-pill mp-room-hero-btn" data-hero="DES" onclick="mpPickEntryHero('DES')">⚔️ DES</button>
+          <button type="button" class="mp-hero-pill mp-room-hero-btn" data-hero="3DES" onclick="mpPickEntryHero('3DES')">🛡️ 3DES</button>
+          <button type="button" class="mp-hero-pill mp-room-hero-btn" data-hero="AES" onclick="mpPickEntryHero('AES')">💠 AES</button>
+        </div>
+        <div class="mp-settings-inline">
+          <label>路線
+            <select id="mp-setting-variant" class="mp-select" onchange="mpUpdateSetting('act1Variant', this.value)">
+              <option value="random">隨機</option>
+              <option value="corridor">密文迴廊</option>
+              <option value="human_city">人類之都</option>
+            </select>
+          </label>
+          <label>進階
+            <select id="mp-setting-asc" class="mp-select" onchange="mpUpdateSetting('ascension', this.value)">
+              <option value="0">A0</option>
+              <option value="1">A1</option>
+              <option value="2">A2</option>
+              <option value="3">A3</option>
+              <option value="4">A4</option>
+              <option value="5">A5</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="mp-ctrl-row mp-ctrl-bottom">
+        <div class="mp-emote-row">
+          <button type="button" class="mp-mini-btn" onclick="mpSendEmote('hi','👋 嗨')">👋 嗨</button>
+          <button type="button" class="mp-mini-btn" onclick="mpSendEmote('go','🔥 衝了')">🔥 衝了</button>
+          <button type="button" class="mp-mini-btn" onclick="mpSendEmote('wait','⏳ 等等')">⏳ 等等</button>
+          <button type="button" class="mp-mini-btn" onclick="mpSendEmote('help','🆘 救命')">🆘 救命</button>
+        </div>
+        <div class="mp-action-group">
+          <button type="button" class="action-btn mp-ready-btn" id="mp-btn-ready" onclick="mpToggleReady()">✅</button>
+          <button type="button" class="action-btn primary mp-start-btn" id="mp-btn-start" onclick="mpStartRun()">⚔️ 開始冒險</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- 故事線 CG 閱讀器彈窗 -->
@@ -7966,6 +8278,7 @@ void writeHTMLBody(std::ofstream& out) {
   </div>
   <button class="ribbon-btn ribbon-left" id="btn-return-loot" hidden onclick="returnToBattleLoot()">↩ 返回戰鬥獎勵</button>
   <button class="ribbon-btn ribbon-left" id="btn-return-shop" style="display:none;" onclick="returnToShop()">💰 返回商店</button>
+  <div id="mp-map-bar" class="mp-map-bar" hidden></div>
 </section>
 
 <!-- 地圖檢視覆蓋層 -->
@@ -13709,6 +14022,10 @@ function createSeededRng(seed) {
   };
 }
 
+function getRunRng() {
+  return (G && typeof G.runRng === 'function') ? G.runRng : Math.random;
+}
+
 function shuffle(arr, rngFn = Math.random) {
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) {
@@ -14010,7 +14327,7 @@ function flashSavedNotice() {
 
 // ==================== SL 樓層快照存取機制 ====================
 function saveFloorSnapshot(phase, roomData = null) {
-  if (!G || G.tutorial) return;
+  if (!G || G.tutorial || G.isMultiplayer) return;
   const elapsedSec = Math.floor((Date.now() - G.startTime) / 1000) + (G.savedElapsedSec || 0);
   const snap = {
     version: 2,
@@ -15394,7 +15711,7 @@ function closeAbandonConfirmModal() {
 
 function saveAndQuit() {
   // SL 核心：戰鬥中絕不覆蓋該層開局快照，保留剛進入本層時的快照！
-  if (G && G.floorSnapshot) {
+  if (G && !G.isMultiplayer && G.floorSnapshot) {
     try { localStorage.setItem(SAVE_KEY, JSON.stringify(G.floorSnapshot)); } catch (e) {}
   }
   closeSettingsModal();
@@ -15455,9 +15772,13 @@ function exitToTitle(wipeSave) {
   actionToken++;
   isBusy = false;
   cancelCardDrag();
-  if (wipeSave && !G?.tutorial) clearSaveData();
+  const wasMp = !!G?.isMultiplayer;
+  if (wipeSave && !G?.tutorial && !wasMp) clearSaveData();
+  if (wasMp && typeof mpLeaveRoom === 'function') mpLeaveRoom(true);
   if (timerHandle) clearInterval(timerHandle);
   G = null;
+  const mpBar = document.getElementById('mp-map-bar');
+  if (mpBar) mpBar.hidden = true;
   renderTutorialGuide();
   closeSettingsModal();
   document.getElementById('sts-topbar').classList.remove('show');
@@ -18379,6 +18700,7 @@ function updateTopBar() {
   document.getElementById('tb-floor').textContent = G.tutorial ? '戰鬥練習' : rText;
   document.getElementById('tb-deck-cnt').textContent = G.deck.length;
   renderPotionBelt();
+  if (G.isMultiplayer && typeof mpSyncLocalState === 'function') mpSyncLocalState();
 
   const rBar = document.getElementById('sts-relic-bar');
   const getRelicCounterVal = rid => {
@@ -19278,8 +19600,13 @@ function renderParchmentMap(canvasId, wrapId, interactive) {
       btn.title = `${roomLabel}（點擊返回商店）`;
       btn.onclick = () => returnToShop();
     }
+    if (interactive && G && G.isMultiplayer && typeof mpDecorateMapNode === 'function') {
+      mpDecorateMapNode(btn, nd.id);
+    }
     canvas.appendChild(btn);
   });
+
+  if (interactive && typeof mpRenderMapBar === 'function') mpRenderMapBar();
 
   const wrap = document.getElementById(wrapId);
   const focusFloor = Math.min(M.totalFloors, G.floor + 1);
@@ -19803,7 +20130,12 @@ function rollUnknownRoom(odds, previousRoomType, rng = Math.random) {
   return { result, nextOdds };
 }
 
-function enterMapNode(nodeId) {
+function enterMapNode(nodeId, opts = {}) {
+  if (G && G.isMultiplayer && !opts.fromMpServer) {
+    if (typeof mpHandleMapNodeClick === 'function') mpHandleMapNodeClick(nodeId);
+    return;
+  }
+  const runRng = (typeof getRunRng === 'function') ? getRunRng() : Math.random;
   G._shopData = null;
   G._returnBattleLoot = null;
   const nd = G.map.nodes[nodeId];
@@ -19825,7 +20157,7 @@ function enterMapNode(nodeId) {
   G.floorsClimbed = getClimbedFloors(G) + 1;
   let roomType = nd.type;
   if (roomType === 'event') {
-    const unknown = rollUnknownRoom(G.unknownOdds, G.lastRoomType);
+    const unknown = rollUnknownRoom(G.unknownOdds, G.lastRoomType, runRng);
     roomType = unknown.result;
     G.unknownOdds = unknown.nextOdds;
     nd.resolvedType = roomType;
@@ -19834,6 +20166,9 @@ function enterMapNode(nodeId) {
   updateTopBar();
 
   if (['enemy', 'elite', 'boss', 'final_boss', 'rift_boss', 'primordial_boss'].includes(roomType)) {
+    if (G.isMultiplayer && opts.fromMpServer) {
+      showFsToast('👥 已同步進入戰鬥節點（同場共闘將於下一階段接入）');
+    }
     const roomData = createEncounterRoomData(roomType);
     // 在戰鬥開始前立即寫入樓層快照（SL 機制：存的是剛進入此層時的血量與滿血敵人！）
     saveFloorSnapshot('combat', roomData);
@@ -19865,9 +20200,9 @@ function enterMapNode(nodeId) {
       (event.id === 'ev_black_poodle' && !G.relics.includes('rel_black_poodle')) ||
       (event.id === 'ev_assembly_court' && !G.relics.includes('rel_classmate_pencilcase'))
         ? [event, event, event] : [event]);
-    const ev = weighted[Math.floor(Math.random() * weighted.length)];
+    const ev = weighted[Math.floor(runRng() * weighted.length)];
     G.usedEvents.push(ev.id);
-    const eventSeed = (Math.floor(Math.random() * 0xFFFFFFFF) >>> 0) || 1;
+    const eventSeed = (Math.floor(runRng() * 0xFFFFFFFF) >>> 0) || 1;
     G.eventSeed = eventSeed;
     G.bathVisits = 0;
     saveFloorSnapshot('event', { eventId: ev.id, eventSeed });
@@ -19891,6 +20226,7 @@ function finishNode() {
 function getEnemyTmpl(id) { return GAME_DATA.enemies.find(e => e.id === id); }
 
 function createEncounterRoomData(kind, bossPhase = 1, forcedEnemy = null) {
+  const runRng = (typeof getRunRng === 'function') ? getRunRng() : Math.random;
   const ratio = G.floor / G.map.totalFloors;
   const asc4 = ((G.ascension || 0) >= 4);
   const makeEnemy = (id, scale) => {
@@ -19912,7 +20248,7 @@ function createEncounterRoomData(kind, bossPhase = 1, forcedEnemy = null) {
     if (id === 'en_kpa') atk = asc4 ? 17 : 14;
     else if (id === 'en_boss') atk = asc4 ? 21 : t.baseAtk;
     const blkMul = (asc4 && !isAct2Unit) ? 1.15 : 1;
-    const isMingen = (id === 'en_kpa') && (Math.random() < 0.5);
+    const isMingen = (id === 'en_kpa') && (runRng() < 0.5);
     return {
       ...t,
       name: isMingen ? '名恩獵手' : t.name,
@@ -31238,11 +31574,885 @@ function installTouchZoomGuard() {
   syncAppViewportHeight();
 }
 
+// ==================== 聯機模式（Cloudflare WebSocket + 共享地圖投票） ====================
+const MP_DEFAULT_SERVER_URL = 'https://crypto-spire-mp.franky33434010.workers.dev';
+const MP_NAME_KEY = 'crypto_spire_mp_name_v1';
+const MP_HERO_META = {
+  DES:   { name: 'DES 衛士',       short: 'DES',  icon: '⚔️', color: '#e8c76e' },
+  '3DES':{ name: '3DES 堡壘',      short: '3DES', icon: '🛡️', color: '#bfa0d9' },
+  AES:   { name: 'AES-256 矩陣師', short: 'AES',  icon: '💠', color: '#82bacc' }
+};
+const MP_EMOTES = [
+  { id: 'hi',    label: '👋 嗨' },
+  { id: 'go',    label: '🔥 衝了' },
+  { id: 'wait',  label: '⏳ 等等' },
+  { id: 'help',  label: '🆘 救命' }
+];
+
+const MP = {
+  serverUrl: MP_DEFAULT_SERVER_URL,
+  ws: null,
+  connected: false,
+  connecting: false,
+  shouldReconnect: false,
+  reconnectAttempts: 0,
+  reconnectTimer: null,
+  pingTimer: null,
+  roomCode: '',
+  playerId: '',
+  reconnectToken: '',
+  isHost: false,
+  localHeroId: 'DES',
+  localName: '',
+  room: null,
+  players: [],
+  votes: {},
+  selectedNodeId: null,
+  lastSyncedStateSig: '',
+  syncThrottleTimer: null,
+  statusText: '',
+  statusKind: 'info',
+  emotes: {}, // playerId -> { text, ts, timer }
+  initialized: false
+};
+
+function mpEsc(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function mpGetServerUrl() {
+  try {
+    const qp = new URLSearchParams(window.location.search).get('mpServer');
+    if (qp && /^https?:\/\/[^/]+/i.test(qp.trim())) {
+      return qp.trim().replace(/\/+$/, '');
+    }
+  } catch (e) {}
+  return MP_DEFAULT_SERVER_URL;
+}
+
+function mpToWsUrl(httpBase, path) {
+  const wsBase = httpBase.replace(/^https:/i, 'wss:').replace(/^http:/i, 'ws:');
+  return wsBase.replace(/\/+$/, '') + path;
+}
+
+function mpNormalizeCode(raw) {
+  return String(raw || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+}
+
+function mpLoadSavedName() {
+  try {
+    const saved = localStorage.getItem(MP_NAME_KEY);
+    if (saved && saved.trim()) return saved.trim().slice(0, 16);
+  } catch (e) {}
+  return '';
+}
+
+function mpSaveName(name) {
+  const cleaned = String(name || '').trim().slice(0, 16);
+  MP.localName = cleaned;
+  try {
+    if (cleaned) localStorage.setItem(MP_NAME_KEY, cleaned);
+  } catch (e) {}
+  return cleaned;
+}
+
+function mpSetStatus(text, kind = 'info') {
+  MP.statusText = text || '';
+  MP.statusKind = kind;
+  const el = document.getElementById('mp-status-bar');
+  if (!el) return;
+  el.textContent = MP.statusText;
+  el.dataset.kind = kind;
+  el.style.display = MP.statusText ? 'block' : 'none';
+}
+
+function mpGetLocalPlayer() {
+  return MP.players.find(p => p.playerId === MP.playerId) || null;
+}
+
+function mpClearTimers() {
+  if (MP.pingTimer) { clearInterval(MP.pingTimer); MP.pingTimer = null; }
+  if (MP.reconnectTimer) { clearTimeout(MP.reconnectTimer); MP.reconnectTimer = null; }
+  if (MP.syncThrottleTimer) { clearTimeout(MP.syncThrottleTimer); MP.syncThrottleTimer = null; }
+}
+
+function mpInitUI() {
+  if (MP.initialized) return;
+  MP.initialized = true;
+  MP.serverUrl = mpGetServerUrl();
+  MP.localName = mpLoadSavedName();
+  const nameInput = document.getElementById('mp-name-input');
+  if (nameInput && MP.localName) nameInput.value = MP.localName;
+  try {
+    const roomParam = mpNormalizeCode(new URLSearchParams(window.location.search).get('room') || '');
+    const codeInput = document.getElementById('mp-code-input');
+    if (roomParam && codeInput) codeInput.value = roomParam;
+  } catch (e) {}
+}
+
+function openMultiplayerLobby() {
+  mpInitUI();
+  showScreen('scr-mp-lobby');
+  mpRenderLobby();
+  const codeInput = document.getElementById('mp-code-input');
+  if (!MP.roomCode && codeInput && codeInput.value.trim().length === 4) {
+    mpSetStatus(`已帶入房號 ${mpNormalizeCode(codeInput.value)}，點「加入」即可進房`, 'info');
+  } else if (!MP.roomCode) {
+    mpSetStatus('', 'info');
+  }
+}
+
+function closeMultiplayerLobby() {
+  if (MP.roomCode && MP.room?.status === 'in_run' && G && G.isMultiplayer) {
+    showScreen('scr-map');
+    return;
+  }
+  if (MP.roomCode) {
+    mpLeaveRoom(false);
+  }
+  showScreen('scr-home');
+}
+
+function mpReadInputs() {
+  const nameEl = document.getElementById('mp-name-input');
+  const codeEl = document.getElementById('mp-code-input');
+  const rawName = nameEl ? nameEl.value : MP.localName;
+  const saved = mpSaveName(rawName) || '挑戰者';
+  const code = codeEl ? mpNormalizeCode(codeEl.value) : '';
+  return { name: saved, code };
+}
+
+function mpPickEntryHero(heroId) {
+  if (!MP_HERO_META[heroId]) return;
+  MP.localHeroId = heroId;
+  if (MP.connected && MP.room?.status === 'lobby') {
+    mpSend({ type: 'SELECT_HERO', heroId });
+  }
+  mpRenderLobby();
+}
+
+async function mpCreateRoom() {
+  mpInitUI();
+  if (MP.connecting) return;
+  const { name } = mpReadInputs();
+  MP.connecting = true;
+  mpSetStatus('正在建立房間...', 'info');
+  mpRenderLobby();
+  try {
+    const res = await fetch(`${MP.serverUrl}/api/rooms`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ settings: { ascension: 0, act1Variant: 'random' } })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.roomCode) {
+      throw new Error(data.error || `HTTP ${res.status}`);
+    }
+    MP.roomCode = data.roomCode;
+    MP.playerId = '';
+    MP.reconnectToken = '';
+    MP.shouldReconnect = true;
+    MP.connecting = false;
+    mpConnectWs({ roomCode: data.roomCode, name, heroId: MP.localHeroId });
+  } catch (err) {
+    MP.connecting = false;
+    mpSetStatus(`建立房間失敗：${err.message || '請檢查網路連線'}`, 'error');
+    mpRenderLobby();
+  }
+}
+
+async function mpJoinRoom() {
+  mpInitUI();
+  if (MP.connecting) return;
+  const { name, code } = mpReadInputs();
+  if (code.length !== 4) {
+    mpSetStatus('請輸入 4 碼房號', 'error');
+    return;
+  }
+  MP.connecting = true;
+  mpSetStatus(`正在檢查房間 ${code}...`, 'info');
+  mpRenderLobby();
+  try {
+    const res = await fetch(`${MP.serverUrl}/api/rooms/${encodeURIComponent(code)}`);
+    const data = await res.json();
+    if (!res.ok || !data.exists) {
+      MP.connecting = false;
+      mpSetStatus(`找不到房間 ${code}（可能已過期或輸錯）`, 'error');
+      mpRenderLobby();
+      return;
+    }
+    if (data.status !== 'lobby') {
+      MP.connecting = false;
+      mpSetStatus(`房間 ${code} 已經開始冒險`, 'error');
+      mpRenderLobby();
+      return;
+    }
+    if (data.playerCount >= (data.maxPlayers || 4)) {
+      MP.connecting = false;
+      mpSetStatus(`房間 ${code} 已滿（4/4）`, 'error');
+      mpRenderLobby();
+      return;
+    }
+    MP.roomCode = code;
+    MP.playerId = '';
+    MP.reconnectToken = '';
+    MP.shouldReconnect = true;
+    MP.connecting = false;
+    mpConnectWs({ roomCode: code, name, heroId: MP.localHeroId });
+  } catch (err) {
+    MP.connecting = false;
+    mpSetStatus(`加入失敗：${err.message || '請檢查網路連線'}`, 'error');
+    mpRenderLobby();
+  }
+}
+
+function mpConnectWs({ roomCode, name, heroId, pid = '', token = '' }) {
+  mpClearTimers();
+  if (MP.ws) {
+    try { MP.ws.onclose = null; MP.ws.close(1000, 'Switching'); } catch (e) {}
+    MP.ws = null;
+  }
+  MP.connecting = true;
+  const qs = new URLSearchParams();
+  if (name) qs.set('name', name);
+  if (heroId) qs.set('hero', heroId);
+  if (pid && token) {
+    qs.set('pid', pid);
+    qs.set('token', token);
+  }
+  const wsUrl = mpToWsUrl(MP.serverUrl, `/ws/${encodeURIComponent(roomCode)}?${qs.toString()}`);
+  mpSetStatus(`連線房間 ${roomCode} 中...`, 'info');
+  mpRenderLobby();
+
+  let socket;
+  try {
+    socket = new WebSocket(wsUrl);
+  } catch (err) {
+    MP.connecting = false;
+    mpSetStatus('目前環境不支援 WebSocket 連線', 'error');
+    mpRenderLobby();
+    return;
+  }
+  MP.ws = socket;
+
+  socket.onopen = () => {
+    MP.connecting = false;
+    MP.connected = true;
+    MP.reconnectAttempts = 0;
+    MP.pingTimer = setInterval(() => {
+      if (MP.ws && MP.ws.readyState === 1) {
+        try { MP.ws.send('ping'); } catch (e) {}
+      }
+    }, 25000);
+    mpRenderLobby();
+    mpRenderMapBar();
+  };
+
+  socket.onmessage = (ev) => {
+    if (ev.data === 'pong') return;
+    let msg;
+    try { msg = JSON.parse(ev.data); } catch { return; }
+    mpHandleServerMessage(msg);
+  };
+
+  socket.onerror = () => {
+    if (MP.connected) {
+      mpSetStatus('連線不穩，嘗試重新連線中...', 'error');
+    }
+  };
+
+  socket.onclose = (ev) => {
+    MP.connected = false;
+    MP.connecting = false;
+    if (MP.pingTimer) { clearInterval(MP.pingTimer); MP.pingTimer = null; }
+    if (!MP.shouldReconnect || [1000, 4001, 4002, 4003, 4004, 4005, 4006].includes(ev.code)) {
+      if (ev.code === 4005) {
+        mpResetLocalState('你已被房主移出房間', 'error');
+      } else if (ev.code === 4006) {
+        mpResetLocalState('房間已逾時關閉', 'error');
+      }
+      mpRenderLobby();
+      mpRenderMapBar();
+      return;
+    }
+    if (MP.reconnectAttempts < 5 && MP.roomCode && MP.playerId && MP.reconnectToken) {
+      const delay = Math.min(8000, 1000 * Math.pow(1.6, MP.reconnectAttempts));
+      MP.reconnectAttempts++;
+      mpSetStatus(`連線中斷，${(delay / 1000).toFixed(1)} 秒後自動重連...`, 'error');
+      mpRenderLobby();
+      mpRenderMapBar();
+      MP.reconnectTimer = setTimeout(() => {
+        if (!MP.shouldReconnect) return;
+        mpConnectWs({
+          roomCode: MP.roomCode,
+          name: MP.localName,
+          heroId: MP.localHeroId,
+          pid: MP.playerId,
+          token: MP.reconnectToken
+        });
+      }, delay);
+    } else {
+      mpSetStatus('連線已中斷，請重新加入房間', 'error');
+      mpRenderLobby();
+      mpRenderMapBar();
+    }
+  };
+}
+
+function mpSend(obj) {
+  if (!MP.ws || MP.ws.readyState !== 1) return false;
+  try {
+    MP.ws.send(JSON.stringify(obj));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function mpResetLocalState(statusMsg = '', statusKind = 'info') {
+  mpClearTimers();
+  MP.shouldReconnect = false;
+  MP.connected = false;
+  MP.connecting = false;
+  MP.ws = null;
+  MP.roomCode = '';
+  MP.playerId = '';
+  MP.reconnectToken = '';
+  MP.isHost = false;
+  MP.room = null;
+  MP.players = [];
+  MP.votes = {};
+  MP.selectedNodeId = null;
+  MP.lastSyncedStateSig = '';
+  MP.emotes = {};
+  mpSetStatus(statusMsg, statusKind);
+}
+
+function mpLeaveRoom(silent = false) {
+  MP.shouldReconnect = false;
+  if (MP.ws && MP.ws.readyState === 1) {
+    try { MP.ws.send(JSON.stringify({ type: 'LEAVE' })); } catch (e) {}
+    try { MP.ws.onclose = null; MP.ws.close(1000, 'Leave'); } catch (e) {}
+  }
+  const wasInMpRun = !!(G && G.isMultiplayer);
+  mpResetLocalState('', 'info');
+  const mapBar = document.getElementById('mp-map-bar');
+  if (mapBar) mapBar.hidden = true;
+  if (!silent) {
+    if (wasInMpRun) {
+      exitToTitle(false);
+    } else {
+      mpRenderLobby();
+    }
+  }
+}
+
+function mpHandleServerMessage(msg) {
+  if (!msg || typeof msg !== 'object') return;
+  switch (msg.type) {
+    case 'WELCOME':
+      MP.playerId = msg.playerId;
+      MP.reconnectToken = msg.reconnectToken;
+      MP.isHost = !!msg.isHost;
+      MP.room = msg.room || null;
+      MP.players = Array.isArray(msg.players) ? msg.players : [];
+      MP.votes = (msg.room && msg.room.votes) ? { ...msg.room.votes } : {};
+      const me = mpGetLocalPlayer();
+      if (me?.heroId) MP.localHeroId = me.heroId;
+      mpSetStatus(msg.isRejoin ? '已重新連回房間' : '', 'ok');
+      mpRenderLobby();
+      mpRenderMapBar();
+      break;
+
+    case 'ROOM_UPDATE':
+      MP.room = msg.room || MP.room;
+      MP.players = Array.isArray(msg.players) ? msg.players : MP.players;
+      MP.isHost = !!(MP.room && MP.room.hostId === MP.playerId);
+      if (MP.room?.votes) MP.votes = { ...MP.room.votes };
+      mpRenderLobby();
+      mpRenderMapBar();
+      mpRefreshMapVotePins();
+      break;
+
+    case 'HOST_CHANGED':
+      MP.isHost = msg.hostId === MP.playerId;
+      if (MP.isHost) showFsToast('👑 你已接手成為房主');
+      mpRenderLobby();
+      mpRenderMapBar();
+      break;
+
+    case 'PLAYER_JOINED':
+      if (msg.player?.name) showFsToast(`👋 ${msg.player.name} 加入房間`);
+      break;
+
+    case 'PLAYER_LEFT':
+      showFsToast('有隊友離開了房間');
+      break;
+
+    case 'MAP_VOTES_UPDATE':
+      MP.votes = msg.votes ? { ...msg.votes } : {};
+      mpRefreshMapVotePins();
+      mpRenderMapBar();
+      break;
+
+    case 'RUN_STARTED':
+      startMultiplayerRun(msg);
+      break;
+
+    case 'NODE_ENTERED':
+      MP.votes = {};
+      MP.selectedNodeId = null;
+      if (G && G.isMultiplayer && msg.nodeId) {
+        enterMapNode(msg.nodeId, { fromMpServer: true });
+      }
+      break;
+
+    case 'PLAYER_STATE_UPDATE': {
+      const target = MP.players.find(p => p.playerId === msg.playerId);
+      if (target && msg.state) {
+        target.state = msg.state;
+        mpRenderMapBar();
+      }
+      break;
+    }
+
+    case 'EMOTE_EVENT':
+      mpShowEmote(msg.fromPlayerId, msg.text || msg.emoteId || '👋');
+      break;
+
+    case 'KICKED':
+      mpResetLocalState(msg.reason || '你已被房主移出房間', 'error');
+      mpRenderLobby();
+      break;
+
+    case 'ROOM_CLOSED':
+      mpResetLocalState(msg.reason || '房間已關閉', 'error');
+      mpRenderLobby();
+      break;
+
+    case 'ERROR':
+      mpSetStatus(msg.message || msg.code || '發生錯誤', 'error');
+      if (G && G.isMultiplayer) showFsToast(`⚠️ ${msg.message || '連線操作失敗'}`);
+      break;
+  }
+}
+
+function mpShowEmote(playerId, text) {
+  const prev = MP.emotes[playerId];
+  if (prev?.timer) clearTimeout(prev.timer);
+  const timer = setTimeout(() => {
+    delete MP.emotes[playerId];
+    mpRenderLobby();
+    mpRenderMapBar();
+  }, 2800);
+  MP.emotes[playerId] = { text: String(text || '').slice(0, 40), ts: Date.now(), timer };
+  mpRenderLobby();
+  mpRenderMapBar();
+  const sender = MP.players.find(p => p.playerId === playerId);
+  if (currentScreenId === 'scr-map' && sender) {
+    showFsToast(`${sender.name}：${text}`);
+  }
+}
+
+function mpToggleReady() {
+  const me = mpGetLocalPlayer();
+  if (!me || MP.room?.status !== 'lobby') return;
+  mpSend({ type: 'SET_READY', ready: !me.ready });
+}
+
+function mpUpdateSetting(key, value) {
+  if (!MP.isHost || !MP.room || MP.room.status !== 'lobby') return;
+  const next = { ...(MP.room.settings || {}) };
+  if (key === 'ascension') next.ascension = Number(value) || 0;
+  if (key === 'act1Variant') next.act1Variant = String(value || 'random');
+  mpSend({ type: 'UPDATE_SETTINGS', settings: next });
+}
+
+function mpStartRun() {
+  if (!MP.isHost || MP.room?.status !== 'lobby') return;
+  mpSend({ type: 'START_RUN' });
+}
+
+function mpSendEmote(emoteId, text) {
+  mpSend({ type: 'EMOTE', emoteId, text });
+}
+
+function mpKickPlayer(targetPlayerId) {
+  if (!MP.isHost || !targetPlayerId || targetPlayerId === MP.playerId) return;
+  mpSend({ type: 'KICK', targetPlayerId });
+}
+
+async function mpCopyText(text, okMsg) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      showFsToast(okMsg);
+      return;
+    }
+  } catch (e) {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    showFsToast(okMsg);
+  } catch (e) {
+    showFsToast(`請手動複製：${text}`);
+  }
+}
+
+function mpCopyRoomCode() {
+  if (!MP.roomCode) return;
+  mpCopyText(MP.roomCode, `已複製房號：${MP.roomCode}`);
+}
+
+function mpCopyInviteLink() {
+  if (!MP.roomCode) return;
+  let url = `https://slep0721.github.io/crypto-spire/?room=${MP.roomCode}`;
+  try {
+    if (/^https?:$/i.test(window.location.protocol)) {
+      const u = new URL(window.location.href);
+      u.searchParams.set('room', MP.roomCode);
+      url = u.toString();
+    }
+  } catch (e) {}
+  mpCopyText(url, `已複製邀請連結（房號 ${MP.roomCode}）`);
+}
+
+function mpRenderLobby() {
+  const entryEl = document.getElementById('mp-entry-view');
+  const roomEl = document.getElementById('mp-room-view');
+  const connDot = document.getElementById('mp-conn-badge');
+  if (!entryEl || !roomEl) return;
+
+  if (connDot) {
+    connDot.className = 'mp-conn-badge ' + (MP.connected ? 'online' : (MP.connecting ? 'busy' : 'offline'));
+    connDot.textContent = MP.connected ? '已連線' : (MP.connecting ? '連線中' : '未連線');
+  }
+
+  const inRoom = !!MP.roomCode && !!MP.room;
+  entryEl.style.display = inRoom ? 'none' : 'flex';
+  roomEl.style.display = inRoom ? 'flex' : 'none';
+
+  // Entry hero selector highlight
+  document.querySelectorAll('.mp-entry-hero-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.hero === MP.localHeroId);
+  });
+
+  if (!inRoom) return;
+
+  const codeDisplay = document.getElementById('mp-room-code-text');
+  if (codeDisplay) codeDisplay.textContent = MP.roomCode;
+
+  const countEl = document.getElementById('mp-room-count');
+  if (countEl) countEl.textContent = `${MP.players.length} / ${MP.room.maxPlayers || 4}`;
+
+  // Player cards (2-4 slots, clean ✅ checkmark only — no READY text badge!)
+  const grid = document.getElementById('mp-player-grid');
+  if (grid) {
+    let html = '';
+    for (let slot = 0; slot < (MP.room.maxPlayers || 4); slot++) {
+      const p = MP.players[slot];
+      if (!p) {
+        html += `<div class="mp-player-card empty"><span class="mp-empty-plus">＋</span><span>等待好友加入</span></div>`;
+        continue;
+      }
+      const meta = MP_HERO_META[p.heroId] || MP_HERO_META.DES;
+      const isMe = p.playerId === MP.playerId;
+      const emote = MP.emotes[p.playerId];
+      const emblem = (typeof getStoneEmblemSVG === 'function') ? getStoneEmblemSVG(p.heroId) : meta.icon;
+      html += `
+        <div class="mp-player-card ${isMe ? 'is-me' : ''} ${p.online ? '' : 'is-offline'}">
+          ${emote ? `<div class="mp-emote-bubble">${mpEsc(emote.text)}</div>` : ''}
+          <div class="mp-card-top">
+            <span class="mp-player-name">${p.isHost ? '👑 ' : ''}${mpEsc(p.name)}${isMe ? ' <small>(你)</small>' : ''}</span>
+            <span class="mp-ready-check" aria-label="${p.ready ? '已勾選' : ''}">${p.ready ? '✅' : ''}</span>
+          </div>
+          <div class="mp-card-body">
+            <div class="mp-hero-emblem" style="color:${meta.color};">${emblem}</div>
+            <div class="mp-hero-meta">
+              <div class="mp-hero-name" style="color:${meta.color};">${mpEsc(meta.name)}</div>
+              <div class="mp-hero-hp">♥ ${p.state?.hp ?? 80}/${p.state?.maxHp ?? 80}${p.online ? '' : ' · 離線'}</div>
+            </div>
+          </div>
+          ${(MP.isHost && !isMe) ? `<button type="button" class="mp-kick-btn" onclick="mpKickPlayer('${mpEsc(p.playerId)}')" title="移出房間">✕</button>` : ''}
+        </div>
+      `;
+    }
+    grid.innerHTML = html;
+  }
+
+  // Hero quick-switch pills in room
+  document.querySelectorAll('.mp-room-hero-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.hero === MP.localHeroId);
+  });
+
+  // Settings controls
+  const settings = MP.room.settings || {};
+  const variantSel = document.getElementById('mp-setting-variant');
+  const ascSel = document.getElementById('mp-setting-asc');
+  if (variantSel) {
+    variantSel.value = settings.act1Variant || 'random';
+    variantSel.disabled = !MP.isHost;
+  }
+  if (ascSel) {
+    ascSel.value = String(settings.ascension ?? 0);
+    ascSel.disabled = !MP.isHost;
+  }
+
+  // Ready & Start buttons
+  const me = mpGetLocalPlayer();
+  const readyBtn = document.getElementById('mp-btn-ready');
+  if (readyBtn && me) {
+    readyBtn.classList.toggle('active', !!me.ready);
+    readyBtn.textContent = '✅';
+    readyBtn.setAttribute('aria-pressed', me.ready ? 'true' : 'false');
+    readyBtn.title = me.ready ? '點擊取消 ✅' : '點擊勾選 ✅';
+  }
+  const startBtn = document.getElementById('mp-btn-start');
+  if (startBtn) {
+    startBtn.style.display = MP.isHost ? 'inline-flex' : 'none';
+    startBtn.disabled = !MP.connected || MP.players.length < 1;
+    startBtn.textContent = MP.players.length >= 2 ? '⚔️ 開始冒險' : '⚔️ 單人先行測試';
+  }
+}
+
+function startMultiplayerRun(msg) {
+  const seed = (Number(msg?.seed) >>> 0) || 1;
+  const settings = msg?.settings || MP.room?.settings || {};
+  const me = mpGetLocalPlayer();
+  const heroId = me?.heroId || MP.localHeroId || 'DES';
+  const baseHero = Object.assign({}, GAME_DATA.heroes[heroId] || GAME_DATA.heroes.DES);
+  const runRng = createSeededRng(seed);
+  const runAsc = Math.max(0, Math.min(MAX_ASCENSION_LEVEL, Number(settings.ascension) || 0));
+  const startHp = (runAsc >= 3) ? Math.max(1, Math.round(baseHero.maxHp * 0.80)) : baseHero.maxHp;
+  const prefVariant = settings.act1Variant || 'random';
+  const act1Variant = (prefVariant === 'human_city' || prefVariant === 'corridor')
+    ? prefVariant
+    : (runRng() < 0.5 ? 'human_city' : 'corridor');
+  const bossPool = shuffle(act1Variant === 'human_city' ? ACT1_HUMAN_CITY_BOSSES : ACT1_CORRIDOR_BOSSES, runRng);
+
+  actionToken++;
+  isBusy = false;
+  MP.votes = {};
+  MP.selectedNodeId = null;
+  if (MP.room) MP.room.status = 'in_run';
+  if (Array.isArray(msg?.players)) MP.players = msg.players;
+
+  G = {
+    isMultiplayer: true,
+    mpSeed: seed,
+    runSeed: seed,
+    runRng,
+    hero: baseHero,
+    hp: startHp,
+    maxHp: baseHero.maxHp,
+    gold: baseHero.gold,
+    floor: 0,
+    floorsClimbed: 0,
+    act: 1,
+    act1Variant,
+    act1BossId: bossPool[0],
+    act1Boss2Id: bossPool[1],
+    deck: baseHero.starterDeck.map(id => cloneCard(id)),
+    relics: [baseHero.relicId],
+    potions: Array(runAsc >= 2 ? 2 : 3).fill(null),
+    potionChance: 40,
+    cardRareOffset: -5,
+    unknownOdds: { ...UNKNOWN_ROOM_WEIGHTS },
+    lastRoomType: null,
+    shopRemoveCount: 0,
+    ascension: runAsc,
+    dreadMode: !!settings.dreadMode,
+    endingMode: !!settings.endingMode,
+    act3BossPair: null,
+    incenseCount: 0,
+    lamentCharges: 0,
+    wingBootsCharges: 0,
+    map: buildGraphMap(baseHero.mapFloors, runAsc, runRng),
+    currentNodeId: null,
+    usedEvents: [],
+    battlesWon: 0,
+    elitesDefeated: 0,
+    bossesDefeated: 0,
+    normalFightCount: 0,
+    lastEasyKey: null,
+    lastHardKey: null,
+    lastEliteId: null,
+    savedElapsedSec: 0,
+    startTime: Date.now(),
+    combat: null,
+    lootState: null,
+    floorSnapshot: null
+  };
+
+  document.getElementById('sts-topbar').classList.add('show');
+  document.getElementById('sts-relic-bar').classList.add('show');
+  markCardsSeen(G.deck.map(c => c.id));
+  markRelicsSeen(G.relics);
+  if (timerHandle) clearInterval(timerHandle);
+  timerHandle = setInterval(updateTimer, 1000);
+  updateTopBar();
+  mpSyncLocalState(true);
+  openMainMap(false);
+  showFsToast(`🌐 聯機冒險開始！（房號 ${MP.roomCode} · 路線：${getActDisplayName(1)}）`);
+}
+
+function mpHandleMapNodeClick(nodeId) {
+  if (!MP.connected) {
+    showFsToast('⚠️ 尚未連上聯機房間，無法同步前進');
+    return;
+  }
+  const alreadySelected = MP.selectedNodeId === nodeId;
+  MP.selectedNodeId = nodeId;
+  mpSend({ type: 'MAP_VOTE', nodeId });
+  if (MP.isHost && alreadySelected) {
+    mpHostConfirmNode(nodeId);
+    return;
+  }
+  if (MP.isHost) {
+    showFsToast('已標記節點：再點一次或按下方「前往」全員出發');
+  } else {
+    showFsToast('已投票前往此節點，等待房主出發');
+  }
+  mpRefreshMapVotePins();
+  mpRenderMapBar();
+}
+
+function mpHostConfirmNode(nodeId = null) {
+  if (!MP.isHost || !G || !G.isMultiplayer) return;
+  const targetId = nodeId || MP.selectedNodeId || MP.votes[MP.playerId];
+  if (!targetId || !G.map?.nodes?.[targetId]) {
+    showFsToast('請先點選一個可前往的節點');
+    return;
+  }
+  const nd = G.map.nodes[targetId];
+  mpSend({
+    type: 'ENTER_NODE',
+    nodeId: targetId,
+    floor: nd.floor,
+    act: G.act || 1,
+    roomKind: nd.type
+  });
+}
+
+function mpDecorateMapNode(btn, nodeId) {
+  btn.dataset.nodeId = nodeId;
+  const pins = document.createElement('span');
+  pins.className = 'mp-vote-pins';
+  btn.appendChild(pins);
+}
+
+function mpRefreshMapVotePins() {
+  if (!G || !G.isMultiplayer) return;
+  const byNode = {};
+  for (const [pid, nid] of Object.entries(MP.votes || {})) {
+    if (!nid) continue;
+    if (!byNode[nid]) byNode[nid] = [];
+    const p = MP.players.find(pl => pl.playerId === pid);
+    if (p) byNode[nid].push(p);
+  }
+  document.querySelectorAll('#main-map-canvas .map-node[data-node-id]').forEach(btn => {
+    const nid = btn.dataset.nodeId;
+    const voters = byNode[nid] || [];
+    btn.classList.toggle('mp-voted-mine', MP.votes[MP.playerId] === nid || MP.selectedNodeId === nid);
+    const pinWrap = btn.querySelector('.mp-vote-pins');
+    if (!pinWrap) return;
+    pinWrap.innerHTML = voters.map(p => {
+      const meta = MP_HERO_META[p.heroId] || MP_HERO_META.DES;
+      const ch = Array.from(String(p.name || '?'))[0] || '?';
+      return `<span class="mp-vote-chip" style="border-color:${meta.color};color:${meta.color};" title="${mpEsc(p.name)}">${mpEsc(ch)}</span>`;
+    }).join('');
+  });
+}
+
+function mpRenderMapBar() {
+  const bar = document.getElementById('mp-map-bar');
+  if (!bar) return;
+  if (!G || !G.isMultiplayer || !MP.roomCode) {
+    bar.hidden = true;
+    return;
+  }
+  bar.hidden = false;
+  const chips = MP.players.map(p => {
+    const meta = MP_HERO_META[p.heroId] || MP_HERO_META.DES;
+    const hp = p.state?.hp ?? 0;
+    const maxHp = p.state?.maxHp ?? 80;
+    const emote = MP.emotes[p.playerId];
+    return `
+      <div class="mp-map-ally ${p.playerId === MP.playerId ? 'is-me' : ''} ${p.online ? '' : 'is-offline'}">
+        <span style="color:${meta.color};">${meta.icon}</span>
+        <span class="mp-map-ally-name">${p.isHost ? '👑' : ''}${mpEsc(p.name)}</span>
+        <span class="mp-map-ally-hp">♥${hp}/${maxHp}</span>
+        ${emote ? `<span class="mp-map-emote">${mpEsc(emote.text)}</span>` : ''}
+      </div>
+    `;
+  }).join('');
+  const pendingNodeId = MP.selectedNodeId || MP.votes[MP.playerId] || '';
+  const canGo = MP.isHost && pendingNodeId && G.map?.nodes?.[pendingNodeId];
+  bar.innerHTML = `
+    <div class="mp-map-left">
+      <button type="button" class="mp-mini-btn" onclick="mpCopyRoomCode()">房號 ${mpEsc(MP.roomCode)}</button>
+      <div class="mp-map-allies">${chips}</div>
+    </div>
+    <div class="mp-map-right">
+      ${canGo ? `<button type="button" class="mp-mini-btn primary" onclick="mpHostConfirmNode('${mpEsc(pendingNodeId)}')">出發 ▸</button>` : ''}
+      <button type="button" class="mp-mini-btn" onclick="mpSendEmote('hi','👋')">👋</button>
+      <button type="button" class="mp-mini-btn" onclick="mpSendEmote('go','🔥')">🔥</button>
+      <button type="button" class="mp-mini-btn danger" onclick="mpLeaveRoom(false)">離開</button>
+    </div>
+  `;
+  mpRefreshMapVotePins();
+}
+
+function mpSyncLocalState(immediate = false) {
+  if (!G || !G.isMultiplayer || !MP.connected) return;
+  const payload = {
+    hp: G.hp,
+    maxHp: G.maxHp,
+    block: G.combat?.playerBlock || 0,
+    energy: G.combat?.energy ?? G.hero?.energy ?? 3,
+    maxEnergy: G.hero?.energy ?? 3,
+    gold: G.gold,
+    deckSize: G.deck?.length || 0,
+    alive: G.hp > 0
+  };
+  const sig = JSON.stringify(payload);
+  if (sig === MP.lastSyncedStateSig && !immediate) return;
+  const sendNow = () => {
+    MP.lastSyncedStateSig = sig;
+    const me = mpGetLocalPlayer();
+    if (me) me.state = { ...(me.state || {}), ...payload };
+    mpSend({ type: 'PLAYER_STATE', state: payload });
+  };
+  if (immediate) {
+    if (MP.syncThrottleTimer) { clearTimeout(MP.syncThrottleTimer); MP.syncThrottleTimer = null; }
+    sendNow();
+    return;
+  }
+  if (!MP.syncThrottleTimer) {
+    MP.syncThrottleTimer = setTimeout(() => {
+      MP.syncThrottleTimer = null;
+      sendNow();
+    }, 180);
+  }
+}
+
 installTouchZoomGuard();
 document.fonts?.ready.then(() => document.querySelectorAll('.sts-card:not(.card-unseen)').forEach(queueCardTextFit));
 injectDungeonBackdrops();
 initHomeScreen();
 initSelectScreen();
+mpInitUI();
 updateFullscreenUI();
 initBgmSystem();
 )JS";
