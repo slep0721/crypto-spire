@@ -324,3 +324,27 @@ test('explicit LEAVE, KICK, and empty room TTL expiry cleanup', async () => {
   await ctrl.handleAlarm();
   assert.equal(await h.storage.get('room'), undefined);
 });
+
+test('PLAYER_STATE alive change during in_run re-evaluates TURN_READY_UPDATE', async () => {
+  const h = createHarness();
+  const ctrl = h.makeController();
+  await ctrl.initRoom('D2K9');
+
+  const p1 = h.newSocket('p1');
+  const p2 = h.newSocket('p2');
+  await ctrl.handleConnect(p1, { roomCode: 'D2K9', name: 'Host' });
+  await ctrl.handleConnect(p2, { roomCode: 'D2K9', name: 'Ally' });
+  await ctrl.handleMessage(p1, JSON.stringify({ type: 'START_RUN', seed: 99 }));
+  await ctrl.handleMessage(p1, JSON.stringify({ type: 'TURN_READY', ready: true }));
+  assert.equal(p1.lastOfType('TURN_READY_UPDATE').allAliveReady, false);
+
+  await ctrl.handleMessage(p2, JSON.stringify({
+    type: 'PLAYER_STATE',
+    state: { hp: 0, maxHp: 80, alive: false, turnReady: false }
+  }));
+  const update = p1.lastOfType('TURN_READY_UPDATE');
+  assert.equal(update.aliveOnlineCount, 1);
+  assert.equal(update.readyAliveCount, 1);
+  assert.equal(update.allAliveReady, true);
+});
+

@@ -751,13 +751,23 @@ export class GameRoomController {
       }
 
       case 'PLAYER_STATE': {
+        const prevAlive = player.state?.alive !== false;
         player.state = sanitizePlayerState(msg.state, player.state);
+        const nextAlive = player.state?.alive !== false;
         await this.saveRoom();
         this.broadcast({
           type: 'PLAYER_STATE_UPDATE',
           playerId,
           state: player.state
         }, playerId);
+        if (this.room.status === 'in_run' && prevAlive !== nextAlive) {
+          this.broadcast({
+            type: 'TURN_READY_UPDATE',
+            playerId,
+            ready: !!player.state?.turnReady,
+            ...this.computeTurnReadySnapshot(this.room)
+          });
+        }
         break;
       }
 

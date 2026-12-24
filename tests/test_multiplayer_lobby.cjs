@@ -186,16 +186,55 @@ assert.strictEqual(sentPackets[0].type, 'MAP_VOTE');
 assert.strictEqual(sentPackets[0].nodeId, firstFloorNodeId);
 assert.strictEqual(ctx.getG().floor, 0, 'Non-host must stay on floor 0 until host confirms');
 
-// Host double-click on same node sends ENTER_NODE
+// Solo online host map click auto-sends ENTER_NODE
 sentPackets.length = 0;
 ctx.MP.isHost = true;
 ctx.MP.selectedNodeId = null;
+ctx.MP.votes = {};
+ctx.getG().floor = 0;
+sandbox.showScreen('scr-map');
 sandbox.enterMapNode(firstFloorNodeId);
 assert.strictEqual(sentPackets[0].type, 'MAP_VOTE');
+assert.strictEqual(sentPackets[1].type, 'ENTER_NODE');
+assert.strictEqual(sentPackets[1].nodeId, firstFloorNodeId);
+
+// 2P voting: non-host waits until all online players vote; majority wins; tie picks randomly via seeded RNG
+const floor1Nodes = Object.keys(ctx.getG().map.nodes).filter(k => ctx.getG().map.nodes[k].floor === 1);
+const altFloor1NodeId = floor1Nodes[1] || firstFloorNodeId;
+ctx.MP.players = [
+  { playerId: 'p1', name: 'Host', heroId: 'DES', isHost: true, online: true, ready: true, state: { hp: 80, maxHp: 80 } },
+  { playerId: 'p2', name: 'Ally', heroId: 'AES', isHost: false, online: true, ready: true, state: { hp: 76, maxHp: 76 } }
+];
+ctx.MP.votes = {};
+sentPackets.length = 0;
 sandbox.enterMapNode(firstFloorNodeId);
-assert.strictEqual(sentPackets[1].type, 'MAP_VOTE');
-assert.strictEqual(sentPackets[2].type, 'ENTER_NODE');
-assert.strictEqual(sentPackets[2].nodeId, firstFloorNodeId);
+assert.strictEqual(sentPackets.length, 1, 'Host first click with 2 online players must only send MAP_VOTE');
+assert.strictEqual(sentPackets[0].type, 'MAP_VOTE');
+
+// 3P majority (2 votes vs 1 vote) auto-selects majority winner
+if (altFloor1NodeId !== firstFloorNodeId) {
+  ctx.MP.players.push({ playerId: 'p3', name: 'Ally2', heroId: '3DES', isHost: false, online: true, ready: true, state: { hp: 78, maxHp: 78 } });
+  sentPackets.length = 0;
+  sandbox.mpHandleServerMessage({
+    type: 'MAP_VOTES_UPDATE',
+    votes: { p1: firstFloorNodeId, p2: altFloor1NodeId, p3: altFloor1NodeId }
+  });
+  const enterMaj = sentPackets.find(m => m.type === 'ENTER_NODE');
+  assert.ok(enterMaj, 'When all 3 online players vote, host must auto-emit ENTER_NODE');
+  assert.strictEqual(enterMaj.nodeId, altFloor1NodeId, 'Majority vote (2 vs 1) must win');
+
+  // 2P tie-break emits MAP_VOTE_RESULT (tied: true) and ENTER_NODE for one of the tied candidates
+  ctx.MP.players.pop();
+  sentPackets.length = 0;
+  sandbox.mpHandleServerMessage({
+    type: 'MAP_VOTES_UPDATE',
+    votes: { p1: firstFloorNodeId, p2: altFloor1NodeId }
+  });
+  const tieEvt = sentPackets.find(m => m.type === 'ROOM_EVENT_RELAY' && m.event === 'MAP_VOTE_RESULT');
+  const enterTie = sentPackets.find(m => m.type === 'ENTER_NODE');
+  assert.ok(tieEvt && tieEvt.payload.tied === true, 'Tie vote must broadcast MAP_VOTE_RESULT with tied=true');
+  assert.ok(enterTie && [firstFloorNodeId, altFloor1NodeId].includes(enterTie.nodeId), 'Tie-break must pick one of the tied nodes');
+}
 
 // Lobby rendering uses ✅ only (no READY text)
 ctx.MP.room = { roomCode: 'K7QM', status: 'lobby', maxPlayers: 4, hostId: 'p1', settings: { act1Variant: 'random', ascension: 0 } };
