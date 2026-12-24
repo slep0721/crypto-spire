@@ -8,11 +8,21 @@ const assert = require('assert');
 const ROOT = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(ROOT, 'crypto_spire.html'), 'utf8');
 
-// 1. Check UI naming & live server URL
-assert.ok(html.includes('🌐 聯機模式'), 'Home screen should show 聯機模式 button');
-assert.ok(html.includes('<div class="mp-title">🌐 聯機模式</div>'), 'Lobby title should be 聯機模式');
+// 1. Check UI naming, home menu placement & live server URL
+assert.ok(html.includes('🌐 聯機模式(beta)'), 'Home screen should show 聯機模式(beta) button');
+assert.ok(html.includes('<div class="mp-title">🌐 聯機模式(beta)</div>'), 'Lobby title should be 聯機模式(beta)');
 assert.ok(html.includes('https://crypto-spire-mp.franky33434010.workers.dev'), 'Should default to deployed Cloudflare Worker URL');
 assert.ok(!html.includes('聯機共闘'), 'Should not retain old mode label 聯機共闘');
+const homeMenuMatch = html.match(/<nav class="home-menu">([\s\S]*?)<\/nav>/);
+assert.ok(homeMenuMatch, 'Missing .home-menu');
+assert.ok(!homeMenuMatch[1].includes('新手教學'), 'Home menu should no longer have standalone 新手教學 button');
+assert.ok(
+  homeMenuMatch[1].indexOf('故事線') < homeMenuMatch[1].indexOf('聯機模式(beta)') &&
+  homeMenuMatch[1].indexOf('聯機模式(beta)') < homeMenuMatch[1].indexOf('百科大全'),
+  '聯機模式(beta) should occupy the former 新手教學 slot between 故事線 and 百科大全'
+);
+assert.ok(html.includes('id="comp-mode-tutorial"'), 'Encyclopedia should include 新手教學 tab');
+assert.ok(html.includes('id="comp-tutorial-pane"'), 'Encyclopedia should include 新手教學 pane');
 
 // 2. Check save isolation guards
 assert.ok(html.includes('if (!G || G.tutorial || G.isMultiplayer) return;'), 'saveFloorSnapshot must skip multiplayer runs');
@@ -204,4 +214,38 @@ assert.strictEqual(getEl('mp-btn-ready').textContent, '✅', 'Ready toggle butto
 sandbox.exitToTitle(true);
 assert.strictEqual(storage.getItem(ctx.SAVE_KEY), '{"sentinel":"keep-solo"}', 'exitToTitle(true) after MP must not wipe single-player save');
 
-console.log('[OK] Multiplayer lobby, deterministic seed parity, save isolation, and ✅ checks passed.');
+// Encyclopedia tutorial tab renders all 3 hero practice cards
+sandbox.switchCompMode('tutorial');
+assert.strictEqual(getEl('comp-tutorial-pane').style.display, 'block', 'Tutorial pane should display in tutorial mode');
+const tutHtml = getEl('comp-tutorial-list').innerHTML;
+assert.ok(tutHtml.includes("launchTutorialFromCompendium('DES')"), 'Should include DES tutorial launcher');
+assert.ok(tutHtml.includes("launchTutorialFromCompendium('3DES')"), 'Should include 3DES tutorial launcher');
+assert.ok(tutHtml.includes("launchTutorialFromCompendium('AES')"), 'Should include AES tutorial launcher');
+
+// First-time tutorial detection respects existing progress and marks seen once triggered
+const tutCtx = vm.runInContext('({ TUTORIAL_DONE_KEY, STATS_KEY, SEEN_KEY, SAVE_KEY })', sandbox);
+assert.strictEqual(sandbox.shouldAutoPlayTutorial(), false, 'Should skip auto-tutorial when SAVE_KEY exists');
+storage.removeItem(tutCtx.SAVE_KEY);
+assert.strictEqual(sandbox.shouldAutoPlayTutorial(), false, 'Should skip auto-tutorial when cards were already seen');
+storage.removeItem(tutCtx.SEEN_KEY);
+assert.strictEqual(sandbox.shouldAutoPlayTutorial(), true, 'Brand-new player with no save/stats/cards should auto-play tutorial');
+storage.setItem(tutCtx.STATS_KEY, JSON.stringify({ plays: 1, wins: 0, runs: [] }));
+assert.strictEqual(sandbox.shouldAutoPlayTutorial(), false, 'Returning player with plays > 0 should skip auto-tutorial');
+storage.removeItem(tutCtx.STATS_KEY);
+assert.strictEqual(sandbox.shouldAutoPlayTutorial(), true, 'Clean state re-enables auto-tutorial check');
+let launchedHero = null;
+const origOpenTutorial = sandbox.openTutorial;
+sandbox.openTutorial = (h) => { launchedHero = h; };
+let lastToast = '';
+sandbox.showFsToast = (msg) => { lastToast = msg; };
+sandbox.goToCharacterSelect();
+assert.strictEqual(launchedHero, 'DES', 'First-ever Start Game click should launch DES tutorial');
+assert.ok(lastToast.includes('百科大全'), 'Toast should tell player tutorial moved to 百科大全');
+assert.strictEqual(storage.getItem(tutCtx.TUTORIAL_DONE_KEY), '1', 'Tutorial seen flag should be persisted');
+assert.strictEqual(sandbox.shouldAutoPlayTutorial(), false, 'Second Start Game click should skip tutorial');
+launchedHero = null;
+sandbox.goToCharacterSelect();
+assert.strictEqual(launchedHero, null, 'Subsequent Start Game clicks should go straight to character select');
+sandbox.openTutorial = origOpenTutorial;
+
+console.log('[OK] Multiplayer lobby, 聯機模式(beta) slot, encyclopedia tutorial, auto-tutorial, and ✅ checks passed.');

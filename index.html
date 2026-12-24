@@ -2933,13 +2933,28 @@ body.fast-mode #turn-banner.play {
 .loot-item-desc { font-size: 0.78rem; font-weight: 600; color: #e2d6be; opacity: 0.92; line-height: 1.3; }
 
 /* 百科大全：主分頁與遺物百科面板 */
-.comp-mode-bar { display: flex; gap: 10px; margin-bottom: 14px; border-bottom: 1.5px solid rgba(140, 115, 72, 0.38); padding-bottom: 12px; }
+.comp-mode-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; border-bottom: 1.5px solid rgba(140, 115, 72, 0.38); padding-bottom: 12px; }
 .comp-mode-btn {
-  padding: 9px 22px; border-radius: 5px; border: 2px solid #695b45;
+  padding: 9px 18px; border-radius: 5px; border: 2px solid #695b45;
   background: linear-gradient(180deg, #2e2923, #1e1a16); color: #cfc2aa;
-  font-weight: 900; font-size: 1rem; font-family: var(--sts-serif); cursor: pointer;
+  font-weight: 900; font-size: 0.96rem; font-family: var(--sts-serif); cursor: pointer;
 }
 .comp-mode-btn.active { background: linear-gradient(180deg, #b88c35, #7d591a); border-color: #f0d788; color: #fff8e2; text-shadow: 0 1px 3px #000; }
+.comp-tut-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.comp-tut-card {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  padding: 14px; border-radius: 12px;
+  background: linear-gradient(160deg, rgba(25, 31, 46, 0.92), rgba(14, 18, 28, 0.96));
+  border: 1px solid rgba(216, 181, 102, 0.38);
+}
+.comp-tut-head { display: flex; align-items: flex-start; gap: 10px; }
+.comp-tut-emblem { width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.comp-tut-emblem svg { width: 100%; height: 100%; }
+.comp-tut-title { font-size: 0.96rem; font-weight: 900; margin-bottom: 4px; }
+.comp-tut-desc { font-size: 0.8rem; color: #cbd5e1; line-height: 1.45; }
+@media (max-width: 720px) {
+  .comp-tut-grid { grid-template-columns: 1fr; }
+}
 .relic-tier-sec { margin-bottom: 18px; }
 .relic-tier-title {
   font-size: 0.96rem; font-weight: 900; font-family: var(--sts-serif); margin-bottom: 10px; padding: 4px 10px;
@@ -6822,11 +6837,10 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
       <span class="home-save-meta" id="home-save-meta"></span>
     </button>
     <button class="home-menu-btn" onclick="goToCharacterSelect()">⚔️ 開始遊戲</button>
-    <button class="home-menu-btn" id="home-btn-mp" onclick="openMultiplayerLobby()">🌐 聯機模式</button>
     <button class="home-menu-btn" id="home-btn-timeline" onclick="openStoryTimeline()">
       <span class="home-btn-row"><span>📜 故事線</span><span class="timeline-new-badge" id="timeline-new-badge" style="display:none;">NEW</span></span>
     </button>
-    <button class="home-menu-btn" onclick="openTutorial()">🎓 新手教學</button>
+    <button class="home-menu-btn" id="home-btn-mp" onclick="openMultiplayerLobby()">🌐 聯機模式(beta)</button>
     <button class="home-menu-btn" onclick="openHomeCompendium()">📖 百科大全</button>
     <button class="home-menu-btn" onclick="openHomeStats()">🏆 遊玩紀錄</button>
     <button class="home-menu-btn" onclick="openSettingsModal()">⚙️ 遊戲設定</button>
@@ -6861,7 +6875,7 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
   <div class="mp-header">
     <button class="action-btn" type="button" onclick="closeMultiplayerLobby()">← 返回</button>
     <div class="mp-header-center">
-      <div class="mp-title">🌐 聯機模式</div>
+      <div class="mp-title">🌐 聯機模式(beta)</div>
       <div class="mp-subtitle">2–4 人連線共闖密碼學尖塔（跨網路隨開隨玩）</div>
     </div>
     <span class="mp-conn-badge offline" id="mp-conn-badge">未連線</span>
@@ -7577,6 +7591,7 @@ Y(s) = H(s)X(s)
       <button class="comp-mode-btn" id="comp-mode-relics" onclick="switchCompMode('relics')">🏺 遺物百科</button>
       <button class="comp-mode-btn" id="comp-mode-potions" onclick="switchCompMode('potions')">🧪 藥水百科</button>
       <button class="comp-mode-btn" id="comp-mode-enemies" onclick="switchCompMode('enemies')">👾 敵人圖鑑</button>
+      <button class="comp-mode-btn" id="comp-mode-tutorial" onclick="switchCompMode('tutorial')">🎓 新手教學</button>
     </div>
 
     <!-- 卡牌百科頁籤 -->
@@ -7626,6 +7641,15 @@ Y(s) = H(s)X(s)
         <span>記錄冒險中遭遇過的敵人與對應能力（依弱怪／強怪／精英／首領分類）</span>
       </div>
       <div id="comp-enemies-list"></div>
+    </div>
+
+    <!-- 新手教學頁籤 -->
+    <div id="comp-tutorial-pane" style="display:none;">
+      <div class="comp-meta-bar">
+        <span id="comp-tutorial-hint">點選任一職業即可隨時重打實戰教學，熟悉能量、格擋、意圖與專屬機制！</span>
+        <span>初次按下「開始遊戲」會自動導覽 1 次</span>
+      </div>
+      <div class="comp-tut-grid" id="comp-tutorial-list"></div>
     </div>
   </div>
 </div>
@@ -15262,6 +15286,7 @@ const COMBAT_TUTORIAL_TOUR = [
 async function openTutorial(heroId = 'DES') {
   const kit = COMBAT_TUTORIAL_ROLES[heroId];
   if (!kit || heroId === SEALED_HERO || (G && !G.tutorial)) return;
+  markTutorialSeen();
   const hero = { ...GAME_DATA.heroes[heroId] };
   const map = buildGraphMap(hero.mapFloors, 0, createSeededRng(120));
   const firstNode = Object.values(map.nodes).find(node => node.floor === 1);
@@ -15353,7 +15378,7 @@ function renderTutorialGuide() {
   else lesson = {
     title: tutorial.phase === 'won' ? '教學戰勝利' : '再試一次',
     text: tutorial.phase === 'won'
-      ? '你已經完成實戰教學。可以回首頁開始正式遊戲，或換一位角色練習不同的專屬機制。'
+      ? '你已經完成實戰教學。之後若想重看或切換角色練習，隨時可從「百科大全 → 新手教學」開啟！'
       : '先看敵人的意圖，再用格擋保住生命。你可以重打這場練習。'
   };
   guide.classList.toggle('near-bottom', result || (intro && [0, 1, 4, 5].includes(tutorial.step)));
@@ -15412,7 +15437,37 @@ function initHomeScreen() {
   refreshHomeTimelineBadge();
 }
 
+const TUTORIAL_DONE_KEY = 'crypto_spire_tutorial_seen_v1';
+
+function markTutorialSeen() {
+  try { localStorage.setItem(TUTORIAL_DONE_KEY, '1'); } catch (e) {}
+}
+
+function shouldAutoPlayTutorial() {
+  try {
+    if (localStorage.getItem(TUTORIAL_DONE_KEY) === '1') return false;
+    if (localStorage.getItem(SAVE_KEY)) return false;
+    const rawStats = localStorage.getItem(STATS_KEY);
+    if (rawStats) {
+      const st = JSON.parse(rawStats);
+      if ((Number(st?.plays) || 0) > 0 || (Number(st?.wins) || 0) > 0 || (Array.isArray(st?.runs) && st.runs.length > 0)) {
+        return false;
+      }
+    }
+    if (typeof getSeenCardSet === 'function' && getSeenCardSet().size > 0) return false;
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
 function goToCharacterSelect() {
+  if (shouldAutoPlayTutorial()) {
+    markTutorialSeen();
+    showFsToast('🎓 初次遊玩先進行新手教學！之後想重看可在「百科大全 → 新手教學」開啟');
+    openTutorial('DES');
+    return;
+  }
   clearHeroPreview();
   showScreen('scr-select');
 }
@@ -17409,14 +17464,60 @@ function switchCompMode(mode) {
   document.getElementById('comp-mode-relics').classList.toggle('active', mode === 'relics');
   document.getElementById('comp-mode-potions').classList.toggle('active', mode === 'potions');
   document.getElementById('comp-mode-enemies').classList.toggle('active', mode === 'enemies');
+  const tutBtn = document.getElementById('comp-mode-tutorial');
+  if (tutBtn) tutBtn.classList.toggle('active', mode === 'tutorial');
   document.getElementById('comp-cards-pane').style.display = (mode === 'cards') ? 'block' : 'none';
   document.getElementById('comp-relics-pane').style.display = (mode === 'relics') ? 'block' : 'none';
   document.getElementById('comp-potions-pane').style.display = (mode === 'potions') ? 'block' : 'none';
   document.getElementById('comp-enemies-pane').style.display = (mode === 'enemies') ? 'block' : 'none';
+  const tutPane = document.getElementById('comp-tutorial-pane');
+  if (tutPane) tutPane.style.display = (mode === 'tutorial') ? 'block' : 'none';
   if (mode === 'cards') renderCompendium();
   else if (mode === 'relics') renderRelicEncyclopedia();
   else if (mode === 'potions') renderPotionEncyclopedia();
+  else if (mode === 'tutorial') renderTutorialEncyclopedia();
   else renderEnemyEncyclopedia();
+}
+
+function renderTutorialEncyclopedia() {
+  const list = document.getElementById('comp-tutorial-list');
+  const hint = document.getElementById('comp-tutorial-hint');
+  if (!list) return;
+  const blockedByActiveRun = !!(G && !G.tutorial);
+  if (hint) {
+    hint.textContent = blockedByActiveRun
+      ? '⚠️ 目前正在冒險對局中，請先返回主頁再開啟新手教學。'
+      : '點選任一職業即可隨時重打實戰教學，熟悉能量、格擋、意圖與專屬機制！';
+  }
+  const items = [
+    { id: 'DES',   ico: '⚔️', color: '#e8c76e', title: 'DES 衛士教學',       desc: '練習基礎攻擊、格擋、藥水與 L / R 姿態切換機制。' },
+    { id: '3DES',  ico: '🛡️', color: '#bfa0d9', title: '3DES 堡壘教學',      desc: '體驗 E → D → E 三重循環格擋與消耗牌玩法。' },
+    { id: 'AES',   ico: '💠', color: '#82bacc', title: 'AES-256 矩陣師教學', desc: '熟悉【刃／盾／蝕／鑰】圓環節點與 FIFO 激發運算。' }
+  ];
+  list.innerHTML = items.map(it => {
+    const emblem = (typeof getStoneEmblemSVG === 'function') ? getStoneEmblemSVG(it.id) : it.ico;
+    return `
+      <div class="comp-tut-card">
+        <div class="comp-tut-head">
+          <div class="comp-tut-emblem" style="color:${it.color};">${emblem}</div>
+          <div>
+            <div class="comp-tut-title" style="color:${it.color};">${it.title}</div>
+            <div class="comp-tut-desc">${it.desc}</div>
+          </div>
+        </div>
+        <button type="button" class="action-btn primary" ${blockedByActiveRun ? 'disabled' : ''} onclick="launchTutorialFromCompendium('${it.id}')">🎓 開始教學</button>
+      </div>
+    `;
+  }).join('');
+}
+
+function launchTutorialFromCompendium(heroId = 'DES') {
+  if (G && !G.tutorial) {
+    showFsToast('⚠️ 請先返回主頁再進入新手教學');
+    return;
+  }
+  closeCompendiumModal();
+  openTutorial(heroId);
 }
 
 function renderEnemyEncyclopedia() {
