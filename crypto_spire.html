@@ -6752,6 +6752,33 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
   position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
   padding: 1px 6px; border-radius: 999px; font-size: 0.68rem; background: #fef08a; color: #1c1917; white-space: nowrap;
 }
+.mp-combat-bar {
+  position: absolute; top: calc(var(--topbar-h, 46px) + 6px); left: 50%; transform: translateX(-50%);
+  z-index: 36; display: flex; flex-wrap: nowrap; align-items: center; gap: 6px;
+  max-width: calc(100vw - 16px); padding: 4px 8px; border-radius: 999px;
+  background: rgba(12, 16, 26, 0.84); border: 1px solid rgba(216, 181, 102, 0.42);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5); backdrop-filter: blur(6px);
+  overflow-x: auto; scrollbar-width: none;
+}
+.mp-combat-bar::-webkit-scrollbar { display: none; }
+.mp-combat-bar[hidden] { display: none; }
+.mp-combat-ally {
+  position: relative; display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+  padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+  background: rgba(30, 41, 59, 0.88); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0;
+  white-space: nowrap;
+}
+.mp-combat-ally.is-me { border-color: rgba(250, 204, 21, 0.7); }
+.mp-combat-ally.is-ready { border-color: rgba(74, 222, 128, 0.82); background: rgba(20, 83, 45, 0.55); }
+.mp-combat-ally.is-downed { opacity: 0.55; border-color: rgba(248, 113, 113, 0.7); }
+.mp-combat-ally.is-offline { opacity: 0.45; }
+.mp-combat-blk { color: #7dd3fc; font-size: 0.69rem; }
+.mp-combat-check { font-size: 0.82rem; line-height: 1; }
+#btn-end-turn.mp-waiting .end-turn-rim { stroke: #4ade80; filter: drop-shadow(0 0 8px rgba(74, 222, 128, 0.6)); }
+@media (max-height: 460px) {
+  .mp-combat-bar { top: calc(var(--topbar-h, 40px) + 3px); padding: 2px 6px; gap: 4px; }
+  .mp-combat-ally { font-size: 0.66rem; padding: 1px 6px; }
+}
 
 @media (max-width: 900px) {
   .mp-player-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -7110,6 +7137,7 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
 
 <!-- 4. 戰鬥畫面 -->
 <section id="scr-combat" class="screen">
+  <div id="mp-combat-bar" class="mp-combat-bar" hidden></div>
   <div class="dungeon-scene">
     <div class="dungeon-pillars"></div>
     <div id="void-fx-layer" aria-hidden="true">
@@ -15000,6 +15028,8 @@ function exitToTitle(wipeSave) {
   G = null;
   const mpBar = document.getElementById('mp-map-bar');
   if (mpBar) mpBar.hidden = true;
+  const mpCBar = document.getElementById('mp-combat-bar');
+  if (mpCBar) mpCBar.hidden = true;
   renderTutorialGuide();
   closeSettingsModal();
   document.getElementById('sts-topbar').classList.remove('show');
@@ -19465,7 +19495,30 @@ function enterMapNode(nodeId, opts = {}) {
 
   if (['enemy', 'elite', 'boss', 'final_boss', 'rift_boss', 'primordial_boss'].includes(roomType)) {
     if (G.isMultiplayer && opts.fromMpServer) {
-      showFsToast('👥 已同步進入戰鬥節點（同場共闘將於下一階段接入）');
+      if (MP.isHost || !MP.connected || mpOnlinePlayerCount() <= 1) {
+        const roomData = createEncounterRoomData(roomType);
+        const scale = mpGetPartyHpScale();
+        if (scale > 1 && Array.isArray(roomData.enemies)) {
+          roomData.enemies.forEach(e => {
+            e.maxHp = Math.max(1, Math.round(e.maxHp * scale));
+            e.hp = e.maxHp;
+          });
+        }
+        roomData._mpPartyScale = scale;
+        roomData._mpBroadcastInit = !!(MP.isHost && MP.connected);
+        saveFloorSnapshot('combat', roomData);
+        startCombatFromSnapshot(roomData);
+      } else {
+        if (MP.queuedCombatInit) {
+          const queued = MP.queuedCombatInit;
+          MP.queuedCombatInit = null;
+          startCombatFromSnapshot(queued);
+        } else {
+          MP.waitingCombatInit = true;
+          showFsToast('⏳ 等待房主同步敵人…');
+        }
+      }
+      return;
     }
     const roomData = createEncounterRoomData(roomType);
     // 在戰鬥開始前立即寫入樓層快照（SL 機制：存的是剛進入此層時的血量與滿血敵人！）
@@ -20311,7 +20364,13 @@ async function startCombatFromSnapshot(roomData) {
   const act1Dread = (G.dreadMode && G.act === 1 && roomData.kind !== 'boss') ? getActiveDreadDominion() : null;
   const act2Dread = G.dreadMode && G.act === 2;
   const endingPreWang = !!(G.endingMode && !G.tutorial && roomData.kind !== 'primordial_boss');
+  const mpCanonical = !!roomData._mpCanonical;
   enemies.forEach(e => {
+    if (mpCanonical) {
+      if (e.id === 'en_final_boss' && typeof preloadLeeCombatVoices === 'function') preloadLeeCombatVoices();
+      if (e.id === 'en_primordial_wang' && typeof preloadWangCombatVoices === 'function') preloadWangCombatVoices();
+      return;
+    }
     if (typeof e.artifact !== 'number') e.artifact = e.initArtifact || 0;
     if (typeof e.intangible !== 'number') e.intangible = 0;
     const strength = Number(e.str);
@@ -20488,6 +20547,15 @@ async function startCombatFromSnapshot(roomData) {
   if (ewInit) ewInit.dataset.uids = '';
   if (roomData.kind === 'primordial_boss' && enemies[0]) {
     enemies[0]._introHidden = true;
+  }
+  if (G.isMultiplayer) {
+    MP.localTurnEnded = false;
+    MP.localDowned = false;
+    MP.turnReadyMap = {};
+    if (roomData._mpBroadcastInit && MP.isHost && MP.connected) {
+      mpBroadcastCombatInit(G.combat, roomData);
+    }
+    mpSyncLocalState(true);
   }
   showScreen('scr-combat');
   renderCombat();
@@ -24759,9 +24827,15 @@ function applyEnemyDebuff(e, kind, amt) {
       pulseAura(el, 'aura-pulse-gold');
       popUnitText(el, '⚙️ 人工製品抵禦!', '#fde047');
     }
+    if (G && G.isMultiplayer && !MP.applyingRemote && MP.connected) {
+      mpNotifyEnemyDebuff(e, kind, amt, true);
+    }
     return false;
   }
   e[kind] = (e[kind] || 0) + amt;
+  if (G && G.isMultiplayer && !MP.applyingRemote && MP.connected) {
+    mpNotifyEnemyDebuff(e, kind, amt, false);
+  }
   if (kind === 'vuln') {
     const C = G.combat;
     if (C.powerDesOverload > 0) {
@@ -24789,6 +24863,9 @@ function allEnemiesDefeated(enemies) {
 
 function hitEnemy(e, dmg, ignoreBlock = false, isAttack = false, includesWeakBonus = false, vfxStyle = 'slash') {
   if (!e || e.hp <= 0 || e.escaped) return;
+  const mpSnap = (G && G.isMultiplayer && MP.connected && !MP.applyingRemote)
+    ? { hp: e.hp, block: e.block, safety: e.safetyCode || 0, inv: e.invincibleLeft || 0, str: e.str || 0 }
+    : null;
   const el = document.getElementById('enemy-' + e.uid);
   if (isAttack && G && G.combat && G.combat.powerDesPivotBlock > 0) {
     gainPlayerBlock(G.combat, G.combat.powerDesPivotBlock);
@@ -24831,6 +24908,7 @@ function hitEnemy(e, dmg, ignoreBlock = false, isAttack = false, includesWeakBon
   else if (vfxStyle === 'slash') spawnSlashVFX(el, ignoreBlock ? '#38bdf8' : '#fde047');
   if (rem > 0 && e.invincibleCap > 0 && Math.max(0, e.invincibleLeft || 0) <= 0) {
     popUnitText(el, '🛡️ 終焉鎖界!', '#f0d788');
+    if (mpSnap) mpNotifyEnemyHit(e, mpSnap);
     return;
   }
   if (rem > 0 && (e.safetyCode || 0) > 0) {
@@ -24850,6 +24928,7 @@ function hitEnemy(e, dmg, ignoreBlock = false, isAttack = false, includesWeakBon
       e.hp = Math.max(0, e.hp - rem);
       popUnitText(el, `-${rem} (鎖界上限)`, '#f0d788');
       if (el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+      if (mpSnap) mpNotifyEnemyHit(e, mpSnap);
       return;
     }
     e.invincibleLeft = capLeft - rem;
@@ -24941,6 +25020,7 @@ function hitEnemy(e, dmg, ignoreBlock = false, isAttack = false, includesWeakBon
   } else {
     popUnitText(el, '格擋', '#38bdf8');
   }
+  if (mpSnap) mpNotifyEnemyHit(e, mpSnap);
 }
 
 function setDesStance(nextStance) {
@@ -26369,9 +26449,17 @@ async function resolveEndTurnCurses(C, token = actionToken, opts = {}) {
   }
 }
 
-async function endPlayerTurn() {
+async function endPlayerTurn(opts = {}) {
   if (isBusy || !G || !G.combat) return;
   if (G.tutorial && !['end', 'practice'].includes(G.tutorial.phase)) return;
+  if (G.isMultiplayer && MP.connected && !opts.mpExecuteNow && mpOnlineAliveCount() >= 2) {
+    mpToggleTurnReady();
+    return;
+  }
+  if (G.isMultiplayer) {
+    MP.localTurnEnded = true;
+    mpUpdateEndTurnButton();
+  }
   const token = actionToken;
   isBusy = true;
   hideInfoPopup();
@@ -26501,6 +26589,9 @@ async function endPlayerTurn() {
   if (token !== actionToken) return;
 
   // 敵人依序執行各自獨立的意圖與動畫
+  // 聯機模式下僅由房主結算敵方毒傷／意圖／行動，隊友等待 ROUND_START 同步後結算自身受傷。
+  const _mpWaitNonHost = !!(G.isMultiplayer && MP.connected && !MP.isHost);
+  if (!_mpWaitNonHost) {
   // 雙手先一起卸下上一回合的盾，新給同伴的格擋才能跨過同一敵方回合。
   if (C.facingFlank) C.enemies.forEach(e => { e.block = 0; });
   for (const e of C.enemies) {
@@ -27129,7 +27220,24 @@ async function endPlayerTurn() {
     e._inquisitorBrokenThisTurn = false;
   });
 
+  } else {
+    const preTurnSnap = C.enemies.map(e => ({ ...e, intent: e.intent ? { ...e.intent } : null }));
+    const waitRes = await mpWaitForHostRoundStart(token);
+    if (token !== actionToken || !G || !G.combat) return;
+    if (waitRes && waitRes.ended) return;
+    await mpApplyEnemyAttacksToSelf(C, preTurnSnap, token);
+    if (token !== actionToken || !G || !G.combat) return;
+    if (waitRes && waitRes.enemies) mpApplyRemoteEnemies(waitRes.enemies);
+    if (C.enemyTurnVuln > 0 && C.vuln > 0) C.vuln--;
+    C.enemyTurnVuln = null;
+    if (C.intangible > 0) C.intangible--;
+    renderCombat();
+  }
+
   if (allEnemiesDefeated(C.enemies)) { isBusy = false; winCombat(); return; }
+  if (G.isMultiplayer && MP.isHost && MP.connected) {
+    mpBroadcastRoundStart(C.turnNum + 1, C.enemies);
+  }
 
   C.turnNum++;
   C.playedThisTurn = 0;
@@ -27358,7 +27466,14 @@ async function endPlayerTurn() {
   triggerRiftPrismReward(C);
   if (G.tutorial?.phase === 'end') G.tutorial.phase = 'practice';
   isBusy = false;
+  if (G.isMultiplayer) {
+    MP.localTurnEnded = false;
+    MP.turnReadyMap = {};
+    mpSyncLocalState(true);
+    mpRenderCombatBar();
+  }
   document.getElementById('btn-end-turn').disabled = false;
+  if (G.isMultiplayer) mpUpdateEndTurnButton();
   if (typeof triggerWangTurnDialogue === 'function') triggerWangTurnDialogue(G.combat, token);
   if (G.tutorial) renderCombat();
 }
@@ -27498,6 +27613,11 @@ function buildCardElement(c, onClickFn, staticMode = false, handIdx = -1, liveMo
 function renderCombat() {
   if (!G || !G.combat) return;
   const C = G.combat;
+  if (G.isMultiplayer && typeof mpRenderCombatBar === 'function') {
+    mpRenderCombatBar();
+    mpUpdateEndTurnButton();
+    mpSyncLocalState();
+  }
   const stage = document.getElementById('battle-stage');
   const flankSurvivors = C.enemies.filter(e => e.flank && e.hp > 0);
   stage.classList.toggle('flank-layout', !!C.facingFlank);
@@ -28087,6 +28207,20 @@ function winCombat() {
   if (typeof clearWangDialogue === 'function') clearWangDialogue();
   if (typeof stopWangVoice === 'function') stopWangVoice(true);
   const C = G.combat;
+  if (G.isMultiplayer && C) {
+    if (C._mpCombatEnded) return;
+    C._mpCombatEnded = true;
+    MP.localTurnEnded = false;
+    MP.localDowned = false;
+    MP.turnReadyMap = {};
+    if (G.hp <= 0) G.hp = Math.max(1, Math.round(G.maxHp * 0.25));
+    if (MP.isHost && MP.connected) {
+      mpSend({ type: 'COMBAT_RELAY', event: 'COMBAT_END', payload: { victory: true, reviveDowned: true } });
+    }
+    const cbBar = document.getElementById('mp-combat-bar');
+    if (cbBar) cbBar.hidden = true;
+    mpSyncLocalState(true);
+  }
   G.battlesWon++;
   if (C.kind === 'elite') G.elitesDefeated = (G.elitesDefeated || 0) + 1;
   if (C.kind === 'boss' || C.kind === 'final_boss' || C.kind === 'rift_boss' || C.kind === 'primordial_boss') G.bossesDefeated = (G.bossesDefeated || 0) + 1;
@@ -30911,6 +31045,15 @@ const MP = {
   statusText: '',
   statusKind: 'info',
   emotes: {}, // playerId -> { text, ts, timer }
+  turnReadyMap: {},
+  turnReadySnap: null,
+  applyingRemote: false,
+  waitingCombatInit: false,
+  queuedCombatInit: null,
+  roundStartWaiter: null,
+  enemySyncTimer: null,
+  localTurnEnded: false,
+  localDowned: false,
   initialized: false
 };
 
@@ -30977,6 +31120,7 @@ function mpClearTimers() {
   if (MP.pingTimer) { clearInterval(MP.pingTimer); MP.pingTimer = null; }
   if (MP.reconnectTimer) { clearTimeout(MP.reconnectTimer); MP.reconnectTimer = null; }
   if (MP.syncThrottleTimer) { clearTimeout(MP.syncThrottleTimer); MP.syncThrottleTimer = null; }
+  if (MP.enemySyncTimer) { clearTimeout(MP.enemySyncTimer); MP.enemySyncTimer = null; }
 }
 
 function mpInitUI() {
@@ -31228,6 +31372,19 @@ function mpResetLocalState(statusMsg = '', statusKind = 'info') {
   MP.selectedNodeId = null;
   MP.lastSyncedStateSig = '';
   MP.emotes = {};
+  MP.turnReadyMap = {};
+  MP.turnReadySnap = null;
+  MP.waitingCombatInit = false;
+  MP.queuedCombatInit = null;
+  MP.localTurnEnded = false;
+  MP.localDowned = false;
+  if (MP.roundStartWaiter) {
+    const r = MP.roundStartWaiter;
+    MP.roundStartWaiter = null;
+    r({ ended: true });
+  }
+  const cbBar = document.getElementById('mp-combat-bar');
+  if (cbBar) cbBar.hidden = true;
   mpSetStatus(statusMsg, statusKind);
 }
 
@@ -31241,6 +31398,8 @@ function mpLeaveRoom(silent = false) {
   mpResetLocalState('', 'info');
   const mapBar = document.getElementById('mp-map-bar');
   if (mapBar) mapBar.hidden = true;
+  const cbBar = document.getElementById('mp-combat-bar');
+  if (cbBar) cbBar.hidden = true;
   if (!silent) {
     if (wasInMpRun) {
       exitToTitle(false);
@@ -31279,9 +31438,19 @@ function mpHandleServerMessage(msg) {
 
     case 'HOST_CHANGED':
       MP.isHost = msg.hostId === MP.playerId;
-      if (MP.isHost) showFsToast('👑 你已接手成為房主');
+      if (MP.room) MP.room.hostId = msg.hostId;
+      if (MP.isHost) {
+        showFsToast('👑 你已接手成為房主');
+        if (MP.roundStartWaiter && G?.combat) {
+          const r = MP.roundStartWaiter;
+          MP.roundStartWaiter = null;
+          mpBroadcastRoundStart(G.combat.turnNum + 1, G.combat.enemies);
+          r({ enemies: mpSerializeEnemies(G.combat.enemies) });
+        }
+      }
       mpRenderLobby();
       mpRenderMapBar();
+      mpRenderCombatBar();
       break;
 
     case 'PLAYER_JOINED':
@@ -31315,9 +31484,18 @@ function mpHandleServerMessage(msg) {
       if (target && msg.state) {
         target.state = msg.state;
         mpRenderMapBar();
+        mpRenderCombatBar();
       }
       break;
     }
+
+    case 'TURN_READY_UPDATE':
+      mpHandleTurnReadyUpdate(msg);
+      break;
+
+    case 'COMBAT_EVENT':
+      mpHandleCombatEvent(msg);
+      break;
 
     case 'EMOTE_EVENT':
       mpShowEmote(msg.fromPlayerId, msg.text || msg.emoteId || '👋');
@@ -31681,6 +31859,8 @@ function mpRenderMapBar() {
     return;
   }
   bar.hidden = false;
+  const cbBar = document.getElementById('mp-combat-bar');
+  if (cbBar && currentScreenId === 'scr-map') cbBar.hidden = true;
   const chips = MP.players.map(p => {
     const meta = MP_HERO_META[p.heroId] || MP_HERO_META.DES;
     const hp = p.state?.hp ?? 0;
@@ -31717,12 +31897,13 @@ function mpSyncLocalState(immediate = false) {
   const payload = {
     hp: G.hp,
     maxHp: G.maxHp,
-    block: G.combat?.playerBlock || 0,
+    block: G.combat?.block || 0,
     energy: G.combat?.energy ?? G.hero?.energy ?? 3,
     maxEnergy: G.hero?.energy ?? 3,
     gold: G.gold,
     deckSize: G.deck?.length || 0,
-    alive: G.hp > 0
+    alive: G.hp > 0 && !MP.localDowned,
+    turnReady: !!MP.localTurnEnded
   };
   const sig = JSON.stringify(payload);
   if (sig === MP.lastSyncedStateSig && !immediate) return;
@@ -31743,6 +31924,440 @@ function mpSyncLocalState(immediate = false) {
       sendNow();
     }, 180);
   }
+}
+
+function mpOnlinePlayerCount() {
+  return MP.players.filter(p => p && p.online !== false).length;
+}
+
+function mpOnlineAliveCount() {
+  return MP.players.filter(p => p && p.online !== false && p.state?.alive !== false).length;
+}
+
+function mpGetPartyHpScale() {
+  const n = Math.max(1, Math.min(4, mpOnlinePlayerCount() || MP.players.length || 1));
+  return [1, 1, 1.75, 2.4, 3.0][n] || 1;
+}
+
+function mpSerializeEnemy(e) {
+  return {
+    uid: e.uid,
+    id: e.id,
+    name: e.name,
+    art: e.art,
+    behavior: e.behavior,
+    flank: e.flank || null,
+    hp: e.hp,
+    maxHp: e.maxHp,
+    atk: e.atk || 0,
+    blkBase: e.blkBase || 0,
+    block: e.block || 0,
+    vuln: e.vuln || 0,
+    weak: e.weak || 0,
+    poison: e.poison || 0,
+    str: e.str || 0,
+    artifact: e.artifact || 0,
+    intangible: e.intangible || 0,
+    safetyCode: e.safetyCode || 0,
+    endingDominion: !!e.endingDominion,
+    invincibleCap: e.invincibleCap || 0,
+    invincibleLeft: e.invincibleLeft || 0,
+    coreProtocol: e.coreProtocol || 0,
+    coreBurstTurn: e.coreBurstTurn || null,
+    riftPhase: e.riftPhase || null,
+    imprint: e.imprint || 0,
+    hasImprint: !!e.hasImprint,
+    escaped: !!e.escaped,
+    turn: e.turn || 0,
+    intent: e.intent ? deepClone(e.intent) : null
+  };
+}
+
+function mpSerializeEnemies(enemies) {
+  return (Array.isArray(enemies) ? enemies : []).map(mpSerializeEnemy);
+}
+
+function mpApplyRemoteEnemies(list) {
+  if (!G || !G.combat || !Array.isArray(list)) return;
+  MP.applyingRemote = true;
+  try {
+    const byUid = new Map(G.combat.enemies.map(e => [e.uid, e]));
+    for (const remote of list) {
+      if (!remote || !remote.uid) continue;
+      let local = byUid.get(remote.uid);
+      if (!local) {
+        const tmpl = getEnemyTmpl(remote.id) || {};
+        local = { ...tmpl, ...deepClone(remote) };
+        G.combat.enemies.push(local);
+        byUid.set(remote.uid, local);
+      } else {
+        Object.assign(local, {
+          hp: remote.hp,
+          maxHp: remote.maxHp,
+          block: remote.block,
+          vuln: remote.vuln,
+          weak: remote.weak,
+          poison: remote.poison,
+          str: remote.str,
+          artifact: remote.artifact,
+          intangible: remote.intangible,
+          safetyCode: remote.safetyCode,
+          endingDominion: !!remote.endingDominion,
+          invincibleCap: remote.invincibleCap || 0,
+          invincibleLeft: remote.invincibleLeft || 0,
+          coreProtocol: remote.coreProtocol || 0,
+          coreBurstTurn: remote.coreBurstTurn || null,
+          riftPhase: remote.riftPhase || local.riftPhase,
+          imprint: remote.imprint || 0,
+          escaped: !!remote.escaped,
+          turn: remote.turn || 0
+        });
+        if (remote.intent) local.intent = deepClone(remote.intent);
+      }
+      const el = document.getElementById('enemy-' + local.uid);
+      if (el && typeof syncBossVisualStates === 'function') syncBossVisualStates(local, el);
+    }
+  } finally {
+    MP.applyingRemote = false;
+  }
+  renderCombat();
+  if (allEnemiesDefeated(G.combat.enemies) && !G.combat._mpCombatEnded) {
+    isBusy = false;
+    winCombat();
+  }
+}
+
+function mpBroadcastCombatInit(combat, roomData) {
+  if (!MP.isHost || !MP.connected || !combat) return;
+  mpSend({
+    type: 'COMBAT_RELAY',
+    event: 'COMBAT_INIT',
+    payload: {
+      kind: combat.kind,
+      bossPhase: combat.bossPhase || 0,
+      arenaReward: combat.arenaReward || null,
+      partyScale: roomData?._mpPartyScale || 1,
+      enemies: mpSerializeEnemies(combat.enemies)
+    }
+  });
+}
+
+function mpBroadcastRoundStart(nextTurnNum, enemies) {
+  if (!MP.isHost || !MP.connected) return;
+  mpSend({
+    type: 'COMBAT_RELAY',
+    event: 'ROUND_START',
+    payload: {
+      turnNum: nextTurnNum,
+      enemies: mpSerializeEnemies(enemies)
+    }
+  });
+}
+
+function mpFlushEnemySync() {
+  if (MP.enemySyncTimer) { clearTimeout(MP.enemySyncTimer); MP.enemySyncTimer = null; }
+  if (!MP.isHost || !MP.connected || !G || !G.combat) return;
+  mpSend({
+    type: 'COMBAT_RELAY',
+    event: 'ENEMY_SYNC',
+    payload: { enemies: mpSerializeEnemies(G.combat.enemies) }
+  });
+}
+
+function mpScheduleEnemySync(immediate = false) {
+  if (!MP.isHost || !MP.connected || !G || !G.combat) return;
+  if (immediate) { mpFlushEnemySync(); return; }
+  if (!MP.enemySyncTimer) {
+    MP.enemySyncTimer = setTimeout(() => { mpFlushEnemySync(); }, 60);
+  }
+}
+
+function mpNotifyEnemyHit(e, before) {
+  if (!e || !before || !G || !G.isMultiplayer || !MP.connected || MP.applyingRemote) return;
+  const dHp = before.hp - e.hp;
+  const dBlock = before.block - e.block;
+  const dSafety = before.safety - (e.safetyCode || 0);
+  const dInv = before.inv - (e.invincibleLeft || 0);
+  const dStr = (e.str || 0) - before.str;
+  if (!dHp && !dBlock && !dSafety && !dInv && !dStr) return;
+  if (MP.isHost) {
+    mpScheduleEnemySync(e.hp <= 0 || allEnemiesDefeated(G.combat?.enemies || []));
+  } else if (MP.room?.hostId) {
+    mpSend({
+      type: 'COMBAT_RELAY',
+      event: 'ENEMY_DELTA',
+      toPlayerId: MP.room.hostId,
+      payload: { uid: e.uid, dHp, dBlock, dSafety, dInv, dStr }
+    });
+  }
+}
+
+function mpNotifyEnemyDebuff(e, kind, amt, consumedArtifact) {
+  if (!e || !G || !G.isMultiplayer || !MP.connected || MP.applyingRemote) return;
+  if (MP.isHost) {
+    mpScheduleEnemySync(false);
+  } else if (MP.room?.hostId) {
+    mpSend({
+      type: 'COMBAT_RELAY',
+      event: 'ENEMY_DELTA',
+      toPlayerId: MP.room.hostId,
+      payload: { uid: e.uid, debuffKind: kind, debuffAmt: amt, consumedArtifact: !!consumedArtifact }
+    });
+  }
+}
+
+function mpApplyEnemyDeltaOnHost(payload, fromPlayerId) {
+  if (!MP.isHost || !G || !G.combat || !payload || !payload.uid) return;
+  const e = G.combat.enemies.find(en => en.uid === payload.uid);
+  if (!e) return;
+  MP.applyingRemote = true;
+  try {
+    const el = document.getElementById('enemy-' + e.uid);
+    const sender = MP.players.find(p => p.playerId === fromPlayerId);
+    const tag = sender ? `${sender.name} ` : '隊友 ';
+    if (payload.dBlock > 0) e.block = Math.max(0, (e.block || 0) - payload.dBlock);
+    if (payload.dSafety > 0) e.safetyCode = Math.max(0, (e.safetyCode || 0) - payload.dSafety);
+    if (payload.dInv > 0 && e.invincibleCap > 0) e.invincibleLeft = Math.max(0, (e.invincibleLeft || 0) - payload.dInv);
+    if (payload.dStr) e.str = (e.str || 0) + payload.dStr;
+    if (payload.dHp > 0 && e.hp > 0) {
+      e.hp = Math.max(0, e.hp - payload.dHp);
+      if (el) popUnitText(el, `${tag}-${payload.dHp}`, '#fb923c');
+    }
+    if (payload.consumedArtifact && e.artifact > 0) {
+      e.artifact = Math.max(0, e.artifact - 1);
+    } else if (payload.debuffKind && payload.debuffAmt > 0 && isEnemyTargetable(e)) {
+      e[payload.debuffKind] = (e[payload.debuffKind] || 0) + payload.debuffAmt;
+    }
+  } finally {
+    MP.applyingRemote = false;
+  }
+  renderCombat();
+  mpFlushEnemySync();
+  if (allEnemiesDefeated(G.combat.enemies) && !G.combat._mpCombatEnded) {
+    isBusy = false;
+    winCombat();
+  }
+}
+
+function mpHandleCombatEvent(msg) {
+  if (!msg || !msg.event) return;
+  const payload = msg.payload || {};
+  switch (msg.event) {
+    case 'COMBAT_INIT': {
+      if (MP.isHost || !G || !G.isMultiplayer) return;
+      const roomData = {
+        kind: payload.kind || 'enemy',
+        bossPhase: payload.bossPhase || 0,
+        arenaReward: payload.arenaReward || null,
+        enemies: Array.isArray(payload.enemies) ? payload.enemies : [],
+        _mpCanonical: true,
+        _mpPartyScale: payload.partyScale || 1
+      };
+      if (MP.waitingCombatInit || !G.combat) {
+        MP.waitingCombatInit = false;
+        startCombatFromSnapshot(roomData);
+        if ((payload.partyScale || 1) > 1) {
+          showFsToast(`⚔️ 共闘開始！敵方生命倍率 ×${payload.partyScale}`);
+        }
+      } else {
+        MP.queuedCombatInit = roomData;
+      }
+      break;
+    }
+    case 'ENEMY_DELTA':
+      mpApplyEnemyDeltaOnHost(payload, msg.fromPlayerId);
+      break;
+    case 'ENEMY_SYNC':
+      if (!MP.isHost && Array.isArray(payload.enemies)) {
+        mpApplyRemoteEnemies(payload.enemies);
+      }
+      break;
+    case 'ROUND_START':
+      MP.turnReadyMap = {};
+      MP.localTurnEnded = false;
+      if (!MP.isHost && MP.roundStartWaiter) {
+        const resolve = MP.roundStartWaiter;
+        MP.roundStartWaiter = null;
+        resolve({ enemies: payload.enemies || null, turnNum: payload.turnNum });
+      }
+      mpRenderCombatBar();
+      mpUpdateEndTurnButton();
+      break;
+    case 'COMBAT_END':
+      MP.turnReadyMap = {};
+      MP.localTurnEnded = false;
+      MP.localDowned = false;
+      if (MP.roundStartWaiter) {
+        const resolve = MP.roundStartWaiter;
+        MP.roundStartWaiter = null;
+        resolve({ ended: true });
+      }
+      if (G && G.combat && !G.combat._mpCombatEnded) {
+        isBusy = false;
+        winCombat();
+      }
+      break;
+    case 'RUN_ENDED':
+      if (MP.room) MP.room.status = 'ended';
+      break;
+  }
+}
+
+function mpToggleTurnReady() {
+  if (!G || !G.isMultiplayer || !MP.connected || MP.localDowned) return;
+  const next = !MP.turnReadyMap[MP.playerId];
+  MP.turnReadyMap[MP.playerId] = next;
+  MP.localTurnEnded = next;
+  mpSend({ type: 'TURN_READY', ready: next });
+  mpRenderCombatBar();
+  mpUpdateEndTurnButton();
+}
+
+function mpHandleTurnReadyUpdate(msg) {
+  MP.turnReadyMap = (msg && msg.readyMap) ? { ...msg.readyMap } : {};
+  MP.turnReadySnap = {
+    aliveOnlineCount: msg.aliveOnlineCount ?? mpOnlineAliveCount(),
+    readyAliveCount: msg.readyAliveCount ?? 0,
+    allAliveReady: !!msg.allAliveReady
+  };
+  MP.localTurnEnded = !!MP.turnReadyMap[MP.playerId];
+  mpRenderCombatBar();
+  mpUpdateEndTurnButton();
+  if (msg.allAliveReady && G && G.isMultiplayer && G.combat && !isBusy && !G.combat._mpCombatEnded && !MP.localDowned) {
+    endPlayerTurn({ mpExecuteNow: true });
+  }
+}
+
+function mpWaitForHostRoundStart(token) {
+  return new Promise(resolve => {
+    const timer = setTimeout(() => {
+      if (MP.roundStartWaiter === wrapped) {
+        MP.roundStartWaiter = null;
+        resolve({ timeout: true });
+      }
+    }, 12000);
+    const wrapped = (data) => {
+      clearTimeout(timer);
+      resolve(data);
+    };
+    MP.roundStartWaiter = wrapped;
+    if (token !== actionToken) {
+      MP.roundStartWaiter = null;
+      clearTimeout(timer);
+      resolve({ ended: true });
+    }
+  });
+}
+
+async function mpApplyEnemyAttacksToSelf(C, preTurnSnap, token) {
+  if (!C || MP.localDowned) return;
+  const hEl = document.getElementById('hero-unit');
+  for (const e of preTurnSnap) {
+    if (token !== actionToken || !G || !G.combat) return;
+    if (!e || e.escaped) continue;
+    if (e.coreBurstTurn && e.coreBurstTurn <= C.turnNum) {
+      const burstDmg = C.cheaterMode ? Math.floor((e.coreProtocol || 10) * 1.25) : (e.coreProtocol || 10);
+      const incoming = C.intangible > 0 ? 1 : burstDmg;
+      const blocked = Math.min(C.block, incoming);
+      C.block -= blocked;
+      const dmg = absorbCombatHpDamage(C, calcTungstenLoss(incoming - blocked));
+      G.hp = Math.max(0, G.hp - dmg);
+      popUnitText(hEl, dmg ? `-${dmg}` : '核心自爆已格擋', dmg ? '#ef4444' : '#38bdf8');
+      if (G.hp <= 0 && !trySaveFromDeath(hEl)) break;
+      continue;
+    }
+    if (e.hp <= 0 || !e.intent) continue;
+    const it = e.intent;
+    const hits = (it.cat && String(it.cat).includes('attack') && typeof getEnemyAttackHits === 'function')
+      ? getEnemyAttackHits(e, C)
+      : [];
+    for (const raw of hits) {
+      let rem = raw;
+      if (C.block > 0) {
+        const abs = Math.min(C.block, rem);
+        C.block -= abs; rem -= abs;
+      }
+      if (rem >= 2 && rem <= 5 && G.relics.includes('rel_torii_gate')) rem = 1;
+      rem = calcTungstenLoss(rem);
+      rem = absorbCombatHpDamage(C, rem);
+      if (rem > 0) {
+        G.hp = Math.max(0, G.hp - rem);
+        popUnitText(hEl, `-${rem}`, '#ef4444');
+        if (hEl && typeof triggerUnitClassAnim === 'function') triggerUnitClassAnim(hEl, 'shake');
+        if (G.hp <= 0 && !trySaveFromDeath(hEl)) break;
+      } else {
+        popUnitText(hEl, '格擋', '#38bdf8');
+      }
+    }
+    if (it.vuln && !it.baseDamage) applyPlayerDebuff(C, 'vuln', it.vuln);
+    if (it.weak) applyPlayerDebuff(C, 'weak', it.weak);
+    if (it.frail) applyPlayerDebuff(C, 'frail', it.frail);
+    if (G.hp <= 0) break;
+  }
+  if (G.hp <= 0) {
+    if (mpOnlineAliveCount() > 1) {
+      MP.localDowned = true;
+      MP.localTurnEnded = false;
+      showFsToast('💀 你已倒下，等待隊友贏下戰鬥後復活！');
+      mpSyncLocalState(true);
+      mpRenderCombatBar();
+      mpUpdateEndTurnButton();
+    } else {
+      await triggerCombatDefeat(token);
+    }
+  } else {
+    mpSyncLocalState(true);
+  }
+}
+
+function mpUpdateEndTurnButton() {
+  const btn = document.getElementById('btn-end-turn');
+  if (!btn) return;
+  const txt = btn.querySelector('.end-turn-txt');
+  if (MP.localDowned && G && G.isMultiplayer && G.combat) {
+    btn.disabled = true;
+    btn.classList.remove('mp-waiting');
+    if (txt) txt.textContent = '已倒下';
+    return;
+  }
+  if (!G || !G.isMultiplayer || !MP.connected || mpOnlineAliveCount() < 2) {
+    btn.classList.remove('mp-waiting');
+    if (txt) txt.textContent = '結束回合';
+    return;
+  }
+  const total = MP.turnReadySnap?.aliveOnlineCount || mpOnlineAliveCount();
+  const readyCount = Object.values(MP.turnReadyMap || {}).filter(Boolean).length;
+  const mine = !!MP.turnReadyMap[MP.playerId];
+  btn.classList.toggle('mp-waiting', mine);
+  if (txt) {
+    txt.textContent = mine ? `取消 ✅ (${readyCount}/${total})` : (readyCount > 0 ? `結束回合 (${readyCount}/${total})` : '結束回合');
+  }
+}
+
+function mpRenderCombatBar() {
+  const bar = document.getElementById('mp-combat-bar');
+  if (!bar) return;
+  if (!G || !G.isMultiplayer || !G.combat || !MP.roomCode) {
+    bar.hidden = true;
+    return;
+  }
+  bar.hidden = false;
+  bar.innerHTML = MP.players.map(p => {
+    const meta = MP_HERO_META[p.heroId] || MP_HERO_META.DES;
+    const isMe = p.playerId === MP.playerId;
+    const hp = isMe ? G.hp : (p.state?.hp ?? 0);
+    const maxHp = isMe ? G.maxHp : (p.state?.maxHp ?? 80);
+    const blk = isMe ? (G.combat?.block || 0) : (p.state?.block || 0);
+    const downed = hp <= 0 || p.state?.alive === false;
+    const ready = !downed && !!MP.turnReadyMap[p.playerId];
+    return `<div class="mp-combat-ally ${isMe ? 'is-me' : ''} ${ready ? 'is-ready' : ''} ${downed ? 'is-downed' : ''} ${p.online ? '' : 'is-offline'}">
+      <span style="color:${meta.color};">${meta.icon}</span>
+      <span>${p.isHost ? '👑' : ''}${mpEsc(p.name)}</span>
+      <span class="mp-map-ally-hp">♥${hp}/${maxHp}</span>
+      ${blk > 0 ? `<span class="mp-combat-blk">🛡${blk}</span>` : ''}
+      <span class="mp-combat-check">${ready ? '✅' : (downed ? '💀' : '')}</span>
+    </div>`;
+  }).join('');
 }
 
 installTouchZoomGuard();
