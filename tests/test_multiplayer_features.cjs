@@ -61,6 +61,7 @@ function makeSandbox() {
       getAttribute(k) { return el.attributes[k] ?? null; },
       removeAttribute(k) { delete el.attributes[k]; },
       appendChild(c) { el.children.push(c); return c; },
+      append(...children) { el.children.push(...children); },
       remove() {},
       querySelector(sel) {
         if (sel === '.end-turn-txt') return el._txt || (el._txt = makeEl(id + '-txt'));
@@ -507,14 +508,34 @@ function makeSandbox() {
     assert.ok(!G.wangWepDebt);
     for (let i = 0; i < 2; i++) sandbox.mpHandleRoomEvent({ event: 'POODLE_JOINED' });
     assert.equal(G.relics.filter(r => r === 'rel_black_poodle').length, 1);
-    assert.equal(sandbox.planMapVisit({ type: 'shop' }, () => 0).tainted, true);
-    assert.equal(sandbox.planMapVisit({ type: 'shop' }, () => 0.99).tainted, false);
-    assert.equal(sandbox.planMapVisit({ type: 'enemy' }, () => 0).tainted, undefined);
+    const shopVisit = sandbox.planMapVisit({ type: 'shop' }, () => { throw Error('Merchant must not roll a potion event'); });
+    assert.equal(shopVisit.kind, 'shop');
+    assert.equal(shopVisit.eventId, undefined);
+    G.unknownOdds = { enemy: 0, shop: 0, treasure: 0 };
+    const eventVisit = variant => Array.from({ length: 100 }, (_, i) => {
+      G.act1Variant = variant;
+      const values = [0.99, i / 100, 0.5];
+      return sandbox.planMapVisit({ type: 'event', floor: 8 }, () => values.shift());
+    }).find(visit => visit.eventId === 'ev_tainted_potion');
+    G.act = 1;
+    assert.ok(eventVisit('corridor'));
+    assert.ok(eventVisit('human_city'));
+    G.potions = ['pot_block', null, null];
+    sandbox.openEventFromId('ev_tainted_potion');
+    assert.ok(sandbox.eventUnavailable('tainted_take_three'));
+    sandbox.runEventAction('tainted_take_three');
+    assert.equal(G.potions.filter(id => id === 'pot_tainted').length, 0);
+    sandbox.runEventAction('tainted_take_two');
+    assert.equal(G.potions.filter(id => id === 'pot_tainted').length, 2);
+    sandbox.runEventAction('tainted_take_one');
+    assert.equal(G.potions.filter(id => id === 'pot_tainted').length, 2);
     G.potions = [null, null, null];
+    sandbox.openEventFromId('ev_tainted_potion');
+    sandbox.runEventAction('tainted_take_three');
+    assert.equal(G.potions.filter(id => id === 'pot_tainted').length, 3);
+    // Restoring an older save with a shop offer opens the regular merchant.
     sandbox.enterMerchant({ ...sandbox.generateShopData(), taintedOffer: true });
     const gold = G.gold;
-    sandbox.resolveBottle(true);
-    assert.equal(G.potions[0], 'pot_tainted');
     sandbox.throwAtMerchant(0);
     sandbox.throwAtMerchant(0);
     assert.equal(G.potions[0], null);

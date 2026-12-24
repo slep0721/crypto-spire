@@ -12629,6 +12629,7 @@ function renderRelicIcon(relic) {
 }
 
 function getEventCGSVG(evId) {
+  if (evId === 'ev_tainted_potion') return getPotionSVG(GAME_DATA.potions.pot_tainted);
   if (evId === 'ev_assembly_court') {
     return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="眾議會法庭證物：透明鉛筆盒與小抄">
       <defs>
@@ -18382,7 +18383,7 @@ function openPotionMenu(slotIdx, anchorEl) {
   const p = GAME_DATA.potions[G.potions[slotIdx]];
   const inCombat = (currentScreenId === 'scr-combat' && !!G.combat);
   const tutorialLocked = G.tutorial && G.tutorial.phase !== 'practice';
-  const trade = currentScreenId === 'scr-merchant' && p.id === 'pot_tainted' && !G._shopData?.taintedOffer;
+  const trade = currentScreenId === 'scr-merchant' && p.id === 'pot_tainted';
   const canUse = !tutorialLocked && p.target !== 'passive' && (trade || inCombat || p.outOfCombat);
   const actionTxt = trade ? '投向商人 +100 金幣' : p.target === 'passive' ? '被動觸發'
     : (p.target === 'enemy' ? '🎯 拖曳投擲' : '🧪 飲用');
@@ -18426,6 +18427,7 @@ function discardPotionSlot(slotIdx) {
   updateTopBar();
   if (currentScreenId === 'scr-shop') renderShop();
   if (currentScreenId === 'scr-merchant') renderMerchant();
+  if (currentScreenId === 'scr-event' && G.taintedPotionEventPending) openEventFromId('ev_tainted_potion', false, G.eventSeed);
   if (currentScreenId === 'scr-loot') renderLootList();
 }
 
@@ -20676,11 +20678,11 @@ function planMapVisit(nd, rng) {
   const unknown = nd.type === 'event' ? rollUnknownRoom(G.unknownOdds, G.lastRoomType, rng) : null;
   const kind = unknown?.result || nd.type;
   const visit = { kind, nextOdds: unknown?.nextOdds };
-  if (kind === 'shop') visit.tainted = rng() < 0.3;
   if (kind === 'event') {
     const isHumanCity = !!(G && G.act === 1 && G.act1Variant === 'human_city');
     const actEvents = GAME_DATA.events.filter(e =>
-      e.id === 'ev_black_poodle' || e.id === 'ev_assembly_court' || e.id === 'ev_beast_arena' || e.id === 'ev_arena_bounty' || (isHumanCity ? e.id.startsWith('ev_hc_') : !e.id.startsWith('ev_hc_'))
+      e.id === 'ev_black_poodle' || e.id === 'ev_assembly_court' || e.id === 'ev_beast_arena' || e.id === 'ev_arena_bounty' || e.id === 'ev_tainted_potion' ||
+      (isHumanCity ? e.id.startsWith('ev_hc_') : !e.id.startsWith('ev_hc_'))
     );
     const eligible = actEvents.filter(e => (nd.floor ?? G.floor) >= (EVENT_MIN_FLOOR[e.id] || 1));
     let pool = eligible.filter(e => !G.usedEvents.includes(e.id));
@@ -20762,9 +20764,7 @@ function enterMapNode(nodeId, opts = {}) {
     if (G.isMultiplayer && typeof mpSaveRoomCheckpoint === 'function') mpSaveRoomCheckpoint('rest', null);
   } else if (roomType === 'shop') {
     G.combat = null;
-    const shop = generateShopData();
-    shop.taintedOffer = !!visit.tainted;
-    enterMerchant(shop);
+    enterMerchant(generateShopData());
   } else if (roomType === 'treasure') {
     G.combat = null;
     const chestData = generateChestLoot();
@@ -30336,38 +30336,20 @@ function saveMerchant() {
 
 function renderMerchant() {
   const shop = G._shopData;
-  const offer = shop.taintedOffer;
   const merchant = document.getElementById('merchant-figure');
-  merchant.disabled = !!offer;
-  merchant.innerHTML = offer ? getPotionSVG(GAME_DATA.potions.pot_tainted) : getEventCGSVG('ev_merchant');
-  document.getElementById('market-title').textContent = offer ? '污濁藥水事件' : '提燈商人';
+  merchant.innerHTML = getEventCGSVG('ev_merchant');
+  document.getElementById('market-title').textContent = '提燈商人';
   const bottle = G.potions.indexOf('pot_tainted');
-  const full = !G.potions.includes(null);
   const story = document.getElementById('market-story');
   const actions = document.getElementById('market-actions');
-  if (offer) {
-    story.textContent = '攤位前，一瓶藥水滲出紫霧。瓶底刻著小字：「商人懸賞百金回收」。' +
-      (full ? '藥水欄已滿，可先從上方丟棄一瓶。' : '投向敵人可施加 6 層侵蝕。');
-    actions.innerHTML = `<button class="sts-choice-bar" onclick="resolveBottle(true)" ${full ? 'disabled' : ''}>收下污濁藥水</button>
-      <button class="sts-choice-bar" onclick="resolveBottle(false)">留下藥水，走向攤位</button>`;
-  } else {
-    story.textContent = shop.redeemed ? '「總算找到了！這一百枚金幣歸你。」' : '「旅人，來看看今晚的貨色吧。」';
-    actions.innerHTML = `<button class="sts-choice-bar" onclick="browseMarket()">查看商品</button>
-      ${bottle >= 0 ? '<button class="sts-choice-bar" onclick="throwAtMerchant(' + bottle + ')">投擲污濁藥水 · +100 金幣</button>' : ''}
-      <button class="sts-choice-bar" onclick="leaveShop()">離開</button>`;
-  }
-}
-
-function resolveBottle(take) {
-  if (!G?._shopData?.taintedOffer || (take && !addPotionToBelt('pot_tainted'))) return;
-  G._shopData.taintedOffer = false;
-  updateTopBar();
-  renderMerchant();
-  saveMerchant();
+  story.textContent = shop.redeemed ? '「總算找到了！這一百枚金幣歸你。」' : '「旅人，來看看今晚的貨色吧。」';
+  actions.innerHTML = `<button class="sts-choice-bar" onclick="browseMarket()">查看商品</button>
+    ${bottle >= 0 ? '<button class="sts-choice-bar" onclick="throwAtMerchant(' + bottle + ')">投擲污濁藥水 · +100 金幣</button>' : ''}
+    <button class="sts-choice-bar" onclick="leaveShop()">離開</button>`;
 }
 
 function throwAtMerchant(slot) {
-  if (currentScreenId !== 'scr-merchant' || !G?._shopData || G._shopData.taintedOffer ||
+  if (currentScreenId !== 'scr-merchant' || !G?._shopData ||
       G.potions[slot] !== 'pot_tainted') return;
   G.potions[slot] = null;
   G.gold += 100;
@@ -30381,7 +30363,7 @@ function throwAtMerchant(slot) {
 }
 
 function browseMarket() {
-  if (!G?._shopData || G._shopData.taintedOffer) return;
+  if (!G?._shopData) return;
   G._shopData.browsing = true;
   openShopFromData(G._shopData);
   saveMerchant();
@@ -30964,7 +30946,17 @@ const EVENT_HP_COSTS = {
   hc_fountain_grab: 6, hc_foundry_forge: 6, hc_apoth_brew: 7, hc_mirror_dup: 7, hc_banquet_toast: 6
 };
 
+const TAINTED_POTION_REWARDS = new Map([
+  ['tainted_take_one', 1], ['tainted_take_two', 2], ['tainted_take_three', 3]
+]);
+
 function eventUnavailable(act) {
+  if (TAINTED_POTION_REWARDS.has(act)) {
+    const potions = (G.potions || []).slice(0, getMaxPotionSlots()).filter(Boolean);
+    const count = TAINTED_POTION_REWARDS.get(act);
+    if (potions.filter(id => id === 'pot_tainted').length + count > 3) return '最多攜帶 3 罐污濁藥水';
+    if (potions.length + count > getMaxPotionSlots()) return '藥水欄空位不足';
+  }
   if (act === 'bounty_aid' && G.hp >= G.maxHp) return '生命值已滿';
   if (G.gold < (EVENT_GOLD_COSTS[act] || 0)) return '金幣不足';
   if (G.hp <= (EVENT_HP_COSTS[act] || 0)) return '生命值不足';
@@ -31125,6 +31117,7 @@ function arenaBounty(action) {
 
 function openEventFromId(evId, doSave = false, eventSeed = null) {
   const ev = GAME_DATA.events.find(e => e.id === evId) || GAME_DATA.events[0];
+  G.taintedPotionEventPending = ev.id === 'ev_tainted_potion';
   const shared = G.isMultiplayer && ['ev_black_poodle', 'ev_beast_arena'].includes(evId);
   G.sharedEvent = shared ? evId : null;
   hideEventCardHoverPreview();
@@ -31206,7 +31199,7 @@ function openEventFromId(evId, doSave = false, eventSeed = null) {
       bindShopLongPress(b, () => openEventCardPreviewModal(null, curse.id));
     }
     b.onclick = () => {
-      if (unavailable) return;
+      if (eventUnavailable(o.a)) return;
       if (ev.id === 'ev_arena_bounty') {
         if (bountyClaimed) return;
         bountyClaimed = true;
@@ -31255,6 +31248,16 @@ function showEventResult(msg, previewCards = []) {
 
 function runEventAction(act) {
   if (eventUnavailable(act)) return;
+  if (TAINTED_POTION_REWARDS.has(act)) {
+    if (currentScreenId !== 'scr-event' || !G.taintedPotionEventPending) return;
+    G.taintedPotionEventPending = false;
+    const count = TAINTED_POTION_REWARDS.get(act);
+    for (let i = 0; i < count; i++) addPotionToBelt('pot_tainted');
+    finishNode();
+    showFsToast(`取得 ${count} 罐污濁藥水`);
+    return;
+  }
+  G.taintedPotionEventPending = false;
   let msg = '你平靜地離開了此地。';
   let previewCards = [];
   let upgradePairs = [];
