@@ -118,7 +118,7 @@ function makeSandbox() {
       createElement: (tag) => Object.assign(makeEl(), { tagName: tag.toUpperCase() }),
       createElementNS: (_ns, tag) => Object.assign(makeEl(), { tagName: tag.toUpperCase() }),
       createDocumentFragment: () => makeEl('frag'),
-      querySelector: () => null,
+      querySelector: sel => sel === '.shop-leave-ribbon' ? getEl(sel) : null,
       querySelectorAll: () => [],
       addEventListener() {}, removeEventListener() {}
     },
@@ -129,7 +129,10 @@ function makeSandbox() {
   sandbox.window.removeEventListener = () => {};
   sandbox.window.matchMedia = () => ({ matches: false, addEventListener() {} });
   vm.createContext(sandbox);
-  vm.runInContext(scriptMatch[1], sandbox, { filename: 'crypto_spire.html' });
+  const script = scriptMatch[1].replace(/const sleep = .*?;/, 'const sleep = async () => {};');
+  vm.runInContext(script, sandbox, { filename: 'crypto_spire.html' });
+  sandbox.ensureExhaustFxCanvas = () => {};
+  sandbox.getExhaustFxSprites = () => {};
   const origToast = sandbox.showFsToast;
   sandbox.showFsToast = (msg) => { toasts.push(msg); if (typeof origToast === 'function') origToast(msg); };
   const ref = vm.runInContext(`({
@@ -269,7 +272,7 @@ function makeSandbox() {
     };
     sent.length = 0;
     sandbox.mpApplyEnemyDeltaOnHost({ uid: 'pup', dHp: 10 }, 'p2');
-    assert.strictEqual(G.combat.enemies.length, 3, 'Teammate killing puppeteer on host must spawn 2 puppets');
+    assert.strictEqual(G.combat.enemies.filter(e => e.id === 'en_hc_puppet').length, 2, 'Two puppets must spawn alongside the colossus');
     assert.strictEqual(G.combat.enemies[2].hp, 34, '2P normal puppet HP should scale 17 * 2.0 = 34');
     assert.strictEqual(G.combat.enemies[2].intent.cat, 'stun');
 
@@ -293,7 +296,7 @@ function makeSandbox() {
     client.sandbox.mpApplyRemoteEnemies(syncMsg.payload.enemies);
     assert.strictEqual(CG.combat.enemies[0].bruteDamage, null, 'Client must clear stale bruteDamage when remote sends null');
     assert.strictEqual(CG.combat.enemies[0].intent.cat, 'stun');
-    assert.strictEqual(CG.combat.enemies.length, 3, 'Client must receive spawned puppets from ENEMY_SYNC');
+    assert.strictEqual(CG.combat.enemies.filter(e => e.id === 'en_hc_puppet').length, 2, 'Client must receive both spawned puppets');
   }
 
   // 5. Potion-only throw (energy support removed) + 9 multiplayer-only co-op cards & batch ALLY_SUPPORT
@@ -323,7 +326,7 @@ function makeSandbox() {
     G.combat = {
       kind: 'enemy', turnNum: 1, block: 0, energy: 3, maxEnergy: 3, bonusStr: 0, artifact: 0,
       drawPile: [], hand: [], discardPile: [], exhaustPile: [], aesSlots: [], aesMaxSlots: 4,
-      enemies: [{ uid: 'e1', id: 'en_caesar', name: '凱撒', hp: 50, maxHp: 50 }]
+      enemies: [{ uid: 'e1', id: 'en_caesar', name: '凱撒', hp: 50, maxHp: 50, intent: { cat: 'defend', label: '防禦', blk: 4 } }]
     };
     G.potions = ['pot_regen', null, null];
 
@@ -344,7 +347,7 @@ function makeSandbox() {
     // Receiving pot_regen while downed revives ally!
     ref.MP.localDowned = true;
     G.hp = 0;
-    sandbox.mpHandleAllySupport({ fromPlayerId: 'p1', payload: { kind: 'potion', potionId: 'pot_regen', fromName: '房主甲' } });
+    await sandbox.mpHandleAllySupport({ fromPlayerId: 'p1', payload: { kind: 'potion', potionId: 'pot_regen', fromName: '房主甲' } });
     assert.strictEqual(ref.MP.localDowned, false, 'pot_regen support must revive downed ally');
     assert.ok(G.hp > 0, 'Revived ally HP must be > 0');
 
@@ -361,7 +364,7 @@ function makeSandbox() {
     G.combat.bonusStr = 0;
     G.combat.dexterity = 0;
     G.combat.artifact = 0;
-    sandbox.mpHandleAllySupport({ fromPlayerId: 'p1', payload: batchMsg.payload });
+    await sandbox.mpHandleAllySupport({ fromPlayerId: 'p1', payload: batchMsg.payload });
     assert.strictEqual(ref.MP.localDowned, false, 'Batch heal must revive downed ally');
     assert.strictEqual(G.hp, 15);
     assert.strictEqual(G.combat.block, 12);
@@ -369,6 +372,13 @@ function makeSandbox() {
     assert.strictEqual(G.combat.bonusStr, 1);
     assert.strictEqual(G.combat.dexterity, 2);
     assert.strictEqual(G.combat.artifact, 1);
+    const beforeDraw = G.combat.hand.length;
+    G.combat.drawPile.push(sandbox.cloneCard('des_mp_key_share', false));
+    await sandbox.mpHandleAllySupport({ payload: { kind: 'batch', draw: 1 } });
+    assert.strictEqual(G.combat.hand.length, beforeDraw + 1);
+    const regular = sandbox.mpSerializeEnemy(G.combat.enemies[0]);
+    assert.strictEqual(regular.clockCharge, undefined);
+    assert.strictEqual(regular.coreProtocol, undefined);
 
     // Reworked hero-identity checks for DES / 3DES / AES mpOnly cards
     const desCommon = sandbox.cloneCard('des_mp_relay_strike', false);
@@ -442,13 +452,14 @@ function makeSandbox() {
     host.sandbox.mpSaveAndQuit();
     assert.strictEqual(host.ls.getItem(host.ref.SAVE_KEY), '{"solo":"untouched"}', 'MP save & quit must not touch solo save');
     assert.ok(host.ls.getItem(host.ref.MP_SAVE_KEY), 'Host must persist cs_mp_save_v1');
-    assert.ok(host.ss.getItem(host.ref.MP_SESSION_KEY), 'MP session must be persisted in sessionStorage');
+    assert.ok(!host.ss.getItem(host.ref.MP_SESSION_KEY), 'Closed rooms must not offer stale reconnect');
+    assert.ok(host.sent.some(m => m.type === 'LEAVE'));
 
     // Reconnect banner renders on entry view
     host.ref.MP.roomCode = '';
     host.ref.MP.room = null;
     host.sandbox.mpRenderLobby();
-    assert.ok(host.getEl('mp-reconnect-banner').innerHTML.includes('M7KP'), 'Entry view should show reconnect banner');
+    assert.ok(!host.getEl('mp-reconnect-banner').innerHTML.includes('M7KP'));
     assert.ok(host.getEl('mp-save-banner').innerHTML.includes('第 3 層'), 'Entry view should show STS2 save card');
 
     // Restore from host snapshot on WELCOME rejoin
@@ -478,6 +489,40 @@ function makeSandbox() {
     assert.strictEqual(AG.hp, 44, 'Teammate restores exact saved HP');
     assert.strictEqual(AG.gold, 180, 'Teammate restores exact saved gold');
     assert.strictEqual(AG.deck[0].upgraded, true, 'Teammate restores upgraded card');
+  }
+
+  // Act transition and shop choices must work for guests without solo snapshots.
+  {
+    const { sandbox, ref, setup } = makeSandbox();
+    setup(false);
+    sandbox.startMultiplayerRun({ seed: 45, settings: { act1Variant: 'corridor' }, players: ref.MP.players });
+    const G = ref.getG();
+    G.act = 2;
+    for (let i = 0; i < 64; i++) assert.ok(sandbox.rollNeowOptions().every(opt => opt.id !== 'wing_boots'));
+    G.wangChoicePending = true;
+    G.floorSnapshot = null;
+    sandbox.pickWang('draw');
+    assert.ok(G.relics.includes('rel_wang_draw'));
+    sandbox.pickWang('shop');
+    assert.ok(!G.wangWepDebt);
+    for (let i = 0; i < 2; i++) sandbox.mpHandleRoomEvent({ event: 'POODLE_JOINED' });
+    assert.equal(G.relics.filter(r => r === 'rel_black_poodle').length, 1);
+    assert.equal(sandbox.planMapVisit({ type: 'shop' }, () => 0).tainted, true);
+    assert.equal(sandbox.planMapVisit({ type: 'shop' }, () => 0.99).tainted, false);
+    assert.equal(sandbox.planMapVisit({ type: 'enemy' }, () => 0).tainted, undefined);
+    G.potions = [null, null, null];
+    sandbox.enterMerchant({ ...sandbox.generateShopData(), taintedOffer: true });
+    const gold = G.gold;
+    sandbox.resolveBottle(true);
+    assert.equal(G.potions[0], 'pot_tainted');
+    sandbox.throwAtMerchant(0);
+    sandbox.throwAtMerchant(0);
+    assert.equal(G.potions[0], null);
+    assert.equal(G.gold, gold + 100);
+    sandbox.browseMarket();
+    assert.equal(G._shopData.browsing, true);
+    sandbox.mpHandleServerMessage({ type: 'ROOM_CLOSED', reason: '房主已離開' });
+    assert.ok(!ref.getG() && !ref.MP.connected);
   }
 
   // 8. Lobby settings (dreadMode / endingMode coupling) & HELLO rename

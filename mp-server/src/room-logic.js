@@ -238,7 +238,8 @@ export class GameRoomController {
         if (isReady) readyAliveCount++;
       }
     }
-    const allAliveReady = aliveOnlineCount > 0 && readyAliveCount === aliveOnlineCount;
+    const hostOnline = room.players[room.hostId]?.online === true;
+    const allAliveReady = hostOnline && aliveOnlineCount > 0 && readyAliveCount === aliveOnlineCount;
     return { readyMap, aliveOnlineCount, readyAliveCount, offlineCount, allAliveReady };
   }
 
@@ -428,6 +429,9 @@ export class GameRoomController {
     }
     this.broadcastRoomUpdate();
 
+    if (isRejoin && this.room.status === 'in_run' && player.playerId === this.room.hostId) {
+      this.broadcast({ type: 'TURN_READY_UPDATE', ...this.computeTurnReadySnapshot(this.room) });
+    }
     return {
       ok: true,
       playerId: player.playerId,
@@ -444,51 +448,27 @@ export class GameRoomController {
     });
   }
 
-  promoteNextHost() {
-    const prevHostId = this.room.hostId;
-    let nextHostId = null;
-    for (const id of this.room.playerOrder) {
-      if (id !== prevHostId && this.room.players[id]?.online) {
-        nextHostId = id;
-        break;
-      }
+  async closeRoom(reason) {
+    for (const socket of this.getWebSockets()) {
+      const attachment = getAttachment(socket);
+      if (attachment?.replaced) continue;
+      setAttachment(socket, { ...attachment, replaced: true });
+      safeSend(socket, { type: 'ROOM_CLOSED', reason });
+      safeClose(socket, 4006, 'Room closed');
     }
-    if (!nextHostId) {
-      for (const id of this.room.playerOrder) {
-        if (this.room.players[id]) {
-          nextHostId = id;
-          break;
-        }
-      }
-    }
-    this.room.hostId = nextHostId;
-    this.room.pendingHostMigrationAt = null;
-    if (prevHostId && prevHostId !== nextHostId) {
-      this.syncSocketAttachment(prevHostId);
-    }
-    if (nextHostId && nextHostId !== prevHostId) {
-      this.syncSocketAttachment(nextHostId);
-      this.broadcast({
-        type: 'HOST_CHANGED',
-        hostId: nextHostId,
-        previousHostId: prevHostId
-      });
-    }
-    return nextHostId;
+    this.room = null;
+    await this.storage.deleteAll();
   }
 
   async removePlayer(playerId, reason = 'left') {
     const player = this.room.players[playerId];
     if (!player) return;
 
-    const wasHost = this.room.hostId === playerId;
+    if (this.room.hostId === playerId) return this.closeRoom('房主已離開，房間已解散。');
     delete this.room.players[playerId];
     delete this.room.votes[playerId];
     this.room.playerOrder = this.room.playerOrder.filter(id => id !== playerId);
 
-    if (wasHost) {
-      this.promoteNextHost();
-    }
     await this.saveRoom();
     await this.scheduleNextAlarm();
 
@@ -529,7 +509,7 @@ export class GameRoomController {
     }
 
     const otherOnline = this.countOnlinePlayers(this.room) > 0;
-    if (this.room.hostId === player.playerId && otherOnline) {
+    if (this.room.hostId === player.playerId) {
       this.room.pendingHostMigrationAt = this.now() + HOST_GRACE_MS;
     }
 
@@ -605,6 +585,7 @@ export class GameRoomController {
 
     const att = getAttachment(ws);
     const playerId = att?.playerId;
+    if (att?.replaced || !this.room) return;
     const player = playerId ? this.room.players[playerId] : null;
     if (!player) {
       this.sendError(ws, 'UNAUTHORIZED', '尚未完成連線註冊。');
@@ -726,6 +707,7 @@ export class GameRoomController {
         const floor = Number.isFinite(Number(msg.floor)) ? Math.max(0, Math.floor(Number(msg.floor))) : this.room.floor;
         const act = Number.isFinite(Number(msg.act)) ? Math.max(1, Math.min(3, Math.floor(Number(msg.act)))) : this.room.act;
         const roomKind = typeof msg.roomKind === 'string' ? msg.roomKind.slice(0, 32) : null;
+        if (!nodeId || (act === this.room.act && nodeId === this.room.currentNodeId)) return;
         this.room.currentNodeId = nodeId;
         this.room.floor = floor;
         this.room.act = act;
@@ -752,7 +734,9 @@ export class GameRoomController {
 
       case 'PLAYER_STATE': {
         const prevAlive = player.state?.alive !== false;
-        player.state = sanitizePlayerState(msg.state, player.state);
+        // Only TURN_READY and a round boundary may change readiness.
+        const turnReady = player.state?.turnReady === true && msg.state?.alive !== false;
+        player.state = sanitizePlayerState({ ...msg.state, turnReady }, player.state);
         const nextAlive = player.state?.alive !== false;
         await this.saveRoom();
         this.broadcast({
@@ -808,8 +792,9 @@ export class GameRoomController {
           this.sendError(ws, 'INVALID_EVENT', 'COMBAT_RELAY 缺少 event 名稱。');
           return;
         }
+        if (['COMBAT_INIT', 'ENEMY_SYNC', 'ENEMY_TURN_RESULT', 'ROUND_START', 'COMBAT_END', 'RUN_ENDED'].includes(event) && !requireHost()) return;
         this.room.seq = (this.room.seq || 0) + 1;
-        const resetTurnOnEvent = isHost && (event === 'ROUND_START' || event === 'COMBAT_END');
+        const resetTurnOnEvent = isHost && ['COMBAT_INIT', 'ROUND_START', 'COMBAT_END'].includes(event);
         if (resetTurnOnEvent) {
           for (const id of this.room.playerOrder) {
             if (this.room.players[id]?.state) {
@@ -845,6 +830,7 @@ export class GameRoomController {
           this.sendError(ws, 'INVALID_EVENT', 'ROOM_EVENT_RELAY 缺少 event 名稱。');
           return;
         }
+        if (['CHEST_OFFER', 'CHEST_RESULT', 'EVENT_DECISION', 'MAP_VOTE_RESULT'].includes(event) && !requireHost()) return;
         this.room.seq = (this.room.seq || 0) + 1;
         await this.saveRoom();
         const packet = {
@@ -951,23 +937,13 @@ export class GameRoomController {
 
     const ts = this.now();
     if (this.isExpired(this.room)) {
-      for (const ws of this.getWebSockets()) {
-        const att = getAttachment(ws);
-        setAttachment(ws, { ...att, replaced: true });
-        safeSend(ws, { type: 'ROOM_CLOSED', reason: '房間已逾時關閉。' });
-        safeClose(ws, 4006, 'Room expired');
-      }
-      this.room = null;
-      await this.storage.deleteAll();
-      return;
+      return this.closeRoom('房間已逾時關閉。');
     }
 
     if (this.room.pendingHostMigrationAt && ts >= this.room.pendingHostMigrationAt) {
       const host = this.room.players[this.room.hostId];
       if (!host || !host.online) {
-        this.promoteNextHost();
-        await this.saveRoom();
-        this.broadcastRoomUpdate();
+        return this.closeRoom('房主連線中斷，房間已解散。');
       } else {
         this.room.pendingHostMigrationAt = null;
         await this.saveRoom();

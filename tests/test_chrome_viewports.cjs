@@ -143,6 +143,10 @@ async function waitForDevTools(port, timeoutMs = 15000) {
       await new Promise(r => setTimeout(r, 100));
     }
 
+    if (process.argv.includes('--coop')) {
+      await require('./helpers/coop_browser.cjs')(cdp);
+      return;
+    }
     for (const vp of VIEWPORTS) {
       await cdp.send('Emulation.setDeviceMetricsOverride', {
         width: vp.w, height: vp.h, deviceScaleFactor: 2, mobile: vp.mobile
@@ -354,6 +358,7 @@ async function waitForDevTools(port, timeoutMs = 15000) {
   } finally {
     if (cdp) cdp.close();
     try { chrome.kill(); } catch (e) {}
+    srv.closeAllConnections();
     srv.close();
     try { fs.rmSync(userDataDir, { recursive: true, force: true }); } catch (e) {}
   }

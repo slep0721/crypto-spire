@@ -134,7 +134,8 @@ sandbox.window.removeEventListener = () => {};
 sandbox.window.matchMedia = () => ({ matches: false, addEventListener() {} });
 
 vm.createContext(sandbox);
-vm.runInContext(scriptMatch[1], sandbox, { filename: 'crypto_spire.html' });
+  const script = scriptMatch[1].replace(/const sleep = .*?;/, 'const sleep = async () => {};');
+  vm.runInContext(script, sandbox, { filename: 'crypto_spire.html' });
 
 const ctx = vm.runInContext('({ MP, getG: () => G, setG: (v) => { G = v; }, setBusy: (v) => { isBusy = v; }, getToken: () => actionToken })', sandbox);
 const sent = [];
@@ -258,13 +259,13 @@ assert.ok(deltaMsg.payload.dHp > 0, 'ENEMY_DELTA must report positive HP delta')
   G2.hp = 8;
   G2.combat.block = 3;
   G2.combat.enemyTurnVuln = 0;
-  await sandbox.mpApplyEnemyAttacksToSelf(G2.combat, G2.combat.enemies, ctx.getToken());
+  await sandbox.resolveEnemyActions(G2.combat, ctx.getToken());
   assert.strictEqual(G2.hp, 3, 'Non-host should take 8 - 3 = 5 damage (leaving 3 HP)');
 
   // Fatal hit while teammate is alive -> downed instead of instant defeat
   G2.hp = 2;
   G2.combat.block = 0;
-  await sandbox.mpApplyEnemyAttacksToSelf(G2.combat, G2.combat.enemies, ctx.getToken());
+  await sandbox.resolveEnemyActions(G2.combat, ctx.getToken());
   assert.strictEqual(G2.hp, 0);
   assert.strictEqual(ctx.MP.localDowned, true, 'Fatal hit with alive teammate should mark player downed');
   assert.strictEqual(getEl('btn-end-turn').disabled, true, 'Downed player End Turn button should be disabled');

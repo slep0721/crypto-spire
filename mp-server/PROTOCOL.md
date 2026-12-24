@@ -48,7 +48,7 @@ wss://<worker-host>/ws/<ROOM_CODE>?name=<nickname>&hero=<DES|3DES|AES>&pid=<opti
 | `HOST_SNAPSHOT` | Host | `snapshot` (≤128 KB JSON or `null`) | Save reconnect checkpoint in DO storage |
 | `RESTART_LOBBY` | Host | — | Reset room to lobby for rematch |
 | `KICK` | Host | `targetPlayerId` | Remove a player |
-| `LEAVE` | Any | — | Leave room immediately (triggers host migration if host) |
+| `LEAVE` | Any | — | Host departure closes the room for everyone. Guests leave individually. |
 
 ## 3. Recommended `COMBAT_RELAY` `event` Names
 
@@ -72,7 +72,7 @@ wss://<worker-host>/ws/<ROOM_CODE>?name=<nickname>&hero=<DES|3DES|AES>&pid=<opti
 
 - `WELCOME`
 - `ROOM_UPDATE`
-- `PLAYER_JOINED` / `PLAYER_LEFT` / `PLAYER_CONNECTION` / `HOST_CHANGED`
+- `PLAYER_JOINED` / `PLAYER_LEFT` / `PLAYER_CONNECTION` / `ROOM_CLOSED`
 - `RUN_STARTED`
 - `MAP_VOTES_UPDATE` / `NODE_ENTERED`
 - `PLAYER_STATE_UPDATE`
@@ -86,7 +86,7 @@ wss://<worker-host>/ws/<ROOM_CODE>?name=<nickname>&hero=<DES|3DES|AES>&pid=<opti
 
 - Every WebSocket stores `{ playerId, token, slot, name, heroId, isHost }` via `serializeAttachment()`.
 - Room state and `host_snapshot` persist in Durable Object SQLite storage so waking from hibernation restores full state seamlessly.
-- Disconnect while others remain online grants the host a **45s** grace window before automatic promotion (`HOST_CHANGED`).
+- The host can reconnect for **45s** after an unexpected disconnect. On timeout all participants receive `ROOM_CLOSED`.
 - TTL cleanup via Durable Object Alarm:
   - Empty room: **10 minutes**
   - All offline (with saved run): **6 hours**

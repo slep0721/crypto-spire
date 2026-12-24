@@ -279,23 +279,39 @@ test('hibernation wake-up and reconnect token preserve room state and host snaps
   assert.equal(welcome.players.length, 2);
   assert.equal(welcome.players.find(p => p.playerId === r2.playerId).online, true);
 
-  // Host drops and grace period expires -> P2 promoted to host automatically.
+  // A dropped host can return during the grace period.
   p1.close(1006, 'Wifi drop');
   await ctrl.handleDisconnect(p1);
   assert.equal(ctrl.room.pendingHostMigrationAt, h.now + HOST_GRACE_MS);
+  await ctrl.handleMessage(p2New, JSON.stringify({ type: 'TURN_READY', ready: true }));
+  assert.equal(p2New.lastOfType('TURN_READY_UPDATE').allAliveReady, false);
+  h.advance(1000);
+  const hostAgain = h.newSocket('host-rejoin');
+  await ctrl.handleConnect(hostAgain, { roomCode: 'W4TZ', playerId: r1.playerId, token: r1.reconnectToken });
+  assert.equal(ctrl.room.pendingHostMigrationAt, null);
+  assert.equal(hostAgain.lastOfType('TURN_READY_UPDATE').readyMap[r2.playerId], true);
+  hostAgain.close(1006, 'Wifi drop');
+  await ctrl.handleDisconnect(hostAgain);
 
   h.advance(HOST_GRACE_MS + 100);
   ctrl = h.makeController(); // another hibernation wake before alarm
   await ctrl.handleAlarm();
 
-  assert.equal(p2New.lastOfType('HOST_CHANGED').hostId, r2.playerId);
-
-  // Now P2 (new host) can execute host-only action: RESTART_LOBBY.
-  await ctrl.handleMessage(p2New, JSON.stringify({ type: 'RESTART_LOBBY' }));
-  assert.equal(p2New.lastOfType('ROOM_UPDATE').room.status, 'lobby');
+  assert.equal(p2New.lastOfType('ROOM_CLOSED').type, 'ROOM_CLOSED');
+  assert.equal(p2New.closed.code, 4006);
+  assert.equal(await h.storage.get('room'), undefined);
 });
 
-test('explicit LEAVE, KICK, and empty room TTL expiry cleanup', async () => {
+test('unoccupied room expires on the empty room TTL', async () => {
+  const h = createHarness();
+  const ctrl = h.makeController();
+  await ctrl.initRoom('R8NP');
+  h.advance(EMPTY_ROOM_TTL_MS + 1000);
+  await ctrl.handleAlarm();
+  assert.equal(await h.storage.get('room'), undefined);
+});
+
+test('kick removes a member and host LEAVE immediately closes the whole room', async () => {
   const h = createHarness();
   const ctrl = h.makeController();
   await ctrl.initRoom('R8NP');
@@ -313,15 +329,11 @@ test('explicit LEAVE, KICK, and empty room TTL expiry cleanup', async () => {
   assert.equal(p3.closed?.code, 4005);
   assert.equal(ctrl.room.playerOrder.length, 2);
 
-  // Host leaves explicitly -> P2 promoted immediately.
+  await ctrl.handleMessage(p2, JSON.stringify({ type: 'COMBAT_RELAY', event: 'ROUND_START' }));
+  assert.equal(p2.lastOfType('ERROR').code, 'HOST_ONLY');
   await ctrl.handleMessage(p1, JSON.stringify({ type: 'LEAVE' }));
-  assert.equal(p2.lastOfType('HOST_CHANGED').hostId, r2.playerId);
-  assert.equal(p2.lastOfType('PLAYER_LEFT').playerId, r1.playerId);
-
-  // Last player leaves -> empty room TTL alarm cleans storage completely.
-  await ctrl.handleMessage(p2, JSON.stringify({ type: 'LEAVE' }));
-  h.advance(EMPTY_ROOM_TTL_MS + 1000);
-  await ctrl.handleAlarm();
+  assert.match(p2.lastOfType('ROOM_CLOSED').reason, /房主/);
+  assert.equal(p2.closed.code, 4006);
   assert.equal(await h.storage.get('room'), undefined);
 });
 

@@ -8120,6 +8120,181 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
   .mp-room-controls { padding: 6px 10px; gap: 5px; }
   .mp-ally-support-pop { top: calc(var(--topbar-h, 40px) + 32px); padding: 7px 10px; }
 }
+/* 燈火與舊銅：大廳、旅商與主選單共用的色彩 */
+:root { --brass: #d4ac67; --vellum: #f5e7c8; --ink: #171821; }
+.home-menu-btn, .action-btn, .sts-choice-bar, .mp-mini-btn {
+  text-shadow: 0 2px 2px #100e13;
+  transition: border-color .15s, background-color .15s, box-shadow .15s, transform .15s;
+}
+.action-btn.primary, .mp-mini-btn.primary {
+  background: linear-gradient(#36636a,#183742);
+  border-color: var(--brass); color: var(--vellum);
+  box-shadow: inset 0 0 0 2px #112934, inset 0 0 0 3px #ab915966, 0 3px 6px #0007;
+}
+.home-menu-btn:focus-visible, button:focus-visible { outline: 2px solid #ffdc90; outline-offset: 2px; }
+.sts-choice-bar { background: linear-gradient(100deg,#253c41f5,#19252cf2 78%,#342c28); border-radius: 3px 12px 12px 3px; }
+.home-menu-btn { text-shadow: 1px 2px 2px #0d0a09, 0 0 10px #120d07; }
+#sts-topbar { background: linear-gradient(#303339,#161920 82%,#0f1016); border-bottom: 2px solid #8d744a; }
+#scr-mp-lobby {
+  background: radial-gradient(ellipse at 50% 42%,#34444a 0%,#151c26 56%,#0c0c12 98%);
+  align-items: center;
+}
+#scr-mp-lobby > * { width: min(1110px, 100%); }
+.mp-title { font-family: var(--sts-serif); color: var(--vellum); letter-spacing: .18em; }
+.mp-title::before, .mp-title::after { content:'◆'; font-size:.55em; margin:0 1em; color:var(--brass); vertical-align:middle; }
+.mp-header { border-bottom: 1px solid #be98536b; }
+.mp-entry-view { align-items: safe center; }
+.mp-panel, .mp-room-strip, .mp-room-controls, .market-dialog {
+  border: 1px solid #a88755; border-radius: 5px;
+  background: linear-gradient(135deg,#282731f7,#141820f7);
+  box-shadow: inset 0 0 0 3px #12121a, inset 0 0 0 4px #a887554d, 0 10px 25px #06070b55;
+}
+.mp-panel { width: min(480px,100%); padding: clamp(12px,3vh,28px); }
+.mp-panel .mp-hero-pills { display: grid; grid-template-columns: repeat(3,1fr); }
+.mp-entry-hero-btn { display: flex; flex-direction: column; align-items: center; border-radius: 4px; gap: 5px; }
+.mp-entry-hero-btn svg { width: clamp(32px,9vh,84px); height: auto; }
+.mp-entry-hero-btn.active { color: #f9df9e; border-color: #d4ac67; background: radial-gradient(ellipse at center,#644e33,#28201f); }
+.mp-mini-btn, .mp-input, .mp-hero-pill, .mp-select { border-radius: 5px; }
+.mp-room-view { overflow-y: auto; }
+.mp-player-grid { flex: 1 0 auto; overflow: visible; align-content: center; padding: 6px 3px; }
+.mp-player-card { border-radius: 45% 45% 6px 6px / 18% 18% 6px 6px; padding: 15px 10px; justify-content: center; align-items:center;
+  background: radial-gradient(ellipse at 50% 72%,#4d4c43,#1b2932 58%,#11151c); border: 1px solid #b9955d;
+  box-shadow: inset 0 0 0 4px #11161d, inset 0 0 0 5px #a8865044; }
+.mp-player-card.empty { color: #a39b8d; background:#16192166; border-color: #94836588; box-shadow:none; }
+.mp-player-card.is-me { box-shadow:inset 0 0 0 4px #141519,inset 0 0 0 5px #cfa461,0 0 18px #eab95a27; }
+.mp-player-card .mp-card-top { max-width: 95%; margin-top: 8px; }
+.mp-card-body { flex-direction: column; text-align: center; gap: 5px; }
+.mp-hero-emblem { width: min(16vw,170px); height: clamp(65px,21vh,200px); filter:drop-shadow(0 6px 7px #070810aa); }
+.mp-kick-btn { display:flex; align-items:center; justify-content:center; }
+.mp-settings-inline { flex-wrap: wrap; }
+.mp-join-row input { min-width: 0; }
+.mp-room-controls, .mp-room-strip { padding: 12px 15px; }
+.mp-action-group { flex-wrap: wrap; }
+@media (max-width:600px) {
+  .mp-hero-emblem { width: 22vw; height: 10vh; }
+  .mp-header-center .mp-title { font-size:16px; letter-spacing:1px; }
+  .mp-title::before, .mp-title::after { margin: 0 .35em; }
+  .mp-room-strip, .mp-room-controls { padding: 9px; }
+  .mp-room-rename { flex-wrap: wrap; }
+  .mp-player-card { min-height: 126px; padding: 6px; }
+  .mp-player-name, .mp-hero-name { font-size: 12px; }
+}
+@media (max-height:500px) and (orientation:landscape) {
+  .mp-room-view { gap:5px; }
+  .mp-room-controls, .mp-ctrl-row { gap:4px; }
+  .mp-room-controls .action-btn { padding:6px 14px; font-size:14px; }
+  .mp-player-grid { padding-block:3px; }
+  .mp-player-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; }
+  .mp-hero-emblem { width: 46px; height: 50px; }
+  .mp-card-body { flex-direction: row; }
+  .mp-card-top, .mp-card-body { gap: 3px; }
+  .mp-player-card { padding: 5px 3px; }
+  .mp-player-name, .mp-hero-name, .mp-hero-hp { font-size: 11px; }
+  .mp-panel { width: min(750px,98%); display:grid; grid-template-columns: 1fr 1fr; gap:8px 16px; }
+  .mp-panel > [id] { grid-column: 1/-1; }
+  .mp-entry-actions { grid-column: 2; grid-row: span 2; align-self: center; }
+  .mp-panel .mp-field { grid-column: 1; }
+  .mp-panel .mp-field + .mp-field { grid-row: 4; }
+  .mp-room-strip, .mp-room-controls { padding: 5px 9px; }
+}
+.market-encounter {
+  position: absolute; inset: max(54px,12%) 5% 5%; display:flex; gap:5vw;
+  align-items:center; justify-content:center; z-index:5; overflow:auto;
+}
+#merchant-figure { width:min(46vw,580px); padding:0; background:none; border:0; cursor:pointer; }
+#merchant-figure svg { width:100%; max-height:62dvh; filter:drop-shadow(0 10px 20px #0009); }
+#merchant-figure:not(:disabled):hover { filter:brightness(1.2); }
+#merchant-figure:disabled { width:min(25vw,175px); }
+.market-dialog { padding:clamp(14px,2vw,30px); width:min(440px,44vw); max-height:100%; overflow:auto; color:var(--vellum); }
+.market-dialog h2 { font:900 clamp(18px,3vw,32px) var(--sts-serif); color:#f3d593; }
+.market-dialog p { margin:10px 0 18px; line-height:1.55; }
+#market-actions { display:grid; gap:8px; }
+
+/* 圖例固定在地圖下方，保留一列投票與返回按鈕。 */
+.mp-vote-chip svg { width:100% !important; height:100% !important; }
+.mp-vote-chip { width:22px; height:22px; background:#161723; padding:0; }
+#scr-map:has(#mp-map-bar:not([hidden])) .map-shell { padding-bottom: 60px; }
+#scr-map:has(#mp-map-bar:not([hidden])) .ribbon-btn { bottom: calc(56px + var(--safe-b)); }
+@media (max-width: 900px), (max-height: 600px), (pointer:coarse) {
+  .map-shell { flex-direction:column; gap:4px; padding: max(38px,var(--topbar-h,44px)) 0 calc(5px + var(--safe-b)); }
+  .map-shell .parchment-wrap { width:min(95vw,880px); min-height:0; flex:1 1 0; height:auto; scroll-behavior:auto; }
+  .map-shell .map-legend { width:min(95vw,880px); flex:none; padding:4px; border-radius:5px; max-height:none; }
+  .map-legend h3 { display:none; }
+  .legend-list { display:flex; flex-direction:row; justify-content:center; gap:4px 9px; flex-wrap:wrap; }
+  .legend-row { font-size:clamp(10px,1.45vw,13px); gap:3px; white-space:nowrap; }
+  .legend-medallion { width:18px; height:18px; }
+  .legend-medallion .map-emoji-ico { font-size:12px; }
+  .mp-map-bar { width:96vw; flex-wrap:nowrap; overflow-x:auto; justify-content:safe center; bottom:calc(4px + var(--safe-b)); }
+  .mp-map-left,.mp-map-right,.mp-map-allies { flex-wrap:nowrap; flex:none; gap:3px; }
+  .mp-map-bar .mp-mini-btn { font-size:12px; padding:4px 6px; white-space:nowrap; }
+  .mp-map-ally { padding:2px 4px; font-size:11px; gap:2px; }
+  .mp-map-ally-name { max-width:6vw; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; }
+  .mp-map-ally-hp { font-size:10px; }
+  #scr-map:has(#mp-map-bar:not([hidden])) .map-shell { padding-bottom:calc(42px + var(--safe-b)); }
+  #scr-map:has(#mp-map-bar:not([hidden])) .ribbon-btn { bottom:calc(43px + var(--safe-b)); font-size:11px; padding:5px 10px; }
+  #scr-map:has(#btn-return-loot:not([hidden]),#btn-return-shop:not([style*="display: none"])) .map-shell { padding-bottom:calc(74px + var(--safe-b)); }
+}
+
+@media (max-width:760px) {
+  .mp-map-bar:has(.mp-map-ally:nth-child(4)) .mp-map-left > button { display:none; }
+  .mp-map-bar:has(.mp-map-ally:nth-child(4)) .mp-map-ally-name { max-width:4.5vw; }
+}
+
+/* 側身錯位隊形。為本機角色保留完整的機制條和可操作範圍。 */
+.party-ally { display:none; }
+#battle-stage.party-stage:not(.flank-layout) { padding-left:max(6vw,var(--safe-l)); padding-right:max(7vw,var(--safe-r)); }
+#battle-stage.party-stage .hero-side { width:45%; flex:0 0 45%; max-width:none; height:100%; display:flex; align-items:flex-end; justify-content:flex-end; }
+#battle-stage.party-stage.flank-layout { grid-template-columns: 26% 48% 26%; gap:0; padding-inline:3%; }
+#battle-stage.party-stage.flank-layout .hero-side { width:100%; }
+#battle-stage.party-stage .hero-unit { padding:0; width:42%; max-width:none; }
+#battle-stage.party-stage .hero-unit #hero-sprite svg { max-width:100%; max-height:min(17vh,155px); }
+.party-stage .hero-mech-bar { max-width:100%; justify-content:center; }
+.party-stage #hero-hp-wrap { max-width:100%; }
+.party-stage .party-ally {
+  position:absolute; display:flex; flex-direction:column; align-items:center; justify-content:end;
+  background:transparent; border:none; padding:0; width:32%; height:65%; bottom:14%; left:7%;
+  cursor:pointer; font-weight:800; text-shadow:0 1px 3px #000; color:var(--tint);
+}
+.party-ally.fallen, .party-ally:disabled { filter:grayscale(1); opacity:.55; }
+.party-ally:hover { filter:drop-shadow(0 0 5px #efcd69); }
+.party-sprite { display:block; height:70%; width:100%; min-height:0; }
+.party-sprite svg { width:100%; height:100%; filter:drop-shadow(0 5px 3px #0008); }
+.party-caption, .party-health { display:block; max-width:100%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:clamp(10px,1.45vh,14px); line-height:1.15; }
+.party-health { width:95%; background:linear-gradient(to right,#912c30 var(--life),#25181c var(--life)); color:white; border:1px solid #b68f5a; border-radius:5px; }
+.party-stage.party-large .party-ally { width:23%; height:46%; bottom:0; left:0; }
+.party-stage.party-large .party-ally[data-position="1"] { bottom:46%; left:23%; }
+.party-stage.party-large .party-ally[data-position="2"] { bottom:0; left:30%; }
+.party-pet { position:absolute; bottom:27%; left:-17%; width:42%; pointer-events:none; }
+.party-pet svg { width:100%; height:auto; }
+.party-stage #combat-pet { left:96%; width:16%; top:auto; bottom:8%; }
+.party-stage #pet-health { font-size:clamp(8px,1.2vh,12px); }
+.party-stage #pet-intent { font-size:10px; }
+.party-action { position:absolute; bottom:82%; z-index:5; color:#ffe1a7; background:#111723ef; padding:4px 9px; border:1px solid #aa905c; white-space:nowrap; border-radius:4px; }
+.party-action:empty { display:none; }
+.party-strike { animation:partyStrike .4s ease-in-out; }
+.party-cast { animation:partyCast .55s ease-out; }
+@keyframes partyStrike { 50% { transform:translateX(35%) rotate(6deg); } }
+@keyframes partyCast { 50% { filter:drop-shadow(0 0 10px #61ddfa); transform:translateY(-8px); } }
+.mp-ally-support-pop { max-height:55dvh; overflow:auto; z-index:90; }
+@media (max-height:520px), (max-width:600px) {
+  #battle-stage.party-stage { top: 61px; padding-bottom:4px; }
+  #battle-stage.party-stage .hero-unit #hero-sprite svg { max-height:15vh; }
+  .party-stage .hero-mech-bar:not(.aes-orb-bar) { font-size:10px; gap:2px; }
+  .party-stage .hero-mech-bar:not(.aes-orb-bar) > * { font-size:10px; padding:2px; white-space:nowrap; }
+  .party-stage #combat-pet { width:14%; left:97%; bottom:14%; }
+  .party-stage #pet-health { font-size:8px; white-space:normal; }
+  .party-stage #pet-intent { font-size:9px; }
+  .party-stage #pet-intent svg { width:10px; }
+  .mp-combat-bar { max-width:96%; padding:2px; gap:2px; }
+  .mp-combat-ally { font-size:10px; }
+  .mp-combat-ally .mp-map-ally-hp { font-size:10px; }
+}
+
+#battle-stage.party-stage:not(.flank-layout) .enemies-wrap { max-width:46%; gap:clamp(6px,1.6vw,26px); }
+#battle-stage.party-stage .enemy-unit { min-width:0; }
+#battle-stage.party-stage .enemy-unit > svg, #battle-stage.party-stage .enemy-unit .unit-hp-wrap { max-width:100%; }
+#merchant-figure:not(:disabled) svg { mask-image:radial-gradient(ellipse,black 52%,transparent 73%); }
+
 )CSS";
 }
 
@@ -8230,7 +8405,7 @@ void writeHTMLBody(std::ofstream& out) {
     <button class="action-btn" type="button" onclick="closeMultiplayerLobby()">← 返回</button>
     <div class="mp-header-center">
       <div class="mp-title">🌐 聯機模式(beta)</div>
-      <div class="mp-subtitle">2–4 人連線共闖密碼學尖塔（跨網路隨開隨玩）</div>
+      <div class="mp-subtitle">2 至 4 人協作</div>
     </div>
     <span class="mp-conn-badge offline" id="mp-conn-badge">未連線</span>
   </div>
@@ -8255,13 +8430,12 @@ void writeHTMLBody(std::ofstream& out) {
         </div>
       </div>
       <div class="mp-entry-actions">
-        <button type="button" class="action-btn primary mp-create-btn" onclick="mpCreateRoom()">🏠 建立房間</button>
+        <button type="button" class="action-btn primary mp-create-btn" onclick="mpCreateRoom()">建立房間</button>
         <div class="mp-join-row">
           <input id="mp-code-input" class="mp-input mp-code-input" type="text" maxlength="4" placeholder="4碼房號" autocapitalize="characters" autocomplete="off" onkeydown="if(event.key==='Enter')mpJoinRoom()">
           <button type="button" class="action-btn mp-join-btn" onclick="mpJoinRoom()">加入房間</button>
         </div>
       </div>
-      <div class="mp-entry-tip">💡 支援 2–4 人雲端房號共闘：共享種子、地圖多數決投票（平手隨機）、聯機專屬卡牌、丟藥水給隊友、營火療傷、寶箱分配與多人存檔續玩（SL）。</div>
     </div>
   </div>
 
@@ -8624,6 +8798,20 @@ void writeHTMLBody(std::ofstream& out) {
 </section>
 
 <!-- 8. 商人商店（原版地毯排版：上排 2攻2技1能｜左下 2無色｜下中 3遺物/3藥水｜右下移除服務） -->
+<section id="scr-merchant" class="screen">
+  <div class="dungeon-scene">
+    <div class="dungeon-pillars"></div><div class="dungeon-floor"></div>
+    <div class="market-encounter">
+      <button id="merchant-figure" type="button" onclick="browseMarket()" aria-label="與商人交易"></button>
+      <div class="market-dialog">
+        <h2 id="market-title"></h2>
+        <p id="market-story"></p>
+        <div id="market-actions"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="scr-shop" class="screen">
   <div class="dungeon-scene">
     <div class="dungeon-pillars"></div><div class="dungeon-floor"></div>
@@ -9104,7 +9292,14 @@ function getHeroPortraitSVG(heroId) {
   </svg>`;
 }
 
+let heroSpriteSerial = 0;
 function getHeroSpriteSVG(heroId) {
+  // 同職業的英雄可能同時出現在大廳、戰場與隱藏畫面，漸層 ID 必須各自獨立。
+  const prefix = 'hero' + (++heroSpriteSerial) + '-';
+  return heroSpriteMarkup(heroId).replace(/(id="|url\(#)([\w-]+)/g, '$1' + prefix + '$2');
+}
+
+function heroSpriteMarkup(heroId) {
   if (heroId === 'DES') {
     return `<svg width="156" height="168" viewBox="0 0 160 172">
       <defs>
@@ -14367,14 +14562,14 @@ function upgradeCardObj(c) {
     aes_r_inverse:    { desc: '戰鬥勝利後，回復 10 點生命值。' },
     aes_r_key_forge:  { desc: '從抽牌堆任選 2 張牌加入手牌。消耗。' },
     aes_r_galois:     { dmg: 8 },
-    des_mp_relay_strike:    { dmg: 2, vuln: 1, desc: '【聯機】造成 8 點傷害並給予 2 層易傷，全體隊友獲得 7 點格擋；若目標原已易傷，額外造成 6 點傷害並抽 1 張牌。' },
-    des_mp_key_share:       { blk: 3, vuln: 1, desc: '【聯機】對所有敵人施加 3 層易傷並切換 L/R 姿態；獲得 9 點格擋，全體隊友獲得 9 點格擋與 2 點力量。消耗。' },
+    des_mp_relay_strike:    { dmg: 2, vuln: 1, desc: '造成 8 點傷害並給予 2 層易傷，全體隊友獲得 7 點格擋；若目標原已易傷，額外造成 6 點傷害並抽 1 張牌。' },
+    des_mp_key_share:       { blk: 3, vuln: 1, desc: '對所有敵人施加 3 層易傷並切換 L/R 姿態；獲得 9 點格擋，全體隊友獲得 9 點格擋與 2 點力量。消耗。' },
     des_mp_feistel_link:    { cost: -1 },
-    tdes_mp_triple_guard:   { blk: 3, weak: 1, desc: '【聯機】獲得 13 點格擋，給予所有敵人 2 層虛弱；全體隊友獲得 11 點格擋。' },
-    tdes_mp_shared_bastion: { blk: 4, desc: '【聯機】獲得 16 點格擋，全體隊友獲得 14 點格擋與 1 層人工製品。消耗。' },
+    tdes_mp_triple_guard:   { blk: 3, weak: 1, desc: '獲得 13 點格擋，給予所有敵人 2 層虛弱；全體隊友獲得 11 點格擋。' },
+    tdes_mp_shared_bastion: { blk: 4, desc: '獲得 16 點格擋，全體隊友獲得 14 點格擋與 1 層人工製品。消耗。' },
     tdes_mp_sanctuary_pulse:{ cost: -1 },
-    aes_mp_sync_channel:    { desc: '【聯機】裝載 1 枚【盾】節點，全體隊友獲得 7 點格擋並抽 1 張牌。' },
-    aes_mp_matrix_boost:    { desc: '【聯機】獲得 2 點運算力，全體隊友獲得 1 層人工製品與 1 點力量。消耗。' },
+    aes_mp_sync_channel:    { desc: '裝載 1 枚【盾】節點，全體隊友獲得 7 點格擋並抽 1 張牌。' },
+    aes_mp_matrix_boost:    { desc: '獲得 2 點運算力，全體隊友獲得 1 層人工製品與 1 點力量。消耗。' },
     aes_mp_quantum_link:    { cost: -1 },
     uni_u_dh:         { cost: -1 },
     uni_u_mind_blast: { cost: -1 },
@@ -14737,7 +14932,7 @@ function loadSavedGame() {
     } else if (snap.phase === 'rest') {
       showScreen('scr-rest');
     } else if (snap.phase === 'shop' && snap.roomData) {
-      openShopFromData(deepClone(snap.roomData), false);
+      enterMerchant(deepClone(snap.roomData), false);
     } else if (snap.phase === 'event' && snap.roomData) {
       openEventFromId(snap.roomData.eventId, false, snap.roomData.eventSeed);
     } else if (snap.phase === 'epilogue') {
@@ -17492,7 +17687,7 @@ const RELIC_RAR_ZH = {
   rare: '稀有遺物', event: '事件遺物', shop: '商店遺物'
 };
 const POTION_RAR_ZH = {
-  common: '普通藥水', uncommon: '罕見藥水', rare: '稀有藥水'
+  common: '普通藥水', uncommon: '罕見藥水', rare: '稀有藥水', event: '事件藥水'
 };
 let activeCompMode = 'cards';
 let activeCompTab = 'DES';
@@ -17549,6 +17744,11 @@ function grantRelic(rid, opts = {}) {
   if (!G || !rid || G.relics.includes(rid) || (rid === 'rel_wang_vault' && G.hp <= 30)) return false;
   G.relics.push(rid);
   markRelicsSeen([rid]);
+  if (rid === 'rel_black_poodle' && G.isMultiplayer) {
+    if (!opts.fromParty) mpSend({ type: 'ROOM_EVENT_RELAY', event: 'POODLE_JOINED' });
+    mpSyncPlayerSaveToHost();
+    updateTopBar();
+  }
   if (rid === 'rel_vital_patch') {
     G.maxHp += 7;
     G.hp = Math.min(G.maxHp, G.hp + 7);
@@ -17848,7 +18048,7 @@ function beginPotionPointerDown(ev, slotIdx, btnEl) {
   const p = GAME_DATA.potions[G.potions[slotIdx]];
   if (!p || p.target === 'passive') return;
   const inCombat = (currentScreenId === 'scr-combat' && !!G.combat);
-  if (!inCombat && !p.outOfCombat) return;
+  if (!inCombat && !p.outOfCombat && !(currentScreenId === 'scr-merchant' && p.id === 'pot_tainted')) return;
 
   ev.preventDefault();
   const r = btnEl.getBoundingClientRect();
@@ -17966,7 +18166,11 @@ function updatePotionDrag(e) {
       }
     } else {
       if (banner) {
-        banner.textContent = `🧪 拖曳至下方區域放開以使用【${p.name}】（移回頂部或右鍵取消）`;
+        banner.textContent = currentScreenId === 'scr-merchant' && p.id === 'pot_tainted'
+          ? '拖曳到提燈商人身上換取 100 金幣'
+          : inCombat && G.isMultiplayer && MP_SUPPORT_POTIONS.has(p.id)
+            ? '拖曳到隊友身上投擲，或拖到空白處自己使用'
+            : `拖曳至下方使用【${p.name}】`;
         banner.classList.add('show');
       }
       if (inCombat) {
@@ -18000,6 +18204,16 @@ function finishPotionDrag(e) {
     return;
   }
 
+  const drop = document.elementFromPoint(e.clientX, e.clientY);
+  if (currentScreenId === 'scr-merchant' && p.id === 'pot_tainted') {
+    if (drop?.closest('#merchant-figure')) throwAtMerchant(slotIdx);
+    return;
+  }
+  const allyId = drop?.closest('[data-ally-id]')?.dataset.allyId;
+  if (inCombat && G.isMultiplayer && allyId) {
+    mpSendAllySupport(allyId, 'potion', slotIdx);
+    return;
+  }
   if (p.target === 'enemy' && inCombat) {
     const finalIdx = (hoveredEnemyIdx >= 0) ? hoveredEnemyIdx : findEnemyAtPoint(e.clientX, e.clientY);
     if (finalIdx >= 0) executePotionEffect(slotIdx, finalIdx);
@@ -18168,16 +18382,17 @@ function openPotionMenu(slotIdx, anchorEl) {
   const p = GAME_DATA.potions[G.potions[slotIdx]];
   const inCombat = (currentScreenId === 'scr-combat' && !!G.combat);
   const tutorialLocked = G.tutorial && G.tutorial.phase !== 'practice';
-  const canUse = !tutorialLocked && p.target !== 'passive' && (inCombat || p.outOfCombat);
-  const actionTxt = p.target === 'passive' ? '被動觸發'
+  const trade = currentScreenId === 'scr-merchant' && p.id === 'pot_tainted' && !G._shopData?.taintedOffer;
+  const canUse = !tutorialLocked && p.target !== 'passive' && (trade || inCombat || p.outOfCombat);
+  const actionTxt = trade ? '投向商人 +100 金幣' : p.target === 'passive' ? '被動觸發'
     : (p.target === 'enemy' ? '🎯 拖曳投擲' : '🧪 飲用');
   const hint = p.target === 'passive' ? ''
     : (tutorialLocked ? '<p>完成第一回合後即可練習使用藥水。</p>'
     : !canUse ? '<div style="font-size:0.74rem;color:#94a3b8;margin-bottom:8px;">（僅限戰鬥中使用）</div>'
-    : (p.target === 'enemy' ? '<div style="font-size:0.74rem;color:#fde047;margin-bottom:8px;">按住「拖曳投擲」或直接從上方拖曳藥水至目標敵人放開</div>' : ''));
+    : (!trade && p.target === 'enemy' ? '<p>拖曳藥水至目標敵人放開</p>' : ''));
 
   const menu = document.getElementById('potion-menu');
-  const useAttr = (canUse && p.target === 'enemy')
+  const useAttr = trade ? `onclick="throwAtMerchant(${slotIdx})"` : (canUse && p.target === 'enemy')
     ? `style="touch-action:none;" onpointerdown="beginPotionMenuDrag(event, ${slotIdx})"`
     : `onclick="usePotionSlot(${slotIdx})"`;
   menu.innerHTML = `
@@ -18210,6 +18425,7 @@ function discardPotionSlot(slotIdx) {
   cancelPotionTarget();
   updateTopBar();
   if (currentScreenId === 'scr-shop') renderShop();
+  if (currentScreenId === 'scr-merchant') renderMerchant();
   if (currentScreenId === 'scr-loot') renderLootList();
 }
 
@@ -18238,7 +18454,9 @@ async function executePotionEffect(slotIdx, targetEnemyIdx = -1) {
   if (!G || !Array.isArray(G.potions) || !G.potions[slotIdx]) return;
   const p = GAME_DATA.potions[G.potions[slotIdx]];
   const inCombat = (currentScreenId === 'scr-combat' && !!G.combat);
-  if (inCombat && isBusy) return;
+  if (inCombat && (isBusy || (G.isMultiplayer && (MP.localDowned || MP.localTurnEnded || !mpHostAvailable())))) return;
+  if (!inCombat && !p.outOfCombat) return;
+  if (inCombat && p.target === 'enemy' && !isEnemyTargetable(G.combat.enemies[targetEnemyIdx])) return;
 
   cancelPotionTarget();
   G.potions[slotIdx] = null;
@@ -18255,15 +18473,23 @@ async function executePotionEffect(slotIdx, targetEnemyIdx = -1) {
     return;
   }
 
+  mpShowAction(p.name);
+  await applyCombatPotion(p, targetEnemyIdx);
+}
+
+async function applyCombatPotion(p, targetEnemyIdx) {
   const C = G.combat;
   const token = actionToken;
+  const wasBusy = isBusy;
   isBusy = true;
   const hEl = document.getElementById('hero-unit');
   const tgt = (targetEnemyIdx >= 0) ? C.enemies[targetEnemyIdx] : C.enemies.find(isEnemyTargetable);
   if (p.target === 'enemy' && targetEnemyIdx >= 0) faceFlank(C, tgt);
   let drawCount = 0;
 
-  if (p.id === 'pot_fire' && isEnemyTargetable(tgt)) {
+  if (p.id === 'pot_tainted' && isEnemyTargetable(tgt)) {
+    applyEnemyDebuff(tgt, 'poison', 6);
+  } else if (p.id === 'pot_fire' && isEnemyTargetable(tgt)) {
     if (tgt.hp > 0) hitEnemy(tgt, 18);
     else popUnitText(document.getElementById('enemy-' + tgt.uid), '核心無敵', '#93c5fd');
   } else if (p.id === 'pot_block') {
@@ -18416,7 +18642,8 @@ async function executePotionEffect(slotIdx, targetEnemyIdx = -1) {
     winCombat();
     return;
   }
-  isBusy = false;
+  isBusy = wasBusy;
+  if (G.isMultiplayer) mpUpdateEndTurnButton();
 }
 
 function trySaveFromDeath(hEl) {
@@ -19072,7 +19299,8 @@ function rollNeowOptions() {
     { id: 'hp_up1',       html: '[ <span class="txt-good">最大生命 +10，並隨機升級 1 張牌</span> ]' }
   ];
   const pick = arr => arr[Math.floor(Math.random() * arr.length)];
-  return [pick(slot1), pick(slot2), pick(slot3), pick(slot4)];
+  const second = G?.isMultiplayer ? slot2.filter(option => option.id !== 'wing_boots') : slot2;
+  return [pick(slot1), pick(second), pick(slot3), pick(slot4)];
 }
 
 function positionNeowSpeechBubble() {
@@ -19220,7 +19448,7 @@ function pickNeow(act) {
   } else if (act === 'lament') {
     grantRelic('rel_lament'); G.lamentCharges = 3;
     finishNeow('願祝福伴你前行……');
-  } else if (act === 'wing_boots') {
+  } else if (act === 'wing_boots' && !G.isMultiplayer) {
     grantRelic('rel_wing_boots'); G.wingBootsCharges = 2;
     finishNeow('願雙翼帶你跨越崎嶇路線……');
   } else if (act === 'com_relic') {
@@ -19363,7 +19591,7 @@ function getReachableIds() {
 function getMapReachableState() {
   const normal = new Set(getReachableIds());
   const wing = new Set();
-  if (G && G.currentNodeId && G.relics?.includes('rel_wing_boots') && (G.wingBootsCharges || 0) > 0) {
+  if (G && !G.isMultiplayer && G.currentNodeId && G.relics?.includes('rel_wing_boots') && (G.wingBootsCharges || 0) > 0) {
     const cur = G.map?.nodes?.[G.currentNodeId];
     if (cur) {
       const nextFloor = cur.floor + 1;
@@ -19752,6 +19980,8 @@ async function playAct3LeeFarewell() {
 }
 
 function openWangIntro() {
+  G.wangChoicePending = true;
+  if (G.isMultiplayer) mpSaveRoomCheckpoint('wang');
   const dread = G.dreadMode;
   document.getElementById('neow-hero').innerHTML = getHeroSpriteSVG(G.hero.id);
   document.getElementById('neow-whale').innerHTML = dread ? ''
@@ -19779,7 +20009,9 @@ function openWangIntro() {
 }
 
 function pickWang(choice) {
-  if (G?.floorSnapshot?.phase !== 'wang') return;
+  if (!G?.wangChoicePending || !['leave','shop','draw','vault'].includes(choice)) return;
+  if ((G.dreadMode && choice !== 'leave') || (choice === 'vault' && G.hp <= 30)) return;
+  G.wangChoicePending = false;
   if (G.dreadMode) {
     if (choice === 'leave') openChestRoom({ ...generateChestLoot(), title: '王條悟留下的寶箱' });
     return;
@@ -19788,7 +20020,7 @@ function pickWang(choice) {
     G.gold += 666;
     G.wangWepDebt = true;
     updateTopBar();
-    openShopFromData({ ...generateShopData(), isWangShop: true }, true);
+    enterMerchant({ ...generateShopData(), isWangShop: true });
   } else {
     if (choice === 'draw') grantRelic('rel_wang_draw');
     if (choice === 'vault' && !grantRelic('rel_wang_vault')) return;
@@ -20439,18 +20671,68 @@ function rollUnknownRoom(odds, previousRoomType, rng = Math.random) {
   return { result, nextOdds };
 }
 
+// 探索與個人戰利品使用不同的亂數來源。房主把問號結果和事件一起送出。
+function planMapVisit(nd, rng) {
+  const unknown = nd.type === 'event' ? rollUnknownRoom(G.unknownOdds, G.lastRoomType, rng) : null;
+  const kind = unknown?.result || nd.type;
+  const visit = { kind, nextOdds: unknown?.nextOdds };
+  if (kind === 'shop') visit.tainted = rng() < 0.3;
+  if (kind === 'event') {
+    const isHumanCity = !!(G && G.act === 1 && G.act1Variant === 'human_city');
+    const actEvents = GAME_DATA.events.filter(e =>
+      e.id === 'ev_black_poodle' || e.id === 'ev_assembly_court' || e.id === 'ev_beast_arena' || e.id === 'ev_arena_bounty' || (isHumanCity ? e.id.startsWith('ev_hc_') : !e.id.startsWith('ev_hc_'))
+    );
+    const eligible = actEvents.filter(e => (nd.floor ?? G.floor) >= (EVENT_MIN_FLOOR[e.id] || 1));
+    let pool = eligible.filter(e => !G.usedEvents.includes(e.id));
+    if (pool.length === 0) pool = eligible;
+    const weighted = pool.flatMap(event =>
+      (event.id === 'ev_black_poodle' && !G.relics.includes('rel_black_poodle')) ||
+      (event.id === 'ev_assembly_court' && !G.relics.includes('rel_classmate_pencilcase'))
+        ? [event, event, event] : [event]);
+    const ev = weighted[Math.floor(rng() * weighted.length)];
+    visit.eventId = ev.id;
+    visit.eventSeed = (Math.floor(rng() * 0xFFFFFFFF) >>> 0) || 1;
+  }
+  return visit;
+}
+
+function startPartyEncounter(makeRoom) {
+  if (G.isMultiplayer && !MP.isHost) {
+    if (MP.queuedCombatInit) {
+      const queued = MP.queuedCombatInit;
+      MP.queuedCombatInit = null;
+      startCombatFromSnapshot(queued);
+    } else {
+      MP.waitingCombatInit = true;
+      showFsToast('等待房主同步敵人…');
+    }
+    return;
+  }
+  const room = makeRoom();
+  if (G.isMultiplayer) {
+    room._mpPartyCount = Math.max(1, Math.min(4, mpOnlinePlayerCount()));
+    room._mpPartyScale = mpGetPartyHpScale(room.kind, room._mpPartyCount);
+    room._mpBlockScale = mpGetPartyBlockScale(room._mpPartyCount);
+    room._mpBroadcastInit = true;
+  }
+  saveFloorSnapshot('combat', room);
+  startCombatFromSnapshot(room);
+}
+
 function enterMapNode(nodeId, opts = {}) {
   if (G && G.isMultiplayer && !opts.fromMpServer) {
     if (typeof mpHandleMapNodeClick === 'function') mpHandleMapNodeClick(nodeId);
     return;
   }
   const runRng = (typeof getRunRng === 'function') ? getRunRng() : Math.random;
+  const nd = G.map.nodes[nodeId];
+  if (!nd || nd.visited) return;
   G._shopData = null;
   G._returnBattleLoot = null;
-  const nd = G.map.nodes[nodeId];
+  const visit = opts.visit || planMapVisit(nd, runRng);
   const prevNode = G.currentNodeId ? G.map.nodes[G.currentNodeId] : null;
   const isCrossRouteWingJump = !!(
-    prevNode &&
+    !G.isMultiplayer && prevNode &&
     !(prevNode.next || []).includes(nodeId) &&
     nd && nd.floor === prevNode.floor + 1 &&
     G.relics?.includes('rel_wing_boots') &&
@@ -20464,42 +20746,14 @@ function enterMapNode(nodeId, opts = {}) {
   G.currentNodeId = nodeId;
   G.floor = nd.floor;
   G.floorsClimbed = getClimbedFloors(G) + 1;
-  let roomType = nd.type;
-  if (roomType === 'event') {
-    const unknown = rollUnknownRoom(G.unknownOdds, G.lastRoomType, runRng);
-    roomType = unknown.result;
-    G.unknownOdds = unknown.nextOdds;
-    nd.resolvedType = roomType;
-  }
+  const roomType = visit.kind;
+  if (visit.nextOdds) G.unknownOdds = visit.nextOdds;
+  if (nd.type === 'event') nd.resolvedType = roomType;
   G.lastRoomType = roomType;
   updateTopBar();
 
   if (['enemy', 'elite', 'boss', 'final_boss', 'rift_boss', 'primordial_boss'].includes(roomType)) {
-    if (G.isMultiplayer && opts.fromMpServer) {
-      if (MP.isHost || !MP.connected || mpOnlinePlayerCount() <= 1) {
-        const roomData = createEncounterRoomData(roomType);
-        roomData._mpPartyCount = Math.max(1, Math.min(4, mpOnlinePlayerCount() || MP.players.length || 1));
-        roomData._mpPartyScale = mpGetPartyHpScale(roomType, roomData._mpPartyCount);
-        roomData._mpBlockScale = mpGetPartyBlockScale(roomData._mpPartyCount);
-        roomData._mpBroadcastInit = !!(MP.isHost && MP.connected);
-        saveFloorSnapshot('combat', roomData);
-        startCombatFromSnapshot(roomData);
-      } else {
-        if (MP.queuedCombatInit) {
-          const queued = MP.queuedCombatInit;
-          MP.queuedCombatInit = null;
-          startCombatFromSnapshot(queued);
-        } else {
-          MP.waitingCombatInit = true;
-          showFsToast('⏳ 等待房主同步敵人…');
-        }
-      }
-      return;
-    }
-    const roomData = createEncounterRoomData(roomType);
-    // 在戰鬥開始前立即寫入樓層快照（SL 機制：存的是剛進入此層時的血量與滿血敵人！）
-    saveFloorSnapshot('combat', roomData);
-    startCombatFromSnapshot(roomData);
+    startPartyEncounter(() => createEncounterRoomData(roomType));
   } else if (roomType === 'rest') {
     G.combat = null;
     saveFloorSnapshot('rest');
@@ -20508,10 +20762,9 @@ function enterMapNode(nodeId, opts = {}) {
     if (G.isMultiplayer && typeof mpSaveRoomCheckpoint === 'function') mpSaveRoomCheckpoint('rest', null);
   } else if (roomType === 'shop') {
     G.combat = null;
-    const shopData = generateShopData();
-    saveFloorSnapshot('shop', shopData);
-    openShopFromData(shopData, false);
-    if (G.isMultiplayer && typeof mpSaveRoomCheckpoint === 'function') mpSaveRoomCheckpoint('shop', shopData);
+    const shop = generateShopData();
+    shop.taintedOffer = !!visit.tainted;
+    enterMerchant(shop);
   } else if (roomType === 'treasure') {
     G.combat = null;
     const chestData = generateChestLoot();
@@ -20533,20 +20786,10 @@ function enterMapNode(nodeId, opts = {}) {
     if (G.isMultiplayer && typeof mpSaveRoomCheckpoint === 'function') mpSaveRoomCheckpoint('chest', chestData);
   } else {
     G.combat = null;
-    const isHumanCity = !!(G && G.act === 1 && G.act1Variant === 'human_city');
-    const actEvents = GAME_DATA.events.filter(e =>
-      e.id === 'ev_black_poodle' || e.id === 'ev_assembly_court' || e.id === 'ev_beast_arena' || e.id === 'ev_arena_bounty' || (isHumanCity ? e.id.startsWith('ev_hc_') : !e.id.startsWith('ev_hc_'))
-    );
-    const eligible = actEvents.filter(e => G.floor >= (EVENT_MIN_FLOOR[e.id] || 1));
-    let pool = eligible.filter(e => !G.usedEvents.includes(e.id));
-    if (pool.length === 0) pool = eligible;
-    const weighted = pool.flatMap(event =>
-      (event.id === 'ev_black_poodle' && !G.relics.includes('rel_black_poodle')) ||
-      (event.id === 'ev_assembly_court' && !G.relics.includes('rel_classmate_pencilcase'))
-        ? [event, event, event] : [event]);
-    const ev = weighted[Math.floor(runRng() * weighted.length)];
+    const ev = GAME_DATA.events.find(event => event.id === visit.eventId);
+    if (!ev) return openMainMap();
     G.usedEvents.push(ev.id);
-    const eventSeed = (Math.floor(runRng() * 0xFFFFFFFF) >>> 0) || 1;
+    const eventSeed = visit.eventSeed;
     G.eventSeed = eventSeed;
     G.bathVisits = 0;
     saveFloorSnapshot('event', { eventId: ev.id, eventSeed });
@@ -21364,6 +21607,8 @@ async function startCombatFromSnapshot(roomData) {
   const mpCanonical = !!roomData._mpCanonical;
   enemies.forEach(e => {
     if (mpCanonical) {
+      if (e.behavior !== 'boss_ddos') delete e.coreProtocol;
+      if (e.behavior !== 'hc_boss_automaton') delete e.clockCharge;
       if (e.id === 'en_final_boss' && typeof preloadLeeCombatVoices === 'function') preloadLeeCombatVoices();
       if (e.id === 'en_primordial_wang' && typeof preloadWangCombatVoices === 'function') preloadWangCombatVoices();
       return;
@@ -21552,7 +21797,7 @@ async function startCombatFromSnapshot(roomData) {
     MP.localTurnEnded = false;
     MP.localDowned = false;
     MP.turnReadyMap = {};
-    MP.lastEnemyTurnResult = null;
+    MP.turnReadySnap = null;
     if (typeof mpCloseAllySupport === 'function') mpCloseAllySupport();
     if (roomData._mpBroadcastInit && MP.isHost && MP.connected) {
       mpBroadcastCombatInit(G.combat, roomData);
@@ -23265,6 +23510,17 @@ async function triggerCombatDefeat(token = actionToken) {
     const enteredDowned = mpHandleSelfFatalHp();
     if (enteredDowned) {
       isBusy = false;
+      const C = G.combat;
+      if (C?.resolvingRound) {
+        C.resolvingRound = false;
+        // 回合末詛咒使房主倒下時，仍須替全隊結算這一輪。
+        if (MP.isHost && C.beforeEnemyPhase) await mpRunHostEnemyTurnWhileDowned();
+        else if (!MP.isHost && C.nextRound) {
+          const next = C.nextRound;
+          C.nextRound = null;
+          mpHandleCombatEvent({ event: 'ROUND_START', payload: next });
+        }
+      }
       return;
     }
     if (MP.isHost && MP.connected) {
@@ -26432,6 +26688,7 @@ function onPlayerCardPlayedEnemies(C, card) {
 async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
   if (!echoCtx && (isBusy || !G || !G.combat)) return;
   if (!G || !G.combat) return;
+  if (!echoCtx && G.isMultiplayer && (MP.localTurnEnded || !mpHostAvailable())) return;
   if (!echoCtx && G.isMultiplayer && MP.localDowned) {
     showFsToast('💀 你已倒下，等待隊友贏下戰鬥');
     return;
@@ -26509,6 +26766,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
   const target = (targetIdx >= 0 && isEnemyTargetable(C.enemies[targetIdx]))
     ? C.enemies[targetIdx]
     : C.enemies.find(isEnemyTargetable);
+  mpShowAction(card.name, card.type, target?.uid);
   if (targetIdx >= 0 && cardNeedsSingleTarget(card)) faceFlank(C, target);
 
   let attackHits = card.hits;
@@ -27539,155 +27797,12 @@ async function resolveEndTurnCurses(C, token = actionToken, opts = {}) {
   }
 }
 
-async function endPlayerTurn(opts = {}) {
-  if (isBusy || !G || !G.combat) return;
-  if (G.tutorial && !['end', 'practice'].includes(G.tutorial.phase)) return;
-  if (G.isMultiplayer && MP.connected && !opts.mpExecuteNow && mpOnlineAliveCount() >= 2) {
-    mpToggleTurnReady();
-    return;
-  }
-  if (G.isMultiplayer) {
-    MP.localTurnEnded = true;
-    mpUpdateEndTurnButton();
-  }
-  const token = actionToken;
-  isBusy = true;
-  hideInfoPopup();
-  cancelCardDrag();
-  if (typeof clearWangDialogue === 'function') clearWangDialogue();
-  if (typeof stopWangVoice === 'function' && (!wangVoiceCurrentKey || !wangVoiceCurrentKey.startsWith('lee_'))) stopWangVoice();
-  document.getElementById('btn-end-turn').disabled = true;
-
-  const C = G.combat;
-  if (G.relics.includes('rel_sha') && C.energy > 0) {
-    gainPlayerBlock(C, C.energy * 5);
-    popUnitText(document.getElementById('hero-unit'), `+${C.energy * 5}盾`, '#38bdf8');
-  }
-  if (G.relics.includes('rel_iron_core') && C.block === 0) {
-    gainPlayerBlock(C, 5);
-    popUnitText(document.getElementById('hero-unit'), '🪨 +5盾', '#38bdf8');
-  }
-  if (C.tempStr > 0) {
-    C.bonusStr -= C.tempStr;
-    C.tempStr = 0;
-    popUnitText(document.getElementById('hero-unit'), '⚡ 暫時力量消退', '#94a3b8');
-  }
-
-  // AES 狀態矩陣槽：回合結束時依序觸發所有【刃／盾／蝕】節點的被動效果
-  await triggerAesEndOfTurnNodes(token);
-  if (token !== actionToken || !G || !G.combat) return;
-  if (allEnemiesDefeated(C.enemies)) {
-    await animSleep(180);
-    if (token !== actionToken) return;
-    isBusy = false;
-    winCombat();
-    return;
-  }
-  // 3DES 專屬遺物【168-bit 堡壘聖印】：回合結束格擋 ≥ 15 時獲得 +1 敏捷（上限 4），下回保留最多 10 格擋
-  if (G.relics.includes('rel_tdes_bastion_seal') && C.block >= 15) {
-    C.tdesBastionRetain = true;
-    if ((C.tdesBastionDexGained || 0) < 4) {
-      C.tdesBastionDexGained = (C.tdesBastionDexGained || 0) + 1;
-      C.dexterity += 1;
-      popUnitText(document.getElementById('hero-unit'), '🏰 堡壘聖印 +1敏捷 · 保留10盾', '#c084fc');
-    } else {
-      popUnitText(document.getElementById('hero-unit'), '🏰 堡壘聖印 · 保留10盾', '#c084fc');
-    }
-  }
-
-  // 先扣除本回合用過的虛弱與脆弱，再結算手牌詛咒給下一回合的層數。
-  if (C.weak > 0) C.weak--;
-  if (C.frail > 0) C.frail--;
-  const keepAllHand = !!C.aesRetainHand;
-  await resolveEndTurnCurses(C, token, { retainAll: keepAllHand });
-  if (token !== actionToken || !G || !G.combat) return;
-  if (G.hp <= 0) { await triggerCombatDefeat(token); return; }
-
-  // 還原本回合暫時降為 0 費的卡牌費用（藥水／匯流排殘影／位元風暴）
-  [C.hand, C.discardPile, C.drawPile].forEach(pile => {
-    pile.forEach(c => { if (typeof c._turnFreeOrig === 'number') { c.cost = c._turnFreeOrig; delete c._turnFreeOrig; } });
-  });
-  const prevTurnPlayed = C.playedThisTurn;
-  const carriedEnergy = G.relics.includes('rel_ice_cream') ? C.energy : 0;
-
-  // 棄置／虛無自動消耗／反噬狀態牌分離結算（均衡護盾本回合保留所有非虛無手牌）
-  C.aesRetainHand = false;
-  const burnHand = C.hand.filter(c => c.special === 'status_burn');
-  const etherealHand = C.hand.filter(c => c.ethereal && c.special !== 'status_burn');
-  const normalHand = keepAllHand ? [] : C.hand.filter(c => !c.retain && !c.ethereal && c.special !== 'status_burn');
-  C.hand = C.hand.filter(c => (keepAllHand || c.retain) && !c.ethereal && c.special !== 'status_burn');
-  C.nextAtkBonus = 0;
-
-  if (normalHand.length > 0) {
-    spawnDiscardFly(window.innerWidth / 2, window.innerHeight - 120);
-    normalHand.forEach(c => C.discardPile.push(c));
-  }
-  if (etherealHand.length > 0) {
-    C.inTurnEnd = true;
-    const step = Math.min(125, Math.max(68, (window.innerWidth * 0.6) / Math.max(1, etherealHand.length)));
-    etherealHand.forEach((ec, i) => {
-      const sx = window.innerWidth * 0.5 + (i - (etherealHand.length - 1) / 2) * step;
-      exhaustCard(ec, true, sx, window.innerHeight * 0.64, i * 95);
-    });
-    C.inTurnEnd = false;
-    popUnitText(document.getElementById('hero-unit'), `✨ 虛無化燼 ×${etherealHand.length}`, '#e879f9');
-    renderCombat();
-    await sleep(560 + Math.min(360, (etherealHand.length - 1) * 95));
-    if (token !== actionToken) return;
-    if (allEnemiesDefeated(C.enemies)) {
-      await sleep(240);
-      if (token !== actionToken) return;
-      isBusy = false;
-      winCombat();
-      return;
-    }
-  }
-  renderCombat();
-
-  // 逐張觸發回合末傷害型狀態牌（展示動畫 -> 造成傷害 -> 飛入棄牌堆）
-  for (const bc of burnHand) {
-    if (token !== actionToken) return;
-    await triggerBurnStatusCard(bc, token);
-    if (token !== actionToken) return;
-    if (G.hp <= 0) { await triggerCombatDefeat(token); return; }
-  }
-  if (G.hp <= 0) { await triggerCombatDefeat(token); return; }
-
-  if (C.pet?.hp > 0) {
-    damageRandomEnemy(C, C.pet.damage, true);
-    renderCombat();
-  }
-  // 回合結束後，清零明文獵手的「刻印」層數
-  C.enemies.forEach(e => { if (e && e.hasImprint) e.imprint = 0; });
-  renderCombat();
-  if (allEnemiesDefeated(C.enemies)) {
-    isBusy = false;
-    winCombat();
-    return;
-  }
-
-  // Boss 戰 BGM 於敵方第 1 回合開始時響起，營造氛圍
-  if ((C.kind === 'boss' || C.kind === 'final_boss') && !C.bossBgmStarted) {
-    C.bossBgmStarted = true;
-    syncBgmForScreen('scr-combat');
-  }
-
-  // 本輪敵方攻擊只使用回合開始時已有的易傷，新施加的易傷留到下輪。
-  C.forcedSort = 0;
-  C.enemyTurnVuln = C.vuln;
-  await showTurnBanner('敵方回合', `第 ${C.turnNum} 回合`, token);
-  if (token !== actionToken) return;
-
-  // 敵人依序執行各自獨立的意圖與動畫
-  // 聯機模式下僅由房主結算敵方毒傷／意圖／行動，隊友等待 ROUND_START 同步後結算自身受傷。
-  const _mpWaitNonHost = !!(G.isMultiplayer && MP.connected && !MP.isHost);
-  const _mpEnemyActions = [];
-  const _mpPoisonTicks = [];
-  if (!_mpWaitNonHost) {
+async function resolveEnemyActions(C, token, _mpEnemyActions = [], _mpPoisonTicks = []) {
+  const guest = G.isMultiplayer && !MP.isHost;
   // 雙手先一起卸下上一回合的盾，新給同伴的格擋才能跨過同一敵方回合。
   if (C.facingFlank) C.enemies.forEach(e => { e.block = 0; });
   for (const e of C.enemies) {
-    if (token !== actionToken) return;
+    if (token !== actionToken || C._mpCombatEnded) return;
     if (e.coreBurstTurn) {
       if (e.coreBurstTurn > C.turnNum) {
         if (e.vuln > 0) e.vuln--;
@@ -27725,7 +27840,10 @@ async function endPlayerTurn(opts = {}) {
     if (e.poison > 0) {
       const poison = e.poison--;
       _mpPoisonTicks.push({ uid: e.uid, dmg: poison });
-      hitEnemy(e, poison, true, false, false, 'poison');
+      // Shared poison is accounted for exactly once by the host.
+      MP.applyingRemote = guest;
+      try { hitEnemy(e, poison, true, false, false, 'poison'); }
+      finally { MP.applyingRemote = false; }
       const pEl = document.getElementById('enemy-' + e.uid);
       if (pEl) popUnitText(pEl, `🧪 侵蝕`, '#4ade80');
       renderCombat();
@@ -27736,6 +27854,7 @@ async function endPlayerTurn(opts = {}) {
     }
     let gainedIntangible = false;
     const it = e.intent;
+    if (!it) continue;
     const eEl = document.getElementById('enemy-' + e.uid);
     const hEl = document.getElementById('hero-unit');
 
@@ -27818,7 +27937,7 @@ async function endPlayerTurn(opts = {}) {
         : e.id === 'en_primordial_wang'
         ? beginWangAttackAnimation(it, hEl)
         : beginBossAttackAnimation(e, it, hEl);
-      const hits = getEnemyAttackHits(e, C);
+      const hits = MP.localDowned ? [] : getEnemyAttackHits(e, C);
       const rapidBarrage = !!(it.wangFinalBarrage || hits.length >= 10);
       const lungeTimers = [];
       let bossAttackDone = false;
@@ -27939,7 +28058,7 @@ async function endPlayerTurn(opts = {}) {
         await bossAttack.finish();
         if (token !== actionToken) return;
       }
-      if (it.wangFinalBarrage && e.hp > 0 && G.hp > 0) {
+      if (it.wangFinalBarrage && e.hp > 0 && (G.hp > 0 || (MP.isHost && mpCountOtherOnlineAlive()))) {
         C._wangDissolvePlayed = true;
         await playWangDissolveAnimation(e, eEl, token);
         if (token !== actionToken) return;
@@ -28324,7 +28443,7 @@ async function endPlayerTurn(opts = {}) {
         const pTxt = nextPhase === 'mouth' ? '🦷 裂口・吞噬' : (nextPhase === 'eye' ? '👁 裂眼・審視' : '🖐 裂爪・扼取');
         popUnitText(eEl, `切換：${pTxt}`, nextPhase === 'mouth' ? '#ff2a6d' : (nextPhase === 'eye' ? '#67e8f9' : '#f8fafc'));
       }
-      rollEnemyIntent(e);
+      if (!guest) rollEnemyIntent(e);
     }
   }
 
@@ -28337,25 +28456,170 @@ async function endPlayerTurn(opts = {}) {
     e._armorTriggeredThisTurn = false;
     e._inquisitorBrokenThisTurn = false;
   });
+  return !C._mpCombatEnded && G?.combat === C && token === actionToken;
+}
 
-  } else {
-    const preTurnSnap = C.enemies.map(e => ({ ...e, intent: e.intent ? { ...e.intent } : null }));
-    const waitRes = await mpWaitForHostRoundStart(token);
-    if (token !== actionToken || !G || !G.combat) return;
-    if (waitRes && waitRes.ended) return;
-    await mpApplyEnemyAttacksToSelf(C, preTurnSnap, token, waitRes?.enemyTurnResult || MP.lastEnemyTurnResult || null);
-    MP.lastEnemyTurnResult = null;
-    if (token !== actionToken || !G || !G.combat) return;
-    if (waitRes && waitRes.enemies) mpApplyRemoteEnemies(waitRes.enemies);
-    if (C.enemyTurnVuln > 0 && C.vuln > 0) C.vuln--;
-    C.enemyTurnVuln = null;
-    if (C.intangible > 0) C.intangible--;
+async function endPlayerTurn(opts = {}) {
+  if (isBusy || !G || !G.combat) return;
+  if (G.tutorial && !['end', 'practice'].includes(G.tutorial.phase)) return;
+  if (G.isMultiplayer && !mpHostAvailable()) return showFsToast('等待重新連線');
+  if (G.isMultiplayer && !opts.mpExecuteNow && mpOnlinePlayerCount() >= 2) {
+    mpToggleTurnReady();
+    return;
+  }
+  if (G.isMultiplayer) {
+    MP.localTurnEnded = true;
+    G.combat.resolvingRound = true;
+    G.combat.beforeEnemyPhase = true;
+    mpCloseAllySupport();
+    mpUpdateEndTurnButton();
+  }
+  const token = actionToken;
+  isBusy = true;
+  hideInfoPopup();
+  cancelCardDrag();
+  if (typeof clearWangDialogue === 'function') clearWangDialogue();
+  if (typeof stopWangVoice === 'function' && (!wangVoiceCurrentKey || !wangVoiceCurrentKey.startsWith('lee_'))) stopWangVoice();
+  document.getElementById('btn-end-turn').disabled = true;
+
+  const C = G.combat;
+  if (G.relics.includes('rel_sha') && C.energy > 0) {
+    gainPlayerBlock(C, C.energy * 5);
+    popUnitText(document.getElementById('hero-unit'), `+${C.energy * 5}盾`, '#38bdf8');
+  }
+  if (G.relics.includes('rel_iron_core') && C.block === 0) {
+    gainPlayerBlock(C, 5);
+    popUnitText(document.getElementById('hero-unit'), '🪨 +5盾', '#38bdf8');
+  }
+  if (C.tempStr > 0) {
+    C.bonusStr -= C.tempStr;
+    C.tempStr = 0;
+    popUnitText(document.getElementById('hero-unit'), '⚡ 暫時力量消退', '#94a3b8');
+  }
+
+  // AES 狀態矩陣槽：回合結束時依序觸發所有【刃／盾／蝕】節點的被動效果
+  await triggerAesEndOfTurnNodes(token);
+  if (token !== actionToken || !G || !G.combat) return;
+  if (allEnemiesDefeated(C.enemies)) {
+    await animSleep(180);
+    if (token !== actionToken) return;
+    isBusy = false;
+    winCombat();
+    return;
+  }
+  // 3DES 專屬遺物【168-bit 堡壘聖印】：回合結束格擋 ≥ 15 時獲得 +1 敏捷（上限 4），下回保留最多 10 格擋
+  if (G.relics.includes('rel_tdes_bastion_seal') && C.block >= 15) {
+    C.tdesBastionRetain = true;
+    if ((C.tdesBastionDexGained || 0) < 4) {
+      C.tdesBastionDexGained = (C.tdesBastionDexGained || 0) + 1;
+      C.dexterity += 1;
+      popUnitText(document.getElementById('hero-unit'), '🏰 堡壘聖印 +1敏捷 · 保留10盾', '#c084fc');
+    } else {
+      popUnitText(document.getElementById('hero-unit'), '🏰 堡壘聖印 · 保留10盾', '#c084fc');
+    }
+  }
+
+  // 先扣除本回合用過的虛弱與脆弱，再結算手牌詛咒給下一回合的層數。
+  if (C.weak > 0) C.weak--;
+  if (C.frail > 0) C.frail--;
+  const keepAllHand = !!C.aesRetainHand;
+  await resolveEndTurnCurses(C, token, { retainAll: keepAllHand });
+  if (token !== actionToken || !G || !G.combat) return;
+  if (G.hp <= 0) { await triggerCombatDefeat(token); return; }
+
+  // 還原本回合暫時降為 0 費的卡牌費用（藥水／匯流排殘影／位元風暴）
+  [C.hand, C.discardPile, C.drawPile].forEach(pile => {
+    pile.forEach(c => { if (typeof c._turnFreeOrig === 'number') { c.cost = c._turnFreeOrig; delete c._turnFreeOrig; } });
+  });
+  const prevTurnPlayed = C.playedThisTurn;
+  const carriedEnergy = G.relics.includes('rel_ice_cream') ? C.energy : 0;
+
+  // 棄置／虛無自動消耗／反噬狀態牌分離結算（均衡護盾本回合保留所有非虛無手牌）
+  C.aesRetainHand = false;
+  const burnHand = C.hand.filter(c => c.special === 'status_burn');
+  const etherealHand = C.hand.filter(c => c.ethereal && c.special !== 'status_burn');
+  const normalHand = keepAllHand ? [] : C.hand.filter(c => !c.retain && !c.ethereal && c.special !== 'status_burn');
+  C.hand = C.hand.filter(c => (keepAllHand || c.retain) && !c.ethereal && c.special !== 'status_burn');
+  C.nextAtkBonus = 0;
+
+  if (normalHand.length > 0) {
+    spawnDiscardFly(window.innerWidth / 2, window.innerHeight - 120);
+    normalHand.forEach(c => C.discardPile.push(c));
+  }
+  if (etherealHand.length > 0) {
+    C.inTurnEnd = true;
+    const step = Math.min(125, Math.max(68, (window.innerWidth * 0.6) / Math.max(1, etherealHand.length)));
+    etherealHand.forEach((ec, i) => {
+      const sx = window.innerWidth * 0.5 + (i - (etherealHand.length - 1) / 2) * step;
+      exhaustCard(ec, true, sx, window.innerHeight * 0.64, i * 95);
+    });
+    C.inTurnEnd = false;
+    popUnitText(document.getElementById('hero-unit'), `✨ 虛無化燼 ×${etherealHand.length}`, '#e879f9');
     renderCombat();
+    await sleep(560 + Math.min(360, (etherealHand.length - 1) * 95));
+    if (token !== actionToken) return;
+    if (allEnemiesDefeated(C.enemies)) {
+      await sleep(240);
+      if (token !== actionToken) return;
+      isBusy = false;
+      winCombat();
+      return;
+    }
+  }
+  renderCombat();
+
+  // 逐張觸發回合末傷害型狀態牌（展示動畫 -> 造成傷害 -> 飛入棄牌堆）
+  for (const bc of burnHand) {
+    if (token !== actionToken) return;
+    await triggerBurnStatusCard(bc, token);
+    if (token !== actionToken) return;
+    if (G.hp <= 0) { await triggerCombatDefeat(token); return; }
+  }
+  if (G.hp <= 0) { await triggerCombatDefeat(token); return; }
+
+  if (C.pet?.hp > 0) {
+    damageRandomEnemy(C, C.pet.damage, true);
+    renderCombat();
+  }
+  // 回合結束後，清零明文獵手的「刻印」層數
+  C.enemies.forEach(e => { if (e && e.hasImprint) e.imprint = 0; });
+  renderCombat();
+  if (allEnemiesDefeated(C.enemies)) {
+    isBusy = false;
+    winCombat();
+    return;
+  }
+
+  // Boss 戰 BGM 於敵方第 1 回合開始時響起，營造氛圍
+  if ((C.kind === 'boss' || C.kind === 'final_boss') && !C.bossBgmStarted) {
+    C.bossBgmStarted = true;
+    syncBgmForScreen('scr-combat');
+  }
+
+  // 本輪敵方攻擊只使用回合開始時已有的易傷，新施加的易傷留到下輪。
+  C.forcedSort = 0;
+  C.enemyTurnVuln = C.vuln;
+  await showTurnBanner('敵方回合', `第 ${C.turnNum} 回合`, token);
+  if (token !== actionToken) return;
+
+  // 敵人依序執行各自獨立的意圖與動畫
+  C.beforeEnemyPhase = false;
+  // Everyone resolves the same visible intents against their own hand, block and relics.
+  const guest = G.isMultiplayer && !MP.isHost;
+  const actions = [], poisonTicks = [];
+  if (!await resolveEnemyActions(C, token, actions, poisonTicks)) return;
+  if (guest) {
+    const next = await mpWaitForHostRoundStart(token);
+    if (token !== actionToken || G?.combat !== C || C._mpCombatEnded || next.ended) return;
+    C.resolvingRound = false;
+    mpApplyRemoteEnemies(C.pendingEnemySync || next.enemies);
+    C.pendingEnemySync = null;
+    if (C._mpCombatEnded) return;
   }
 
   if (allEnemiesDefeated(C.enemies)) { isBusy = false; winCombat(); return; }
   if (G.isMultiplayer && MP.isHost && MP.connected) {
-    mpBroadcastEnemyTurnResult(C.turnNum, _mpEnemyActions, _mpPoisonTicks, C.enemies);
+    mpBroadcastEnemyTurnResult(C.turnNum, actions, poisonTicks, C.enemies);
     mpBroadcastRoundStart(C.turnNum + 1, C.enemies);
   }
 
@@ -28587,6 +28851,7 @@ async function endPlayerTurn(opts = {}) {
   if (G.tutorial?.phase === 'end') G.tutorial.phase = 'practice';
   isBusy = false;
   if (G.isMultiplayer) {
+    C.resolvingRound = false;
     MP.localTurnEnded = false;
     MP.turnReadyMap = {};
     mpSyncLocalState(true);
@@ -28739,6 +29004,7 @@ function renderCombat() {
     mpSyncLocalState();
   }
   const stage = document.getElementById('battle-stage');
+  if (!G.isMultiplayer) stage.classList.remove('party-stage', 'party-large');
   const flankSurvivors = C.enemies.filter(e => e.flank && e.hp > 0);
   stage.classList.toggle('flank-layout', !!C.facingFlank);
   stage.classList.toggle('facing-left', flankSurvivors.length === 2
@@ -29103,7 +29369,7 @@ function renderCombat() {
       if (e.poison > 0) ebFrag.appendChild(createStatusBadge('mb-poison', 'poison', `${e.poison}`, '侵蝕', '🧪', `行動前受到 ${e.poison} 點穿透傷害，隨後減少 1 層。`));
       if (bruteRemaining !== null) ebFrag.appendChild(createStatusBadge('mb-mech', 'crack', String(bruteRemaining), '暴力破解', '🔓',
         `還需承受 ${bruteRemaining} 點生命傷害才會眩暈。啟動後每次重擊增加力量。`));
-      if (e.coreProtocol !== undefined) ebFrag.appendChild(createStatusBadge('mb-mech', 'core_protocol', String(e.coreProtocol), '核心協議', '🌩️',
+      if (e.behavior === 'boss_ddos' && Number.isFinite(e.coreProtocol)) ebFrag.appendChild(createStatusBadge('mb-mech', 'core_protocol', String(e.coreProtocol), '核心協議', '🌩️',
         burstCountdown ? `核心處於無敵狀態，還有 ${burstCountdown} 個敵方回合自爆。` : '生命歸零後進入無敵，在第二個敵方回合依此數值造成自爆傷害。'));
       if (e.behavior === 'black_poodle') ebFrag.appendChild(createStatusBadge('mb-mech', 'pugnacious', '', '好戰', '🐾', '每次受到攻擊時，獲得 1 點力量。'));
       if (e.behavior === 'hc_knight') ebFrag.appendChild(createStatusBadge('mb-mech', 'hc_armor', '+3', '明文鋼鎧', '🛡️', '每回合首次受到攻擊時獲得 3 點格擋。'));
@@ -29112,7 +29378,7 @@ function renderCombat() {
       if (e.behavior === 'hc_sentinel') ebFrag.appendChild(createStatusBadge('mb-mech', 'pendulum', e._pendulumBroken ? '失衡' : '+1力', '鐘擺回響', '🔔', e._pendulumBroken ? '格擋已被擊破！本回合結束不會獲得被動力量。' : '回合結束時被動力量 +1；擊破其格擋可中斷本次成長並施加 1 層易傷！'));
       if (e.behavior === 'hc_puppeteer') ebFrag.appendChild(createStatusBadge('mb-mech', 'puppet_split', '×2', '殘絲傀儡', '🧵', '生命歸零時將分裂召喚 2 隻「失控木偶」（首回合眩暈）。'));
       if (e.behavior === 'hc_boss_inquisitor') ebFrag.appendChild(createStatusBadge(inqScaleCount >= 10 ? 'mb-vuln' : 'mb-mech', 'inquisitor', `${inqScaleCount}`, '明文天秤', '⚖️', `你累計每打出 12 張牌，立即強制結束回合並使審判官 +1 力量（目前 ${inqScaleCount}/12）。生命首次低於 50% 時觸發【律法回溯】回血至半血、清負面並獲格擋${e._inquisitorHasteUsed ? '（已觸發）' : '（未觸發）'}。擊破其格擋觸發【法典動搖】施加 1 層虛弱（每回合限 1 次）。`));
-      if (typeof e.clockCharge === 'number') ebFrag.appendChild(createStatusBadge('mb-mech', 'clock_charge', `${e.clockCharge}/3`, '發條充能', '⚙️', '每次行動 +1 充能；滿 3 層時下回合釋放毀滅重擊「鐘塔大崩鳴」，隨後歸零並自陷 2 層易傷。'));
+      if (e.behavior === 'hc_boss_automaton' && Number.isFinite(e.clockCharge)) ebFrag.appendChild(createStatusBadge('mb-mech', 'clock_charge', `${e.clockCharge}/3`, '發條充能', '⚙️', '每次行動 +1 充能；滿 3 層時下回合釋放毀滅重擊「鐘塔大崩鳴」，隨後歸零並自陷 2 層易傷。'));
       if (e.id === 'en_hc_boss_twin_sun' || e.id === 'en_hc_boss_twin_moon') ebFrag.appendChild(createStatusBadge('mb-mech', 'eclipse', e._eclipseAwakened ? '覺醒' : '雙子', '日蝕共鳴', '🌗', e._eclipseAwakened ? '已觸發日蝕覺醒！' : '同伴陣亡時清除負面並獲得 +2 力量與 14 點格擋。'));
       if (e.str) ebFrag.appendChild(createStatusBadge('mb-mech', 'str', e.str > 0 ? `+${e.str}` : String(e.str), '力量', '💪', strengthDescription(e.str)));
       eb.appendChild(ebFrag);
@@ -29330,6 +29596,12 @@ function winCombat() {
   const isMpDoubleBossPhase1 = !!(G.isMultiplayer && C && C.kind === 'boss' && (G.ascension || 0) >= 5 && (C.bossPhase || 1) === 1);
   if (G.isMultiplayer && C) {
     if (C._mpCombatEnded) return;
+    if (MP.connected && !MP.isHost && !C._mpVictoryConfirmed && C.enemies.some(e =>
+        e.hp <= 0 && ((e.behavior === 'hc_puppeteer' && !e._splitTriggered) ||
+        (e.behavior === 'boss_ddos' && !e.coreBurstTurn)))) {
+      isBusy = false;
+      return;
+    }
     C._mpCombatEnded = true;
     MP.localTurnEnded = false;
     MP.localDowned = false;
@@ -29609,7 +29881,7 @@ function openChestRoom(chestData, doSave = true) {
 }
 
 function openChestLoot() {
-  if (G && G.isMultiplayer && MP.connected && mpOnlinePlayerCount() >= 2) {
+  if (G && G.isMultiplayer && G.currentNodeId && MP.connected && mpOnlinePlayerCount() >= 2) {
     if (MP.chestOffer && MP.chestOffer.nodeId === G.currentNodeId) {
       mpOpenChestPicker();
       return;
@@ -30046,6 +30318,73 @@ function fitShopCarpet() {
       shell.style.marginLeft = Math.min(overlapL, maxShiftR) + 'px';
     }
   }
+}
+
+function enterMerchant(shop, save = true) {
+  G._shopData = shop;
+  shop.nodeId = G.currentNodeId;
+  if (shop.browsing) return openShopFromData(shop, save);
+  showScreen('scr-merchant');
+  renderMerchant();
+  if (save) saveMerchant();
+}
+
+function saveMerchant() {
+  if (G.isMultiplayer) mpSaveRoomCheckpoint('shop', G._shopData);
+  else saveFloorSnapshot('shop', G._shopData);
+}
+
+function renderMerchant() {
+  const shop = G._shopData;
+  const offer = shop.taintedOffer;
+  const merchant = document.getElementById('merchant-figure');
+  merchant.disabled = !!offer;
+  merchant.innerHTML = offer ? getPotionSVG(GAME_DATA.potions.pot_tainted) : getEventCGSVG('ev_merchant');
+  document.getElementById('market-title').textContent = offer ? '污濁藥水事件' : '提燈商人';
+  const bottle = G.potions.indexOf('pot_tainted');
+  const full = !G.potions.includes(null);
+  const story = document.getElementById('market-story');
+  const actions = document.getElementById('market-actions');
+  if (offer) {
+    story.textContent = '攤位前，一瓶藥水滲出紫霧。瓶底刻著小字：「商人懸賞百金回收」。' +
+      (full ? '藥水欄已滿，可先從上方丟棄一瓶。' : '投向敵人可施加 6 層侵蝕。');
+    actions.innerHTML = `<button class="sts-choice-bar" onclick="resolveBottle(true)" ${full ? 'disabled' : ''}>收下污濁藥水</button>
+      <button class="sts-choice-bar" onclick="resolveBottle(false)">留下藥水，走向攤位</button>`;
+  } else {
+    story.textContent = shop.redeemed ? '「總算找到了！這一百枚金幣歸你。」' : '「旅人，來看看今晚的貨色吧。」';
+    actions.innerHTML = `<button class="sts-choice-bar" onclick="browseMarket()">查看商品</button>
+      ${bottle >= 0 ? '<button class="sts-choice-bar" onclick="throwAtMerchant(' + bottle + ')">投擲污濁藥水 · +100 金幣</button>' : ''}
+      <button class="sts-choice-bar" onclick="leaveShop()">離開</button>`;
+  }
+}
+
+function resolveBottle(take) {
+  if (!G?._shopData?.taintedOffer || (take && !addPotionToBelt('pot_tainted'))) return;
+  G._shopData.taintedOffer = false;
+  updateTopBar();
+  renderMerchant();
+  saveMerchant();
+}
+
+function throwAtMerchant(slot) {
+  if (currentScreenId !== 'scr-merchant' || !G?._shopData || G._shopData.taintedOffer ||
+      G.potions[slot] !== 'pot_tainted') return;
+  G.potions[slot] = null;
+  G.gold += 100;
+  G._shopData.redeemed = true;
+  closePotionMenu();
+  updateTopBar();
+  renderMerchant();
+  saveMerchant();
+  showFsToast('交還污濁藥水，獲得 100 金幣');
+  if (G.isMultiplayer) mpNotifyShopAction('用污濁藥水換取 100 金幣', 'potion');
+}
+
+function browseMarket() {
+  if (!G?._shopData || G._shopData.taintedOffer) return;
+  G._shopData.browsing = true;
+  openShopFromData(G._shopData);
+  saveMerchant();
 }
 
 function openShopFromData(shopData, doSave = false, resetToggle = true) {
@@ -30786,6 +31125,8 @@ function arenaBounty(action) {
 
 function openEventFromId(evId, doSave = false, eventSeed = null) {
   const ev = GAME_DATA.events.find(e => e.id === evId) || GAME_DATA.events[0];
+  const shared = G.isMultiplayer && ['ev_black_poodle', 'ev_beast_arena'].includes(evId);
+  G.sharedEvent = shared ? evId : null;
   hideEventCardHoverPreview();
   G.eventSeed = eventSeed || ((G.floor * 2654435761 + GAME_DATA.events.indexOf(ev) + 1) >>> 0);
   document.getElementById('ev-title').textContent = ev.title;
@@ -30793,7 +31134,7 @@ function openEventFromId(evId, doSave = false, eventSeed = null) {
   const hasCardPreview = ev.opts.some(o => EVENT_ACTION_CARD_PREVIEW[o.a] || EVENT_CURSE_BY_ACTION[o.a]);
   const hasRelicPreview = ev.opts.some(o => EVENT_ACTION_RELIC_PREVIEW[o.a]);
   const storyEl = document.getElementById('ev-story');
-  storyEl.textContent = ev.story;
+  storyEl.textContent = ev.story + (shared ? '（全隊同行，由房主決定。）' : '');
   if (hasCardPreview || hasRelicPreview) {
     const hint = document.createElement('div');
     hint.className = 'ev-preview-hint';
@@ -30822,6 +31163,7 @@ function openEventFromId(evId, doSave = false, eventSeed = null) {
     }
     const b = document.createElement('button');
     b.className = 'sts-choice-bar';
+    if (shared && !MP.isHost) b.disabled = true;
     const previewCid = EVENT_ACTION_CARD_PREVIEW[o.a];
     const previewRid = EVENT_ACTION_RELIC_PREVIEW[o.a];
     const previewRel = previewRid ? GAME_DATA.relics[previewRid] : null;
@@ -30870,6 +31212,12 @@ function openEventFromId(evId, doSave = false, eventSeed = null) {
         bountyClaimed = true;
       }
       hideEventCardHoverPreview();
+      if (shared) {
+        if (!MP.isHost || G.sharedEvent !== evId) return;
+        if (!mpSend({ type: 'ROOM_EVENT_RELAY', event: 'EVENT_DECISION',
+          payload: { nodeId: G.currentNodeId, eventId: evId, action: o.a } })) return;
+        G.sharedEvent = null;
+      }
       if (G.isMultiplayer && typeof mpNotifyEventChoice === 'function') mpNotifyEventChoice(ev.title, o.t);
       runEventAction(o.a);
     };
@@ -30919,9 +31267,7 @@ function runEventAction(act) {
     return;
   }
   if (act === 'poodle_fight') {
-    const room = createEncounterRoomData('elite', 1, 'en_black_poodle');
-    saveFloorSnapshot('combat', room);
-    startCombatFromSnapshot(room);
+    startPartyEncounter(() => createEncounterRoomData('elite', 1, 'en_black_poodle'));
     return;
   }
   if (Object.prototype.hasOwnProperty.call(BOUNTY_GOLD, act)) {
@@ -30962,9 +31308,7 @@ function runEventAction(act) {
     return;
   }
   if (act === 'arena_hard' || act === 'arena_elite') {
-    const room = createArenaEncounterRoomData(act === 'arena_elite' ? 'elite' : 'hard');
-    saveFloorSnapshot('combat', room);
-    startCombatFromSnapshot(room);
+    startPartyEncounter(() => createArenaEncounterRoomData(act === 'arena_elite' ? 'elite' : 'hard'));
     return;
   }
   if (act === 'bath_soak') {
@@ -32180,10 +32524,8 @@ const MP_SESSION_KEY = 'cs_mp_session_v1';
 const MP_SAVE_KEY = 'cs_mp_save_v1';
 const MP_SESSION_MAX_AGE_MS = 6 * 60 * 60 * 1000;
 const MP_MAX_SNAPSHOT_BYTES = 120 * 1024;
-const MP_SUPPORT_POTIONS = new Set([
-  'pot_block', 'pot_energy', 'pot_regen', 'pot_strength',
-  'pot_cleanse', 'pot_aegis', 'pot_swift', 'pot_overclock'
-]);
+const MP_SUPPORT_POTIONS = new Set(Object.values(GAME_DATA.potions)
+  .filter(p => p.target === 'self').map(p => p.id));
 const MP_HERO_META = {
   DES:   { name: 'DES 衛士',       short: 'DES',  icon: '⚔️', color: '#e8c76e' },
   '3DES':{ name: '3DES 堡壘',      short: '3DES', icon: '🛡️', color: '#bfa0d9' },
@@ -32226,7 +32568,6 @@ const MP = {
   waitingCombatInit: false,
   queuedCombatInit: null,
   roundStartWaiter: null,
-  lastEnemyTurnResult: null,
   enemySyncTimer: null,
   localTurnEnded: false,
   localDowned: false,
@@ -32376,6 +32717,7 @@ function mpBuildPersonalSaveState() {
     deck: (G.deck || []).map(mpCompactCard).filter(Boolean),
     relics: deepClone(G.relics || []),
     potions: deepClone(G.potions || [null, null, null]),
+    shopData: G._shopData ? deepClone(G._shopData) : null,
     potionChance: (typeof G.potionChance === 'number') ? G.potionChance : 40,
     cardRareOffset: G.cardRareOffset ?? -5,
     unknownOdds: { ...UNKNOWN_ROOM_WEIGHTS, ...(G.unknownOdds || {}) },
@@ -32621,7 +32963,7 @@ function mpRestoreFromSnapshot(snap, slotAssignments = null) {
   MP.localTurnEnded = false;
   MP.localDowned = false;
   MP.turnReadyMap = {};
-  MP.lastEnemyTurnResult = null;
+  MP.turnReadySnap = null;
   MP.pendingSaveToLoad = null;
   MP.saveRoster = null;
   if (MP.room) MP.room.status = 'in_run';
@@ -32686,6 +33028,8 @@ function mpRestoreFromSnapshot(snap, slotAssignments = null) {
     floorSnapshot: null
   };
 
+  if (snap.roster?.some(player => player.relics?.includes('rel_black_poodle')) &&
+      !G.relics.includes('rel_black_poodle')) G.relics.push('rel_black_poodle');
   if (MP.isHost) {
     MP.lastSaveSnapshot = snap;
     try { localStorage.setItem(MP_SAVE_KEY, JSON.stringify(snap)); } catch (e) {}
@@ -32710,13 +33054,15 @@ function mpRestoreFromSnapshot(snap, slotAssignments = null) {
     if (!MP.isHost && MP.connected && MP.room?.hostId) {
       mpSend({ type: 'COMBAT_RELAY', event: 'REQ_SYNC', toPlayerId: MP.room.hostId });
     }
+  } else if (snap.phase === 'wang') {
+    openWangIntro();
   } else if (snap.phase === 'rest') {
     showScreen('scr-rest');
     mpRenderRestPanel();
   } else if (snap.phase === 'chest' && snap.roomData) {
     openChestRoom(deepClone(snap.roomData), false);
   } else if (snap.phase === 'shop' && snap.roomData) {
-    openShopFromData(deepClone(snap.roomData), false);
+    enterMerchant(deepClone(entry.shopData || snap.roomData), false);
   } else if (snap.phase === 'event' && snap.roomData?.eventId) {
     openEventFromId(snap.roomData.eventId, false, snap.roomData.eventSeed);
   } else {
@@ -32730,10 +33076,11 @@ function mpRestoreFromSnapshot(snap, slotAssignments = null) {
 function mpSaveAndQuit() {
   if (!G || !G.isMultiplayer) return;
   if (MP.isHost) {
-    const phase = currentScreenId === 'scr-combat' ? 'combat'
+    const phase = G.wangChoicePending ? 'wang'
+      : currentScreenId === 'scr-combat' ? 'combat'
       : currentScreenId === 'scr-rest' ? 'rest'
       : currentScreenId === 'scr-chest' ? 'chest'
-      : currentScreenId === 'scr-shop' ? 'shop'
+      : ['scr-shop', 'scr-merchant'].includes(currentScreenId) ? 'shop'
       : currentScreenId === 'scr-event' ? 'event'
       : 'map';
     const roomData = (phase === 'combat' && G.combat) ? {
@@ -32743,13 +33090,16 @@ function mpSaveAndQuit() {
       combatSeed: G.combat.combatSeed,
       _mpCanonical: true,
       enemies: mpSerializeEnemies(G.combat.enemies)
-    } : (MP.lastSaveSnapshot?.phase === phase ? MP.lastSaveSnapshot.roomData : null);
+    } : phase === 'shop' ? G._shopData : (MP.lastSaveSnapshot?.phase === phase ? MP.lastSaveSnapshot.roomData : null);
     const snap = mpBuildSaveSnapshot(phase, roomData);
     mpPersistAndUploadSnapshot(snap);
   } else {
     mpSyncPlayerSaveToHost();
   }
-  mpSaveSession();
+  if (MP.isHost) {
+    mpSend({ type: 'LEAVE' });
+    mpClearSession();
+  } else mpSaveSession();
   MP.shouldReconnect = false;
   mpClearTimers();
   if (MP.ws) {
@@ -32760,6 +33110,7 @@ function mpSaveAndQuit() {
   MP.connecting = false;
   closeSettingsModal();
   const wasHost = MP.isHost;
+  mpResetLocalState('', 'info', wasHost);
   actionToken++;
   isBusy = false;
   G = null;
@@ -32831,6 +33182,10 @@ function mpInitUI() {
   if (MP.initialized) return;
   MP.initialized = true;
   MP.serverUrl = mpGetServerUrl();
+  document.querySelectorAll('.mp-entry-hero-btn').forEach(button => {
+    const id = button.dataset.hero;
+    button.innerHTML = getStoneEmblemSVG(id) + MP_HERO_META[id].short;
+  });
   MP.localName = mpLoadSavedName();
   const nameInput = document.getElementById('mp-name-input');
   if (nameInput && MP.localName) nameInput.value = MP.localName;
@@ -33045,6 +33400,7 @@ function mpConnectWs({ roomCode, name, heroId, pid = '', token = '' }) {
   MP.ws = socket;
 
   socket.onopen = () => {
+    if (MP.ws !== socket) return;
     MP.connecting = false;
     MP.connected = true;
     MP.reconnectAttempts = 0;
@@ -33058,6 +33414,7 @@ function mpConnectWs({ roomCode, name, heroId, pid = '', token = '' }) {
   };
 
   socket.onmessage = (ev) => {
+    if (MP.ws !== socket) return;
     if (ev.data === 'pong') return;
     let msg;
     try { msg = JSON.parse(ev.data); } catch { return; }
@@ -33071,17 +33428,15 @@ function mpConnectWs({ roomCode, name, heroId, pid = '', token = '' }) {
   };
 
   socket.onclose = (ev) => {
+    if (MP.ws !== socket) return;
+    if ([4004, 4005, 4006].includes(ev.code)) {
+      mpRoomClosed(ev.code === 4005 ? '你已被移出房間' : '房間已關閉');
+      return;
+    }
     MP.connected = false;
     MP.connecting = false;
     if (MP.pingTimer) { clearInterval(MP.pingTimer); MP.pingTimer = null; }
     if (!MP.shouldReconnect || [1000, 4001, 4002, 4003, 4004, 4005, 4006].includes(ev.code)) {
-      if (ev.code === 4005) {
-        mpResetLocalState('你已被房主移出房間', 'error', true);
-      } else if (ev.code === 4006) {
-        mpResetLocalState('房間已逾時關閉', 'error', true);
-      } else if (ev.code === 4004) {
-        mpResetLocalState('找不到房間或已過期', 'error', true);
-      }
       mpRenderLobby();
       mpRenderMapBar();
       return;
@@ -33140,7 +33495,6 @@ function mpResetLocalState(statusMsg = '', statusKind = 'info', clearSession = t
   MP.turnReadySnap = null;
   MP.waitingCombatInit = false;
   MP.queuedCombatInit = null;
-  MP.lastEnemyTurnResult = null;
   MP.localTurnEnded = false;
   MP.localDowned = false;
   MP.supportTargetId = '';
@@ -33188,6 +33542,14 @@ function mpLeaveRoom(silent = false) {
       mpRenderLobby();
     }
   }
+}
+
+function mpRoomClosed(reason) {
+  const running = G?.isMultiplayer;
+  mpResetLocalState(reason, 'error');
+  if (running) exitToTitle(false);
+  else mpRenderLobby();
+  showFsToast(reason);
 }
 
 function mpHandleServerMessage(msg) {
@@ -33250,45 +33612,32 @@ function mpHandleServerMessage(msg) {
       break;
     }
 
-    case 'HOST_CHANGED':
-      MP.isHost = msg.hostId === MP.playerId;
-      if (MP.room) MP.room.hostId = msg.hostId;
-      if (MP.isHost) {
-        showFsToast('👑 你已接手成為房主');
-        if (MP.roundStartWaiter && G?.combat) {
-          const r = MP.roundStartWaiter;
-          MP.roundStartWaiter = null;
-          mpBroadcastRoundStart(G.combat.turnNum + 1, G.combat.enemies);
-          r({ enemies: mpSerializeEnemies(G.combat.enemies) });
-        }
-        mpSyncEndingButtons();
-        mpCheckPartyWipeOnHost();
-      }
-      mpRenderLobby();
-      mpRenderMapBar();
-      mpRenderCombatBar();
-      break;
-
     case 'PLAYER_JOINED':
       if (msg.player?.name) showFsToast(`👋 ${msg.player.name} 加入房間`);
       break;
 
     case 'PLAYER_LEFT':
+      MP.players = MP.players.filter(p => p.playerId !== msg.playerId);
+      delete MP.votes[msg.playerId];
       showFsToast('有隊友離開了房間');
       mpCheckPartyWipeOnHost();
       mpCheckAutoResolveMapVotes();
+      mpCheckChestPicks();
       break;
 
     case 'PLAYER_CONNECTION': {
       const target = MP.players.find(p => p.playerId === msg.playerId);
       if (target) target.online = !!msg.online;
+      if (msg.playerId === MP.room?.hostId && !msg.online) showFsToast('房主斷線，等待重新連線…');
       mpRenderLobby();
       mpRenderMapBar();
       mpRenderCombatBar();
+      mpUpdateEndTurnButton();
       if (msg.online && MP.isHost && G?.isMultiplayer && G.combat && !G.combat._mpCombatEnded) {
         mpScheduleEnemySync(true);
       } else if (!msg.online) {
         mpCheckAutoResolveMapVotes();
+        mpCheckChestPicks();
       }
       break;
     }
@@ -33329,7 +33678,8 @@ function mpHandleServerMessage(msg) {
       MP.votes = {};
       MP.selectedNodeId = null;
       if (G && G.isMultiplayer && msg.nodeId) {
-        enterMapNode(msg.nodeId, { fromMpServer: true });
+        if (msg.act && msg.act !== G.act) break;
+        enterMapNode(msg.nodeId, { fromMpServer: true, visit: msg.payload });
       }
       break;
 
@@ -33362,13 +33712,8 @@ function mpHandleServerMessage(msg) {
       break;
 
     case 'KICKED':
-      mpResetLocalState(msg.reason || '你已被房主移出房間', 'error', true);
-      mpRenderLobby();
-      break;
-
     case 'ROOM_CLOSED':
-      mpResetLocalState(msg.reason || '房間已關閉', 'error', true);
-      mpRenderLobby();
+      mpRoomClosed(msg.reason || '房間已關閉');
       break;
 
     case 'ERROR':
@@ -33397,7 +33742,6 @@ function mpReturnToLobbyFromRun() {
   MP.localDowned = false;
   MP.waitingCombatInit = false;
   MP.queuedCombatInit = null;
-  MP.lastEnemyTurnResult = null;
   MP.chestOffer = null;
   MP.chestPicks = {};
   MP.chestResult = null;
@@ -33681,7 +34025,7 @@ function mpRenderLobby() {
       const meta = MP_HERO_META[p.heroId] || MP_HERO_META.DES;
       const isMe = p.playerId === MP.playerId;
       const emote = MP.emotes[p.playerId];
-      const emblem = (typeof getStoneEmblemSVG === 'function') ? getStoneEmblemSVG(p.heroId) : meta.icon;
+      const emblem = getHeroSpriteSVG(p.heroId);
       html += `
         <div class="mp-player-card ${isMe ? 'is-me' : ''} ${p.online ? '' : 'is-offline'}">
           ${emote ? `<div class="mp-emote-bubble">${mpEsc(emote.text)}</div>` : ''}
@@ -33940,7 +34284,8 @@ function mpHostConfirmNode(nodeId = null) {
     nodeId: targetId,
     floor: nd.floor,
     act: G.act || 1,
-    roomKind: nd.type
+    roomKind: nd.type,
+    payload: planMapVisit(nd, getRunRng())
   });
 }
 
@@ -33968,8 +34313,7 @@ function mpRefreshMapVotePins() {
     if (!pinWrap) return;
     pinWrap.innerHTML = voters.map(p => {
       const meta = MP_HERO_META[p.heroId] || MP_HERO_META.DES;
-      const ch = Array.from(String(p.name || '?'))[0] || '?';
-      return `<span class="mp-vote-chip" style="border-color:${meta.color};color:${meta.color};" title="${mpEsc(p.name)}">${mpEsc(ch)}</span>`;
+      return `<span class="mp-vote-chip" style="border-color:${meta.color}" title="${mpEsc(p.name)} · ${meta.name}">${getStoneEmblemSVG(p.heroId)}</span>`;
     }).join('');
   });
 }
@@ -34027,7 +34371,7 @@ function mpSyncLocalState(immediate = false) {
     gold: G.gold,
     deckSize: G.deck?.length || 0,
     alive: G.hp > 0 && !MP.localDowned,
-    turnReady: !!MP.localTurnEnded
+    statusSummary: G.combat?.pet ? [{ id: 'poodle', val: G.combat.pet.hp }] : []
   };
   const sig = JSON.stringify(payload);
   if (sig === MP.lastSyncedStateSig && !immediate) return;
@@ -34045,9 +34389,13 @@ function mpSyncLocalState(immediate = false) {
   if (!MP.syncThrottleTimer) {
     MP.syncThrottleTimer = setTimeout(() => {
       MP.syncThrottleTimer = null;
-      sendNow();
+      mpSyncLocalState(true);
     }, 180);
   }
+}
+
+function mpHostAvailable() {
+  return MP.connected && (MP.isHost || !MP.players.some(p => p.playerId === MP.room?.hostId && p.online === false));
 }
 
 function mpOnlinePlayerCount() {
@@ -34099,72 +34447,10 @@ async function mpRunHostEnemyTurnWhileDowned() {
   const token = actionToken;
   isBusy = true;
   try {
-    const enemyActions = [];
-    const poisonTicks = [];
-    if (C.facingFlank) C.enemies.forEach(e => { e.block = 0; });
-    for (const e of C.enemies) {
-      if (token !== actionToken || !G || !G.combat) return;
-      if (e.coreBurstTurn) {
-        if (e.coreBurstTurn > C.turnNum) {
-          if (e.vuln > 0) e.vuln--;
-          if (e.weak > 0) e.weak--;
-          continue;
-        }
-        enemyActions.push({ uid: e.uid, id: e.id, name: e.name, cat: 'core_burst', coreBurst: e.coreProtocol || 10 });
-        e.coreBurstTurn = null;
-        continue;
-      }
-      if (e.hp <= 0) continue;
-      if (!C.facingFlank) e.block = 0;
-      if (e.poison > 0) {
-        const poison = e.poison--;
-        poisonTicks.push({ uid: e.uid, dmg: poison });
-        hitEnemy(e, poison, true, false, false, 'poison');
-        if (allEnemiesDefeated(C.enemies)) { isBusy = false; winCombat(); return; }
-        if (e.hp <= 0) continue;
-      }
-      const it = e.intent || {};
-      let gainedIntangible = false;
-      if (it.gainIntangible) { e.intangible = (e.intangible || 0) + 1; gainedIntangible = true; }
-      if (it.coreGrowth) e.coreProtocol = (e.coreProtocol || 0) + it.coreGrowth;
-      if (it.cat === 'sleep' && e.isMingenVariant && !e.mingenAwake) {
-        e.mingenAwake = true;
-        e.art = 'elite_mingen_awake';
-      }
-      if (it.blk && e.hp > 0) e.block = (e.block || 0) + it.blk;
-      const gainedStrength = (it.cat === 'attack' && typeof getEnemyAttackStrengthGain === 'function')
-        ? getEnemyAttackStrengthGain(e) : 0;
-      if (gainedStrength > 0 && e.hp > 0 && e.intent?.cat !== 'stun') e.str = (e.str || 0) + gainedStrength;
-      if (it.str && e.hp > 0 && it.cat !== 'attack') e.str = (e.str || 0) + it.str;
-      if (e.behavior === 'hc_sentinel' && e.hp > 0) {
-        if (!e._pendulumBroken) e.str = (e.str || 0) + 1;
-        e._pendulumBroken = false;
-      }
-      if (e.vuln > 0 && !it.automatonDischarge) e.vuln--;
-      if (e.weak > 0) e.weak--;
-      if (!gainedIntangible && e.intangible > 0) e.intangible--;
-      enemyActions.push({
-        uid: e.uid, id: e.id, name: e.name, cat: it.cat || 'none',
-        skillName: it.skillName || it.label || '', gainBlock: it.blk || 0,
-        gainIntangible: !!gainedIntangible, coreGrowth: it.coreGrowth || 0,
-        stunned: it.cat === 'stun',
-        riftPhase: e.behavior === 'rift_gatekeeper' ? (e.riftPhase || 'mouth') : null,
-        mingenAwoke: !!(e.isMingenVariant && e.mingenAwake)
-      });
-      if (e.intent?.cat !== 'stun' || it.cat === 'stun') {
-        if (e.behavior === 'rift_gatekeeper' && e.hp > 0) {
-          const order = ['mouth', 'eye', 'hand'];
-          e.riftPhase = order[(order.indexOf(e.riftPhase || 'mouth') + 1) % order.length];
-        }
-        rollEnemyIntent(e);
-      }
-    }
-    C.enemies.forEach(e => {
-      if (e.invincibleCap > 0) e.invincibleLeft = e.invincibleCap;
-      e._armorTriggeredThisTurn = false;
-      e._inquisitorBrokenThisTurn = false;
-    });
-    if (allEnemiesDefeated(C.enemies)) { isBusy = false; winCombat(); return; }
+    const enemyActions = [], poisonTicks = [];
+    C.resolvingRound = true;
+    C.beforeEnemyPhase = false;
+    if (!await resolveEnemyActions(C, token, enemyActions, poisonTicks)) return;
     mpBroadcastEnemyTurnResult(C.turnNum, enemyActions, poisonTicks, C.enemies);
     mpBroadcastRoundStart(C.turnNum + 1, C.enemies);
     C.turnNum++;
@@ -34172,6 +34458,7 @@ async function mpRunHostEnemyTurnWhileDowned() {
     mpRenderCombatBar();
     mpUpdateEndTurnButton();
   } finally {
+    C.resolvingRound = false;
     isBusy = false;
   }
 }
@@ -34239,14 +34526,14 @@ function mpSerializeEnemy(e) {
     bruteThreshold: Number.isFinite(e.bruteThreshold) ? e.bruteThreshold : null,
     bruteDamage: e.bruteDamage === null ? null : (Number.isFinite(e.bruteDamage) ? e.bruteDamage : null),
     bruteForce: e.bruteForce || 0,
-    coreProtocol: e.coreProtocol || 0,
+    coreProtocol: e.behavior === 'boss_ddos' ? e.coreProtocol : undefined,
     coreBurstTurn: e.coreBurstTurn || null,
     riftPhase: e.riftPhase || null,
     imprint: e.imprint || 0,
     hasImprint: !!e.hasImprint,
     isMingenVariant: !!e.isMingenVariant,
     mingenAwake: !!e.mingenAwake,
-    clockCharge: e.clockCharge || 0,
+    clockCharge: e.behavior === 'hc_boss_automaton' ? e.clockCharge : undefined,
     stolenGold: e.stolenGold || 0,
     _eclipseAwakened: !!e._eclipseAwakened,
     _splitTriggered: !!e._splitTriggered,
@@ -34277,6 +34564,8 @@ function mpApplyRemoteEnemies(list) {
         const wasStun = local.intent?.cat === 'stun';
         const nowStun = remote.intent?.cat === 'stun';
         Object.assign(local, {
+          name: remote.name || local.name,
+          hasImprint: !!remote.hasImprint,
           art: remote.art || local.art,
           hp: remote.hp,
           maxHp: remote.maxHp,
@@ -34294,13 +34583,13 @@ function mpApplyRemoteEnemies(list) {
           bruteThreshold: Number.isFinite(remote.bruteThreshold) ? remote.bruteThreshold : local.bruteThreshold,
           bruteDamage: remote.bruteDamage === null ? null : (Number.isFinite(remote.bruteDamage) ? remote.bruteDamage : local.bruteDamage),
           bruteForce: Number.isFinite(remote.bruteForce) ? remote.bruteForce : (local.bruteForce || 0),
-          coreProtocol: remote.coreProtocol || 0,
+          coreProtocol: remote.behavior === 'boss_ddos' ? remote.coreProtocol : undefined,
           coreBurstTurn: remote.coreBurstTurn || null,
           riftPhase: remote.riftPhase || local.riftPhase,
           imprint: remote.imprint || 0,
           isMingenVariant: !!remote.isMingenVariant,
           mingenAwake: !!remote.mingenAwake,
-          clockCharge: remote.clockCharge || 0,
+          clockCharge: remote.behavior === 'hc_boss_automaton' ? remote.clockCharge : undefined,
           stolenGold: remote.stolenGold || 0,
           _eclipseAwakened: !!remote._eclipseAwakened,
           _splitTriggered: !!remote._splitTriggered,
@@ -34322,6 +34611,7 @@ function mpApplyRemoteEnemies(list) {
   }
   renderCombat();
   if (allEnemiesDefeated(G.combat.enemies) && !G.combat._mpCombatEnded) {
+    G.combat._mpVictoryConfirmed = true;
     isBusy = false;
     winCombat();
   }
@@ -34333,6 +34623,7 @@ function mpBroadcastCombatInit(combat, roomData) {
     type: 'COMBAT_RELAY',
     event: 'COMBAT_INIT',
     payload: {
+      combatSeed: combat.combatSeed,
       kind: combat.kind,
       bossPhase: combat.bossPhase || 0,
       arenaReward: combat.arenaReward || null,
@@ -34358,6 +34649,8 @@ function mpBroadcastEnemyTurnResult(round, enemyActions, poisonTicks, nextEnemie
 
 function mpBroadcastRoundStart(nextTurnNum, enemies) {
   if (!MP.isHost || !MP.connected) return;
+  MP.turnReadySnap = null;
+  MP.turnReadyMap = {};
   mpSend({
     type: 'COMBAT_RELAY',
     event: 'ROUND_START',
@@ -34374,7 +34667,7 @@ function mpFlushEnemySync() {
   mpSend({
     type: 'COMBAT_RELAY',
     event: 'ENEMY_SYNC',
-    payload: { enemies: mpSerializeEnemies(G.combat.enemies) }
+    payload: { turnNum: G.combat.turnNum, enemies: mpSerializeEnemies(G.combat.enemies) }
   });
 }
 
@@ -34401,7 +34694,7 @@ function mpNotifyEnemyHit(e, before) {
       type: 'COMBAT_RELAY',
       event: 'ENEMY_DELTA',
       toPlayerId: MP.room.hostId,
-      payload: { uid: e.uid, dHp, dBlock, dSafety, dInv, dStr }
+      payload: { combatSeed: G.combat.combatSeed, uid: e.uid, dHp, dBlock, dSafety, dInv, dStr }
     });
   }
 }
@@ -34415,7 +34708,7 @@ function mpNotifyEnemyDebuff(e, kind, amt, consumedArtifact) {
       type: 'COMBAT_RELAY',
       event: 'ENEMY_DELTA',
       toPlayerId: MP.room.hostId,
-      payload: { uid: e.uid, debuffKind: kind, debuffAmt: amt, consumedArtifact: !!consumedArtifact }
+      payload: { combatSeed: G.combat.combatSeed, uid: e.uid, debuffKind: kind, debuffAmt: amt, consumedArtifact: !!consumedArtifact }
     });
   }
 }
@@ -34501,6 +34794,7 @@ function mpTriggerHostSpecialDeathAndStagger(C, e, hpBefore, el) {
 
 function mpApplyEnemyDeltaOnHost(payload, fromPlayerId) {
   if (!MP.isHost || !G || !G.combat || !payload || !payload.uid) return;
+  if (G.combat._mpCombatEnded || (payload.combatSeed && payload.combatSeed !== G.combat.combatSeed)) return;
   const e = G.combat.enemies.find(en => en.uid === payload.uid);
   if (!e) return;
   MP.applyingRemote = true;
@@ -34509,19 +34803,25 @@ function mpApplyEnemyDeltaOnHost(payload, fromPlayerId) {
     const sender = MP.players.find(p => p.playerId === fromPlayerId);
     const tag = sender ? `${sender.name} ` : '隊友 ';
     const hpBefore = e.hp;
-    if (payload.dBlock > 0) e.block = Math.max(0, (e.block || 0) - payload.dBlock);
-    if (payload.dSafety > 0) e.safetyCode = Math.max(0, (e.safetyCode || 0) - payload.dSafety);
-    if (payload.dInv > 0 && e.invincibleCap > 0) e.invincibleLeft = Math.max(0, (e.invincibleLeft || 0) - payload.dInv);
+    // 同時命中時，第二次攻擊不能再被已耗掉的格擋吸收。
+    const blocked = Math.max(0, Number(payload.dBlock) || 0);
+    let damage = Math.max(0, Number(payload.dHp) || 0) + Math.max(0, blocked - (e.block || 0));
+    e.block = Math.max(0, (e.block || 0) - blocked);
+    if (e.invincibleCap > 0) damage = Math.min(damage, e.invincibleLeft || 0);
+    if (damage > 0 && e.safetyCode > 0) {
+      e.safetyCode--;
+      damage = 1;
+    }
+    if (e.invincibleCap > 0) e.invincibleLeft = Math.max(0, (e.invincibleLeft || 0) - damage);
     if (payload.dStr) e.str = (e.str || 0) + payload.dStr;
-    if (payload.dHp > 0 && e.hp > 0) {
-      e.hp = Math.max(0, e.hp - payload.dHp);
-      if (el) popUnitText(el, `${tag}-${payload.dHp}`, '#fb923c');
+    if (damage > 0 && e.hp > 0) {
+      e.hp = Math.max(0, e.hp - damage);
+      if (el) popUnitText(el, `${tag}-${hpBefore - e.hp}`, '#fb923c');
       mpTriggerHostSpecialDeathAndStagger(G.combat, e, hpBefore, el);
     }
-    if (payload.consumedArtifact && e.artifact > 0) {
-      e.artifact = Math.max(0, e.artifact - 1);
-    } else if (payload.debuffKind && payload.debuffAmt > 0 && isEnemyTargetable(e)) {
-      e[payload.debuffKind] = (e[payload.debuffKind] || 0) + payload.debuffAmt;
+    if (['vuln', 'weak', 'poison'].includes(payload.debuffKind) && payload.debuffAmt > 0 && isEnemyTargetable(e)) {
+      if (e.artifact > 0) e.artifact--;
+      else e[payload.debuffKind] = (e[payload.debuffKind] || 0) + payload.debuffAmt;
     }
   } finally {
     MP.applyingRemote = false;
@@ -34538,9 +34838,25 @@ function mpHandleCombatEvent(msg) {
   if (!msg || !msg.event) return;
   const payload = msg.payload || {};
   switch (msg.event) {
+    case 'PLAYER_ACTION': {
+      const actor = document.getElementById('party-' + msg.fromPlayerId);
+      if (!actor || !G?.combat || payload.combatSeed !== G.combat.combatSeed) return;
+      const attack = payload.kind === 'attack';
+      const label = String(payload.name || '').slice(0, 22);
+      const bubble = actor.querySelector('.party-action');
+      if (!bubble) return;
+      bubble.textContent = label;
+      clearTimeout(actor.actionTimer);
+      actor.actionTimer = setTimeout(() => { bubble.textContent = ''; }, 1250);
+      triggerUnitClassAnim(actor, attack ? 'party-strike' : 'party-cast');
+      const target = document.getElementById('enemy-' + payload.target);
+      if (attack && target) spawnSlashVFX(target, '#ffe2a0');
+      break;
+    }
     case 'COMBAT_INIT': {
       if (MP.isHost || !G || !G.isMultiplayer) return;
       const roomData = {
+        combatSeed: payload.combatSeed,
         kind: payload.kind || 'enemy',
         bossPhase: payload.bossPhase || 0,
         arenaReward: payload.arenaReward || null,
@@ -34559,6 +34875,11 @@ function mpHandleCombatEvent(msg) {
         }
       } else {
         MP.queuedCombatInit = roomData;
+        if (roomData.bossPhase === 2 && G.combat.kind === 'boss' && (G.combat.bossPhase || 1) === 1) {
+          G.combat._mpVictoryConfirmed = true;
+          isBusy = false;
+          winCombat();
+        }
       }
       break;
     }
@@ -34570,42 +34891,48 @@ function mpHandleCombatEvent(msg) {
       break;
     case 'ENEMY_SYNC':
       if (!MP.isHost && Array.isArray(payload.enemies)) {
-        mpApplyRemoteEnemies(payload.enemies);
+        if (MP.roundStartWaiter && payload.turnNum > G?.combat?.turnNum) {
+          mpHandleCombatEvent({ event: 'ROUND_START', payload });
+          return;
+        }
+        const C = G?.combat;
+        if (!C || C._mpCombatEnded) return;
+        if (C.resolvingRound) C.pendingEnemySync = payload.enemies;
+        else mpApplyRemoteEnemies(payload.enemies);
       }
       break;
     case 'ENEMY_TURN_RESULT':
-      if (!MP.isHost) {
-        MP.lastEnemyTurnResult = payload;
-        if (Array.isArray(payload.poisonTicks)) {
-          for (const pt of payload.poisonTicks) {
-            const pEl = document.getElementById('enemy-' + pt.uid);
-            if (pEl && pt.dmg > 0) {
-              if (typeof spawnPoisonSplashVfx === 'function') spawnPoisonSplashVfx(pEl, pt.dmg >= 8);
-              popUnitText(pEl, `🧪 侵蝕 -${pt.dmg}`, '#4ade80');
-            }
-          }
-        }
-      }
+      // ROUND_START carries the authoritative post-turn state.
       break;
     case 'ALLY_SUPPORT':
       mpHandleAllySupport(msg);
       break;
-    case 'ROUND_START':
+    case 'ROUND_START': {
+      const C = G?.combat;
+      if (MP.isHost || !C || C._mpCombatEnded || payload.turnNum <= C.turnNum) return;
+      MP.turnReadySnap = null;
       MP.turnReadyMap = {};
       MP.localTurnEnded = false;
-      if (!MP.isHost && MP.roundStartWaiter) {
+      C.pendingEnemySync = null;
+      if (MP.localDowned && !C.resolvingRound) {
+        C.turnNum = payload.turnNum;
+        mpApplyRemoteEnemies(payload.enemies);
+      } else if (MP.roundStartWaiter) {
         const resolve = MP.roundStartWaiter;
         MP.roundStartWaiter = null;
-        resolve({ enemies: payload.enemies || null, turnNum: payload.turnNum, enemyTurnResult: MP.lastEnemyTurnResult });
+        resolve(payload);
+      } else {
+        C.nextRound = payload;
       }
       mpRenderCombatBar();
       mpUpdateEndTurnButton();
       break;
+    }
     case 'COMBAT_END':
       MP.turnReadyMap = {};
       MP.localTurnEnded = false;
       MP.localDowned = false;
-      MP.lastEnemyTurnResult = null;
+      MP.turnReadySnap = null;
       if (typeof mpCloseAllySupport === 'function') mpCloseAllySupport();
       if (MP.roundStartWaiter) {
         const resolve = MP.roundStartWaiter;
@@ -34613,6 +34940,7 @@ function mpHandleCombatEvent(msg) {
         resolve({ ended: true });
       }
       if (G && G.combat && !G.combat._mpCombatEnded) {
+        G.combat._mpVictoryConfirmed = true;
         isBusy = false;
         winCombat();
       }
@@ -34639,6 +34967,18 @@ function mpHandleRoomEvent(msg) {
   if (!msg || !msg.event) return;
   const payload = msg.payload || {};
   switch (msg.event) {
+    case 'EVENT_DECISION': {
+      if (!G?.isMultiplayer || msg.fromPlayerId !== MP.room?.hostId ||
+          !G.sharedEvent || G.sharedEvent !== payload.eventId || G.currentNodeId !== payload.nodeId) return;
+      const ev = GAME_DATA.events.find(event => event.id === G.sharedEvent);
+      if (!ev?.opts.some(o => o.a && o.a === payload.action)) return;
+      G.sharedEvent = null;
+      runEventAction(payload.action);
+      break;
+    }
+    case 'POODLE_JOINED':
+      if (G?.isMultiplayer) grantRelic('rel_black_poodle', { fromParty: true });
+      break;
     case 'CAMPFIRE_MEND': {
       if (!G || !G.isMultiplayer) return;
       const amt = Math.max(0, Number(payload.healAmount) || 0);
@@ -34664,14 +35004,9 @@ function mpHandleRoomEvent(msg) {
     }
     case 'CHEST_PICK': {
       if (!MP.chestOffer || payload.nodeId !== MP.chestOffer.nodeId) return;
-      MP.chestPicks[msg.fromPlayerId] = payload.relicId || '';
-      if (currentScreenId === 'scr-chest') mpRenderChestPanel();
-      if (MP.isHost) {
-        const onlineIds = MP.players.filter(p => p && p.online !== false).map(p => p.playerId);
-        if (onlineIds.length > 0 && onlineIds.every(id => !!MP.chestPicks[id])) {
-          mpResolveChestOffer();
-        }
-      }
+      if (!MP.chestOffer.relicIds.includes(payload.relicId)) return;
+      MP.chestPicks[msg.fromPlayerId] = payload.relicId;
+      mpCheckChestPicks();
       break;
     }
     case 'CHEST_RESULT':
@@ -34741,7 +35076,7 @@ function mpOpenAllySupport(targetPlayerId) {
   if (!G || !G.isMultiplayer || !G.combat || !MP.connected || MP.localDowned) return;
   if (!targetPlayerId || targetPlayerId === MP.playerId) return;
   const ally = MP.players.find(p => p.playerId === targetPlayerId);
-  if (!ally) return;
+  if (!ally || ally.online === false || MP.localTurnEnded) return;
   if (MP.supportTargetId === targetPlayerId) {
     mpCloseAllySupport();
     return;
@@ -34764,7 +35099,7 @@ function mpOpenAllySupport(targetPlayerId) {
       <button type="button" class="mp-mini-btn" onclick="mpCloseAllySupport()">✕</button>
     </div>
     <div class="mp-support-actions">
-      ${potButtons || `<span style="font-size:0.75rem;color:#94a3b8;">${downed ? '攜帶「再生藥水」可立即丟給倒下隊友急救復活' : '目前沒有可丟給隊友的增益藥水'}</span>`}
+      ${potButtons || `<span style="font-size:0.75rem;color:#94a3b8;">${downed ? '攜帶「修復藥劑」可立即丟給倒下隊友急救復活' : '目前沒有可丟給隊友的增益藥水'}</span>`}
     </div>`;
   pop.hidden = false;
 }
@@ -34776,23 +35111,24 @@ function mpCloseAllySupport() {
 }
 
 function mpSendAllySupport(targetPlayerId, kind, val) {
-  if (!G || !G.isMultiplayer || !G.combat || !MP.connected || MP.localDowned) return;
+  if (!G || !G.isMultiplayer || !G.combat || !mpHostAvailable() || MP.localDowned) return;
   if (kind !== 'potion') return;
   const myName = MP.localName || '隊友';
   const slotIdx = Number(val);
   const pid = G.potions?.[slotIdx];
   if (!pid || !MP_SUPPORT_POTIONS.has(pid)) return;
   const pot = GAME_DATA.potions[pid];
+  const ally = MP.players.find(player => player.playerId === targetPlayerId);
+  if (!ally || ally.online === false || targetPlayerId === MP.playerId || MP.localTurnEnded || isBusy) return;
+  if (ally.state?.alive === false && pid !== 'pot_regen') return showFsToast('倒下的隊友需要修復藥劑');
+  const payload = { kind, potionId: pid, fromName: myName, combatSeed: G.combat.combatSeed };
+  if (!mpSend({ type: 'COMBAT_RELAY', event: 'ALLY_SUPPORT', toPlayerId: targetPlayerId, payload })) {
+    return showFsToast('連線中斷，藥水仍在欄位中');
+  }
   G.potions[slotIdx] = null;
-  const payload = { kind: 'potion', potionId: pid, potionName: pot?.name || '藥水', fromName: myName };
   updateTopBar();
-  showFsToast(`🧪 已將「${pot?.name || '藥水'}」丟給隊友`);
-  mpSend({
-    type: 'COMBAT_RELAY',
-    event: 'ALLY_SUPPORT',
-    toPlayerId: targetPlayerId,
-    payload
-  });
+  showFsToast(`已將「${pot.name}」投給 ${ally.name}`);
+  mpShowAction(pot.name);
   mpCloseAllySupport();
   renderCombat();
   mpSyncLocalState(true);
@@ -34807,6 +35143,7 @@ function mpBroadcastAllyCardEffect(effects, cardName) {
     echo: false,
     payload: {
       kind: 'batch',
+      combatSeed: G.combat.combatSeed,
       cardName: String(cardName || '聯機支援'),
       fromName: MP.localName || '隊友',
       block: Number(effects.block) || 0,
@@ -34820,10 +35157,11 @@ function mpBroadcastAllyCardEffect(effects, cardName) {
   });
 }
 
-function mpHandleAllySupport(msg) {
+async function mpHandleAllySupport(msg) {
   if (!G || !G.isMultiplayer || !G.combat) return;
   const C = G.combat;
   const p = msg.payload || {};
+  if (C._mpCombatEnded || (p.combatSeed && p.combatSeed !== C.combatSeed)) return;
   const from = p.fromName || (MP.players.find(pl => pl.playerId === msg.fromPlayerId)?.name) || '隊友';
   const hEl = document.getElementById('hero-unit');
   if (p.kind === 'batch') {
@@ -34848,9 +35186,11 @@ function mpHandleAllySupport(msg) {
     const artAmt = Math.max(0, Number(p.artifact) || 0);
     if (artAmt > 0) { C.artifact = (C.artifact || 0) + artAmt; parts.push(`+${artAmt}人工製品`); }
     const drawAmt = Math.max(0, Number(p.draw) || 0);
-    if (drawAmt > 0 && !MP.localDowned && !C.riftEyeActive && typeof drawCards === 'function') {
-      drawCards(drawAmt);
-      parts.push(`抽${drawAmt}`);
+    if (drawAmt > 0 && !MP.localDowned && !C.riftEyeActive && !C.drawLocked) {
+      const before = C.combatDrawnCount || 0;
+      await drawCardsAnimated(drawAmt, actionToken);
+      if (G?.combat !== C || C._mpCombatEnded) return;
+      parts.push(`抽${(C.combatDrawnCount || 0) - before}`);
     }
     if (parts.length && hEl) {
       if (typeof pulseAura === 'function') pulseAura(hEl, blkAmt ? 'aura-pulse-blue' : 'aura-pulse-gold');
@@ -34887,32 +35227,11 @@ function mpHandleAllySupport(msg) {
     if (hEl) popUnitText(hEl, `💚 ${from} +${amt}HP`, '#4ade80');
   } else if (p.kind === 'potion') {
     const pid = p.potionId;
-    if (pid === 'pot_block') { C.block += 12; popUnitText(hEl, `🧪 ${from} +12盾`, '#38bdf8'); }
-    else if (pid === 'pot_energy') { C.energy += 2; popUnitText(hEl, `🧪 ${from} +2能量`, '#fde047'); }
-    else if (pid === 'pot_strength') { C.bonusStr += 2; popUnitText(hEl, `🧪 ${from} +2力量`, '#fbbf24'); }
-    else if (pid === 'pot_regen') {
-      const healAmt = Math.max(1, Math.round(G.maxHp * 0.15));
-      if (MP.localDowned) { MP.localDowned = false; showFsToast(`💚 ${from} 用再生藥水復活了你！`); }
-      G.hp = Math.min(G.maxHp, G.hp + healAmt);
-      popUnitText(hEl, `🧪 ${from} +${healAmt}HP`, '#4ade80');
-    } else if (pid === 'pot_cleanse') {
-      C.artifact = (C.artifact || 0) + 1;
-      C.block += 6;
-      popUnitText(hEl, `🧪 ${from} +1人工製品 +6盾`, '#7dd3fc');
-    } else if (pid === 'pot_aegis') {
-      C.block += 15;
-      C.artifact = (C.artifact || 0) + 1;
-      C.bonusStr += 2;
-      popUnitText(hEl, `🧪 ${from} 護盾強化`, '#7dd3fc');
-    } else if (pid === 'pot_swift') {
-      if (typeof drawCards === 'function') drawCards(3);
-      popUnitText(hEl, `🧪 ${from} 抽3張`, '#2dd4bf');
-    } else if (pid === 'pot_overclock') {
-      C.energy += 2;
-      C.nextAtkBonus = (C.nextAtkBonus || 0) + 6;
-      if (typeof drawCards === 'function') drawCards(2);
-      popUnitText(hEl, `🧪 ${from} 超頻`, '#fde047');
-    }
+    if (!MP_SUPPORT_POTIONS.has(pid) || (MP.localDowned && pid !== 'pot_regen')) return;
+    if (pid === 'pot_regen') MP.localDowned = false;
+    showFsToast(`${from} 投來了${GAME_DATA.potions[pid].name}`);
+    await applyCombatPotion(GAME_DATA.potions[pid], -1);
+    if (G?.combat !== C || C._mpCombatEnded) return;
   }
   updateTopBar();
   renderCombat();
@@ -35014,7 +35333,7 @@ function mpRenderChestPanel() {
     const pl = MP.players.find(x => x.playerId === pid);
     if (pl) picksByRelic[rid].push(pl.name);
   }
-  const pickedCount = Object.values(MP.chestPicks || {}).filter(Boolean).length;
+  const pickedCount = MP.players.filter(p => p.online !== false && MP.chestPicks[p.playerId]).length;
   const totalCount = mpOnlinePlayerCount() || MP.players.length || 1;
   panel.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
@@ -35049,13 +35368,14 @@ function mpPickChestRelic(relicId) {
     echo: false,
     payload: { nodeId: MP.chestOffer.nodeId, relicId }
   });
-  mpRenderChestPanel();
-  if (MP.isHost) {
-    const onlineIds = MP.players.filter(p => p && p.online !== false).map(p => p.playerId);
-    if (onlineIds.length > 0 && onlineIds.every(id => !!MP.chestPicks[id])) {
-      mpResolveChestOffer();
-    }
-  }
+  mpCheckChestPicks();
+}
+
+function mpCheckChestPicks() {
+  if (!MP.chestOffer || MP.chestResult) return;
+  if (currentScreenId === 'scr-chest') mpRenderChestPanel();
+  const online = MP.players.filter(p => p.online !== false);
+  if (MP.isHost && online.length && online.every(p => MP.chestPicks[p.playerId])) mpResolveChestOffer();
 }
 
 function mpResolveChestOffer() {
@@ -35176,7 +35496,15 @@ function mpHandleTurnReadyUpdate(msg) {
   MP.localTurnEnded = !!MP.turnReadyMap[MP.playerId];
   mpRenderCombatBar();
   mpUpdateEndTurnButton();
-  if (msg.allAliveReady && G && G.isMultiplayer && G.combat && !isBusy && !G.combat._mpCombatEnded) {
+  const C = G?.combat;
+  if (msg.allAliveReady && G?.isMultiplayer && C && !C.resolvingRound && !C._mpCombatEnded) {
+    if (isBusy) {
+      const snap = MP.turnReadySnap;
+      setTimeout(() => {
+        if (G?.combat === C && MP.connected && MP.turnReadySnap === snap) mpHandleTurnReadyUpdate(msg);
+      }, 80);
+      return;
+    }
     if (MP.localDowned) {
       if (MP.isHost) mpRunHostEnemyTurnWhileDowned();
     } else {
@@ -35186,119 +35514,43 @@ function mpHandleTurnReadyUpdate(msg) {
 }
 
 function mpWaitForHostRoundStart(token) {
+  const C = G?.combat;
+  if (!C || token !== actionToken || C._mpCombatEnded) return Promise.resolve({ ended: true });
+  if (C.nextRound) {
+    const next = C.nextRound;
+    C.nextRound = null;
+    return Promise.resolve(next);
+  }
   return new Promise(resolve => {
-    const timer = setTimeout(() => {
-      if (MP.roundStartWaiter === wrapped) {
-        MP.roundStartWaiter = null;
-        resolve({ timeout: true });
-      }
-    }, 12000);
-    const wrapped = (data) => {
-      clearTimeout(timer);
-      resolve(data);
-    };
-    MP.roundStartWaiter = wrapped;
-    if (token !== actionToken) {
-      MP.roundStartWaiter = null;
-      clearTimeout(timer);
-      resolve({ ended: true });
-    }
+    const timer = setInterval(() => {
+      if (token !== actionToken || G?.combat !== C || C._mpCombatEnded) {
+        clearInterval(timer);
+        if (MP.roundStartWaiter === finish) MP.roundStartWaiter = null;
+        resolve({ ended: true });
+      } else mpSend({ type: 'COMBAT_RELAY', event: 'REQ_SYNC', toPlayerId: MP.room?.hostId });
+    }, 5000);
+    const finish = data => { clearInterval(timer); resolve(data); };
+    MP.roundStartWaiter = finish;
   });
-}
-
-async function mpApplyEnemyAttacksToSelf(C, preTurnSnap, token, enemyTurnResult = null) {
-  if (!C || MP.localDowned) return;
-  const hEl = document.getElementById('hero-unit');
-  const actionsByUid = new Map();
-  if (enemyTurnResult && Array.isArray(enemyTurnResult.enemyActions)) {
-    for (const act of enemyTurnResult.enemyActions) {
-      if (act && act.uid) actionsByUid.set(act.uid, act);
-    }
-  }
-  for (const e of preTurnSnap) {
-    if (token !== actionToken || !G || !G.combat) return;
-    if (!e || e.escaped) continue;
-    const eEl = document.getElementById('enemy-' + e.uid);
-    const actMeta = actionsByUid.get(e.uid);
-    if (actMeta) {
-      if (actMeta.mingenAwake && eEl) eEl.classList.add('mingen-awakened');
-      if (actMeta.stunned && eEl) popUnitText(eEl, '💫 眩暈無法行動', '#fde047');
-      if (actMeta.gainBlock > 0 && eEl) {
-        if (typeof pulseAura === 'function') pulseAura(eEl, 'aura-pulse-blue');
-        popUnitText(eEl, `+${actMeta.gainBlock}盾`, '#38bdf8');
-      }
-      if (actMeta.gainIntangible && eEl) {
-        popUnitText(eEl, '無實體 +1', '#c4b5fd');
-        if (e.behavior === 'boss_mitm' && typeof playBossFieldEffect === 'function') {
-          playBossFieldEffect('mitm_phase', eEl, token);
-        }
-      }
-      if (actMeta.coreGrowth > 0 && eEl) popUnitText(eEl, `🌩️ 核心 +${actMeta.coreGrowth}`, '#fde047');
-    }
-    if (e.coreBurstTurn && e.coreBurstTurn <= C.turnNum) {
-      const burstDmg = C.cheaterMode ? Math.floor((e.coreProtocol || 10) * 1.25) : (e.coreProtocol || 10);
-      if (typeof playBossFieldEffect === 'function') playBossFieldEffect('ddos_burst', hEl, token);
-      const incoming = C.intangible > 0 ? 1 : burstDmg;
-      const blocked = Math.min(C.block, incoming);
-      C.block -= blocked;
-      const dmg = absorbCombatHpDamage(C, calcTungstenLoss(incoming - blocked));
-      G.hp = Math.max(0, G.hp - dmg);
-      popUnitText(hEl, dmg ? `-${dmg}` : '核心自爆已格擋', dmg ? '#ef4444' : '#38bdf8');
-      if (G.hp <= 0 && !trySaveFromDeath(hEl)) break;
-      continue;
-    }
-    if (e.hp <= 0 || !e.intent) continue;
-    const it = e.intent;
-    const hits = (it.cat && String(it.cat).includes('attack') && typeof getEnemyAttackHits === 'function')
-      ? getEnemyAttackHits(e, C)
-      : [];
-    if (hits.length > 0 && eEl && typeof triggerUnitClassAnim === 'function') {
-      triggerUnitClassAnim(eEl, 'lunge-left');
-    }
-    for (const raw of hits) {
-      let rem = raw;
-      if (C.block > 0) {
-        const abs = Math.min(C.block, rem);
-        C.block -= abs; rem -= abs;
-      }
-      if (rem >= 2 && rem <= 5 && G.relics.includes('rel_torii_gate')) rem = 1;
-      rem = calcTungstenLoss(rem);
-      rem = absorbCombatHpDamage(C, rem);
-      if (typeof spawnSlashVFX === 'function') spawnSlashVFX(hEl, e.id === 'en_final_boss' ? '#fde047' : '#ef4444');
-      if (rem > 0) {
-        G.hp = Math.max(0, G.hp - rem);
-        popUnitText(hEl, `-${rem}`, '#ef4444');
-        if (hEl && typeof triggerUnitClassAnim === 'function') triggerUnitClassAnim(hEl, 'shake');
-        if (G.hp <= 0 && !trySaveFromDeath(hEl)) break;
-      } else {
-        popUnitText(hEl, '格擋', '#38bdf8');
-      }
-    }
-    if (it.vuln && !it.baseDamage) applyPlayerDebuff(C, 'vuln', it.vuln);
-    if (it.weak) applyPlayerDebuff(C, 'weak', it.weak);
-    if (it.frail) applyPlayerDebuff(C, 'frail', it.frail);
-    if (G.hp <= 0) break;
-  }
-  if (G.hp <= 0) {
-    if (mpHandleSelfFatalHp()) {
-      return;
-    }
-    await triggerCombatDefeat(token);
-  } else {
-    mpSyncLocalState(true);
-  }
 }
 
 function mpUpdateEndTurnButton() {
   const btn = document.getElementById('btn-end-turn');
   if (!btn) return;
   const txt = btn.querySelector('.end-turn-txt');
+  if (G?.isMultiplayer && G.combat && !mpHostAvailable()) {
+    btn.disabled = true;
+    if (txt) txt.textContent = '等待連線';
+    return;
+  }
   if (MP.localDowned && G && G.isMultiplayer && G.combat) {
     btn.disabled = true;
     btn.classList.remove('mp-waiting');
     if (txt) txt.textContent = '已倒下';
     return;
   }
+  // A revived player can immediately act again.
+  if (G?.isMultiplayer && G.combat && !isBusy) btn.disabled = !MP.connected;
   if (!G || !G.isMultiplayer || !MP.connected || mpOnlineAliveCount() < 2) {
     btn.classList.remove('mp-waiting');
     if (txt) txt.textContent = '結束回合';
@@ -35313,6 +35565,57 @@ function mpUpdateEndTurnButton() {
   }
 }
 
+function mpShowAction(name, kind = 'potion', target = null) {
+  if (!G?.isMultiplayer || !MP.connected || !G.combat) return;
+  mpSend({ type: 'COMBAT_RELAY', event: 'PLAYER_ACTION',
+    payload: { name, kind, target, combatSeed: G.combat.combatSeed } });
+}
+
+function renderParty() {
+  const stage = document.getElementById('battle-stage');
+  const side = stage?.querySelector('.hero-side');
+  if (!side) return;
+  const others = MP.players.filter(p => p.playerId !== MP.playerId);
+  stage.classList.toggle('party-stage', others.length > 0);
+  stage.classList.toggle('party-large', others.length > 1);
+  side.querySelectorAll('.party-ally').forEach(el => {
+    if (!others.some(p => p.playerId === el.dataset.allyId)) el.remove();
+  });
+  others.forEach((p, index) => {
+    const stats = p.state || {};
+    const meta = MP_HERO_META[p.heroId] || MP_HERO_META.DES;
+    let actor = document.getElementById('party-' + p.playerId);
+    if (!actor) {
+      actor = document.createElement('button');
+      actor.type = 'button';
+      actor.id = 'party-' + p.playerId;
+      actor.dataset.allyId = p.playerId;
+      actor.className = 'party-ally';
+      actor.onclick = () => mpOpenAllySupport(p.playerId);
+      side.appendChild(actor);
+    }
+    if (actor.dataset.hero !== p.heroId) {
+      actor.dataset.hero = p.heroId;
+      actor.innerHTML = `<span class="party-action"></span><span class="party-sprite">${getHeroSpriteSVG(p.heroId)}</span>
+        <span class="party-pet"></span><span class="party-caption"></span><span class="party-health"></span>`;
+    }
+    actor.dataset.position = index;
+    actor.disabled = p.online === false;
+    actor.classList.toggle('fallen', stats.alive === false);
+    actor.style.setProperty('--tint', meta.color);
+    actor.title = `${p.name} · ${meta.name} · 點選投擲藥水`;
+    actor.querySelector('.party-caption').textContent = p.name;
+    const hp = actor.querySelector('.party-health');
+    hp.style.setProperty('--life', (100 * (stats.hp || 0) / Math.max(1, stats.maxHp || 80)) + '%');
+    hp.textContent = `${stats.hp ?? 0}/${stats.maxHp ?? 80}${stats.block ? ' ◆' + stats.block : ''}`;
+    const pet = actor.querySelector('.party-pet');
+    const petHp = stats.statusSummary?.find(item => item.id === 'poodle')?.val;
+    pet.hidden = !(petHp > 0);
+    if (!pet.hidden && !pet.firstChild) pet.innerHTML = getEnemySpriteSVG('black_poodle');
+    if (!pet.hidden) pet.title = '黑貴賓 ♥ ' + petHp;
+  });
+}
+
 function mpRenderCombatBar() {
   const bar = document.getElementById('mp-combat-bar');
   if (!bar) return;
@@ -35321,6 +35624,7 @@ function mpRenderCombatBar() {
     mpCloseAllySupport();
     return;
   }
+  renderParty();
   bar.hidden = false;
   bar.innerHTML = MP.players.map(p => {
     const meta = MP_HERO_META[p.heroId] || MP_HERO_META.DES;
@@ -35330,10 +35634,10 @@ function mpRenderCombatBar() {
     const blk = isMe ? (G.combat?.block || 0) : (p.state?.block || 0);
     const downed = hp <= 0 || p.state?.alive === false;
     const ready = !downed && !!MP.turnReadyMap[p.playerId];
-    const canSupport = !isMe && !MP.localDowned && MP.connected;
+    const canSupport = !isMe && p.online !== false && !MP.localDowned && mpHostAvailable();
     const clickAttr = canSupport ? ` onclick="mpOpenAllySupport('${mpEsc(p.playerId)}')"` : '';
     const titleAttr = canSupport ? ` title="點擊支援 ${mpEsc(p.name)}"` : '';
-    return `<div class="mp-combat-ally ${isMe ? 'is-me' : ''} ${ready ? 'is-ready' : ''} ${downed ? 'is-downed' : ''} ${p.online ? '' : 'is-offline'} ${canSupport ? 'is-clickable' : ''}"${clickAttr}${titleAttr}>
+    return `<div ${isMe ? '' : 'data-ally-id="' + mpEsc(p.playerId) + '"'} class="mp-combat-ally ${isMe ? 'is-me' : ''} ${ready ? 'is-ready' : ''} ${downed ? 'is-downed' : ''} ${p.online ? '' : 'is-offline'} ${canSupport ? 'is-clickable' : ''}"${clickAttr}${titleAttr}>
       <span style="color:${meta.color};">${meta.icon}</span>
       <span>${p.isHost ? '👑' : ''}${mpEsc(p.name)}</span>
       <span class="mp-map-ally-hp">♥${hp}/${maxHp}</span>
