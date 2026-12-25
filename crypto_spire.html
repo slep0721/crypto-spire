@@ -8052,6 +8052,416 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
 #battle-stage.party-stage .enemy-unit > svg, #battle-stage.party-stage .enemy-unit .unit-hp-wrap { max-width:100%; }
 #merchant-figure:not(:disabled) svg { mask-image:radial-gradient(ellipse,black 52%,transparent 73%); }
 
+/* ==================== 主頁右下方更新提醒（古銅徽章密令卡片） ==================== */
+#home-update-notice[hidden] { display: none !important; }
+.home-update-notice {
+  position: absolute;
+  right: max(20px, var(--safe-r, 0px));
+  bottom: calc(42px + var(--safe-b, 0px));
+  z-index: 28;
+  width: clamp(250px, 24vw, 320px);
+  max-width: calc(100vw - 32px);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "emblem body"
+    "emblem actions";
+  column-gap: 11px;
+  row-gap: 9px;
+  align-items: start;
+  padding: 12px 13px 11px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(212, 172, 103, 0.72);
+  background:
+    radial-gradient(ellipse at 16% 18%, rgba(212, 172, 103, 0.14) 0%, transparent 56%),
+    linear-gradient(155deg, rgba(44, 37, 48, 0.94) 0%, rgba(23, 21, 29, 0.95) 58%, rgba(16, 22, 28, 0.96) 100%);
+  box-shadow:
+    inset 0 0 0 3px rgba(15, 13, 18, 0.8),
+    inset 0 0 0 4px rgba(212, 172, 103, 0.28),
+    0 12px 28px rgba(0, 0, 0, 0.62),
+    0 0 22px rgba(212, 172, 103, 0.1);
+  color: var(--vellum, #f5e7c8);
+  font-family: var(--sts-sans);
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transform-origin: right bottom;
+}
+.home-update-notice::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14px;
+  right: 14px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, rgba(245, 224, 165, 0.85) 35%, rgba(212, 172, 103, 0.95) 50%, rgba(245, 224, 165, 0.85) 65%, transparent 100%);
+  pointer-events: none;
+}
+.home-update-notice::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: 5px;
+  width: 8px;
+  height: 8px;
+  border-left: 1.2px solid rgba(212, 172, 103, 0.55);
+  border-bottom: 1.2px solid rgba(212, 172, 103, 0.55);
+  pointer-events: none;
+}
+.home-update-notice.is-visible {
+  animation: homeUpdateNoticeIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes homeUpdateNoticeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+@keyframes homeUpdateBreath {
+  0%, 100% {
+    opacity: 0.48;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.12);
+  }
+}
+.home-update-emblem {
+  grid-area: emblem;
+  width: 38px;
+  height: 38px;
+  margin-top: 1px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  position: relative;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+}
+.home-update-emblem svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+.home-update-emblem-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: homeUpdateBreath 2.8s ease-in-out infinite;
+}
+.home-update-emblem-dot {
+  filter: drop-shadow(0 0 3px rgba(255, 232, 163, 0.9));
+}
+.home-update-body {
+  grid-area: body;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.home-update-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.home-update-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.home-update-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 3px;
+  border: 1px solid rgba(212, 172, 103, 0.58);
+  background: linear-gradient(180deg, rgba(168, 128, 58, 0.34) 0%, rgba(92, 66, 28, 0.32) 100%);
+  color: #f8e5b4;
+  font-family: var(--sts-serif);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  line-height: 1.35;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  white-space: nowrap;
+}
+.home-update-version {
+  color: var(--brass, #d4ac67);
+  font-family: var(--sts-serif);
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+}
+.home-update-version:empty { display: none; }
+.home-update-dismiss {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  margin: -2px -2px 0 auto;
+  padding: 0;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: rgba(16, 13, 18, 0.35);
+  color: rgba(217, 203, 179, 0.68);
+  font-size: 0.76rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+.home-update-dismiss:hover {
+  color: #fff2cf;
+  border-color: rgba(212, 172, 103, 0.55);
+  background: rgba(145, 108, 48, 0.28);
+}
+.home-update-dismiss:focus-visible {
+  outline: 2px solid #ffdc90;
+  outline-offset: 1px;
+}
+.home-update-summary {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.44;
+  color: rgba(245, 231, 200, 0.88);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.78);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  word-break: break-word;
+}
+.home-update-summary[hidden],
+.home-update-summary:empty { display: none !important; }
+.home-update-actions {
+  grid-area: actions;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+.home-update-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--brass, #d4ac67);
+  background: linear-gradient(180deg, #36636a 0%, #1c3e48 56%, #132c35 100%);
+  color: var(--vellum, #f5e7c8);
+  font-family: var(--sts-serif);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  text-decoration: none;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+  white-space: nowrap;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(17, 41, 52, 0.92),
+    inset 0 0 0 2.5px rgba(212, 172, 103, 0.28),
+    0 3px 8px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease, transform 0.16s ease;
+}
+.home-update-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 240, 198, 0.24) 50%, transparent 80%);
+  transform: translateX(-110%);
+  transition: transform 0.45s ease;
+  pointer-events: none;
+}
+.home-update-link:hover {
+  border-color: #f0d788;
+  color: #fff6dc;
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(17, 41, 52, 0.85),
+    inset 0 0 0 2.5px rgba(240, 215, 136, 0.44),
+    0 4px 12px rgba(0, 0, 0, 0.52),
+    0 0 12px rgba(212, 172, 103, 0.22);
+  transform: translateY(-1px);
+}
+.home-update-link:hover::after { transform: translateX(110%); }
+.home-update-link:active { transform: translateY(0); }
+.home-update-link:focus-visible {
+  outline: 2px solid #ffdc90;
+  outline-offset: 2px;
+}
+.home-update-link-arrow {
+  font-size: 0.78em;
+  opacity: 0.92;
+  transition: transform 0.16s ease;
+}
+.home-update-link:hover .home-update-link-arrow {
+  transform: translate(1px, -1px);
+}
+
+/* 窄直屏（<=600px）：精巧橫條緊湊版面，避開主選單與版本標記 */
+@media (max-width: 600px) {
+  .home-update-notice {
+    right: max(16px, var(--safe-r, 0px));
+    bottom: calc(38px + var(--safe-b, 0px));
+    width: min(calc(100vw - 32px), 340px);
+    max-width: calc(100vw - 32px);
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "emblem body actions";
+    column-gap: 8px;
+    row-gap: 0;
+    align-items: center;
+    padding: 8px 30px 8px 9px;
+  }
+  .home-update-emblem {
+    width: 30px;
+    height: 30px;
+    margin-top: 0;
+  }
+  .home-update-body { gap: 2px; }
+  .home-update-badge {
+    font-size: 0.65rem;
+    padding: 1px 5px;
+    letter-spacing: 0.06em;
+  }
+  .home-update-version { font-size: 0.72rem; }
+  .home-update-summary {
+    font-size: 0.69rem;
+    line-height: 1.28;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+  }
+  .home-update-actions {
+    align-self: center;
+  }
+  .home-update-link {
+    padding: 5px 9px;
+    font-size: 0.71rem;
+    letter-spacing: 0.04em;
+  }
+  .home-update-dismiss {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    font-size: 0.7rem;
+  }
+}
+
+/* 手機／平板橫屏矮視窗（<=540px）：嚴格限制右下方寬度，不與左側選單或右上標題重疊 */
+@media (max-height: 540px) {
+  .home-update-notice {
+    right: max(14px, var(--safe-r, 0px));
+    bottom: calc(36px + var(--safe-b, 0px));
+    width: min(44vw, 290px);
+    max-width: min(44vw, 290px);
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "emblem body"
+      "actions actions";
+    column-gap: 8px;
+    row-gap: 6px;
+    align-items: center;
+    padding: 8px 10px 7px;
+  }
+  .home-update-emblem {
+    width: 28px;
+    height: 28px;
+    margin-top: 0;
+  }
+  .home-update-body { gap: 3px; }
+  .home-update-badge {
+    font-size: 0.64rem;
+    padding: 0 5px;
+    letter-spacing: 0.05em;
+  }
+  .home-update-version { font-size: 0.72rem; }
+  .home-update-summary {
+    font-size: 0.68rem;
+    line-height: 1.26;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+  }
+  .home-update-actions {
+    justify-content: flex-end;
+  }
+  .home-update-link {
+    padding: 4px 10px;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+  }
+  .home-update-dismiss {
+    position: static;
+    transform: none;
+    width: 20px;
+    height: 20px;
+    margin: -1px -2px 0 auto;
+    font-size: 0.7rem;
+  }
+}
+
+/* 極矮橫屏（<=460px）：再壓縮高度確保標題與版本文字之間完全留白 */
+@media (max-height: 460px) {
+  .home-update-notice {
+    bottom: calc(32px + var(--safe-b, 0px));
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "emblem body actions";
+    column-gap: 7px;
+    row-gap: 0;
+    padding: 6px 28px 6px 8px;
+  }
+  .home-update-emblem {
+    width: 24px;
+    height: 24px;
+  }
+  .home-update-head { gap: 4px; }
+  .home-update-meta { gap: 4px; }
+  .home-update-summary { display: none; }
+  .home-update-link {
+    padding: 4px 8px;
+    font-size: 0.67rem;
+    letter-spacing: 0.03em;
+  }
+  .home-update-dismiss {
+    position: absolute;
+    top: 50%;
+    right: 5px;
+    transform: translateY(-50%);
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-update-notice.is-visible,
+  .home-update-emblem-glow {
+    animation: none !important;
+  }
+  .home-update-link,
+  .home-update-link::after,
+  .home-update-link-arrow,
+  .home-update-dismiss {
+    transition: none !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -8130,6 +8540,59 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
     <button class="home-menu-btn" onclick="openHomeStats()">🏆 遊玩紀錄</button>
     <button class="home-menu-btn" onclick="openSettingsModal()">⚙️ 遊戲設定</button>
   </nav>
+  <aside id="home-update-notice" class="home-update-notice" role="status" aria-live="polite" hidden>
+    <div class="home-update-emblem" aria-hidden="true">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="homeUpdateBeaconGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffe7a3" stop-opacity="0.72"/>
+            <stop offset="55%" stop-color="#d4ac67" stop-opacity="0.24"/>
+            <stop offset="100%" stop-color="#d4ac67" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="homeUpdateFrameDark" x1="20" y1="3" x2="20" y2="37" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#3a303f"/>
+            <stop offset="55%" stop-color="#1d1924"/>
+            <stop offset="100%" stop-color="#121820"/>
+          </linearGradient>
+          <linearGradient id="homeUpdateBrass" x1="8" y1="4" x2="32" y2="36" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f7e4b2"/>
+            <stop offset="48%" stop-color="#d4ac67"/>
+            <stop offset="100%" stop-color="#8b6324"/>
+          </linearGradient>
+          <linearGradient id="homeUpdateSpire" x1="20" y1="15" x2="20" y2="29" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f5e7c8"/>
+            <stop offset="48%" stop-color="#c9a456"/>
+            <stop offset="100%" stop-color="#7c5620"/>
+          </linearGradient>
+          <linearGradient id="homeUpdateBrassLight" x1="15" y1="14" x2="25" y2="19" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f8e8be"/>
+            <stop offset="100%" stop-color="#d4ac67"/>
+          </linearGradient>
+        </defs>
+        <polygon points="20,2.5 34.5,11 34.5,29 20,37.5 5.5,29 5.5,11" fill="url(#homeUpdateFrameDark)" stroke="url(#homeUpdateBrass)" stroke-width="1.6" stroke-linejoin="round"/>
+        <polygon points="20,5.8 31.4,12.5 31.4,27.5 20,34.2 8.6,27.5 8.6,12.5" stroke="rgba(212,172,103,0.36)" stroke-width="0.75" stroke-linejoin="round"/>
+        <circle class="home-update-emblem-glow" cx="20" cy="10.2" r="7.2" fill="url(#homeUpdateBeaconGlow)"/>
+        <path d="M12.5 28.5H27.5L25.4 25.6H14.6L12.5 28.5ZM15.8 25.6L20 15.6L24.2 25.6H15.8Z" fill="url(#homeUpdateSpire)" stroke="rgba(245,231,200,0.24)" stroke-width="0.5" stroke-linejoin="round"/>
+        <path d="M20 20.5V25.6" stroke="rgba(18,15,22,0.74)" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M15.4 19.2L20 14.2L24.6 19.2" stroke="url(#homeUpdateBrassLight)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M20 7L20.9 9.3L23.2 10.2L20.9 11.1L20 13.4L19.1 11.1L16.8 10.2L19.1 9.3Z" fill="#fff0c4"/>
+        <circle class="home-update-emblem-dot" cx="20" cy="10.2" r="1.25" fill="#fff9e6"/>
+      </svg>
+    </div>
+    <div class="home-update-body">
+      <div class="home-update-head">
+        <div class="home-update-meta">
+          <span id="home-update-badge" class="home-update-badge">發現新版本</span>
+          <span id="home-update-version" class="home-update-version"></span>
+        </div>
+        <button id="home-update-dismiss" class="home-update-dismiss" type="button" aria-label="關閉更新提醒" title="關閉更新提醒">✕</button>
+      </div>
+      <p id="home-update-summary" class="home-update-summary">尖塔有新版本可供更新，前往查看更新內容。</p>
+    </div>
+    <div class="home-update-actions">
+      <a id="home-update-link" class="home-update-link" href="https://github.com/slep0721/crypto-spire/releases" target="_blank" rel="noopener noreferrer">前往更新 <span class="home-update-link-arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </aside>
   <div class="home-version">CRYPTO SPIRE · v1.5.0</div>
 </section>
 
@@ -15011,6 +15474,7 @@ function showScreen(id) {
   if (typeof syncBgmForScreen === 'function') syncBgmForScreen(id);
   if (id === 'scr-home' && typeof refreshHomeSplash === 'function') refreshHomeSplash();
   if (id === 'scr-home' && typeof refreshHomeTimelineBadge === 'function') refreshHomeTimelineBadge();
+  if (id === 'scr-home' && typeof checkAppUpdate === 'function') checkAppUpdate();
   if (id === 'scr-shop' && typeof fitShopCarpet === 'function') requestAnimationFrame(fitShopCarpet);
   if (typeof syncMpCombatBarLayout === 'function') syncMpCombatBarLayout();
 }
@@ -16888,7 +17352,158 @@ function renderTutorialGuide() {
   }
 }
 
+const APP_VERSION = '1.5.0';
+const GITHUB_RELEASE_REPO = 'slep0721/crypto-spire';
+const GITHUB_RELEASES_API = 'https://api.github.com/repos/' + GITHUB_RELEASE_REPO + '/releases/latest';
+const GITHUB_RELEASES_URL = 'https://github.com/' + GITHUB_RELEASE_REPO + '/releases';
+const UPDATE_CACHE_KEY = 'crypto_spire_update_check_v1';
+const UPDATE_DISMISS_KEY = 'crypto_spire_update_dismissed_v1';
+const UPDATE_CACHE_TTL = 30 * 60 * 1000;
+
+function parseSemver(versionStr) {
+  if (typeof versionStr !== 'string') return null;
+  const m = /^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*))?(?:\+[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*)?$/.exec(versionStr);
+  if (!m) return null;
+  const prerelease = m[4] ? m[4].split('.') : [];
+  if (prerelease.some(part => /^0\d+$/.test(part))) return null;
+  const [major, minor, patch] = m.slice(1, 4).map(Number);
+  if (![major, minor, patch].every(Number.isSafeInteger)) return null;
+  return { major, minor, patch, prerelease };
+}
+
+function compareSemver(a, b) {
+  const left = parseSemver(a), right = parseSemver(b);
+  if (!left || !right) return NaN;
+  for (const key of ['major', 'minor', 'patch']) {
+    if (left[key] !== right[key]) return left[key] > right[key] ? 1 : -1;
+  }
+  const x = left.prerelease, y = right.prerelease;
+  if (!x.length || !y.length) return Math.sign(y.length - x.length);
+  for (let i = 0; i < Math.min(x.length, y.length); i++) {
+    if (x[i] === y[i]) continue;
+    const xn = /^\d+$/.test(x[i]), yn = /^\d+$/.test(y[i]);
+    if (xn !== yn) return xn ? -1 : 1;
+    if (xn && x[i].length !== y[i].length) return Math.sign(x[i].length - y[i].length);
+    return x[i] > y[i] ? 1 : -1;
+  }
+  return Math.sign(x.length - y.length);
+}
+
+function isNewerRelease(release, currentVersion = APP_VERSION) {
+  return !!release && !release.draft && !release.prerelease &&
+    parseSemver(release.tag_name)?.prerelease.length === 0 &&
+    compareSemver(release.tag_name, currentVersion) > 0;
+}
+
+function extractReleaseSummary(release) {
+  const body = typeof release?.body === 'string' ? release.body : '';
+  for (const line of [...body.split(/\r?\n/), release?.name]) {
+    if (typeof line !== 'string' || /^\s*#/.test(line)) continue;
+    const clean = line.replace(/<[^>]*>/g, '').replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+      .replace(/^\s*(?:[-+*>]|\d+[.)])\s+/, '').replace(/[*_~\x60]/g, '').trim();
+    if (!/[\p{L}\p{N}]/u.test(clean) || /^full changelog\b/i.test(clean) || parseSemver(clean)) continue;
+    const sentence = clean.match(/^.*?(?:[。！？!?]|\.(?=\s|$)|$)/su)[0];
+    const chars = Array.from(sentence);
+    return chars.length > 60 ? chars.slice(0, 59).join('') + '…' : sentence;
+  }
+  return '尖塔有新版本可供更新，前往查看更新內容。';
+}
+
+function sanitizeReleaseUrl(url) {
+  try {
+    const href = new URL(url).href;
+    if (href.startsWith(GITHUB_RELEASES_URL + '/')) return href;
+  } catch {}
+  return GITHUB_RELEASES_URL;
+}
+
+let updateCache = null;
+let updatePending = null;
+let dismissedUpdateTag = '';
+let visibleUpdateTag = '';
+
+function renderAppUpdate(release, currentVersion) {
+  const notice = document.getElementById('home-update-notice');
+  if (!notice) return;
+  const show = currentScreenId === 'scr-home' && navigator.onLine !== false &&
+    isNewerRelease(release, currentVersion) && release.tag_name !== dismissedUpdateTag;
+  visibleUpdateTag = show ? release.tag_name : '';
+  if (show) {
+    document.getElementById('home-update-badge').textContent = '發現新版本';
+    document.getElementById('home-update-version').textContent = 'v' + visibleUpdateTag.replace(/^v/, '').split('+')[0];
+    document.getElementById('home-update-summary').textContent = extractReleaseSummary(release);
+    document.getElementById('home-update-link').href = sanitizeReleaseUrl(release.html_url);
+  }
+  notice.hidden = !show;
+  notice.classList.toggle('is-visible', show);
+}
+
+function dismissAppUpdate() {
+  if (!visibleUpdateTag) return;
+  dismissedUpdateTag = visibleUpdateTag;
+  renderAppUpdate(null);
+  try { sessionStorage.setItem(UPDATE_DISMISS_KEY, dismissedUpdateTag); } catch {}
+}
+
+async function fetchAppRelease(fetchImpl, signal) {
+  const response = await fetchImpl(GITHUB_RELEASES_API, {
+    headers: { Accept: 'application/vnd.github+json' }, signal
+  });
+  if (!response.ok) return null;
+  const data = await response.json();
+  if (!parseSemver(data?.tag_name) || data.draft || data.prerelease) return null;
+  return { tag_name: data.tag_name, body: extractReleaseSummary(data), html_url: sanitizeReleaseUrl(data.html_url) };
+}
+
+async function checkAppUpdate({ force = false, fetchImpl = globalThis.fetch, currentVersion = APP_VERSION, timeoutMs = 6000 } = {}) {
+  try {
+    if (navigator.onLine === false) return renderAppUpdate(null);
+    if (!dismissedUpdateTag) {
+      try { dismissedUpdateTag = sessionStorage.getItem(UPDATE_DISMISS_KEY) || ''; } catch {}
+    }
+    if (!force) {
+      if (updatePending) return updatePending;
+      try {
+        const saved = JSON.parse(localStorage.getItem(UPDATE_CACHE_KEY));
+        if (Number.isFinite(saved?.checkedAt) && saved.checkedAt <= Date.now() &&
+            (!updateCache || saved.checkedAt > updateCache.checkedAt)) updateCache = saved;
+      } catch {}
+      const age = Date.now() - updateCache?.checkedAt;
+      if (age >= 0 && age < UPDATE_CACHE_TTL) return renderAppUpdate(updateCache.release, currentVersion);
+    }
+    renderAppUpdate(null);
+    if (!fetchImpl) return;
+    const controller = new AbortController();
+    let timer;
+    const timeout = new Promise(resolve => {
+      timer = setTimeout(() => { controller.abort(); resolve(null); }, timeoutMs);
+    });
+    // 強制重查時，舊請求不得覆蓋新結果。失敗也暫存以免重複請求。
+    const pending = Promise.race([fetchAppRelease(fetchImpl, controller.signal), timeout])
+      .catch(() => null).then(release => {
+        if (updatePending !== pending) return;
+        updateCache = { checkedAt: Date.now(), release };
+        try { localStorage.setItem(UPDATE_CACHE_KEY, JSON.stringify(updateCache)); } catch {}
+        renderAppUpdate(release, currentVersion);
+      }).finally(() => {
+        clearTimeout(timer);
+        if (updatePending === pending) updatePending = null;
+      });
+    updatePending = pending;
+    await pending;
+  } catch { /* 更新服務無法使用時，遊戲仍可正常啟動。 */ }
+}
+
+function refreshAppUpdateConnection() {
+  if (navigator.onLine === false) renderAppUpdate(null);
+  else if (currentScreenId === 'scr-home') checkAppUpdate();
+}
+
 function initHomeScreen() {
+  document.getElementById('home-update-dismiss')?.addEventListener('click', dismissAppUpdate);
+  window.addEventListener('offline', refreshAppUpdateConnection);
+  window.addEventListener('online', refreshAppUpdateConnection);
+  checkAppUpdate();
   syncFastModeUI();
   const bg = document.getElementById('home-bg-svg');
   bg.innerHTML = `<svg width="100%" height="100%" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1280 720">
