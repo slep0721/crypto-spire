@@ -19675,7 +19675,7 @@ function updateTopBar() {
 }
 
 // 隨機產生 4 個風格互異的初始祝福選項（共 14 種選項池！）
-function rollNeowOptions() {
+function rollNeowOptions(savedIds = null, slot = 0) {
   const slot1 = [
     { id: 'remove',   html: '[ <span class="txt-good">從牌組中移除 1 張牌</span> ]' },
     { id: 'up_pick',  html: '[ <span class="txt-good">選擇 1 張初始卡牌進行升級</span> ]' },
@@ -19699,9 +19699,14 @@ function rollNeowOptions() {
     { id: 'swap_starter', html: '[ <span class="txt-bad">失去你的初始遺物</span>，<span class="txt-good">獲得 1 件隨機稀有遺物</span> ]' },
     { id: 'hp_up1',       html: '[ <span class="txt-good">最大生命 +10，並隨機升級 1 張牌</span> ]' }
   ];
-  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
-  const second = G?.isMultiplayer ? slot2.filter(option => option.id !== 'wing_boots') : slot2;
-  return [pick(slot1), pick(second), pick(slot3), pick(slot4)];
+  // 敵人與路線由房主統一決定，個人祝福不提供悲嘆或飛鞋。
+  const second = G?.isMultiplayer ? slot2.filter(o => !['wing_boots', 'lament'].includes(o.id)) : slot2;
+  const rng = G?.isMultiplayer ? createSeededRng((G.mpSeed ^ Math.imul(slot + 1, 2654435761)) >>> 0) : Math.random;
+  // 只儲存選項 ID，顯示文字一律使用本機定義。
+  return [slot1, second, slot3, slot4].map((pool, i) => {
+    const fallback = pool[Math.floor(rng() * pool.length)];
+    return pool.find(o => o.id === savedIds?.[i]) || fallback;
+  });
 }
 
 function positionNeowSpeechBubble() {
@@ -19798,12 +19803,21 @@ function openNeowOptions() {
 }
 
 function finishNeow(msg) {
+  if (G.isMultiplayer && MP.localCheckpoint?.checkpoint?.phase !== 'neow') return;
   const extra = rollRelicByRarity({ common: 70, uncommon: 30, rare: 0 });
   const potion = rollPotionByRarity({ common: 70, uncommon: 30, rare: 0 });
   if (extra) grantRelic(extra.id);
   if (potion) addPotionToBelt(potion.id);
-  saveFloorSnapshot('neow_done', { message: (msg || '去吧……') + ' 額外獲得' + (extra ? extra.name : '') + '、' + (potion ? potion.name : '') + '。' });
-  renderNeowFarewell(G.floorSnapshot.roomData.message);
+  const rewards = [extra?.name, potion?.name].filter(Boolean);
+  const message = (msg || '去吧……') + (rewards.length ? ' 額外獲得' + rewards.join('、') + '。' : '');
+  if (G.isMultiplayer) {
+    G.neowFarewell = message;
+    mpSaveRoomCheckpoint('neow_done');
+    mpSyncLocalState(true);
+  } else {
+    saveFloorSnapshot('neow_done', { message });
+  }
+  renderNeowFarewell(message);
 }
 
 function renderNeowFarewell(message) {
@@ -19815,6 +19829,8 @@ function renderNeowFarewell(message) {
 }
 
 function pickNeow(act) {
+  if (G.isMultiplayer && (MP.localCheckpoint?.checkpoint?.phase !== 'neow' ||
+      !G.neowOptions?.some(option => option.id === act))) return;
   if (act === 'remove') {
     openRemoveCardModal(() => finishNeow('精簡了牌組……去吧……'), true);
     return;
@@ -19824,18 +19840,18 @@ function pickNeow(act) {
     openCustomCardModal('⚒️ 選擇 1 張初始牌進行升級', list, async c => {
       const beforeSnap = Object.assign({}, c);
       upgradeCardObj(c); closeCardModal();
-      await playCardUpgradeAnim([{ before: beforeSnap, after: c }], '⚒️ 祝福鍛造強化！');
       finishNeow(`【${c.name}】已獲得強化……`);
+      await playCardUpgradeAnim([{ before: beforeSnap, after: c }], '⚒️ 祝福鍛造強化！');
     }, true, false);
     return;
   }
   if (act === 'pick_blue' || act === 'hp_pick_gold') {
     const rar = (act === 'pick_blue') ? 'uncommon' : 'rare';
-    if (act === 'hp_pick_gold') G.hp = Math.max(1, G.hp - 10);
     const pool = shuffle(availableCardTemplates().filter(c => c.hero === G.hero.id && c.rarity === rar)).slice(0, 3);
     markCardsSeen(pool.map(c => c.id));
     const objs = pool.map(c => cloneCard(c.id));
     openCustomCardModal(rar === 'rare' ? '🟨 選擇 1 張金卡加入牌組' : '🟦 選擇 1 張藍卡加入牌組', objs, picked => {
+      if (act === 'hp_pick_gold') G.hp = Math.max(1, G.hp - 10);
       addCardToDeck(picked); closeCardModal();
       spawnCardToDeckFly(picked);
       finishNeow(`獲得了【${picked.name}】……`);
@@ -33013,7 +33029,8 @@ const MP_PLAYER_CHECKPOINT_KEY = 'cs_mp_player_checkpoint_v1';
 const MP_SESSION_MAX_AGE_MS = 6 * 60 * 60 * 1000;
 const MP_MAX_SNAPSHOT_BYTES = 128 * 1024;
 const MP_MAX_RELAY_BYTES = 64 * 1024;
-const MP_LOCKED_PHASES = new Set(['combat', 'shop', 'loot', 'chest', 'event']);
+const MP_NEOW_PHASES = new Set(['neow', 'neow_done']);
+const MP_LOCKED_PHASES = new Set([...MP_NEOW_PHASES, 'combat', 'shop', 'loot', 'chest', 'event']);
 const MP_EPILOGUE_PHASES = new Set(['epilogue', 'lee_epilogue', 'act3_lee_farewell']);
 const MP_SUPPORT_POTIONS = new Set(Object.values(GAME_DATA.potions)
   .filter(p => p.target === 'self').map(p => p.id));
@@ -33262,6 +33279,16 @@ function mpBuildSaveSnapshot(phase = 'map', roomData = null) {
         deck: (baseHero.starterDeck || []).map(id => ({ id })), relics: [baseHero.relicId],
         potions: Array((G.ascension || 0) >= 2 ? 2 : 3).fill(null)
       });
+      // 房主可能在收到隊友第一份存檔前離開祝福畫面。
+      if (phase === 'neow') {
+        const pending = roster[roster.length - 1];
+        pending.hp = G.ascension >= 3 ? Math.max(1, Math.round(baseHero.maxHp * 0.8)) : baseHero.maxHp;
+        pending.maxHp = baseHero.maxHp;
+        pending.gold = baseHero.gold;
+        pending.neowOptions = rollNeowOptions(null, pending.slot).map(o => o.id);
+        pending.checkpoint = { act: 1, nodeId: null, phase, combatSeed: null, revision: -1 };
+        MP.rosterByPlayerId[p.playerId] = pending;
+      }
       seen.add(p.playerId);
     }
   }
@@ -33373,6 +33400,10 @@ function mpSameCheckpointLocation(checkpoint, act, nodeId) {
 
 function mpCheckpointApplies(checkpoint, snap) {
   if (!mpSameCheckpointLocation(checkpoint, snap.act || 1, snap.currentNodeId)) return false;
+  if (MP_NEOW_PHASES.has(checkpoint.phase) || MP_NEOW_PHASES.has(snap.phase)) {
+    return snap.act === 1 && !snap.floor && !snap.currentNodeId &&
+      [checkpoint.phase, snap.phase].every(p => p === 'map' || MP_NEOW_PHASES.has(p));
+  }
   if (snap.phase === 'combat') {
     return checkpoint.phase === 'combat' && checkpoint.combatSeed === snap.roomData?.combatSeed;
   }
@@ -33432,6 +33463,8 @@ function mpSaveRoomCheckpoint(phase, roomData = null) {
   if (!locked) {
     const entry = mpBuildPersonalSaveState();
     entry.checkpoint = { act, nodeId, phase, combatSeed, revision: sameLocation ? (previous.revision || 0) + 1 : 0 };
+    if (MP_NEOW_PHASES.has(phase)) entry.neowOptions = G.neowOptions.map(o => o.id);
+    if (phase === 'neow_done') entry.neowFarewell = G.neowFarewell;
     if (phase === 'loot') entry.lootState = deepClone(roomData);
     if (phase === 'chest') entry.chestData = deepClone(roomData);
     if (phase === 'event') entry.eventData = deepClone(roomData);
@@ -33714,7 +33747,13 @@ function mpRestoreFromSnapshot(snap, slotAssignments = null, quietCombat = false
   updateTopBar();
   mpSyncLocalState(true);
 
-  if (phase === 'combat' && Array.isArray(snap.roomData?.enemies) && snap.roomData.enemies.length) {
+  if (MP_NEOW_PHASES.has(phase)) {
+    G.neowOptions = rollNeowOptions(entry.neowOptions, entry.slot);
+    G.neowFarewell = entry.neowFarewell;
+    openNeowIntro();
+    if (phase === 'neow_done') renderNeowFarewell(G.neowFarewell || '去吧……');
+    if (!MP.localCheckpoint) mpSaveRoomCheckpoint(phase);
+  } else if (phase === 'combat' && Array.isArray(snap.roomData?.enemies) && snap.roomData.enemies.length) {
     const rd = deepClone(snap.roomData);
     // 舊版戰鬥存檔已扣過血契密鑰，手動退出存檔也可能含已施加的遺物效果。
     rd._mpLegacyCombat = !!rd._mpCanonical && typeof rd.consumedLament !== 'boolean';
@@ -34351,6 +34390,9 @@ function mpHandleServerMessage(msg) {
       if (target) target.online = !!msg.online;
       mpRefreshEventParty();
       MP.enemyPhaseWaiter?.check();
+      // 房主離線期間，隊友仍可完成祝福；重連後補送最新個人進度。
+      if (msg.online && msg.playerId === MP.room?.hostId && G?.isMultiplayer &&
+          G.act === 1 && !G.floor && MP.localCheckpoint) mpSendPersonalCheckpoint(MP.localCheckpoint);
       if (msg.playerId === MP.room?.hostId && !msg.online) showFsToast('房主斷線，等待重新連線…');
       mpRenderLobby();
       mpRenderMapBar();
@@ -34394,6 +34436,8 @@ function mpHandleServerMessage(msg) {
         mpRestoreFromSnapshot(fullSnap);
         return;
       }
+      // 續局接著會收到 MP_RESUME_RUN，勿先用新局覆寫個人檢查點。
+      if (!MP.isHost && MP.saveRoster) break;
       startMultiplayerRun(msg);
       mpSaveSession();
       break;
@@ -34834,6 +34878,7 @@ function mpRenderLobby() {
 function startMultiplayerRun(msg) {
   const seed = (Number(msg?.seed) >>> 0) || 1;
   const settings = msg?.settings || MP.room?.settings || {};
+  if (Array.isArray(msg?.players)) MP.players = msg.players;
   const me = mpGetLocalPlayer();
   const heroId = me?.heroId || MP.localHeroId || 'DES';
   const baseHero = Object.assign({}, GAME_DATA.heroes[heroId] || GAME_DATA.heroes.DES);
@@ -34854,7 +34899,6 @@ function startMultiplayerRun(msg) {
   MP.localCheckpoint = null;
   MP.lastSaveSnapshot = null;
   if (MP.room) MP.room.status = 'in_run';
-  if (Array.isArray(msg?.players)) MP.players = msg.players;
 
   G = {
     isMultiplayer: true,
@@ -34911,8 +34955,9 @@ function startMultiplayerRun(msg) {
   timerHandle = setInterval(updateTimer, 1000);
   updateTopBar();
   mpSyncLocalState(true);
-  openMainMap(false);
-  mpSaveRoomCheckpoint('map');
+  G.neowOptions = rollNeowOptions(null, me?.slot);
+  mpSaveRoomCheckpoint('neow');
+  openNeowIntro();
   showFsToast(`🌐 聯機冒險開始！（房號 ${MP.roomCode} · 路線：${getActDisplayName(1)}）`);
 }
 
@@ -35404,8 +35449,25 @@ function mpGetOnlineMapVoteStatus() {
   };
 }
 
+function mpPendingNeowPlayer() {
+  // 暫時斷線不代表完成祝福，否則投票會在隊友重連前自動結算。
+  if (!MP.isHost || G?.act !== 1 || G.floor || G.currentNodeId) return null;
+  return MP.players.find(p => MP_NEOW_PHASES.has(MP.rosterByPlayerId[p.playerId]?.checkpoint?.phase));
+}
+
+function mpRemoveOfflineNeowPlayer() {
+  const pending = mpPendingNeowPlayer();
+  if (pending?.online === false && window.confirm(`確定移除離線隊友「${pending.name}」？對方將無法重連本局。`)) {
+    mpKickPlayer(pending.playerId);
+  }
+}
+
 function mpResolveMapVotes(force = false) {
   if (!MP.isHost || !G || !G.isMultiplayer || !MP.connected) return false;
+  if (mpPendingNeowPlayer()) {
+    if (force) showFsToast('請等待隊友完成初始祝福');
+    return false;
+  }
   const { validVotes, votedCount, totalCount } = mpGetOnlineMapVoteStatus();
   if (votedCount === 0) {
     if (force) showFsToast('目前尚無人投票');
@@ -35454,6 +35516,7 @@ function mpCheckAutoResolveMapVotes() {
 }
 
 function mpHandleMapNodeClick(nodeId) {
+  if (MP_NEOW_PHASES.has(MP.localCheckpoint?.checkpoint?.phase)) return;
   if (!MP.connected) {
     showFsToast('⚠️ 尚未連上聯機房間，無法同步前進');
     return;
@@ -35477,6 +35540,7 @@ function mpHandleMapNodeClick(nodeId) {
 
 function mpHostConfirmNode(nodeId = null) {
   if (!MP.isHost || !G || !G.isMultiplayer) return;
+  if (mpPendingNeowPlayer()) return;
   const targetId = nodeId || MP.selectedNodeId || MP.votes[MP.playerId];
   if (!targetId || !G.map?.nodes?.[targetId]) {
     showFsToast('請先點選一個可前往的節點');
@@ -35562,7 +35626,8 @@ function mpRenderMapBar() {
     `;
   }).join('');
   const { votedCount, totalCount } = mpGetOnlineMapVoteStatus();
-  const canForceResolve = MP.isHost && votedCount > 0 && totalCount > 1 && votedCount < totalCount;
+  const pendingNeow = mpPendingNeowPlayer();
+  const canForceResolve = MP.isHost && !pendingNeow && votedCount > 0 && totalCount > 1 && votedCount < totalCount;
   bar.innerHTML = `
     <div class="mp-map-left">
       <button type="button" class="mp-mini-btn" onclick="mpCopyRoomCode()">房號 ${mpEsc(MP.roomCode)}</button>
@@ -35570,6 +35635,8 @@ function mpRenderMapBar() {
     </div>
     <div class="mp-map-right">
       ${totalCount > 1 ? `<span class="mp-map-ally" title="全員投完後多數決出發，平手隨機">🗳 ${votedCount}/${totalCount}</span>` : ''}
+      ${pendingNeow ? '<span class="mp-map-ally">等待初始祝福</span>' : ''}
+      ${pendingNeow?.online === false ? '<button type="button" class="mp-mini-btn danger" onclick="mpRemoveOfflineNeowPlayer()">移除離線隊友</button>' : ''}
       ${canForceResolve ? `<button type="button" class="mp-mini-btn primary" onclick="mpResolveMapVotes(true)" title="若有隊友暫離，房主可提前依目前票數多數決出發">結算 ▸</button>` : ''}
       <button type="button" class="mp-mini-btn" onclick="mpSendEmote('hi','👋')">👋</button>
       <button type="button" class="mp-mini-btn" onclick="mpSendEmote('go','🔥')">🔥</button>
@@ -36307,9 +36374,14 @@ function mpHandleRoomEvent(msg) {
       const roster = snap.roster.map(entry => entry.playerId === payload.playerId ? payload : entry);
       if (!roster.some(entry => entry.playerId === payload.playerId)) roster.push(payload);
       mpPersistAndUploadSnapshot({ ...snap, savedAt: Date.now(), roster: deepClone(roster) }, true);
+      if (MP_NEOW_PHASES.has(previous?.phase) && payload.checkpoint.phase === 'map') {
+        mpRenderMapBar();
+        mpCheckAutoResolveMapVotes();
+      }
       break;
     }
     case 'MP_SAVE_ROSTER':
+      if (MP.isHost || msg.fromPlayerId !== MP.room?.hostId) return;
       MP.saveRoster = payload;
       mpRenderLobby();
       break;

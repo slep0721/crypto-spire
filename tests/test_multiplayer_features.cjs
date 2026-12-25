@@ -223,6 +223,135 @@ function assertEventOpening(client, data) {
 }
 
 (async () => {
+  // Neow is personal. The host can reach the map before receiving even the first guest save.
+  {
+    const host = makeSandbox(), guest = makeSandbox();
+    for (const client of [host, guest]) {
+      client.setup(client === host);
+      const { sandbox, ref, getEl } = client;
+      sandbox.startMultiplayerRun({ seed: 98, settings: { ascension: 3 }, players: ref.MP.players });
+      assert.equal(ref.getScreen(), 'scr-neow');
+      assert.match(getEl('neow-choices').innerHTML, /對話/);
+      assert.equal(ref.MP.localCheckpoint.checkpoint.phase, 'neow');
+      assert.equal(ref.getG().neowOptions.length, 4);
+      for (let slot = 0; slot < 100; slot++) {
+        assert.ok(!sandbox.rollNeowOptions(null, slot).some(o => ['wing_boots', 'lament'].includes(o.id)));
+      }
+      sandbox.pickNeow('wing_boots');
+      sandbox.pickNeow('lament');
+      assert.equal(ref.getG().lamentCharges, 0);
+      assert.equal(ref.MP.localCheckpoint.checkpoint.phase, 'neow');
+      sandbox.openNeowOptions();
+    }
+    const initial = host.ref.MP.lastSaveSnapshot;
+    const ids = client => JSON.stringify(client.ref.getG().neowOptions);
+    const original = ids(host);
+    rejoinRun(host, initial);
+    assert.equal(ids(host), original);
+    const G = host.ref.getG();
+    G.neowOptions = host.sandbox.rollNeowOptions(['gold_100']);
+    const gold = G.gold;
+    host.sandbox.pickNeow('gold_100');
+    assert.equal(G.floorSnapshot, null);
+    assert.equal(G.gold, gold + 100);
+    const done = host.ref.MP.lastSaveSnapshot;
+    assert.equal(done.phase, 'neow_done');
+    assert.match(G.neowFarewell, /額外獲得/);
+    assert.equal(host.sent.findLast(m => m.type === 'PLAYER_STATE').state.gold, G.gold);
+    const restored = makeSandbox();
+    restored.setup(true);
+    rejoinRun(restored, done);
+    assert.equal(restored.getEl('neow-speech').textContent, G.neowFarewell);
+    assert.match(restored.getEl('neow-choices').innerHTML, /離開/);
+    restored.sandbox.pickNeow('gold_100');
+    restored.sandbox.finishNeow('重複');
+    assert.equal(restored.ref.getG().gold, G.gold);
+    assert.deepEqual(restored.ref.getG().relics, G.relics);
+    assert.deepEqual(restored.ref.getG().potions, G.potions);
+    host.sandbox.openMainMap(true);
+    const map = host.ref.MP.lastSaveSnapshot;
+    assert.equal(map.phase, 'map');
+    const fresh = makeSandbox();
+    fresh.setup(false);
+    rejoinRun(fresh, map);
+    assert.equal(fresh.ref.getScreen(), 'scr-neow');
+    assert.equal(ids(fresh), ids(guest));
+    assert.equal(fresh.ref.getG().hp, guest.ref.getG().hp);
+    const node = Object.values(G.map.nodes).find(n => n.floor === 1).id;
+    host.sandbox.mpHandleMapNodeClick(node);
+    assert.equal(host.sandbox.mpResolveMapVotes(true), false);
+    host.sandbox.mpHostConfirmNode(node);
+    assert.ok(!host.sent.some(m => m.type === 'ENTER_NODE'));
+    host.sandbox.mpHandleServerMessage({ type: 'PLAYER_CONNECTION', playerId: 'p2', online: false });
+    assert.ok(!host.sent.some(m => m.type === 'ENTER_NODE'), 'A disconnect cannot skip Neow');
+    host.sandbox.mpHandleServerMessage({ type: 'PLAYER_CONNECTION', playerId: 'p2', online: true });
+    sendGuestCheckpoint(host, guest);
+    guest.sandbox.pickNeow(guest.ref.getG().neowOptions[3].id);
+    const farewell = guest.ref.getG().neowFarewell;
+    // Guest's local checkpoint is newer than the host's last upload.
+    guest.ref.setG(null);
+    rejoinRun(guest, map);
+    assert.equal(guest.getEl('neow-speech').textContent, farewell);
+    sendGuestCheckpoint(host, guest);
+    assert.equal(host.sandbox.mpResolveMapVotes(true), false);
+    guest.sandbox.openMainMap(true);
+    guest.sent.length = 0;
+    guest.sandbox.mpHandleServerMessage({ type: 'PLAYER_CONNECTION', playerId: 'p1', online: true });
+    sendGuestCheckpoint(host, guest);
+    assert.equal(host.sandbox.mpResolveMapVotes(true), true);
+    assert.ok(host.sent.some(m => m.type === 'ENTER_NODE'));
+    assert.equal(guest.sandbox.mpCheckpointApplies(initial.roster[0].checkpoint, { ...map, floor: 1 }), false);
+  }
+
+  // The guest can reach the map first. A resumed lobby must not broadcast a new opening save.
+  {
+    const host = makeSandbox(), guest = makeSandbox();
+    host.setup(true);
+    guest.setup(false);
+    host.sandbox.startMultiplayerRun({ seed: 123 });
+    guest.sandbox.startMultiplayerRun({ seed: 123 });
+    guest.sandbox.pickNeow(guest.ref.getG().neowOptions[3].id);
+    guest.sandbox.openMainMap(true);
+    sendGuestCheckpoint(host, guest);
+    const snapshot = host.ref.MP.lastSaveSnapshot;
+    assert.equal(snapshot.phase, 'neow');
+    const resumed = makeSandbox();
+    resumed.setup(false);
+    resumed.sandbox.mpHandleRoomEvent({ event: 'MP_SAVE_ROSTER', fromPlayerId: 'p1', payload: { roster: snapshot.roster, assignments: {} } });
+    resumed.sandbox.mpHandleServerMessage({ type: 'RUN_STARTED', seed: 123 });
+    assert.ok(!resumed.sent.some(m => m.event === 'PLAYER_SAVE_SYNC'));
+    resumed.sandbox.mpHandleRoomEvent({ event: 'MP_RESUME_RUN', fromPlayerId: 'p1', payload: { snapshot } });
+    assert.equal(resumed.ref.getScreen(), 'scr-map');
+    assert.deepEqual(resumed.ref.getG().relics, guest.ref.getG().relics);
+  }
+
+  // Resolve mandatory card selections before committing the blessing and its cost.
+  for (const act of ['remove', 'up_pick', 'pick_blue', 'hp_pick_gold']) {
+    const { sandbox, ref, setup, sent } = makeSandbox();
+    setup(false);
+    sandbox.startMultiplayerRun({ seed: 101, players: ref.MP.players });
+    const G = ref.getG(), hp = G.hp, count = G.deck.length;
+    G.neowOptions = sandbox.rollNeowOptions([act, act, act]);
+    sandbox.rollRelicByRarity = () => null;
+    sandbox.playCardUpgradeAnim = async () => {};
+    sandbox.spawnCardToDeckFly = () => {};
+    let choose;
+    sandbox.openCustomCardModal = (_, cards, callback, mandatory) => {
+      assert.ok(mandatory && cards.length);
+      choose = () => callback(cards[0]);
+    };
+    sandbox.pickNeow(act);
+    assert.equal(ref.MP.localCheckpoint.checkpoint.phase, 'neow');
+    assert.equal(G.hp, hp);
+    await choose();
+    const entry = ref.MP.localCheckpoint;
+    assert.equal(entry.checkpoint.phase, 'neow_done');
+    assert.equal(entry.hp, hp - (act === 'hp_pick_gold' ? 10 : 0));
+    assert.equal(entry.deck.length, count + (act === 'remove' ? -1 : act === 'up_pick' ? 0 : 1));
+    if (act === 'up_pick') assert.ok(entry.deck.some(c => c.upgraded));
+    assert.equal(sent.findLast(m => m.type === 'PLAYER_STATE').state.deckSize, entry.deck.length);
+  }
+
   // 1. Host fatal HP -> downed (not defeat) + host still runs enemy turn while downed
   {
     const { sandbox, ref, sent, setup } = makeSandbox();
@@ -496,6 +625,7 @@ function assertEventOpening(client, data) {
     host.setup(true);
     host.sandbox.startMultiplayerRun({ seed: 707, settings: { ascension: 1, act1Variant: 'corridor' }, players: host.ref.MP.players });
     const HG = host.ref.getG();
+    host.sandbox.openMainMap(true);
     HG.floor = 3;
     HG.hp = 52;
     HG.gold = 222;

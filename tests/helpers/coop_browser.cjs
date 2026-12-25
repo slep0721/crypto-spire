@@ -63,6 +63,13 @@ module.exports = async function verifyCoop(cdp) {
   await client(1,'mpToggleReady()');
   await until('MP.players[1].ready');
   await client(0,'mpStartRun()');
+  await until('G?.isMultiplayer && currentScreenId==="scr-neow"');
+  for (let i = 0; i < 2; i++) {
+    await client(i, `document.querySelector('#neow-choices button').click();
+      document.querySelectorAll('#neow-choices button')[3].click();void 0`);
+  }
+  await until('MP.localCheckpoint?.checkpoint.phase==="neow_done"');
+  for (let i = 0; i < 2; i++) await client(i, "document.querySelector('#neow-choices button').click();void 0");
   await until('G?.isMultiplayer && currentScreenId==="scr-map"');
   const node = await client(0, 'Object.values(G.map.nodes).find(n => n.floor === 1).id');
   await client(0, "grantRelic('rel_black_poodle');void 0");
@@ -174,7 +181,7 @@ module.exports = async function verifyCoop(cdp) {
     }));
     document.documentElement.style.fontSize='19px';
     startMultiplayerRun({seed:42,settings:MP.room.settings,players:MP.players});
-    G.relics.push('rel_black_poodle');MP.votes.p2=Object.keys(G.map.nodes)[0];mpRenderMapBar();void 0`);
+    openMainMap(false);G.relics.push('rel_black_poodle');MP.votes.p2=Object.keys(G.map.nodes)[0];mpRenderMapBar();void 0`);
   // Wait for the parchment entrance animation before measuring its bounding box.
   await new Promise(resolve => setTimeout(resolve, 400));
   check.equal(await client(0, `document.querySelector('#scr-map .map-legend').getBoundingClientRect().top >=

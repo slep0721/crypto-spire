@@ -175,6 +175,10 @@ const runB = makeRun(20261224, 'AES');
 assert.deepStrictEqual(runA, runB, 'Same seed must produce identical route, bosses, and map graph across classes');
 assert.strictEqual(storage.getItem(ctx.SAVE_KEY), '{"sentinel":"keep-solo"}', 'Multiplayer must never overwrite single-player SAVE_KEY');
 
+assert.equal(ctx.getG().neowOptions.length, 4);
+sandbox.finishNeow('測試');
+sandbox.openMainMap(true);
+
 // Non-host map click sends MAP_VOTE (not advancing solo)
 sentPackets.length = 0;
 ctx.MP.isHost = false;
