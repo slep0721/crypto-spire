@@ -125,6 +125,28 @@ module.exports = async function verifyCoop(cdp) {
   await until('currentScreenId==="scr-combat" && G.combat.turnNum===1 && !isBusy');
   for (let i = 0; i < 2; i++) check.deepEqual(await openingState(i), opening[i]);
   console.log('[PASS] Rejoining a combat restores opening HP, potions, enemies and draw order for both players');
+  for (const source of ['host', 'guest', 'poison']) {
+    for (let i = 0; i < 2; i++) {
+      await client(i, `G.combat.enemies = [{ ...G.combat.enemies[0], ...getEnemyTmpl('en_hc_puppeteer'),
+        uid: 'master-${source}', hp: 3, maxHp: 132, block: 0, _splitTriggered: false, poison: ${source === 'poison' ? 3 : 0},
+        intent: { cat: 'stun', label: '眩暈', icon: '💫' } }];
+        G.combat.aesSlots=[]; G.combat.energy=3; G.combat.hand=[cloneCard('des_strike'),cloneCard('des_strike')];
+        renderCombat();void 0`);
+    }
+    if (source === 'poison') {
+      for (let i = 0; i < 2; i++) await client(i, 'endPlayerTurn()');
+      await until('G.combat.turnNum===2 && !G.combat.resolvingRound && !isBusy');
+    } else await client(source === 'host' ? 0 : 1, 'playCard(0,0)');
+    await until('G.combat.enemies.length===3 && !isBusy && !document.getElementById("btn-end-turn").disabled');
+    check.deepEqual(await client(1, `cacheEnemyHitRects().map(({idx,el}) =>
+      [idx,el.querySelector('.unit-name').textContent,el.getBoundingClientRect().width>0,!!el.querySelector('svg')])`),
+      [[1,'失控木偶・甲',true,true],[2,'失控木偶・乙',true,true]]);
+    if (source !== 'poison') {
+      await client(1, 'playCard(0,2)');
+      await until('G.combat.enemies[2].hp < G.combat.enemies[2].maxHp');
+    }
+  }
+  console.log('[PASS] Puppets render and accept guest attacks after direct kills, and survive a poison split across rounds');
   await client(0, 'G.combat.enemies.forEach(e=>e.hp=0);winCombat();void 0');
   await until('currentScreenId!=="scr-combat"');
   // Force different local unknown-room odds. Both clients must honor the host's event.

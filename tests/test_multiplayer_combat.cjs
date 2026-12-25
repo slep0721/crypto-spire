@@ -37,6 +37,7 @@ const makeEl = (id = '') => ({
   disabled: false,
   isConnected: true,
   children: [],
+  insertBefore(c, ref) { if (!ref) return this.appendChild(c); this.children.splice(this.children.indexOf(ref), 0, c); return c; },
   appendChild(c) { this.children.push(c); return c; },
   remove() {},
   setAttribute(k, v) { this.attributes[k] = String(v); },
@@ -134,6 +135,7 @@ sandbox.window.addEventListener = () => {};
 sandbox.window.removeEventListener = () => {};
 sandbox.window.matchMedia = () => ({ matches: false, addEventListener() {} });
 
+const clientGlobals = { ...sandbox };
 vm.createContext(sandbox);
   const script = scriptMatch[1].replace(/const sleep = .*?;/, 'const sleep = async () => {};');
   vm.runInContext(script, sandbox, { filename: 'crypto_spire.html' });
@@ -240,6 +242,7 @@ G2.combat = {
     intent: { cat: 'attack', baseDamage: 8, hits: 1, icon: '⚔️', label: '攻擊 8' }
   }]
 };
+const combatTemplate = JSON.stringify(G2.combat);
 sent.length = 0;
 sandbox.endPlayerTurn();
 assert.strictEqual(sent[0].type, 'TURN_READY', 'First End Turn in 2P co-op should send TURN_READY');
@@ -288,6 +291,195 @@ assert.ok(deltaMsg.payload.dHp > 0, 'ENEMY_DELTA must report positive HP delta')
   const prevWins = G2.battlesWon;
   sandbox.winCombat();
   assert.strictEqual(G2.battlesWon, prevWins, 'Second winCombat call must be ignored');
+
+  // Resolve both clients independently, delivering guest deltas only after the host is waiting.
+  function makeClient(host) {
+    const wrap = makeEl('enemies-wrap');
+    const client = { ...clientGlobals, document: { ...clientGlobals.document,
+      getElementById: id => id === 'enemies-wrap' ? wrap : getEl(id) } };
+    client.window = client;
+    vm.createContext(client);
+    vm.runInContext(script, client);
+    const mp = vm.runInContext('MP', client);
+    const messages = [];
+    Object.assign(mp, {
+      connected: true, isHost: host, playerId: host ? 'p1' : 'p2',
+      room: { ...ctx.MP.room, status: 'in_run' }, roomCode: 'ABCD',
+      players: ctx.MP.players.map(p => ({ ...p, heroId: 'AES', state: { alive: true, hp: 76, maxHp: 76 } })),
+      ws: { readyState: 1, send: s => messages.push(JSON.parse(s)) }
+    });
+    client.startMultiplayerRun({ seed: 42, settings: { ascension: 0 }, players: mp.players });
+    const game = vm.runInContext('G', client);
+    game.hp = 76;
+    game.relics = [];
+    const c = game.combat = JSON.parse(combatTemplate);
+    Object.assign(c, { block: 0, aesSlots: ['sub'], aesFocus: 0, combatRng: () => 0,
+      nextTurnExtraEnergy: 0, nextTurnExtraDraw: 0, powerDesParity: 0, powerRetain: 0 });
+    const crier = { ...c.enemies[0], uid: 'crier', id: 'en_hc_crier', behavior: 'hc_crier',
+      art: 'hc_crier', name: '流言報信員', turn: 0, hp: 4, vuln: 0 };
+    client.rollEnemyIntent(crier);
+    assert.equal(crier.intent.skillName, '虛假廣播');
+    c.enemies.unshift(crier);
+    messages.length = 0;
+    return { client, mp, game, c, messages, start: () => client.endPlayerTurn({ mpExecuteNow: true }),
+      receive: msg => client.mpHandleCombatEvent({ ...msg, fromPlayerId: host ? 'p2' : 'p1' }) };
+  }
+  const settle = () => new Promise(resolve => setImmediate(resolve));
+  const host = makeClient(true), guest = makeClient(false);
+  const hostTurn = host.start();
+  await settle();
+  assert.equal(host.c.enemies[0].hp, 1);
+  assert.ok(host.mp.enemyPhaseWaiter);
+  assert.equal(host.game.hp, 76);
+  const guestTurn = guest.start();
+  await settle();
+  const events = guest.messages.filter(m => m.type === 'COMBAT_RELAY');
+  assert.deepEqual(events.map(m => m.event), ['ENEMY_DELTA', 'END_TURN_DONE']);
+  assert.equal(events[0].payload.dHp, 3);
+  assert.equal(events[1].toPlayerId, 'p1');
+  host.receive(events[0]);
+  assert.equal(host.c.enemies[0].hp, 0);
+  assert.ok(host.mp.enemyPhaseWaiter);
+  guest.receive(host.messages.find(m => m.event === 'ENEMY_SYNC'));
+  assert.equal(guest.c.enemies[0].hp, 1);
+  host.receive(events[1]);
+  await settle();
+  const phase = host.messages.find(m => m.event === 'ENEMY_PHASE_START');
+  assert.equal(phase.payload.enemies[0].hp, 0);
+  guest.receive(phase);
+  await settle();
+  assert.equal(guest.c.enemies[0].hp, 0);
+  assert.equal(guest.c.pendingEnemySync, null);
+  assert.ok(guest.mp.roundStartWaiter);
+  guest.receive(host.messages.find(m => m.event === 'ROUND_START'));
+  await settle();
+  for (const { game, c, mp } of [host, guest]) {
+    assert.equal(c.turnNum, 2);
+    assert.equal(game.hp, 68, 'Only the surviving enemy attacks');
+    assert.equal(c.weak, 0);
+    assert.ok(![...c.hand, ...c.drawPile, ...c.discardPile].some(card => card.id === 'st_daze'));
+    assert.equal(mp.enemyPhaseWaiter, null);
+  }
+  await Promise.all([hostTurn, guestTurn]);
+
+  // A guest's last local kill is provisional until the host resolves the split.
+  for (const source of ['host', 'aoe', 'guest', 'poison', 'thorns', 'hourglass']) {
+    const h = makeClient(true), g = makeClient(false);
+    for (const { c, client, game } of [h, g]) {
+      Object.assign(c, { kind: 'elite', bonusStr: 0, nextAtkBonus: 0, atkCounter: 0, turnAtkCount: 0 });
+      c.aesSlots = [];
+      c.enemies = [{ ...c.enemies[1], ...client.getEnemyTmpl('en_hc_puppeteer'),
+        uid: 'master', hp: 3, maxHp: 132, vuln: 0, poison: source === 'poison' ? 3 : 0 }];
+      if (source === 'thorns') game.relics.push('rel_thorn_fw');
+      if (source === 'hourglass' && game === g.game) game.relics.push('rel_hourglass');
+    }
+    const relay = (from, to, event) => {
+      const msg = from.messages.findLast(m => m.event === event);
+      assert.ok(msg, source + ': missing ' + event);
+      to.receive(msg);
+    };
+    const verifySplit = () => {
+      assert.equal(g.c.enemies.length, 3);
+      assert.ok(g.c.enemies[0]._splitTriggered);
+      for (const i of [1, 2]) {
+        const p = g.c.enemies[i];
+        assert.equal(p.name, i === 1 ? '失控木偶・甲' : '失控木偶・乙');
+        assert.equal(p.maxHp, 34);
+        const node = g.client.document.getElementById('enemies-wrap').children.find(el => el.id === 'enemy-' + p.uid);
+        assert.ok(node && node.innerHTML.includes(p.name), 'Guest must append the named puppet to the enemy container');
+        assert.deepEqual(g.client.mpSerializeEnemy(p), h.client.mpSerializeEnemy(h.c.enemies[i]));
+      }
+      assert.deepEqual(Array.from(g.client.cacheEnemyHitRects(), r => r.idx), [1, 2]);
+      assert.ok(!g.c._mpCombatEnded && !g.mp.localTurnEnded && !g.c.resolvingRound);
+      assert.equal(vm.runInContext('isBusy', g.client), false);
+      assert.ok(!h.messages.some(m => m.event === 'COMBAT_END'));
+    };
+    if (['host', 'aoe', 'guest'].includes(source)) {
+      const a = source === 'guest' ? g : h;
+      a.c.hand = [a.client.cloneCard('des_strike')];
+      if (source === 'aoe') a.c.hand[0].aoe = true;
+      await a.client.playCard(0, source === 'aoe' ? -1 : 0);
+      if (a === g) {
+        assert.equal(g.c.enemies.length, 1);
+        assert.ok(!g.c._mpCombatEnded && !g.c._mpVictoryConfirmed);
+        relay(g, h, 'ENEMY_DELTA');
+      }
+      relay(h, g, 'ENEMY_SYNC');
+      relay(h, g, 'ENEMY_SYNC');
+      verifySplit();
+      assert.ok(g.c.enemies.slice(1).every(e => e.intent.cat === 'stun'));
+      g.c.hand = [g.client.cloneCard('des_strike')];
+      await g.client.playCard(0, 2);
+      relay(g, h, 'ENEMY_DELTA');
+      assert.ok(h.c.enemies[2].hp < 34 && h.c.enemies[1].hp === 34);
+    }
+    const turns = [h.start(), g.start()];
+    await settle();
+    relay(g, h, 'END_TURN_DONE');
+    await settle();
+    relay(h, g, 'ENEMY_PHASE_START');
+    if (source === 'poison') relay(h, g, 'ENEMY_SYNC'); // Thorns exercises ROUND_START alone.
+    await settle();
+    assert.ok(g.mp.roundStartWaiter, source + ': guest must reach round barrier');
+    relay(h, g, 'ROUND_START');
+    await Promise.all(turns);
+    if (source === 'hourglass') {
+      relay(g, h, 'ENEMY_DELTA');
+      relay(h, g, 'ENEMY_SYNC');
+    }
+    verifySplit();
+    assert.equal(h.c.turnNum, 2);
+    assert.equal(g.c.turnNum, 2);
+    for (const p of g.c.enemies.slice(1)) {
+      g.client.hitEnemy(p, 100, true);
+      relay(g, h, 'ENEMY_DELTA');
+      relay(h, g, 'ENEMY_SYNC');
+    }
+    assert.ok(h.c._mpCombatEnded && g.c._mpCombatEnded);
+    assert.equal(h.messages.filter(m => m.event === 'COMBAT_END').length, 1);
+  }
+
+  const burned = makeClient(false);
+  burned.game.hp = 1;
+  burned.c.hand.push(vm.runInContext('({...GAME_DATA.cards.st_corrupt})', burned.client));
+  await burned.start();
+  assert.ok(burned.mp.localDowned);
+  assert.equal(burned.messages.filter(m => m.event === 'END_TURN_DONE').length, 1);
+  assert.equal(burned.mp.enemyPhaseWaiter, null);
+  const survivor = makeClient(true);
+  const survivorTurn = survivor.start();
+  await settle();
+  assert.ok(survivor.mp.enemyPhaseWaiter);
+  survivor.receive(burned.messages.find(m => m.event === 'ENEMY_DELTA'));
+  survivor.receive(burned.messages.find(m => m.event === 'END_TURN_DONE'));
+  assert.equal(survivor.mp.enemyPhaseWaiter, null, 'Burn death releases the host without a timeout');
+  await survivorTurn;
+  assert.equal(survivor.c.turnNum, 2);
+
+  // A local last kill cannot skip the handshake. The host may have spawned another enemy.
+  const early = makeClient(false);
+  early.c.enemies.length = 1;
+  early.c.enemies[0].hp = 3;
+  early.receive(phase);
+  const earlyTurn = early.start();
+  await settle();
+  assert.equal(early.messages.filter(m => m.event === 'END_TURN_DONE').length, 1);
+  assert.equal(early.game.hp, 68);
+  assert.ok(early.mp.roundStartWaiter);
+  early.receive(host.messages.find(m => m.event === 'ROUND_START'));
+  await earlyTurn;
+  assert.equal(early.c.turnNum, 2);
+
+  const downedHost = makeClient(true);
+  downedHost.mp.localDowned = true;
+  downedHost.game.hp = 0;
+  downedHost.mp.turnReadySnap = { allAliveReady: true };
+  const downedTurn = downedHost.client.mpRunHostEnemyTurnWhileDowned();
+  assert.ok(downedHost.mp.enemyPhaseWaiter);
+  downedHost.client.mpHandleServerMessage({ type: 'PLAYER_CONNECTION', playerId: 'p2', online: false });
+  assert.equal(downedHost.mp.enemyPhaseWaiter, null);
+  await downedTurn;
+  assert.ok(downedHost.messages.some(m => m.event === 'ENEMY_PHASE_START'));
 
   console.log('[OK] Multiplayer co-op combat sync (scale, ENEMY_DELTA/SYNC, TURN_READY, combat bar, revive) passed.');
 })().catch(err => {

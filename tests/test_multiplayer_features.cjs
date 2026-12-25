@@ -37,7 +37,8 @@ function makeSandbox() {
       dataset: {},
       style: { setProperty() {}, removeProperty() {}, display: '' },
       className: '',
-      innerHTML: '',
+      get innerHTML() { return this._html || ''; },
+      set innerHTML(value) { this._html = value; this.children.length = 0; },
       textContent: '',
       value: '',
       checked: false,
@@ -61,6 +62,13 @@ function makeSandbox() {
       getAttribute(k) { return el.attributes[k] ?? null; },
       removeAttribute(k) { delete el.attributes[k]; },
       appendChild(c) { el.children.push(c); return c; },
+      insertBefore(child, ref) {
+        if (child === ref) return child;
+        const old = el.children.indexOf(child);
+        if (old >= 0) el.children.splice(old, 1);
+        el.children.splice(ref ? el.children.indexOf(ref) : el.children.length, 0, child);
+        return child;
+      },
       append(...children) { el.children.push(...children); },
       remove() {},
       querySelector(sel) {
@@ -198,6 +206,20 @@ function sendGuestCheckpoint(host, guest) {
   assert.ok(message, 'Guest sends its personal checkpoint');
   host.sandbox.mpHandleRoomEvent({ ...message, fromPlayerId: guest.ref.MP.playerId });
   return message.payload;
+}
+
+function assertEventOpening(client, data) {
+  const G = client.ref.getG();
+  assert.equal(client.ref.getScreen(), 'scr-event');
+  assert.equal(client.getEl('ev-opts').style.display, 'flex');
+  assert.ok(client.getEl('ev-opts').children.length);
+  assert.equal(client.getEl('ev-result').style.display, 'none');
+  assert.equal(G.eventSeed, data.eventSeed);
+  assert.equal(G.bathVisits, 0);
+  assert.equal(G.combat, null);
+  assert.equal(G.lootState, null);
+  assert.equal(G._mpBattleVictory, null);
+  assert.equal(client.ref.MP.localCheckpoint.eventData.eventId, data.eventId);
 }
 
 (async () => {
@@ -822,6 +844,152 @@ function sendGuestCheckpoint(host, guest) {
     }
   }
 
+  // Every event waits for the party. Repeated clicks replace the same player's vote.
+  for (const eventId of ['ev_assembly_court', 'ev_tainted_potion', 'ev_arena_bounty', 'ev_black_poodle', 'ev_beast_arena', 'ev_royal_bath']) {
+    const host = makeSandbox(), guest = makeSandbox();
+    for (const client of [host, guest]) {
+      const G = startCheckpointRun(client, client === host);
+      G.hp = 40;
+      G.potions = [null, null, null];
+      client.sandbox.openEventFromId(eventId, false, 123);
+      assert.equal(client.getEl('mp-event-vote-bar').hidden, false);
+    }
+    const pick = (client, i) => client.getEl('ev-opts').children[i].onclick();
+    const relay = () => host.sandbox.mpHandleRoomEvent({ ...guest.sent.findLast(m => m.event === 'EVENT_VOTE'), fromPlayerId: 'p2' });
+    pick(guest, 1);
+    relay();
+    pick(guest, 0);
+    relay();
+    assert.equal(host.sandbox.mpEventVoteStatus().total, 1);
+    assert.ok(!host.sent.some(m => m.event === 'EVENT_DECISION'));
+    pick(host, 0);
+    const decision = host.sent.find(m => m.event === 'EVENT_DECISION');
+    assert.equal(decision.payload.isLottery, false);
+    assert.equal(decision.payload.candidates[0].probability, 1);
+    assert.equal(decision.payload.candidates[0].count, 2);
+    guest.sandbox.mpHandleRoomEvent({ ...decision, fromPlayerId: 'p1' });
+    if (eventId === 'ev_royal_bath') {
+      relay();
+      guest.sandbox.mpHandleRoomEvent({ ...decision, fromPlayerId: 'p1' });
+      for (const client of [host, guest]) {
+        assert.equal(client.ref.getG().bathVisits, 1);
+        assert.equal(client.ref.MP.eventVote.key.voteRound, 1);
+        assert.equal(client.sandbox.mpEventVoteStatus().total, 0);
+        pick(client, 1);
+      }
+      relay();
+      assert.equal(host.sent.findLast(m => m.event === 'EVENT_DECISION').payload.action, 'leave');
+    }
+  }
+  for (const actions of [['court_guilty','court_innocent'], ['court_guilty','court_innocent','court_guilty']]) {
+    const host = makeSandbox();
+    startCheckpointRun(host, true);
+    if (actions.length === 3) host.ref.MP.players.push({ playerId: 'p3', online: true, name: '丙' });
+    host.sandbox.openEventFromId('ev_assembly_court');
+    const key = host.ref.MP.eventVote.key;
+    let animated = 0;
+    host.sandbox.playCardUpgradeAnim = async () => {};
+    host.sandbox.mpPlayEventLotteryAnimation = (decision, done) => {
+      animated++;
+      assert.equal(host.sandbox.mpResolveEventVotes(true), false);
+      done();
+      done();
+    };
+    actions.forEach((action, i) => host.sandbox.mpHandleRoomEvent({
+      event: 'EVENT_VOTE', fromPlayerId: 'p' + (i + 1), payload: { ...key, action }
+    }));
+    const d = host.sent.find(m => m.event === 'EVENT_DECISION').payload;
+    assert.equal(animated, 1);
+    assert.equal(d.isLottery, true);
+    assert.equal(d.candidates[0].probability, (actions.length - 1) / actions.length);
+    assert.equal(d.candidates[1].probability, 1 / actions.length);
+    assert.equal(host.sandbox.mpDrawEventAction(d.candidates, d.lotterySeed).action, d.action);
+    let minority = 0;
+    for (let seed = 1; seed <= 3000; seed++) {
+      if (host.sandbox.mpDrawEventAction(d.candidates, seed).action === actions[1]) minority++;
+    }
+    assert.ok(Math.abs(minority / 3000 - 1 / actions.length) < 0.035);
+  }
+  {
+    const host = makeSandbox(), guest = makeSandbox();
+    startCheckpointRun(host, true).potions = [null, null, null];
+    startCheckpointRun(guest, false).potions = Array(3).fill('pot_block');
+    for (const client of [host, guest]) client.sandbox.openEventFromId('ev_tainted_potion');
+    assert.equal(host.sandbox.mpResolveEventVotes(true), false);
+    host.getEl('ev-opts').children[0].onclick();
+    host.getEl('mp-event-vote-bar').children[0].onclick();
+    const d = host.sent.find(m => m.event === 'EVENT_DECISION');
+    guest.sandbox.mpHandleRoomEvent({ ...d, fromPlayerId: 'p2' });
+    assert.ok(guest.ref.MP.eventVote);
+    guest.sandbox.mpHandleRoomEvent({ ...d, fromPlayerId: 'p1' });
+    assert.match(guest.getEl('ev-result').innerHTML, /藥水欄空位不足/);
+    guest.getEl('ev-result').children[0].onclick();
+    assert.equal(guest.ref.getScreen(), 'scr-map');
+  }
+  {
+    const host = makeSandbox();
+    startCheckpointRun(host, true);
+    host.sandbox.eventUnavailable = a => a === 'leave' ? '' : '生命值不足';
+    host.sandbox.openEventFromId('ev_assembly_court');
+    const fallback = host.getEl('ev-opts').children.at(-1);
+    assert.equal(fallback.dataset.eventAction, 'leave');
+    fallback.onclick();
+    host.sandbox.mpHandleServerMessage({ type: 'PLAYER_CONNECTION', playerId: 'p2', online: false });
+    assert.equal(host.sent.find(m => m.event === 'EVENT_DECISION').payload.action, 'leave');
+  }
+
+  // A reconnecting guest replays only the missed bath rounds, then sees the current votes.
+  {
+    const host = makeSandbox(), guest = makeSandbox();
+    const data = { eventId: 'ev_royal_bath', eventSeed: 455 };
+    for (const client of [host, guest]) {
+      startCheckpointRun(client, client === host).hp = 40;
+      client.sandbox.openEventFromId(data.eventId, false, data.eventSeed);
+      client.sandbox.mpSaveRoomCheckpoint('event', data);
+    }
+    sendGuestCheckpoint(host, guest);
+    host.getEl('ev-opts').children[0].onclick();
+    host.sandbox.mpResolveEventVotes(true);
+    host.getEl('ev-opts').children[1].onclick();
+    guest.ref.setG(null);
+    rejoinRun(guest, host.ref.MP.lastSaveSnapshot);
+    host.sandbox.mpHandleRoomEvent({ ...guest.sent.findLast(m => m.event === 'EVENT_VOTE_REQUEST'), fromPlayerId: 'p2' });
+    const state = host.sent.findLast(m => m.event === 'EVENT_VOTE_STATE');
+    assert.equal(state.toPlayerId, 'p2');
+    for (let i = 0; i < 2; i++) guest.sandbox.mpHandleRoomEvent({ ...state, fromPlayerId: 'p1' });
+    assert.equal(guest.ref.getG().hp, 34);
+    assert.equal(guest.ref.MP.eventVote.key.voteRound, 1);
+    assert.equal(guest.ref.MP.eventVote.votes.p1, 'leave');
+  }
+  for (const action of ['arena_hard', 'arena_elite']) {
+    const host = makeSandbox(), guest = makeSandbox();
+    for (const client of [host, guest]) {
+      startCheckpointRun(client, client === host);
+      client.sandbox.openEventFromId('ev_beast_arena');
+      client.getEl('ev-opts').children.find(b => b.dataset.eventAction === action).onclick();
+    }
+    host.sandbox.mpHandleRoomEvent({ ...guest.sent.findLast(m => m.event === 'EVENT_VOTE'), fromPlayerId: 'p2' });
+    const d = host.sent.find(m => m.event === 'EVENT_DECISION');
+    let complete;
+    if (action === 'arena_elite') {
+      // Simulate a guest still highlighting a split result when COMBAT_INIT arrives.
+      d.payload.isLottery = true;
+      guest.sandbox.mpPlayEventLotteryAnimation = (_, done) => { complete = done; };
+    }
+    for (let i = 0; i < 2; i++) guest.sandbox.mpHandleRoomEvent({ ...d, fromPlayerId: 'p1' });
+    if (!complete) assert.equal(guest.ref.MP.waitingCombatInit, true);
+    const init = host.sent.filter(m => m.event === 'COMBAT_INIT');
+    assert.equal(init.length, 1);
+    guest.sandbox.mpHandleCombatEvent({ ...init[0], fromPlayerId: 'p1' });
+    if (complete) {
+      assert.ok(guest.ref.MP.queuedCombatInit);
+      complete();
+      assert.equal(guest.ref.MP.queuedCombatInit, null);
+    }
+    await new Promise(resolve => setImmediate(resolve));
+    for (const client of [host, guest]) assert.equal(client.ref.getScreen(), 'scr-combat');
+  }
+
   // A5. Shared adoption and repeatable event actions preserve the pre-event checkpoint.
   {
     const host = makeSandbox();
@@ -839,6 +1007,7 @@ function sendGuestCheckpoint(host, guest) {
     host.sent.length = 0;
     guest.sent.length = 0;
     host.getEl('ev-opts').children[0].onclick();
+    host.sandbox.mpResolveEventVotes(true);
     const decision = host.sent.find(m => m.event === 'EVENT_DECISION');
     const poodleJoined = host.sent.find(m => m.event === 'POODLE_JOINED');
     assert.ok(decision && poodleJoined);
@@ -865,6 +1034,115 @@ function sendGuestCheckpoint(host, guest) {
     assert.equal(host.ref.MP.lastSaveSnapshot.roster[1].checkpoint.phase, 'map');
   }
 
+  // Non-battle loot remains part of the opening event until the map.
+  {
+    const host = makeSandbox();
+    const H = startCheckpointRun(host, true);
+    const data = { eventId: 'ev_arena_bounty', eventSeed: 913 };
+    H.gold = 92;
+    host.sandbox.openEventFromId(data.eventId, false, data.eventSeed);
+    host.sandbox.mpSaveRoomCheckpoint('event', data);
+    host.sandbox.runEventAction('bounty_cards');
+    assert.equal(host.ref.getScreen(), 'scr-loot');
+    assert.ok(H.gold > 92);
+    host.sandbox.mpSaveAndQuit();
+    const saved = JSON.parse(host.ls.getItem(host.ref.MP_SAVE_KEY));
+    assert.equal(saved.phase, 'event');
+    assert.equal(saved.roster[0].gold, 92);
+    const fresh = makeSandbox();
+    fresh.setup(true);
+    rejoinRun(fresh, saved);
+    assertEventOpening(fresh, data);
+    assert.equal(fresh.ref.getG().gold, 92);
+  }
+
+  // Exercise shared decisions through both sides of the relay, including cached guest saves.
+  for (const action of ['arena_flee', 'poodle_adopt', 'poodle_fight', 'guest_first']) {
+    const host = makeSandbox();
+    const guest = makeSandbox();
+    const data = { eventId: action === 'arena_flee' ? 'ev_beast_arena' : 'ev_black_poodle', eventSeed: 231 };
+    for (const client of [host, guest]) {
+      const G = startCheckpointRun(client, client === host);
+      G.hp = 42;
+      G.gold = client === host ? 90 : 71;
+      G.potions[0] = 'pot_block';
+      G.lamentCharges = 2;
+      client.sandbox.openEventFromId(data.eventId, false, data.eventSeed);
+      client.sandbox.mpSaveRoomCheckpoint('event', data);
+    }
+    sendGuestCheckpoint(host, guest);
+    const online = () => host.sandbox.mpHandleServerMessage({ type: 'PLAYER_CONNECTION', playerId: 'p2', online: true });
+    online();
+    assert.ok(!host.sent.some(m => m.event === 'MP_RESUME_RUN'));
+    const relay = event => ({ ...host.sent.findLast(m => m.event === event), fromPlayerId: 'p1' });
+    host.getEl('ev-opts').children[action === 'poodle_fight' ? 1 : 0].onclick();
+    host.sandbox.mpResolveEventVotes(true);
+    guest.sandbox.mpHandleRoomEvent(relay('EVENT_DECISION'));
+    if (action === 'poodle_fight') {
+      guest.sandbox.mpHandleCombatEvent(relay('COMBAT_INIT'));
+      await new Promise(resolve => setImmediate(resolve));
+      for (const client of [host, guest]) {
+        assert.equal(client.ref.getScreen(), 'scr-combat');
+        const G = client.ref.getG();
+        G.hp = 9;
+        G.potions[0] = null;
+        G.lamentCharges = 0;
+        client.ref.MP.turnReadyMap = { p1: true };
+      }
+    } else if (action === 'arena_flee') {
+      for (const client of [host, guest]) {
+        assert.equal(client.ref.getScreen(), 'scr-loot');
+        assert.equal(client.ref.getG().gold, 0);
+      }
+    } else {
+      assert.equal(host.getEl('ev-result').style.display, 'block');
+      if (action === 'guest_first') {
+        guest.sandbox.finishNode();
+        assert.equal(sendGuestCheckpoint(host, guest).checkpoint.phase, 'map');
+        assert.equal(host.ref.MP.lastSaveSnapshot.roster[1].checkpoint.phase, 'event');
+        assert.ok(!host.ref.MP.lastSaveSnapshot.roster[1].relics.includes('rel_black_poodle'));
+      }
+    }
+    const opening = host.ref.MP.lastSaveSnapshot;
+    assert.equal(opening.phase, 'event');
+    assert.equal(opening.roster[0].gold, 90);
+    if (action === 'guest_first' || action === 'arena_flee') {
+      host.ref.setG(null);
+      rejoinRun(host, opening);
+    } else {
+      guest.ref.setG(null);
+      rejoinRun(guest, opening);
+      online();
+    }
+    assert.ok(relay('MP_RESUME_RUN').payload);
+    guest.sandbox.mpHandleRoomEvent(relay('MP_RESUME_RUN'));
+    for (const client of [host, guest]) {
+      assertEventOpening(client, data);
+      const G = client.ref.getG();
+      assert.equal(G.sharedEvent, data.eventId);
+      assert.equal(G.gold, client === host ? 90 : 71);
+      assert.equal(G.hp, 42);
+      assert.equal(G.potions[0], 'pot_block');
+      assert.equal(G.lamentCharges, 2);
+      assert.ok(!G.relics.includes('rel_black_poodle'));
+      assert.equal(Object.keys(client.ref.MP.turnReadyMap).length, 0);
+    }
+    if (action === 'poodle_fight') {
+      assert.ok(host.sent.some(m => m.type === 'RESET_TURN_READY'));
+      host.getEl('ev-opts').children[1].onclick();
+      host.sandbox.mpResolveEventVotes(true);
+      await new Promise(resolve => setImmediate(resolve));
+      host.sandbox.winCombat();
+      const won = host.ref.MP.lastSaveSnapshot;
+      assert.equal(won.phase, 'loot');
+      assert.ok(won.roomData.battle && won.battleVictory);
+      guest.ref.setG(null);
+      rejoinRun(guest, won);
+      assert.equal(guest.ref.getScreen(), 'scr-loot');
+      assert.ok(guest.ref.getG().lootState.battle);
+    }
+  }
+
   // A shared event decision can arrive while the guest is disconnected.
   {
     const host = makeSandbox();
@@ -878,7 +1156,10 @@ function sendGuestCheckpoint(host, guest) {
     }
     sendGuestCheckpoint(host, guest);
     host.getEl('ev-opts').children[0].onclick();
-    assert.equal(host.ref.MP.lastSaveSnapshot.phase, 'loot');
+    host.sandbox.mpResolveEventVotes(true);
+    assert.equal(host.ref.MP.lastSaveSnapshot.phase, 'event');
+    host.sandbox.openMainMap(true);
+    assert.equal(host.ref.MP.lastSaveSnapshot.phase, 'map');
     rejoinRun(guest, host.ref.MP.lastSaveSnapshot);
     assert.strictEqual(guest.ref.getG(), G);
     assert.equal(guest.ref.getScreen(), 'scr-loot');
@@ -892,8 +1173,13 @@ function sendGuestCheckpoint(host, guest) {
     H.hp = 40;
     const maxHp = H.maxHp;
     const eventData = { eventId: 'ev_royal_bath', eventSeed: 452 };
+    const guest = makeSandbox();
+    startCheckpointRun(guest, false);
+    guest.sandbox.openEventFromId(eventData.eventId, false, eventData.eventSeed);
+    guest.sandbox.mpSaveRoomCheckpoint('event', eventData);
     host.sandbox.openEventFromId(eventData.eventId, false, eventData.eventSeed);
     host.sandbox.mpSaveRoomCheckpoint('event', eventData);
+    sendGuestCheckpoint(host, guest);
     const opening = host.ref.MP.lastSaveSnapshot;
     host.sandbox.runEventAction('bath_soak');
     host.sandbox.runEventAction('bath_soak');
@@ -907,13 +1193,22 @@ function sendGuestCheckpoint(host, guest) {
     rejoinRun(fresh, opening);
     assert.equal(fresh.ref.getScreen(), 'scr-event');
     assert.equal(fresh.ref.getG().eventSeed, eventData.eventSeed);
-    assert.equal(fresh.ref.getG().bathVisits, 0);
+    assertEventOpening(fresh, eventData);
     assert.equal(fresh.ref.getG().hp, 40);
     assert.equal(fresh.ref.getG().maxHp, maxHp);
     host.sandbox.runEventAction('leave');
     host.sandbox.finishNode();
     assert.equal(host.ref.MP.lastSaveSnapshot.phase, 'map');
     assert.equal(host.ref.MP.lastSaveSnapshot.roster[0].maxHp, maxHp + 5);
+    const map = JSON.parse(JSON.stringify(host.ref.MP.lastSaveSnapshot));
+    assert.deepEqual(map.nodeEventData, eventData);
+    delete map.roster[1].eventData;
+    const late = makeSandbox();
+    late.setup(false);
+    rejoinRun(late, map);
+    assert.equal(late.ref.getScreen(), 'scr-event');
+    assert.equal(late.ref.getG().eventSeed, eventData.eventSeed);
+    assert.equal(late.ref.getG().bathVisits, 0);
   }
 
   // A delayed guest shop sync can never substitute the host's shelves.

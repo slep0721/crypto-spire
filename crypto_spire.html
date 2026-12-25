@@ -543,6 +543,245 @@ body.fast-mode .screen.active { animation-duration: 0.11s; }
 }
 .sts-choice-bar:disabled, .sts-choice-bar.is-unavailable { opacity: 0.55; cursor: not-allowed; }
 .sts-choice-bar.is-unavailable:hover { transform: none; border-color: #59727a; border-left-color: #bfa26a; }
+.sts-choice-bar { position: relative; overflow: hidden; }
+.sts-choice-bar[data-event-action]::after {
+  content: ''; position: absolute; left: 0; bottom: 0; height: 3px;
+  width: var(--mp-vote-pct, 0%);
+  background: linear-gradient(90deg, rgba(251, 191, 36, 0.55), rgba(56, 189, 248, 0.85));
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.45);
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  pointer-events: none;
+}
+.sts-choice-bar.is-voted {
+  border-color: #fcd34d;
+  border-left-color: #fde68a;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.68), inset 0 0 18px rgba(251, 191, 36, 0.16);
+}
+.sts-choice-bar.is-lottery-focus {
+  border-color: #38bdf8 !important;
+  border-left-color: #e0f2fe !important;
+  background: linear-gradient(100deg, rgba(14, 116, 144, 0.45), rgba(30, 58, 82, 0.92) 72%, rgba(56, 42, 32, 0.9)) !important;
+  box-shadow: 0 0 0 1px rgba(125, 211, 252, 0.7), 0 0 18px rgba(56, 189, 248, 0.42), inset 0 0 16px rgba(56, 189, 248, 0.18) !important;
+  transform: translate3d(5px, 0, 0) !important;
+  opacity: 1 !important;
+}
+.sts-choice-bar.is-lottery-winner {
+  border-color: #fde047 !important;
+  border-left-color: #fef9c3 !important;
+  background: linear-gradient(100deg, rgba(180, 83, 9, 0.48), rgba(66, 46, 18, 0.94) 68%, rgba(42, 32, 20, 0.94)) !important;
+  box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.9), 0 0 26px rgba(250, 204, 21, 0.55), inset 0 0 24px rgba(253, 224, 71, 0.22) !important;
+  transform: translate3d(6px, 0, 0) scale(1.01) !important;
+  opacity: 1 !important;
+  animation: mpLotteryWinnerPulse 0.65s ease-in-out infinite alternate;
+}
+.sts-choice-bar.is-lottery-dim { opacity: 0.36 !important; filter: saturate(0.5); }
+.mp-ev-vote-pins {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+  margin-top: 0; padding-top: 0;
+}
+.mp-ev-vote-pins:not(:empty) {
+  margin-top: 8px; padding-top: 7px;
+  border-top: 1px dashed rgba(216, 181, 102, 0.26);
+}
+.mp-ev-vote-odds-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 7px; border-radius: 999px;
+  font-size: 0.72rem; font-weight: 800; letter-spacing: 0.02em;
+  color: #fde68a; background: rgba(120, 53, 15, 0.42);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  white-space: nowrap; flex-shrink: 0;
+}
+.mp-ev-vote-odds-pill.is-split {
+  color: #e0f2fe; background: rgba(12, 74, 110, 0.58);
+  border-color: rgba(56, 189, 248, 0.55);
+}
+.mp-ev-vote-pin {
+  --pin-color: #e8c76e;
+  --pin-bg: #1e1810;
+  --pin-glow: rgba(232, 199, 110, 0.35);
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 2px 8px 2px 2px; border-radius: 999px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(28, 25, 23, 0.94));
+  border: 1.5px solid var(--pin-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55), 0 0 8px var(--pin-glow);
+  color: #f8fafc; font-size: 0.76rem; font-weight: 700; line-height: 1.1;
+  max-width: 100%; overflow: hidden;
+}
+.mp-ev-vote-pin.is-me {
+  border-color: #fde047;
+  box-shadow: 0 0 0 1px rgba(254, 240, 138, 0.55), 0 0 12px rgba(250, 204, 21, 0.42), 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+.mp-ev-vote-pin.is-pop {
+  animation: mpVotePopIn 0.28s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+.mp-ev-head {
+  width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--pin-bg); border: 1.5px solid var(--pin-color);
+  overflow: hidden; box-shadow: inset 0 0 6px rgba(0,0,0,0.65);
+}
+.mp-ev-head svg { width: 100%; height: 100%; display: block; }
+.mp-ev-crown { font-size: 0.68rem; line-height: 1; margin-right: -2px; flex-shrink: 0; }
+.mp-ev-name {
+  max-width: 86px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: #f1f5f9;
+}
+.mp-ev-me-tag {
+  font-size: 0.64rem; color: #fde047; font-weight: 900; flex-shrink: 0;
+}
+#mp-event-vote-bar {
+  color: #fde68a; line-height: 1.5; margin-bottom: 10px;
+  padding: 9px 12px; border-radius: 8px;
+  background: linear-gradient(135deg, rgba(17, 24, 39, 0.92), rgba(30, 25, 19, 0.92));
+  border: 1px solid rgba(216, 181, 102, 0.42);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 244, 218, 0.08);
+  overflow-wrap: anywhere;
+}
+#mp-event-vote-bar[hidden] { display: none; }
+#mp-event-vote-bar .mp-mini-btn { margin-top: 6px; margin-left: 0; }
+.mp-ev-bar-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 6px 10px; font-size: 0.84rem;
+}
+.mp-ev-bar-players {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+}
+.mp-ev-bar-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 1px 7px 1px 2px; border-radius: 999px;
+  font-size: 0.72rem; font-weight: 700;
+  background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(148, 163, 184, 0.35);
+  color: #cbd5e1;
+}
+.mp-ev-bar-chip.has-voted {
+  border-color: rgba(74, 222, 128, 0.65); color: #dcfce7;
+  background: rgba(20, 83, 45, 0.38);
+}
+.mp-ev-bar-chip-head {
+  width: 17px; height: 17px; border-radius: 50%; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #141926; flex-shrink: 0;
+}
+.mp-ev-bar-chip-head svg { width: 100%; height: 100%; display: block; }
+.mp-ev-odds-wrap { margin-top: 7px; }
+.mp-ev-odds-strip {
+  display: flex; width: 100%; height: 7px; border-radius: 999px; overflow: hidden;
+  background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(255, 255, 255, 0.12);
+  gap: 1px;
+}
+.mp-ev-odds-seg { height: 100%; transition: width 0.25s ease; }
+.mp-ev-odds {
+  margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px 10px;
+  font-size: 0.75rem; color: #e2e8f0;
+}
+.mp-ev-odds-item { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.mp-ev-odds-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.mp-ev-odds-pct { color: #fde68a; font-weight: 800; }
+
+/* 加權選項抽選輪盤舞台 */
+.mp-lottery-stage {
+  margin-bottom: 12px; padding: 12px 14px 14px; border-radius: 10px;
+  background: radial-gradient(ellipse at 50% 38%, rgba(30, 58, 95, 0.55), rgba(11, 15, 26, 0.96) 72%);
+  border: 1.5px solid rgba(216, 181, 102, 0.65);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72), 0 0 22px rgba(56, 189, 248, 0.2), inset 0 0 22px rgba(0, 0, 0, 0.55);
+  animation: mpVotePopIn 0.24s cubic-bezier(0.22, 1.25, 0.36, 1) both;
+}
+.mp-lottery-stage.is-locked {
+  border-color: #fde047;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.76), 0 0 32px rgba(250, 204, 21, 0.38), inset 0 0 26px rgba(250, 204, 21, 0.14);
+}
+.mp-lottery-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 8px; font-size: 0.84rem; font-weight: 800; color: #e0f2fe;
+}
+.mp-lottery-stage.is-locked .mp-lottery-head { color: #fef08a; }
+.mp-lottery-seed {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem; color: #7dd3fc; letter-spacing: 0.08em;
+  padding: 2px 7px; border-radius: 999px;
+  background: rgba(8, 47, 73, 0.65); border: 1px solid rgba(56, 189, 248, 0.38);
+}
+.mp-lottery-body {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 18px;
+}
+.mp-lottery-wheel-wrap {
+  position: relative; width: 210px; height: 210px; flex-shrink: 0;
+  display: grid; place-items: center;
+}
+.mp-lottery-pointer {
+  position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
+  width: 24px; height: 26px; z-index: 5; transform-origin: 50% 4px;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 6px rgba(253, 224, 71, 0.7));
+  pointer-events: none;
+}
+.mp-lottery-pointer.is-tick { animation: mpLotteryTick 0.12s ease-out; }
+.mp-lottery-rotor {
+  width: 100%; height: 100%; display: block; will-change: transform;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.65));
+}
+.mp-lottery-hub {
+  position: absolute; width: 58px; height: 58px; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 35% 30%, #334155, #0f172a 72%);
+  border: 2.5px solid #e8c76e;
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.85), 0 0 18px rgba(56, 189, 248, 0.35);
+  color: #f8fafc; font-size: 0.82rem; font-weight: 900; line-height: 1.05;
+  pointer-events: none; z-index: 4; text-align: center;
+}
+.mp-lottery-stage.is-locked .mp-lottery-hub {
+  background: radial-gradient(circle at 35% 30%, #fde047, #b45309 78%);
+  border-color: #fef9c3; color: #1c1917;
+  box-shadow: 0 0 0 3px rgba(28, 25, 23, 0.9), 0 0 26px rgba(250, 204, 21, 0.75);
+}
+.mp-lottery-hub small { font-size: 0.56rem; font-weight: 800; opacity: 0.9; letter-spacing: 0.04em; }
+.mp-lottery-legend {
+  flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 6px;
+}
+.mp-lottery-cand {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 5px 9px; border-radius: 7px;
+  background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(148, 163, 184, 0.28);
+  font-size: 0.76rem; color: #cbd5e1;
+  transition: transform 0.1s ease, border-color 0.1s ease, background 0.1s ease, opacity 0.15s ease;
+}
+.mp-lottery-cand.is-focus {
+  border-color: #38bdf8; background: rgba(14, 116, 144, 0.38); color: #f8fafc;
+  transform: translateX(3px); box-shadow: 0 0 12px rgba(56, 189, 248, 0.28);
+}
+.mp-lottery-cand.is-winner {
+  border-color: #fde047; background: rgba(146, 64, 14, 0.45); color: #fef9c3;
+  transform: translateX(4px); box-shadow: 0 0 16px rgba(250, 204, 21, 0.42);
+}
+.mp-lottery-cand.is-dim { opacity: 0.42; }
+.mp-lottery-cand-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.mp-lottery-cand-title {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700;
+}
+.mp-lottery-cand-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+.mp-lottery-cand-heads { display: inline-flex; align-items: center; }
+.mp-lottery-cand-heads .mp-ev-head { width: 18px; height: 18px; margin-left: -4px; }
+.mp-lottery-cand-heads .mp-ev-head:first-child { margin-left: 0; }
+@keyframes mpVotePopIn {
+  0% { opacity: 0; transform: scale(0.72) translateY(3px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes mpLotteryTick {
+  0% { transform: translateX(-50%) rotate(0deg); }
+  45% { transform: translateX(-50%) rotate(-18deg); }
+  100% { transform: translateX(-50%) rotate(0deg); }
+}
+@keyframes mpLotteryWinnerPulse {
+  0% { filter: brightness(1); }
+  100% { filter: brightness(1.16); }
+}
+@media (max-width: 600px) {
+  .mp-ev-vote-pin { padding: 2px 6px 2px 2px; gap: 4px; font-size: 0.7rem; }
+  .mp-ev-head { width: 20px; height: 20px; }
+  .mp-ev-name { max-width: 64px; }
+  .mp-ev-vote-odds-pill { font-size: 0.68rem; padding: 1px 6px; }
+  .mp-lottery-wheel-wrap { width: 182px; height: 182px; }
+  .mp-lottery-hub { width: 50px; height: 50px; font-size: 0.74rem; }
+}
 .txt-good { color: #8ad692; }
 .txt-bad { color: #e8908a; }
 
@@ -6720,14 +6959,49 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
 
 /* 共享地圖投票圖釘與底部小隊列 */
 .mp-vote-pins {
-  position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
-  display: inline-flex; gap: 2px; pointer-events: none; z-index: 6;
+  position: absolute; top: -24px; left: 50%; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 3px; pointer-events: none; z-index: 6;
+  white-space: nowrap;
 }
 .mp-vote-chip {
-  width: 18px; height: 18px; border-radius: 50%;
-  background: rgba(15, 23, 42, 0.95); border: 1.5px solid #fde047;
-  font-size: 0.62rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+  --chip-color: #e8c76e;
+  --chip-bg: #1e1810;
+  --chip-glow: rgba(232, 199, 110, 0.55);
+  position: relative;
+  width: 24px; height: 24px; border-radius: 50%; padding: 0;
+  background: radial-gradient(circle at 38% 30%, rgba(255,255,255,0.12), var(--chip-bg) 72%);
+  border: 2px solid var(--chip-color);
+  display: inline-flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.85), 0 0 8px var(--chip-glow);
+  animation: mpVotePopIn 0.26s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+.mp-vote-chip svg { width: 100% !important; height: 100% !important; display: block; border-radius: 50%; }
+.mp-vote-chip.is-me {
+  z-index: 3; transform: scale(1.08);
+  box-shadow: 0 0 0 1.5px #fef08a, 0 0 12px rgba(250, 204, 21, 0.82), 0 3px 8px rgba(0, 0, 0, 0.9);
+}
+.mp-vote-chip.is-host::after {
+  content: '👑'; position: absolute; top: -9px; left: 50%; transform: translateX(-50%);
+  font-size: 9px; line-height: 1; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.95));
+  pointer-events: none;
+}
+.mp-vote-chip-idx {
+  position: absolute; right: -4px; bottom: -4px;
+  min-width: 11px; height: 11px; padding: 0 2px; border-radius: 999px;
+  background: #0f172a; border: 1px solid var(--chip-color);
+  color: #f8fafc; font-size: 7px; font-weight: 900; line-height: 9px;
+  display: inline-flex; align-items: center; justify-content: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.9);
+}
+.mp-vote-chip.is-me .mp-vote-chip-idx {
+  background: #facc15; color: #1c1917; border-color: #fef9c3;
+}
+.mp-vote-pins.is-crowded { gap: 0; }
+.mp-vote-pins.is-crowded .mp-vote-chip + .mp-vote-chip { margin-left: -4px; }
+@media (max-width: 640px), (pointer: coarse) {
+  .mp-vote-pins { top: -22px; }
+  .mp-vote-chip { width: 22px; height: 22px; border-width: 1.8px; }
+  .mp-vote-chip.is-host::after { top: -8px; font-size: 8px; }
 }
 .map-node.mp-voted-mine {
   filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.85));
@@ -7015,8 +7289,6 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
 }
 
 /* 圖例固定在地圖下方，保留一列投票與返回按鈕。 */
-.mp-vote-chip svg { width:100% !important; height:100% !important; }
-.mp-vote-chip { width:22px; height:22px; background:#161723; padding:0; }
 #scr-map:has(#mp-map-bar:not([hidden])) .map-shell { padding-bottom: 60px; }
 #scr-map:has(#mp-map-bar:not([hidden])) .ribbon-btn { bottom: calc(56px + var(--safe-b)); }
 @media (max-width: 900px), (max-height: 600px), (pointer:coarse) {
@@ -7693,6 +7965,7 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
           <div class="ev-cg-frame" id="ev-cg-frame"></div>
           <div>
             <p id="ev-story" style="color:#e2e8f0;line-height:1.72;font-size:0.98rem;margin:0 0 18px;"></p>
+            <div id="mp-event-vote-bar" hidden aria-live="polite"></div>
             <div id="ev-opts" style="display:flex;flex-direction:column;gap:10px;"></div>
             <div id="ev-result" style="display:none;margin-top:8px;"></div>
           </div>
@@ -8660,6 +8933,64 @@ function heroSpriteMarkup(heroId) {
       <rect x="14" y="14" width="8" height="8" fill="#e0f2fe"/>
     </g>
   </svg>`;
+}
+
+let heroHeadSerial = 0;
+function getHeroHeadSVG(heroId) {
+  const prefix = 'hh' + (++heroHeadSerial) + '-';
+  let svg;
+  if (heroId === 'DES') {
+    svg = `<svg viewBox="20 5 80 80" width="100%" height="100%" aria-hidden="true">
+      <defs>
+        <linearGradient id="helm" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef3c7"/><stop offset="44%" stop-color="#d97706"/><stop offset="100%" stop-color="#5c2808"/></linearGradient>
+        <radialGradient id="eyeG" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
+        <radialGradient id="bg" cx="50%" cy="46%" r="58%"><stop offset="0%" stop-color="#78350f" stop-opacity="0.72"/><stop offset="100%" stop-color="#17100b"/></radialGradient>
+      </defs>
+      <rect x="20" y="5" width="80" height="80" fill="url(#bg)"/>
+      <path d="M48 34 C29 40 24 62 32 76 L46 66 Z" fill="#cbd5e1" stroke="#334155" stroke-width="2.2"/>
+      <path d="M46 20 L66 32 L89 14 L92 48 L70 64 L46 50 Z" fill="url(#helm)" stroke="#2b1203" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M66 32 L70 64" stroke="#78350f" stroke-width="2.2" opacity="0.72"/>
+      <path d="M51 30 L61 28 M76 26 L84 22" stroke="#fef3c7" stroke-width="2.2" opacity="0.78"/>
+      <ellipse cx="76" cy="41" rx="13" ry="8" fill="url(#eyeG)"/>
+      <path d="M52 40 L64 44 L59 48 Z M70 43 L86 37 L83 45 Z" fill="#fef08a"/>
+    </svg>`;
+  } else if (heroId === '3DES') {
+    svg = `<svg viewBox="38 1 60 60" width="100%" height="100%" aria-hidden="true">
+      <defs>
+        <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ddd6fe"/><stop offset="38%" stop-color="#6d28d9"/><stop offset="100%" stop-color="#1e1b4b"/></linearGradient>
+        <radialGradient id="glow" cx="50%" cy="55%" r="52%"><stop offset="0%" stop-color="#f0abfc" stop-opacity="0.85"/><stop offset="100%" stop-color="#7e22ce" stop-opacity="0"/></radialGradient>
+        <radialGradient id="bg" cx="50%" cy="46%" r="58%"><stop offset="0%" stop-color="#4c1d95" stop-opacity="0.78"/><stop offset="100%" stop-color="#110a22"/></radialGradient>
+      </defs>
+      <rect x="38" y="1" width="60" height="60" fill="url(#bg)"/>
+      <circle cx="68" cy="36" r="24" fill="url(#glow)"/>
+      <path d="M47 22 L68 10 L89 22 L87 52 L49 52 Z" fill="url(#steel)" stroke="#140726" stroke-width="2.8" stroke-linejoin="round"/>
+      <path d="M68 10 V52" stroke="#e9d5ff" stroke-width="2" opacity="0.58"/>
+      <rect x="53" y="32" width="30" height="8.5" rx="3.5" fill="#140726"/>
+      <rect x="56" y="34.5" width="24" height="4" rx="2" fill="#f0abfc"/>
+      <line x1="59" y1="36.5" x2="77" y2="36.5" stroke="#fdf4ff" stroke-width="1.3" opacity="0.9"/>
+    </svg>`;
+  } else {
+    svg = `<svg viewBox="34 5 68 68" width="100%" height="100%" aria-hidden="true">
+      <defs>
+        <linearGradient id="facet" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="50%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0c4a6e"/></linearGradient>
+        <radialGradient id="aura" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.9"/><stop offset="100%" stop-color="#0284c7" stop-opacity="0"/></radialGradient>
+        <radialGradient id="bg" cx="50%" cy="48%" r="58%"><stop offset="0%" stop-color="#0369a1" stop-opacity="0.74"/><stop offset="100%" stop-color="#061626"/></radialGradient>
+      </defs>
+      <rect x="34" y="5" width="68" height="68" fill="url(#bg)"/>
+      <circle cx="68" cy="39" r="28" fill="url(#aura)"/>
+      <polygon points="68,12 94,39 68,66 42,39" fill="#0b1524" stroke="#38bdf8" stroke-width="3.2" stroke-linejoin="round"/>
+      <polygon points="68,22 83,39 68,56 53,39" fill="url(#facet)" stroke="#bae6fd" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="68" cy="39" r="7.5" fill="#e0f2fe"/>
+      <circle cx="68" cy="39" r="3.4" fill="#ffffff"/>
+    </svg>`;
+  }
+  return svg.replace(/(id="|url\(#)([\w-]+)/g, '$1' + prefix + '$2');
+}
+
+function getHeroHeadTheme(heroId) {
+  if (heroId === '3DES') return { color: '#c084fc', bg: '#160d29', glow: 'rgba(192,132,252,0.58)' };
+  if (heroId === 'AES')  return { color: '#38bdf8', bg: '#081b2b', glow: 'rgba(56,189,248,0.58)' };
+  return { color: '#f5c84c', bg: '#1f150c', glow: 'rgba(245,200,76,0.58)' };
 }
 
 function getWhaleSVG() {
@@ -13965,6 +14296,7 @@ function upgradeCardObj(c) {
 }
 
 function showScreen(id) {
+  if (currentScreenId === 'scr-event' && id !== 'scr-event' && G?.isMultiplayer) mpResetEventVote();
   const prevId = currentScreenId;
   currentScreenId = id;
   const intro = document.getElementById('act-intro');
@@ -17911,7 +18243,7 @@ async function applyCombatPotion(p, targetEnemyIdx) {
     }
   }
 
-  if (allEnemiesDefeated(C.enemies)) {
+  if (canResolveLocalVictory(C)) {
     await sleep(300);
     if (token !== actionToken) return;
     isBusy = false;
@@ -20013,6 +20345,7 @@ function enterMapNode(nodeId, opts = {}) {
   const runRng = (typeof getRunRng === 'function') ? getRunRng() : Math.random;
   const nd = G.map.nodes[nodeId];
   if (!nd || nd.visited) return;
+  if (G.isMultiplayer) { mpResetEventVote(); G._mpEventDecisions = []; }
   G._shopData = null;
   G._returnBattleLoot = null;
   G._mpBattleVictory = null;
@@ -21168,7 +21501,7 @@ async function startCombatFromSnapshot(roomData) {
   if (G.relics.includes('rel_hourglass')) {
     G.combat.enemies.forEach(e => { if (e.hp > 0) hitEnemy(e, 3, true); });
     renderCombat();
-    if (allEnemiesDefeated(G.combat.enemies)) { isBusy = false; winCombat(); return; }
+    if (canResolveLocalVictory(G.combat)) { isBusy = false; winCombat(); return; }
   }
 
   applyRiftPhaseRuleToPlayer(G.combat);
@@ -21176,7 +21509,7 @@ async function startCombatFromSnapshot(roomData) {
   const initDraw = BASE_TURN_DRAW + (G.relics.includes('rel_ip') ? 1 : 0) + (G.relics.includes('rel_wang_draw') ? 2 : 0) + (G.relics.includes('rel_des_56key_prism') ? 1 : 0) + leeShadesTurn1Draw;
   await drawCardsAnimated(Math.max(initDraw, innateCards.length), token, Math.max(HAND_LIMIT, innateCards.length), BASE_TURN_DRAW);
   if (token !== actionToken) return;
-  if (allEnemiesDefeated(G.combat.enemies)) { isBusy = false; winCombat(); return; }
+  if (canResolveLocalVictory(G.combat)) { isBusy = false; winCombat(); return; }
 
   // 事件遺物：秘典索引（開戰將 1 張隨機 0 費本職業能力牌加入手牌）
   if (G.relics.includes('rel_enchiridion')) {
@@ -22799,6 +23132,7 @@ async function triggerCombatDefeat(token = actionToken) {
       isBusy = false;
       const C = G.combat;
       if (C?.resolvingRound) {
+        if (!MP.isHost && C.beforeEnemyPhase) mpSendEndTurnDone(C);
         C.resolvingRound = false;
         // 回合末詛咒使房主倒下時，仍須替全隊結算這一輪。
         if (MP.isHost && C.beforeEnemyPhase) await mpRunHostEnemyTurnWhileDowned();
@@ -25467,6 +25801,44 @@ function allEnemiesDefeated(enemies) {
   return enemies.every(enemy => (enemy.hp <= 0 || enemy.escaped) && !enemy.coreBurstTurn);
 }
 
+// A guest may have killed the last visible enemy while the host is spawning its successors.
+function canResolveLocalVictory(C) {
+  return !(G.isMultiplayer && !MP.isHost && MP.connected && !C._mpVictoryConfirmed)
+    && allEnemiesDefeated(C.enemies);
+}
+
+// Both local hits and remote deltas publish the completed roster through their normal hit sync.
+function releasePuppets(C, e, el) {
+  if (e.behavior !== 'hc_puppeteer' || e._splitTriggered) return;
+  e._splitTriggered = true;
+  const hard = (G.ascension || 0) >= 4;
+  const pTmpl = getEnemyTmpl('en_hc_puppet');
+  if (pTmpl) {
+    markEnemiesSeen(['en_hc_puppet']);
+    const partyCount = G.isMultiplayer ? Math.max(1, Math.min(4, mpOnlinePlayerCount() || MP.players.length || 1)) : 1;
+    const pScale = G.isMultiplayer ? mpGetPartyHpScale('enemy', partyCount) : 1;
+    const pBlockScale = G.isMultiplayer ? mpGetPartyBlockScale(partyCount) : 1;
+    for (let k = 0; k < 2; k++) {
+      const pHp = hard ? 22 : 17;
+      const puppet = {
+        ...pTmpl,
+        uid: Math.random().toString(36).slice(2),
+        name: k === 0 ? '失控木偶・甲' : '失控木偶・乙',
+        hp: pHp, maxHp: pHp,
+        atk: hard ? 8 : 6, blkBase: 0,
+        block: 0, vuln: 0, weak: 0, poison: 0, str: 0,
+        artifact: 0, intangible: 0, turn: 0,
+        intent: { cat: 'stun', label: '剛斷線・眩暈', icon: '💫', tip: '剛從偶劇師斷線釋放，本回合無法行動。' }
+      };
+      if (G.isMultiplayer && partyCount >= 2) {
+        mpApplyPartyEnemyScaling(puppet, partyCount, pScale, pBlockScale);
+      }
+      C.enemies.push(puppet);
+    }
+    popUnitText(el, '🧵 斷線釋放！失控木偶 ×2', '#fde047');
+  }
+}
+
 function hitEnemy(e, dmg, ignoreBlock = false, isAttack = false, includesWeakBonus = false, vfxStyle = 'slash') {
   if (!e || e.hp <= 0 || e.escaped) return;
   const mpSnap = (G && G.isMultiplayer && MP.connected && !MP.applyingRemote)
@@ -25562,36 +25934,7 @@ function hitEnemy(e, dmg, ignoreBlock = false, isAttack = false, includesWeakBon
         });
         if (G.isMultiplayer && MP.isHost && MP.connected) mpScheduleEnemySync(true);
       }
-      if (mpHostAuth && C && e.behavior === 'hc_puppeteer' && !e._splitTriggered) {
-        e._splitTriggered = true;
-        const hard = (G.ascension || 0) >= 4;
-        const pTmpl = getEnemyTmpl('en_hc_puppet');
-        if (pTmpl) {
-          markEnemiesSeen(['en_hc_puppet']);
-          const partyCount = G.isMultiplayer ? Math.max(1, Math.min(4, mpOnlinePlayerCount() || MP.players.length || 1)) : 1;
-          const pScale = G.isMultiplayer ? mpGetPartyHpScale('enemy', partyCount) : 1;
-          const pBlockScale = G.isMultiplayer ? mpGetPartyBlockScale(partyCount) : 1;
-          for (let k = 0; k < 2; k++) {
-            const pHp = hard ? 22 : 17;
-            const puppet = {
-              ...pTmpl,
-              uid: Math.random().toString(36).slice(2),
-              name: k === 0 ? '失控木偶・甲' : '失控木偶・乙',
-              hp: pHp, maxHp: pHp,
-              atk: hard ? 8 : 6, blkBase: 0,
-              block: 0, vuln: 0, weak: 0, poison: 0, str: 0,
-              artifact: 0, intangible: 0, turn: 0,
-              intent: { cat: 'stun', label: '剛斷線・眩暈', icon: '💫', tip: '剛從偶劇師斷線釋放，本回合無法行動。' }
-            };
-            if (G.isMultiplayer && partyCount >= 2) {
-              mpApplyPartyEnemyScaling(puppet, partyCount, pScale, pBlockScale);
-            }
-            C.enemies.push(puppet);
-          }
-          popUnitText(el, '🧵 斷線釋放！失控木偶 ×2', '#fde047');
-          if (G.isMultiplayer && MP.isHost && MP.connected) mpScheduleEnemySync(true);
-        }
-      }
+      if (mpHostAuth && C) releasePuppets(C, e, el);
       if (mpHostAuth && C && (e.id === 'en_hc_boss_twin_sun' || e.id === 'en_hc_boss_twin_moon')) {
         C.enemies.forEach(other => {
           if (other !== e && other.hp > 0 && !other._eclipseAwakened &&
@@ -26068,7 +26411,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
       if (token !== actionToken) return;
       renderCombat();
     }
-    if (allEnemiesDefeated(C.enemies)) {
+    if (canResolveLocalVictory(C)) {
       await sleep(320);
       if (token !== actionToken) return;
       isBusy = false;
@@ -26875,7 +27218,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
   }
   if (isEcho) return;
 
-  if (allEnemiesDefeated(C.enemies)) {
+  if (canResolveLocalVictory(C)) {
     await sleep(320);
     if (token !== actionToken) return;
     isBusy = false;
@@ -27124,6 +27467,7 @@ async function resolveEndTurnCurses(C, token = actionToken, opts = {}) {
 
 async function resolveEnemyActions(C, token, _mpEnemyActions = [], _mpPoisonTicks = []) {
   const guest = G.isMultiplayer && !MP.isHost;
+  const waitForHost = guest && MP.connected && !C._mpVictoryConfirmed;
   // 雙手先一起卸下上一回合的盾，新給同伴的格擋才能跨過同一敵方回合。
   if (C.facingFlank) C.enemies.forEach(e => { e.block = 0; });
   for (const e of C.enemies) {
@@ -27174,7 +27518,7 @@ async function resolveEnemyActions(C, token, _mpEnemyActions = [], _mpPoisonTick
       renderCombat();
       await animSleep(170);
       if (token !== actionToken) return;
-      if (allEnemiesDefeated(C.enemies)) { isBusy = false; winCombat(); return; }
+      if (!waitForHost && allEnemiesDefeated(C.enemies)) { isBusy = false; winCombat(); return; }
       if (e.hp <= 0) continue;
     }
     let gainedIntangible = false;
@@ -27362,6 +27706,8 @@ async function resolveEnemyActions(C, token, _mpEnemyActions = [], _mpPoisonTick
             return;
           }
           if (allEnemiesDefeated(C.enemies)) {
+            // Finish phase cleanup and consume ROUND_START even after a lethal guest counter.
+            if (waitForHost) break;
             if (bossAttack) { bossAttackDone = true; await bossAttack.finish(); }
             else await animSleep(190);
             if (token !== actionToken) return;
@@ -27453,6 +27799,7 @@ async function resolveEnemyActions(C, token, _mpEnemyActions = [], _mpPoisonTick
       if (eEl) eEl.classList.remove('enemy-fleeing');
       renderCombat();
       if (allEnemiesDefeated(C.enemies)) {
+        if (waitForHost && !C.enemies.every(en => en.escaped)) continue;
         isBusy = false;
         if (C.enemies.every(en => en.escaped)) {
           showFsToast('💨 敵人全都逃跑了，這場戰鬥沒有戰利品。');
@@ -27808,6 +28155,7 @@ async function endPlayerTurn(opts = {}) {
   document.getElementById('btn-end-turn').disabled = true;
 
   const C = G.combat;
+  const awaitHostVictory = G.isMultiplayer && !MP.isHost && MP.connected && !C._mpVictoryConfirmed;
   if (G.relics.includes('rel_sha') && C.energy > 0) {
     gainPlayerBlock(C, C.energy * 5);
     popUnitText(document.getElementById('hero-unit'), `+${C.energy * 5}盾`, '#38bdf8');
@@ -27825,7 +28173,7 @@ async function endPlayerTurn(opts = {}) {
   // AES 狀態矩陣槽：回合結束時依序觸發所有【刃／盾／蝕】節點的被動效果
   await triggerAesEndOfTurnNodes(token);
   if (token !== actionToken || !G || !G.combat) return;
-  if (allEnemiesDefeated(C.enemies)) {
+  if (!awaitHostVictory && allEnemiesDefeated(C.enemies)) {
     await animSleep(180);
     if (token !== actionToken) return;
     isBusy = false;
@@ -27883,7 +28231,7 @@ async function endPlayerTurn(opts = {}) {
     renderCombat();
     await sleep(560 + Math.min(360, (etherealHand.length - 1) * 95));
     if (token !== actionToken) return;
-    if (allEnemiesDefeated(C.enemies)) {
+    if (!awaitHostVictory && allEnemiesDefeated(C.enemies)) {
       await sleep(240);
       if (token !== actionToken) return;
       isBusy = false;
@@ -27909,11 +28257,13 @@ async function endPlayerTurn(opts = {}) {
   // 回合結束後，清零明文獵手的「刻印」層數
   C.enemies.forEach(e => { if (e && e.hasImprint) e.imprint = 0; });
   renderCombat();
-  if (allEnemiesDefeated(C.enemies)) {
+  if (!awaitHostVictory && allEnemiesDefeated(C.enemies)) {
     isBusy = false;
     winCombat();
     return;
   }
+
+  if (G.isMultiplayer && MP.connected && !await mpBeginEnemyPhase(C, token)) return;
 
   // Boss 戰 BGM 於敵方第 1 回合開始時響起，營造氛圍
   if ((C.kind === 'boss' || C.kind === 'final_boss') && !C.bossBgmStarted) {
@@ -27925,7 +28275,7 @@ async function endPlayerTurn(opts = {}) {
   C.forcedSort = 0;
   C.enemyTurnVuln = C.vuln;
   await showTurnBanner('敵方回合', `第 ${C.turnNum} 回合`, token);
-  if (token !== actionToken) return;
+  if (token !== actionToken || G?.combat !== C || C._mpCombatEnded) return;
 
   // 敵人依序執行各自獨立的意圖與動畫
   C.beforeEnemyPhase = false;
@@ -27942,7 +28292,7 @@ async function endPlayerTurn(opts = {}) {
     if (C._mpCombatEnded) return;
   }
 
-  if (allEnemiesDefeated(C.enemies)) { isBusy = false; winCombat(); return; }
+  if (!awaitHostVictory && allEnemiesDefeated(C.enemies)) { isBusy = false; winCombat(); return; }
   if (G.isMultiplayer && MP.isHost && MP.connected) {
     mpBroadcastEnemyTurnResult(C.turnNum, actions, poisonTicks, C.enemies);
     mpBroadcastRoundStart(C.turnNum + 1, C.enemies);
@@ -28051,7 +28401,7 @@ async function endPlayerTurn(opts = {}) {
     }
   }
   renderCombat();
-  if (allEnemiesDefeated(C.enemies)) { isBusy = false; winCombat(); return; }
+  if (!awaitHostVictory && allEnemiesDefeated(C.enemies)) { isBusy = false; winCombat(); return; }
 
   // 橫幅：我方回合 + 第 X 回合
   await showTurnBanner('我方回合', `第 ${C.turnNum} 回合`, token);
@@ -28121,7 +28471,7 @@ async function endPlayerTurn(opts = {}) {
   if (G.relics.includes('rel_hourglass')) {
     C.enemies.forEach(e => { if (e.hp > 0) hitEnemy(e, 3, true); });
     renderCombat();
-    if (allEnemiesDefeated(C.enemies)) { isBusy = false; winCombat(); return; }
+    if (!awaitHostVictory && allEnemiesDefeated(C.enemies)) { isBusy = false; winCombat(); return; }
   }
 
   // AES 回合開始結算：偏置衰退、鑰節點回能、鏈式迴圈
@@ -28142,7 +28492,7 @@ async function endPlayerTurn(opts = {}) {
       for (let k = 0; k < C.aesLoop; k++) {
         await triggerAesNodePassive(lead, token, 0);
         if (token !== actionToken || !G || !G.combat) return;
-        if (allEnemiesDefeated(C.enemies)) { isBusy = false; winCombat(); return; }
+        if (!awaitHostVictory && allEnemiesDefeated(C.enemies)) { isBusy = false; winCombat(); return; }
       }
     }
   }
@@ -28151,7 +28501,7 @@ async function endPlayerTurn(opts = {}) {
 
   await drawCardsAnimated(BASE_TURN_DRAW + extraDraw, token, HAND_LIMIT, BASE_TURN_DRAW);
   if (token !== actionToken) return;
-  if (allEnemiesDefeated(C.enemies)) { isBusy = false; winCombat(); return; }
+  if (!awaitHostVictory && allEnemiesDefeated(C.enemies)) { isBusy = false; winCombat(); return; }
   const aiTotal = (C.powerCreativeAi || 0) + (C.powerCreativeAiUpgraded || 0);
   if (aiTotal > 0) {
     const neutralPool = availableCardTemplates().filter(c => c.hero === 'NEUTRAL' && ['common', 'uncommon', 'rare'].includes(c.rarity) && isItemUnlockedByTimeline(c));
@@ -28925,6 +29275,7 @@ function winCombat() {
       isBusy = false;
       return;
     }
+    mpCancelEnemyPhaseWait();
     C._mpCombatEnded = true;
     MP.localTurnEnded = false;
     MP.localDowned = false;
@@ -30449,8 +30800,8 @@ function arenaBounty(action) {
 function openEventFromId(evId, doSave = false, eventSeed = null) {
   const ev = GAME_DATA.events.find(e => e.id === evId) || GAME_DATA.events[0];
   G.taintedPotionEventPending = ev.id === 'ev_tainted_potion';
-  const shared = G.isMultiplayer && ['ev_black_poodle', 'ev_beast_arena'].includes(evId);
-  G.sharedEvent = shared ? evId : null;
+  const shared = G.isMultiplayer;
+  G.sharedEvent = shared ? ev.id : null;
   hideEventCardHoverPreview();
   G.eventSeed = eventSeed || ((G.floor * 2654435761 + GAME_DATA.events.indexOf(ev) + 1) >>> 0);
   document.getElementById('ev-title').textContent = ev.title;
@@ -30458,7 +30809,7 @@ function openEventFromId(evId, doSave = false, eventSeed = null) {
   const hasCardPreview = ev.opts.some(o => EVENT_ACTION_CARD_PREVIEW[o.a] || EVENT_CURSE_BY_ACTION[o.a]);
   const hasRelicPreview = ev.opts.some(o => EVENT_ACTION_RELIC_PREVIEW[o.a]);
   const storyEl = document.getElementById('ev-story');
-  storyEl.textContent = ev.story + (shared ? '（全隊同行，由房主決定。）' : '');
+  storyEl.textContent = ev.story + (shared ? '（全隊投票，意見分歧時依票數比例抽選。）' : '');
   if (hasCardPreview || hasRelicPreview) {
     const hint = document.createElement('div');
     hint.className = 'ev-preview-hint';
@@ -30478,6 +30829,10 @@ function openEventFromId(evId, doSave = false, eventSeed = null) {
     { t: '繼續泡澡', s: '最大生命 +' + (2 + G.bathVisits) + '，失去 ' + (6 + G.bathVisits) + ' 點生命', a: 'bath_soak' },
     { t: '離開浴場', s: '', a: 'leave' }
   ] : ev.opts.filter(option => option.a);
+  if (shared && !eventOptions.some(o => !eventUnavailable(o.a))) {
+    eventOptions.push({ t: '離開', s: '', a: 'leave' });
+  }
+  const ballot = shared ? mpOpenEventVote(ev.id, eventOptions) : null;
   let bountyClaimed = false;
   eventOptions.forEach(o => {
     if (ev.id === 'ev_arena_bounty') {
@@ -30487,7 +30842,7 @@ function openEventFromId(evId, doSave = false, eventSeed = null) {
     }
     const b = document.createElement('button');
     b.className = 'sts-choice-bar';
-    if (shared && !MP.isHost) b.disabled = true;
+    if (shared) b.dataset.eventAction = o.a;
     const previewCid = EVENT_ACTION_CARD_PREVIEW[o.a];
     const previewRid = EVENT_ACTION_RELIC_PREVIEW[o.a];
     const previewRel = previewRid ? GAME_DATA.relics[previewRid] : null;
@@ -30529,25 +30884,28 @@ function openEventFromId(evId, doSave = false, eventSeed = null) {
       b.addEventListener('mouseleave', hideEventCardHoverPreview);
       bindShopLongPress(b, () => openEventCardPreviewModal(null, curse.id));
     }
+    if (shared) {
+      const pins = document.createElement('span');
+      pins.className = 'mp-ev-vote-pins';
+      b.appendChild(pins);
+      ballot.buttons.set(o.a, { button: b, pins });
+    }
     b.onclick = () => {
       if (eventUnavailable(o.a)) return;
+      if (shared) {
+        hideEventCardHoverPreview();
+        return mpCastEventVote(ballot, o.a);
+      }
       if (ev.id === 'ev_arena_bounty') {
         if (bountyClaimed) return;
         bountyClaimed = true;
       }
       hideEventCardHoverPreview();
-      if (shared) {
-        if (!MP.isHost || G.sharedEvent !== evId) return;
-        if (!mpSend({ type: 'ROOM_EVENT_RELAY', event: 'EVENT_DECISION',
-          payload: { nodeId: G.currentNodeId, eventId: evId, action: o.a } })) return;
-        G.sharedEvent = null;
-      }
-      if (G.isMultiplayer && typeof mpNotifyEventChoice === 'function') mpNotifyEventChoice(ev.title, o.t);
       runEventAction(o.a);
     };
     opts.appendChild(b);
   });
-  if (!opts.querySelector('button:not([data-unavailable="1"])')) {
+  if (!shared && !opts.querySelector('button:not([data-unavailable="1"])')) {
     const leave = document.createElement('button');
     leave.className = 'sts-choice-bar';
     leave.textContent = '離開';
@@ -30556,9 +30914,11 @@ function openEventFromId(evId, doSave = false, eventSeed = null) {
   }
   if (doSave) saveFloorSnapshot('event', { eventId: ev.id, eventSeed: G.eventSeed });
   showScreen('scr-event');
+  if (shared) mpRenderEventVotes();
 }
 
 function showEventResult(msg, previewCards = []) {
+  if (G.isMultiplayer) mpResetEventVote();
   updateTopBar();
   document.getElementById('ev-opts').innerHTML = '';
   const res = document.getElementById('ev-result');
@@ -31895,6 +32255,8 @@ const MP = {
   room: null,
   players: [],
   votes: {},
+  eventVote: null,
+  eventVoteResolving: false,
   selectedNodeId: null,
   lastSyncedStateSig: '',
   syncThrottleTimer: null,
@@ -31907,6 +32269,7 @@ const MP = {
   waitingCombatInit: false,
   queuedCombatInit: null,
   roundStartWaiter: null,
+  enemyPhaseWaiter: null,
   enemySyncTimer: null,
   localTurnEnded: false,
   localDowned: false,
@@ -32111,6 +32474,10 @@ function mpBuildSaveSnapshot(phase = 'map', roomData = null) {
     }
   }
   if (!seen.has(MP.playerId) && mine) roster.push(mine);
+  const prior = MP.lastSaveSnapshot;
+  const nodeEventData = phase === 'map' && prior?.act === (G.act || 1) &&
+    prior.currentNodeId === G.currentNodeId && prior.seed === (G.mpSeed || G.runSeed || 1)
+    ? (prior.phase === 'event' ? prior.roomData : prior.nodeEventData) : null;
 
   const snap = {
     version: 1,
@@ -32136,11 +32503,13 @@ function mpBuildSaveSnapshot(phase = 'map', roomData = null) {
     usedEvents: deepClone(G.usedEvents || []),
     map: deepClone(G.map),
     roomData: roomData ? deepClone(roomData) : null,
+    ...(nodeEventData ? { nodeEventData: deepClone(nodeEventData) } : {}),
     shopOwnerId: phase === 'shop' ? MP.playerId : null,
     elitesDefeated: G.mpElitesDefeated ?? G.elitesDefeated ?? 0,
     chestOffer: phase === 'chest' ? deepClone(MP.chestOffer) : null,
     chestResult: MP.chestResult?.nodeId === G.currentNodeId ? deepClone(MP.chestResult) : null,
     battleVictory: G._mpBattleVictory || null,
+    eventDecisions: phase === 'map' ? deepClone(G._mpEventDecisions || []) : [],
     slotAssignments: { ...(MP.saveSlotAssignments || {}) },
     roster: deepClone(roster)
   };
@@ -32184,6 +32553,18 @@ function mpRelayResumeSnapshot(snap) {
   }
 }
 
+function mpIsSharedEventSnapshot(snap) {
+  return snap?.phase === 'event' && !!snap.roomData?.eventId;
+}
+
+function mpRestartSharedEventCheckpoint(snap) {
+  const restart = { ...snap, savedAt: Date.now(), battleVictory: null };
+  // 房主重新整理後已無本機戰鬥資料，伺服器仍可能保留上一回合的準備狀態。
+  mpSend({ type: 'RESET_TURN_READY' });
+  mpRelayResumeSnapshot(restart);
+  return mpRestoreFromSnapshot(restart);
+}
+
 function mpRestartCombatCheckpoint(snap) {
   if (!snap.roomData?.enemies?.length) return false;
   const restart = {
@@ -32203,6 +32584,8 @@ function mpCheckpointApplies(checkpoint, snap) {
   if (snap.phase === 'combat') {
     return checkpoint.phase === 'combat' && checkpoint.combatSeed === snap.roomData?.combatSeed;
   }
+  // 共同事件以房主離開或戰勝為準，隊友較新的本機地圖存檔也不能提前結算。
+  if (mpIsSharedEventSnapshot(snap)) return checkpoint.phase === 'event';
   if (checkpoint.phase === snap.phase) return true;
   if (MP_EPILOGUE_PHASES.has(snap.phase)) return false;
   if (checkpoint.phase === 'map') return true;
@@ -32249,6 +32632,9 @@ function mpSaveRoomCheckpoint(phase, roomData = null) {
   const nodeId = G.currentNodeId || null;
   const combatSeed = phase === 'combat' ? roomData?.combatSeed : null;
   const sameLocation = mpSameCheckpointLocation(previous, act, nodeId);
+  // 事件選項的獎勵與戰鬥仍屬於事件，直到回到地圖或取得戰勝獎勵。
+  if (sameLocation && previous.phase === 'event' &&
+      (phase === 'combat' || (phase === 'loot' && roomData?.battle === false))) return;
   const locked = sameLocation && previous.phase === phase && previous.combatSeed === combatSeed &&
     MP_LOCKED_PHASES.has(phase);
   if (!locked) {
@@ -32362,6 +32748,10 @@ function mpRestoreBattleVictory(victory) {
 
 function mpFinishSharedEventFromSnapshot(snap) {
   if (!G.sharedEvent || !['loot', 'map'].includes(snap?.phase)) return;
+  if (!snap.battleVictory && snap.eventDecisions?.length) {
+    for (const decision of snap.eventDecisions) mpApplyEventDecision(decision, true);
+    return;
+  }
   if (snap.battleVictory) {
     G.sharedEvent = null;
     mpRestoreBattleVictory(snap.battleVictory);
@@ -32377,6 +32767,7 @@ function mpFinishSharedEventFromSnapshot(snap) {
 
 function mpRestoreFromSnapshot(snap, slotAssignments = null, quietCombat = false) {
   if (!snap || !snap.map || !Array.isArray(snap.roster) || snap.roster.length === 0) return false;
+  mpResetEventVote();
   const assign = slotAssignments || snap.slotAssignments || MP.saveSlotAssignments || {};
   let entry = null;
   if (assign[MP.playerId] !== undefined && snap.roster[assign[MP.playerId]]) {
@@ -32400,7 +32791,8 @@ function mpRestoreFromSnapshot(snap, slotAssignments = null, quietCombat = false
   }
   let phase = snap.phase;
   if (mpCheckpointApplies(entry.checkpoint, snap)) phase = entry.checkpoint.phase;
-  const evData = entry.eventData || (snap.roomData?.eventId ? snap.roomData : null);
+  const evData = (phase === 'event' && mpCheckpointApplies(entry.checkpoint, snap) && entry.eventData) ||
+    (snap.roomData?.eventId ? snap.roomData : snap.nodeEventData);
   const restoredEntry = { ...deepClone(entry), playerId: MP.playerId, isHost: MP.isHost };
   if (!mpSameCheckpointLocation(restoredEntry.checkpoint, act, nodeId)) {
     restoredEntry.checkpoint = null;
@@ -32416,6 +32808,7 @@ function mpRestoreFromSnapshot(snap, slotAssignments = null, quietCombat = false
   const cap = potionCapacity({ ascension: runAsc, relics: entry.relics || [], wangPotionSlots });
   const restoredPotions = Array.from({ length: cap }, (_, i) => Array.isArray(entry.potions) ? (entry.potions[i] || null) : null);
 
+  mpCancelEnemyPhaseWait();
   actionToken++;
   isBusy = false;
   cancelCardDrag();
@@ -32487,6 +32880,7 @@ function mpRestoreFromSnapshot(snap, slotAssignments = null, quietCombat = false
     wingBootsCharges: entry.wingBootsCharges || 0,
     wangWepDebt: !!entry.wangWepDebt,
     bathVisits: entry.bathVisits || 0,
+    _mpEventDecisions: MP.isHost ? deepClone(snap.eventDecisions || []) : [],
     map: restoreRunMap(restoreSnap),
     currentNodeId: snap.currentNodeId || null,
     usedEvents: deepClone(snap.usedEvents || []),
@@ -32553,7 +32947,9 @@ function mpRestoreFromSnapshot(snap, slotAssignments = null, quietCombat = false
     if (!entry.shopData) mpSaveRoomCheckpoint('shop', G._shopData);
   } else if (phase === 'event' && evData?.eventId) {
     openEventFromId(evData.eventId, false, evData.eventSeed);
+    if (!MP.localCheckpoint) mpSaveRoomCheckpoint('event', evData);
     mpFinishSharedEventFromSnapshot(snap);
+    if (MP.eventVote && !MP.isHost) mpRequestEventVotes();
   } else if (snap.battleVictory && restoredEntry.checkpoint?.phase === 'combat' &&
       ['epilogue', 'lee_epilogue'].includes(phase)) {
     mpRestoreBattleVictory(snap.battleVictory);
@@ -33006,6 +33402,7 @@ function mpResetLocalState(statusMsg = '', statusKind = 'info', clearSession = t
   MP.rosterByPlayerId = {};
   MP.localCheckpoint = null;
   if (clearSession) mpClearSession();
+  mpCancelEnemyPhaseWait();
   if (MP.roundStartWaiter) {
     const r = MP.roundStartWaiter;
     MP.roundStartWaiter = null;
@@ -33086,7 +33483,15 @@ function mpHandleServerMessage(msg) {
         const activeCombat = currentScreenId === 'scr-combat' && G?.combat && !G.combat._mpCombatEnded;
         if (G?.isMultiplayer && !G.runRecorded && sameLocation && !activeCombat && chosen?.phase !== 'combat' &&
             (!MP_EPILOGUE_PHASES.has(chosen?.phase) || MP.localCheckpoint?.checkpoint?.phase === chosen.phase)) {
-          if (currentScreenId === 'scr-event') mpFinishSharedEventFromSnapshot(chosen);
+          if (currentScreenId === 'scr-event') {
+            mpFinishSharedEventFromSnapshot(chosen);
+            if (MP.eventVote && !MP.eventVoteResolving) {
+              MP.eventVote.votes = {};
+              mpRenderEventVotes();
+              if (MP.isHost) mpSendEventState();
+              else mpRequestEventVotes();
+            }
+          }
           if (currentScreenId === 'scr-chest' && chosen?.chestResult) {
             mpApplyChestResult(chosen.chestResult);
           }
@@ -33095,6 +33500,9 @@ function mpHandleServerMessage(msg) {
           if (MP.isHost && MP.lastSaveSnapshot && (!remoteSnap || chosen === localSnap)) {
             mpPersistAndUploadSnapshot(MP.lastSaveSnapshot);
           }
+        } else if (MP.isHost && mpIsSharedEventSnapshot(chosen)) {
+          mpRestartSharedEventCheckpoint(chosen);
+          return;
         } else if (MP.isHost && chosen?.phase === 'combat') {
           mpRestartCombatCheckpoint(chosen);
           return;
@@ -33111,6 +33519,7 @@ function mpHandleServerMessage(msg) {
       const prevStatus = MP.room?.status;
       MP.room = msg.room || MP.room;
       MP.players = Array.isArray(msg.players) ? msg.players : MP.players;
+      MP.enemyPhaseWaiter?.check();
       MP.isHost = !!(MP.room && MP.room.hostId === MP.playerId);
       if (MP.room?.votes) MP.votes = { ...MP.room.votes };
       if (MP.isHost && MP.pendingSaveToLoad && MP.room?.status === 'lobby') {
@@ -33123,6 +33532,7 @@ function mpHandleServerMessage(msg) {
       mpRenderLobby();
       mpRenderMapBar();
       mpRenderCombatBar();
+      mpRefreshEventParty();
       if (currentScreenId === 'scr-rest') mpRenderRestPanel();
       if (currentScreenId === 'scr-chest' && MP.chestOffer) mpRenderChestPanel();
       mpRefreshMapVotePins();
@@ -33135,7 +33545,9 @@ function mpHandleServerMessage(msg) {
 
     case 'PLAYER_LEFT':
       MP.players = MP.players.filter(p => p.playerId !== msg.playerId);
+      MP.enemyPhaseWaiter?.check();
       delete MP.votes[msg.playerId];
+      mpRefreshEventParty();
       showFsToast('有隊友離開了房間');
       mpCheckPartyWipeOnHost();
       mpCheckAutoResolveMapVotes();
@@ -33145,12 +33557,17 @@ function mpHandleServerMessage(msg) {
     case 'PLAYER_CONNECTION': {
       const target = MP.players.find(p => p.playerId === msg.playerId);
       if (target) target.online = !!msg.online;
+      mpRefreshEventParty();
+      MP.enemyPhaseWaiter?.check();
       if (msg.playerId === MP.room?.hostId && !msg.online) showFsToast('房主斷線，等待重新連線…');
       mpRenderLobby();
       mpRenderMapBar();
       mpRenderCombatBar();
       mpUpdateEndTurnButton();
-      if (msg.online && MP.isHost && G?.isMultiplayer && !G.runRecorded && currentScreenId === 'scr-combat' &&
+      if (msg.online && MP.isHost && G?.isMultiplayer && !G.runRecorded &&
+          mpIsSharedEventSnapshot(MP.lastSaveSnapshot) && !G._mpBattleVictory && !G.sharedEvent) {
+        mpRestartSharedEventCheckpoint(MP.lastSaveSnapshot);
+      } else if (msg.online && MP.isHost && G?.isMultiplayer && !G.runRecorded && currentScreenId === 'scr-combat' &&
           G.combat && !G.combat._mpCombatEnded && MP.lastSaveSnapshot?.phase === 'combat') {
         mpRestartCombatCheckpoint(MP.lastSaveSnapshot);
       } else if (!msg.online) {
@@ -33202,6 +33619,7 @@ function mpHandleServerMessage(msg) {
       const target = MP.players.find(p => p.playerId === msg.playerId);
       if (target && msg.state) {
         target.state = msg.state;
+        MP.enemyPhaseWaiter?.check();
         mpRenderMapBar();
         mpRenderCombatBar();
         if (currentScreenId === 'scr-rest') mpRenderRestPanel();
@@ -33239,6 +33657,7 @@ function mpHandleServerMessage(msg) {
 }
 
 function mpReturnToLobbyFromRun() {
+  mpCancelEnemyPhaseWait();
   actionToken++;
   isBusy = false;
   cancelCardDrag();
@@ -33705,6 +34124,479 @@ function startMultiplayerRun(msg) {
   showFsToast(`🌐 聯機冒險開始！（房號 ${MP.roomCode} · 路線：${getActDisplayName(1)}）`);
 }
 
+function mpResetEventVote() {
+  if (typeof MP._eventLotteryCancel === 'function') {
+    const cancel = MP._eventLotteryCancel;
+    MP._eventLotteryCancel = null;
+    cancel();
+  }
+  MP.eventVote = null;
+  MP.eventVoteResolving = false;
+  if (G) G.sharedEvent = null;
+  const bar = document.getElementById('mp-event-vote-bar');
+  if (bar) { bar.hidden = true; bar.innerHTML = ''; }
+  const stage = document.getElementById('mp-lottery-stage');
+  if (stage) stage.remove();
+}
+
+function mpOpenEventVote(eventId, options) {
+  const key = { nodeId: G.currentNodeId, eventId, voteRound: eventId === 'ev_royal_bath' ? G.bathVisits || 0 : 0 };
+  // Discarding a potion redraws this same ballot.
+  if (!mpMatchesEventVote(key, true)) {
+    MP.eventVoteResolving = false;
+    MP.eventVote = { key, votes: {}, buttons: new Map() };
+  }
+  const ballot = MP.eventVote;
+  ballot.titles = new Map(options.map(o => [o.a, o.t]));
+  if (!ballot.titles.has('leave')) ballot.titles.set('leave', '離開');
+  ballot.buttons.clear();
+  return ballot;
+}
+
+function mpMatchesEventVote(data, allowLocked = false) {
+  const key = MP.eventVote?.key;
+  return !!(key && G?.isMultiplayer && (allowLocked || !MP.eventVoteResolving) &&
+    key.nodeId === G.currentNodeId && data.nodeId === key.nodeId &&
+    data.eventId === key.eventId && data.voteRound === key.voteRound);
+}
+
+function mpCastEventVote(ballot, action) {
+  if (ballot !== MP.eventVote || !mpMatchesEventVote(ballot.key) || !MP.connected ||
+      !ballot.buttons.has(action) || eventUnavailable(action)) return false;
+  const payload = { ...ballot.key, action };
+  if (!mpSend({ type: 'ROOM_EVENT_RELAY', event: 'EVENT_VOTE', payload })) return false;
+  return mpReceiveEventVote(MP.playerId, payload);
+}
+
+function mpReceiveEventVote(playerId, payload) {
+  if (!mpMatchesEventVote(payload) || !MP.eventVote.titles.has(payload.action) ||
+      !MP.players.some(p => p.playerId === playerId && p.online !== false)) return false;
+  MP.eventVote.votes[playerId] = payload.action;
+  mpRenderEventVotes();
+  mpResolveEventVotes();
+  return true;
+}
+
+function mpRefreshEventParty() {
+  if (!MP.eventVote || MP.eventVoteResolving) return;
+  for (const id of Object.keys(MP.eventVote.votes)) {
+    if (!MP.players.some(p => p.playerId === id && p.online !== false)) delete MP.eventVote.votes[id];
+  }
+  mpRenderEventVotes();
+  mpResolveEventVotes();
+}
+
+function mpRequestEventVotes() {
+  mpSend({ type: 'ROOM_EVENT_RELAY', event: 'EVENT_VOTE_REQUEST', toPlayerId: MP.room.hostId,
+    payload: MP.eventVote.key });
+}
+
+function mpSendEventState(toPlayerId) {
+  const ballot = MP.eventVote;
+  mpSend({ type: 'ROOM_EVENT_RELAY', event: 'EVENT_VOTE_STATE', toPlayerId,
+    payload: { ...ballot?.key, votes: ballot?.votes, decisions: G._mpEventDecisions || [] } });
+}
+
+function mpEventVoteStatus() {
+  const { votes, titles } = MP.eventVote;
+  const online = MP.players.filter(p => p.online !== false);
+  const valid = {};
+  const byAction = new Map();
+  for (const { playerId } of online) {
+    const action = votes[playerId];
+    if (!titles.has(action)) continue;
+    valid[playerId] = action;
+    if (!byAction.has(action)) byAction.set(action, []);
+    byAction.get(action).push(playerId);
+  }
+  const total = Object.keys(valid).length;
+  const candidates = Array.from(byAction, ([action, voters]) => ({
+    action, title: titles.get(action), voters, count: voters.length, probability: voters.length / total
+  }));
+  return { online, votes: valid, candidates, total };
+}
+
+function mpDrawEventAction(candidates, seed) {
+  if (candidates.length === 1) return candidates[0];
+  const slots = candidates.flatMap(c => c.voters.map(() => c));
+  return slots[Math.floor(createSeededRng(seed)() * slots.length)];
+}
+
+function mpResolveEventVotes(force = false) {
+  const ballot = MP.eventVote;
+  if (!MP.isHost || !MP.connected || !ballot || !mpMatchesEventVote(ballot.key)) return false;
+  const { online, votes, candidates, total } = mpEventVoteStatus();
+  if (!total || (!force && total < online.length)) return false;
+  const isLottery = candidates.length > 1;
+  const lotterySeed = isLottery ? ((G.eventSeed ^ G.mpSeed ^ Math.imul(ballot.key.voteRound + 1, 0x9e3779b9)) >>> 0) : null;
+  const winner = mpDrawEventAction(candidates, lotterySeed);
+  const decision = { ...ballot.key, action: winner.action, winningTitle: winner.title,
+    votes, isLottery, candidates, lotterySeed };
+  MP.eventVoteResolving = true;
+  if (!mpSend({ type: 'ROOM_EVENT_RELAY', event: 'EVENT_DECISION', payload: decision })) {
+    MP.eventVoteResolving = false;
+    return false;
+  }
+  mpRunEventDecision(ballot, decision);
+  return true;
+}
+
+function mpApplyEventDecision(decision, replay = false) {
+  if (!mpMatchesEventVote(decision) || !MP.eventVote.titles.has(decision.action)) return;
+  MP.eventVoteResolving = true;
+  mpRunEventDecision(MP.eventVote, decision, replay);
+}
+
+function mpRunEventDecision(ballot, decision, replay = false) {
+  ballot.votes = { ...decision.votes };
+  (G._mpEventDecisions ||= []).push(decision);
+  mpRenderEventVotes();
+  const complete = () => {
+    if (MP.eventVote !== ballot) return;
+    mpResetEventVote();
+    hideEventCardHoverPreview();
+    const reason = eventUnavailable(decision.action);
+    if (reason) {
+      G.taintedPotionEventPending = false;
+      showEventResult('全隊選擇了「' + mpEsc(ballot.titles.get(decision.action)) + '」，但你因' + reason + '，無法執行此選項。');
+    } else runEventAction(decision.action);
+  };
+  if (decision.isLottery && !replay) mpPlayEventLotteryAnimation(decision, complete);
+  else complete();
+}
+
+const MP_LOTTERY_COLORS = ['#f59e0b', '#38bdf8', '#a855f7', '#fb7185'];
+
+function mpArcWedgePath(cx, cy, r, startDeg, endDeg) {
+  const rad = d => (d - 90) * Math.PI / 180;
+  const s = rad(startDeg), e = rad(endDeg);
+  const x1 = cx + r * Math.cos(s), y1 = cy + r * Math.sin(s);
+  const x2 = cx + r * Math.cos(e), y2 = cy + r * Math.sin(e);
+  const large = (endDeg - startDeg) > 180 ? 1 : 0;
+  return `M${cx},${cy} L${x1.toFixed(2)},${y1.toFixed(2)} A${r},${r} 0 ${large},1 ${x2.toFixed(2)},${y2.toFixed(2)} Z`;
+}
+
+function mpBuildLotterySegments(candidates) {
+  let cursor = 0;
+  return candidates.map((c, idx) => {
+    const span = c.probability * 360;
+    const seg = {
+      ...c,
+      idx,
+      color: MP_LOTTERY_COLORS[idx % MP_LOTTERY_COLORS.length],
+      startDeg: cursor,
+      endDeg: cursor + span,
+      midDeg: cursor + span / 2,
+      span
+    };
+    cursor += span;
+    return seg;
+  });
+}
+
+let mpLotSerial = 0;
+function mpBuildLotteryWheelMarkup(segments, playersById) {
+  const uid = 'mplot' + (++mpLotSerial) + '-';
+  const cx = 140, cy = 140, r = 116;
+  const clipDefs = [];
+  const wedges = segments.map(seg => {
+    const d = mpArcWedgePath(cx, cy, r, seg.startDeg, seg.endDeg);
+    const midRad = (seg.midDeg - 90) * Math.PI / 180;
+    const pctR = seg.span < 72 ? 98 : 96;
+    const px = cx + pctR * Math.cos(midRad);
+    const py = cy + pctR * Math.sin(midRad);
+    const pctText = Math.round(seg.probability * 100) + '%';
+    const voters = (seg.voters || []).map(id => playersById.get(id)).filter(Boolean);
+    const iconCount = Math.min(voters.length, 4);
+    const avR = seg.span < 65 ? 70 : 68;
+    const avatars = iconCount > 0 ? voters.slice(0, 4).map((p, vi) => {
+      const angOff = (vi - (iconCount - 1) / 2) * (seg.span < 60 ? 14 : 22);
+      const aRad = ((seg.midDeg + angOff) - 90) * Math.PI / 180;
+      const ax = cx + avR * Math.cos(aRad);
+      const ay = cy + avR * Math.sin(aRad);
+      const theme = getHeroHeadTheme(p.heroId);
+      const cid = `${uid}c${seg.idx}_${vi}`;
+      clipDefs.push(`<clipPath id="${cid}"><circle cx="10.5" cy="10.5" r="9.5"/></clipPath>`);
+      const headSvg = getHeroHeadSVG(p.heroId)
+        .replace('<svg ', '<svg x="1" y="1" width="19" height="19" ')
+        .replace('width="100%" height="100%" ', '');
+      return `<g transform="translate(${(ax - 10.5).toFixed(1)},${(ay - 10.5).toFixed(1)})">
+        <circle cx="10.5" cy="10.5" r="10.5" fill="${theme.bg}" stroke="${theme.color}" stroke-width="1.8"/>
+        <g clip-path="url(#${cid})">${headSvg}</g>
+      </g>`;
+    }).join('') : '';
+    const lineRad = (seg.startDeg - 90) * Math.PI / 180;
+    const lx = cx + r * Math.cos(lineRad), ly = cy + r * Math.sin(lineRad);
+    return `<g class="mp-wheel-seg" data-seg-idx="${seg.idx}">
+      <path d="${d}" fill="${seg.color}" fill-opacity="0.72" stroke="#0f172a" stroke-width="2.5"/>
+      <path d="${d}" fill="url(#${uid}sheen)" opacity="0.32" pointer-events="none"/>
+      <line x1="${cx}" y1="${cy}" x2="${lx.toFixed(2)}" y2="${ly.toFixed(2)}" stroke="#fde68a" stroke-width="1.6" opacity="0.68"/>
+      <text x="${px.toFixed(1)}" y="${(py + 4).toFixed(1)}" text-anchor="middle" fill="#fffbeb" font-size="${seg.span < 60 ? 12 : 14}" font-weight="900" paint-order="stroke" stroke="rgba(15,23,42,0.9)" stroke-width="3">${pctText}</text>
+      ${avatars}
+    </g>`;
+  }).join('');
+  const ticks = Array.from({ length: 24 }, (_, i) => {
+    const a = (i * 15 - 90) * Math.PI / 180;
+    const r1 = i % 3 === 0 ? 120 : 123, r2 = 128;
+    return `<line x1="${(cx + r1 * Math.cos(a)).toFixed(1)}" y1="${(cy + r1 * Math.sin(a)).toFixed(1)}" x2="${(cx + r2 * Math.cos(a)).toFixed(1)}" y2="${(cy + r2 * Math.sin(a)).toFixed(1)}" stroke="${i % 3 === 0 ? '#fde68a' : '#94a3b8'}" stroke-width="${i % 3 === 0 ? 2 : 1.1}" opacity="${i % 3 === 0 ? 0.9 : 0.45}"/>`;
+  }).join('');
+  return `<svg class="mp-lottery-rotor" viewBox="0 0 280 280" width="100%" height="100%" aria-hidden="true">
+    <defs>
+      <radialGradient id="${uid}sheen" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0f172a" stop-opacity="0.55"/><stop offset="62%" stop-color="#ffffff" stop-opacity="0.06"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0.32"/></radialGradient>
+      <linearGradient id="${uid}rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#b45309"/><stop offset="100%" stop-color="#fde68a"/></linearGradient>
+      ${clipDefs.join('')}
+    </defs>
+    <circle cx="${cx}" cy="${cy}" r="134" fill="#0b1120" stroke="url(#${uid}rim)" stroke-width="3.5"/>
+    <circle cx="${cx}" cy="${cy}" r="118" fill="#111827" stroke="rgba(56,189,248,0.45)" stroke-width="1.5"/>
+    ${wedges}
+    ${ticks}
+  </svg>`;
+}
+
+function mpPlayEventLotteryAnimation(decision, onComplete) {
+  let finished = false;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    MP._eventLotteryCancel = null;
+    if (typeof onComplete === 'function') onComplete();
+  };
+  const winTitle = (decision && decision.winningTitle) || MP.eventVote?.titles?.get(decision?.action) || '';
+  const canAnimate = !!(
+    decision &&
+    Array.isArray(decision.candidates) &&
+    decision.candidates.length > 1 &&
+    !(typeof window !== 'undefined' && window.__MP_SKIP_LOTTERY_ANIM) &&
+    typeof requestAnimationFrame === 'function' &&
+    typeof document !== 'undefined' &&
+    currentScreenId === 'scr-event' &&
+    document.getElementById('scr-event') &&
+    document.getElementById('ev-opts')
+  );
+  if (!canAnimate) {
+    showFsToast('🎲 全隊抽中「' + winTitle + '」');
+    finish();
+    return;
+  }
+  if (typeof MP._eventLotteryCancel === 'function') {
+    const prevCancel = MP._eventLotteryCancel;
+    MP._eventLotteryCancel = null;
+    prevCancel();
+  }
+  const ballotRef = MP.eventVote;
+  const optsEl = document.getElementById('ev-opts');
+  const hostParent = optsEl.parentNode || document.getElementById('scr-event');
+  const playersById = new Map((MP.players || []).map(p => [p.playerId, p]));
+  const segments = mpBuildLotterySegments(decision.candidates);
+  const winSeg = segments.find(s => s.action === decision.action) || segments[0];
+  const seed = (decision.lotterySeed >>> 0) || 1;
+  const rng = createSeededRng((seed ^ 0x51f15e3d) >>> 0);
+  const landFrac = 0.2 + rng() * 0.6;
+  const targetDeg = winSeg.startDeg + winSeg.span * landFrac;
+  const finalAngle = 4 * 360 + ((360 - targetDeg) % 360);
+  const spinMs = 1780;
+  const holdMs = 420;
+
+  const existingStage = document.getElementById('mp-lottery-stage');
+  if (existingStage) existingStage.remove();
+
+  const stage = document.createElement('div');
+  stage.id = 'mp-lottery-stage';
+  stage.className = 'mp-lottery-stage';
+  const seedHex = '0x' + seed.toString(16).toUpperCase().padStart(8, '0').slice(0, 6);
+  const legendHtml = segments.map(seg => {
+    const heads = (seg.voters || []).slice(0, 4).map(pid => {
+      const p = playersById.get(pid);
+      if (!p) return '';
+      const t = getHeroHeadTheme(p.heroId);
+      return `<span class="mp-ev-head" style="--pin-color:${t.color};--pin-bg:${t.bg}" title="${mpEsc(p.name)}">${getHeroHeadSVG(p.heroId)}</span>`;
+    }).join('');
+    return `<div class="mp-lottery-cand" data-cand-idx="${seg.idx}" data-cand-action="${mpEsc(seg.action)}">
+      <div class="mp-lottery-cand-left">
+        <span class="mp-ev-odds-dot" style="background:${seg.color}"></span>
+        <span class="mp-lottery-cand-title">${mpEsc(seg.title)}</span>
+      </div>
+      <div class="mp-lottery-cand-right">
+        <span class="mp-lottery-cand-heads">${heads}</span>
+        <span class="mp-ev-odds-pct">${Math.round(seg.probability * 100)}%</span>
+      </div>
+    </div>`;
+  }).join('');
+  stage.innerHTML = `
+    <div class="mp-lottery-head">
+      <span class="mp-lottery-status">🎲 依投票權重隨機抽選中…</span>
+      <span class="mp-lottery-seed">SEED ${seedHex}</span>
+    </div>
+    <div class="mp-lottery-body">
+      <div class="mp-lottery-wheel-wrap">
+        <svg class="mp-lottery-pointer" viewBox="0 0 24 26" aria-hidden="true">
+          <path d="M12 24 L2 4 L12 8 L22 4 Z" fill="#fde047" stroke="#451a03" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="12" cy="7" r="2.2" fill="#fef9c3"/>
+        </svg>
+        ${mpBuildLotteryWheelMarkup(segments, playersById)}
+        <div class="mp-lottery-hub"><span>🎲</span><small>SPIN</small></div>
+      </div>
+      <div class="mp-lottery-legend">${legendHtml}</div>
+    </div>
+  `;
+  hostParent.insertBefore(stage, optsEl);
+
+  const rotor = stage.querySelector('.mp-lottery-rotor');
+  const pointer = stage.querySelector('.mp-lottery-pointer');
+  const hub = stage.querySelector('.mp-lottery-hub');
+  const statusEl = stage.querySelector('.mp-lottery-status');
+  const candEls = Array.from(stage.querySelectorAll('.mp-lottery-cand'));
+  const choiceBtns = new Map();
+  optsEl.querySelectorAll('.sts-choice-bar[data-event-action]').forEach(btn => {
+    choiceBtns.set(btn.dataset.eventAction, btn);
+  });
+
+  let rafId = 0;
+  let holdTimer = 0;
+  let lastSegIdx = -1;
+  let cancelled = false;
+
+  const clearButtonClasses = () => {
+    choiceBtns.forEach(btn => btn.classList.remove('is-lottery-focus', 'is-lottery-winner', 'is-lottery-dim'));
+  };
+  const cleanup = () => {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    if (holdTimer) { clearTimeout(holdTimer); holdTimer = 0; }
+    clearButtonClasses();
+    if (stage.parentNode) stage.remove();
+  };
+  MP._eventLotteryCancel = () => {
+    cancelled = true;
+    finished = true;
+    cleanup();
+  };
+
+  const applyFocus = segIdx => {
+    if (segIdx === lastSegIdx) return;
+    lastSegIdx = segIdx;
+    const seg = segments[segIdx];
+    candEls.forEach((el, i) => el.classList.toggle('is-focus', i === segIdx));
+    choiceBtns.forEach((btn, action) => btn.classList.toggle('is-lottery-focus', seg && action === seg.action));
+    if (pointer) {
+      pointer.classList.remove('is-tick');
+      void pointer.offsetWidth;
+      pointer.classList.add('is-tick');
+    }
+    if (hub && seg) {
+      hub.innerHTML = `<span>${Math.round(seg.probability * 100)}%</span><small>${seg.count}票</small>`;
+    }
+  };
+
+  const startTime = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+  const tick = now => {
+    if (cancelled || MP.eventVote !== ballotRef || currentScreenId !== 'scr-event') {
+      cleanup();
+      MP._eventLotteryCancel = null;
+      return;
+    }
+    const elapsed = (now || Date.now()) - startTime;
+    const t = Math.min(1, elapsed / spinMs);
+    const ease = 1 - Math.pow(1 - t, 3.6);
+    const angle = finalAngle * ease;
+    if (rotor) rotor.style.transform = `rotate(${angle.toFixed(2)}deg)`;
+    const norm = ((360 - (angle % 360)) + 360) % 360;
+    const hit = segments.find(s => norm >= s.startDeg && norm < s.endDeg) || winSeg;
+    applyFocus(hit.idx);
+    if (t < 1) {
+      rafId = requestAnimationFrame(tick);
+      return;
+    }
+    // Golden victory lock-in
+    rafId = 0;
+    stage.classList.add('is-locked');
+    if (statusEl) statusEl.textContent = `✦ 抽中「${winTitle}」`;
+    if (hub) hub.innerHTML = `<span>${Math.round(winSeg.probability * 100)}%</span><small>✓</small>`;
+    candEls.forEach((el, i) => {
+      el.classList.remove('is-focus');
+      el.classList.toggle('is-winner', i === winSeg.idx);
+      el.classList.toggle('is-dim', i !== winSeg.idx);
+    });
+    choiceBtns.forEach((btn, action) => {
+      btn.classList.remove('is-lottery-focus');
+      btn.classList.toggle('is-lottery-winner', action === decision.action);
+      btn.classList.toggle('is-lottery-dim', action !== decision.action);
+    });
+    showFsToast('🎲 全隊抽中「' + winTitle + '」');
+    holdTimer = setTimeout(() => {
+      if (cancelled || MP.eventVote !== ballotRef) {
+        cleanup();
+        MP._eventLotteryCancel = null;
+        return;
+      }
+      cleanup();
+      finish();
+    }, holdMs);
+  };
+  rafId = requestAnimationFrame(tick);
+}
+
+function mpRenderEventVotes() {
+  const ballot = MP.eventVote;
+  const bar = document.getElementById('mp-event-vote-bar');
+  if (!ballot || !bar) return;
+  const { online, votes, candidates, total } = mpEventVoteStatus();
+  const prevVotes = ballot._prevVotes || {};
+  const isSplit = candidates.length > 1;
+  const byAction = new Map(candidates.map(c => [c.action, c]));
+  const colorByAction = new Map(candidates.map((c, i) => [c.action, MP_LOTTERY_COLORS[i % MP_LOTTERY_COLORS.length]]));
+
+  for (const [action, { button, pins }] of ballot.buttons) {
+    button.disabled = MP.eventVoteResolving;
+    button.classList.toggle('is-voted', votes[MP.playerId] === action);
+    const cand = byAction.get(action);
+    const pct = cand ? +(100 * cand.probability).toFixed(1) : 0;
+    if (button.style && typeof button.style.setProperty === 'function') {
+      button.style.setProperty('--mp-vote-pct', pct + '%');
+    }
+    const voters = online.filter(p => votes[p.playerId] === action);
+    if (!voters.length) {
+      pins.innerHTML = '';
+      continue;
+    }
+    const oddsPill = `<span class="mp-ev-vote-odds-pill ${isSplit ? 'is-split' : ''}">${voters.length}票 · ${Math.round(pct)}%</span>`;
+    const badges = voters.map(p => {
+      const theme = getHeroHeadTheme(p.heroId);
+      const isMe = p.playerId === MP.playerId;
+      const isNew = prevVotes[p.playerId] !== action;
+      const crown = p.isHost ? '<span class="mp-ev-crown" title="房主">👑</span>' : '';
+      const meTag = isMe ? '<span class="mp-ev-me-tag">你</span>' : '';
+      return `<span class="mp-ev-vote-pin${isMe ? ' is-me' : ''}${isNew ? ' is-pop' : ''}" data-player-id="${mpEsc(p.playerId)}" style="--pin-color:${theme.color};--pin-bg:${theme.bg};--pin-glow:${theme.glow}" title="${mpEsc(p.name)} · ${(MP_HERO_META[p.heroId] || MP_HERO_META.DES).name}"><span class="mp-ev-head">${getHeroHeadSVG(p.heroId)}</span>${crown}<span class="mp-ev-name">${mpEsc(p.name)}</span>${meTag}</span>`;
+    }).join('');
+    pins.innerHTML = oddsPill + badges;
+  }
+  ballot._prevVotes = { ...votes };
+
+  bar.hidden = false;
+  const playersHtml = online.map(p => {
+    const voted = !!votes[p.playerId];
+    const theme = getHeroHeadTheme(p.heroId);
+    return `<span class="mp-ev-bar-chip${voted ? ' has-voted' : ''}" title="${mpEsc(p.name)}${voted ? '（已投票）' : '（等待投票）'}"><span class="mp-ev-bar-chip-head" style="background:${theme.bg};border:1px solid ${theme.color}">${getHeroHeadSVG(p.heroId)}</span>${voted ? '✓ ' : '○ '}${mpEsc(p.name)}</span>`;
+  }).join('');
+  let oddsBlock = '';
+  if (isSplit) {
+    const stripSegs = candidates.map(c =>
+      `<span class="mp-ev-odds-seg" style="width:${(100 * c.probability).toFixed(2)}%;background:${colorByAction.get(c.action)}"></span>`
+    ).join('');
+    const items = candidates.map(c =>
+      `<span class="mp-ev-odds-item"><span class="mp-ev-odds-dot" style="background:${colorByAction.get(c.action)}"></span>${mpEsc(c.title)} <span class="mp-ev-odds-pct">${Math.round(100 * c.probability)}%</span></span>`
+    ).join('');
+    oddsBlock = `<div class="mp-ev-odds-wrap"><div class="mp-ev-odds-strip">${stripSegs}</div><div class="mp-ev-odds">${items}</div></div>`;
+  }
+  bar.innerHTML = `<div class="mp-ev-bar-head"><strong>🗳 全隊投票 ${total}/${online.length}</strong><div class="mp-ev-bar-players">${playersHtml}</div></div>${oddsBlock}`;
+  if (MP.isHost && total && !MP.eventVoteResolving) {
+    const force = document.createElement('button');
+    force.className = 'mp-mini-btn primary';
+    force.textContent = '立即結算投票';
+    force.onclick = () => ballot === MP.eventVote && mpResolveEventVotes(true);
+    bar.appendChild(force);
+  }
+}
+
 function mpGetOnlineMapVoteStatus() {
   const onlineIds = MP.players.filter(p => p && p.online !== false).map(p => p.playerId);
   const validVotes = {};
@@ -33818,6 +34710,13 @@ function mpDecorateMapNode(btn, nodeId) {
 
 function mpRefreshMapVotePins() {
   if (!G || !G.isMultiplayer) return;
+  const heroCounts = {};
+  const heroSeq = new Map();
+  for (const p of MP.players) {
+    const h = p.heroId || 'DES';
+    heroCounts[h] = (heroCounts[h] || 0) + 1;
+    heroSeq.set(p.playerId, heroCounts[h]);
+  }
   const byNode = {};
   for (const [pid, nid] of Object.entries(MP.votes || {})) {
     if (!nid) continue;
@@ -33831,9 +34730,17 @@ function mpRefreshMapVotePins() {
     btn.classList.toggle('mp-voted-mine', MP.votes[MP.playerId] === nid || MP.selectedNodeId === nid);
     const pinWrap = btn.querySelector('.mp-vote-pins');
     if (!pinWrap) return;
+    pinWrap.classList.toggle('is-crowded', voters.length >= 3);
     pinWrap.innerHTML = voters.map(p => {
       const meta = MP_HERO_META[p.heroId] || MP_HERO_META.DES;
-      return `<span class="mp-vote-chip" style="border-color:${meta.color}" title="${mpEsc(p.name)} · ${meta.name}">${getStoneEmblemSVG(p.heroId)}</span>`;
+      const theme = getHeroHeadTheme(p.heroId);
+      const isMe = p.playerId === MP.playerId;
+      const dup = heroCounts[p.heroId || 'DES'] > 1;
+      const badge = dup
+        ? `<span class="mp-vote-chip-idx">${isMe ? '你' : heroSeq.get(p.playerId)}</span>`
+        : (isMe ? '<span class="mp-vote-chip-idx">你</span>' : '');
+      const cls = `mp-vote-chip${isMe ? ' is-me' : ''}${p.isHost ? ' is-host' : ''}`;
+      return `<span class="${cls}" data-player-id="${mpEsc(p.playerId)}" style="--chip-color:${theme.color};--chip-bg:${theme.bg};--chip-glow:${theme.glow}" title="${mpEsc(p.name)}${p.isHost ? '（房主）' : ''} · ${meta.name}">${getHeroHeadSVG(p.heroId)}${badge}</span>`;
     }).join('');
   });
 }
@@ -33969,6 +34876,10 @@ async function mpRunHostEnemyTurnWhileDowned() {
   try {
     const enemyActions = [], poisonTicks = [];
     C.resolvingRound = true;
+    if (MP.connected && MP.turnReadySnap?.allAliveReady) {
+      C.beforeEnemyPhase = true;
+      if (!await mpBeginEnemyPhase(C, token)) return;
+    }
     C.beforeEnemyPhase = false;
     if (!await resolveEnemyActions(C, token, enemyActions, poisonTicks)) return;
     mpBroadcastEnemyTurnResult(C.turnNum, enemyActions, poisonTicks, C.enemies);
@@ -34255,33 +35166,7 @@ function mpTriggerHostSpecialDeathAndStagger(C, e, hpBefore, el) {
         }
       });
     }
-    if (e.behavior === 'hc_puppeteer' && !e._splitTriggered) {
-      e._splitTriggered = true;
-      const hard = (G.ascension || 0) >= 4;
-      const pTmpl = getEnemyTmpl('en_hc_puppet');
-      if (pTmpl) {
-        markEnemiesSeen(['en_hc_puppet']);
-        const partyCount = Math.max(1, Math.min(4, mpOnlinePlayerCount() || MP.players.length || 1));
-        const pScale = mpGetPartyHpScale('enemy', partyCount);
-        const pBlockScale = mpGetPartyBlockScale(partyCount);
-        for (let k = 0; k < 2; k++) {
-          const pHp = hard ? 22 : 17;
-          const puppet = {
-            ...pTmpl,
-            uid: Math.random().toString(36).slice(2),
-            name: k === 0 ? '失控木偶・甲' : '失控木偶・乙',
-            hp: pHp, maxHp: pHp,
-            atk: hard ? 8 : 6, blkBase: 0,
-            block: 0, vuln: 0, weak: 0, poison: 0, str: 0,
-            artifact: 0, intangible: 0, turn: 0,
-            intent: { cat: 'stun', label: '剛斷線・眩暈', icon: '💫', tip: '剛從偶劇師斷線釋放，本回合無法行動。' }
-          };
-          if (partyCount >= 2) mpApplyPartyEnemyScaling(puppet, partyCount, pScale, pBlockScale);
-          C.enemies.push(puppet);
-        }
-        popUnitText(el, '🧵 斷線釋放！失控木偶 ×2', '#fde047');
-      }
-    }
+    releasePuppets(C, e, el);
     if (e.id === 'en_hc_boss_twin_sun' || e.id === 'en_hc_boss_twin_moon') {
       C.enemies.forEach(other => {
         if (other !== e && other.hp > 0 && !other._eclipseAwakened &&
@@ -34409,7 +35294,8 @@ function mpHandleCombatEvent(msg) {
         _mpPartyScale: payload.partyScale || 1
       };
       if (Number.isInteger(payload.elitesDefeated)) G.mpElitesDefeated = payload.elitesDefeated;
-      if ((payload.act && payload.act !== G.act) || (payload.nodeId && payload.nodeId !== G.currentNodeId)) {
+      // A guest's lottery animation can still be running when the host starts combat.
+      if (MP.eventVote || (payload.act && payload.act !== G.act) || (payload.nodeId && payload.nodeId !== G.currentNodeId)) {
         MP.queuedCombatInit = roomData;
         return;
       }
@@ -34432,16 +35318,37 @@ function mpHandleCombatEvent(msg) {
       }
       break;
     }
-    case 'REQ_SYNC':
-      if (MP.isHost && G?.combat) mpFlushEnemySync();
+    case 'END_TURN_DONE':
+    case 'REQ_SYNC': {
+      const C = G?.combat;
+      if (!MP.isHost || !C || C._mpCombatEnded) return;
+      const phase = C._mpEnemyPhaseSnapshot;
+      if (phase && phase.turnNum === (payload.turnNum ?? C.turnNum) && msg.fromPlayerId) {
+        mpSend({ type: 'COMBAT_RELAY', event: 'ENEMY_PHASE_START', toPlayerId: msg.fromPlayerId, payload: phase });
+      }
+      if (msg.event === 'REQ_SYNC') mpFlushEnemySync();
+      else if (payload.turnNum === C.turnNum && msg.fromPlayerId) {
+        C._mpEndTurnDone ??= Object.create(null);
+        C._mpEndTurnDone[msg.fromPlayerId] = C.turnNum;
+        MP.enemyPhaseWaiter?.check();
+      }
       break;
+    }
+    case 'ENEMY_PHASE_START': {
+      const C = G?.combat;
+      if (MP.isHost || !C || C._mpCombatEnded || payload.turnNum !== C.turnNum ||
+          !Array.isArray(payload.enemies) || C._mpPhaseAppliedTurn === C.turnNum) return;
+      C.pendingEnemyPhaseStart = payload;
+      MP.enemyPhaseWaiter?.check();
+      break;
+    }
     case 'ENEMY_DELTA':
       mpApplyEnemyDeltaOnHost(payload, msg.fromPlayerId);
       break;
     case 'ENEMY_SYNC':
       if (!MP.isHost && Array.isArray(payload.enemies)) {
         if (Number.isInteger(payload.elitesDefeated)) G.mpElitesDefeated = payload.elitesDefeated;
-        if (MP.roundStartWaiter && payload.turnNum > G?.combat?.turnNum) {
+        if ((MP.roundStartWaiter || MP.enemyPhaseWaiter) && payload.turnNum > G?.combat?.turnNum) {
           mpHandleCombatEvent({ event: 'ROUND_START', payload });
           return;
         }
@@ -34473,6 +35380,7 @@ function mpHandleCombatEvent(msg) {
         resolve(payload);
       } else {
         C.nextRound = payload;
+        MP.enemyPhaseWaiter?.check();
       }
       mpRenderCombatBar();
       mpUpdateEndTurnButton();
@@ -34486,6 +35394,7 @@ function mpHandleCombatEvent(msg) {
       MP.localDowned = false;
       MP.turnReadySnap = null;
       if (typeof mpCloseAllySupport === 'function') mpCloseAllySupport();
+      mpCancelEnemyPhaseWait();
       if (MP.roundStartWaiter) {
         const resolve = MP.roundStartWaiter;
         MP.roundStartWaiter = null;
@@ -34500,6 +35409,7 @@ function mpHandleCombatEvent(msg) {
     case 'RUN_ENDED':
       if (MP.room) MP.room.status = 'ended';
       mpClearSavedRun();
+      mpCancelEnemyPhaseWait();
       if (MP.roundStartWaiter) {
         const resolve = MP.roundStartWaiter;
         MP.roundStartWaiter = null;
@@ -34519,15 +35429,23 @@ function mpHandleRoomEvent(msg) {
   if (!msg || !msg.event) return;
   const payload = msg.payload || {};
   switch (msg.event) {
-    case 'EVENT_DECISION': {
-      if (!G?.isMultiplayer || msg.fromPlayerId !== MP.room?.hostId ||
-          !G.sharedEvent || G.sharedEvent !== payload.eventId || G.currentNodeId !== payload.nodeId) return;
-      const ev = GAME_DATA.events.find(event => event.id === G.sharedEvent);
-      if (!ev?.opts.some(o => o.a && o.a === payload.action)) return;
-      G.sharedEvent = null;
-      runEventAction(payload.action);
+    case 'EVENT_VOTE':
+      mpReceiveEventVote(msg.fromPlayerId, payload);
       break;
-    }
+    case 'EVENT_VOTE_REQUEST':
+      if (MP.isHost && G?.isMultiplayer && payload.nodeId === G.currentNodeId) mpSendEventState(msg.fromPlayerId);
+      break;
+    case 'EVENT_VOTE_STATE':
+      if (msg.fromPlayerId !== MP.room?.hostId || MP.isHost || !G?.isMultiplayer) return;
+      for (const decision of payload.decisions || []) mpApplyEventDecision(decision, true);
+      if (mpMatchesEventVote(payload)) {
+        MP.eventVote.votes = { ...payload.votes };
+        mpRefreshEventParty();
+      }
+      break;
+    case 'EVENT_DECISION':
+      if (msg.fromPlayerId === MP.room?.hostId) mpApplyEventDecision(payload);
+      break;
     case 'POODLE_JOINED':
       if (G?.isMultiplayer) grantRelic('rel_black_poodle', { fromParty: true });
       break;
@@ -35066,6 +35984,76 @@ function mpHandleTurnReadyUpdate(msg) {
       endPlayerTurn({ mpExecuteNow: true });
     }
   }
+}
+
+function mpSendEndTurnDone(C) {
+  if (!MP.connected || MP.isHost || C._mpCombatEnded || C._mpEndTurnDoneSentTurn === C.turnNum) return;
+  C._mpEndTurnDoneSentTurn = C.turnNum;
+  mpSend({ type: 'COMBAT_RELAY', event: 'END_TURN_DONE', toPlayerId: MP.room.hostId, payload: { turnNum: C.turnNum } });
+}
+
+function mpCancelEnemyPhaseWait() {
+  MP.enemyPhaseWaiter?.finish(false);
+}
+
+// Each guest's WebSocket delivers its end-turn deltas before END_TURN_DONE.
+function mpWaitForEnemyPhase(C, token, ready) {
+  return new Promise(resolve => {
+    const waiter = {
+      finish(ok) {
+        clearTimeout(deadline);
+        clearInterval(timer);
+        if (MP.enemyPhaseWaiter === waiter) MP.enemyPhaseWaiter = null;
+        resolve(ok);
+      },
+      check() {
+        if (token !== actionToken || G?.combat !== C || C._mpCombatEnded) waiter.finish(false);
+        else if (ready()) waiter.finish(true);
+      }
+    };
+    const deadline = MP.isHost ? setTimeout(() => waiter.finish(true), 3000) : null;
+    const timer = setInterval(() => {
+      waiter.check();
+      if (!MP.isHost && MP.enemyPhaseWaiter === waiter) {
+        mpSend({ type: 'COMBAT_RELAY', event: 'REQ_SYNC', toPlayerId: MP.room?.hostId, payload: { turnNum: C.turnNum } });
+      }
+    }, 1000);
+    MP.enemyPhaseWaiter = waiter;
+    waiter.check();
+  });
+}
+
+async function mpBeginEnemyPhase(C, token) {
+  if (token !== actionToken || G?.combat !== C || C._mpCombatEnded) return false;
+  if (MP.isHost) {
+    const ok = await mpWaitForEnemyPhase(C, token, () => MP.players.every(p =>
+      !p || p.playerId === MP.playerId || p.online === false || p.state?.alive === false ||
+      C._mpEndTurnDone?.[p.playerId] === C.turnNum));
+    if (!ok || token !== actionToken || G?.combat !== C || C._mpCombatEnded) return false;
+    if (allEnemiesDefeated(C.enemies)) {
+      isBusy = false;
+      winCombat();
+      return false;
+    }
+    if (MP.enemySyncTimer) { clearTimeout(MP.enemySyncTimer); MP.enemySyncTimer = null; }
+    C._mpEnemyPhaseSnapshot = { turnNum: C.turnNum, enemies: mpSerializeEnemies(C.enemies) };
+    mpSend({ type: 'COMBAT_RELAY', event: 'ENEMY_PHASE_START', payload: C._mpEnemyPhaseSnapshot });
+  } else {
+    mpSendEndTurnDone(C);
+    const ok = await mpWaitForEnemyPhase(C, token, () =>
+      C.pendingEnemyPhaseStart?.turnNum === C.turnNum || C.nextRound?.turnNum > C.turnNum);
+    if (!ok || token !== actionToken || G?.combat !== C || C._mpCombatEnded) return false;
+    const phase = C.pendingEnemyPhaseStart;
+    C.pendingEnemyPhaseStart = null;
+    C._mpPhaseAppliedTurn = C.turnNum;
+    // Older hosts only send ROUND_START. Keep current intents for local resolution.
+    if (phase?.turnNum === C.turnNum) {
+      C.pendingEnemySync = null;
+      mpApplyRemoteEnemies(phase.enemies);
+      if (token !== actionToken || G?.combat !== C || C._mpCombatEnded || allEnemiesDefeated(C.enemies)) return false;
+    }
+  }
+  return true;
 }
 
 function mpWaitForHostRoundStart(token) {

@@ -222,6 +222,17 @@ test('simultaneous turn ready, dead/offline handling, combat relay, and map vote
   assert.equal(p1.lastOfType('COMBAT_EVENT').event, 'ENEMY_ACTION');
   assert.equal(p3.allOfType('COMBAT_EVENT').length, p3CombatBefore);
 
+  const phase = { type: 'COMBAT_RELAY', event: 'ENEMY_PHASE_START', payload: { turnNum: 1, enemies: [] } };
+  await ctrl.handleMessage(p2, JSON.stringify(phase));
+  assert.equal(p2.lastOfType('ERROR').code, 'HOST_ONLY');
+  await ctrl.handleMessage(p2, JSON.stringify({
+    type: 'COMBAT_RELAY', event: 'END_TURN_DONE', toPlayerId: r1.playerId, payload: { turnNum: 1 }
+  }));
+  assert.equal(p1.lastOfType('COMBAT_EVENT').event, 'END_TURN_DONE');
+  assert.equal(p3.allOfType('COMBAT_EVENT').length, p3CombatBefore);
+  await ctrl.handleMessage(p1, JSON.stringify(phase));
+  assert.equal(p2.lastOfType('COMBAT_EVENT').event, 'ENEMY_PHASE_START');
+
   // Broadcast ROUND_START resets turnReady flags automatically.
   await ctrl.handleMessage(p1, JSON.stringify({
     type: 'COMBAT_RELAY',
@@ -230,7 +241,7 @@ test('simultaneous turn ready, dead/offline handling, combat relay, and map vote
     echo: true
   }));
   assert.equal(p2.lastOfType('COMBAT_EVENT').event, 'ROUND_START');
-  assert.equal(p1.lastOfType('COMBAT_EVENT').seq, 2);
+  assert.equal(p1.lastOfType('COMBAT_EVENT').seq, 4);
 
   // Plain-text ping fallback.
   await ctrl.handleMessage(p2, 'ping');
@@ -309,6 +320,32 @@ test('unoccupied room expires on the empty room TTL', async () => {
   h.advance(EMPTY_ROOM_TTL_MS + 1000);
   await ctrl.handleAlarm();
   assert.equal(await h.storage.get('room'), undefined);
+});
+
+test('event votes use sender identity and only the host can decide or sync a ballot', async () => {
+  const h = createHarness();
+  const ctrl = h.makeController();
+  await ctrl.initRoom('R8NP');
+  const host = h.newSocket('host'), guest = h.newSocket('guest');
+  const a = await ctrl.handleConnect(host, { roomCode: 'R8NP', name: 'A' });
+  const b = await ctrl.handleConnect(guest, { roomCode: 'R8NP', name: 'B' });
+  const payload = { nodeId: 'n1', eventId: 'ev_royal_bath', voteRound: 1, action: 'leave' };
+  const send = (ws, event) => ctrl.handleMessage(ws, JSON.stringify({
+    type: 'ROOM_EVENT_RELAY', event, payload, fromPlayerId: a.playerId
+  }));
+  for (const event of ['EVENT_VOTE', 'EVENT_VOTE_REQUEST']) {
+    await send(guest, event);
+    assert.equal(host.lastOfType('ROOM_EVENT').fromPlayerId, b.playerId);
+    assert.equal(host.lastOfType('ROOM_EVENT').event, event);
+    assert.deepEqual(host.lastOfType('ROOM_EVENT').payload, payload);
+  }
+  for (const event of ['EVENT_DECISION', 'EVENT_VOTE_STATE']) {
+    await send(guest, event);
+    assert.equal(guest.lastOfType('ERROR').code, 'HOST_ONLY');
+    assert.equal(host.lastOfType('ROOM_EVENT').event, 'EVENT_VOTE_REQUEST');
+    await send(host, event);
+    assert.equal(guest.lastOfType('ROOM_EVENT').event, event);
+  }
 });
 
 test('kick removes a member and host LEAVE immediately closes the whole room', async () => {

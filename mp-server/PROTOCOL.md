@@ -57,6 +57,8 @@ wss://<worker-host>/ws/<ROOM_CODE>?name=<nickname>&hero=<DES|3DES|AES>&pid=<opti
 - `ENEMY_SYNC` (Host → All): `{ enemies, floatingText? }` (canonical HP / block / debuffs / `invincibleLeft`)
 - `ALLY_SUPPORT` (Client → Target or All): `{ kind: 'block'|'energy'|'str'|'heal'|'potion', amount, cardName? }`
 - `ENEMY_TURN_RESULT` (Host → All): `{ enemyAttacks, poisonTicks, nextEnemies, round }`
+- `END_TURN_DONE` (Guest → Host via `toPlayerId`): Send `{ turnNum }` once after all end-turn deltas, including on end-turn defeat. The host waits up to 3 seconds for online living guests.
+- `ENEMY_PHASE_START` (Host → All): Apply `{ turnNum, enemies }` before resolving enemy intents. The host can replay this snapshot to a late guest on `END_TURN_DONE` or `REQ_SYNC` with the same turn number. Neither event resets readiness.
 - `ROUND_START` (Host → All): Clears server `turnReady` flags for new turn
 - `COMBAT_END` (Host → All): `{ victory, reviveDowned: true }` — clears `turnReady` flags
 - `RUN_ENDED` (Host → All): `{ victory }` — sets room `status = 'ended'`
@@ -67,6 +69,10 @@ wss://<worker-host>/ws/<ROOM_CODE>?name=<nickname>&hero=<DES|3DES|AES>&pid=<opti
 - `CHEST_OFFER` (Host → All): `{ relicIds }`
 - `CHEST_PICK` (Client → All): `{ relicId }`
 - `CHEST_RESULT` (Host → All): `{ assignments }` (tie-break resolved by host)
+- `EVENT_VOTE` (Client → All): `{ nodeId, eventId, voteRound, action }`. The latest vote per server-assigned `fromPlayerId` replaces earlier votes for this round. Only online players count.
+- `EVENT_DECISION` (Host → All): `{ nodeId, eventId, voteRound, action, winningTitle, votes, isLottery, candidates, lotterySeed }`. All multiplayer events start at round 0. Each bath soak advances one round. The host resolves after everyone votes or manually after one vote. For each distinct action, `{ action, title, voters, count, probability }` lists player IDs and the fraction of cast votes. A single candidate wins directly (null seed). Every split uses a seeded uniform draw over vote slots, including unequal splits.
+- `EVENT_VOTE_REQUEST` (Client → Host): `{ nodeId, eventId, voteRound }` requests current state after reconnect.
+- `EVENT_VOTE_STATE` (Host → Client or All): `{ decisions, nodeId?, eventId?, voteRound?, votes? }`. Replay missed decisions for the current node in order, then refresh the active round's player ID to action map. Ignore stale rounds and locked ballots.
 
 ## 5. Server → Client Messages
 

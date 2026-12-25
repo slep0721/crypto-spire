@@ -792,7 +792,7 @@ export class GameRoomController {
           this.sendError(ws, 'INVALID_EVENT', 'COMBAT_RELAY 缺少 event 名稱。');
           return;
         }
-        if (['COMBAT_INIT', 'ENEMY_SYNC', 'ENEMY_TURN_RESULT', 'ROUND_START', 'COMBAT_END', 'RUN_ENDED'].includes(event) && !requireHost()) return;
+        if (['COMBAT_INIT', 'ENEMY_SYNC', 'ENEMY_PHASE_START', 'ENEMY_TURN_RESULT', 'ROUND_START', 'COMBAT_END', 'RUN_ENDED'].includes(event) && !requireHost()) return;
         this.room.seq = (this.room.seq || 0) + 1;
         const resetTurnOnEvent = isHost && ['COMBAT_INIT', 'ROUND_START', 'COMBAT_END'].includes(event);
         if (resetTurnOnEvent) {
@@ -830,7 +830,7 @@ export class GameRoomController {
           this.sendError(ws, 'INVALID_EVENT', 'ROOM_EVENT_RELAY 缺少 event 名稱。');
           return;
         }
-        if (['CHEST_OFFER', 'CHEST_RESULT', 'EVENT_DECISION', 'MAP_VOTE_RESULT'].includes(event) && !requireHost()) return;
+        if (['CHEST_OFFER', 'CHEST_RESULT', 'EVENT_DECISION', 'EVENT_VOTE_STATE', 'MAP_VOTE_RESULT'].includes(event) && !requireHost()) return;
         this.room.seq = (this.room.seq || 0) + 1;
         await this.saveRoom();
         const packet = {
