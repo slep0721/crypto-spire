@@ -87,3 +87,21 @@ You do **NOT** need local Android SDK or keystore files to ship a release:
 - **NEVER** commit `.p12`, `.jks`, `.keystore`, `.dpapi`, `.apk`, `.idsig`, or large compiled outputs.
 - Keep all player-facing UI text in Traditional Chinese (`zh-Hant`) matching the existing game style.
 - Preserve SL (save/load) backward compatibility for existing `localStorage` keys (`cs_save_v1`, `cs_runs_v1`, etc.).
+
+## 6. Debug & Review Triage Standard (STRICT)
+
+When debugging, auditing, or reviewing the project (development/testing stage — do **NOT** apply extreme banking or large-scale online service defensive standards), strictly classify findings by **probability × impact**:
+
+- **【高度優先（必修）】**: Only issues that are **easily triggered in normal gameplay/user flow** AND cause a **crash, stuck/softlocked flow, core numerical miscalculation, or data corruption**.
+- **【中度優先（先記著）】**: Noticeable flaws that do not block the main flow.
+- **【低度優先（略過）】**: Extreme timing/click-speed races, theoretical edge cases requiring manual config tampering or malformed inputs, minor long-running performance concerns, code style, or defensive-coding suggestions.
+
+### Reporting Rules
+
+1. **Report 【高度優先】 only** — omit 【中度優先】 and 【低度優先】 completely (unless the user explicitly asks for them).
+2. Every 【高度優先】 item MUST include:
+   - **檔案與行號** (file path & line numbers)
+   - **正常使用者的觸發步驟** (normal user reproduction steps)
+   - **預期 vs 實際錯誤** (expected vs actual bug)
+3. **Re-review / Fix Verification**: When verifying a fix, ONLY inspect whether the current `git diff` fixed the original issue or introduced a new 【高度優先】 regression. **NEVER** re-report pre-existing issues outside the diff.
+4. **No padding**: If no issue meets the 【高度優先】 bar, reply only `PASS` — never pad the list with lower-severity items.
