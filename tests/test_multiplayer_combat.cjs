@@ -92,6 +92,7 @@ const sandbox = {
   Error,
   URL,
   URLSearchParams,
+  TextEncoder,
   performance: { now: () => Date.now() },
   parseInt,
   parseFloat,
@@ -216,6 +217,15 @@ assert.strictEqual(G.combat.enemies[0].vuln, 2, 'Host should apply teammate debu
 const syncMsg = sent.find(m => m.type === 'COMBAT_RELAY' && m.event === 'ENEMY_SYNC');
 assert.ok(syncMsg, 'Host must broadcast ENEMY_SYNC after applying ENEMY_DELTA');
 assert.strictEqual(syncMsg.payload.enemies[0].hp, 58);
+
+const knight = G.combat.enemies[0];
+knight.behavior = 'hc_knight';
+sandbox.mpApplyEnemyDeltaOnHost({ uid: 'e1', dBlock: -2, armorGain: 3 }, 'p2');
+assert.strictEqual(knight.block, 2, 'A weak hit leaves the unspent armor on the host');
+sandbox.mpApplyEnemyDeltaOnHost({ uid: 'e1', dBlock: -2, armorGain: 3 }, 'p2');
+assert.strictEqual(knight.block, 1, 'Concurrent attacks cannot grant the same turn armor twice');
+sandbox.mpApplyEnemyDeltaOnHost({ uid: 'e1', dBlock: -3 }, 'p2');
+assert.strictEqual(knight.block, 4, 'A signed block gain from an older client is preserved');
 
 // 3. Non-host TURN_READY toggle & in-combat bar pure ✅ UI
 setupBase(false);

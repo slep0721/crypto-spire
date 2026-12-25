@@ -1235,6 +1235,7 @@ void writeCSS(std::ofstream& out) {
   --card-h: 204px;
   --art-h: 74px;
   --stage-bottom: 236px;
+  --topbar-h: 46px;
   --app-h: 100dvh;
   --safe-t: env(safe-area-inset-top, 0px);
   --safe-b: env(safe-area-inset-bottom, 0px);
@@ -3847,7 +3848,7 @@ body.fast-mode #turn-banner.play {
   .card-type-pill { font-size: 0.58rem; padding: 1px 7px; bottom: -7px; }
 }
 @media (max-width: 760px) {
-  :root { --card-w: 108px; --card-h: 154px; --art-h: 48px; --stage-bottom: 196px; }
+  :root { --card-w: 108px; --card-h: 154px; --art-h: 48px; --stage-bottom: 196px; --topbar-h: 38px; }
   #sts-topbar { height: 38px; padding: 0 max(8px, var(--safe-r)) 0 max(8px, var(--safe-l)); }
   .tb-left, .tb-center, .tb-right { gap: 7px; }
   .tb-stat { font-size: 0.78rem; gap: 3px; }
@@ -3890,7 +3891,7 @@ body.fast-mode #turn-banner.play {
 }
 /* ==================== 手機橫屏專屬全螢幕比例適配 (max-height: 540px) ==================== */
 @media (max-height: 540px) {
-  :root { --card-w: 110px; --card-h: 142px; --art-h: 42px; --stage-bottom: 162px; }
+  :root { --card-w: 110px; --card-h: 142px; --art-h: 42px; --stage-bottom: 162px; --topbar-h: 34px; }
   #sts-topbar { height: 34px; padding: 0 max(10px, var(--safe-r)) 0 max(10px, var(--safe-l)); }
   .tb-left, .tb-center, .tb-right { gap: 8px; }
   .tb-stat { font-size: 0.78rem; gap: 4px; }
@@ -3999,7 +4000,7 @@ body.fast-mode #turn-banner.play {
 }
 /* 超矮橫屏（手機開啟瀏覽器網址列尚未切全螢幕時，可視高度僅 220~360px） */
 @media (max-height: 360px) {
-  :root { --card-w: 100px; --card-h: 126px; --art-h: 34px; --stage-bottom: 132px; }
+  :root { --card-w: 100px; --card-h: 126px; --art-h: 34px; --stage-bottom: 132px; --topbar-h: 30px; }
   #sts-topbar { height: 30px; }
   #sts-relic-bar { top: 32px; }
   .battle-stage { inset: 30px 0 calc(var(--stage-bottom) + var(--safe-b)) 0; padding: 0 max(98px, 12%, var(--safe-r)) 6px max(68px, 10%, var(--safe-l)); }
@@ -7954,7 +7955,7 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
 .mp-map-bar {
   position: fixed; left: 50%; bottom: max(8px, var(--safe-b)); transform: translateX(-50%);
   z-index: 42; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-  max-width: calc(100vw - 16px); padding: 6px 10px; border-radius: 12px;
+  width: max-content; max-width: calc(100vw - 16px); padding: 6px 10px; border-radius: 12px;
   background: rgba(12, 16, 26, 0.92); border: 1px solid rgba(216, 181, 102, 0.48);
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.62); backdrop-filter: blur(8px);
 }
@@ -7996,7 +7997,7 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
 .mp-combat-check { font-size: 0.82rem; line-height: 1; }
 #btn-end-turn.mp-waiting .end-turn-rim { stroke: #4ade80; filter: drop-shadow(0 0 8px rgba(74, 222, 128, 0.6)); }
 @media (max-height: 540px) {
-  .mp-combat-bar { top: 35px; padding: 1px 5px; gap: 4px; }
+  .mp-combat-bar { top: calc(var(--topbar-h, 34px) + 28px); padding: 1px 5px; gap: 4px; }
   .mp-combat-ally { font-size: 0.64rem; padding: 1px 6px; line-height: 1.2; }
   .mp-map-bar { padding: 3px 6px; gap: 5px; bottom: max(4px, var(--safe-b)); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .mp-map-bar::-webkit-scrollbar { display: none; }
@@ -8005,7 +8006,7 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
   .mp-mini-btn { padding: 3px 7px; font-size: 0.7rem; }
 }
 @media (max-height: 360px) {
-  .mp-combat-bar { top: 31px; padding: 1px 4px; gap: 3px; }
+  .mp-combat-bar { top: calc(var(--topbar-h, 30px) + 28px); padding: 1px 4px; gap: 3px; }
   .mp-combat-ally { font-size: 0.62rem; padding: 1px 5px; line-height: 1.15; }
 }
 @media (max-width: 820px) {
@@ -8015,7 +8016,7 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
   .mp-map-ally { padding: 2px 6px; font-size: 0.68rem; white-space: nowrap; }
 }
 @media (max-width: 480px) {
-  .mp-combat-bar { top: calc(var(--topbar-h, 44px) + 3px); padding: 2px 6px; gap: 4px; }
+  .mp-combat-bar { top: calc(var(--topbar-h, 38px) + 34px); padding: 2px 6px; gap: 4px; }
   .mp-combat-ally { padding: 2px 6px; font-size: 0.68rem; }
   .mp-settings-inline { flex-wrap: wrap; gap: 6px; }
 }
@@ -8059,7 +8060,7 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
 .mp-combat-ally.is-clickable { cursor: pointer; }
 .mp-combat-ally.is-clickable:hover { border-color: #38bdf8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.45); }
 .mp-ally-support-pop {
-  position: absolute; top: calc(var(--topbar-h, 46px) + 42px); left: 50%; transform: translateX(-50%);
+  position: absolute; top: calc(var(--mp-cb-bottom, calc(var(--topbar-h, 46px) + 42px)) + 4px); left: 50%; transform: translateX(-50%);
   z-index: 44; width: min(320px, calc(100vw - 20px)); padding: 10px 12px; border-radius: 12px;
   background: rgba(12, 18, 30, 0.96); border: 1.5px solid rgba(56, 189, 248, 0.65);
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7); color: #f1f5f9;
@@ -8076,8 +8077,9 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
 .mp-rest-ally-title { font-size: 0.82rem; font-weight: 800; color: #86efac; }
 .mp-rest-ally-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .mp-chest-panel {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  z-index: 30; width: min(560px, calc(100vw - 24px)); max-height: calc(100% - 28px); overflow-y: auto;
+  position: absolute; left: 50%; top: calc(var(--chest-top, var(--topbar-h, 46px)) + (100% - var(--chest-top, var(--topbar-h, 46px)) - var(--safe-b)) * 0.5); transform: translate(-50%, -50%);
+  z-index: 30; width: min(560px, calc(100vw - 24px)); max-height: calc(100% - var(--chest-top, var(--topbar-h, 46px)) - 12px - var(--safe-b)); overflow-y: auto;
+  -webkit-overflow-scrolling: touch; touch-action: pan-y;
   padding: 16px 18px; border-radius: 14px;
   background: linear-gradient(180deg, rgba(24, 28, 42, 0.96), rgba(11, 15, 24, 0.98));
   border: 1.5px solid rgba(250, 204, 21, 0.58); box-shadow: 0 18px 46px rgba(0, 0, 0, 0.78);
@@ -8118,7 +8120,10 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
   .mp-player-card { min-height: 76px; padding: 8px 10px; gap: 4px; }
   .mp-hero-emblem { width: 34px; height: 34px; }
   .mp-room-controls { padding: 6px 10px; gap: 5px; }
-  .mp-ally-support-pop { top: calc(var(--topbar-h, 40px) + 32px); padding: 7px 10px; }
+  .mp-ally-support-pop { top: calc(var(--mp-cb-bottom, calc(var(--topbar-h, 34px) + 52px)) + 4px); padding: 7px 10px; }
+  .mp-chest-panel { padding: 10px 12px; gap: 7px; max-height: calc(100% - var(--chest-top, var(--topbar-h, 34px)) - 10px - var(--safe-b)); }
+  .mp-chest-grid { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 6px; }
+  .mp-chest-card { padding: 7px 8px; }
 }
 /* 燈火與舊銅：大廳、旅商與主選單共用的色彩 */
 :root { --brass: #d4ac67; --vellum: #f5e7c8; --ink: #171821; }
@@ -8155,8 +8160,8 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
 .mp-entry-hero-btn svg { width: clamp(32px,9vh,84px); height: auto; }
 .mp-entry-hero-btn.active { color: #f9df9e; border-color: #d4ac67; background: radial-gradient(ellipse at center,#644e33,#28201f); }
 .mp-mini-btn, .mp-input, .mp-hero-pill, .mp-select { border-radius: 5px; }
-.mp-room-view { overflow-y: auto; }
-.mp-player-grid { flex: 1 0 auto; overflow: visible; align-content: center; padding: 6px 3px; }
+.mp-room-view { overflow: hidden; }
+.mp-player-grid { flex: 1 1 auto; min-height: 0; overflow-y: auto; align-content: safe center; padding: 6px 3px; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
 .mp-player-card { border-radius: 45% 45% 6px 6px / 18% 18% 6px 6px; padding: 15px 10px; justify-content: center; align-items:center;
   background: radial-gradient(ellipse at 50% 72%,#4d4c43,#1b2932 58%,#11151c); border: 1px solid #b9955d;
   box-shadow: inset 0 0 0 4px #11161d, inset 0 0 0 5px #a8865044; }
@@ -8182,20 +8187,19 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
 @media (max-height:500px) and (orientation:landscape) {
   .mp-room-view { gap:5px; }
   .mp-room-controls, .mp-ctrl-row { gap:4px; }
-  .mp-room-controls .action-btn { padding:6px 14px; font-size:14px; }
-  .mp-player-grid { padding-block:3px; }
-  .mp-player-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; }
-  .mp-hero-emblem { width: 46px; height: 50px; }
+  .mp-room-controls .action-btn { padding:5px 12px; font-size:13px; }
+  .mp-player-grid { padding-block:3px; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; }
+  .mp-hero-emblem { width: 34px; height: 40px; }
   .mp-card-body { flex-direction: row; }
   .mp-card-top, .mp-card-body { gap: 3px; }
-  .mp-player-card { padding: 5px 3px; }
+  .mp-player-card { min-height: 62px; padding: 5px 4px; gap: 3px; }
   .mp-player-name, .mp-hero-name, .mp-hero-hp { font-size: 11px; }
   .mp-panel { width: min(750px,98%); display:grid; grid-template-columns: 1fr 1fr; gap:8px 16px; }
   .mp-panel > [id] { grid-column: 1/-1; }
   .mp-entry-actions { grid-column: 2; grid-row: span 2; align-self: center; }
   .mp-panel .mp-field { grid-column: 1; }
   .mp-panel .mp-field + .mp-field { grid-row: 4; }
-  .mp-room-strip, .mp-room-controls { padding: 5px 9px; }
+  .mp-room-strip, .mp-room-controls { padding: 4px 8px; }
 }
 .market-encounter {
   position: absolute; inset: max(54px,12%) 5% 5%; display:flex; gap:5vw;
@@ -8209,6 +8213,26 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
 .market-dialog h2 { font:900 clamp(18px,3vw,32px) var(--sts-serif); color:#f3d593; }
 .market-dialog p { margin:10px 0 18px; line-height:1.55; }
 #market-actions { display:grid; gap:8px; }
+@media (max-width: 640px) and (orientation: portrait) {
+  .market-encounter {
+    flex-direction: column;
+    justify-content: safe center;
+    inset: calc(var(--topbar-h, 38px) + 34px) 4% calc(12px + var(--safe-b));
+    gap: 12px;
+    padding: 6px 0 12px;
+  }
+  #merchant-figure {
+    width: min(56vw, 240px);
+    flex-shrink: 0;
+  }
+  #merchant-figure svg { max-height: 28dvh; }
+  #merchant-figure:disabled { width: min(38vw, 150px); }
+  .market-dialog {
+    width: min(440px, 90vw);
+    max-height: none;
+    flex: 0 0 auto;
+  }
+}
 
 /* 圖例固定在地圖下方，保留一列投票與返回按鈕。 */
 .mp-vote-chip svg { width:100% !important; height:100% !important; }
@@ -8224,11 +8248,14 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
   .legend-row { font-size:clamp(10px,1.45vw,13px); gap:3px; white-space:nowrap; }
   .legend-medallion { width:18px; height:18px; }
   .legend-medallion .map-emoji-ico { font-size:12px; }
-  .mp-map-bar { width:96vw; flex-wrap:nowrap; overflow-x:auto; justify-content:safe center; bottom:calc(4px + var(--safe-b)); }
-  .mp-map-left,.mp-map-right,.mp-map-allies { flex-wrap:nowrap; flex:none; gap:3px; }
+  .mp-map-bar { width:calc(100vw - 12px); flex-wrap:nowrap; overflow:visible; justify-content:space-between; bottom:calc(4px + var(--safe-b)); }
+  .mp-map-left { flex:1 1 auto; min-width:0; flex-wrap:nowrap; overflow:hidden; gap:3px; }
+  .mp-map-allies { flex:1 1 auto; min-width:0; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; gap:3px; }
+  .mp-map-allies::-webkit-scrollbar { display:none; }
+  .mp-map-right { flex:0 0 auto; flex-wrap:nowrap; gap:3px; }
   .mp-map-bar .mp-mini-btn { font-size:12px; padding:4px 6px; white-space:nowrap; }
-  .mp-map-ally { padding:2px 4px; font-size:11px; gap:2px; }
-  .mp-map-ally-name { max-width:6vw; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; }
+  .mp-map-ally { padding:2px 4px; font-size:11px; gap:2px; flex-shrink:0; }
+  .mp-map-ally-name { max-width:9vw; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; }
   .mp-map-ally-hp { font-size:10px; }
   #scr-map:has(#mp-map-bar:not([hidden])) .map-shell { padding-bottom:calc(42px + var(--safe-b)); }
   #scr-map:has(#mp-map-bar:not([hidden])) .ribbon-btn { bottom:calc(43px + var(--safe-b)); font-size:11px; padding:5px 10px; }
@@ -8237,11 +8264,30 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
 
 @media (max-width:760px) {
   .mp-map-bar:has(.mp-map-ally:nth-child(4)) .mp-map-left > button { display:none; }
-  .mp-map-bar:has(.mp-map-ally:nth-child(4)) .mp-map-ally-name { max-width:4.5vw; }
+  .mp-map-bar:has(.mp-map-ally:nth-child(4)) .mp-map-ally-name { max-width:6vw; }
+}
+@media (max-width:600px) {
+  .mp-map-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 5px 7px;
+    width: calc(100vw - 12px);
+    max-width: calc(100vw - 12px);
+  }
+  .mp-map-left { width: 100%; justify-content: flex-start; }
+  .mp-map-allies { flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .mp-map-right { width: 100%; justify-content: space-between; }
+  .mp-map-bar:has(.mp-map-ally:nth-child(4)) .mp-map-left > button { display: inline-flex; }
+  .mp-map-bar:has(.mp-map-ally:nth-child(4)) .mp-map-ally-name { max-width: 14vw; }
+  #scr-map:has(#mp-map-bar:not([hidden])) .map-shell { padding-bottom: calc(76px + var(--safe-b)); }
+  #scr-map:has(#mp-map-bar:not([hidden])) .ribbon-btn { bottom: calc(76px + var(--safe-b)); }
+  #scr-map:has(#mp-map-bar:not([hidden])):has(#btn-return-loot:not([hidden]), #btn-return-shop:not([style*="display: none"])) .map-shell { padding-bottom: calc(108px + var(--safe-b)); }
 }
 
 /* 側身錯位隊形。為本機角色保留完整的機制條和可操作範圍。 */
 .party-ally { display:none; }
+#battle-stage.party-stage { top: max(48px, calc(var(--mp-cb-bottom, 48px) + 2px)); }
 #battle-stage.party-stage:not(.flank-layout) { padding-left:max(6vw,var(--safe-l)); padding-right:max(7vw,var(--safe-r)); }
 #battle-stage.party-stage .hero-side { width:45%; flex:0 0 45%; max-width:none; height:100%; display:flex; align-items:flex-end; justify-content:flex-end; }
 #battle-stage.party-stage.flank-layout { grid-template-columns: 26% 48% 26%; gap:0; padding-inline:3%; }
@@ -8261,12 +8307,17 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
 .party-sprite svg { width:100%; height:100%; filter:drop-shadow(0 5px 3px #0008); }
 .party-caption, .party-health { display:block; max-width:100%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:clamp(10px,1.45vh,14px); line-height:1.15; }
 .party-health { width:95%; background:linear-gradient(to right,#912c30 var(--life),#25181c var(--life)); color:white; border:1px solid #b68f5a; border-radius:5px; }
-.party-stage.party-large .party-ally { width:23%; height:46%; bottom:0; left:0; }
-.party-stage.party-large .party-ally[data-position="1"] { bottom:46%; left:23%; }
-.party-stage.party-large .party-ally[data-position="2"] { bottom:0; left:30%; }
+.party-stage.party-large .party-ally { width:21%; height:44%; bottom:0; left:0; }
+.party-stage.party-large .party-ally[data-position="1"] { bottom:46%; left:16%; }
+.party-stage.party-large .party-ally[data-position="2"] { bottom:0; left:24%; }
+.party-stage.party-large:not(.flank-layout) .hero-side { width:48%; flex:0 0 48%; }
+.party-stage.party-large:not(.flank-layout) .enemies-wrap { max-width:48%; }
+.party-stage.party-large .hero-unit { width:44%; }
 .party-pet { position:absolute; bottom:27%; left:-17%; width:42%; pointer-events:none; }
 .party-pet svg { width:100%; height:auto; }
 .party-stage #combat-pet { left:96%; width:16%; top:auto; bottom:8%; }
+.party-stage.flank-layout #combat-pet { left:auto; right:2%; bottom:68%; width:clamp(22px,13%,52px); }
+.party-stage.flank-layout .party-pet { left:0; bottom:24%; width:38%; }
 .party-stage #pet-health { font-size:clamp(8px,1.2vh,12px); }
 .party-stage #pet-intent { font-size:10px; }
 .party-action { position:absolute; bottom:82%; z-index:5; color:#ffe1a7; background:#111723ef; padding:4px 9px; border:1px solid #aa905c; white-space:nowrap; border-radius:4px; }
@@ -8277,7 +8328,7 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
 @keyframes partyCast { 50% { filter:drop-shadow(0 0 10px #61ddfa); transform:translateY(-8px); } }
 .mp-ally-support-pop { max-height:55dvh; overflow:auto; z-index:90; }
 @media (max-height:520px), (max-width:600px) {
-  #battle-stage.party-stage { top: 61px; padding-bottom:4px; }
+  #battle-stage.party-stage { top: max(61px, calc(var(--mp-cb-bottom, 58px) + 2px)); padding-bottom:4px; }
   #battle-stage.party-stage .hero-unit #hero-sprite svg { max-height:15vh; }
   .party-stage .hero-mech-bar:not(.aes-orb-bar) { font-size:10px; gap:2px; }
   .party-stage .hero-mech-bar:not(.aes-orb-bar) > * { font-size:10px; padding:2px; white-space:nowrap; }
@@ -8288,6 +8339,16 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
   .mp-combat-bar { max-width:96%; padding:2px; gap:2px; }
   .mp-combat-ally { font-size:10px; }
   .mp-combat-ally .mp-map-ally-hp { font-size:10px; }
+}
+@media (max-width:600px) and (orientation:portrait) {
+  #battle-stage.party-stage.party-large:not(.flank-layout) { padding-left:max(2vw,var(--safe-l)); padding-right:max(2vw,var(--safe-r)); }
+  #battle-stage.party-stage.party-large:not(.flank-layout) .hero-side { width:52%; flex:0 0 52%; }
+  #battle-stage.party-stage.party-large:not(.flank-layout) .enemies-wrap { max-width:46%; }
+  #battle-stage.party-stage.party-large .hero-unit { width:54%; }
+  .party-stage.party-large .party-ally { width:38%; height:26%; left:0; bottom:0; }
+  .party-stage.party-large.flank-layout .party-ally { width:35%; }
+  .party-stage.party-large .party-ally[data-position="1"] { left:0; bottom:28%; }
+  .party-stage.party-large .party-ally[data-position="2"] { left:0; bottom:56%; }
 }
 
 #battle-stage.party-stage:not(.flank-layout) .enemies-wrap { max-width:46%; gap:clamp(6px,1.6vw,26px); }
@@ -14723,6 +14784,7 @@ function showScreen(id) {
   if (id === 'scr-home' && typeof refreshHomeSplash === 'function') refreshHomeSplash();
   if (id === 'scr-home' && typeof refreshHomeTimelineBadge === 'function') refreshHomeTimelineBadge();
   if (id === 'scr-shop' && typeof fitShopCarpet === 'function') requestAnimationFrame(fitShopCarpet);
+  if (typeof syncMpCombatBarLayout === 'function') syncMpCombatBarLayout();
 }
 
 function flashSavedNotice() {
@@ -16200,6 +16262,7 @@ function exitToTitle(wipeSave) {
   if (mpBar) mpBar.hidden = true;
   const mpCBar = document.getElementById('mp-combat-bar');
   if (mpCBar) mpCBar.hidden = true;
+  if (typeof syncMpCombatBarLayout === 'function') syncMpCombatBarLayout();
   renderTutorialGuide();
   closeSettingsModal();
   document.getElementById('sts-topbar').classList.remove('show');
@@ -17746,7 +17809,10 @@ function grantRelic(rid, opts = {}) {
   G.relics.push(rid);
   markRelicsSeen([rid]);
   if (rid === 'rel_black_poodle' && G.isMultiplayer) {
-    if (!opts.fromParty) mpSend({ type: 'ROOM_EVENT_RELAY', event: 'POODLE_JOINED' });
+    if (!opts.fromParty) {
+      if (currentScreenId === 'scr-loot') G._mpLootPoodle = true;
+      else mpSend({ type: 'ROOM_EVENT_RELAY', event: 'POODLE_JOINED' });
+    }
     mpSyncPlayerSaveToHost();
     updateTopBar();
   }
@@ -17796,13 +17862,13 @@ function formatRelicHeroTag(relic) {
   return `<span class="relic-hero-tag rh-${relic.hero}">${label}</span>`;
 }
 
-function rollRelicExact(rarity) {
+function rollRelicExact(rarity, rng = Math.random) {
   const heroId = G?.hero?.id || null;
   const pool = Object.values(GAME_DATA.relics).filter(r =>
     r.rarity === rarity && isRelicAllowedForHero(r, heroId) && isItemUnlockedByTimeline(r) && (!G || !G.relics.includes(r.id))
   );
   if (pool.length === 0) return null;
-  return pool[Math.floor(Math.random() * pool.length)];
+  return pool[Math.floor(rng() * pool.length)];
 }
 
 function rollRelicByRarity(weights, rng = Math.random) {
@@ -17844,16 +17910,16 @@ function markPotionsSeen(potionIds) {
   }
 }
 
-function rollPotionByRarity(weights = { common: 65, uncommon: 25, rare: 10 }, excludeIds = []) {
+function rollPotionByRarity(weights = { common: 65, uncommon: 25, rare: 10 }, excludeIds = [], rng = Math.random) {
   const excl = new Set(excludeIds || []);
   const all = Object.values(GAME_DATA.potions).filter(p => weights[p.rarity] > 0 && !excl.has(p.id));
   if (all.length === 0) return null;
-  const roll = Math.random() * 100;
+  const roll = rng() * 100;
   const target = (roll < weights.rare) ? 'rare'
     : (roll < weights.rare + weights.uncommon) ? 'uncommon' : 'common';
   const exact = all.filter(p => p.rarity === target);
   const src = exact.length > 0 ? exact : all;
-  return src[Math.floor(Math.random() * src.length)];
+  return src[Math.floor(rng() * src.length)];
 }
 
 function getPotionSlotEmptySVG() {
@@ -19272,6 +19338,7 @@ function updateTopBar() {
     if (currentScreenId === 'scr-shop' && typeof fitShopCarpet === 'function') {
       requestAnimationFrame(fitShopCarpet);
     }
+    if (typeof syncMpCombatBarLayout === 'function') syncMpCombatBarLayout();
   }
 }
 
@@ -19742,6 +19809,7 @@ function enterHiddenTrialAct() {
   G.hp = Math.min(G.maxHp, G.hp + healAmt);
   updateTopBar();
   saveFloorSnapshot('act2_intro');
+  if (G.isMultiplayer) mpSaveRoomCheckpoint('wang');
   return showSecondActIntro();
 }
 
@@ -19771,6 +19839,7 @@ function enterFinalEndingAct() {
   G.hp = Math.min(G.maxHp, G.hp + healAmt);
   updateTopBar();
   saveFloorSnapshot('act3_lee_farewell');
+  if (G.isMultiplayer) mpSaveRoomCheckpoint('act3_lee_farewell');
   showFsToast('🌌 進入終幕「???」，回復 80% 最大生命！');
   return playAct3LeeFarewell();
 }
@@ -20022,7 +20091,7 @@ function pickWang(choice) {
     G.gold += 666;
     G.wangWepDebt = true;
     updateTopBar();
-    enterMerchant({ ...generateShopData(), isWangShop: true });
+    enterMerchant({ ...generateShopData(G.isMultiplayer ? mpShopRng() : Math.random), isWangShop: true });
   } else {
     if (choice === 'draw') grantRelic('rel_wang_draw');
     if (choice === 'vault' && !grantRelic('rel_wang_vault')) return;
@@ -20182,11 +20251,16 @@ function leaveShop() {
 
 function returnToShop() {
   if (!G || !G._shopData || G._shopData.nodeId !== G.currentNodeId) return;
+  if (G.isMultiplayer) mpSaveRoomCheckpoint('shop', G._shopData);
   openShopFromData(G._shopData, true, false);
 }
 
 function leaveLoot() {
   const loot = G.lootState;
+  if (G._mpLootPoodle) {
+    G._mpLootPoodle = false;
+    mpSend({ type: 'ROOM_EVENT_RELAY', event: 'POODLE_JOINED' });
+  }
   if (loot?.postLeeEnding) {
     G.lootState = null;
     G._returnBattleLoot = null;
@@ -20198,7 +20272,7 @@ function leaveLoot() {
 }
 
 function returnToBattleLoot() {
-  if (G?._returnBattleLoot) openLootScreen(G._returnBattleLoot, false);
+  if (G?._returnBattleLoot) openLootScreen(G._returnBattleLoot, !!G.isMultiplayer);
 }
 
 function openMainMap(doSave = true) {
@@ -20235,11 +20309,13 @@ async function playActIntro(act = 1, token = actionToken) {
 }
 
 function finishFirstAct() {
-  if ((G.elitesDefeated || 0) >= 2) {
+  const elitesDefeated = G.isMultiplayer ? (G.mpElitesDefeated ?? G.elitesDefeated) : G.elitesDefeated;
+  if (elitesDefeated >= 2) {
     enterHiddenTrialAct();
     return;
   }
   saveFloorSnapshot('epilogue');
+  if (G.isMultiplayer) mpSaveRoomCheckpoint('epilogue');
   playTowerKnockdown();
 }
 
@@ -20731,7 +20807,9 @@ function enterMapNode(nodeId, opts = {}) {
   if (!nd || nd.visited) return;
   G._shopData = null;
   G._returnBattleLoot = null;
+  G._mpBattleVictory = null;
   const visit = opts.visit || planMapVisit(nd, runRng);
+  if (G.isMultiplayer && Number.isInteger(visit.elitesDefeated)) G.mpElitesDefeated = visit.elitesDefeated;
   const prevNode = G.currentNodeId ? G.map.nodes[G.currentNodeId] : null;
   const isCrossRouteWingJump = !!(
     !G.isMultiplayer && prevNode &&
@@ -20764,7 +20842,7 @@ function enterMapNode(nodeId, opts = {}) {
     if (G.isMultiplayer && typeof mpSaveRoomCheckpoint === 'function') mpSaveRoomCheckpoint('rest', null);
   } else if (roomType === 'shop') {
     G.combat = null;
-    enterMerchant(generateShopData());
+    enterMerchant(generateShopData(G.isMultiplayer ? mpShopRng() : Math.random));
   } else if (roomType === 'treasure') {
     G.combat = null;
     const chestData = generateChestLoot();
@@ -20803,7 +20881,6 @@ function enterMapNode(nodeId, opts = {}) {
 function finishNode() {
   if (G) G._shopData = null;
   updateTopBar();
-  if (G.isMultiplayer && typeof mpSyncPlayerSaveToHost === 'function') mpSyncPlayerSaveToHost();
   if (G.floor >= G.map.totalFloors) {
     if (G.act === 3) showPrimordialWangEnding();
     else if (G.act === 2) showEnding(true);
@@ -21674,11 +21751,22 @@ async function startCombatFromSnapshot(roomData) {
     }
     rollEnemyIntent(e);
   });
+  // 固定種子洗牌（SL 重開時維持同一個抽牌與重洗順序）
+  const combatSeed = (typeof roomData.combatSeed === 'number' && roomData.combatSeed !== 0)
+    ? (roomData.combatSeed >>> 0)
+    : (((G.floor || 1) * 2654435761 + (G.battlesWon || 0) * 1597334677 + G.deck.length * 97 + 1) >>> 0);
+  if (G.isMultiplayer && !roomData._mpRestoring) {
+    G._mpBattleVictory = null;
+    mpSaveRoomCheckpoint('combat', {
+      ...roomData, combatSeed, consumedLament: !!roomData.consumedLament,
+      enemies, _mpCanonical: true, _mpBroadcastInit: false
+    });
+  }
   if (roomData.consumedLament && G.lamentCharges > 0) {
     G.lamentCharges--;
     updateTopBar();
   }
-  if (G.relics.includes('rel_bloodkey')) {
+  if (!roomData._mpLegacyCombat && G.relics.includes('rel_bloodkey')) {
     const bkLoss = calcTungstenLoss(3);
     if (bkLoss > 0) G.hp = Math.max(1, G.hp - bkLoss);
   }
@@ -21688,10 +21776,6 @@ async function startCombatFromSnapshot(roomData) {
   let startEnergy = G.hero.energy;
   if (G.relics.includes('rel_iv')) startEnergy += 1;
 
-  // 固定種子洗牌（SL 機制重開同一場戰鬥時，牌堆順序與重洗順序維持完全一致）
-  const combatSeed = (typeof roomData.combatSeed === 'number' && roomData.combatSeed !== 0)
-    ? (roomData.combatSeed >>> 0)
-    : (((G.floor || 1) * 2654435761 + (G.battlesWon || 0) * 1597334677 + G.deck.length * 97 + 1) >>> 0);
   const shuffleRng = createSeededRng(combatSeed);
   const combatRng = createSeededRng((combatSeed ^ 0x85EBCA6B) >>> 0);
 
@@ -21726,6 +21810,7 @@ async function startCombatFromSnapshot(roomData) {
     bossBgmStarted: false,
     kpaBgmStarted: false,
     combatSeed, shuffleRng, combatRng,
+    mpAttempt: roomData.mpAttempt || 0,
     enemies,
     pet: G.relics.includes('rel_black_poodle') ? { hp: 6, maxHp: 6, damage: 6 + Math.floor(combatRng() * 2) } : null,
     facingFlank: enemies.some(e => e.flank === 'right') ? 'right' : null,
@@ -21802,19 +21887,6 @@ async function startCombatFromSnapshot(roomData) {
     if (roomData._mpBroadcastInit && MP.isHost && MP.connected) {
       mpBroadcastCombatInit(G.combat, roomData);
     }
-    if (typeof mpSaveRoomCheckpoint === 'function') {
-      mpSaveRoomCheckpoint('combat', {
-        kind: G.combat.kind,
-        bossPhase: G.combat.bossPhase || 0,
-        arenaReward: G.combat.arenaReward || null,
-        combatSeed: G.combat.combatSeed,
-        _mpCanonical: true,
-        _mpPartyScale: roomData._mpPartyScale || 1,
-        _mpPartyCount: roomData._mpPartyCount || 1,
-        _mpBlockScale: roomData._mpBlockScale || 1,
-        enemies: mpSerializeEnemies(G.combat.enemies)
-      });
-    }
     mpSyncLocalState(true);
   }
   showScreen('scr-combat');
@@ -21825,10 +21897,17 @@ async function startCombatFromSnapshot(roomData) {
     if (!ok || token !== actionToken) return;
   }
 
-  for (const enemy of enemies) {
-    if (G.relics.includes('rel_salt')) applyEnemyDebuff(enemy, 'weak', 1);
-    if (G.relics.includes('rel_red_mask')) applyEnemyDebuff(enemy, 'vuln', 1);
-    if (G.relics.includes('rel_toxic_stream')) applyEnemyDebuff(enemy, 'poison', 3);
+  const wasApplyingRemote = MP.applyingRemote;
+  if (roomData._mpQuietRestore) MP.applyingRemote = true;
+  const openingTargets = roomData._mpLegacyCombat && !roomData._mpPartyCount ? [] : enemies;
+  try {
+    for (const enemy of openingTargets) {
+      if (G.relics.includes('rel_salt')) applyEnemyDebuff(enemy, 'weak', 1);
+      if (G.relics.includes('rel_red_mask')) applyEnemyDebuff(enemy, 'vuln', 1);
+      if (G.relics.includes('rel_toxic_stream')) applyEnemyDebuff(enemy, 'poison', 3);
+    }
+  } finally {
+    MP.applyingRemote = wasApplyingRemote;
   }
   renderCombat();
   if (allEnemiesDefeated(enemies)) { isBusy = false; winCombat(); return; }
@@ -25533,8 +25612,10 @@ function layoutAesOrbRing() {
 
   const topEl = document.getElementById('sts-topbar');
   const topBottom = (topEl && topEl.classList.contains('show')) ? topEl.getBoundingClientRect().bottom : 0;
+  const cbEl = document.getElementById('mp-combat-bar');
+  const cbBottom = (cbEl && !cbEl.hidden && currentScreenId === 'scr-combat') ? cbEl.getBoundingClientRect().bottom : 0;
   const relEl = document.getElementById('sts-relic-bar');
-  let safeTop = topBottom + 6;
+  let safeTop = Math.max(topBottom, cbBottom) + 6;
   if (relEl && relEl.classList.contains('show') && relEl.children.length > 0) {
     const rRect = relEl.getBoundingClientRect();
     if (rRect.height > 0 && rRect.bottom + 36 < sRect.top) {
@@ -25544,6 +25625,17 @@ function layoutAesOrbRing() {
 
   let safeLeft = 8;
   let safeRight = vw - 8;
+  const allies = Array.from(document.querySelectorAll('#battle-stage .party-ally')).filter(el => {
+    const ar = el.getBoundingClientRect();
+    return ar.width > 0 && ar.height > 0;
+  });
+  const allyRects = allies.map(el => el.getBoundingClientRect());
+  for (const ar of allyRects) {
+    if (ar.right < sRect.right - 12 && ar.right > safeLeft) {
+      safeLeft = Math.max(safeLeft, ar.right + 4);
+    }
+  }
+  const hasPartyAllies = allyRects.length > 0;
   const enemies = Array.from(document.querySelectorAll('#enemies-wrap .enemy-unit:not(.enemy-dead)'));
   if (isFlank) {
     const leftEn = enemies.find(el => el.dataset.flank === 'left');
@@ -25567,8 +25659,8 @@ function layoutAesOrbRing() {
     }
   }
   const safeBottom = (hpRect && hpRect.height > 0) ? (hpRect.top - 3) : (sRect.bottom - 2);
-  const boxW = Math.max(76, safeRight - safeLeft);
-  const boxH = Math.max(66, safeBottom - safeTop);
+  const boxW = Math.max(hasPartyAllies ? 64 : 76, safeRight - safeLeft);
+  const boxH = Math.max(56, safeBottom - safeTop);
   const isCompact = (vw <= 760 || vh <= 540 || boxW < 185 || boxH < 155);
 
   // 環數分配：單環（原版故障機器人拱弧／圓環），超過時自動擴展為同心雙環／多環
@@ -25587,9 +25679,9 @@ function layoutAesOrbRing() {
 
   let orbSz;
   if (vh <= 360 || (isMulti3 && vw <= 640) || boxW < 118) {
-    orbSz = maxS <= 5 ? 27 : (maxS <= 10 ? 23 : 20);
+    orbSz = maxS <= 5 ? (hasPartyAllies ? 24 : 27) : (maxS <= 10 ? (hasPartyAllies ? 20 : 23) : 18);
   } else if (isCompact) {
-    orbSz = maxS <= 4 ? 33 : (maxS <= 8 ? 29 : (maxS <= 14 ? 25 : 21));
+    orbSz = maxS <= 4 ? (hasPartyAllies ? 28 : 33) : (maxS <= 8 ? (hasPartyAllies ? 25 : 29) : (maxS <= 14 ? 22 : 19));
   } else {
     orbSz = maxS <= 4 ? 42 : (maxS <= 6 ? 40 : (maxS <= 8 ? 37 : (maxS <= 16 ? 33 : 28)));
   }
@@ -25614,8 +25706,8 @@ function layoutAesOrbRing() {
     const rawMaxRx = baseRx + (numRings - 1) * ringGap;
     const rawMaxRy = baseRy + (numRings - 1) * ringGap;
 
-    const availRx = Math.max(22, (boxW - sz - 6) * 0.5);
-    const availRy = Math.max(20, (boxH - sz - 6) / (1 + maxSin));
+    const availRx = Math.max(18, (boxW - sz - 6) * 0.5);
+    const availRy = Math.max(18, (boxH - sz - 6) / (1 + maxSin));
     const scaleX = rawMaxRx > availRx ? (availRx / rawMaxRx) : 1;
     const scaleY = rawMaxRy > availRy ? (availRy / rawMaxRy) : 1;
 
@@ -25665,6 +25757,30 @@ function layoutAesOrbRing() {
   if (layout.minPairDist < orbSz + 2 && Number.isFinite(layout.minPairDist)) {
     orbSz = Math.max(16, Math.floor(layout.minPairDist - 2));
     layout = computePositions(orbSz);
+  }
+  if (maxS > 1 && layout.minPairDist < orbSz * 0.85 && Number.isFinite(layout.minPairDist)) {
+    const availW = Math.max(24, safeRight - safeLeft);
+    const availH = Math.max(24, safeBottom - safeTop);
+    let bestCols = Math.min(maxS, Math.max(1, Math.round(Math.sqrt(maxS * availW / availH))));
+    let bestScore = -1;
+    for (let c = 1; c <= maxS; c++) {
+      const r = Math.ceil(maxS / c);
+      const score = Math.min(availW / c, availH / r);
+      if (score > bestScore) { bestScore = score; bestCols = c; }
+    }
+    const rows = Math.ceil(maxS / bestCols);
+    const cellW = availW / bestCols;
+    const cellH = availH / rows;
+    orbSz = Math.max(10, Math.min(orbSz, Math.floor(Math.min(cellW, cellH) * 0.9)));
+    const gridW = bestCols * cellW;
+    const gridH = rows * cellH;
+    const startX = safeLeft + (availW - gridW) * 0.5 + cellW * 0.5;
+    const startY = safeTop + (availH - gridH) * 0.5 + cellH * 0.5;
+    const coords = [];
+    for (let i = 0; i < maxS; i++) {
+      coords.push({ x: startX + (i % bestCols) * cellW, y: startY + Math.floor(i / bestCols) * cellH });
+    }
+    layout = { coords, ringMeta: [], cx: (safeLeft + safeRight) * 0.5, cy: (safeTop + safeBottom) * 0.5, minPairDist: Math.min(cellW, cellH) };
   }
 
   slotEls.forEach((el, idx) => {
@@ -26159,6 +26275,7 @@ function hitEnemy(e, dmg, ignoreBlock = false, isAttack = false, includesWeakBon
   if (isAttack && e.behavior === 'hc_knight' && !e._armorTriggeredThisTurn && dmg > 0) {
     e._armorTriggeredThisTurn = true;
     e.block += 3;
+    if (mpSnap) mpSnap.armorGain = 3;
     popUnitText(el, '🛡️ 明文鋼鎧 +3盾', '#38bdf8');
   }
   let rem = includesWeakBonus ? dmg : Math.floor(dmg * weakEnemyDamageMultiplier(e, G.combat) * imprintEnemyDamageMultiplier(e));
@@ -29517,7 +29634,7 @@ function rollWeightedCards(heroId, count, weights, isBattleReward = false) {
 }
 
 // 依指定卡牌類型（attack / skill / power）加權抽牌（供商店上排固定 2攻2技1能使用）
-function rollWeightedCardsByType(heroId, cardType, count, weights) {
+function rollWeightedCardsByType(heroId, cardType, count, weights, rng = Math.random) {
   const basePool = availableCardTemplates().filter(c =>
     c.hero === heroId && c.hero !== 'NEUTRAL' &&
     c.rarity !== 'starter' && c.type === cardType
@@ -29525,13 +29642,13 @@ function rollWeightedCardsByType(heroId, cardType, count, weights) {
   const picked = [];
   const used = new Set();
   for (let i = 0; i < count; i++) {
-    const r = Math.random() * 100;
+    const r = rng() * 100;
     const targetRarity = (r < weights.rare) ? 'rare'
       : (r < weights.rare + weights.uncommon) ? 'uncommon' : 'common';
     let candidates = basePool.filter(c => c.rarity === targetRarity && !used.has(c.id));
     if (candidates.length === 0) candidates = basePool.filter(c => !used.has(c.id));
     if (candidates.length === 0) break;
-    const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+    const chosen = candidates[Math.floor(rng() * candidates.length)];
     used.add(chosen.id);
     picked.push(chosen.id);
   }
@@ -29559,9 +29676,9 @@ function rollColorlessCards(count, weights = { common: 30, uncommon: 45, rare: 2
   return picked;
 }
 
-function rollOfferedUpgrades(cardIds) {
+function rollOfferedUpgrades(cardIds, rng = Math.random) {
   const chance = G.ascension >= 3 ? 0.03 : 0.05;
-  return cardIds.filter(() => Math.random() < chance);
+  return cardIds.filter(() => rng() < chance);
 }
 
 function makeOfferedCard(cardId, upgradedIds) {
@@ -29596,9 +29713,7 @@ function winCombat() {
   const isMpDoubleBossPhase1 = !!(G.isMultiplayer && C && C.kind === 'boss' && (G.ascension || 0) >= 5 && (C.bossPhase || 1) === 1);
   if (G.isMultiplayer && C) {
     if (C._mpCombatEnded) return;
-    if (MP.connected && !MP.isHost && !C._mpVictoryConfirmed && C.enemies.some(e =>
-        e.hp <= 0 && ((e.behavior === 'hc_puppeteer' && !e._splitTriggered) ||
-        (e.behavior === 'boss_ddos' && !e.coreBurstTurn)))) {
+    if (!MP.isHost && !C._mpVictoryConfirmed && (MP.connected || C.kind === 'boss')) {
       isBusy = false;
       return;
     }
@@ -29608,14 +29723,22 @@ function winCombat() {
     MP.turnReadyMap = {};
     if (typeof mpCloseAllySupport === 'function') mpCloseAllySupport();
     if (G.hp <= 0) G.hp = Math.max(1, Math.round(G.maxHp * 0.25));
+    if (C.kind === 'elite' && MP.isHost) {
+      G.mpElitesDefeated = (G.mpElitesDefeated ?? G.elitesDefeated ?? 0) + 1;
+    }
     if (MP.isHost && MP.connected && !isMpDoubleBossPhase1) {
-      mpSend({ type: 'COMBAT_RELAY', event: 'COMBAT_END', payload: { victory: true, reviveDowned: true } });
+      mpSend({ type: 'COMBAT_RELAY', event: 'COMBAT_END', payload: {
+        victory: true, reviveDowned: true, elitesDefeated: G.mpElitesDefeated ?? G.elitesDefeated ?? 0
+      } });
     }
     const cbBar = document.getElementById('mp-combat-bar');
     if (cbBar && !isMpDoubleBossPhase1) cbBar.hidden = true;
     mpSyncLocalState(true);
   }
   G.battlesWon++;
+  if (G.isMultiplayer) G._mpBattleVictory = {
+    kind: C.kind, bossPhase: C.bossPhase || 0, arenaReward: C.arenaReward, enemies: C.enemies.map(e => ({ id: e.id }))
+  };
   if (C.kind === 'elite') G.elitesDefeated = (G.elitesDefeated || 0) + 1;
   if (C.kind === 'boss' || C.kind === 'final_boss' || C.kind === 'rift_boss' || C.kind === 'primordial_boss') G.bossesDefeated = (G.bossesDefeated || 0) + 1;
   const emergencyHeal = G.relics.includes('rel_meat_bone') && G.hp <= G.maxHp * 0.5 ? 10 : 0;
@@ -29628,6 +29751,7 @@ function winCombat() {
   if (C.kind === 'primordial_boss') { showPrimordialWangEnding(); return; }
   if (C.kind === 'final_boss') {
     if (G.endingMode) { openEndingPostLeeLoot(); return; }
+    if (G.isMultiplayer) mpSaveRoomCheckpoint('lee_epilogue');
     playLeeDreadEpilogue();
     return;
   }
@@ -29660,10 +29784,6 @@ function winCombat() {
     finishFirstAct();
     return;
   }
-  if (G.isMultiplayer && typeof mpSyncPlayerSaveToHost === 'function') {
-    mpSyncPlayerSaveToHost();
-  }
-
   if (C.kind === 'rift_boss') {
     openRiftGatekeeperLoot();
     return;
@@ -29876,18 +29996,22 @@ function openChestRoom(chestData, doSave = true) {
   if (cp) cp.hidden = true;
   document.getElementById('chest-hero').innerHTML = getHeroSpriteSVG(G.hero.id);
   document.getElementById('chest-stage-btn').innerHTML = getChestSVG();
-  if (doSave) saveFloorSnapshot('chest', chestData);
+  if (doSave) {
+    saveFloorSnapshot('chest', chestData);
+    if (G.isMultiplayer) mpSaveRoomCheckpoint('chest', chestData);
+  }
   showScreen('scr-chest');
 }
 
 function openChestLoot() {
+  if (G?.isMultiplayer && G.currentNodeId && MP.chestOffer?.nodeId === G.currentNodeId) {
+    mpOpenChestPicker();
+    return;
+  }
   if (G && G.isMultiplayer && G.currentNodeId && MP.connected && mpOnlinePlayerCount() >= 2) {
-    if (MP.chestOffer && MP.chestOffer.nodeId === G.currentNodeId) {
-      mpOpenChestPicker();
-      return;
-    }
     if (MP.isHost) {
       mpCreateAndBroadcastChestOffer(G.currentNodeId);
+      mpSaveRoomCheckpoint('chest', G._pendingChest);
       mpOpenChestPicker();
       return;
     }
@@ -29903,7 +30027,10 @@ function openLootScreen(lootState, doSave = true) {
   document.getElementById('loot-hero-bg').innerHTML = getHeroSpriteSVG(G.hero.id);
   document.getElementById('loot-ribbon-title').textContent = lootState.title || '好好搜刮！';
   renderLootList();
-  if (doSave) saveFloorSnapshot('loot', lootState);
+  if (doSave) {
+    saveFloorSnapshot('loot', lootState);
+    if (G.isMultiplayer) mpSaveRoomCheckpoint('loot', lootState);
+  }
   showScreen('scr-loot');
 }
 
@@ -29997,7 +30124,6 @@ function claimLootItem(idx) {
 function restHeal() {
   const extra = G.relics.includes('rel_padding') ? 10 : 0;
   G.hp = Math.min(G.maxHp, G.hp + Math.round(G.maxHp * 0.30) + extra);
-  if (G.isMultiplayer && typeof mpSyncPlayerSaveToHost === 'function') mpSyncPlayerSaveToHost();
   finishNode();
 }
 
@@ -30201,7 +30327,6 @@ function openForgeConfirm(card) {
     closeCardModal();
     updateTopBar();
     await playCardUpgradeAnim([{ before: beforeSnap, after: card }], '⚒️ 營火鍛造完成！');
-    if (G.isMultiplayer && typeof mpSyncPlayerSaveToHost === 'function') mpSyncPlayerSaveToHost();
     finishNode();
   };
 }
@@ -30215,10 +30340,10 @@ function getShopRemovePrice() {
   return applyShopDiscount(50 + cnt * 25);
 }
 
-function generateShopData() {
+function generateShopData(rng = Math.random) {
   // 商店遺物：必出 1 件商店專屬遺物(若有) + 2 件普通/罕見/稀有遺物
   const relicIds = [];
-  const shopRelic = rollRelicExact('shop');
+  const shopRelic = rollRelicExact('shop', rng);
   if (shopRelic) relicIds.push(shopRelic.id);
   const heroIdForShop = G.hero?.id || null;
   const genPool = shuffle(Object.values(GAME_DATA.relics).filter(r =>
@@ -30226,7 +30351,7 @@ function generateShopData() {
     isRelicAllowedForHero(r, heroIdForShop) &&
     isItemUnlockedByTimeline(r) &&
     !G.relics.includes(r.id)
-  ));
+  ), rng);
   while (relicIds.length < 3 && genPool.length > 0) {
     relicIds.push(genPool.pop().id);
   }
@@ -30234,7 +30359,7 @@ function generateShopData() {
   // 商店藥水：3 瓶不重複藥水（普通 60% / 罕見 28% / 稀有 12%）
   const potionIds = [];
   for (let i = 0; i < 3; i++) {
-    const pot = rollPotionByRarity({ common: 60, uncommon: 28, rare: 12 }, potionIds);
+    const pot = rollPotionByRarity({ common: 60, uncommon: 28, rare: 12 }, potionIds, rng);
     if (pot) potionIds.push(pot.id);
   }
 
@@ -30242,15 +30367,15 @@ function generateShopData() {
   const atkW = getAscAdjustedCardWeights({ common: 45, uncommon: 40, rare: 15 });
   const pwrW = getAscAdjustedCardWeights({ common: 0, uncommon: 60, rare: 40 });
   const colW = getAscAdjustedCardWeights({ common: 30, uncommon: 45, rare: 25 });
-  const atkIds = rollWeightedCardsByType(G.hero.id, 'attack', 2, atkW);
-  const sklIds = rollWeightedCardsByType(G.hero.id, 'skill', 2, atkW);
-  const pwrIds = rollWeightedCardsByType(G.hero.id, 'power', 1, pwrW);
+  const atkIds = rollWeightedCardsByType(G.hero.id, 'attack', 2, atkW, rng);
+  const sklIds = rollWeightedCardsByType(G.hero.id, 'skill', 2, atkW, rng);
+  const pwrIds = rollWeightedCardsByType(G.hero.id, 'power', 1, pwrW, rng);
   const classIds = [...atkIds, ...sklIds, ...pwrIds];
-  const colorlessIds = rollColorlessCards(2, colW);
+  const colorlessIds = rollColorlessCards(2, colW, rng);
   const cardIds = [...classIds, ...colorlessIds];
   // 商人規則：每間商店必有 1 張職業卡牌以 5 折特價出售（索引鎖定於 shopData，SL 不變）
-  const saleCardIdx = classIds.length > 0 ? Math.floor(Math.random() * classIds.length) : 0;
-  return { relicIds, potionIds, classIds, colorlessIds, cardIds, upgradedIds: rollOfferedUpgrades(cardIds), saleCardIdx, removed: false, boughtCards: [], boughtPotions: [] };
+  const saleCardIdx = classIds.length > 0 ? Math.floor(rng() * classIds.length) : 0;
+  return { relicIds, potionIds, classIds, colorlessIds, cardIds, upgradedIds: rollOfferedUpgrades(cardIds, rng), saleCardIdx, removed: false, boughtCards: [], boughtPotions: [] };
 }
 
 function fitShopCarpet() {
@@ -30323,10 +30448,10 @@ function fitShopCarpet() {
 function enterMerchant(shop, save = true) {
   G._shopData = shop;
   shop.nodeId = G.currentNodeId;
-  if (shop.browsing) return openShopFromData(shop, save);
+  if (save) saveMerchant();
+  if (shop.browsing) return openShopFromData(shop);
   showScreen('scr-merchant');
   renderMerchant();
-  if (save) saveMerchant();
 }
 
 function saveMerchant() {
@@ -30357,7 +30482,6 @@ function throwAtMerchant(slot) {
   closePotionMenu();
   updateTopBar();
   renderMerchant();
-  saveMerchant();
   showFsToast('交還污濁藥水，獲得 100 金幣');
   if (G.isMultiplayer) mpNotifyShopAction('用污濁藥水換取 100 金幣', 'potion');
 }
@@ -30366,7 +30490,6 @@ function browseMarket() {
   if (!G?._shopData) return;
   G._shopData.browsing = true;
   openShopFromData(G._shopData);
-  saveMerchant();
 }
 
 function openShopFromData(shopData, doSave = false, resetToggle = true) {
@@ -32487,6 +32610,7 @@ function syncAppViewportHeight() {
   const h = Math.round(window.visualViewport ? window.visualViewport.height : window.innerHeight);
   if (h > 120) document.documentElement.style.setProperty('--app-h', h + 'px');
   updateFullscreenUI();
+  if (typeof syncMpCombatBarLayout === 'function') syncMpCombatBarLayout();
   if (G && G.combat) {
     layoutHandFan();
     if (G.hero?.id === 'AES' && typeof layoutAesOrbRing === 'function') layoutAesOrbRing();
@@ -32525,8 +32649,12 @@ const MP_DEFAULT_SERVER_URL = 'https://crypto-spire-mp.franky33434010.workers.de
 const MP_NAME_KEY = 'crypto_spire_mp_name_v1';
 const MP_SESSION_KEY = 'cs_mp_session_v1';
 const MP_SAVE_KEY = 'cs_mp_save_v1';
+const MP_PLAYER_CHECKPOINT_KEY = 'cs_mp_player_checkpoint_v1';
 const MP_SESSION_MAX_AGE_MS = 6 * 60 * 60 * 1000;
-const MP_MAX_SNAPSHOT_BYTES = 120 * 1024;
+const MP_MAX_SNAPSHOT_BYTES = 128 * 1024;
+const MP_MAX_RELAY_BYTES = 64 * 1024;
+const MP_LOCKED_PHASES = new Set(['combat', 'shop', 'loot', 'chest', 'event']);
+const MP_EPILOGUE_PHASES = new Set(['epilogue', 'lee_epilogue', 'act3_lee_farewell']);
 const MP_SUPPORT_POTIONS = new Set(Object.values(GAME_DATA.potions)
   .filter(p => p.target === 'self').map(p => p.id));
 const MP_HERO_META = {
@@ -32583,7 +32711,9 @@ const MP = {
   saveRoster: null,
   saveSlotAssignments: {},
   rosterByPlayerId: {},
+  localCheckpoint: null,
   lastSaveSnapshot: null,
+  snapshotUploadTimer: null,
   initialized: false
 };
 
@@ -32686,7 +32816,11 @@ function mpClearSavedRun() {
   MP.saveRoster = null;
   MP.saveSlotAssignments = {};
   MP.lastSaveSnapshot = null;
+  MP.localCheckpoint = null;
+  if (MP.snapshotUploadTimer) clearTimeout(MP.snapshotUploadTimer);
+  MP.snapshotUploadTimer = null;
   try { localStorage.removeItem(MP_SAVE_KEY); } catch (e) {}
+  try { localStorage.removeItem(MP_PLAYER_CHECKPOINT_KEY); } catch (e) {}
 }
 
 function mpDeleteSavedRun() {
@@ -32744,7 +32878,7 @@ function mpBuildPersonalSaveState() {
 
 function mpBuildSaveSnapshot(phase = 'map', roomData = null) {
   if (!G || !G.isMultiplayer) return null;
-  const mine = mpBuildPersonalSaveState();
+  const mine = MP.localCheckpoint || mpBuildPersonalSaveState();
   if (mine) MP.rosterByPlayerId[mine.playerId || MP.playerId] = mine;
   const roster = [];
   const seen = new Set();
@@ -32794,61 +32928,138 @@ function mpBuildSaveSnapshot(phase = 'map', roomData = null) {
     usedEvents: deepClone(G.usedEvents || []),
     map: deepClone(G.map),
     roomData: roomData ? deepClone(roomData) : null,
+    shopOwnerId: phase === 'shop' ? MP.playerId : null,
+    elitesDefeated: G.mpElitesDefeated ?? G.elitesDefeated ?? 0,
+    chestOffer: phase === 'chest' ? deepClone(MP.chestOffer) : null,
+    chestResult: MP.chestResult?.nodeId === G.currentNodeId ? deepClone(MP.chestResult) : null,
+    battleVictory: G._mpBattleVictory || null,
     slotAssignments: { ...(MP.saveSlotAssignments || {}) },
-    roster
+    roster: deepClone(roster)
   };
   return snap;
 }
 
-function mpPersistAndUploadSnapshot(snap) {
+function mpMessageFits(message, limit) {
+  return new TextEncoder().encode(JSON.stringify(message)).byteLength <= limit;
+}
+
+function mpPersistAndUploadSnapshot(snap, debounce = false) {
   if (!snap) return;
   MP.lastSaveSnapshot = snap;
   try { localStorage.setItem(MP_SAVE_KEY, JSON.stringify(snap)); } catch (e) {}
-  if (MP.isHost && MP.connected) {
-    let payload = snap;
-    let serialized = '';
-    try { serialized = JSON.stringify(payload); } catch (e) { return; }
-    if (serialized.length > MP_MAX_SNAPSHOT_BYTES) {
-      payload = { ...snap, phase: 'map', roomData: null };
-      try { serialized = JSON.stringify(payload); } catch (e) { return; }
-    }
-    if (serialized.length <= MP_MAX_SNAPSHOT_BYTES) {
-      mpSend({ type: 'HOST_SNAPSHOT', snapshot: payload });
-    }
+  if (MP.snapshotUploadTimer) clearTimeout(MP.snapshotUploadTimer);
+  MP.snapshotUploadTimer = null;
+  if (!MP.isHost || !MP.connected) return;
+  if (debounce) {
+    MP.snapshotUploadTimer = setTimeout(() => mpPersistAndUploadSnapshot(MP.lastSaveSnapshot), 100);
+    return;
+  }
+  const message = { type: 'HOST_SNAPSHOT', snapshot: snap };
+  if (mpMessageFits(message, MP_MAX_SNAPSHOT_BYTES)) mpSend(message);
+  else showFsToast('多人檢查點超過伺服器容量，已保留本機存檔');
+}
+
+function mpRelayResumeSnapshot(snap) {
+  if (snap.phase === 'combat') mpSend({ type: 'RESET_TURN_READY' });
+  const message = { type: 'ROOM_EVENT_RELAY', event: 'MP_RESUME_RUN', echo: false, payload: { snapshot: snap } };
+  if (mpMessageFits(message, MP_MAX_RELAY_BYTES)) {
+    mpSend(message);
+    return;
+  }
+  for (const entry of snap.roster) {
+    if (entry.playerId === MP.playerId) continue;
+    const targeted = { ...message, toPlayerId: entry.playerId, payload: { snapshot: {
+      ...snap, roster: [entry], slotAssignments: {}, roomData: snap.phase === 'loot' ? (entry.lootState || null) : snap.roomData
+    } } };
+    if (mpMessageFits(targeted, MP_MAX_RELAY_BYTES)) mpSend(targeted);
+    else showFsToast(`無法傳送 ${entry.name} 的續局檢查點：超過伺服器容量`);
   }
 }
 
-function mpSyncPlayerSaveToHost() {
-  if (!G || !G.isMultiplayer) return;
-  const mine = mpBuildPersonalSaveState();
-  if (!mine) return;
-  MP.rosterByPlayerId[mine.playerId || MP.playerId] = mine;
-  if (MP.isHost) {
-    const base = MP.lastSaveSnapshot || mpBuildSaveSnapshot('map', null);
-    if (base) {
-      const idx = (base.roster || []).findIndex(r => r.playerId === MP.playerId);
-      if (idx >= 0) base.roster[idx] = mine;
-      else (base.roster = base.roster || []).push(mine);
-      base.savedAt = Date.now();
-      mpPersistAndUploadSnapshot(base);
-    }
-  } else if (MP.connected && MP.room?.hostId) {
+function mpRestartCombatCheckpoint(snap) {
+  if (!snap.roomData?.enemies?.length) return false;
+  const restart = {
+    ...snap, savedAt: Date.now(),
+    roomData: { ...snap.roomData, mpAttempt: (snap.roomData.mpAttempt || 0) + 1 }
+  };
+  mpRelayResumeSnapshot(restart);
+  return mpRestoreFromSnapshot(restart);
+}
+
+function mpSameCheckpointLocation(checkpoint, act, nodeId) {
+  return !!checkpoint && checkpoint.act === act && checkpoint.nodeId === (nodeId || null);
+}
+
+function mpCheckpointApplies(checkpoint, snap) {
+  if (!mpSameCheckpointLocation(checkpoint, snap.act || 1, snap.currentNodeId)) return false;
+  if (snap.phase === 'combat') {
+    return checkpoint.phase === 'combat' && checkpoint.combatSeed === snap.roomData?.combatSeed;
+  }
+  if (checkpoint.phase === snap.phase) return true;
+  if (MP_EPILOGUE_PHASES.has(snap.phase)) return false;
+  if (checkpoint.phase === 'map') return true;
+  // 房主與隊友可以各自在不同時間離開個人的房間畫面。
+  const personalPhases = ['shop', 'loot', 'rest', 'event'];
+  return personalPhases.includes(checkpoint.phase) &&
+    (personalPhases.includes(snap.phase) || snap.phase === 'map' ||
+      (['shop', 'loot'].includes(checkpoint.phase) && ['chest', 'wang'].includes(snap.phase)));
+}
+
+function mpShopRng(playerId = MP.playerId) {
+  let seed = G.mpSeed || 1;
+  for (const char of `${G.act}:${G.floor}:${playerId}`) seed = Math.imul(seed ^ char.codePointAt(0), 16777619);
+  return createSeededRng(seed >>> 0);
+}
+
+function mpSendPersonalCheckpoint(entry) {
+  if (!entry || MP.isHost) return;
+  try {
+    localStorage.setItem(MP_PLAYER_CHECKPOINT_KEY, JSON.stringify({ roomCode: MP.roomCode, seed: G.mpSeed, entry }));
+  } catch (e) {}
+  if (MP.connected && MP.room?.hostId) {
     mpSend({
       type: 'ROOM_EVENT_RELAY',
       event: 'PLAYER_SAVE_SYNC',
       toPlayerId: MP.room.hostId,
-      payload: mine
+      payload: entry
     });
   }
 }
 
+function mpSyncPlayerSaveToHost() {
+  if (!G?.isMultiplayer) return;
+  const checkpoint = MP.localCheckpoint?.checkpoint;
+  if (!mpSameCheckpointLocation(checkpoint, G.act || 1, G.currentNodeId) ||
+      MP_LOCKED_PHASES.has(checkpoint.phase)) return;
+  mpSaveRoomCheckpoint(checkpoint.phase, MP.lastSaveSnapshot?.roomData);
+}
+
 function mpSaveRoomCheckpoint(phase, roomData = null) {
   if (!G || !G.isMultiplayer) return;
+  const previous = MP.localCheckpoint?.checkpoint;
+  const act = G.act || 1;
+  const nodeId = G.currentNodeId || null;
+  const combatSeed = phase === 'combat' ? roomData?.combatSeed : null;
+  const sameLocation = mpSameCheckpointLocation(previous, act, nodeId);
+  const locked = sameLocation && previous.phase === phase && previous.combatSeed === combatSeed &&
+    MP_LOCKED_PHASES.has(phase);
+  if (!locked) {
+    const entry = mpBuildPersonalSaveState();
+    entry.checkpoint = { act, nodeId, phase, combatSeed, revision: sameLocation ? (previous.revision || 0) + 1 : 0 };
+    if (phase === 'loot') entry.lootState = deepClone(roomData);
+    if (phase === 'chest') entry.chestData = deepClone(roomData);
+    if (phase === 'event') entry.eventData = deepClone(roomData);
+    if (phase === 'map' && G._returnBattleLoot) entry.battleLoot = deepClone(G._returnBattleLoot);
+    MP.localCheckpoint = entry;
+    MP.rosterByPlayerId[MP.playerId] = entry;
+  }
   if (MP.isHost) {
-    const snap = mpBuildSaveSnapshot(phase, roomData);
-    mpPersistAndUploadSnapshot(snap);
+    if (!locked) mpPersistAndUploadSnapshot(mpBuildSaveSnapshot(phase, roomData));
+    else if (phase === 'chest' && MP.chestOffer && !MP.lastSaveSnapshot?.chestOffer) {
+      mpPersistAndUploadSnapshot({ ...MP.lastSaveSnapshot, chestOffer: deepClone(MP.chestOffer) });
+    }
   } else {
-    mpSyncPlayerSaveToHost();
+    mpSendPersonalCheckpoint(MP.localCheckpoint);
   }
 }
 
@@ -32932,7 +33143,31 @@ async function mpHostFromSave() {
   await mpCreateRoom(snap.settings || { ascension: 0, act1Variant: 'random' });
 }
 
-function mpRestoreFromSnapshot(snap, slotAssignments = null) {
+function mpRestoreBattleVictory(victory) {
+  G.combat = { ...deepClone(victory), _mpVictoryConfirmed: true };
+  // 舊存檔未記錄雙重首領的階段，可由第二位首領的 ID 判定。
+  if (victory.kind === 'boss' && victory.bossPhase == null && victory.enemies.some(e => e.id === G.act1Boss2Id)) {
+    G.combat.bossPhase = 2;
+  }
+  winCombat();
+}
+
+function mpFinishSharedEventFromSnapshot(snap) {
+  if (!G.sharedEvent || !['loot', 'map'].includes(snap?.phase)) return;
+  if (snap.battleVictory) {
+    G.sharedEvent = null;
+    mpRestoreBattleVictory(snap.battleVictory);
+  } else if (G.sharedEvent === 'ev_beast_arena') {
+    G.sharedEvent = null;
+    runEventAction('arena_flee');
+  } else if (G.sharedEvent === 'ev_black_poodle' && snap.roster?.some(player => player.relics?.includes('rel_black_poodle'))) {
+    G.sharedEvent = null;
+    grantRelic('rel_black_poodle', { fromParty: true });
+    runEventAction('poodle_adopt');
+  }
+}
+
+function mpRestoreFromSnapshot(snap, slotAssignments = null, quietCombat = false) {
   if (!snap || !snap.map || !Array.isArray(snap.roster) || snap.roster.length === 0) return false;
   const assign = slotAssignments || snap.slotAssignments || MP.saveSlotAssignments || {};
   let entry = null;
@@ -32942,6 +33177,26 @@ function mpRestoreFromSnapshot(snap, slotAssignments = null) {
   if (!entry) entry = snap.roster.find(r => r.playerId === MP.playerId);
   if (!entry && MP.localName) entry = snap.roster.find(r => r.name === MP.localName);
   if (!entry) entry = snap.roster[0];
+  const act = snap.act || 1;
+  const nodeId = snap.currentNodeId || null;
+  if (!MP.isHost && snap.roomCode === MP.roomCode) {
+    try {
+      const local = JSON.parse(localStorage.getItem(MP_PLAYER_CHECKPOINT_KEY));
+      if (local?.roomCode === MP.roomCode && local.seed === snap.seed && local.entry?.playerId === MP.playerId &&
+          mpCheckpointApplies(local.entry.checkpoint, snap) &&
+          (!mpSameCheckpointLocation(entry.checkpoint, act, nodeId) ||
+            local.entry.checkpoint.revision > entry.checkpoint.revision)) {
+        entry = local.entry;
+      }
+    } catch (e) {}
+  }
+  let phase = snap.phase;
+  if (mpCheckpointApplies(entry.checkpoint, snap)) phase = entry.checkpoint.phase;
+  const evData = entry.eventData || (snap.roomData?.eventId ? snap.roomData : null);
+  const restoredEntry = { ...deepClone(entry), playerId: MP.playerId, isHost: MP.isHost };
+  if (!mpSameCheckpointLocation(restoredEntry.checkpoint, act, nodeId)) {
+    restoredEntry.checkpoint = null;
+  }
 
   const heroId = entry.heroId || MP.localHeroId || 'DES';
   MP.localHeroId = heroId;
@@ -32967,6 +33222,16 @@ function mpRestoreFromSnapshot(snap, slotAssignments = null) {
   MP.localDowned = false;
   MP.turnReadyMap = {};
   MP.turnReadySnap = null;
+  MP.waitingCombatInit = false;
+  MP.queuedCombatInit = null;
+  if (MP.roundStartWaiter) {
+    MP.roundStartWaiter({ ended: true });
+    MP.roundStartWaiter = null;
+  }
+  MP.chestOffer = snap.chestOffer?.nodeId === nodeId ? deepClone(snap.chestOffer) : null;
+  MP.chestPicks = {};
+  MP.chestResult = snap.chestResult?.nodeId === nodeId && (entry.lootState || phase === 'map' && entry.checkpoint?.phase === 'map')
+    ? deepClone(snap.chestResult) : null;
   MP.pendingSaveToLoad = null;
   MP.saveRoster = null;
   if (MP.room) MP.room.status = 'in_run';
@@ -32998,7 +33263,7 @@ function mpRestoreFromSnapshot(snap, slotAssignments = null) {
     act1BossId: snap.act1BossId || 'en_boss',
     act1Boss2Id: snap.act1Boss2Id || 'en_boss_mitm',
     act3BossPair: Array.isArray(snap.act3BossPair) ? [...snap.act3BossPair] : null,
-    deck: (Array.isArray(entry.deck) && entry.deck.length ? entry.deck : baseHero.starterDeck.map(id => ({ id }))).map(restoreDeckCard),
+    deck: (Array.isArray(entry.deck) ? entry.deck : baseHero.starterDeck.map(id => ({ id }))).map(restoreDeckCard),
     relics: deepClone(entry.relics || [baseHero.relicId]),
     potions: restoredPotions,
     potionChance: (typeof entry.potionChance === 'number') ? entry.potionChance : 40,
@@ -33019,6 +33284,7 @@ function mpRestoreFromSnapshot(snap, slotAssignments = null) {
     usedEvents: deepClone(snap.usedEvents || []),
     battlesWon: entry.battlesWon || 0,
     elitesDefeated: entry.elitesDefeated || 0,
+    mpElitesDefeated: snap.elitesDefeated ?? snap.roster.find(player => player.isHost)?.elitesDefeated ?? entry.elitesDefeated ?? 0,
     bossesDefeated: entry.bossesDefeated || 0,
     normalFightCount: entry.normalFightCount || 0,
     lastEasyKey: entry.lastEasyKey || null,
@@ -33028,14 +33294,19 @@ function mpRestoreFromSnapshot(snap, slotAssignments = null) {
     startTime: Date.now(),
     combat: null,
     lootState: null,
+    _mpBattleVictory: snap.battleVictory || null,
+    _shopData: phase === 'map' && entry.shopData?.nodeId === nodeId ? deepClone(entry.shopData) : null,
+    _returnBattleLoot: phase === 'map' ? deepClone(entry.battleLoot || null) : null,
     floorSnapshot: null
   };
 
-  if (snap.roster?.some(player => player.relics?.includes('rel_black_poodle')) &&
+  if (!MP_LOCKED_PHASES.has(phase) && snap.roster.some(player => player.relics?.includes('rel_black_poodle')) &&
       !G.relics.includes('rel_black_poodle')) G.relics.push('rel_black_poodle');
+  MP.localCheckpoint = restoredEntry.checkpoint ? restoredEntry : null;
+  MP.rosterByPlayerId = Object.fromEntries(snap.roster.map(player => [player.playerId, player]));
+  MP.rosterByPlayerId[MP.playerId] = restoredEntry;
   if (MP.isHost) {
-    MP.lastSaveSnapshot = snap;
-    try { localStorage.setItem(MP_SAVE_KEY, JSON.stringify(snap)); } catch (e) {}
+    mpPersistAndUploadSnapshot(snap);
   }
 
   document.getElementById('sts-topbar').classList.add('show');
@@ -33049,28 +33320,54 @@ function mpRestoreFromSnapshot(snap, slotAssignments = null) {
   updateTopBar();
   mpSyncLocalState(true);
 
-  if (snap.phase === 'combat' && snap.roomData && Array.isArray(snap.roomData.enemies) && snap.roomData.enemies.length) {
+  if (phase === 'combat' && Array.isArray(snap.roomData?.enemies) && snap.roomData.enemies.length) {
     const rd = deepClone(snap.roomData);
+    // 舊版戰鬥存檔已扣過血契密鑰，手動退出存檔也可能含已施加的遺物效果。
+    rd._mpLegacyCombat = !!rd._mpCanonical && typeof rd.consumedLament !== 'boolean';
     rd._mpCanonical = true;
     rd._mpBroadcastInit = false;
+    rd._mpRestoring = MP.isHost || mpCheckpointApplies(MP.localCheckpoint?.checkpoint, snap);
+    rd._mpQuietRestore = quietCombat;
+    if (!MP.isHost && rd._mpRestoring) mpSendPersonalCheckpoint(MP.localCheckpoint);
     startCombatFromSnapshot(rd);
-    if (!MP.isHost && MP.connected && MP.room?.hostId) {
-      mpSend({ type: 'COMBAT_RELAY', event: 'REQ_SYNC', toPlayerId: MP.room.hostId });
-    }
-  } else if (snap.phase === 'wang') {
+  } else if (phase === 'wang') {
     openWangIntro();
-  } else if (snap.phase === 'rest') {
+  } else if (phase === 'rest') {
     showScreen('scr-rest');
     mpRenderRestPanel();
-  } else if (snap.phase === 'chest' && snap.roomData) {
-    openChestRoom(deepClone(snap.roomData), false);
-  } else if (snap.phase === 'shop' && snap.roomData) {
-    enterMerchant(deepClone(entry.shopData || snap.roomData), false);
-  } else if (snap.phase === 'event' && snap.roomData?.eventId) {
-    openEventFromId(snap.roomData.eventId, false, snap.roomData.eventSeed);
+  } else if (phase === 'chest') {
+    openChestRoom(deepClone(entry.chestData || (entry.isHost ? snap.roomData : null) || generateChestLoot()), false);
+  } else if (phase === 'shop') {
+    const savedOwner = entry.shopPlayerId || entry.playerId;
+    const shop = entry.shopData || (snap.shopOwnerId === savedOwner || (!snap.shopOwnerId && !entry.shopPlayerId && entry.isHost)
+      ? snap.roomData : null);
+    enterMerchant(shop ? deepClone(shop) : generateShopData(mpShopRng(entry.shopPlayerId || entry.playerId)), false);
+    if (!entry.shopData) mpSaveRoomCheckpoint('shop', G._shopData);
+  } else if (phase === 'event' && evData?.eventId) {
+    openEventFromId(evData.eventId, false, evData.eventSeed);
+    mpFinishSharedEventFromSnapshot(snap);
+  } else if (snap.battleVictory && restoredEntry.checkpoint?.phase === 'combat' &&
+      ['epilogue', 'lee_epilogue'].includes(phase)) {
+    mpRestoreBattleVictory(snap.battleVictory);
+  } else if (phase === 'epilogue') {
+    playTowerKnockdown();
+  } else if (phase === 'lee_epilogue') {
+    playLeeDreadEpilogue();
+  } else if (phase === 'act3_lee_farewell') {
+    playAct3LeeFarewell();
+  } else if (phase !== 'map' && entry.lootState) {
+    openLootScreen(deepClone(entry.lootState), false);
+  } else if (snap.chestResult?.nodeId === nodeId && (phase === 'loot' || entry.checkpoint?.phase === 'chest')) {
+    mpApplyChestResult(snap.chestResult);
+  } else if (snap.battleVictory &&
+      (entry.checkpoint?.phase === 'combat' || (phase === 'loot' && !mpSameCheckpointLocation(entry.checkpoint, act, nodeId)))) {
+    mpRestoreBattleVictory(snap.battleVictory);
+  } else if (phase === 'loot' && entry.isHost && snap.roomData?.items) {
+    openLootScreen(deepClone(snap.roomData), false);
   } else {
     openMainMap(false);
   }
+  if (!MP.isHost && phase !== 'combat' && MP.localCheckpoint) mpSendPersonalCheckpoint(MP.localCheckpoint);
   mpRenderMapBar();
   showFsToast(`💾 已恢復多人進度：第 ${G.floor} 層`);
   return true;
@@ -33079,25 +33376,10 @@ function mpRestoreFromSnapshot(snap, slotAssignments = null) {
 function mpSaveAndQuit() {
   if (!G || !G.isMultiplayer) return;
   if (MP.isHost) {
-    const phase = G.wangChoicePending ? 'wang'
-      : currentScreenId === 'scr-combat' ? 'combat'
-      : currentScreenId === 'scr-rest' ? 'rest'
-      : currentScreenId === 'scr-chest' ? 'chest'
-      : ['scr-shop', 'scr-merchant'].includes(currentScreenId) ? 'shop'
-      : currentScreenId === 'scr-event' ? 'event'
-      : 'map';
-    const roomData = (phase === 'combat' && G.combat) ? {
-      kind: G.combat.kind,
-      bossPhase: G.combat.bossPhase || 0,
-      arenaReward: G.combat.arenaReward || null,
-      combatSeed: G.combat.combatSeed,
-      _mpCanonical: true,
-      enemies: mpSerializeEnemies(G.combat.enemies)
-    } : phase === 'shop' ? G._shopData : (MP.lastSaveSnapshot?.phase === phase ? MP.lastSaveSnapshot.roomData : null);
-    const snap = mpBuildSaveSnapshot(phase, roomData);
-    mpPersistAndUploadSnapshot(snap);
+    if (currentScreenId === 'scr-map') mpSaveRoomCheckpoint('map');
+    mpPersistAndUploadSnapshot(MP.lastSaveSnapshot);
   } else {
-    mpSyncPlayerSaveToHost();
+    mpSendPersonalCheckpoint(MP.localCheckpoint);
   }
   if (MP.isHost) {
     mpSend({ type: 'LEAVE' });
@@ -33122,6 +33404,7 @@ function mpSaveAndQuit() {
   if (mpBar) mpBar.hidden = true;
   const mpCBar = document.getElementById('mp-combat-bar');
   if (mpCBar) mpCBar.hidden = true;
+  if (typeof syncMpCombatBarLayout === 'function') syncMpCombatBarLayout();
   mpCloseAllySupport();
   document.getElementById('sts-topbar').classList.remove('show');
   document.getElementById('sts-relic-bar').classList.remove('show');
@@ -33179,6 +33462,7 @@ function mpClearTimers() {
   if (MP.reconnectTimer) { clearTimeout(MP.reconnectTimer); MP.reconnectTimer = null; }
   if (MP.syncThrottleTimer) { clearTimeout(MP.syncThrottleTimer); MP.syncThrottleTimer = null; }
   if (MP.enemySyncTimer) { clearTimeout(MP.enemySyncTimer); MP.enemySyncTimer = null; }
+  if (MP.snapshotUploadTimer) { clearTimeout(MP.snapshotUploadTimer); MP.snapshotUploadTimer = null; }
 }
 
 function mpInitUI() {
@@ -33471,6 +33755,9 @@ function mpConnectWs({ roomCode, name, heroId, pid = '', token = '' }) {
 function mpSend(obj) {
   if (!MP.ws || MP.ws.readyState !== 1) return false;
   try {
+    if (obj.type === 'COMBAT_RELAY' && obj.event !== 'RUN_ENDED' && G?.combat) {
+      obj = { ...obj, payload: { combatSeed: G.combat.combatSeed, mpAttempt: G.combat.mpAttempt || 0, ...obj.payload } };
+    }
     MP.ws.send(JSON.stringify(obj));
     return true;
   } catch {
@@ -33509,6 +33796,7 @@ function mpResetLocalState(statusMsg = '', statusKind = 'info', clearSession = t
   MP.saveRoster = null;
   MP.saveSlotAssignments = {};
   MP.rosterByPlayerId = {};
+  MP.localCheckpoint = null;
   if (clearSession) mpClearSession();
   if (MP.roundStartWaiter) {
     const r = MP.roundStartWaiter;
@@ -33523,6 +33811,7 @@ function mpResetLocalState(statusMsg = '', statusKind = 'info', clearSession = t
   if (cp) cp.hidden = true;
   const rp = document.getElementById('mp-rest-ally-panel');
   if (rp) rp.hidden = true;
+  if (typeof syncMpCombatBarLayout === 'function') syncMpCombatBarLayout();
   mpSetStatus(statusMsg, statusKind);
 }
 
@@ -33576,17 +33865,34 @@ function mpHandleServerMessage(msg) {
       mpSetStatus(msg.isRejoin ? '已重新連回房間' : '', 'ok');
       if (MP.isHost && MP.pendingSaveToLoad && MP.room?.status === 'lobby') {
         mpBroadcastSaveRoster();
-      } else if (msg.isRejoin && msg.room?.status === 'in_run' && (!G || !G.isMultiplayer)) {
+      } else if (msg.isRejoin && msg.room?.status === 'in_run') {
         const remoteSnap = msg.hostSnapshot?.data || null;
-        const localSnap = MP.isHost ? mpLoadSavedRun() : null;
+        const saved = MP.isHost ? mpLoadSavedRun() : null;
+        const localSnap = saved?.roomCode === MP.roomCode ? saved : null;
         const chosen = (localSnap && (!remoteSnap || (localSnap.savedAt || 0) >= (remoteSnap.savedAt || 0)))
           ? localSnap
           : remoteSnap;
-        if (chosen && mpRestoreFromSnapshot(chosen, chosen.slotAssignments || null)) {
+        const roomMovedAhead = msg.room.act > G?.act || (msg.room.act === G?.act && msg.room.floor > G?.floor);
+        const sameLocation = !roomMovedAhead && (!chosen || ((chosen.act || 1) === G?.act &&
+          (chosen.currentNodeId || null) === (G?.currentNodeId || null)));
+        const activeCombat = currentScreenId === 'scr-combat' && G?.combat && !G.combat._mpCombatEnded;
+        if (G?.isMultiplayer && !G.runRecorded && sameLocation && !activeCombat && chosen?.phase !== 'combat' &&
+            (!MP_EPILOGUE_PHASES.has(chosen?.phase) || MP.localCheckpoint?.checkpoint?.phase === chosen.phase)) {
+          if (currentScreenId === 'scr-event') mpFinishSharedEventFromSnapshot(chosen);
+          if (currentScreenId === 'scr-chest' && chosen?.chestResult) {
+            mpApplyChestResult(chosen.chestResult);
+          }
+          mpSyncLocalState(true);
+          if (!MP.isHost && MP.localCheckpoint) mpSendPersonalCheckpoint(MP.localCheckpoint);
+          if (MP.isHost && MP.lastSaveSnapshot && (!remoteSnap || chosen === localSnap)) {
+            mpPersistAndUploadSnapshot(MP.lastSaveSnapshot);
+          }
+        } else if (MP.isHost && chosen?.phase === 'combat') {
+          mpRestartCombatCheckpoint(chosen);
+          return;
+        } else if (chosen && mpRestoreFromSnapshot(chosen, chosen.slotAssignments || null, chosen.phase === 'combat')) {
           return;
         }
-      } else if (msg.isRejoin && msg.room?.status === 'in_run' && G?.isMultiplayer && G.combat && !MP.isHost && MP.room?.hostId) {
-        mpSend({ type: 'COMBAT_RELAY', event: 'REQ_SYNC', toPlayerId: MP.room.hostId });
       }
       mpRenderLobby();
       mpRenderMapBar();
@@ -33636,8 +33942,9 @@ function mpHandleServerMessage(msg) {
       mpRenderMapBar();
       mpRenderCombatBar();
       mpUpdateEndTurnButton();
-      if (msg.online && MP.isHost && G?.isMultiplayer && G.combat && !G.combat._mpCombatEnded) {
-        mpScheduleEnemySync(true);
+      if (msg.online && MP.isHost && G?.isMultiplayer && !G.runRecorded && currentScreenId === 'scr-combat' &&
+          G.combat && !G.combat._mpCombatEnded && MP.lastSaveSnapshot?.phase === 'combat') {
+        mpRestartCombatCheckpoint(MP.lastSaveSnapshot);
       } else if (!msg.online) {
         mpCheckAutoResolveMapVotes();
         mpCheckChestPicks();
@@ -33656,21 +33963,18 @@ function mpHandleServerMessage(msg) {
       if (MP.isHost && MP.pendingResumeEmit) {
         const { snapshot, assignments } = MP.pendingResumeEmit;
         MP.pendingResumeEmit = null;
-        const fullSnap = { ...snapshot, roomCode: MP.roomCode, slotAssignments: assignments, savedAt: Date.now() };
-        mpPersistAndUploadSnapshot(fullSnap);
-        let relaySnap = fullSnap;
-        try {
-          if (JSON.stringify(relaySnap).length > 58000) {
-            relaySnap = { ...fullSnap, phase: 'map', roomData: null };
-          }
-        } catch (e) {}
-        mpSend({
-          type: 'ROOM_EVENT_RELAY',
-          event: 'MP_RESUME_RUN',
-          echo: false,
-          payload: { snapshot: relaySnap, assignments }
+        const roster = (MP.players || []).flatMap(p => {
+          const saved = snapshot.roster[assignments[p.playerId]];
+          return saved ? [{ ...saved, shopPlayerId: saved.shopPlayerId || saved.playerId,
+            playerId: p.playerId, slot: p.slot, name: p.name, isHost: p.playerId === MP.playerId }] : [];
         });
-        mpRestoreFromSnapshot(fullSnap, assignments);
+        const fullSnap = { ...snapshot, roster, roomCode: MP.roomCode, slotAssignments: {}, savedAt: Date.now() };
+        if (snapshot.chestResult) {
+          fullSnap.chestResult = { ...snapshot.chestResult, assignments: Object.fromEntries(roster.map(p =>
+            [p.playerId, snapshot.chestResult.assignments[snapshot.roster[assignments[p.playerId]].playerId]])) };
+        }
+        mpRelayResumeSnapshot(fullSnap);
+        mpRestoreFromSnapshot(fullSnap);
         return;
       }
       startMultiplayerRun(msg);
@@ -33757,6 +34061,7 @@ function mpReturnToLobbyFromRun() {
   if (cp) cp.hidden = true;
   const rp = document.getElementById('mp-rest-ally-panel');
   if (rp) rp.hidden = true;
+  if (typeof syncMpCombatBarLayout === 'function') syncMpCombatBarLayout();
   document.getElementById('sts-topbar').classList.remove('show');
   document.getElementById('sts-relic-bar').classList.remove('show');
   document.getElementById('map-overlay').classList.remove('open');
@@ -34126,6 +34431,9 @@ function startMultiplayerRun(msg) {
   isBusy = false;
   MP.votes = {};
   MP.selectedNodeId = null;
+  MP.rosterByPlayerId = {};
+  MP.localCheckpoint = null;
+  MP.lastSaveSnapshot = null;
   if (MP.room) MP.room.status = 'in_run';
   if (Array.isArray(msg?.players)) MP.players = msg.players;
 
@@ -34185,6 +34493,7 @@ function startMultiplayerRun(msg) {
   updateTopBar();
   mpSyncLocalState(true);
   openMainMap(false);
+  mpSaveRoomCheckpoint('map');
   showFsToast(`🌐 聯機冒險開始！（房號 ${MP.roomCode} · 路線：${getActDisplayName(1)}）`);
 }
 
@@ -34288,7 +34597,7 @@ function mpHostConfirmNode(nodeId = null) {
     floor: nd.floor,
     act: G.act || 1,
     roomKind: nd.type,
-    payload: planMapVisit(nd, getRunRng())
+    payload: { ...planMapVisit(nd, getRunRng()), elitesDefeated: G.mpElitesDefeated ?? G.elitesDefeated ?? 0 }
   });
 }
 
@@ -34540,6 +34849,7 @@ function mpSerializeEnemy(e) {
     stolenGold: e.stolenGold || 0,
     _eclipseAwakened: !!e._eclipseAwakened,
     _splitTriggered: !!e._splitTriggered,
+    _armorTriggeredThisTurn: !!e._armorTriggeredThisTurn,
     escaped: !!e.escaped,
     turn: e.turn || 0,
     intent: e.intent ? deepClone(e.intent) : null
@@ -34596,6 +34906,7 @@ function mpApplyRemoteEnemies(list) {
           stolenGold: remote.stolenGold || 0,
           _eclipseAwakened: !!remote._eclipseAwakened,
           _splitTriggered: !!remote._splitTriggered,
+          _armorTriggeredThisTurn: !!remote._armorTriggeredThisTurn,
           escaped: !!remote.escaped,
           turn: remote.turn || 0
         });
@@ -34613,7 +34924,7 @@ function mpApplyRemoteEnemies(list) {
     MP.applyingRemote = false;
   }
   renderCombat();
-  if (allEnemiesDefeated(G.combat.enemies) && !G.combat._mpCombatEnded) {
+  if (list.length && allEnemiesDefeated(list) && allEnemiesDefeated(G.combat.enemies) && !G.combat._mpCombatEnded) {
     G.combat._mpVictoryConfirmed = true;
     isBusy = false;
     winCombat();
@@ -34630,6 +34941,10 @@ function mpBroadcastCombatInit(combat, roomData) {
       kind: combat.kind,
       bossPhase: combat.bossPhase || 0,
       arenaReward: combat.arenaReward || null,
+      consumedLament: !!roomData.consumedLament,
+      act: G.act,
+      nodeId: G.currentNodeId,
+      elitesDefeated: G.mpElitesDefeated ?? G.elitesDefeated ?? 0,
       partyScale: roomData?._mpPartyScale || 1,
       enemies: mpSerializeEnemies(combat.enemies)
     }
@@ -34667,10 +34982,13 @@ function mpBroadcastRoundStart(nextTurnNum, enemies) {
 function mpFlushEnemySync() {
   if (MP.enemySyncTimer) { clearTimeout(MP.enemySyncTimer); MP.enemySyncTimer = null; }
   if (!MP.isHost || !MP.connected || !G || !G.combat) return;
+  const C = G.combat;
+  const elitesDefeated = (G.mpElitesDefeated ?? G.elitesDefeated ?? 0) +
+    (C.kind === 'elite' && !C._mpCombatEnded && allEnemiesDefeated(C.enemies) ? 1 : 0);
   mpSend({
     type: 'COMBAT_RELAY',
     event: 'ENEMY_SYNC',
-    payload: { turnNum: G.combat.turnNum, enemies: mpSerializeEnemies(G.combat.enemies) }
+    payload: { turnNum: C.turnNum, enemies: mpSerializeEnemies(C.enemies), elitesDefeated }
   });
 }
 
@@ -34689,7 +35007,8 @@ function mpNotifyEnemyHit(e, before) {
   const dSafety = before.safety - (e.safetyCode || 0);
   const dInv = before.inv - (e.invincibleLeft || 0);
   const dStr = (e.str || 0) - before.str;
-  if (!dHp && !dBlock && !dSafety && !dInv && !dStr) return;
+  const armorGain = before.armorGain || 0;
+  if (!dHp && !dBlock && !dSafety && !dInv && !dStr && !armorGain) return;
   if (MP.isHost) {
     mpScheduleEnemySync(e.hp <= 0 || allEnemiesDefeated(G.combat?.enemies || []));
   } else if (MP.room?.hostId) {
@@ -34697,7 +35016,7 @@ function mpNotifyEnemyHit(e, before) {
       type: 'COMBAT_RELAY',
       event: 'ENEMY_DELTA',
       toPlayerId: MP.room.hostId,
-      payload: { combatSeed: G.combat.combatSeed, uid: e.uid, dHp, dBlock, dSafety, dInv, dStr }
+      payload: { combatSeed: G.combat.combatSeed, uid: e.uid, dHp, dBlock, dSafety, dInv, dStr, armorGain }
     });
   }
 }
@@ -34806,10 +35125,19 @@ function mpApplyEnemyDeltaOnHost(payload, fromPlayerId) {
     const sender = MP.players.find(p => p.playerId === fromPlayerId);
     const tag = sender ? `${sender.name} ` : '隊友 ';
     const hpBefore = e.hp;
-    // 同時命中時，第二次攻擊不能再被已耗掉的格擋吸收。
-    const blocked = Math.max(0, Number(payload.dBlock) || 0);
-    let damage = Math.max(0, Number(payload.dHp) || 0) + Math.max(0, blocked - (e.block || 0));
-    e.block = Math.max(0, (e.block || 0) - blocked);
+    // 分開結算鋼鎧增益與這次命中消耗的盾，避免同回合的多次回報重複加盾。
+    const blockDelta = Number(payload.dBlock) || 0;
+    const armorGain = payload.armorGain === 3 && e.behavior === 'hc_knight' ? 3 : 0;
+    const blocked = Math.max(0, blockDelta + armorGain);
+    let availableBlock = e.block || 0;
+    if (armorGain && !e._armorTriggeredThisTurn) {
+      e._armorTriggeredThisTurn = true;
+      availableBlock += armorGain;
+    } else if (!armorGain && blockDelta < 0) {
+      availableBlock -= blockDelta;
+    }
+    let damage = Math.max(0, Number(payload.dHp) || 0) + Math.max(0, blocked - availableBlock);
+    e.block = Math.max(0, availableBlock - blocked);
     if (e.invincibleCap > 0) damage = Math.min(damage, e.invincibleLeft || 0);
     if (damage > 0 && e.safetyCode > 0) {
       e.safetyCode--;
@@ -34840,6 +35168,9 @@ function mpApplyEnemyDeltaOnHost(payload, fromPlayerId) {
 function mpHandleCombatEvent(msg) {
   if (!msg || !msg.event) return;
   const payload = msg.payload || {};
+  if (msg.event !== 'COMBAT_INIT' && msg.event !== 'RUN_ENDED' && G?.combat &&
+      ((payload.combatSeed && payload.combatSeed !== G.combat.combatSeed) ||
+       (payload.mpAttempt !== undefined && payload.mpAttempt !== (G.combat.mpAttempt || 0)))) return;
   switch (msg.event) {
     case 'PLAYER_ACTION': {
       const actor = document.getElementById('party-' + msg.fromPlayerId);
@@ -34860,13 +35191,20 @@ function mpHandleCombatEvent(msg) {
       if (MP.isHost || !G || !G.isMultiplayer) return;
       const roomData = {
         combatSeed: payload.combatSeed,
+        mpAttempt: payload.mpAttempt || 0,
         kind: payload.kind || 'enemy',
         bossPhase: payload.bossPhase || 0,
         arenaReward: payload.arenaReward || null,
+        consumedLament: !!payload.consumedLament,
         enemies: Array.isArray(payload.enemies) ? payload.enemies : [],
         _mpCanonical: true,
         _mpPartyScale: payload.partyScale || 1
       };
+      if (Number.isInteger(payload.elitesDefeated)) G.mpElitesDefeated = payload.elitesDefeated;
+      if ((payload.act && payload.act !== G.act) || (payload.nodeId && payload.nodeId !== G.currentNodeId)) {
+        MP.queuedCombatInit = roomData;
+        return;
+      }
       if (MP.waitingCombatInit || !G.combat) {
         MP.waitingCombatInit = false;
         if ((roomData.bossPhase || 0) === 2 && G.hp <= 0) {
@@ -34894,6 +35232,7 @@ function mpHandleCombatEvent(msg) {
       break;
     case 'ENEMY_SYNC':
       if (!MP.isHost && Array.isArray(payload.enemies)) {
+        if (Number.isInteger(payload.elitesDefeated)) G.mpElitesDefeated = payload.elitesDefeated;
         if (MP.roundStartWaiter && payload.turnNum > G?.combat?.turnNum) {
           mpHandleCombatEvent({ event: 'ROUND_START', payload });
           return;
@@ -34932,6 +35271,8 @@ function mpHandleCombatEvent(msg) {
       break;
     }
     case 'COMBAT_END':
+      if (MP.isHost || payload.victory !== true) return;
+      if (Number.isInteger(payload.elitesDefeated)) G.mpElitesDefeated = payload.elitesDefeated;
       MP.turnReadyMap = {};
       MP.localTurnEnded = false;
       MP.localDowned = false;
@@ -35036,15 +35377,18 @@ function mpHandleRoomEvent(msg) {
       break;
     }
     case 'PLAYER_SAVE_SYNC': {
-      if (!MP.isHost || !payload.playerId) return;
-      MP.rosterByPlayerId[payload.playerId] = payload;
-      if (MP.lastSaveSnapshot) {
-        const idx = (MP.lastSaveSnapshot.roster || []).findIndex(r => r.playerId === payload.playerId);
-        if (idx >= 0) MP.lastSaveSnapshot.roster[idx] = payload;
-        else (MP.lastSaveSnapshot.roster = MP.lastSaveSnapshot.roster || []).push(payload);
-        MP.lastSaveSnapshot.savedAt = Date.now();
-        try { localStorage.setItem(MP_SAVE_KEY, JSON.stringify(MP.lastSaveSnapshot)); } catch (e) {}
-      }
+      const snap = MP.lastSaveSnapshot;
+      if (!MP.isHost || !snap || !payload.playerId || payload.playerId !== msg.fromPlayerId ||
+          !mpCheckpointApplies(payload.checkpoint, snap)) return;
+      const previous = MP.rosterByPlayerId[payload.playerId]?.checkpoint;
+      if (mpSameCheckpointLocation(previous, snap.act, snap.currentNodeId) &&
+          (previous.revision >= payload.checkpoint.revision ||
+           (MP_LOCKED_PHASES.has(previous.phase) && previous.phase === payload.checkpoint.phase &&
+            previous.combatSeed === payload.checkpoint.combatSeed))) return;
+      MP.rosterByPlayerId[payload.playerId] = deepClone(payload);
+      const roster = snap.roster.map(entry => entry.playerId === payload.playerId ? payload : entry);
+      if (!roster.some(entry => entry.playerId === payload.playerId)) roster.push(payload);
+      mpPersistAndUploadSnapshot({ ...snap, savedAt: Date.now(), roster: deepClone(roster) }, true);
       break;
     }
     case 'MP_SAVE_ROSTER':
@@ -35067,7 +35411,7 @@ function mpHandleRoomEvent(msg) {
       break;
     }
     case 'MP_RESUME_RUN':
-      if (!MP.isHost && payload.snapshot) {
+      if (!MP.isHost && msg.fromPlayerId === MP.room?.hostId && payload.snapshot) {
         mpRestoreFromSnapshot(payload.snapshot, payload.assignments || null);
       }
       break;
@@ -35283,19 +35627,20 @@ function mpSendCampfireMend(targetPlayerId, healAmount) {
     payload: { healAmount: Math.max(1, Number(healAmount) || 15), fromName: MP.localName || '隊友' }
   });
   showFsToast(`🔥 已在營火旁為 ${ally?.name || '隊友'} 療傷 +${healAmount} HP！`);
-  mpSyncPlayerSaveToHost();
   finishNode();
 }
 
 // ---------- 寶箱共同選擇／衝突分配遺物 (CHEST_OFFER / PICK / RESULT) ----------
 function mpCreateAndBroadcastChestOffer(nodeId) {
-  if (!MP.isHost || !MP.connected || !G) return;
-  const n = Math.max(2, Math.min(4, mpOnlinePlayerCount() || MP.players.length || 2));
+  if (!MP.isHost || !MP.connected || !G || MP.chestOffer?.nodeId === nodeId) return;
+  const n = Math.max(2, Math.min(4, MP.players.length));
   const relicIds = [];
-  const used = new Set();
+  const used = new Set([...(G.relics || []), ...MP.players.flatMap(p => MP.rosterByPlayerId[p.playerId]?.relics || [])]);
+  const heroes = [G.hero?.id, ...MP.players.map(p => MP.rosterByPlayerId[p.playerId]?.heroId || p.heroId)];
   for (let i = 0; i < n; i++) {
     const pool = Object.values(GAME_DATA.relics).filter(r =>
       ['common', 'uncommon', 'rare'].includes(r.rarity) &&
+      heroes.every(heroId => isRelicAllowedForHero(r, heroId)) &&
       !used.has(r.id) &&
       (typeof isItemUnlockedByTimeline !== 'function' || isItemUnlockedByTimeline(r))
     );
@@ -35321,6 +35666,7 @@ function mpOpenChestPicker() {
   const panel = document.getElementById('mp-chest-panel');
   if (!panel || !MP.chestOffer) return;
   panel.hidden = false;
+  if (typeof syncMpCombatBarLayout === 'function') syncMpCombatBarLayout();
   mpRenderChestPanel();
 }
 
@@ -35409,7 +35755,7 @@ function mpResolveChestOffer() {
       claimants.forEach((c, i) => { if (i !== winIdx) remainingPlayers.push(c); });
     }
   }
-  for (const p of onlinePlayers) {
+  for (const p of MP.players) {
     if (!assignments[p.playerId] && !remainingPlayers.some(x => x.playerId === p.playerId)) {
       remainingPlayers.push(p);
     }
@@ -35431,7 +35777,8 @@ function mpResolveChestOffer() {
 }
 
 function mpApplyChestResult(result) {
-  if (!result || !result.assignments) return;
+  if (!G?.isMultiplayer || !result?.assignments || MP.chestResult?.nodeId === result.nodeId ||
+      (G.currentNodeId && G.currentNodeId !== result.nodeId)) return;
   MP.chestResult = result;
   const panel = document.getElementById('mp-chest-panel');
   if (panel) panel.hidden = true;
@@ -35453,10 +35800,7 @@ function mpApplyChestResult(result) {
   }
   MP.chestOffer = null;
   MP.chestPicks = {};
-  if (G && G.isMultiplayer) {
-    openLootScreen({ title: '共享寶箱戰利品', items }, false);
-    mpSyncPlayerSaveToHost();
-  }
+  openLootScreen({ title: '共享寶箱戰利品', items });
 }
 
 function mpNotifyEventChoice(eventTitle, choiceText) {
@@ -35619,12 +35963,53 @@ function renderParty() {
   });
 }
 
+function syncMpCombatBarLayout() {
+  if (typeof document === 'undefined') return;
+  const bar = document.getElementById('mp-combat-bar');
+  const root = document.documentElement;
+  const style = root && root.style;
+  const setVar = (k, v) => { if (style && typeof style.setProperty === 'function') style.setProperty(k, v); };
+  const rmVar = (k) => { if (style && typeof style.removeProperty === 'function') style.removeProperty(k); };
+  const topEl = document.getElementById('sts-topbar');
+  const topBottom = (topEl && topEl.classList.contains('show')) ? topEl.getBoundingClientRect().bottom : 0;
+  if (topBottom > 0) setVar('--topbar-h', Math.round(topBottom) + 'px');
+  else rmVar('--topbar-h');
+  const relEl = document.getElementById('sts-relic-bar');
+  const rRect = (relEl && relEl.classList.contains('show') && relEl.children.length > 0) ? relEl.getBoundingClientRect() : null;
+  const chestTop = Math.max(topBottom, (rRect && rRect.height > 0) ? rRect.bottom : 0);
+  if (chestTop > 0) setVar('--chest-top', Math.round(chestTop + 6) + 'px');
+  else rmVar('--chest-top');
+  const inCombat = !!(G && G.combat && G.isMultiplayer && (typeof currentScreenId === 'undefined' || currentScreenId === 'scr-combat'));
+  if (!bar || bar.hidden || !inCombat) {
+    if (bar && !inCombat) bar.hidden = true;
+    rmVar('--mp-cb-bottom');
+    if (bar) bar.style.top = '';
+    return;
+  }
+  bar.style.top = '';
+  const baseTop = Math.round(topBottom + 4);
+  let targetTop = baseTop;
+  if (rRect && rRect.width > 0 && rRect.height > 0) {
+    const bRect = bar.getBoundingClientRect();
+    if (bRect.width > 0) {
+      const horizOverlap = bRect.left < rRect.right + 6 && bRect.right > rRect.left - 6;
+      if (horizOverlap) targetTop = Math.max(targetTop, Math.round(rRect.bottom + 4));
+    }
+  }
+  bar.style.top = targetTop + 'px';
+  const finalRect = bar.getBoundingClientRect();
+  if (finalRect.height > 0) {
+    setVar('--mp-cb-bottom', Math.round(finalRect.bottom) + 'px');
+  }
+}
+
 function mpRenderCombatBar() {
   const bar = document.getElementById('mp-combat-bar');
   if (!bar) return;
   if (!G || !G.isMultiplayer || !G.combat || !MP.roomCode) {
     bar.hidden = true;
     mpCloseAllySupport();
+    syncMpCombatBarLayout();
     return;
   }
   renderParty();
@@ -35648,6 +36033,10 @@ function mpRenderCombatBar() {
       <span class="mp-combat-check">${ready ? '✅' : (downed ? '💀' : '')}</span>
     </div>`;
   }).join('');
+  syncMpCombatBarLayout();
+  if (G.hero?.id === 'AES' && typeof layoutAesOrbRing === 'function') {
+    requestAnimationFrame(layoutAesOrbRing);
+  }
 }
 
 installTouchZoomGuard();

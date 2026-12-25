@@ -342,7 +342,189 @@ async function waitForDevTools(port, timeoutMs = 15000) {
         failures.push(`WangChallenger+ ${vp.name}: ${JSON.stringify(wangChpRes)}`);
       }
 
-      console.log(`[PASS] ${vp.name.padEnd(22)} | AES rings (4..16, solo/multi3/flank) | Tooltips (${tipRes.heroRect.l},${tipRes.heroRect.t}..${tipRes.heroRect.r},${tipRes.heroRect.b}) | Mingen Δx=${mingenRes.dxSigil}px | Wang+ OK`);
+      // --- TEST E: Co-op & Mobile RWD (items 8..12) ---
+      const coopRwdRes = await cdp.eval(`(async () => {
+        const overlaps = (a, b) => a && b && a.left < b.right - 0.5 && a.right > b.left + 0.5 && a.top < b.bottom - 0.5 && a.bottom > b.top + 0.5;
+        const issues = [];
+        const prevMp = { roomCode: MP.roomCode, room: MP.room, playerId: MP.playerId, isHost: MP.isHost, connected: MP.connected, players: MP.players, turnReadyMap: MP.turnReadyMap, votes: MP.votes, chestOffer: MP.chestOffer, chestPicks: MP.chestPicks };
+        try {
+          MP.roomCode = 'TEST'; MP.playerId = 'p1'; MP.isHost = true; MP.connected = true;
+          MP.room = { code:'TEST', status:'lobby', maxPlayers:4, settings:{ ascension:0, act1Variant:'random', dreadMode:false, endingMode:false } };
+          MP.players = [
+            { playerId:'p1', name:'房主超長暱稱A', heroId:'AES', isHost:true, online:true, ready:true, state:{ hp:60, maxHp:80, block:10, alive:true, statusSummary:[{ id:'poodle', val:6 }] } },
+            { playerId:'p2', name:'隊友小明', heroId:'DES', isHost:false, online:true, ready:true, state:{ hp:55, maxHp:75, block:5, alive:true, statusSummary:[{ id:'poodle', val:6 }] } },
+            { playerId:'p3', name:'隊友小華', heroId:'3DES', isHost:false, online:true, ready:false, state:{ hp:70, maxHp:85, block:0, alive:true } },
+            { playerId:'p4', name:'隊友阿強', heroId:'AES', isHost:false, online:true, ready:true, state:{ hp:40, maxHp:70, block:0, alive:true } },
+          ];
+          MP.turnReadyMap = { p1:false, p2:true, p3:false, p4:true };
+          previewHeroId = 'AES';
+          embarkGame();
+          G.isMultiplayer = true;
+          G.relics = ['rel_fips', 'rel_ca', 'rel_iv', 'rel_wing_boots', 'rel_rsa', 'rel_pen_nib', 'rel_shuriken', 'rel_kunai', 'rel_anchor', 'rel_horn_cleat', 'rel_vajra', 'rel_odd_mushroom'];
+          updateTopBar();
+
+          // 8 & 9: 4-player combat bar vs relic bar + AES 4/8/12/16 orb ring vs allies
+          const mkEn = (id, name, flank) => ({
+            ...getEnemyTmpl(id), uid: id + '_' + Math.random().toString(36).slice(2,6),
+            name, hp: 50, maxHp: 50, atk: 8, blkBase: 6, block: 0, str: 0, vuln: 0, weak: 0, poison: 0,
+            artifact: 0, intangible: 0, turn: 0, flank: flank || null,
+            intent: { cat: 'attack', baseDamage: 8, hits: 1, icon: '⚔️', label: '8', tip: 'attack' }
+          });
+          for (const mode of ['solo', 'multi3', 'flank']) {
+            const enemies = mode === 'multi3'
+              ? [mkEn('en_hc_thug', '打手'), mkEn('en_hc_pickpocket', '竊密賊'), mkEn('en_hc_crier', '假訊號')]
+              : mode === 'flank'
+              ? [mkEn('en_lee_left', '左手', 'left'), mkEn('en_lee_right', '右手', 'right')]
+              : [mkEn('en_hc_pickpocket', '竊密賊')];
+            startCombatFromSnapshot({ kind: mode === 'flank' ? 'elite' : 'normal', enemies, combatSeed: 321 });
+            if (mode === 'flank') G.combat.pet = { hp: 6, maxHp: 6, name: '黑貴賓' };
+            for (const maxS of [4, 8, 12, 16]) {
+              G.combat.aesMaxSlots = maxS;
+              G.combat.aesSlots = Array.from({ length: maxS }, (_, i) => ['sub','shift','mix','key'][i % 4]);
+              renderCombat();
+              mpRenderCombatBar();
+              await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+              layoutAesOrbRing();
+              const topR = document.getElementById('sts-topbar').getBoundingClientRect();
+              const relR = document.getElementById('sts-relic-bar').getBoundingClientRect();
+              const cbR = document.getElementById('mp-combat-bar').getBoundingClientRect();
+              const hpR = document.getElementById('hero-hp-wrap').getBoundingClientRect();
+              const stageR = document.getElementById('battle-stage').getBoundingClientRect();
+              if (overlaps(cbR, relR)) issues.push('combat-bar overlaps relic-bar (' + mode + ')');
+              if (stageR.top < cbR.bottom - 1) issues.push('stage-under-cb (' + mode + ' ' + Math.round(stageR.top) + '<' + Math.round(cbR.bottom) + ')');
+              const allyRs = [...document.querySelectorAll('#battle-stage .party-ally')].map(el => el.getBoundingClientRect());
+              allyRs.forEach((ar, idx) => {
+                if (ar.top < cbR.bottom - 1) issues.push('ally' + idx + '-under-cb (' + mode + ' ' + Math.round(ar.top) + '<' + Math.round(cbR.bottom) + ')');
+              });
+              if (mode === 'flank' && maxS === 16) {
+                const a1Act = document.querySelector('#battle-stage .party-ally[data-position="1"] .party-action');
+                if (a1Act) {
+                  a1Act.textContent = '格擋 +8';
+                  const actR = a1Act.getBoundingClientRect();
+                  if (actR.top < cbR.bottom - 1) issues.push('ally1-action-under-cb (' + Math.round(actR.top) + '<' + Math.round(cbR.bottom) + ')');
+                  a1Act.textContent = '';
+                }
+                const petEl = document.getElementById('combat-pet');
+                const rightEn = document.querySelector('.enemy-unit[data-flank="right"]')?.getBoundingClientRect();
+                const leftEn = document.querySelector('.enemy-unit[data-flank="left"]')?.getBoundingClientRect();
+                if (petEl && petEl.offsetWidth && overlaps(petEl.getBoundingClientRect(), rightEn)) issues.push('hero-pet-overlaps-right-flank');
+                document.querySelectorAll('#battle-stage .party-ally .party-pet').forEach((pp, idx) => {
+                  const pr = pp.getBoundingClientRect();
+                  if (pr.width > 0 && overlaps(pr, leftEn)) issues.push('ally' + idx + '-pet-overlaps-left-flank');
+                });
+              }
+              const orbRs = [...document.querySelectorAll('#hero-mech-bar .aes-slot')].map(el => el.getBoundingClientRect());
+              for (let i = 0; i < orbRs.length; i++) {
+                const o = orbRs[i];
+                if (o.left < -1 || o.right > window.innerWidth + 1 || o.top < topR.bottom - 1 || o.bottom > hpR.top + 3) {
+                  issues.push('aes-oob ' + mode + ' s=' + maxS + ' i=' + i);
+                }
+                if (overlaps(o, cbR)) issues.push('aes-cb ' + mode + ' s=' + maxS + ' i=' + i);
+                for (let j = i + 1; j < orbRs.length; j++) {
+                  const d = Math.hypot((o.left + o.right - orbRs[j].left - orbRs[j].right) / 2, (o.top + o.bottom - orbRs[j].top - orbRs[j].bottom) / 2);
+                  if (d < o.width * 0.78) {
+                    issues.push('aes-self-ov ' + mode + ' s=' + maxS + ' d=' + Math.round(d) + ' w=' + Math.round(o.width));
+                    break;
+                  }
+                }
+                for (let j = 0; j < allyRs.length; j++) {
+                  if (overlaps(o, allyRs[j])) issues.push('aes-ally ' + mode + ' s=' + maxS + ' i=' + i + ' a=' + j);
+                }
+              }
+            }
+          }
+
+          // 10: Shared chest panel must stay below topbar & relic bar, and inside viewport (B1 + B2)
+          showScreen('scr-chest');
+          syncAppViewportHeight();
+          if (document.documentElement.style.getPropertyValue('--mp-cb-bottom')) issues.push('stale-mp-cb-bottom-on-chest');
+          const topR2 = document.getElementById('sts-topbar').getBoundingClientRect();
+          const inlineTopbarH = document.documentElement.style.getPropertyValue('--topbar-h');
+          if (inlineTopbarH && Math.abs(parseFloat(inlineTopbarH) - topR2.bottom) > 1.5) {
+            issues.push('stale-topbar-h:' + inlineTopbarH + '!=' + Math.round(topR2.bottom));
+          }
+          MP.chestOffer = { nodeId:'n1', goldAmt:40, relicIds:['rel_fips','rel_ca','rel_iv','rel_wing_boots'] };
+          MP.chestPicks = { p1:'rel_fips' };
+          mpOpenChestPicker();
+          await new Promise(r => requestAnimationFrame(r));
+          const relR2 = document.getElementById('sts-relic-bar').getBoundingClientRect();
+          const chestR = document.getElementById('mp-chest-panel').getBoundingClientRect();
+          if (chestR.top < topR2.bottom - 0.5) issues.push('chest-under-topbar ' + Math.round(chestR.top) + '<' + Math.round(topR2.bottom));
+          if (overlaps(chestR, relR2)) issues.push('chest-overlaps-relic-bar ' + Math.round(chestR.top) + '<' + Math.round(relR2.bottom));
+          if (chestR.bottom > window.innerHeight + 0.5) issues.push('chest-bottom-clipped ' + Math.round(chestR.bottom) + '>' + window.innerHeight);
+          document.getElementById('mp-chest-panel').hidden = true;
+
+          // 11: Lantern merchant portrait layout
+          G.potions = ['pot_tainted', null, null];
+          enterMerchant({ nodeId:'n_m', isWangShop:false, redeemed:false }, false);
+          await new Promise(r => requestAnimationFrame(r));
+          if (window.innerWidth <= 640 && window.innerHeight > window.innerWidth) {
+            const fd = getComputedStyle(document.querySelector('.market-encounter')).flexDirection;
+            const dw = document.querySelector('.market-dialog').getBoundingClientRect().width;
+            if (fd !== 'column') issues.push('merchant-flex=' + fd);
+            if (dw < Math.min(440, window.innerWidth * 0.9) - 2) issues.push('merchant-dlg-narrow=' + Math.round(dw));
+          }
+
+          // 12a: Lobby bottom controls pinned inside viewport
+          showScreen('scr-mp-lobby');
+          mpRenderLobby();
+          await new Promise(r => requestAnimationFrame(r));
+          const startR = document.getElementById('mp-btn-start').getBoundingClientRect();
+          const readyR = document.getElementById('mp-btn-ready').getBoundingClientRect();
+          if (startR.top < 0 || startR.bottom > window.innerHeight + 1 || startR.height === 0) issues.push('lobby-start-out-of-view');
+          if (readyR.top < 0 || readyR.bottom > window.innerHeight + 1 || readyR.height === 0) issues.push('lobby-ready-out-of-view');
+
+          // 12b: 4-player map bar buttons never clipped & single-row on desktop (B4)
+          showScreen('scr-map');
+          MP.votes = { p1: Object.keys(G.map.nodes)[0] };
+          mpRenderMapBar();
+          await new Promise(r => requestAnimationFrame(r));
+          const mapBarR = document.getElementById('mp-map-bar').getBoundingClientRect();
+          if (window.innerWidth >= 1024 && mapBarR.height > 52) {
+            issues.push('map-bar-wrapped-desktop:h=' + Math.round(mapBarR.height));
+          }
+          document.querySelectorAll('#mp-map-bar .mp-map-right button').forEach(b => {
+            const br = b.getBoundingClientRect();
+            if (br.left < mapBarR.left - 1 || br.right > mapBarR.right + 1 || br.right > window.innerWidth + 1 || br.bottom > window.innerHeight + 1) {
+              issues.push('map-btn-clipped:' + b.textContent.trim());
+            }
+          });
+          document.getElementById('btn-return-loot').hidden = false;
+          await new Promise(r => requestAnimationFrame(r));
+          if (overlaps(document.getElementById('btn-return-loot').getBoundingClientRect(), document.getElementById('mp-map-bar').getBoundingClientRect())) {
+            issues.push('map-return-loot-overlaps-bar');
+          }
+          document.getElementById('btn-return-loot').hidden = true;
+        } finally {
+          Object.assign(MP, prevMp);
+          document.getElementById('mp-combat-bar').hidden = true;
+          document.getElementById('mp-map-bar').hidden = true;
+          document.getElementById('mp-chest-panel').hidden = true;
+          if (G) G.isMultiplayer = false;
+          syncMpCombatBarLayout();
+        }
+        return issues;
+      })()`);
+      if (coopRwdRes.length) {
+        failures.push(`CoopRWD ${vp.name}: ${coopRwdRes.slice(0, 6).join('; ')}`);
+      }
+
+      console.log(`[PASS] ${vp.name.padEnd(22)} | AES rings (4..16, solo/multi3/flank) | Tooltips (${tipRes.heroRect.l},${tipRes.heroRect.t}..${tipRes.heroRect.r},${tipRes.heroRect.b}) | Mingen Δx=${mingenRes.dxSigil}px | Wang+ OK | CoopRWD ${coopRwdRes.length ? 'FAIL' : 'OK'}`);
+    }
+
+    // B1 post-loop check: exitToTitle clears inline --topbar-h and --mp-cb-bottom
+    const b1ExitRes = await cdp.eval(`(() => {
+      previewHeroId = 'AES'; embarkGame();
+      document.documentElement.style.setProperty('--topbar-h', '46px');
+      exitToTitle(false);
+      return {
+        topbarH: document.documentElement.style.getPropertyValue('--topbar-h'),
+        cbBottom: document.documentElement.style.getPropertyValue('--mp-cb-bottom'),
+        chestTop: document.documentElement.style.getPropertyValue('--chest-top')
+      };
+    })()`);
+    if (b1ExitRes.topbarH || b1ExitRes.cbBottom || b1ExitRes.chestTop) {
+      failures.push(`B1 exitToTitle stale CSS vars: ${JSON.stringify(b1ExitRes)}`);
     }
 
     if (failures.length > 0) {

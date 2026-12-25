@@ -67,8 +67,14 @@ module.exports = async function verifyCoop(cdp) {
   const node = await client(0, 'Object.values(G.map.nodes).find(n => n.floor === 1).id');
   await client(0, "grantRelic('rel_black_poodle');void 0");
   await until("G.relics.includes('rel_black_poodle')");
+  for (let i = 0; i < 2; i++) {
+    await client(i, "G.potions[0]='pot_block';G.relics.push('rel_bloodkey');void 0");
+  }
   for (let i = 0; i < 2; i++) await client(i, `mpHandleMapNodeClick('${node}')`);
   await until('currentScreenId==="scr-combat" && !isBusy && G.combat.hand.length>0');
+  const openingState = i => client(i, `[G.hp, G.potions[0], G.combat.combatSeed,
+    G.combat.hand.map(card=>card.id), G.combat.drawPile.map(card=>card.id), G.combat.enemies.map(e=>e.hp)]`);
+  const opening = await Promise.all([0, 1].map(openingState));
   for(let i=0;i<2;i++){
     check.equal(await client(i,"document.querySelectorAll('.party-ally').length"),1);
     check.equal(await client(i,"G.combat.pet.hp"),6);
@@ -106,6 +112,19 @@ module.exports = async function verifyCoop(cdp) {
   check.equal(await client(0,'MP.localDowned'),true);
   await client(1, "mpBroadcastAllyCardEffect({heal:15}, '救援')");
   await until('!MP.localDowned && G.hp>0');
+  const savedSlot = await client(1, '({ playerId: MP.playerId, token: MP.reconnectToken })');
+  await client(1, 'mpSaveAndQuit()');
+  const disconnected = sockets[1];
+  disconnected.close();
+  await room.handleDisconnect(disconnected);
+  await pump();
+  const reconnect = { ...disconnected, sent: [], closed: false };
+  sockets[1] = reconnect;
+  await client(1, "MP.roomCode='R8NP';MP.connected=true;MP.ws={readyState:1,send:s=>outbox.push(s),close(){}};void 0");
+  check.equal((await room.handleConnect(reconnect, { roomCode: 'R8NP', ...savedSlot })).isRejoin, true);
+  await until('currentScreenId==="scr-combat" && G.combat.turnNum===1 && !isBusy');
+  for (let i = 0; i < 2; i++) check.deepEqual(await openingState(i), opening[i]);
+  console.log('[PASS] Rejoining a combat restores opening HP, potions, enemies and draw order for both players');
   await client(0, 'G.combat.enemies.forEach(e=>e.hp=0);winCombat();void 0');
   await until('currentScreenId!=="scr-combat"');
   // Force different local unknown-room odds. Both clients must honor the host's event.
