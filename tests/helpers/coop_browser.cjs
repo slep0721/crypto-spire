@@ -76,7 +76,10 @@ module.exports = async function verifyCoop(cdp) {
   await client(0, "grantRelic('rel_black_poodle');void 0");
   await until("G.relics.includes('rel_black_poodle')");
   for (let i = 0; i < 2; i++) {
-    await client(i, "G.potions[0]='pot_block';G.relics.push('rel_bloodkey');void 0");
+    // Random Neow rewards can block the lethal curse or revive the host.
+    await client(i, `G.potions.fill(null);G.potions[0]='pot_block';
+      G.relics=G.relics.filter(id=>id==='rel_black_poodle'||GAME_DATA.relics[id].rarity==='starter');
+      G.relics.push('rel_bloodkey');void 0`);
   }
   for (let i = 0; i < 2; i++) await client(i, `mpHandleMapNodeClick('${node}')`);
   await until('currentScreenId==="scr-combat" && !isBusy && G.combat.hand.length>0');
@@ -119,7 +122,21 @@ module.exports = async function verifyCoop(cdp) {
   await until('G.combat?.turnNum===3 && !isBusy');
   check.equal(await client(0,'MP.localDowned'),true);
   await client(1, "mpBroadcastAllyCardEffect({heal:15}, '救援')");
-  await until('!MP.localDowned && G.hp>0');
+  await until('!MP.localDowned && G.hp>0 && !isBusy');
+  // A guest knocked down during enemy actions must not consume the next turn's effects.
+  for (let i = 0; i < 2; i++) {
+    await client(i, `G.combat.enemies.forEach(e=>{e.intent={cat:'attack',baseDamage:8,hits:1,label:'攻擊 8'}});
+      G.combat.aesSlots=[];G.combat.block=${i ? 0 : 100};renderCombat();void 0`);
+  }
+  await client(1, `G.hp=1;G.combat.pet.hp=0;G.combat.pendingNextTurnPotions=[{potionId:'pot_energy'}];void 0`);
+  for (let i = 0; i < 2; i++) await client(i, 'endPlayerTurn()');
+  await until('G.combat?.turnNum===4 && !isBusy');
+  const turnState = ' [MP.localDowned,G.combat._mpTurnInitializedFor,G.combat.pendingNextTurnPotions.length]';
+  check.deepEqual(await client(1, turnState), [true,3,1]);
+  await client(0, "mpBroadcastAllyCardEffect({heal:15}, '救援')");
+  await until('!MP.localDowned && G.hp>0 && !isBusy');
+  check.deepEqual(await client(1, turnState), [false,4,0]);
+  console.log('[PASS] Lethal enemy attack defers the guest turn and queued potion until revival');
   const savedSlot = await client(1, '({ playerId: MP.playerId, token: MP.reconnectToken })');
   await client(1, 'mpSaveAndQuit()');
   const disconnected = sockets[1];

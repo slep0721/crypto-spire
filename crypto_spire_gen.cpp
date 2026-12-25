@@ -21140,8 +21140,20 @@ function applyRegenHeal(hEl) {
 async function applyCombatPotion(p, targetEnemyIdx) {
   const C = G.combat;
   const token = actionToken;
-  const wasBusy = isBusy;
-  isBusy = true;
+  // 隊友藥水可能在另一段動畫中抵達，只能解除自己取得的鎖。
+  const ownsBusy = !isBusy;
+  if (ownsBusy) isBusy = true;
+  try {
+    await resolveCombatPotion(p, targetEnemyIdx, C, token);
+  } finally {
+    if (ownsBusy && token === actionToken && G?.combat === C) {
+      isBusy = false;
+      if (G.isMultiplayer) mpUpdateEndTurnButton();
+    }
+  }
+}
+
+async function resolveCombatPotion(p, targetEnemyIdx, C, token) {
   const hEl = document.getElementById('hero-unit');
   const tgt = (targetEnemyIdx >= 0) ? C.enemies[targetEnemyIdx] : C.enemies.find(isEnemyTargetable);
   if (p.target === 'enemy' && targetEnemyIdx >= 0) faceFlank(C, tgt);
@@ -21276,7 +21288,7 @@ async function applyCombatPotion(p, targetEnemyIdx) {
   }
   if (drawCount > 0) {
     await drawCardsAnimated(drawCount, token);
-    if (token !== actionToken) return;
+    if (token !== actionToken || G?.combat !== C || C._mpCombatEnded) return;
     if (p.id === 'pot_memory') {
       const cands = C.hand.filter(c => c.type !== 'status' && c.type !== 'curse' && c.cost > 0);
       const pool = cands.length > 0 ? cands : C.hand.filter(c => c.type !== 'status' && c.type !== 'curse');
@@ -21294,13 +21306,10 @@ async function applyCombatPotion(p, targetEnemyIdx) {
 
   if (canResolveLocalVictory(C)) {
     await sleep(300);
-    if (token !== actionToken) return;
+    if (token !== actionToken || G?.combat !== C || C._mpCombatEnded) return;
     isBusy = false;
     winCombat();
-    return;
   }
-  isBusy = wasBusy;
-  if (G.isMultiplayer) mpUpdateEndTurnButton();
 }
 
 function trySaveFromDeath(hEl) {
@@ -24612,7 +24621,7 @@ async function startCombatFromSnapshot(roomData) {
   tickIncenseBurner();
   renderCombat();
 
-  if (G.relics.includes('rel_hourglass')) {
+  if (!roomData._mpQuietRestore && G.relics.includes('rel_hourglass')) {
     G.combat.enemies.forEach(e => { if (e.hp > 0) hitEnemy(e, 3, true); });
     renderCombat();
     if (canResolveLocalVictory(G.combat)) { isBusy = false; winCombat(); return; }
@@ -24621,7 +24630,8 @@ async function startCombatFromSnapshot(roomData) {
   applyRiftPhaseRuleToPlayer(G.combat);
   const leeShadesTurn1Draw = triggerLeeShadesIfDebuffed(G.combat);
   const initDraw = BASE_TURN_DRAW + (G.relics.includes('rel_ip') ? 1 : 0) + (G.relics.includes('rel_wang_draw') ? 2 : 0) + (G.relics.includes('rel_des_56key_prism') ? 1 : 0) + leeShadesTurn1Draw;
-  await drawCardsAnimated(Math.max(initDraw, innateCards.length), token, Math.max(HAND_LIMIT, innateCards.length), BASE_TURN_DRAW);
+  await drawCardsAnimated(Math.max(initDraw, innateCards.length), token, Math.max(HAND_LIMIT, innateCards.length), BASE_TURN_DRAW,
+    { quietRestore: roomData._mpQuietRestore });
   if (token !== actionToken) return;
   if (canResolveLocalVictory(G.combat)) { isBusy = false; winCombat(); return; }
 
@@ -24740,7 +24750,7 @@ function activateCheaterMode(C) {
   }
 }
 
-async function drawCardsAnimated(n, token, handLimit = HAND_LIMIT, baseDraw = 0) {
+async function drawCardsAnimated(n, token, handLimit = HAND_LIMIT, baseDraw = 0, { quietRestore = false } = {}) {
   const C = G.combat;
   // 裂眼只放行回合基本抽牌，連鎖抽牌與遺物加抽也不能超出此數量。
   if (C.drawLocked && !(C.riftEyeActive && baseDraw > 0)) {
@@ -24779,7 +24789,7 @@ async function drawCardsAnimated(n, token, handLimit = HAND_LIMIT, baseDraw = 0)
       if (!C.riftEyeActive) n++;
       popUnitText(document.getElementById('hero-unit'), C.riftEyeActive ? '🧰 封包緩衝 +4盾' : '🧰 封包緩衝 +4盾 +1牌', '#38bdf8');
     }
-    if ((card.type === 'status' || card.type === 'curse') && G.relics.includes('rel_tl_corridor_charm')) {
+    if (!quietRestore && (card.type === 'status' || card.type === 'curse') && G.relics.includes('rel_tl_corridor_charm')) {
       const alive = C.enemies.filter(en => en.hp > 0);
       if (alive.length > 0) {
         const rng = C.combatRng ? () => C.combatRng() : () => Math.random();
@@ -26249,7 +26259,7 @@ async function triggerCombatDefeat(token = actionToken) {
         if (!MP.isHost && C.beforeEnemyPhase) mpSendEndTurnDone(C);
         C.resolvingRound = false;
         // 回合末詛咒使房主倒下時，仍須替全隊結算這一輪。
-        if (MP.isHost && C.beforeEnemyPhase) await mpRunHostEnemyTurnWhileDowned();
+        if (MP.isHost && C.beforeEnemyPhase) await mpRunHostEnemyTurnWhileDowned(true);
         else if (!MP.isHost && C.nextRound) {
           const next = C.nextRound;
           C.nextRound = null;
@@ -29007,7 +29017,7 @@ function applyPlayerDebuff(C, kind, amt) {
 }
 
 function allEnemiesDefeated(enemies) {
-  return enemies.every(enemy => (enemy.hp <= 0 || enemy.escaped) && !enemy.coreBurstTurn);
+  return enemies.every(enemy => (enemy.hp <= 0 || enemy.escaped) && !enemy.coreBurstTurn && !enemy._mpPendingDeath);
 }
 
 // A guest may have killed the last visible enemy while the host is spawning its successors.
@@ -29081,9 +29091,20 @@ function triggerPoodlePugnacious(e, el) {
   popUnitText(el, '好戰 · 力量 +1' + progress, '#fbbf24');
 }
 
+// 支援與破陣楔可在出牌流程之外觸發抽牌傷害。
+async function mpDrawSupportCards(C, count, token) {
+  if (!C.riftEyeActive && !C.drawLocked) await drawCardsAnimated(count, token);
+  if (token !== actionToken || G?.combat !== C || C._mpCombatEnded) return false;
+  if (MP.isHost && !C.finalAttack && allEnemiesDefeated(C.enemies)) {
+    isBusy = false;
+    winCombat();
+    return false;
+  }
+  return true;
+}
+
 async function drawCipherWedgeCard(C, token) {
-  if (!C.riftEyeActive && !C.drawLocked) await drawCardsAnimated(1, token);
-  if (token !== actionToken || G?.combat !== C || C._mpCombatEnded) return;
+  if (!await mpDrawSupportCards(C, 1, token)) return;
   renderCombat();
   mpSyncLocalState(true);
 }
@@ -29196,6 +29217,8 @@ function hitEnemy(e, dmg, ignoreBlock = false, isAttack = false, includesWeakBon
       const C = G.combat;
       refundStolenGold(e, el);
       const mpHostAuth = !G.isMultiplayer || MP.isHost || !MP.connected;
+      // 等房主同步核心倒數或分裂後的木偶，期間仍需結算其餘節點、抽牌與回聲。
+      if (!mpHostAuth && (e.behavior === 'boss_ddos' || e.behavior === 'hc_puppeteer')) e._mpPendingDeath = true;
       if (mpHostAuth && C && e.id && e.id.startsWith('en_hc_council_')) {
         C.enemies.forEach(other => {
           if (other !== e && other.hp > 0 && other.id && other.id.startsWith('en_hc_council_')) {
@@ -30163,6 +30186,11 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
       const cost = calcTungstenLoss(hpLoss[card.id]);
       G.hp = Math.max(0, G.hp - cost);
       if (G.hp <= 0 && !trySaveFromDeath(document.getElementById('hero-unit'))) {
+        if (G.isMultiplayer && MP.isHost && canResolveLocalVictory(C)) {
+          isBusy = false;
+          winCombat();
+          return;
+        }
         await triggerCombatDefeat(token);
         return;
       }
@@ -31708,6 +31736,15 @@ async function endPlayerTurn(opts = {}) {
   }
 
   C.turnNum++;
+  if (G.isMultiplayer && MP.localDowned) {
+    // 只推進共享回合，保留個人回合效果給復活時的 beginPlayerTurn。
+    C.resolvingRound = C._mpInquisitorLocked = MP.localTurnEnded = false;
+    isBusy = false;
+    mpSyncLocalState(true);
+    mpRenderCombatBar();
+    mpUpdateEndTurnButton();
+    return;
+  }
   await beginPlayerTurn(C, token, { prevTurnPlayed, carriedEnergy, awaitHostVictory });
 }
 
@@ -31965,7 +32002,7 @@ async function beginPlayerTurn(C, token, {
     C.resolvingRound = false;
     MP.localTurnEnded = false;
     if (!isRevive) {
-      MP.turnReadyMap = {};
+      // ROUND_START 已清除上一輪資料，開場動畫期間可能已收到本輪的準備訊息。
       mpSyncLocalState(true);
       mpRenderCombatBar();
     }
@@ -36359,10 +36396,6 @@ function mpRestoreFromSnapshot(snap, slotAssignments = null, quietCombat = false
   MP.turnReadySnap = null;
   MP.waitingCombatInit = false;
   MP.queuedCombatInit = null;
-  if (MP.roundStartWaiter) {
-    MP.roundStartWaiter({ ended: true });
-    MP.roundStartWaiter = null;
-  }
   MP.chestOffer = snap.chestOffer?.nodeId === nodeId ? deepClone(snap.chestOffer) : null;
   MP.chestPicks = {};
   MP.chestResult = snap.chestResult?.nodeId === nodeId && (entry.lootState || phase === 'map' && entry.checkpoint?.phase === 'map')
@@ -36946,11 +36979,6 @@ function mpResetLocalState(statusMsg = '', statusKind = 'info', clearSession = t
   MP.localCheckpoint = null;
   if (clearSession) mpClearSession();
   mpCancelEnemyPhaseWait();
-  if (MP.roundStartWaiter) {
-    const r = MP.roundStartWaiter;
-    MP.roundStartWaiter = null;
-    r({ ended: true });
-  }
   const cbBar = document.getElementById('mp-combat-bar');
   if (cbBar) cbBar.hidden = true;
   const supPop = document.getElementById('mp-ally-support-pop');
@@ -38677,7 +38705,7 @@ async function mpResolveFinalAttack(C, token) {
   }
   if (token !== actionToken || G?.combat !== C || C._mpCombatEnded || G.runRecorded) return false;
   const survived = (G.hp > 0 && !MP.localDowned) ||
-    attack.candidates.some(id => attack.results.get(id) ?? stillAlive(id));
+    attack.candidates.some(id => stillAlive(id) && attack.results.get(id) !== false);
   C.finalAttack = null;
   if (!survived) mpCheckPartyWipeOnHost(true);
   return survived;
@@ -38751,7 +38779,7 @@ async function mpRunHostEnemyTurnWhileDowned(forceEnemyPhase = false) {
     mpUpdateEndTurnButton();
   } finally {
     C.resolvingRound = false;
-    isBusy = false;
+    if (token === actionToken && G?.combat === C) isBusy = false;
   }
 }
 
@@ -38886,6 +38914,7 @@ function mpApplyRemoteEnemies(list) {
         G.combat.enemies.push(local);
         byUid.set(remote.uid, local);
       } else {
+        delete local._mpPendingDeath;
         const prevHp = local.hp;
         const wasPendulumBroken = local._pendulumBroken;
         const wasInqBroken = local._inquisitorBrokenThisTurn;
@@ -39520,11 +39549,6 @@ function mpHandleCombatEvent(msg) {
       MP.turnReadySnap = null;
       if (typeof mpCloseAllySupport === 'function') mpCloseAllySupport();
       mpCancelEnemyPhaseWait();
-      if (MP.roundStartWaiter) {
-        const resolve = MP.roundStartWaiter;
-        MP.roundStartWaiter = null;
-        resolve({ ended: true });
-      }
       if (G && G.combat && !G.combat._mpCombatEnded) {
         if (payload.escaped) return finishEscapedCombat(G.combat);
         G.combat._mpVictoryConfirmed = true;
@@ -39544,11 +39568,6 @@ function mpHandleCombatEvent(msg) {
       }
       MP.introWaiter?.finish(false);
       mpCancelEnemyPhaseWait();
-      if (MP.roundStartWaiter) {
-        const resolve = MP.roundStartWaiter;
-        MP.roundStartWaiter = null;
-        resolve({ ended: true });
-      }
       if (G && G.isMultiplayer && !G.runRecorded) {
         mpCancelEndingEffects();
         if (G.combat) G.combat._mpCombatEnded = true;
@@ -39864,8 +39883,7 @@ async function mpHandleAllySupport(msg) {
     if (artAmt > 0) { C.artifact = (C.artifact || 0) + artAmt; parts.push(`+${artAmt}人工製品`); }
     if (!receiverEnded && drawAmt > 0 && !MP.localDowned && !C.riftEyeActive && !C.drawLocked) {
       const before = C.combatDrawnCount || 0;
-      await drawCardsAnimated(drawAmt, actionToken);
-      if (G?.combat !== C || C._mpCombatEnded) return;
+      if (!await mpDrawSupportCards(C, drawAmt, actionToken)) return;
       parts.push(`抽${(C.combatDrawnCount || 0) - before}`);
     }
     if (parts.length && hEl) {
@@ -40226,6 +40244,10 @@ function mpSendEndTurnDone(C) {
 function mpCancelEnemyPhaseWait() {
   MP.finalAttackWaiter?.finish(false);
   MP.enemyPhaseWaiter?.finish(false);
+  // 雙重首領轉階段直接收到 COMBAT_INIT，不會再有上一戰的 ROUND_START。
+  const finish = MP.roundStartWaiter;
+  MP.roundStartWaiter = null;
+  finish?.({ ended: true });
 }
 
 // Each guest's WebSocket delivers its end-turn deltas before END_TURN_DONE.

@@ -1438,6 +1438,164 @@ assert.ok(deltaMsg.payload.dHp > 0, 'ENEMY_DELTA must report positive HP delta')
     assert.equal(h.c.inquisitorForceEndTurn.triggerName, '裁決者');
   }
 
+  // A lethal enemy turn still advances the shared clock. Only revival starts the personal turn.
+  for (const hostSide of [true, false]) {
+    const p = encounter(hostSide, 'en_caesar');
+    p.game.hp = 1;
+    p.game.relics = ['rel_hourglass'];
+    Object.assign(p.c, { _mpTurnInitializedFor: 1, pendingCardDraw: 0, poison: 1,
+      pendingNextTurnPotions: [{ potionId: 'pot_energy' }], drawPile: [p.client.cloneCard('des_strike')] });
+    const turn = p.start();
+    await settle();
+    if (hostSide) p.receive({ event: 'END_TURN_DONE', payload: { turnNum: 1 } });
+    else {
+      p.receive({ event: 'ENEMY_PHASE_START', payload: { turnNum: 1, enemies: [p.client.mpSerializeEnemy(p.e)] } });
+      await settle();
+      assert.ok(p.mp.roundStartWaiter);
+      p.receive({ event: 'ROUND_START', payload: { turnNum: 2, enemies: [p.client.mpSerializeEnemy(p.e)] } });
+    }
+    await turn;
+    assert.ok(p.mp.localDowned && !p.c.resolvingRound && !vm.runInContext('isBusy', p.client));
+    assert.deepEqual([p.c.turnNum, p.c._mpTurnInitializedFor, p.c.poison, p.e.hp, p.c.hand.length,
+      p.c.pendingNextTurnPotions.length], [2, 1, 1, 60, 0, 1]);
+    await p.client.mpHandleAllySupport({ payload: { kind: 'heal', amount: 10 } });
+    assert.deepEqual([p.c._mpTurnInitializedFor, p.game.hp, p.e.hp, p.c.hand.length,
+      p.c.pendingNextTurnPotions.length], [2, 9, 57, 1, 0]);
+  }
+
+  // Finish the original action before, after, or during an ally's potion draw.
+  for (const order of ['before', 'after', 'new-action', 'idle']) {
+    const p = encounter(false, 'en_caesar');
+    let finish;
+    p.client.drawCardsAnimated = () => new Promise(resolve => { finish = resolve; });
+    if (order !== 'idle') vm.runInContext('isBusy = true', p.client);
+    const support = p.client.mpHandleAllySupport({ payload: { kind: 'potion', potionId: 'pot_swift' } });
+    assert.ok(finish && vm.runInContext('isBusy', p.client));
+    if (order === 'before' || order === 'new-action') vm.runInContext('isBusy = false', p.client);
+    if (order === 'new-action') vm.runInContext('isBusy = true', p.client);
+    finish();
+    await support;
+    assert.equal(vm.runInContext('isBusy', p.client), order === 'after' || order === 'new-action');
+  }
+
+  for (const lastEnemy of [false, true]) {
+    const h = encounter(true, 'en_caesar');
+    prepareFinisher(h, 'tdes_c_cleave');
+    if (lastEnemy) h.c.enemies.pop();
+    h.game.hp = 1;
+    await h.client.playCard(0, 0);
+    assert.equal(h.e.hp, 0);
+    assert.equal(!!h.last('COMBAT_END'), lastEnemy);
+    assert.equal(h.mp.localDowned, !lastEnemy);
+    assert.equal(h.game.hp, lastEnemy ? Math.round(h.game.maxHp * 0.25) : 0);
+  }
+
+  // A second boss kills the guest after it reports surviving core burst.
+  {
+    const h = encounter(true, 'en_boss_ddos');
+    Object.assign(h.e, { hp: 0, coreBurstTurn: 1, coreProtocol: 10 });
+    h.c.enemies.push({ ...h.client.getEnemyTmpl('en_boss'), uid: 'other', hp: 50 });
+    h.game.hp = 0;
+    h.mp.localDowned = true;
+    h.client.mpSyncLocalState(true);
+    h.client.mpPrepareFinalAttack(h.c);
+    h.receive({ event: 'CORE_BURST_RESULT', payload: { combatSeed: 891, turnNum: 1, survived: true } });
+    h.client.mpHandleServerMessage({ type: 'PLAYER_STATE_UPDATE', playerId: 'p2', state: { alive: false, hp: 0 } });
+    assert.ok(!h.last('RUN_ENDED') && h.c.finalAttack.results.get('p2'));
+    assert.ok(await h.client.mpFinishHostEnemyPhase(h.c, vm.runInContext('actionToken', h.client)));
+    assert.ok(h.last('RUN_ENDED') && !h.last('ROUND_START') && !h.last('COMBAT_END'));
+    assert.equal(h.ending, false);
+  }
+
+  // Verdict bypasses TURN_READY. A fatal curse must still wait for the guest's deltas.
+  {
+    const h = inquisitor(true);
+    h.c._mpInquisitorLocked = true;
+    h.c._mpVerdictHandledTurn = 1;
+    h.game.hp = 1;
+    h.c.hand = [{ ...h.client.cloneCard('cur_ascenders_bane'), special: 'curse_damage' }];
+    h.client.animateCurseCardTrigger = async (card, token, opts) => { opts.onApply(); return true; };
+    const turn = h.start();
+    await settle();
+    assert.ok(h.mp.localDowned && h.mp.enemyPhaseWaiter && !h.mp.turnReadySnap);
+    h.receive({ event: 'END_TURN_DONE', payload: { turnNum: 1 } });
+    await turn;
+    assert.equal(h.last('ENEMY_PHASE_START').payload.turnNum, 1);
+    assert.equal(h.last('ROUND_START').payload.turnNum, 2);
+  }
+
+  for (const id of ['en_boss_ddos', 'en_hc_puppeteer']) {
+    const g = encounter(false, id);
+    g.e.hp = 1;
+    g.c.aesSlots = ['sub', 'shift'];
+    await g.client.triggerAesEndOfTurnNodes(vm.runInContext('actionToken', g.client));
+    assert.ok(!g.e.hp && g.c.block > 0 && !g.client.allEnemiesDefeated(g.c.enemies));
+    const dead = { ...g.client.mpSerializeEnemy(g.e), _splitTriggered: id === 'en_hc_puppeteer' };
+    g.receive({ event: 'ENEMY_SYNC', payload: { enemies: [dead] } });
+    assert.ok(g.c._mpCombatEnded, 'Host confirmation must clear the provisional death');
+
+    const echo = encounter(false, id);
+    const strike = prepareFinisher(echo, 'des_strike');
+    echo.c.enemies.pop();
+    strike.draw = 1;
+    Object.assign(echo.c, { aesEcho: 1, aesEchoUsedThisTurn: 0,
+      drawPile: [echo.client.cloneCard('des_strike'), echo.client.cloneCard('des_strike')] });
+    await echo.client.playCard(0, 0);
+    assert.equal(echo.c.hand.length, 2, 'Both the original and echo must draw');
+    assert.ok(!echo.c._mpCombatEnded);
+  }
+
+  for (const wedge of [true, false]) {
+    const h = encounter(true, 'en_caesar');
+    h.game.relics = ['rel_cipher_wedge', 'rel_tl_corridor_charm'];
+    h.c.drawPile = [h.client.cloneCard('cur_ascenders_bane')];
+    h.e.hp = 4;
+    if (wedge) {
+      h.client.triggerCipherWedge(h.c, { fromAllyName: '隊友', immediateDraw: true });
+      await settle();
+    } else await h.client.mpHandleAllySupport({ payload: { kind: 'draw', amount: 1 } });
+    assert.equal(h.e.hp, 0);
+    assert.equal(h.messages.filter(m => m.event === 'COMBAT_END').length, 1);
+  }
+
+  for (const quiet of [true, false]) {
+    const g = encounter(false, 'en_caesar');
+    g.game.deck = [g.client.cloneCard('cur_ascenders_bane')];
+    g.game.relics = ['rel_hourglass', 'rel_tl_corridor_charm'];
+    g.client.startVoidCombatFx = g.client.ensureExhaustFxCanvas = g.client.getExhaustFxSprites = () => {};
+    await g.client.startCombatFromSnapshot({ kind: 'enemy', enemies: [g.e], combatSeed: 891,
+      _mpCanonical: true, _mpQuietRestore: quiet });
+    assert.equal(g.game.combat.hand.length, 1);
+    assert.equal(g.game.combat.enemies[0].hp, quiet ? 60 : 53);
+    assert.equal(g.messages.filter(m => m.event === 'ENEMY_DELTA').length, quiet ? 0 : 2);
+  }
+
+  // Phase two replaces ROUND_START while a guest is still waiting on phase one.
+  {
+    const g = encounter(false, 'en_caesar');
+    g.game.ascension = 5;
+    Object.assign(g.c, { kind: 'boss', bossPhase: 1, resolvingRound: true });
+    const pending = g.client.mpWaitForHostRoundStart(vm.runInContext('actionToken', g.client));
+    assert.equal(getEl('btn-end-turn').dataset.waitState, 'resolving');
+    let phase;
+    g.client.startCombatFromSnapshot = room => { phase = room.bossPhase; };
+    g.receive({ event: 'COMBAT_INIT', payload: { kind: 'boss', bossPhase: 2, combatSeed: 892, enemies: [g.e] } });
+    assert.equal(phase, 2);
+    assert.ok(!g.mp.roundStartWaiter && !getEl('btn-end-turn').dataset.waitState);
+    assert.ok((await pending).ended);
+  }
+
+  // A faster teammate can already have ended the new turn during local draws.
+  for (const hostSide of [true, false]) {
+    const p = encounter(hostSide, 'en_caesar');
+    p.c.turnNum = 2;
+    const other = hostSide ? 'p2' : 'p1';
+    p.client.drawCardsAnimated = async () => p.client.mpHandleTurnReadyUpdate({
+      readyMap: { [other]: true }, readyAliveCount: 1, aliveOnlineCount: 2, allAliveReady: false });
+    await p.client.beginPlayerTurn(p.c, vm.runInContext('actionToken', p.client));
+    assert.ok(p.mp.turnReadyMap[other] && !p.mp.localTurnEnded);
+  }
+
   const downedHost = makeClient(true);
   downedHost.mp.localDowned = true;
   downedHost.game.hp = 0;
