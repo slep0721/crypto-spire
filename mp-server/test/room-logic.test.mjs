@@ -228,6 +228,20 @@ test('simultaneous turn ready, dead/offline handling, combat relay, and map vote
   }));
   assert.equal(p2.lastOfType('NODE_ENTERED').votesCleared, true);
 
+  const updateLocation = async state => {
+    await ctrl.handleMessage(p2, JSON.stringify({ type: 'PLAYER_STATE', state }));
+    const update = p1.lastOfType('PLAYER_STATE_UPDATE');
+    return [update.state.screen, update.state.nodeId];
+  };
+  assert.deepEqual(await updateLocation({}), ['', '']);
+  const location = ['scr-shop', 'F2_node-1'];
+  assert.deepEqual(await updateLocation({ screen: location[0], nodeId: location[1] }), location);
+  assert.deepEqual(await updateLocation({ gold: 90 }), location);
+  assert.deepEqual(await updateLocation({ screen: '<shop>', nodeId: 'a/b' }), location);
+  assert.deepEqual(await updateLocation({ screen: 'a'.repeat(33), nodeId: 'b'.repeat(41) }), location);
+  assert.deepEqual(await updateLocation({ screen: 1, nodeId: {} }), location);
+  assert.deepEqual(await updateLocation({ screen: '', nodeId: '' }), ['', '']);
+
   // Player 3 is knocked out (alive: false) — only alive online players block End Turn.
   await ctrl.handleMessage(p3, JSON.stringify({
     type: 'PLAYER_STATE',
@@ -264,6 +278,29 @@ test('simultaneous turn ready, dead/offline handling, combat relay, and map vote
   await ctrl.handleMessage(p1, JSON.stringify(phase));
   assert.equal(p2.lastOfType('COMBAT_EVENT').event, 'ENEMY_PHASE_START');
 
+  const verdict = { type: 'COMBAT_RELAY', event: 'INQUISITOR_VERDICT', echo: false,
+    payload: { turnNum: 1, uid: 'inq', limit: 36, partyCount: 3, enemies: [] } };
+  const before = p1.allOfType('COMBAT_EVENT').length;
+  await ctrl.handleMessage(p2, JSON.stringify(verdict));
+  assert.equal(p2.lastOfType('ERROR').code, 'FORBIDDEN');
+  assert.equal(p1.allOfType('COMBAT_EVENT').length, before);
+  await ctrl.handleMessage(p1, JSON.stringify(verdict));
+  assert.equal(p1.allOfType('COMBAT_EVENT').length, before);
+  assert.equal(p2.lastOfType('COMBAT_EVENT').event, verdict.event);
+  assert.deepEqual(p3.lastOfType('COMBAT_EVENT').payload, verdict.payload);
+
+  for (const event of ['KILL_CLAIM_GRANTED', 'ENEMY_BLOCK_BROKEN']) {
+    const forged = { type: 'COMBAT_RELAY', event, payload: { combatSeed: 891, uid: 'test' } };
+    if (event === 'KILL_CLAIM_GRANTED') forged.toPlayerId = r1.playerId;
+    const errors = p2.allOfType('ERROR').length;
+    const received = p3.allOfType('COMBAT_EVENT').length;
+    await ctrl.handleMessage(p2, JSON.stringify(forged));
+    assert.equal(p2.allOfType('ERROR').length, errors + 1);
+    assert.equal(p2.lastOfType('ERROR').code, 'HOST_ONLY');
+    assert.equal(p1.allOfType('COMBAT_EVENT').length, before);
+    assert.equal(p3.allOfType('COMBAT_EVENT').length, received);
+  }
+
   // Broadcast ROUND_START resets turnReady flags automatically.
   await ctrl.handleMessage(p1, JSON.stringify({
     type: 'COMBAT_RELAY',
@@ -272,7 +309,7 @@ test('simultaneous turn ready, dead/offline handling, combat relay, and map vote
     echo: true
   }));
   assert.equal(p2.lastOfType('COMBAT_EVENT').event, 'ROUND_START');
-  assert.equal(p1.lastOfType('COMBAT_EVENT').seq, 4);
+  assert.equal(p1.lastOfType('COMBAT_EVENT').seq, 5);
 
   // Plain-text ping fallback.
   await ctrl.handleMessage(p2, 'ping');
@@ -399,6 +436,16 @@ test('kick removes a member and host LEAVE immediately closes the whole room', a
   assert.equal(p3.lastOfType('KICKED')?.type, 'KICKED');
   assert.equal(p3.closed?.code, 4005);
   assert.equal(ctrl.room.playerOrder.length, 2);
+
+  const intro = { type: 'COMBAT_RELAY', event: 'COMBAT_INTRO_START', payload: { combatSeed: 42, mpAttempt: 1 } };
+  await ctrl.handleMessage(p2, JSON.stringify(intro));
+  assert.equal(p2.lastOfType('ERROR').code, 'HOST_ONLY');
+  assert.notEqual(p1.lastOfType('COMBAT_EVENT')?.event, intro.event);
+  await ctrl.handleMessage(p2, JSON.stringify({ ...intro, event: 'COMBAT_INTRO_READY', toPlayerId: r1.playerId }));
+  assert.equal(p1.lastOfType('COMBAT_EVENT').event, 'COMBAT_INTRO_READY');
+  await ctrl.handleMessage(p1, JSON.stringify(intro));
+  assert.equal(p2.lastOfType('COMBAT_EVENT').event, intro.event);
+  assert.deepEqual(p2.lastOfType('COMBAT_EVENT').payload, intro.payload);
 
   await ctrl.handleMessage(p2, JSON.stringify({ type: 'COMBAT_RELAY', event: 'ROUND_START' }));
   assert.equal(p2.lastOfType('ERROR').code, 'HOST_ONLY');

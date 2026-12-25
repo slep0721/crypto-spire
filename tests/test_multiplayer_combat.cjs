@@ -325,6 +325,48 @@ assert.ok(deltaMsg.payload.dHp > 0, 'ENEMY_DELTA must report positive HP delta')
       receive: msg => client.mpHandleCombatEvent({ ...msg, fromPlayerId: host ? 'p2' : 'p1' }) };
   }
   const settle = () => new Promise(resolve => setImmediate(resolve));
+  // Downed players skip the round boundary, then initialize exactly once on recovery.
+  for (const hostSide of [true, false]) for (const kind of ['potion', 'heal', 'batch']) {
+    const { client, mp, game, c, receive } = makeClient(hostSide);
+    const support = payload => client.mpHandleAllySupport({ fromPlayerId: hostSide ? 'p2' : 'p1', payload });
+    game.hp = 0;
+    game.relics = ['rel_cache_line', 'rel_horn_cleat'];
+    mp.localDowned = true;
+    Object.assign(c, { energy: 0, block: 7, bonusStr: 0, dexterity: 0, artifact: 0,
+      pendingCardDraw: 1, nextTurnExtraDraw: 1, nextTurnExtraEnergy: 1, barricade: true,
+      drawPile: Array.from({ length: 10 }, () => client.cloneCard('des_strike')) });
+    const stale = client.cloneCard('des_strike');
+    stale._justDrawn = true;
+    c.hand.push(stale);
+    for (const type of ['batch', 'block', 'energy', 'draw', 'str', 'heal']) {
+      await support({ kind: type, amount: type === 'heal' ? 0 : 2, block: 4, energy: 2,
+        str: 2, dex: 2, artifact: 2, draw: 2, heal: -1 });
+    }
+    assert.deepEqual([c.block, c.energy, c.bonusStr, c.dexterity, c.artifact, c.hand.length,
+      c.nextTurnExtraDraw, c.nextTurnExtraEnergy], [7, 0, 0, 0, 0, 1, 1, 1]);
+    if (hostSide) await client.mpRunHostEnemyTurnWhileDowned();
+    else receive({ event: 'ROUND_START', payload: { turnNum: 2, enemies: c.enemies } });
+    assert.equal(c.turnNum, 2);
+    Object.assign(c.enemies[0], { behavior: 'rift_gatekeeper', riftPhase: 'mouth' });
+    mp.localTurnEnded = true;
+    getEl('btn-end-turn').disabled = true;
+    await Promise.all([support({ kind, potionId: 'pot_regen', amount: 9, heal: 9, energy: 2, block: 3 }),
+      support({ kind: 'heal', amount: 1 })]);
+    assert.ok(game.hp > 1 && !mp.localDowned && !mp.localTurnEnded);
+    assert.equal(c._mpTurnInitializedFor, 2);
+    assert.equal(c.riftMouthLeft, 2);
+    assert.equal(c.energy, kind === 'batch' ? 7 : 5);
+    assert.equal(c.block, kind === 'batch' ? 15 : 12);
+    assert.ok(c.discardPile.includes(stale) && !stale._justDrawn && !c.hand.includes(stale));
+    assert.equal(c.hand.length, 7);
+    assert.equal(getEl('btn-end-turn').disabled, false);
+    game.hp = 0;
+    mp.localDowned = mp.localTurnEnded = true;
+    c.energy = 1;
+    c.riftMouthLeft = 0;
+    await support({ kind: 'heal', amount: 2 });
+    assert.deepEqual([c.energy, c.hand.length, c.riftMouthLeft, mp.localTurnEnded], [1, 7, 0, false]);
+  }
   const host = makeClient(true), guest = makeClient(false);
   const hostTurn = host.start();
   await settle();
@@ -439,6 +481,154 @@ assert.ok(deltaMsg.payload.dHp > 0, 'ENEMY_DELTA must report positive HP delta')
     assert.equal(h.messages.filter(m => m.event === 'COMBAT_END').length, 1);
   }
 
+  function inquisitor(host, size = 2) {
+    const peer = makeClient(host);
+    const { client, c } = peer;
+    Object.assign(c, { combatSeed: 71, aesSlots: [], bonusStr: 0, nextAtkBonus: 0, atkCounter: 0, turnAtkCount: 0 });
+    const boss = { ...c.enemies[1], ...client.getEnemyTmpl('en_hc_boss_inquisitor'),
+      uid: 'judge', turn: 0, hp: 136, maxHp: 136, vuln: 0 };
+    client.mpApplyPartyEnemyScaling(boss, size, 1, client.mpGetPartyBlockScale(size));
+    c.enemies = [boss];
+    client.rollEnemyIntent(boss);
+    peer.boss = boss;
+    peer.last = event => {
+      const msg = peer.messages.findLast(m => m.event === event);
+      assert.ok(msg, 'Missing ' + event);
+      return msg;
+    };
+    return peer;
+  }
+
+  for (const [n, normal, hard] of [[1,[13,15],[18,20]], [2,[20,23],[27,30]],
+    [3,[29,34],[41,45]], [4,[39,45],[54,60]]]) {
+    const { client, boss, game } = inquisitor(true, n);
+    game.isMultiplayer = n > 1;
+    assert.equal(client.getInquisitorLimit(boss), n * 12);
+    for (const asc of [0, 4]) {
+      game.ascension = asc;
+      const [buff, rewind] = asc ? hard : normal;
+      Object.assign(boss, { hp: 136, turn: 2, _inquisitorHasteUsed: false });
+      client.rollEnemyIntent(boss);
+      assert.equal(boss.intent.skillName, '律法威儀');
+      assert.equal(boss.intent.blk, buff);
+      boss.hp = 65;
+      client.rollEnemyIntent(boss);
+      assert.equal(boss.intent.skillName, '律法回溯');
+      assert.equal(boss.intent.blk, rewind);
+    }
+  }
+
+  for (const artifact of [0, 1]) {
+    const h = inquisitor(true), g = inquisitor(false);
+    for (const p of [h,g]) Object.assign(p.boss, { block: 10, artifact });
+    g.client.hitEnemy(g.boss, 10);
+    assert.equal(g.boss.artifact, artifact);
+    assert.equal(g.boss.weak, 0);
+    assert.equal(g.messages.filter(m => m.event === 'ENEMY_DELTA').length, 1);
+    const hit = g.last('ENEMY_DELTA');
+    h.receive(hit);
+    h.receive(hit);
+    assert.equal(h.boss.weak, 1 - artifact);
+    assert.equal(h.boss.artifact, 0);
+    g.receive(h.last('ENEMY_SYNC'));
+    assert.ok(g.boss._inquisitorBrokenThisTurn);
+    assert.equal(g.boss.weak, 1 - artifact);
+  }
+  {
+    const h = inquisitor(true), g = inquisitor(false);
+    h.boss.block = g.boss.block = 10;
+    h.client.hitEnemy(h.boss, 4);
+    g.client.hitEnemy(g.boss, 6);
+    h.receive(g.last('ENEMY_DELTA'));
+    assert.equal(h.boss.weak, 1);
+    h.boss.hp = 60;
+    h.client.rollEnemyIntent(h.boss);
+    await h.client.resolveEnemyActions(h.c, vm.runInContext('actionToken', h.client), [], []);
+    g.client.mpApplyRemoteEnemies(h.client.mpSerializeEnemies(h.c.enemies));
+    assert.ok(g.boss._inquisitorHasteUsed && g.boss._inqSanctified);
+    assert.equal(g.boss.mpBlockScale, 1.5);
+    assert.equal(g.boss.inquisitorLimit, 24);
+    assert.equal(g.boss.block, 23);
+    assert.equal(g.boss._inquisitorBrokenThisTurn, false);
+  }
+
+  for (const trigger of ['host', 'guest', 'downed']) {
+    const h = inquisitor(true), g = inquisitor(false);
+    const down = trigger === 'downed';
+    if (down) {
+      h.mp.localDowned = true;
+      h.game.hp = 0;
+      for (const p of [h,g]) p.mp.players.find(x => x.playerId === 'p1').state.alive = false;
+    }
+    h.boss.inquisitorCount = 21;
+    if (down) h.boss.inquisitorCount++;
+    else h.client.onPlayerCardPlayedEnemies(h.c, {});
+    g.client.onPlayerCardPlayedEnemies(g.c, {});
+    const delta = g.last('ENEMY_DELTA');
+    assert.equal(delta.toPlayerId, 'p1');
+    h.receive({ ...delta, payload: { ...delta.payload, turnNum: 0 } });
+    assert.equal(h.boss.inquisitorCount, 22);
+    h.receive(delta);
+    h.client.mpFlushEnemySync();
+    g.receive(h.last('ENEMY_SYNC'));
+    assert.equal(g.boss.inquisitorCount, 23);
+    let play;
+    if (trigger === 'host') {
+      h.c.hand = [h.client.cloneCard('des_strike')];
+      play = h.client.playCard(0, 0);
+      await settle();
+    } else {
+      g.client.onPlayerCardPlayedEnemies(g.c, {});
+      assert.equal(g.boss.inquisitorCount, 24);
+      assert.equal(g.boss.str, 0);
+      assert.ok(!g.c.inquisitorForceEndTurn);
+      h.receive(g.last('ENEMY_DELTA'));
+    }
+    h.receive(delta);
+    const verdict = h.last('INQUISITOR_VERDICT');
+    assert.equal(verdict.payload.triggerPlayerId, trigger === 'host' ? 'p1' : 'p2');
+    assert.equal(verdict.payload.limit, 24);
+    assert.equal(verdict.echo, false);
+    g.receive(verdict);
+    g.receive(verdict);
+    for (const p of [h,g]) {
+      assert.equal(p.boss.str, 1);
+      assert.equal(p.boss.inquisitorCount, 0);
+      p.client.mpToggleTurnReady();
+      p.client.mpHandleTurnReadyUpdate({ readyMap: {}, allAliveReady: true });
+      assert.ok(p.c._mpInquisitorLocked && p.mp.localTurnEnded);
+      assert.ok(!p.messages.some(m => m.type === 'TURN_READY'));
+    }
+    await settle();
+    assert.ok(h.mp.enemyPhaseWaiter);
+    h.receive(g.last('END_TURN_DONE'));
+    await settle();
+    g.receive(h.last('ENEMY_PHASE_START'));
+    await settle();
+    g.receive(h.last('ROUND_START'));
+    await play;
+    await settle();
+    for (const p of [h,g]) {
+      assert.equal(p.c.turnNum, 2);
+      assert.ok(!p.c._mpInquisitorLocked);
+      assert.equal(p.boss.str, 1);
+    }
+    assert.equal(h.messages.filter(m => m.event === 'INQUISITOR_VERDICT').length, 1);
+  }
+
+  for (const multi of [false, true]) {
+    const h = inquisitor(true);
+    h.game.isMultiplayer = multi;
+    Object.assign(h.boss, { hp: 4, poison: 5, inquisitorCount: multi ? 23 : 11 });
+    h.c.hand = [{ ...h.client.cloneCard('des_strike'), type: 'skill', dmg: 0, special: 'aes_mix2_detonate' }];
+    h.client.playInquisitorScaleCutin = () => assert.fail('Lethal card played a cut-in');
+    await h.client.playCard(0, 0);
+    assert.equal(h.boss.hp, 0);
+    assert.equal(h.boss.str, 1);
+    assert.ok(!h.c._mpInquisitorLocked);
+    assert.ok(!h.messages.some(m => m.event === 'INQUISITOR_VERDICT'));
+  }
+
   const burned = makeClient(false);
   burned.game.hp = 1;
   burned.c.hand.push(vm.runInContext('({...GAME_DATA.cards.st_corrupt})', burned.client));
@@ -469,6 +659,784 @@ assert.ok(deltaMsg.payload.dHp > 0, 'ENEMY_DELTA must report positive HP delta')
   early.receive(host.messages.find(m => m.event === 'ROUND_START'));
   await earlyTurn;
   assert.equal(early.c.turnNum, 2);
+
+  function encounter(host, id) {
+    const peer = makeClient(host);
+    const { client, c } = peer;
+    c.combatSeed = 891;
+    c.aesSlots = [];
+    const e = peer.e = { ...c.enemies[1], ...client.getEnemyTmpl(id), uid: 'test', id,
+      turn: 0, hp: 60, maxHp: 60, vuln: 0, block: 0, str: 0 };
+    c.enemies = [e];
+    peer.last = event => peer.messages.findLast(m => m.event === event);
+    peer.resolve = () => client.resolveEnemyActions(c, vm.runInContext('actionToken', client));
+    client.playBossFieldEffect = async () => {};
+    client.beginWangAttackAnimation = () => null;
+    client.playWangDissolveAnimation = async () => { peer.dissolved = true; };
+    client.showEnding = victory => { peer.ending = victory; };
+    return peer;
+  }
+
+  // A faster host must leave the guest's own skip callback and score intact.
+  {
+    const h = makeClient(true), g = makeClient(false);
+    h.client.showEnding(true, true);
+    const ended = h.messages.find(m => m.event === 'RUN_ENDED');
+    assert.equal(ended.payload.endingKind, 'tower_knockdown');
+    assert.equal(ended.payload.towerKnockdown, true);
+    let score;
+    g.client.recordRunStats = (_v, _t, _s, opts) => { score = opts; };
+    g.client.playTowerKnockdown();
+    const token = vm.runInContext('actionToken', g.client);
+    g.receive(ended);
+    assert.equal(g.mp.room.status, 'ended');
+    assert.equal(vm.runInContext('actionToken', g.client), token);
+    assert.ok(!g.game.runRecorded && !getEl('mp-epilogue-sync-hint').hidden);
+    g.client.skipTowerEpilogue();
+    assert.ok(score.towerKnockdown && getEl('mp-epilogue-sync-hint').hidden);
+  }
+  for (const tk of [true, false]) {
+    const g = makeClient(false);
+    Object.assign(g.game, { act: 2, dreadMode: true, endingMode: false, ascension: 99 });
+    const unlocks = [];
+    g.client.unlockDreadForHero = id => !!unlocks.push(id);
+    g.client.unlockEndingForHero = id => !!unlocks.push(id);
+    let result;
+    g.client.showEnding = (...args) => { result = args; };
+    g.receive({ event: 'RUN_ENDED', payload: { victory: true, towerKnockdown: tk,
+      endingKind: tk ? 'tower_knockdown' : 'lee_dread' } });
+    assert.deepEqual(result, [true, tk, !tk, !tk]);
+    assert.deepEqual(unlocks, tk ? [] : [g.game.hero.id, g.game.hero.id]);
+  }
+  // Both relay orders must run Wang's credits once without destroying the room.
+  for (const first of ['COMBAT_END', 'RUN_ENDED']) {
+    const g = makeClient(false);
+    g.c.kind = 'primordial_boss';
+    g.game.act = 3;
+    const body = g.client.document.body.innerHTML;
+    const ws = g.mp.ws;
+    let credits = 0, finish;
+    g.client.playCreditsRoll = () => new Promise(resolve => { credits++; finish = resolve; });
+    g.client.playWangVoiceAndWait = g.client.animateWangStaticRamp = async () => {};
+    const ended = { event: 'RUN_ENDED', payload: { victory: true, endingKind: 'primordial_wang' } };
+    const won = { event: 'COMBAT_END', payload: { victory: true } };
+    g.receive(first === 'COMBAT_END' ? won : ended);
+    await settle();
+    getEl('credits-overlay').classList.add('open');
+    g.receive(first === 'COMBAT_END' ? ended : won);
+    assert.equal(credits, 1);
+    if (first === 'COMBAT_END') assert.equal(getEl('mp-epilogue-sync-hint').hidden, false);
+    getEl('credits-overlay').classList.remove('open');
+    finish();
+    await settle();
+    assert.ok(getEl('scr-end').classList.contains('mp-wang-ending-done'));
+    assert.ok(!getEl('mp-wang-crash-banner').hidden && getEl('mp-epilogue-sync-hint').hidden);
+    assert.equal(g.client.document.body.innerHTML, body);
+    assert.strictEqual(g.mp.ws, ws);
+    assert.ok(g.mp.connected && getEl('end-btn-mp-lobby').disabled);
+    g.client.mpReturnToLobbyFromRun();
+    assert.ok(getEl('mp-wang-crash-banner').hidden && !getEl('scr-end').classList.contains('mp-wang-ending-done'));
+  }
+  for (const id of ['en_cpa', 'en_hc_boss_automaton']) {
+    const h = encounter(true, id), g = encounter(false, id);
+    g.c.enemies = [];
+    for (const role of ['a', 'b']) {
+      if (id === 'en_cpa') h.e.cpaRole = role;
+      else h.e._autoOverheated = role === 'a';
+      g.client.mpApplyRemoteEnemies([JSON.parse(JSON.stringify(h.client.mpSerializeEnemy(h.e)))]);
+      assert.equal(g.c.enemies.length, 1);
+      assert.equal(g.c.enemies[0].cpaRole, h.e.cpaRole);
+      assert.strictEqual(g.c.enemies[0]._autoOverheated, !!h.e._autoOverheated);
+    }
+  }
+  for (const [guestArtifact, hostArtifact, snow] of [[1,0,true], [1,1,true], [0,0,true], [1,0,false]]) {
+    const h = encounter(true, 'en_cpa'), g = encounter(false, 'en_cpa');
+    g.game.relics = snow ? ['rel_snow'] : [];
+    h.e.block = g.e.block = 9;
+    h.e.artifact = hostArtifact;
+    g.e.artifact = guestArtifact;
+    g.client.applyEnemyDebuff(g.e, 'vuln', 1);
+    const hits = g.messages.filter(m => m.event === 'ENEMY_DELTA');
+    assert.equal(hits[0].payload.snowFallback, snow && guestArtifact ? true : undefined);
+    hits.forEach(h.receive);
+    assert.deepEqual([h.e.hp, h.e.block, h.e.vuln, h.e.artifact], [snow && !hostArtifact ? 56 : 60, 9, 1 - hostArtifact, 0]);
+  }
+  {
+    const g = encounter(false, 'en_cpa');
+    g.client.startVoidCombatFx = g.client.ensureExhaustFxCanvas = g.client.getExhaustFxSprites = () => {};
+    g.game.relics = ['rel_red_mask'];
+    g.client.applyEnemyDebuff = e => { e.hp = 0; };
+    let wins = 0;
+    g.client.winCombat = () => { wins++; };
+    await g.client.startCombatFromSnapshot(g.client.createEncounterRoomData('normal'));
+    assert.ok(g.game.combat.enemies.length && g.game.combat.enemies.every(e => !e.hp));
+    assert.equal(wins, 0);
+    g.receive({ event: 'COMBAT_END', payload: { victory: true } });
+    assert.equal(wins, 1);
+  }
+
+  // One shared poodle counter, including hits fully absorbed by block.
+  {
+    const h = encounter(true, 'en_black_poodle'), g = encounter(false, 'en_black_poodle');
+    const badges = makeEl('badges'), unit = makeEl('poodle');
+    unit.querySelector = selector => selector === '.unit-badges' ? badges : null;
+    const getElement = g.client.document.getElementById;
+    g.client.document.getElementById = id => id === 'enemy-' + g.e.uid ? unit : getElement(id);
+    const badge = () => badges.children.at(-1).children.find(el => el.dataset.iconKey === 'pugnacious');
+    h.e.block = g.e.block = 10;
+    for (let i = 0; i < 3; i++) {
+      h.client.hitEnemy(h.e, 1, false, true);
+      g.client.hitEnemy(g.e, 1, false, true);
+      const delta = g.last('ENEMY_DELTA');
+      assert.equal(delta.payload.poodleHit, true);
+      assert.ok(!('dStr' in delta.payload));
+      h.receive(delta);
+    }
+    h.receive({ event: 'ENEMY_DELTA', payload: { uid: h.e.uid, dStr: 30 } });
+    g.receive(h.last('ENEMY_SYNC'));
+    for (const p of [h, g]) {
+      assert.equal(p.e.str, 4);
+      assert.equal(p.e._poodlePugnaciousTurnCount, 4);
+      assert.match(p.client.poodleCapText(p.e), /每回合最多觸發 4 次（本回合已觸發 4\/4 次）/);
+    }
+    assert.match(badge().className, /\bis-capped\b/);
+    assert.equal(badge().getAttribute('aria-label'), '好戰 4/4');
+    h.e.intent = { cat: 'stun' };
+    await h.resolve();
+    h.client.mpFlushEnemySync();
+    g.receive(h.last('ENEMY_SYNC'));
+    assert.equal(g.e._poodlePugnaciousTurnCount, 0);
+    assert.ok(!badge().className.includes('is-capped'));
+    assert.equal(badge().getAttribute('aria-label'), '好戰 0/4');
+    const str = h.e.str;
+    h.client.hitEnemy(h.e, 1, false, true);
+    assert.equal(h.e.str, str + 1);
+    g.game.isMultiplayer = false;
+    for (let i = 0; i < 6; i++) g.client.hitEnemy(g.e, 1, false, true);
+    assert.equal(g.e.str, str + 6);
+    assert.equal(g.client.poodleCapText(g.e), '');
+    g.client.renderCombat();
+    assert.equal(badge().getAttribute('aria-label'), '好戰');
+  }
+
+  // No optimistic kill during the barrage. A faster host can already be on turn 2.
+  {
+    const h = encounter(true, 'en_caesar'), g = encounter(false, 'en_caesar');
+    g.e.hp = 2;
+    g.e.intent = { cat: 'attack', baseDamage: 2, hits: 3 };
+    g.c.block = 2;
+    g.game.relics = ['rel_zero', 'rel_thorn_fw'];
+    g.c.powerTdesCounter = 2;
+    await g.resolve();
+    assert.equal(g.game.hp, 72);
+    assert.equal(g.e.hp, 2);
+    const batch = g.last('ENEMY_DELTA');
+    assert.equal(batch.toPlayerId, 'p1');
+    assert.equal(g.messages.filter(m => m.event === 'ENEMY_DELTA').length, 1);
+    assert.deepEqual(batch.payload.reflectHits.map(hit => hit.dmg), [6, 3, 22, 3, 12, 3, 12]);
+    assert.ok(batch.payload.reflectHits.every(hit => hit.ignoreBlock === true));
+    Object.assign(h.e, { hp: 100, maxHp: 100, block: 9 });
+    h.game.hp = 0;
+    h.mp.localDowned = true;
+    await h.client.mpRunHostEnemyTurnWhileDowned();
+    assert.equal(h.last('ROUND_START').payload.turnNum, 2);
+    h.e.block = 9; // A fresh shield acquired after the enemy phase.
+    h.receive(batch);
+    assert.equal(h.e.block, 9);
+    assert.equal(h.e.hp, 39);
+    assert.equal(h.last('ENEMY_SYNC').payload.enemies[0].hp, 39);
+    h.receive(batch);
+    assert.equal(h.e.hp, 0);
+    assert.equal(h.messages.filter(m => m.event === 'COMBAT_END').length, 1);
+  }
+  {
+    const h = encounter(true, 'en_caesar'), g = encounter(false, 'en_caesar');
+    g.game.relics = ['rel_thorn_fw'];
+    g.game.hp = 3;
+    g.e.intent = { cat: 'attack', baseDamage: 2, hits: 5 };
+    await g.resolve();
+    assert.ok(g.mp.localDowned);
+    assert.deepEqual(g.last('ENEMY_DELTA').payload.reflectHits.map(hit => hit.dmg), [3, 3]);
+    assert.equal(g.messages.filter(m => m.event === 'ENEMY_DELTA').length, 1);
+    Object.assign(h.e, { safetyCode: 1, invincibleCap: 5, invincibleLeft: 5 });
+    h.receive(g.last('ENEMY_DELTA'));
+    assert.deepEqual([h.e.hp, h.e.safetyCode, h.e.invincibleLeft], [56, 0, 1]);
+    const reflect = hits => h.receive({ event: 'ENEMY_DELTA', payload: {
+      combatSeed: 891, uid: h.e.uid, reflectHits: hits.map(dmg => ({ dmg })) } });
+    reflect(Array(65).fill(9));
+    reflect([0, -2, 2.2, Infinity, '3']);
+    assert.equal(h.e.hp, 56);
+    reflect([10, 10]);
+    assert.deepEqual([h.e.hp, h.e.invincibleLeft], [55, 0]);
+    Object.assign(h.e, { invincibleLeft: 5, intangible: 1 });
+    reflect([6, 11]);
+    assert.equal(h.e.hp, 53);
+  }
+  {
+    const h = encounter(true, 'en_primordial_wang'), g = encounter(false, 'en_primordial_wang');
+    for (const p of [h, g]) {
+      p.e.hp = 1;
+      p.e.intent = { cat: 'attack', baseDamage: 1, hits: 15, wangFinalBarrage: true };
+    }
+    g.game.relics = ['rel_thorn_fw'];
+    h.game.hp = 0;
+    h.mp.localDowned = true;
+    const turn = h.client.mpRunHostEnemyTurnWhileDowned();
+    await settle();
+    await g.resolve();
+    const batch = g.last('ENEMY_DELTA'), result = g.last('WANG_BARRAGE_RESULT');
+    assert.equal(g.game.hp, 61);
+    assert.equal(batch.payload.reflectHits.length, 15);
+    assert.ok(g.messages.indexOf(batch) < g.messages.indexOf(result));
+    h.receive(batch);
+    assert.equal(h.e.hp, 0);
+    assert.ok(h.mp.finalAttackWaiter && !h.last('COMBAT_END'));
+    h.receive(result);
+    await turn;
+    assert.equal(h.messages.filter(m => m.event === 'COMBAT_END').length, 1);
+    assert.ok(h.dissolved && !h.last('ROUND_START'));
+  }
+
+  // Two guests see the same last safety code. Only the first hit spends it.
+  for (const block of [0, 5]) {
+    const h = encounter(true, 'en_caesar'), a = encounter(false, 'en_caesar'), b = encounter(false, 'en_caesar');
+    b.mp.playerId = 'p3';
+    for (const p of [h, a, b]) Object.assign(p.e, { safetyCode: 1, block });
+    for (const p of [a, b]) {
+      p.client.hitEnemy(p.e, 20, false, true);
+      const hit = p.last('ENEMY_DELTA').payload;
+      assert.deepEqual([hit.dHp, hit.rawHp, hit.hitSafety], [1, 20 - block, true]);
+    }
+    h.receive(a.last('ENEMY_DELTA'));
+    assert.deepEqual([h.e.hp, h.e.safetyCode, h.e.block], [59, 0, 0]);
+    const late = { ...b.last('ENEMY_DELTA'), fromPlayerId: 'p3' };
+    h.client.mpHandleCombatEvent(late);
+    assert.equal(h.e.hp, 39);
+    h.e.intangible = 1;
+    h.client.mpHandleCombatEvent(late);
+    assert.equal(h.e.hp, 38);
+    Object.assign(h.e, { intangible: 0, invincibleCap: 7, invincibleLeft: 7 });
+    h.client.mpHandleCombatEvent(late);
+    assert.deepEqual([h.e.hp, h.e.invincibleLeft], [31, 0]);
+  }
+
+  function prepareFinisher(peer, id, upgraded = false) {
+    const { client, c, e, game } = peer;
+    client.spawnExhaustEmberVFX = () => {}; // No canvas in the VM.
+    const card = client.cloneCard(id, upgraded);
+    game.deck = [client.cloneCard('des_strike'), { ...card }];
+    Object.assign(c, { hand: [card], bonusStr: 0, nextAtkBonus: 0, atkCounter: 0, turnAtkCount: 0,
+      turnExhaustCount: 0, pendingCardDraw: 0, playedThisTurn: 0 });
+    e.hp = 1;
+    c.enemies.push({ ...e, uid: 'other', hp: 30 });
+    return card;
+  }
+
+  // Both guests predict a kill. Only the first authoritative hit earns a permanent reward.
+  for (const dagger of [true, false]) {
+    const h = encounter(true, 'en_caesar'), a = encounter(false, 'en_caesar'), b = encounter(false, 'en_caesar');
+    const first = dagger ? 'evc_ritual_dagger' : 'uni_r_bookworm';
+    const second = dagger ? 'uni_r_bookworm' : 'evc_ritual_dagger';
+    prepareFinisher(h, second);
+    const card = prepareFinisher(a, first, dagger);
+    const base = card.damage;
+    prepareFinisher(b, second);
+    b.mp.playerId = 'p3';
+    await Promise.all([a.client.playCard(0, 0), b.client.playCard(0, 0)]);
+    for (const p of [a, b]) {
+      assert.equal(p.e.hp, 0);
+      assert.ok(!p.game.deck[0].upgraded && !p.game.deck[1].ritualBonus);
+      assert.ok(p.last('ENEMY_DELTA').payload.killClaim);
+    }
+    h.receive(a.last('ENEMY_DELTA'));
+    h.client.mpHandleCombatEvent({ ...b.last('ENEMY_DELTA'), fromPlayerId: 'p3' });
+    const grant = h.last('KILL_CLAIM_GRANTED');
+    assert.equal(h.messages.filter(m => m.event === 'KILL_CLAIM_GRANTED').length, 1);
+    assert.equal(grant.toPlayerId, 'p2');
+    assert.equal(grant.payload.cardUid, card.uid);
+    assert.equal(grant.payload.gain, dagger ? 5 : 0);
+    assert.ok(h.messages.indexOf(grant) < h.messages.indexOf(h.last('ENEMY_SYNC')));
+    a.client.mpHandleCombatEvent({ ...grant, fromPlayerId: 'p3' });
+    a.receive({ ...grant, payload: { ...grant.payload, combatSeed: 123 } });
+    assert.ok(!a.game.deck[0].upgraded && !a.game.deck[1].ritualBonus);
+    a.receive(grant);
+    a.receive(grant);
+    if (dagger) {
+      for (const copy of [a.game.deck[1], a.c.exhaustPile[0]]) {
+        assert.equal(copy.ritualBonus, 5);
+        assert.equal(copy.damage, base + 5);
+        assert.ok(copy.desc.includes(String(base + 5) + ' 點傷害'));
+      }
+    } else {
+      assert.ok(a.game.deck[0].upgraded && !a.game.deck[1].upgraded);
+    }
+    assert.ok(!b.game.deck[0].upgraded && !b.game.deck[1].ritualBonus);
+    assert.ok(!h.game.deck[0].upgraded && !h.game.deck[1].ritualBonus);
+  }
+  for (const hostFirst of [true, false]) {
+    const h = encounter(true, 'en_caesar'), g = encounter(false, 'en_caesar');
+    const card = prepareFinisher(h, 'evc_ritual_dagger');
+    prepareFinisher(g, 'uni_r_bookworm');
+    if (!hostFirst) g.e.hp = 60; // Guest predicts a non-lethal hit against stale HP.
+    await g.client.playCard(0, 0);
+    if (hostFirst) await h.client.playCard(0, 0);
+    h.receive(g.last('ENEMY_DELTA'));
+    assert.ok(h.e._mpKillClaimed);
+    if (hostFirst) {
+      assert.equal(h.game.deck[1].ritualBonus, 3);
+      assert.equal(card.ritualBonus, 3);
+      assert.ok(!h.last('KILL_CLAIM_GRANTED'));
+    } else {
+      g.receive(h.last('KILL_CLAIM_GRANTED'));
+      assert.ok(g.game.deck[0].upgraded);
+      assert.ok(!h.game.deck[1].ritualBonus);
+    }
+  }
+
+  // Host confirms a guest's break for the entire team, including the breaker.
+  {
+    const h = encounter(true, 'en_caesar'), g = encounter(false, 'en_caesar');
+    const ally = encounter(false, 'en_caesar'), ended = encounter(false, 'en_caesar');
+    ally.mp.playerId = 'p3';
+    ended.mp.playerId = 'p4';
+    ended.mp.localTurnEnded = true;
+    for (const p of [h, g, ally, ended]) {
+      p.e.block = 5;
+      p.game.relics = ['rel_cipher_wedge'];
+      p.c.drawPile = [p.client.cloneCard('des_strike'), p.client.cloneCard('des_strike')];
+    }
+    g.client.hitEnemy(g.e, 5);
+    assert.ok(!g.c.cipherWedgeUsed && !g.last('ENEMY_BLOCK_BROKEN'));
+    h.receive(g.last('ENEMY_DELTA'));
+    const broken = h.last('ENEMY_BLOCK_BROKEN');
+    assert.equal(broken.echo, false);
+    assert.equal(broken.payload.breakerId, 'p2');
+    ally.client.mpHandleCombatEvent({ ...broken, fromPlayerId: 'p2' });
+    ally.receive({ ...broken, payload: { ...broken.payload, combatSeed: 123 } });
+    assert.ok(!ally.c.cipherWedgeUsed);
+    for (const p of [g, ally, ended]) {
+      p.receive(broken);
+      p.receive(broken);
+    }
+    h.e.block = 5;
+    h.receive(g.last('ENEMY_DELTA'));
+    await settle();
+    for (const p of [h, g, ally]) {
+      assert.equal(p.c.energy, 4);
+      assert.equal(p.c.hand.length, 1);
+      assert.ok(p.c.cipherWedgeUsed);
+    }
+    assert.deepEqual([ended.c.energy, ended.c.hand.length, ended.c.nextTurnExtraEnergy, ended.c.nextTurnExtraDraw],
+      [3, 0, 1, 1]);
+    ally.c.cipherWedgeUsed = false;
+    ally.mp.localDowned = true;
+    ally.receive(broken);
+    assert.ok(!ally.c.cipherWedgeUsed);
+    ally.mp.localDowned = false;
+    ally.c.drawLocked = true;
+    ally.receive(broken);
+    assert.deepEqual([ally.c.energy, ally.c.hand.length], [5, 1]);
+  }
+  {
+    const h = encounter(true, 'en_caesar'), g = encounter(false, 'en_caesar');
+    prepareFinisher(h, 'des_strike');
+    h.e.hp = 30;
+    h.e.block = 2;
+    for (const p of [h, g]) {
+      p.game.relics = ['rel_cipher_wedge'];
+      p.c.drawPile = [p.client.cloneCard('des_strike')];
+    }
+    await h.client.playCard(0, 0);
+    assert.deepEqual([h.c.energy, h.c.hand.length, h.c.pendingCardDraw], [3, 1, 0]);
+    assert.equal(h.last('ENEMY_BLOCK_BROKEN').payload.breakerId, 'p1');
+    g.receive(h.last('ENEMY_BLOCK_BROKEN'));
+    await settle();
+    assert.deepEqual([g.c.energy, g.c.hand.length], [4, 1]);
+  }
+
+  for (const wang of [true, false]) for (const survives of [true, false]) {
+    const id = wang ? 'en_primordial_wang' : 'en_boss_ddos';
+    const event = wang ? 'WANG_BARRAGE_RESULT' : 'CORE_BURST_RESULT';
+    const h = encounter(true, id), g = encounter(false, id);
+    for (const p of [h, g]) {
+      if (wang) p.e.intent = { cat: 'attack', baseDamage: 1, hits: 15, wangFinalBarrage: true };
+      else Object.assign(p.e, { hp: 0, coreBurstTurn: 1, coreProtocol: 10 });
+      p.mp.players[0].state.alive = false;
+    }
+    h.mp.localDowned = true;
+    h.game.hp = 0;
+    g.game.hp = survives ? 20 : 2;
+    const turn = h.client.mpRunHostEnemyTurnWhileDowned();
+    await settle();
+    assert.ok(h.mp.finalAttackWaiter && !h.dissolved && !h.last('COMBAT_END'));
+    h.receive({ event, payload: { combatSeed: 891, turnNum: 0, survived: true } });
+    h.receive({ event, payload: { combatSeed: 999, turnNum: 1, survived: true } });
+    assert.ok(h.mp.finalAttackWaiter);
+    await g.resolve();
+    assert.equal(g.game.hp, survives ? (wang ? 5 : 10) : 0);
+    assert.equal(g.ending, undefined);
+    assert.ok(!g.c._mpCombatEnded && !g.dissolved);
+    const result = g.last(event);
+    assert.equal(result.toPlayerId, 'p1');
+    assert.equal(result.payload.survived, survives);
+    h.receive(result);
+    await turn;
+    assert.equal(h.mp.finalAttackWaiter, null);
+    assert.ok(!h.last('ROUND_START'));
+    assert.equal(!!h.last('COMBAT_END'), survives);
+    assert.equal(!!h.dissolved, survives && wang);
+    if (!survives) {
+      assert.equal(h.last('RUN_ENDED').payload.reason, 'wipe');
+      assert.strictEqual(h.ending, false);
+    } else assert.ok(!h.last('RUN_ENDED'));
+  }
+  {
+    const h = encounter(true, 'en_primordial_wang');
+    h.e.intent = { cat: 'attack', hits: 15, baseDamage: 1, wangFinalBarrage: true };
+    h.game.hp = 2;
+    const turn = h.resolve();
+    await settle();
+    assert.ok(h.mp.localDowned && h.mp.finalAttackWaiter);
+    h.client.mpHandleServerMessage({ type: 'PLAYER_CONNECTION', playerId: 'p2', online: false });
+    await turn;
+    assert.equal(h.ending, false);
+    assert.ok(!h.dissolved);
+  }
+  {
+    const h = encounter(true, 'en_boss_ddos');
+    Object.assign(h.e, { hp: 0, coreBurstTurn: 1, coreProtocol: 10 });
+    h.c._mpEndTurnDone = { p2: 1 };
+    const turn = h.start();
+    await settle();
+    assert.ok(h.mp.finalAttackWaiter);
+    h.receive({ event: 'CORE_BURST_RESULT', payload: { combatSeed: 891, turnNum: 1, survived: false } });
+    await turn;
+    assert.ok(h.last('COMBAT_END') && !h.last('ROUND_START'));
+  }
+  {
+    const h = encounter(true, 'en_boss_ddos');
+    Object.assign(h.e, { hp: 0, coreBurstTurn: 1, coreProtocol: 10 });
+    h.game.hp = 0;
+    h.mp.localDowned = true;
+    h.mp.players.push({ playerId: 'p3', online: true, state: { alive: true } });
+    const turn = h.client.mpRunHostEnemyTurnWhileDowned();
+    await settle();
+    h.receive({ event: 'CORE_BURST_RESULT', payload: { combatSeed: 891, turnNum: 1, survived: true } });
+    assert.ok(h.mp.finalAttackWaiter, 'Still waiting for p3');
+    h.client.mpHandleServerMessage({ type: 'PLAYER_STATE_UPDATE', playerId: 'p3', state: { alive: false } });
+    await turn;
+    assert.ok(h.last('COMBAT_END'));
+  }
+  {
+    const h = encounter(true, 'en_hc_pickpocket'), g = encounter(false, 'en_hc_pickpocket');
+    for (const p of [h,g]) {
+      p.game.hp = 0;
+      p.mp.localDowned = true;
+      p.e.stolenGold = 6;
+      p.e.intent = { cat: 'escape' };
+      p.client.finishNode = () => { p.finished = true; };
+    }
+    const gold = g.game.gold;
+    await h.client.mpRunHostEnemyTurnWhileDowned();
+    g.receive(h.last('COMBAT_END'));
+    assert.ok(h.finished && g.finished && !h.last('ROUND_START'));
+    assert.ok(!h.game.lootState && !g.game.lootState && g.game.hp > 0);
+    assert.equal(g.game.gold, gold);
+  }
+  // Missing results fall back to the live roster. Leaving during the wait cancels the timer.
+  for (const cancelled of [false, true]) {
+    const h = encounter(true, 'en_boss_ddos');
+    h.game.hp = 0;
+    h.mp.localDowned = true;
+    Object.assign(h.e, { hp: 0, coreBurstTurn: 1, coreProtocol: 10 });
+    let timeout, cleared = false;
+    h.client.setTimeout = (fn, ms) => {
+      if (ms === 15000) { timeout = fn; return 91; }
+      return 1;
+    };
+    h.client.clearTimeout = id => { if (id === 91) cleared = true; };
+    const turn = h.client.mpRunHostEnemyTurnWhileDowned();
+    await settle();
+    assert.ok(timeout && h.mp.finalAttackWaiter);
+    if (cancelled) h.client.mpReturnToLobbyFromRun();
+    else timeout();
+    await turn;
+    assert.ok(cleared && !h.mp.finalAttackWaiter);
+    assert.equal(!!h.last('COMBAT_END'), !cancelled);
+    assert.ok(!h.last('RUN_ENDED'));
+  }
+  for (const guestKill of [true, false]) {
+    const h = encounter(true, 'en_hc_pickpocket'), g = encounter(false, 'en_hc_pickpocket');
+    h.game.gold = 3;
+    g.game.gold = 40;
+    for (const p of [h, g]) {
+      p.client.rollEnemyIntent(p.e);
+      await p.resolve();
+    }
+    h.receive(g.last('ENEMY_DELTA'));
+    assert.deepEqual({ ...h.e.stolenGoldByPlayer }, { p1: 3, p2: 10 });
+    h.client.mpFlushEnemySync();
+    g.receive(h.last('ENEMY_SYNC'));
+    assert.equal(g.e.stolenGold, 10);
+    assert.equal(h.e.stolenGold, 3);
+    const fresh = encounter(false, 'en_hc_pickpocket');
+    fresh.c.enemies = [];
+    fresh.receive(h.last('ENEMY_SYNC'));
+    assert.equal(fresh.c.enemies[0].stolenGold, 10);
+    const killer = guestKill ? g : h;
+    killer.client.hitEnemy(killer.e, 100);
+    if (guestKill) h.receive(g.last('ENEMY_DELTA'));
+    for (let i = 0; i < 2; i++) g.receive(h.last('ENEMY_SYNC'));
+    assert.equal(h.game.gold, 3);
+    assert.equal(g.game.gold, 40);
+    assert.equal(g.e.stolenGold, 0);
+    assert.equal(h.e.stolenGold, 0);
+  }
+  {
+    const h = encounter(true, 'en_hc_pickpocket');
+    h.mp.localDowned = true;
+    h.game.hp = 0;
+    h.game.gold = 99;
+    h.client.rollEnemyIntent(h.e);
+    await h.resolve();
+    await h.resolve();
+    assert.equal(h.e.stealAttempts, 2);
+    assert.ok(h.e.intent.prepFlee);
+    assert.equal(h.game.gold, 99);
+    const g = encounter(false, 'en_hc_pickpocket');
+    g.e.stolenGold = 8;
+    const gold = g.game.gold;
+    g.client.mpApplyRemoteEnemies([{ ...h.client.mpSerializeEnemy(h.e), hp: 0, escaped: true }]);
+    assert.equal(g.game.gold, gold);
+  }
+  for (const artifact of [0, 1]) {
+    const h = encounter(true, 'en_hc_sentinel'), g = encounter(false, 'en_hc_sentinel');
+    for (const p of [h, g]) {
+      p.client.rollEnemyIntent(p.e);
+      Object.assign(p.e, { block: 5, artifact });
+    }
+    g.client.hitEnemy(g.e, 5);
+    assert.equal(g.e.vuln, 0);
+    assert.equal(g.e.artifact, artifact);
+    assert.equal(g.messages.filter(m => m.event === 'ENEMY_DELTA').length, 1);
+    h.receive(g.last('ENEMY_DELTA'));
+    g.receive(h.last('ENEMY_SYNC'));
+    for (const p of [h, g]) {
+      assert.ok(p.e._pendulumBroken);
+      assert.equal(p.e.vuln, 1 - artifact);
+      assert.equal(p.e.artifact, 0);
+      await p.resolve();
+      assert.equal(p.e.str, 0);
+      assert.equal(p.e._pendulumBroken, false);
+    }
+  }
+  {
+    const h = encounter(true, 'en_kpa'), g = encounter(false, 'en_kpa');
+    for (const p of [h,g]) {
+      p.e.hasImprint = true;
+      p.client.onPlayerCardPlayedEnemies(p.c, {});
+    }
+    g.client.onPlayerCardPlayedEnemies(g.c, {});
+    h.e.colossusNextTurn = 8;
+    h.client.mpFlushEnemySync();
+    assert.equal(h.last('ENEMY_SYNC').payload.enemies[0].imprint, 0);
+    g.receive(h.last('ENEMY_SYNC'));
+    assert.equal(g.e.imprint, 2);
+    assert.equal(g.e.colossusNextTurn, 8);
+    assert.equal(h.e.imprint, 1);
+    g.c.enemies = [];
+    g.receive(h.last('ENEMY_SYNC'));
+    assert.equal(g.c.enemies[0].imprint, 0);
+  }
+  for (const [id, turn, field, normal, hard] of [
+    ['hc_sentinel', 0, 'blk', 10, 13], ['hc_council_judge', 0, 'allAllyBlock', 6, 6],
+    ['hc_boss_automaton', 1, 'blk', 15, 20], ['hc_boss_twin_sun', 1, 'blk', 10, 13],
+    ['hc_boss_twin_moon', 0, 'allAllyBlock', 8, 11], ['lee_left', 0, 'allyBlock', 6, 6]
+  ]) {
+    const h = encounter(true, 'en_' + id), g = encounter(false, 'en_' + id);
+    h.client.mpApplyPartyEnemyScaling(h.e, 2, 1, 1.5);
+    for (const asc of [0, 4]) {
+      h.game.ascension = asc;
+      Object.assign(h.e, { turn, clockCharge: 1 });
+      h.client.rollEnemyIntent(h.e);
+      assert.equal(h.e.intent[field], Math.round((asc ? hard : normal) * 1.5), id);
+      g.client.mpApplyRemoteEnemies(h.client.mpSerializeEnemies(h.c.enemies));
+      assert.equal(g.e.mpBlockScale, 1.5);
+    }
+  }
+  for (const guestKill of [true,false]) for (const twin of [true,false]) {
+    const h = encounter(true, twin ? 'en_hc_boss_twin_sun' : 'en_hc_council_judge');
+    const ally = { ...h.e, id: twin ? 'en_hc_boss_twin_moon' : 'en_hc_council_tax', uid: 'ally', mpBlockScale: 1.5 };
+    h.c.enemies.push(ally);
+    if (guestKill) h.receive({ event: 'ENEMY_DELTA', payload: { uid: h.e.uid, dHp: 99 } });
+    else h.client.hitEnemy(h.e, 99);
+    assert.equal(ally.block, twin ? 21 : 9);
+  }
+  {
+    const h = encounter(true, 'en_hc_knight'), g = encounter(false, 'en_hc_knight');
+    for (const p of [h, g]) p.client.mpApplyPartyEnemyScaling(p.e, 2, 1, 1.5);
+    g.client.hitEnemy(g.e, 1, false, true);
+    assert.equal(g.last('ENEMY_DELTA').payload.armorGain, 5);
+    h.receive(g.last('ENEMY_DELTA'));
+    assert.equal(h.e.block, 4);
+    assert.equal(g.e.block, 4);
+  }
+
+  // A downed client still simulates enemy buffs, transformations and intent progression.
+  for (const cat of ['attack', 'buff', 'debuff']) {
+    const p = encounter(false, 'en_hc_pickpocket');
+    p.game.hp = 0;
+    p.mp.localDowned = true;
+    p.game.relics = ['rel_rollback_index'];
+    p.e.intent = { cat, poodleRoar: true, dmg: 7, weak: 1, frail: 1, vuln: 1, forcedSort: 1,
+      poison: 1, stealGold: 10, status: 'st_daze', buffStr: 2, blk: 4, allAllyBlock: 3,
+      specialLeeChallenger: cat === 'debuff' };
+    const gold = p.game.gold;
+    p.client.playLeeTransformation = async () => true;
+    p.client.playLeeVoice = () => {};
+    p.client.applyPlayerDebuff = p.client.injectStatusCard = p.client.showHeroEffectAnim =
+      () => assert.fail('Downed player targeted by ' + cat);
+    await p.resolve();
+    assert.equal(p.game.gold, gold);
+    assert.ok(!p.c.rollbackUsed && !p.c.nextTurnExtraEnergy && !p.c.nextTurnExtraDraw);
+    if (cat !== 'attack') assert.equal(p.e.str, 2);
+    if (cat === 'debuff') {
+      assert.equal(p.e.block, 7);
+      assert.equal(p.e.art, 'boss_final_awakened');
+    }
+  }
+  {
+    const { client, mp } = makeClient(false);
+    client.showScreen('scr-combat');
+    const choice = client.chooseCombatCard('選牌', [client.cloneCard('des_strike')]);
+    client.showScreen('scr-combat');
+    assert.ok(getEl('card-modal').classList.contains('open'));
+    mp.supportTargetId = 'p1';
+    getEl('mp-ally-support-pop').hidden = false;
+    client.showScreen('scr-map');
+    assert.equal(await choice, null);
+    assert.ok(getEl('mp-ally-support-pop').hidden && !mp.supportTargetId);
+    client.openCustomCardModal('選牌', [], () => assert.fail(), true);
+    getEl('modal-forge-preview').innerHTML = '舊預覽';
+    client.showScreen('scr-rest');
+    assert.ok(!getEl('card-modal').classList.contains('open'));
+    assert.equal(getEl('modal-cards').innerHTML + getEl('modal-forge-preview').innerHTML, '');
+    assert.ok(vm.runInContext('!modalMandatory && !customModalContext && !resolveCombatCardChoice', client));
+  }
+  {
+    const h = encounter(true, 'en_hc_knight'), g = encounter(false, 'en_hc_knight');
+    h.game.hp = g.game.hp = 0;
+    h.mp.localDowned = true;
+    for (const p of [h,g]) p.mp.players.find(x => x.playerId === 'p1').state.alive = false;
+    let finish, endings = 0;
+    g.client.playHeroDeathAnimation = () => new Promise(resolve => { finish = resolve; });
+    g.client.showEnding = () => endings++;
+    const death = g.client.triggerCombatDefeat();
+    const state = g.messages.findLast(m => m.type === 'PLAYER_STATE').state;
+    assert.strictEqual(state.alive, false);
+    h.client.mpHandleServerMessage({ type: 'PLAYER_STATE_UPDATE', playerId: 'p2', state });
+    g.receive(h.last('RUN_ENDED'));
+    assert.equal(endings, 1);
+    finish();
+    await death;
+    assert.equal(endings, 1);
+  }
+  for (const escaped of [true, false]) {
+    const g = encounter(false, 'en_hc_pickpocket');
+    g.e.intent = { cat: 'escape' };
+    let result;
+    g.client.finishNode = () => { result = 'escaped'; };
+    g.client.winCombat = () => { result = 'won'; };
+    const turn = g.start();
+    await settle();
+    g.receive({ event: 'ENEMY_PHASE_START', payload: { turnNum: g.c.turnNum, enemies: g.client.mpSerializeEnemies(g.c.enemies) } });
+    await settle();
+    assert.ok(g.c.enemies[0].escaped && !result && g.mp.roundStartWaiter);
+    assert.equal(getEl('btn-end-turn').dataset.waitState, 'resolving');
+    g.receive({ event: 'COMBAT_END', payload: { victory: true, escaped } });
+    await turn;
+    assert.equal(result, escaped ? 'escaped' : 'won');
+    assert.ok(!g.mp.roundStartWaiter && !getEl('btn-end-turn').dataset.waitState);
+  }
+  // Exercise the actual opening sequence, including paths that must never wait.
+  for (const mode of ['solo', 'restore', 'host']) {
+    const p = encounter(true, 'en_primordial_wang');
+    p.game.isMultiplayer = mode !== 'solo';
+    p.game.relics = ['rel_salt'];
+    p.client.startVoidCombatFx = p.client.ensureExhaustFxCanvas = p.client.getExhaustFxSprites = () => {};
+    p.client.playWangFinalBossIntro = async boss => { boss._introHidden = false; return true; };
+    let openings = 0;
+    p.client.applyEnemyDebuff = () => { openings++; };
+    const room = p.client.createEncounterRoomData('primordial_boss');
+    const opening = p.client.startCombatFromSnapshot({ ...room, combatSeed: 891,
+      _mpQuietRestore: mode === 'restore', _mpBroadcastInit: mode === 'host' });
+    await settle();
+    if (mode === 'host') {
+      assert.ok(p.last('COMBAT_INIT') && p.game.combat._mpIntroLocked && vm.runInContext('isBusy', p.client));
+      assert.equal(openings, 0);
+      p.receive({ event: 'COMBAT_INTRO_READY', payload: { combatSeed: 891 } });
+      assert.ok(p.last('COMBAT_INTRO_START'));
+    } else assert.ok(!p.mp.introWaiter && !p.last('COMBAT_INTRO_START'));
+    await opening;
+    assert.equal(openings, 1);
+  }
+  for (const hostFirst of [true, false]) {
+    const h = encounter(true, 'en_primordial_wang'), g = encounter(false, 'en_primordial_wang');
+    for (const p of [h,g]) p.client.mpBeginIntroSync(p.c);
+    const intro = h.mp.introWaiter;
+    const hostDone = hostFirst && intro.localReady();
+    if (hostFirst) assert.equal(getEl('mp-intro-sync-banner').dataset.role, 'host');
+    const guestDone = g.mp.introWaiter.localReady();
+    assert.equal(getEl('mp-intro-sync-banner').dataset.role, 'guest');
+    const ready = g.last('COMBAT_INTRO_READY');
+    assert.equal(ready.toPlayerId, 'p1');
+    h.receive({ ...ready, payload: { combatSeed: 123 } });
+    assert.ok(!intro.ready.has('p2'));
+    const damage = { event: 'ENEMY_DELTA', payload: { uid: h.e.uid, dHp: 4 } };
+    h.receive(damage);
+    assert.equal(h.e.hp, 60);
+    h.receive(ready);
+    if (!hostFirst) {
+      assert.ok(!h.last('COMBAT_INTRO_START'));
+      const hostReadyBroadcast = h.last('COMBAT_INTRO_READY');
+      assert.equal(hostReadyBroadcast?.payload?.combatSeed, h.c.combatSeed);
+      assert.equal(hostReadyBroadcast?.payload?.readyCount, 1);
+      g.receive(hostReadyBroadcast);
+      assert.ok(getEl('mp-intro-sync-banner').textContent.includes('1/2'));
+    }
+    assert.ok(await (hostDone || intro.localReady()));
+    g.receive(h.last('COMBAT_INTRO_START'));
+    assert.ok(await guestDone);
+    assert.ok(!h.c._mpIntroLocked && !g.c._mpIntroLocked && getEl('mp-intro-sync-banner').hidden);
+    h.e._introHidden = true;
+    h.receive(damage);
+    assert.equal(h.e.hp, 60);
+    h.e._introHidden = false;
+    h.receive(damage);
+    assert.equal(h.e.hp, 56);
+  }
+  for (const reason of ['offline', 'timeout', 'round', 'ended', 'leave']) {
+    const p = encounter(reason === 'offline', 'en_primordial_wang');
+    p.client.showScreen('scr-combat');
+    let timeout;
+    p.client.setTimeout = (fn, ms) => { if (ms === 15000) timeout = fn; };
+    p.client.mpBeginIntroSync(p.c);
+    const done = p.mp.introWaiter.localReady();
+    if (reason === 'offline') p.client.mpHandleServerMessage({ type: 'PLAYER_CONNECTION', playerId: 'p2', online: false });
+    if (reason === 'timeout') timeout();
+    if (reason === 'round') p.receive({ event: 'ROUND_START', payload: { turnNum: 1 } });
+    if (reason === 'ended') p.receive({ event: 'RUN_ENDED', payload: { victory: false } });
+    if (reason === 'leave') p.client.showScreen('scr-map');
+    assert.ok(!p.mp.introWaiter && !p.c._mpIntroLocked && getEl('mp-intro-sync-banner').hidden);
+    assert.equal(await done, !['ended', 'leave'].includes(reason));
+  }
+  {
+    const h = inquisitor(true);
+    h.client.mpGetLocalPlayer().name = '裁決者';
+    h.boss.inquisitorCount = 23;
+    h.client.onPlayerCardPlayedEnemies(h.c, {});
+    assert.equal(h.c.inquisitorForceEndTurn.triggerName, '裁決者');
+  }
 
   const downedHost = makeClient(true);
   downedHost.mp.localDowned = true;

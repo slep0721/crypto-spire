@@ -593,9 +593,9 @@ export class GameRoomController {
     }
 
     const isHost = playerId === this.room.hostId;
-    const requireHost = () => {
+    const requireHost = (code = 'HOST_ONLY') => {
       if (!isHost) {
-        this.sendError(ws, 'HOST_ONLY', '只有房主可以執行此操作。');
+        this.sendError(ws, code, '只有房主可以執行此操作。');
         return false;
       }
       return true;
@@ -797,7 +797,9 @@ export class GameRoomController {
           this.sendError(ws, 'INVALID_EVENT', 'COMBAT_RELAY 缺少 event 名稱。');
           return;
         }
-        if (['COMBAT_INIT', 'ENEMY_SYNC', 'ENEMY_PHASE_START', 'ENEMY_TURN_RESULT', 'ROUND_START', 'COMBAT_END', 'RUN_ENDED'].includes(event) && !requireHost()) return;
+        if (['COMBAT_INIT', 'COMBAT_INTRO_START', 'ENEMY_SYNC', 'ENEMY_PHASE_START', 'ENEMY_TURN_RESULT', 'INQUISITOR_VERDICT',
+             'KILL_CLAIM_GRANTED', 'ENEMY_BLOCK_BROKEN', 'ROUND_START', 'COMBAT_END', 'RUN_ENDED'].includes(event) &&
+            !requireHost(event === 'INQUISITOR_VERDICT' ? 'FORBIDDEN' : 'HOST_ONLY')) return;
         this.room.seq = (this.room.seq || 0) + 1;
         const resetTurnOnEvent = isHost && ['COMBAT_INIT', 'ROUND_START', 'COMBAT_END'].includes(event);
         if (resetTurnOnEvent) {

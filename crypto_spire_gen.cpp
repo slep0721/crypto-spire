@@ -1908,6 +1908,68 @@ body.fast-mode .screen.active { animation-duration: 0.11s; }
 .mp-ev-odds-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 .mp-ev-odds-pct { color: #fde68a; font-weight: 800; }
 
+/* 多人事件模式分流徽章 & 王的浴水場低血護身橫幅 */
+#mp-event-mode-badge[hidden],
+#mp-bath-protect-banner[hidden] { display: none; }
+#mp-event-mode-badge {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
+  margin: 0 0 10px; padding: 5px 12px 5px 10px; border-radius: 999px;
+  font-size: 0.78rem; font-weight: 800; line-height: 1.32; letter-spacing: 0.02em;
+  backdrop-filter: blur(6px); overflow-wrap: anywhere;
+  border: 1px solid rgba(216, 181, 102, 0.5);
+  background: rgba(17, 24, 39, 0.88);
+  color: #f8fafc;
+}
+#scr-event[data-mp-event-mode="shared"] #mp-event-mode-badge {
+  color: #fef3c7;
+  background: linear-gradient(135deg, rgba(120, 74, 18, 0.58) 0%, rgba(36, 26, 16, 0.92) 100%);
+  border-color: rgba(245, 200, 102, 0.74);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(254, 243, 199, 0.2), 0 0 14px rgba(217, 159, 46, 0.2);
+}
+#scr-event[data-mp-event-mode="shared"] .event-book-panel {
+  border-top-color: #e6bc5e;
+  box-shadow: inset 0 2px 0 rgba(250, 204, 21, 0.34), inset 0 0 0 1px rgba(239, 224, 188, 0.14), inset 0 0 32px rgba(0, 0, 0, 0.55), 0 22px 60px rgba(0, 0, 0, 0.92);
+}
+#scr-event[data-mp-event-mode="personal"] #mp-event-mode-badge {
+  color: #cffafe;
+  background: linear-gradient(135deg, rgba(14, 72, 92, 0.64) 0%, rgba(12, 26, 36, 0.92) 100%);
+  border-color: rgba(56, 189, 248, 0.7);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(186, 230, 253, 0.18), 0 0 14px rgba(34, 211, 238, 0.16);
+}
+#scr-event[data-mp-event-mode="personal"] .event-book-panel {
+  border-top-color: #4cc9e6;
+  box-shadow: inset 0 2px 0 rgba(56, 189, 248, 0.28), inset 0 0 0 1px rgba(239, 224, 188, 0.14), inset 0 0 32px rgba(0, 0, 0, 0.55), 0 22px 60px rgba(0, 0, 0, 0.92);
+}
+#mp-bath-protect-banner {
+  display: flex; align-items: flex-start; gap: 8px;
+  margin: 0 0 10px; padding: 8px 12px 8px 13px; border-radius: 8px;
+  color: #fef3c7; font-size: 0.82rem; font-weight: 700; line-height: 1.48;
+  background: linear-gradient(125deg, rgba(136, 52, 62, 0.46) 0%, rgba(120, 62, 24, 0.44) 52%, rgba(28, 20, 22, 0.93) 100%);
+  border: 1px solid rgba(251, 191, 146, 0.5);
+  border-left: 3.5px solid #fda4af;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(254, 215, 170, 0.16), inset 0 0 18px rgba(251, 146, 60, 0.09);
+  overflow-wrap: anywhere;
+}
+#mp-bath-protect-banner::before {
+  content: '♨';
+  flex-shrink: 0; font-size: 0.96rem; line-height: 1.35;
+  color: #fed7aa;
+  filter: drop-shadow(0 0 6px rgba(251, 146, 60, 0.55));
+}
+@media (max-width: 640px) {
+  #mp-event-mode-badge { font-size: 0.72rem; padding: 4px 10px; margin-bottom: 8px; border-radius: 10px; }
+  #mp-bath-protect-banner { font-size: 0.75rem; padding: 6px 10px; margin-bottom: 8px; gap: 6px; line-height: 1.4; }
+}
+@media (max-height: 540px) {
+  #mp-event-mode-badge { font-size: 0.68rem; padding: 3px 9px; margin-bottom: 6px; line-height: 1.24; border-radius: 10px; }
+  #mp-bath-protect-banner { font-size: 0.7rem; padding: 5px 9px; margin-bottom: 6px; gap: 6px; line-height: 1.32; }
+  #mp-bath-protect-banner::before { font-size: 0.84rem; line-height: 1.25; }
+}
+@media (max-height: 360px) {
+  #mp-event-mode-badge { font-size: 0.63rem; padding: 2px 7px; margin-bottom: 4px; }
+  #mp-bath-protect-banner { font-size: 0.64rem; padding: 4px 8px; margin-bottom: 4px; gap: 5px; }
+}
+
 /* 加權選項抽選輪盤舞台 */
 .mp-lottery-stage {
   margin-bottom: 12px; padding: 12px 14px 14px; border-radius: 10px;
@@ -2084,6 +2146,201 @@ body.fast-mode .screen.active { animation-duration: 0.11s; }
 }
 .tower-skip-btn:hover { background: rgba(190, 18, 60, 0.72); border-color: #fde047; }
 /* ==================== 謝幕表（淡出戰鬥→實機截圖輪播背景→專屬鋼琴配樂→完整捲動名單→最終淡出＋略過） ==================== */
+/* ==================== 多人連線：謝幕同步提示 & 原初之王終幕中止橫幅 ==================== */
+.mp-epilogue-sync-hint[hidden] { display: none !important; }
+.mp-epilogue-sync-hint {
+  position: fixed; z-index: 9999;
+  top: max(14px, var(--safe-t)); left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  display: inline-flex; align-items: center; gap: 8px;
+  width: fit-content;
+  max-width: min(560px, calc(100vw - max(16px, var(--safe-l)) - max(16px, var(--safe-r)) - 230px));
+  padding: 6px 15px 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.44);
+  background: linear-gradient(180deg, rgba(24, 19, 14, 0.88) 0%, rgba(12, 10, 9, 0.92) 100%);
+  color: #fef3c7;
+  font-size: 0.82rem; font-weight: 700; line-height: 1.35; letter-spacing: 0.02em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.88);
+  box-shadow:
+    inset 0 1px 0 rgba(254, 243, 199, 0.16),
+    inset 0 0 16px rgba(245, 158, 11, 0.08),
+    0 8px 24px rgba(0, 0, 0, 0.62),
+    0 0 14px rgba(245, 158, 11, 0.14);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+  animation: mpSyncHintIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.mp-epilogue-sync-hint::before {
+  content: ''; flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%;
+  background: #fbbf24;
+  box-shadow: 0 0 8px #f59e0b, 0 0 14px rgba(251, 191, 36, 0.55);
+  animation: mpSyncDotPulse 2.2s ease-in-out infinite;
+}
+@keyframes mpSyncHintIn {
+  from { opacity: 0; transform: translate3d(-50%, -8px, 0) scale(0.97); }
+  to { opacity: 1; transform: translate3d(-50%, 0, 0) scale(1); }
+}
+@keyframes mpSyncHintInLeft {
+  from { opacity: 0; transform: translate3d(0, -6px, 0) scale(0.98); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes mpSyncDotPulse {
+  0%, 100% { opacity: 0.72; transform: scale(0.92); box-shadow: 0 0 6px #f59e0b, 0 0 10px rgba(251, 191, 36, 0.4); }
+  50% { opacity: 1; transform: scale(1.18); box-shadow: 0 0 10px #fde047, 0 0 18px rgba(251, 191, 36, 0.75); }
+}
+
+.mp-wang-crash-banner[hidden] { display: none !important; }
+.mp-wang-crash-banner {
+  position: relative; isolation: isolate; overflow: hidden;
+  margin-bottom: 16px;
+  padding: 14px 16px 15px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 42, 109, 0.58);
+  background: linear-gradient(180deg, rgba(16, 4, 11, 0.96) 0%, rgba(8, 3, 9, 0.98) 100%);
+  color: #ff9aba;
+  text-align: center;
+  overflow-wrap: anywhere;
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 240, 255, 0.14),
+    inset 0 0 28px rgba(255, 42, 109, 0.12),
+    -2px 0 14px rgba(255, 42, 109, 0.2),
+    2px 0 14px rgba(0, 240, 255, 0.14),
+    0 10px 26px rgba(0, 0, 0, 0.65);
+  animation: mpWangBannerIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.mp-wang-crash-banner::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.038) 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, rgba(255, 42, 109, 0.09) 0%, transparent 14%, transparent 86%, rgba(0, 240, 255, 0.08) 100%);
+}
+.mp-wang-crash-banner::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 34%;
+  pointer-events: none; z-index: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 240, 255, 0.06) 46%, rgba(255, 42, 109, 0.08) 54%, transparent 100%);
+  transform: translate3d(0, -120%, 0);
+  animation: mpWangScanSweep 5.4s linear infinite;
+}
+.mp-wang-crash-banner > code {
+  position: relative; z-index: 1; display: block;
+  padding-bottom: 8px; margin-bottom: 10px;
+  border-bottom: 1px dashed rgba(255, 42, 109, 0.36);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
+  font-size: clamp(0.66rem, 1.85vw, 0.78rem);
+  font-weight: 800; line-height: 1.45; letter-spacing: 0.055em;
+  color: #ff2a6d;
+  text-shadow: 1px 0 0 rgba(0, 240, 255, 0.72), -0.8px 0 0 rgba(255, 42, 109, 0.4), 0 0 10px rgba(255, 42, 109, 0.4);
+  overflow-wrap: anywhere; word-break: break-word;
+  animation: mpWangCodeGlitch 4.8s steps(1, end) infinite;
+}
+.mp-wang-crash-banner > div {
+  position: relative; z-index: 1;
+  font-family: var(--sts-serif);
+  font-size: clamp(0.95rem, 2.25vw, 1.12rem);
+  font-weight: 800; line-height: 1.65; letter-spacing: 0.04em;
+  color: #fff1f5;
+  text-shadow: 0 0 14px rgba(255, 42, 109, 0.52), 1.5px 0 0 rgba(0, 240, 255, 0.42), 0 1px 4px #000;
+}
+@keyframes mpWangBannerIn {
+  0% { opacity: 0; transform: translate3d(0, -6px, 0) scale(0.985); filter: contrast(1.45); }
+  55% { opacity: 1; filter: contrast(1.1); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: none; }
+}
+@keyframes mpWangScanSweep {
+  0% { transform: translate3d(0, -140%, 0); }
+  100% { transform: translate3d(0, 340%, 0); }
+}
+@keyframes mpWangCodeGlitch {
+  0%, 91%, 96%, 100% {
+    transform: translate3d(0, 0, 0);
+    text-shadow: 1px 0 0 rgba(0, 240, 255, 0.72), -0.8px 0 0 rgba(255, 42, 109, 0.4), 0 0 10px rgba(255, 42, 109, 0.4);
+  }
+  92% {
+    transform: translate3d(-1.5px, 0, 0);
+    text-shadow: 2.2px 0 0 rgba(0, 240, 255, 0.9), -1.8px 0 0 rgba(255, 42, 109, 0.85), 0 0 15px rgba(255, 42, 109, 0.65);
+  }
+  94% {
+    transform: translate3d(1.5px, 0, 0);
+    text-shadow: -2px 0 0 rgba(0, 240, 255, 0.85), 1.8px 0 0 rgba(255, 42, 109, 0.8), 0 0 14px rgba(0, 240, 255, 0.42);
+  }
+}
+
+#scr-end.mp-wang-ending-done .dungeon-pillars {
+  background: radial-gradient(ellipse at 50% 44%, rgba(255, 42, 109, 0.08) 0%, rgba(12, 5, 18, 0.48) 58%, rgba(4, 2, 8, 0.9) 100%);
+}
+#scr-end.mp-wang-ending-done .sts-panel {
+  border-color: rgba(255, 42, 109, 0.62);
+  background: linear-gradient(180deg, rgba(22, 10, 18, 0.96) 0%, rgba(10, 7, 13, 0.985) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 240, 255, 0.16),
+    inset 0 1px 28px rgba(255, 42, 109, 0.1),
+    0 0 32px rgba(255, 42, 109, 0.14),
+    0 0 60px rgba(0, 240, 255, 0.06),
+    0 22px 58px rgba(0, 0, 0, 0.94);
+}
+#scr-end.mp-wang-ending-done #end-title {
+  color: #ffe4ec;
+  text-shadow: 0 0 18px rgba(255, 42, 109, 0.48), 1px 0 0 rgba(0, 240, 255, 0.36), 0 2px 8px #000;
+}
+#scr-end.mp-wang-ending-done #end-sub {
+  margin: 10px 0 16px !important;
+}
+#scr-end.mp-wang-ending-done #end-sub > div:first-child { display: none; }
+#scr-end.mp-wang-ending-done #end-cipher {
+  background: rgba(11, 7, 13, 0.92) !important;
+  border-color: rgba(255, 42, 109, 0.42) !important;
+  margin-bottom: 18px !important;
+  box-shadow: inset 0 0 0 1px rgba(0, 240, 255, 0.12), inset 0 2px 10px rgba(0, 0, 0, 0.8) !important;
+}
+
+@media (max-width: 480px) {
+  .mp-epilogue-sync-hint {
+    left: max(10px, var(--safe-l)); top: max(12px, var(--safe-t));
+    transform: none;
+    max-width: calc(100vw - max(16px, var(--safe-r)) - max(10px, var(--safe-l)) - 118px);
+    padding: 5px 10px 5px 9px; border-radius: 14px;
+    gap: 6px; font-size: 0.72rem; line-height: 1.3;
+    animation-name: mpSyncHintInLeft;
+  }
+  .mp-epilogue-sync-hint::before { width: 6px; height: 6px; }
+  .mp-wang-crash-banner { padding: 11px 12px 12px; margin-bottom: 12px; }
+  .mp-wang-crash-banner > code { font-size: 0.64rem; letter-spacing: 0.03em; padding-bottom: 6px; margin-bottom: 8px; }
+  .mp-wang-crash-banner > div { font-size: 0.9rem; line-height: 1.55; }
+  #scr-end.mp-wang-ending-done .sts-panel { padding: 18px 14px; }
+  #scr-end.mp-wang-ending-done #end-title { font-size: 1.48rem !important; }
+  #scr-end.mp-wang-ending-done #end-sub { margin: 8px 0 12px !important; }
+  #scr-end.mp-wang-ending-done #end-sub > div:last-child { font-size: 0.76rem !important; }
+  #scr-end.mp-wang-ending-done #end-cipher { padding: 10px 11px !important; margin-bottom: 14px !important; }
+  #scr-end.mp-wang-ending-done #end-cipher > div:last-child { font-size: 0.68rem !important; letter-spacing: -0.01em; }
+}
+@media (max-height: 500px) {
+  .mp-epilogue-sync-hint {
+    left: 50%; top: calc(max(10px, var(--safe-t)) + 36px);
+    transform: translate3d(-50%, 0, 0);
+    max-width: min(560px, calc(100vw - max(12px, var(--safe-l)) - max(12px, var(--safe-r)) - 12px));
+    padding: 4px 12px 4px 10px; border-radius: 999px;
+    gap: 6px; font-size: 0.72rem; line-height: 1.25;
+    animation-name: mpSyncHintIn;
+  }
+  .mp-epilogue-sync-hint::before { width: 6px; height: 6px; }
+  .mp-wang-crash-banner { padding: 7px 12px 8px; margin-bottom: 8px; }
+  .mp-wang-crash-banner > code { font-size: 0.63rem; padding-bottom: 4px; margin-bottom: 5px; }
+  .mp-wang-crash-banner > div { font-size: 0.84rem; line-height: 1.38; }
+  #scr-end.mp-wang-ending-done .sts-panel { padding: 10px 15px; }
+  #scr-end.mp-wang-ending-done #end-title { font-size: 1.28rem !important; margin-bottom: 2px; }
+  #scr-end.mp-wang-ending-done #end-sub { margin: 4px 0 8px !important; line-height: 1.36 !important; }
+  #scr-end.mp-wang-ending-done #end-cipher { padding: 7px 11px !important; margin-bottom: 8px !important; }
+  #scr-end.mp-wang-ending-done .action-btn { padding: 6px 15px; font-size: 0.82rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mp-epilogue-sync-hint,
+  .mp-epilogue-sync-hint::before,
+  .mp-wang-crash-banner,
+  .mp-wang-crash-banner::after,
+  .mp-wang-crash-banner > code { animation: none; }
+  .mp-wang-crash-banner::after { display: none; }
+}
 #credits-overlay {
   position: fixed; inset: 0; z-index: 9998; display: none; overflow: hidden;
   background: #020307;
@@ -2876,19 +3133,34 @@ body.fast-mode .lee-skill-cutin { --cutin-dur: 0.78s; }
   background: radial-gradient(circle at 50% 46%, rgba(127, 29, 29, 0.56) 0%, rgba(28, 7, 12, 0.84) 52%, rgba(8, 3, 6, 0.92) 100%);
   animation: inqOverlayFade var(--inq-dur) cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+.inquisitor-scale-cutin.is-mp-verdict {
+  background:
+    radial-gradient(circle at 50% 44%, rgba(234, 179, 8, 0.24) 0%, rgba(153, 27, 27, 0.56) 28%, rgba(40, 8, 14, 0.88) 62%, rgba(7, 2, 6, 0.95) 100%),
+    conic-gradient(from 0deg at 50% 44%, rgba(250, 204, 21, 0.08) 0deg, transparent 22deg, rgba(220, 38, 38, 0.09) 45deg, transparent 68deg, rgba(250, 204, 21, 0.08) 90deg, transparent 112deg, rgba(220, 38, 38, 0.09) 135deg, transparent 158deg, rgba(250, 204, 21, 0.08) 180deg, transparent 202deg, rgba(220, 38, 38, 0.09) 225deg, transparent 248deg, rgba(250, 204, 21, 0.08) 270deg, transparent 292deg, rgba(220, 38, 38, 0.09) 315deg, transparent 338deg, rgba(250, 204, 21, 0.08) 360deg);
+}
 body.fast-mode .inquisitor-scale-cutin { --inq-dur: 0.94s; }
 .inq-scale-stage {
   position: relative; display: flex; align-items: center; justify-content: center;
   width: min(360px, 68vw, 54vh); aspect-ratio: 360 / 280; flex-shrink: 0;
   animation: inqStageEnter var(--inq-dur) cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+.is-mp-verdict .inq-scale-stage {
+  width: min(388px, 72vw, 56vh);
+}
 .inq-scale-svg {
   width: 100%; height: 100%; overflow: visible;
   filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.88)) drop-shadow(0 0 22px rgba(234, 179, 8, 0.38));
 }
+.is-mp-verdict .inq-scale-svg {
+  filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 28px rgba(250, 204, 21, 0.52)) drop-shadow(0 0 42px rgba(185, 28, 28, 0.42));
+}
 .inq-rose-halo {
   transform-box: view-box; transform-origin: 180px 128px;
   animation: inqRoseSpin var(--inq-dur) linear forwards;
+}
+.inq-covenant-halo {
+  transform-box: view-box; transform-origin: 180px 128px;
+  animation: inqCovenantSpin var(--inq-dur) linear forwards;
 }
 .inq-scale-beam {
   transform-box: view-box; transform-origin: 180px 96px;
@@ -2922,28 +3194,57 @@ body.fast-mode .inquisitor-scale-cutin { --inq-dur: 0.94s; }
   border-color: rgba(248, 113, 113, 0.85);
   animation-name: inqVerdictRing2;
 }
+.is-mp-verdict .inq-verdict-ring {
+  border-width: 3.5px;
+  box-shadow: 0 0 42px rgba(253, 224, 71, 0.9), 0 0 70px rgba(220, 38, 38, 0.45), inset 0 0 28px rgba(220, 38, 38, 0.62);
+}
+.is-mp-verdict .inq-verdict-ring.ring-2 {
+  border-color: rgba(254, 202, 202, 0.92);
+  box-shadow: 0 0 38px rgba(248, 113, 113, 0.85), 0 0 0 12px rgba(250, 204, 21, 0.22), inset 0 0 22px rgba(250, 204, 21, 0.36);
+}
 .inq-scale-banner {
   position: relative; z-index: 2; text-align: center;
-  padding: clamp(8px, 1.4vh, 14px) clamp(22px, 5vw, 52px);
+  box-sizing: border-box; max-width: 96vw;
+  padding: clamp(8px, 1.4vh, 14px) clamp(18px, 5vw, 52px);
   background: linear-gradient(90deg, rgba(24, 6, 10, 0) 0%, rgba(69, 10, 14, 0.94) 18%, rgba(92, 16, 20, 0.96) 50%, rgba(69, 10, 14, 0.94) 82%, rgba(24, 6, 10, 0) 100%);
   border-top: 2px solid rgba(250, 204, 21, 0.82); border-bottom: 2px solid rgba(250, 204, 21, 0.82);
   box-shadow: 0 0 32px rgba(153, 27, 27, 0.65);
   animation: inqBannerStamp var(--inq-dur) cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+.is-mp-verdict .inq-scale-banner {
+  background: linear-gradient(90deg, rgba(24, 6, 10, 0) 0%, rgba(69, 10, 14, 0.96) 14%, rgba(108, 18, 22, 0.98) 50%, rgba(69, 10, 14, 0.96) 86%, rgba(24, 6, 10, 0) 100%);
+  border-top: 2.5px solid rgba(253, 224, 71, 0.92);
+  border-bottom: 2.5px solid rgba(253, 224, 71, 0.92);
+  box-shadow: 0 0 42px rgba(185, 28, 28, 0.78), 0 0 18px rgba(250, 204, 21, 0.34);
+}
 .inq-scale-kicker {
-  font-size: clamp(0.72rem, 1.5vw, 0.88rem); font-weight: 900; font-family: var(--sts-serif);
-  color: #fde68a; letter-spacing: 3.5px; text-shadow: 0 2px 6px #000;
+  display: inline-block; max-width: 92vw;
+  font-size: clamp(0.66rem, min(2.2vw, 2.2vh), 0.88rem); font-weight: 900; font-family: var(--sts-serif);
+  color: #fde68a; letter-spacing: clamp(1px, 0.5vw, 3.2px); text-shadow: 0 2px 6px #000;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom;
+}
+.is-mp-verdict .inq-scale-kicker {
+  padding: 2px clamp(8px, 2.4vw, 14px); border-radius: 999px;
+  background: linear-gradient(90deg, rgba(127, 29, 29, 0.58), rgba(69, 10, 14, 0.82), rgba(127, 29, 29, 0.58));
+  border: 1px solid rgba(250, 204, 21, 0.48);
+  color: #fef3c7; letter-spacing: clamp(0.6px, 0.35vw, 2px);
 }
 .inq-scale-title {
-  margin-top: 2px; font-size: clamp(1.3rem, min(5.4vw, 5.8vh), 2.75rem); font-weight: 900; font-family: var(--sts-serif);
-  color: #fef9c3; letter-spacing: clamp(3px, 1.1vw, 8px); line-height: 1.15; white-space: nowrap;
+  margin-top: 2px; font-size: clamp(1.24rem, min(5.4vw, 5.8vh), 2.75rem); font-weight: 900; font-family: var(--sts-serif);
+  color: #fef9c3; letter-spacing: clamp(2px, 1.1vw, 8px); line-height: 1.15; white-space: nowrap;
   text-shadow: 0 0 22px rgba(250, 204, 21, 0.85), 0 3px 10px rgba(127, 29, 29, 0.95), 0 2px 4px #000;
 }
 .inq-scale-sub {
-  margin-top: 5px; display: inline-block; max-width: 92vw; padding: 3px 14px; border-radius: 999px;
-  background: rgba(20, 4, 8, 0.78); border: 1px solid rgba(250, 204, 21, 0.58);
-  font-size: clamp(0.68rem, min(2.4vw, 2.5vh), 0.95rem); font-weight: 800; color: #fca5a5;
-  letter-spacing: 1px; text-shadow: 0 1px 3px #000;
+  margin-top: 5px; display: inline-block; max-width: 92vw; padding: 3px clamp(10px, 3vw, 16px); border-radius: 999px;
+  background: rgba(20, 4, 8, 0.82); border: 1px solid rgba(250, 204, 21, 0.58);
+  font-size: clamp(0.64rem, min(2.3vw, 2.4vh), 0.95rem); font-weight: 800; color: #fca5a5;
+  letter-spacing: clamp(0.3px, 0.2vw, 1px); text-shadow: 0 1px 3px #000;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom;
+}
+.is-mp-verdict .inq-scale-sub {
+  border-color: rgba(253, 224, 71, 0.72);
+  color: #fecaca;
+  box-shadow: 0 0 12px rgba(220, 38, 38, 0.32);
 }
 @keyframes inqOverlayFade {
   0%   { opacity: 0; }
@@ -2963,6 +3264,11 @@ body.fast-mode .inquisitor-scale-cutin { --inq-dur: 0.94s; }
   0%   { opacity: 0.25; transform: rotate(0deg) scale3d(0.84, 0.84, 1); }
   45%  { opacity: 0.82; transform: rotate(18deg) scale3d(1.04, 1.04, 1); }
   100% { opacity: 0.35; transform: rotate(42deg) scale3d(1.12, 1.12, 1); }
+}
+@keyframes inqCovenantSpin {
+  0%   { opacity: 0.18; transform: rotate(0deg) scale3d(0.88, 0.88, 1); }
+  45%  { opacity: 0.92; transform: rotate(-14deg) scale3d(1.05, 1.05, 1); }
+  100% { opacity: 0.42; transform: rotate(-30deg) scale3d(1.14, 1.14, 1); }
 }
 @keyframes inqBeamTilt {
   0%   { transform: rotate(0deg); }
@@ -3024,7 +3330,7 @@ body.fast-mode .inquisitor-scale-cutin { --inq-dur: 0.94s; }
 }
 @media (prefers-reduced-motion: reduce) {
   .inquisitor-scale-cutin { --inq-dur: 0.55s; }
-  .inq-rose-halo, .inq-weight-drop, .inq-verdict-ring { animation: none !important; }
+  .inq-rose-halo, .inq-covenant-halo, .inq-weight-drop, .inq-verdict-ring, .inq-fulcrum-flare { animation: none !important; }
   .inq-scale-beam { animation: none !important; transform: rotate(17deg); }
   .inq-pan-left { animation: none !important; transform: translate3d(5px, -34px, 0); }
   .inq-pan-right { animation: none !important; transform: translate3d(-5px, 34px, 0); }
@@ -3572,6 +3878,130 @@ body.fast-mode .inquisitor-scale-cutin { --inq-dur: 0.94s; }
 }
 .mb-blk { border-color: rgba(102, 174, 198, 0.78); background: rgba(18, 38, 48, 0.88); }
 .mb-vuln { border-color: rgba(217, 118, 62, 0.82); background: rgba(52, 24, 14, 0.88); }
+.mini-badge[data-icon-key="inquisitor"] {
+  width: auto; min-width: 44px; padding: 0 5px; gap: 2px;
+  border-color: rgba(234, 179, 8, 0.72);
+  background: rgba(36, 22, 12, 0.92);
+}
+.mini-badge[data-icon-key="inquisitor"] .sb-svg {
+  width: 17px; height: 17px; flex-shrink: 0;
+}
+.mini-badge[data-icon-key="inquisitor"] .sb-num {
+  position: static; font-size: 0.65rem; font-weight: 900; line-height: 1;
+  white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: -0.2px;
+  color: #fef3c7;
+}
+.mini-badge[data-icon-key="inquisitor"].mb-vuln {
+  border-color: rgba(250, 204, 21, 0.95);
+  background: linear-gradient(135deg, rgba(127, 29, 29, 0.96) 0%, rgba(69, 10, 14, 0.95) 100%);
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.78), 0 0 14px rgba(250, 204, 21, 0.42), inset 0 0 6px rgba(250, 204, 21, 0.24);
+  animation: inqBadgePulse 1.15s ease-in-out infinite;
+}
+.mini-badge[data-icon-key="inquisitor"].mb-vuln .sb-num {
+  color: #fef08a;
+  text-shadow: 0 0 6px rgba(239, 68, 68, 0.9), 0 1px 2px #000;
+}
+@keyframes inqBadgePulse {
+  0%, 100% {
+    border-color: rgba(248, 113, 113, 0.92);
+    box-shadow: 0 0 6px rgba(220, 38, 38, 0.66), 0 0 10px rgba(250, 204, 21, 0.28), inset 0 0 4px rgba(250, 204, 21, 0.16);
+  }
+  50% {
+    border-color: #fef08a;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.96), 0 0 20px rgba(250, 204, 21, 0.72), inset 0 0 8px rgba(250, 204, 21, 0.36);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mini-badge[data-icon-key="inquisitor"].mb-vuln { animation: none !important; }
+}
+.mini-badge[data-icon-key="imprint"],
+.mini-badge[data-icon-key="stolen"],
+.mini-badge[data-icon-key="pendulum"],
+.mini-badge[data-icon-key="pugnacious"]:has(.sb-num:not(:empty)) {
+  width: auto; padding: 0 5px; gap: 2.5px;
+}
+.mini-badge[data-icon-key="imprint"] .sb-svg,
+.mini-badge[data-icon-key="stolen"] .sb-svg,
+.mini-badge[data-icon-key="pendulum"] .sb-svg,
+.mini-badge[data-icon-key="pugnacious"]:has(.sb-num:not(:empty)) .sb-svg {
+  width: 16px; height: 16px; flex-shrink: 0;
+}
+.mini-badge[data-icon-key="imprint"] .sb-num,
+.mini-badge[data-icon-key="stolen"] .sb-num,
+.mini-badge[data-icon-key="pendulum"] .sb-num,
+.mini-badge[data-icon-key="pugnacious"]:has(.sb-num:not(:empty)) .sb-num {
+  position: static; font-size: 0.64rem; font-weight: 900; line-height: 1;
+  white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: -0.2px;
+  text-shadow: 0 1px 2px #000;
+}
+.mini-badge[data-icon-key="stolen"] {
+  min-width: 56px;
+  border-color: rgba(250, 204, 21, 0.8);
+  background: linear-gradient(135deg, rgba(120, 53, 15, 0.94) 0%, rgba(56, 30, 10, 0.95) 100%);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.28), 0 2px 6px rgba(0,0,0,0.82);
+}
+.mini-badge[data-icon-key="stolen"] .sb-num { color: #fef08a; }
+.mini-badge[data-icon-key="imprint"] {
+  min-width: 44px;
+  border-color: rgba(167, 139, 250, 0.82);
+  background: linear-gradient(135deg, rgba(46, 28, 78, 0.94) 0%, rgba(16, 40, 62, 0.95) 100%);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.26), 0 2px 6px rgba(0,0,0,0.82);
+}
+.mini-badge[data-icon-key="imprint"] .sb-num { color: #cffafe; }
+.mini-badge[data-icon-key="pendulum"] {
+  min-width: 46px;
+  border-color: rgba(234, 179, 8, 0.8);
+  background: linear-gradient(135deg, rgba(92, 60, 18, 0.94) 0%, rgba(36, 26, 14, 0.95) 100%);
+  box-shadow: 0 0 8px rgba(217, 169, 64, 0.26), 0 2px 6px rgba(0,0,0,0.82);
+}
+.mini-badge[data-icon-key="pendulum"] .sb-num { color: #fef3c7; }
+.mini-badge[data-icon-key="pendulum"].is-broken {
+  border-style: dashed;
+  border-color: rgba(103, 232, 249, 0.64);
+  background: linear-gradient(135deg, rgba(30, 48, 62, 0.92) 0%, rgba(18, 26, 36, 0.94) 100%);
+  box-shadow: inset 0 0 6px rgba(56, 189, 248, 0.16), 0 2px 5px rgba(0,0,0,0.78);
+}
+.mini-badge[data-icon-key="pendulum"].is-broken .sb-svg {
+  opacity: 0.62;
+  filter: grayscale(0.45) brightness(0.95);
+}
+.mini-badge[data-icon-key="pendulum"].is-broken .sb-num { color: #bae6fd; }
+.mini-badge[data-icon-key="pugnacious"]:has(.sb-num:not(:empty)) {
+  min-width: 44px;
+  border-color: rgba(245, 132, 66, 0.88);
+  background: linear-gradient(135deg, rgba(124, 34, 24, 0.95) 0%, rgba(58, 22, 16, 0.96) 100%);
+  box-shadow: 0 0 8px rgba(234, 88, 12, 0.34), 0 2px 6px rgba(0, 0, 0, 0.84), inset 0 0 5px rgba(251, 191, 36, 0.14);
+}
+.mini-badge[data-icon-key="pugnacious"]:has(.sb-num:not(:empty)) .sb-num { color: #fde68a; }
+.mini-badge[data-icon-key="pugnacious"].is-capped:has(.sb-num:not(:empty)) {
+  border-style: dashed;
+  border-color: rgba(110, 231, 183, 0.68);
+  background: linear-gradient(135deg, rgba(22, 46, 44, 0.93) 0%, rgba(15, 26, 30, 0.95) 100%);
+  box-shadow: inset 0 0 6px rgba(52, 211, 153, 0.16), 0 2px 5px rgba(0, 0, 0, 0.8);
+}
+.mini-badge[data-icon-key="pugnacious"].is-capped:has(.sb-num:not(:empty)) .sb-svg {
+  opacity: 0.62;
+  filter: grayscale(0.45) brightness(0.95);
+}
+.mini-badge[data-icon-key="pugnacious"].is-capped:has(.sb-num:not(:empty)) .sb-num { color: #a7f3d0; }
+@media (max-width: 480px) {
+  .mini-badge[data-icon-key="imprint"],
+  .mini-badge[data-icon-key="stolen"],
+  .mini-badge[data-icon-key="pendulum"],
+  .mini-badge[data-icon-key="pugnacious"]:has(.sb-num:not(:empty)) { padding: 0 4px; gap: 1.5px; }
+  .mini-badge[data-icon-key="imprint"] .sb-svg,
+  .mini-badge[data-icon-key="stolen"] .sb-svg,
+  .mini-badge[data-icon-key="pendulum"] .sb-svg,
+  .mini-badge[data-icon-key="pugnacious"]:has(.sb-num:not(:empty)) .sb-svg { width: 13.5px; height: 13.5px; }
+  .mini-badge[data-icon-key="imprint"] .sb-num,
+  .mini-badge[data-icon-key="stolen"] .sb-num,
+  .mini-badge[data-icon-key="pendulum"] .sb-num,
+  .mini-badge[data-icon-key="pugnacious"]:has(.sb-num:not(:empty)) .sb-num { font-size: 0.56rem; }
+  .mini-badge[data-icon-key="stolen"] { min-width: 48px; }
+  .mini-badge[data-icon-key="imprint"] { min-width: 38px; }
+  .mini-badge[data-icon-key="pendulum"] { min-width: 40px; }
+  .mini-badge[data-icon-key="pugnacious"]:has(.sb-num:not(:empty)) { min-width: 38px; }
+}
 .mb-weak { border-color: rgba(168, 108, 204, 0.8); background: rgba(36, 20, 48, 0.88); }
 .mb-frail { border-color: rgba(94, 178, 194, 0.8); background: rgba(16, 40, 46, 0.88); }
 .mb-crack { border-color: rgba(209, 76, 76, 0.85); background: rgba(54, 16, 18, 0.9); }
@@ -3899,17 +4329,21 @@ body.fast-mode .energy-orb.orb-key-burst {
   .aes-key-burst { width: 68px; height: 68px; margin: -34px 0 0 -34px; }
   .aes-key-burst.is-evoke { width: 88px; height: 88px; margin: -44px 0 0 -44px; }
   .aes-evoke-ring { width: 48px; height: 48px; margin: -24px 0 0 -24px; }
-  .inq-scale-banner { padding: 6px 18px; }
+  .inq-scale-banner { padding: 6px 16px; }
+  .inq-scale-kicker { letter-spacing: clamp(0.5px, 0.35vw, 1.6px); }
 }
 @media (max-width: 640px) {
   .aes-shift-dome { width: 82px; height: 88px; margin: -44px 0 0 -41px; }
   .aes-shift-dome.is-evoke { width: 100px; height: 106px; margin: -53px 0 0 -50px; }
+  .inq-scale-title { letter-spacing: clamp(1.5px, 0.8vw, 4px); }
 }
 @media (max-height: 360px) {
   .inquisitor-scale-cutin { gap: 4px; }
   .inq-scale-stage { width: min(220px, 54vw, 52vh); }
-  .inq-scale-banner { padding: 4px 14px; }
-  .inq-scale-sub { margin-top: 2px; padding: 1px 10px; }
+  .is-mp-verdict .inq-scale-stage { width: min(232px, 56vw, 52vh); }
+  .inq-scale-banner { padding: 4px 12px; }
+  .inq-scale-kicker { font-size: clamp(0.6rem, 2.2vh, 0.72rem); padding: 1px 8px; letter-spacing: 0.6px; }
+  .inq-scale-sub { margin-top: 2px; padding: 1px 10px; font-size: clamp(0.58rem, 2.1vh, 0.72rem); }
   .aes-sub-impact { width: 50px; height: 50px; margin: -25px 0 0 -25px; }
   .aes-sub-impact.is-evoke { width: 66px; height: 66px; margin: -33px 0 0 -33px; }
   .aes-shift-dome { width: 76px; height: 82px; margin: -41px 0 0 -38px; }
@@ -4172,6 +4606,25 @@ body.fast-mode #turn-banner.play {
   .mini-badge { width: 22px; height: 22px; }
   .mini-badge .sb-svg { width: 17px; height: 17px; }
   .mini-badge .sb-num { font-size: 0.62rem; }
+  .mini-badge[data-icon-key="inquisitor"] { min-width: 38px; padding: 0 4px; gap: 1.5px; }
+  .mini-badge[data-icon-key="inquisitor"] .sb-svg { width: 14px; height: 14px; }
+  .mini-badge[data-icon-key="inquisitor"] .sb-num { font-size: 0.56rem; }
+  .mini-badge[data-icon-key="imprint"],
+  .mini-badge[data-icon-key="stolen"],
+  .mini-badge[data-icon-key="pendulum"],
+  .mini-badge[data-icon-key="pugnacious"]:has(.sb-num:not(:empty)) { padding: 0 4px; gap: 1.5px; }
+  .mini-badge[data-icon-key="imprint"] .sb-svg,
+  .mini-badge[data-icon-key="stolen"] .sb-svg,
+  .mini-badge[data-icon-key="pendulum"] .sb-svg,
+  .mini-badge[data-icon-key="pugnacious"]:has(.sb-num:not(:empty)) .sb-svg { width: 13.5px; height: 13.5px; }
+  .mini-badge[data-icon-key="imprint"] .sb-num,
+  .mini-badge[data-icon-key="stolen"] .sb-num,
+  .mini-badge[data-icon-key="pendulum"] .sb-num,
+  .mini-badge[data-icon-key="pugnacious"]:has(.sb-num:not(:empty)) .sb-num { font-size: 0.55rem; }
+  .mini-badge[data-icon-key="stolen"] { min-width: 48px; }
+  .mini-badge[data-icon-key="imprint"] { min-width: 38px; }
+  .mini-badge[data-icon-key="pendulum"] { min-width: 40px; }
+  .mini-badge[data-icon-key="pugnacious"]:has(.sb-num:not(:empty)) { min-width: 38px; }
   .hero-mech-bar { margin-bottom: 3px; gap: 4px; }
   .mech-pip { font-size: 0.64rem; padding: 1px 6px; }
   .hand-fan { bottom: calc(4px + var(--safe-b)); }
@@ -8964,13 +9417,120 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
   position: relative; display: inline-flex; align-items: center; gap: 4px;
   padding: 3px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
   background: rgba(30, 41, 59, 0.85); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
 }
 .mp-map-ally.is-me { border-color: rgba(250, 204, 21, 0.65); }
-.mp-map-ally.is-offline { opacity: 0.5; }
+.mp-map-ally.is-offline { opacity: 0.48; filter: grayscale(0.45); }
+.mp-map-ally.is-busy {
+  background: linear-gradient(135deg, rgba(69, 41, 14, 0.72) 0%, rgba(24, 29, 42, 0.92) 100%);
+  border-color: rgba(245, 184, 72, 0.62);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.2), inset 0 1px 0 rgba(254, 243, 199, 0.12);
+}
+.mp-map-ally-status {
+  display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0;
+  padding: 1px 6px; border-radius: 999px; white-space: nowrap;
+  font-size: 0.66rem; font-weight: 800; line-height: 1.3; letter-spacing: 0.01em;
+  color: #fde68a;
+  background: rgba(120, 53, 15, 0.55);
+  border: 1px solid rgba(251, 191, 36, 0.52);
+  box-shadow: inset 0 1px 0 rgba(255, 251, 235, 0.14);
+}
+.mp-map-ally-status[data-activity="loot"] {
+  color: #fde68a;
+  background: rgba(146, 64, 14, 0.54);
+  border-color: rgba(250, 204, 21, 0.58);
+}
+.mp-map-ally-status[data-activity="shop"] {
+  color: #a7f3d0;
+  background: rgba(6, 78, 59, 0.62);
+  border-color: rgba(52, 211, 153, 0.56);
+}
+.mp-map-ally-status[data-activity="rest"] {
+  color: #fed7aa;
+  background: rgba(154, 52, 18, 0.58);
+  border-color: rgba(251, 146, 60, 0.62);
+}
+.mp-map-ally-status[data-activity="event"] {
+  color: #ddd6fe;
+  background: rgba(76, 29, 149, 0.58);
+  border-color: rgba(167, 139, 250, 0.58);
+}
+.mp-map-ally-status[data-activity="chest"] {
+  color: #fef08a;
+  background: rgba(113, 63, 18, 0.66);
+  border-color: rgba(234, 179, 8, 0.72);
+}
+.mp-map-ally-status[data-activity="combat"] {
+  color: #fecaca;
+  background: rgba(127, 29, 29, 0.64);
+  border-color: rgba(248, 113, 113, 0.62);
+}
+.mp-map-ally-status[data-activity="prep"] {
+  color: #bae6fd;
+  background: rgba(12, 74, 110, 0.62);
+  border-color: rgba(56, 189, 248, 0.58);
+}
+.mp-map-busy-warn {
+  display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+  white-space: nowrap; line-height: 1.2;
+  padding: 3px 9px 3px 8px; border-radius: 999px;
+  font-size: 0.72rem; font-weight: 800; letter-spacing: 0.01em;
+  color: #fde68a;
+  background: linear-gradient(135deg, rgba(120, 53, 15, 0.74) 0%, rgba(36, 26, 18, 0.94) 100%);
+  border: 1px solid rgba(251, 191, 36, 0.68);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.24), inset 0 1px 0 rgba(254, 243, 199, 0.18);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+.mp-map-busy-warn::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+  background: #fbbf24; box-shadow: 0 0 6px rgba(251, 191, 36, 0.92);
+  animation: mpActWaitPulse 1.55s ease-in-out infinite;
+}
 .mp-map-ally-hp { color: #fca5a5; font-size: 0.7rem; }
 .mp-map-emote {
   position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
   padding: 1px 6px; border-radius: 999px; font-size: 0.68rem; background: #fef08a; color: #1c1917; white-space: nowrap;
+}
+/* 跨章節等待鎖狀態徽章 */
+.mp-act-start-wait {
+  display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+  white-space: nowrap; line-height: 1.2;
+  padding: 3px 9px 3px 8px; border-radius: 999px;
+  font-size: 0.72rem; font-weight: 800; letter-spacing: 0.01em;
+}
+.mp-act-start-wait::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+  background: currentColor; box-shadow: 0 0 6px currentColor;
+  animation: mpActWaitPulse 1.55s ease-in-out infinite;
+}
+.mp-act-start-wait[data-act="1"] {
+  color: #fde68a;
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.74) 0%, rgba(20, 28, 52, 0.94) 100%);
+  border-color: rgba(234, 194, 102, 0.72);
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.24), inset 0 1px 0 rgba(254, 243, 199, 0.16);
+}
+.mp-act-start-wait[data-act="1"]::before { background: #7dd3fc; box-shadow: 0 0 6px rgba(125, 211, 252, 0.9); }
+.mp-act-start-wait[data-act="2"] {
+  color: #fef08a;
+  background: linear-gradient(135deg, rgba(127, 29, 29, 0.74) 0%, rgba(62, 30, 14, 0.94) 100%);
+  border-color: rgba(250, 204, 21, 0.72);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.26), inset 0 1px 0 rgba(254, 240, 138, 0.18);
+}
+.mp-act-start-wait[data-act="2"]::before { background: #fbbf24; box-shadow: 0 0 6px rgba(251, 191, 36, 0.9); }
+.mp-act-start-wait[data-act="3"] {
+  color: #e0f2fe;
+  background: linear-gradient(135deg, rgba(88, 28, 135, 0.74) 0%, rgba(17, 36, 56, 0.94) 100%);
+  border-color: rgba(192, 132, 252, 0.72);
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.24), inset 0 1px 0 rgba(216, 180, 254, 0.18);
+}
+.mp-act-start-wait[data-act="3"]::before { background: #67e8f9; box-shadow: 0 0 6px rgba(103, 232, 249, 0.9); }
+@keyframes mpActWaitPulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.84); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mp-act-start-wait::before,
+  .mp-map-busy-warn::before { animation: none !important; opacity: 0.92; }
 }
 .mp-combat-bar {
   position: absolute; top: calc(var(--topbar-h, 46px) + 6px); left: 50%; transform: translateX(-50%);
@@ -8995,16 +9555,99 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
 .mp-combat-blk { color: #7dd3fc; font-size: 0.69rem; }
 .mp-combat-check { font-size: 0.82rem; line-height: 1; }
 #btn-end-turn.mp-waiting .end-turn-rim { stroke: #4ade80; filter: drop-shadow(0 0 8px rgba(74, 222, 128, 0.6)); }
+#btn-end-turn[data-wait-state="resolving"]:not(.mp-verdict-locked),
+#btn-end-turn[data-wait-state="resolving"]:disabled:not(.mp-verdict-locked) {
+  opacity: 0.92;
+  cursor: progress;
+  filter: drop-shadow(0 0 9px rgba(56, 189, 248, 0.42)) drop-shadow(0 0 4px rgba(251, 191, 36, 0.28));
+  animation: mpResolvingPulse 1.8s ease-in-out infinite;
+}
+#btn-end-turn[data-wait-state="resolving"]:not(.mp-verdict-locked) .end-turn-rim {
+  stroke: #38bdf8;
+  stroke-width: 3;
+  filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.65));
+  animation: mpResolvingRim 1.8s ease-in-out infinite;
+}
+#btn-end-turn[data-wait-state="resolving"]:not(.mp-verdict-locked) .end-turn-svg polygon:not(.end-turn-rim) {
+  fill: rgba(56, 189, 248, 0.14);
+  stroke: rgba(253, 224, 71, 0.68);
+  stroke-width: 1.45;
+  animation: mpResolvingInner 1.8s ease-in-out infinite;
+}
+#btn-end-turn[data-wait-state="resolving"]:not(.mp-verdict-locked) .end-turn-txt {
+  color: #e0f2fe;
+  text-shadow: 0 0 8px rgba(56, 189, 248, 0.62), 0 0 3px rgba(251, 191, 36, 0.4), 0 2px 4px #000;
+}
+@keyframes mpResolvingPulse {
+  0%, 100% { filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.36)) drop-shadow(0 0 3px rgba(251, 191, 36, 0.2)); }
+  50%      { filter: drop-shadow(0 0 13px rgba(56, 189, 248, 0.6)) drop-shadow(0 0 7px rgba(250, 204, 21, 0.48)); }
+}
+@keyframes mpResolvingRim {
+  0%, 100% { stroke: #38bdf8; }
+  50%      { stroke: #facc15; }
+}
+@keyframes mpResolvingInner {
+  0%, 100% { fill: rgba(56, 189, 248, 0.1); stroke: rgba(253, 224, 71, 0.5); }
+  50%      { fill: rgba(250, 204, 21, 0.16); stroke: rgba(125, 211, 252, 0.88); }
+}
+#btn-end-turn.mp-verdict-locked,
+#btn-end-turn.mp-verdict-locked:disabled {
+  opacity: 0.94;
+  cursor: not-allowed;
+  transform: scale3d(1.02, 1.02, 1);
+  filter: drop-shadow(0 0 12px rgba(220, 38, 38, 0.72)) drop-shadow(0 0 6px rgba(250, 204, 21, 0.58));
+  animation: inqBtnStamp 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+#btn-end-turn.mp-verdict-locked .end-turn-rim {
+  fill: #450a0a;
+  stroke: #fde047;
+  stroke-width: 3.2;
+  filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.8));
+}
+#btn-end-turn.mp-verdict-locked .end-turn-svg polygon:not(.end-turn-rim) {
+  stroke: rgba(253, 224, 71, 0.72);
+  stroke-width: 1.4;
+}
+#btn-end-turn.mp-verdict-locked .end-turn-txt {
+  color: #fef3c7;
+  font-size: 0.92rem;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  text-shadow: 0 0 10px rgba(250, 204, 21, 0.78), 0 2px 4px #000;
+}
+@keyframes inqBtnStamp {
+  0%   { transform: scale3d(1.18, 1.18, 1); }
+  55%  { transform: scale3d(0.96, 0.96, 1); }
+  100% { transform: scale3d(1.02, 1.02, 1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #btn-end-turn.mp-verdict-locked,
+  #btn-end-turn.mp-verdict-locked:disabled,
+  #btn-end-turn[data-wait-state="resolving"]:not(.mp-verdict-locked),
+  #btn-end-turn[data-wait-state="resolving"]:disabled:not(.mp-verdict-locked),
+  #btn-end-turn[data-wait-state="resolving"]:not(.mp-verdict-locked) .end-turn-rim,
+  #btn-end-turn[data-wait-state="resolving"]:not(.mp-verdict-locked) .end-turn-svg polygon:not(.end-turn-rim) {
+    animation: none !important;
+  }
+}
+@media (max-width: 820px) {
+  #btn-end-turn.mp-verdict-locked .end-turn-txt { font-size: 0.8rem; letter-spacing: 0.6px; }
+}
 @media (max-height: 540px) {
+  #btn-end-turn.mp-verdict-locked .end-turn-txt { font-size: 0.72rem; letter-spacing: 0.4px; }
   .mp-combat-bar { top: calc(var(--topbar-h, 34px) + 28px); padding: 1px 5px; gap: 4px; }
   .mp-combat-ally { font-size: 0.64rem; padding: 1px 6px; line-height: 1.2; }
   .mp-map-bar { padding: 3px 6px; gap: 5px; bottom: max(4px, var(--safe-b)); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .mp-map-bar::-webkit-scrollbar { display: none; }
   .mp-map-left, .mp-map-right, .mp-map-allies { flex-wrap: nowrap; flex-shrink: 0; }
   .mp-map-ally { padding: 1px 6px; font-size: 0.66rem; white-space: nowrap; }
+  .mp-map-ally-status { padding: 0 4px; font-size: 0.6rem; }
+  .mp-map-busy-warn { padding: 2px 6px; font-size: 0.64rem; gap: 3px; }
+  .mp-map-busy-warn::before { width: 4px; height: 4px; }
   .mp-mini-btn { padding: 3px 7px; font-size: 0.7rem; }
 }
 @media (max-height: 360px) {
+  #btn-end-turn.mp-verdict-locked .end-turn-txt { font-size: 0.64rem; letter-spacing: 0.2px; }
   .mp-combat-bar { top: calc(var(--topbar-h, 30px) + 28px); padding: 1px 4px; gap: 3px; }
   .mp-combat-ally { font-size: 0.62rem; padding: 1px 5px; line-height: 1.15; }
 }
@@ -9042,23 +9685,246 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
 .mp-save-slots { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .mp-combat-ally.is-clickable { cursor: pointer; }
 .mp-combat-ally.is-clickable:hover { border-color: #38bdf8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.45); }
+.mp-intro-sync-banner {
+  --sync-accent: #facc15;
+  --sync-accent-soft: rgba(250, 204, 21, 0.34);
+  --sync-rim: rgba(216, 181, 102, 0.72);
+  --sync-glow: rgba(245, 158, 11, 0.24);
+  --sync-secondary: rgba(99, 102, 241, 0.22);
+  --sync-dot: #fde047;
+  --sync-sheen: rgba(254, 243, 199, 0.22);
+  --sync-bg-a: rgba(26, 20, 42, 0.9);
+  --sync-bg-b: rgba(11, 14, 26, 0.94);
+  --sync-ink: #fef3c7;
+  position: absolute;
+  top: calc(var(--mp-cb-bottom, calc(var(--topbar-h, 46px) + 42px)) + 14px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 89;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: fit-content;
+  max-width: min(520px, calc(100vw - 24px));
+  padding: 8px 16px;
+  border-radius: 999px;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.38;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  color: var(--sync-ink);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 12px var(--sync-glow);
+  background: linear-gradient(135deg, var(--sync-bg-a) 0%, var(--sync-bg-b) 62%, rgba(16, 14, 28, 0.96) 100%);
+  border: 1px solid var(--sync-rim);
+  box-shadow:
+    inset 0 1px 0 rgba(254, 243, 199, 0.22),
+    inset 0 -1px 0 var(--sync-accent-soft),
+    0 10px 28px rgba(0, 0, 0, 0.62),
+    0 0 18px var(--sync-glow),
+    0 0 34px var(--sync-secondary);
+  backdrop-filter: blur(10px) saturate(1.25);
+  -webkit-backdrop-filter: blur(10px) saturate(1.25);
+  animation: mpIntroBannerIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mp-intro-sync-banner[hidden] { display: none !important; }
+.mp-intro-sync-banner[data-role="host"] {
+  --sync-accent: #fbbf24;
+  --sync-accent-soft: rgba(251, 191, 36, 0.38);
+  --sync-rim: rgba(251, 191, 36, 0.78);
+  --sync-glow: rgba(245, 158, 11, 0.3);
+  --sync-secondary: rgba(180, 83, 9, 0.26);
+  --sync-dot: #fde047;
+  --sync-sheen: rgba(254, 243, 199, 0.28);
+  --sync-bg-a: rgba(34, 22, 16, 0.92);
+  --sync-bg-b: rgba(13, 14, 25, 0.95);
+  --sync-ink: #fef3c7;
+}
+.mp-intro-sync-banner[data-role="guest"] {
+  --sync-accent: #38bdf8;
+  --sync-accent-soft: rgba(56, 189, 248, 0.36);
+  --sync-rim: rgba(56, 189, 248, 0.72);
+  --sync-glow: rgba(56, 189, 248, 0.26);
+  --sync-secondary: rgba(129, 140, 248, 0.26);
+  --sync-dot: #7dd3fc;
+  --sync-sheen: rgba(186, 230, 253, 0.26);
+  --sync-bg-a: rgba(12, 24, 42, 0.92);
+  --sync-bg-b: rgba(15, 15, 32, 0.95);
+  --sync-ink: #e0f2fe;
+}
+.mp-intro-sync-banner::before {
+  content: '';
+  position: relative;
+  z-index: 1;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, var(--sync-dot) 45%, var(--sync-accent) 100%);
+  box-shadow: 0 0 6px var(--sync-dot), 0 0 12px var(--sync-accent-soft);
+  animation: mpIntroDotPulse 1.65s ease-in-out infinite;
+}
+.mp-intro-sync-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(108deg, transparent 22%, var(--sync-sheen) 46%, rgba(255, 255, 255, 0.08) 50%, var(--sync-secondary) 54%, transparent 74%);
+  transform: translateX(-115%);
+  animation: mpIntroRiftShimmer 3.4s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+}
+@keyframes mpIntroBannerIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(-6px) scale(0.96); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+}
+@keyframes mpIntroDotPulse {
+  0%, 100% { opacity: 0.72; transform: scale(0.86); box-shadow: 0 0 4px var(--sync-dot), 0 0 8px var(--sync-accent-soft); }
+  50%      { opacity: 1; transform: scale(1.16); box-shadow: 0 0 8px var(--sync-dot), 0 0 16px var(--sync-accent); }
+}
+@keyframes mpIntroRiftShimmer {
+  0%   { transform: translateX(-115%); }
+  62%  { transform: translateX(115%); }
+  100% { transform: translateX(115%); }
+}
+@media (max-width: 480px) {
+  .mp-intro-sync-banner {
+    top: calc(var(--mp-cb-bottom, calc(var(--topbar-h, 38px) + 56px)) + 10px);
+    max-width: calc(100vw - 20px);
+    padding: 7px 12px;
+    gap: 7px;
+    border-radius: 14px;
+    font-size: 0.72rem;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+  }
+  .mp-intro-sync-banner::before { width: 6px; height: 6px; }
+}
+@media (max-height: 500px) {
+  .mp-intro-sync-banner {
+    top: calc(var(--mp-cb-bottom, calc(var(--topbar-h, 34px) + 52px)) + 6px);
+    max-width: min(460px, calc(100vw - 24px));
+    padding: 4px 12px;
+    gap: 6px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+  }
+  .mp-intro-sync-banner::before { width: 6px; height: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mp-intro-sync-banner,
+  .mp-intro-sync-banner::before,
+  .mp-intro-sync-banner::after { animation: none !important; }
+  .mp-intro-sync-banner::after { opacity: 0; }
+}
 .mp-ally-support-pop {
   position: absolute; top: calc(var(--mp-cb-bottom, calc(var(--topbar-h, 46px) + 42px)) + 4px); left: 50%; transform: translateX(-50%);
-  z-index: 44; width: min(320px, calc(100vw - 20px)); padding: 10px 12px; border-radius: 12px;
+  z-index: 44; width: min(320px, calc(100vw - 16px)); max-height: calc(var(--app-h, 100dvh) - var(--mp-cb-bottom, 88px) - 16px);
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: 10px 12px; border-radius: 12px;
   background: rgba(12, 18, 30, 0.96); border: 1.5px solid rgba(56, 189, 248, 0.65);
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7); color: #f1f5f9;
-  display: flex; flex-direction: column; gap: 8px;
+  display: flex; flex-direction: column; gap: 7px;
 }
 .mp-ally-support-pop[hidden] { display: none; }
-.mp-support-head { display: flex; align-items: center; justify-content: space-between; font-size: 0.84rem; font-weight: 900; color: #7dd3fc; }
+.mp-support-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.84rem; font-weight: 900; color: #7dd3fc; }
+.mp-support-ended-tag {
+  display: inline-flex; align-items: center; gap: 5px; align-self: flex-start; max-width: 100%;
+  padding: 3px 9px; border-radius: 999px;
+  font-size: 0.72rem; font-weight: 800; line-height: 1.28;
+  color: #fde68a;
+  background: linear-gradient(135deg, rgba(120, 53, 15, 0.56) 0%, rgba(14, 62, 82, 0.6) 100%);
+  border: 1px solid rgba(251, 191, 36, 0.62);
+  box-shadow: inset 0 1px 0 rgba(254, 243, 199, 0.14), 0 0 8px rgba(56, 189, 248, 0.14);
+  overflow-wrap: anywhere;
+}
+.mp-support-ended-tag::before {
+  content: ''; width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0;
+  background: #38bdf8; box-shadow: 0 0 5px rgba(56, 189, 248, 0.85);
+}
+.mp-support-modal-hint {
+  display: inline-flex; align-items: center; gap: 5px; align-self: flex-start; max-width: 100%;
+  padding: 3px 9px; border-radius: 6px;
+  font-size: 0.72rem; font-weight: 700; line-height: 1.3;
+  color: #ddd6fe;
+  background: linear-gradient(135deg, rgba(76, 29, 149, 0.3) 0%, rgba(30, 41, 59, 0.76) 100%);
+  border: 1px solid rgba(167, 139, 250, 0.44);
+  border-left: 2.5px solid #a78bfa;
+  overflow-wrap: anywhere;
+}
 .mp-support-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .mp-rest-ally-panel {
-  margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(216, 181, 102, 0.35);
-  display: flex; flex-direction: column; gap: 8px; align-items: center;
+  margin-top: 16px; padding: 13px 14px 4px; border-top: 1px dashed rgba(216, 181, 102, 0.38);
+  display: flex; flex-direction: column; gap: 10px; align-items: center;
 }
 .mp-rest-ally-panel[hidden] { display: none; }
-.mp-rest-ally-title { font-size: 0.82rem; font-weight: 800; color: #86efac; }
-.mp-rest-ally-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.mp-rest-ally-title {
+  font-size: 0.84rem; font-weight: 800; letter-spacing: 0.02em;
+  color: #86efac; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8); text-align: center;
+}
+.mp-rest-ally-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: 100%; }
+.mp-rest-ally-btns .action-btn {
+  display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 5px;
+  padding: 9px 16px; font-size: 0.88rem; line-height: 1.3;
+  background: linear-gradient(180deg, rgba(22, 78, 62, 0.9) 0%, rgba(16, 48, 40, 0.96) 100%);
+  border-color: rgba(134, 239, 172, 0.52); color: #ecfdf5;
+  box-shadow: inset 0 1px 0 rgba(254, 243, 199, 0.14), 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+.mp-rest-ally-btns .action-btn:hover:not(:disabled) {
+  border-color: #fde68a;
+  background: linear-gradient(180deg, rgba(28, 99, 78, 0.96) 0%, rgba(20, 62, 50, 0.98) 100%);
+  box-shadow: inset 0 1px 0 rgba(254, 243, 199, 0.24), 0 0 14px rgba(74, 222, 128, 0.3), 0 4px 10px rgba(0, 0, 0, 0.56);
+  transform: translate3d(0, -2px, 0);
+}
+.mp-mend-status {
+  display: inline-flex; align-items: center;
+  padding: 1px 7px; border-radius: 999px;
+  font-size: 0.72em; font-weight: 800; letter-spacing: 0.02em; line-height: 1.3;
+  white-space: nowrap; text-shadow: none; vertical-align: middle;
+}
+.mp-rest-ally-btns .action-btn:disabled {
+  opacity: 0.88; cursor: not-allowed; transform: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 2px 6px rgba(0, 0, 0, 0.42);
+}
+.mp-rest-ally-btns .action-btn.is-ally-offline {
+  background: linear-gradient(180deg, rgba(30, 38, 49, 0.82) 0%, rgba(18, 23, 31, 0.92) 100%);
+  border-style: dashed; border-color: rgba(148, 163, 184, 0.42); color: #94a3b8;
+}
+.mp-rest-ally-btns .action-btn.is-ally-offline .mp-mend-status {
+  color: #cbd5e1; background: rgba(51, 65, 85, 0.65); border: 1px solid rgba(148, 163, 184, 0.36);
+}
+.mp-rest-ally-btns .action-btn.is-ally-away {
+  background: linear-gradient(180deg, rgba(52, 41, 28, 0.8) 0%, rgba(28, 24, 20, 0.92) 100%);
+  border-color: rgba(217, 173, 98, 0.42); color: #d6c5a5;
+}
+.mp-rest-ally-btns .action-btn.is-ally-away .mp-mend-status {
+  color: #fcd34d; background: rgba(120, 53, 15, 0.44); border: 1px solid rgba(245, 158, 11, 0.4);
+}
+.mp-rest-ally-btns .action-btn.is-ally-full {
+  background: linear-gradient(180deg, rgba(24, 44, 38, 0.82) 0%, rgba(16, 28, 25, 0.92) 100%);
+  border-color: rgba(110, 231, 183, 0.34); color: #b7d7c8;
+}
+.mp-rest-ally-btns .action-btn.is-ally-full .mp-mend-status {
+  color: #86efac; background: rgba(20, 83, 45, 0.46); border: 1px solid rgba(74, 222, 128, 0.36);
+}
+@media (max-width: 600px) {
+  .mp-rest-ally-panel { margin-top: 12px; padding: 10px 4px 2px; gap: 8px; }
+  .mp-rest-ally-title { font-size: 0.78rem; }
+  .mp-rest-ally-btns .action-btn { width: 100%; padding: 8px 12px; font-size: 0.82rem; }
+}
+@media (max-height: 540px) {
+  .mp-rest-ally-panel { margin-top: 10px; padding-top: 8px; gap: 6px; }
+  .mp-rest-ally-btns .action-btn { padding: 6px 12px; font-size: 0.8rem; }
+}
 .mp-chest-panel {
   position: absolute; left: 50%; top: calc(var(--chest-top, var(--topbar-h, 46px)) + (100% - var(--chest-top, var(--topbar-h, 46px)) - var(--safe-b)) * 0.5); transform: translate(-50%, -50%);
   z-index: 30; width: min(560px, calc(100vw - 24px)); max-height: calc(100% - var(--chest-top, var(--topbar-h, 46px)) - 12px - var(--safe-b)); overflow-y: auto;
@@ -9083,7 +9949,30 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
   padding: 1px 6px; border-radius: 999px; font-size: 0.66rem; font-weight: 800;
   background: rgba(15, 23, 42, 0.9); border: 1px solid #38bdf8; color: #e0f2fe;
 }
-.mp-chest-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mp-chest-footer { display: flex; justify-content: space-between; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
+.mp-chest-mirror-bonus {
+  position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+  font-size: 0.74rem; font-weight: 900; letter-spacing: 0.02em; line-height: 1.25;
+  color: #fef9c3;
+  background: linear-gradient(125deg, rgba(71, 85, 105, 0.76) 0%, rgba(161, 120, 32, 0.58) 42%, rgba(56, 128, 152, 0.62) 76%, rgba(51, 65, 85, 0.86) 100%);
+  border: 1px solid rgba(254, 240, 138, 0.8);
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.34), inset 0 -1px 0 rgba(125, 211, 252, 0.24);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.78);
+}
+.mp-chest-mirror-bonus::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.28) 48%, rgba(186, 230, 253, 0.22) 56%, transparent 78%);
+  transform: translateX(-120%);
+  animation: mpMirrorShimmer 3.6s ease-in-out infinite;
+}
+@keyframes mpMirrorShimmer {
+  0%, 55% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mp-chest-mirror-bonus::after { animation: none !important; display: none; }
+}
 .mp-save-slot-chip {
   padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; cursor: pointer;
   border: 1px solid rgba(250, 204, 21, 0.45); background: rgba(15, 23, 42, 0.85); color: #e2e8f0;
@@ -9108,6 +9997,38 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
   background: linear-gradient(#36636a,#183742);
   border-color: var(--brass); color: var(--vellum);
   box-shadow: inset 0 0 0 2px #112934, inset 0 0 0 3px #ab915966, 0 3px 6px #0007;
+}
+.mp-mini-btn.primary.is-busy-warn {
+  background: linear-gradient(180deg, rgba(146, 86, 18, 0.9) 0%, rgba(78, 42, 12, 0.96) 100%);
+  border-color: #fbbf24; color: #fef3c7;
+  box-shadow: inset 0 0 0 1px rgba(254, 243, 199, 0.18), inset 0 0 0 2px rgba(69, 26, 3, 0.55), 0 0 10px rgba(245, 158, 11, 0.28), 0 3px 6px rgba(0, 0, 0, 0.6);
+}
+.mp-mini-btn.primary.is-busy-warn:hover {
+  background: linear-gradient(180deg, rgba(176, 104, 22, 0.94) 0%, rgba(96, 52, 14, 0.98) 100%);
+  border-color: #fde68a;
+  box-shadow: inset 0 0 0 1px rgba(254, 243, 199, 0.26), inset 0 0 0 2px rgba(69, 26, 3, 0.5), 0 0 14px rgba(251, 191, 36, 0.38), 0 3px 7px rgba(0, 0, 0, 0.64);
+}
+.mp-mini-btn.primary.is-armed {
+  background: linear-gradient(180deg, #b91c1c 0%, #7f1d1d 60%, #5c1010 100%);
+  border-color: #fde047; color: #fff7ed;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.92);
+  box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.34), inset 0 0 0 2px rgba(69, 10, 10, 0.5), 0 0 14px rgba(239, 68, 68, 0.55), 0 0 6px rgba(250, 204, 21, 0.42), 0 3px 8px rgba(0, 0, 0, 0.68);
+  animation: mpArmedPulse 1.15s ease-in-out infinite;
+}
+.mp-mini-btn.primary.is-armed:hover {
+  background: linear-gradient(180deg, #dc2626 0%, #991b1b 65%, #701414 100%);
+  border-color: #fef08a;
+}
+@keyframes mpArmedPulse {
+  0%, 100% {
+    box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.28), inset 0 0 0 2px rgba(69, 10, 10, 0.5), 0 0 10px rgba(239, 68, 68, 0.45), 0 0 4px rgba(250, 204, 21, 0.3), 0 3px 8px rgba(0, 0, 0, 0.68);
+  }
+  50% {
+    box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.48), inset 0 0 0 2px rgba(69, 10, 10, 0.45), 0 0 18px rgba(239, 68, 68, 0.8), 0 0 9px rgba(253, 224, 71, 0.6), 0 3px 8px rgba(0, 0, 0, 0.68);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mp-mini-btn.primary.is-armed { animation: none !important; }
 }
 .home-menu-btn:focus-visible, button:focus-visible { outline: 2px solid #ffdc90; outline-offset: 2px; }
 .sts-choice-bar { background: linear-gradient(100deg,#253c41f5,#19252cf2 78%,#342c28); border-radius: 3px 12px 12px 3px; }
@@ -9171,6 +10092,11 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
   .mp-map-right { flex:0 0 auto; flex-wrap:nowrap; gap:3px; }
   .mp-map-bar .mp-mini-btn { font-size:12px; padding:4px 6px; white-space:nowrap; }
   .mp-map-ally { padding:2px 4px; font-size:11px; gap:2px; flex-shrink:0; }
+  .mp-map-ally-status { padding:1px 5px; font-size:9.5px; }
+  .mp-act-start-wait { padding:2px 7px 2px 6px; font-size:10.5px; gap:4px; }
+  .mp-act-start-wait::before { width:5px; height:5px; }
+  .mp-map-busy-warn { padding:2px 6px; font-size:10px; gap:4px; }
+  .mp-map-busy-warn::before { width:4.5px; height:4.5px; }
   .mp-map-ally-name { max-width:9vw; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; }
   .mp-map-ally-hp { font-size:10px; }
   #scr-map:has(#mp-map-bar:not([hidden])) .map-shell { padding-bottom:calc(42px + var(--safe-b)); }
@@ -9193,11 +10119,15 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
   }
   .mp-map-left { width: 100%; justify-content: flex-start; }
   .mp-map-allies { flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
-  .mp-map-right { width: 100%; justify-content: space-between; }
+  .mp-map-right { width: 100%; justify-content: space-between; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .mp-map-right::-webkit-scrollbar { display: none; }
+  .mp-map-bar:has(.mp-map-busy-warn) .mp-map-right { flex-wrap: wrap; row-gap: 4px; overflow-x: visible; }
   .mp-map-bar:has(.mp-map-ally:nth-child(4)) .mp-map-left > button { display: inline-flex; }
   .mp-map-bar:has(.mp-map-ally:nth-child(4)) .mp-map-ally-name { max-width: 14vw; }
   #scr-map:has(#mp-map-bar:not([hidden])) .map-shell { padding-bottom: calc(76px + var(--safe-b)); }
   #scr-map:has(#mp-map-bar:not([hidden])) .ribbon-btn { bottom: calc(76px + var(--safe-b)); }
+  #scr-map:has(#mp-map-bar:not([hidden]):has(.mp-map-busy-warn)) .map-shell { padding-bottom: calc(106px + var(--safe-b)); }
+  #scr-map:has(#mp-map-bar:not([hidden]):has(.mp-map-busy-warn)) .ribbon-btn { bottom: calc(106px + var(--safe-b)); }
   #scr-map:has(#mp-map-bar:not([hidden])):has(#btn-return-loot:not([hidden]), #btn-return-shop:not([style*="display: none"])) .map-shell { padding-bottom: calc(108px + var(--safe-b)); }
 }
 
@@ -10139,6 +11069,7 @@ void writeHTMLBody(std::ofstream& out) {
 <!-- 4. 戰鬥畫面 -->
 <section id="scr-combat" class="screen">
   <div id="mp-combat-bar" class="mp-combat-bar" hidden></div>
+  <div id="mp-intro-sync-banner" class="mp-intro-sync-banner" role="status" hidden></div>
   <div id="mp-ally-support-pop" class="mp-ally-support-pop" hidden></div>
   <div class="dungeon-scene">
     <div class="dungeon-pillars"></div>
@@ -10337,6 +11268,8 @@ void writeHTMLBody(std::ofstream& out) {
           <div class="ev-cg-frame" id="ev-cg-frame"></div>
           <div>
             <p id="ev-story" style="color:#e2e8f0;line-height:1.72;font-size:0.98rem;margin:0 0 18px;"></p>
+            <div id="mp-event-mode-badge" hidden></div>
+            <div id="mp-bath-protect-banner" role="status" hidden></div>
             <div id="mp-event-vote-bar" hidden aria-live="polite"></div>
             <div id="ev-opts" style="display:flex;flex-direction:column;gap:10px;"></div>
             <div id="ev-result" style="display:none;margin-top:8px;"></div>
@@ -10354,6 +11287,10 @@ void writeHTMLBody(std::ofstream& out) {
     <div class="dungeon-pillars"></div><div class="dungeon-floor"></div>
     <div class="room-center">
       <div class="sts-panel" style="max-width:620px;">
+        <div id="mp-wang-crash-banner" class="mp-wang-crash-banner" role="status" hidden>
+          <code>FATAL EXCEPTION: 0x00000666 [WORLD_INSTANCE_TERMINATED]</code>
+          <div>「現在你已經成為這世界的王了，離開吧，這裡甚麼也不剩了」</div>
+        </div>
         <h2 id="end-title" style="font-size:2rem;"></h2>
         <p id="end-sub" style="color:#d4c6ab;margin:12px 0 20px;line-height:1.7;"></p>
         <div id="end-cipher" style="font-family:var(--sts-serif);background:#171411;padding:12px 14px;border-radius:6px;border:1.5px solid #9e8252;color:#ebd07f;margin-bottom:20px;word-break:break-all;box-shadow:inset 0 2px 8px rgba(0,0,0,0.75);"></div>
@@ -10367,6 +11304,7 @@ void writeHTMLBody(std::ofstream& out) {
   </div>
 </section>
 
+<div id="mp-epilogue-sync-hint" class="mp-epilogue-sync-hint" role="status" data-state="host-ended" hidden>✨ 房主已進入結算畫面，你可繼續觀看或隨時略過</div>
 <section id="scr-tower-epilogue" class="screen" aria-label="塔頂演出">
   <div class="tower-scene" id="tower-scene">
     <h2 id="tower-scene-title">終焉「CodeName:Lee」</h2>
@@ -16241,7 +17179,19 @@ function upgradeCardObj(c) {
 function showScreen(id) {
   if (currentScreenId === 'scr-event' && id !== 'scr-event' && G?.isMultiplayer) mpResetEventVote();
   const prevId = currentScreenId;
+  if (prevId !== id) {
+    if (document.getElementById('card-modal')?.classList.contains('open')) closeCardModal();
+    if (prevId === 'scr-combat') {
+      mpCloseAllySupport();
+      MP.introWaiter?.finish(false);
+    }
+  }
   currentScreenId = id;
+  if (id === 'scr-end') document.getElementById('mp-epilogue-sync-hint').hidden = true;
+  if (prevId !== id && G?.isMultiplayer) {
+    if (prevId === 'scr-map') mpClearForceResolve();
+    if (MP.connected) mpSyncLocalState(true);
+  }
   const intro = document.getElementById('act-intro');
   if (intro.classList.contains('show')) {
     intro.classList.remove('show');
@@ -19446,7 +20396,7 @@ function grantRelic(rid, opts = {}) {
   if (rid === 'rel_black_poodle' && G.isMultiplayer) {
     if (!opts.fromParty) {
       if (currentScreenId === 'scr-loot') G._mpLootPoodle = true;
-      else mpSend({ type: 'ROOM_EVENT_RELAY', event: 'POODLE_JOINED' });
+      else mpSend({ type: 'ROOM_EVENT_RELAY', event: 'POODLE_JOINED', payload: { nodeId: G.currentNodeId || '' } });
     }
     mpSyncPlayerSaveToHost();
     updateTopBar();
@@ -20180,6 +21130,13 @@ async function executePotionEffect(slotIdx, targetEnemyIdx = -1) {
   await applyCombatPotion(p, targetEnemyIdx);
 }
 
+function applyRegenHeal(hEl) {
+  const healAmt = Math.max(1, Math.round(G.maxHp * 0.15));
+  G.hp = Math.min(G.maxHp, G.hp + healAmt);
+  pulseAura(hEl, 'aura-pulse-blue');
+  popUnitText(hEl, `💚 +${healAmt} HP`, '#4ade80');
+}
+
 async function applyCombatPotion(p, targetEnemyIdx) {
   const C = G.combat;
   const token = actionToken;
@@ -20223,10 +21180,7 @@ async function applyCombatPotion(p, targetEnemyIdx) {
     pulseAura(hEl, 'aura-pulse-gold');
     popUnitText(hEl, '💪 力量 +2', '#fbbf24');
   } else if (p.id === 'pot_regen') {
-    const healAmt = Math.max(1, Math.round(G.maxHp * 0.15));
-    G.hp = Math.min(G.maxHp, G.hp + healAmt);
-    pulseAura(hEl, 'aura-pulse-blue');
-    popUnitText(hEl, `💚 +${healAmt} HP`, '#4ade80');
+    applyRegenHeal(hEl);
   } else if (p.id === 'pot_cleanse') {
     const removedSt = C.hand.filter(x => x.type === 'status');
     C.hand = C.hand.filter(x => x.type !== 'status');
@@ -20291,7 +21245,7 @@ async function applyCombatPotion(p, targetEnemyIdx) {
         pot_colorless: '💎 無色藥水：選擇 1 張加入手牌（本回合 0 費）'
       };
       const picked = await chooseCombatCard(titleMap[p.id], offers, false);
-      if (token !== actionToken || !G || !G.combat) return;
+      if (!isCombatChoiceCurrent(C, token)) return;
       if (picked) {
         if (!isXCostCard(picked) && !isCardUnplayable(picked)) {
           picked._turnFreeOrig = picked.cost;
@@ -20488,7 +21442,7 @@ function renderEnemyEncyclopedia() {
       const item = document.createElement('div');
       item.className = 'enemy-enc-item' + (isSeen ? '' : ' unseen');
       const tr = ENEMY_TRAIT_INFO[e.behavior];
-      const skillDesc = ENEMY_SKILL_SUMMARY[e.behavior] || (tr ? tr.desc : '');
+      const skillDesc = (ENEMY_SKILL_SUMMARY[e.behavior] || (tr ? tr.desc : '')) + poodleCapText(e, false);
       if (isSeen) {
         item.innerHTML = `
           <div class="enemy-enc-art">${getEnemySpriteSVG(e.art)}</div>
@@ -20976,7 +21930,7 @@ function updateTopBar() {
     if (rid === 'rel_aes_round_clock' && G.combat) return String((G.combat.aesEvokeCount || 0) % 3);
     return '';
   };
-  const relicSig = G.relics.map(rid => rid + ':' + getRelicCounterVal(rid)).join('|');
+  const relicSig = Number(!!G.isMultiplayer) + '|' + G.relics.map(rid => rid + ':' + getRelicCounterVal(rid)).join('|');
   if (rBar.dataset.sig !== relicSig) {
     rBar.dataset.sig = relicSig;
     rBar.innerHTML = '';
@@ -20988,7 +21942,9 @@ function updateTopBar() {
       div.className = 'relic-icon';
       const cv = getRelicCounterVal(rid);
       const counter = cv !== '' ? `<span class="relic-counter">${cv}</span>` : '';
-      div.innerHTML = `${renderRelicIcon(r)}${counter}<div class="relic-tooltip"><strong style="color:#fde047;">${r.name}</strong> <span class="relic-rar-tag rt-${r.rarity}">${RELIC_RAR_ZH[r.rarity]}</span>${formatRelicHeroTag(r)}<br>${r.desc}</div>`;
+      const coopTip = G.isMultiplayer && rid === 'rel_cipher_wedge'
+        ? '（多人模式：任一隊友打破格擋皆可觸發。已結束回合時，改於下回合獲得。）' : '';
+      div.innerHTML = `${renderRelicIcon(r)}${counter}<div class="relic-tooltip"><strong style="color:#fde047;">${r.name}</strong> <span class="relic-rar-tag rt-${r.rarity}">${RELIC_RAR_ZH[r.rarity]}</span>${formatRelicHeroTag(r)}<br>${r.desc}${coopTip}</div>`;
       frag.appendChild(div);
     });
     rBar.appendChild(frag);
@@ -21932,7 +22888,7 @@ function leaveLoot() {
   const loot = G.lootState;
   if (G._mpLootPoodle) {
     G._mpLootPoodle = false;
-    mpSend({ type: 'ROOM_EVENT_RELAY', event: 'POODLE_JOINED' });
+    mpSend({ type: 'ROOM_EVENT_RELAY', event: 'POODLE_JOINED', payload: { nodeId: G.currentNodeId || '' } });
   }
   if (loot?.postLeeEnding) {
     G.lootState = null;
@@ -21963,6 +22919,11 @@ function openMainMap(doSave = true) {
   updateMapReturnShopBtn();
   document.getElementById('btn-return-loot').hidden = !G._returnBattleLoot;
   showScreen('scr-map');
+  const q = G.isMultiplayer && MP.queuedNodeEntered;
+  if (q && q.act === G.act && G.map?.nodes?.[q.nodeId]) {
+    MP.queuedNodeEntered = null;
+    return enterMapNode(q.nodeId, { fromMpServer: true, visit: q.payload });
+  }
   if (showIntro) playActIntro(G.act);
 }
 
@@ -22870,7 +23831,7 @@ function rollEnemyIntent(e) {
   if (e.behavior === 'lee_left') {
     const cycle = (step - 1) % 4;
     const isDread = !!(G && G.dreadMode);
-    if (cycle === 0) e.intent = { ...mkDef(e.blkBase), allyBlock: 6 };
+    if (cycle === 0) e.intent = { ...mkDef(e.blkBase), allyBlock: scaleEnemyBlock(e, 6) };
     else if (cycle === 1) e.intent = mkAtk(e.atk + 2);
     else if (cycle === 2) e.intent = mkDebuff({
       skillName: '左手・斷訊', weak: 1, status: 'st_daze',
@@ -23129,20 +24090,24 @@ function rollEnemyIntent(e) {
   } else if (e.behavior === 'hc_pickpocket') {
     const STEAL_AMT = 10;
     const FLEE_GOLD_TARGET = 20;
+    const maxStolen = Math.max(e.stolenGold || 0, ...Object.values(e.stolenGoldByPlayer || {}));
+    const readyToFlee = G?.isMultiplayer
+      ? maxStolen >= FLEE_GOLD_TARGET || (e.stealAttempts || 0) >= 2
+      : (e.stolenGold || 0) >= FLEE_GOLD_TARGET || ((e.stealAttempts || 0) >= 2 && (G?.gold || 0) <= 0);
     if (e._prepFlee) {
       e.intent = {
         cat: 'escape', dmg: 0, hits: 0, blk: 0, buffStr: 0, buffIntangible: 0,
-        icon: '💨', label: (e.stolenGold || 0) > 0 ? '捲款烙跑' : '烙跑！', skillName: '捲款烙跑',
-        tip: (e.stolenGold || 0) > 0
+        icon: '💨', label: maxStolen > 0 ? '捲款烙跑' : '烙跑！', skillName: '捲款烙跑',
+        tip: G?.isMultiplayer ? '本回合將逃離戰場！每人被偷走的金幣將永久失去。' : (e.stolenGold || 0) > 0
           ? `本回合將帶著偷走的 <span class="hl-y">${e.stolenGold}</span> 金幣逃離戰場！若讓其逃脫將永久失去這筆金幣！`
           : '身上沒油水可撈，本回合將直接溜走逃離戰場！'
       };
-    } else if ((e.stolenGold || 0) >= FLEE_GOLD_TARGET || ((e.stealAttempts || 0) >= 2 && (G?.gold || 0) <= 0)) {
+    } else if (readyToFlee) {
       const smokeBlk = e.blkBase + 4;
       e.intent = {
         ...mkDef(smokeBlk), prepFlee: true, skillName: '煙霧掩護',
         label: `${smokeBlk} · 準備烙跑`,
-        tip: (e.stolenGold || 0) > 0
+        tip: G?.isMultiplayer ? `獲得 ${smokeBlk} 點格擋，下回合逃跑！擊殺可各自奪回金幣。` : (e.stolenGold || 0) > 0
           ? `獲得 <span class="hl-b">${smokeBlk}</span> 點格擋並拉起煙霧掩護，下回合將帶著偷走的 <span class="hl-y">${e.stolenGold}</span> 金幣烙跑！趁現在擊殺即可全額奪回！`
           : `獲得 <span class="hl-b">${smokeBlk}</span> 點格擋並拉起煙霧掩護，下回合將直接溜走逃離戰場！`
       };
@@ -23212,7 +24177,8 @@ function rollEnemyIntent(e) {
     else e.intent = mkAtk(Math.max(4, Math.floor(e.atk * 0.6)), 2);
   } else if (e.behavior === 'hc_council_judge') {
     const m = step % 3;
-    if (m === 1) e.intent = { ...mkDef(e.blkBase), allAllyBlock: 6, label: `全體護陣 +6`, tip: '全體存活議員獲得 6 點格擋' };
+    const shield = scaleEnemyBlock(e, 6);
+    if (m === 1) e.intent = { ...mkDef(shield), allAllyBlock: shield, label: `全體護陣 +${shield}`, tip: `全體存活議員獲得 ${shield} 點格擋` };
     else if (m === 2) e.intent = mkAtk(e.atk + 1, 1, true);
     else e.intent = mkDebuff({ skillName: '定罪宣告', vuln: 2, tip: '施加 2 層易傷' });
   } else if (e.behavior === 'hc_council_herald') {
@@ -23223,7 +24189,7 @@ function rollEnemyIntent(e) {
   } else if (e.behavior === 'hc_sentinel') {
     const hard = G.ascension >= 4;
     if (step % 2 === 1) {
-      const blkAmt = hard ? 13 : 10;
+      const blkAmt = scaleEnemyBlock(e, hard ? 13 : 10);
       e.intent = { ...mkAtk(hard ? 5 : 3, 3), blk: blkAmt, skillName: '高鳴三連擊', tip: `發動 3 連擊並獲得 ${blkAmt} 點格擋；若擊破其格擋將中斷力量成長並使其易傷！` };
     } else {
       e.intent = { ...mkAtk(hard ? 17 : 12, 1, true), skillName: '沉響重擊', tip: '蓄力重擊！回合結束時若未被破盾則力量 +1。' };
@@ -23238,10 +24204,11 @@ function rollEnemyIntent(e) {
     e.intent = { ...mkAtk(e.atk, 1), buffStr: 1 };
   } else if (e.behavior === 'hc_boss_inquisitor') {
     const hard = G.ascension >= 4;
+    const blkScale = Number(e.mpBlockScale) > 1 ? e.mpBlockScale : 1;
     if (!e._inquisitorHasteUsed && e.hp <= Math.floor(e.maxHp / 2)) {
       e._inquisitorHasteUsed = true;
       const targetHp = Math.floor(e.maxHp / 2);
-      const blkAmt = hard ? 20 : 15;
+      const blkAmt = Math.max(1, Math.round((hard ? 20 : 15) * blkScale));
       e.intent = {
         ...mkBuff(0),
         blk: blkAmt,
@@ -23262,7 +24229,10 @@ function rollEnemyIntent(e) {
       };
     }
     else if (m === 1) e.intent = mkAtk(hard ? 24 : 16, 1, true);
-    else if (m === 2) e.intent = { ...mkBuff(1), blk: hard ? 18 : 13, label: `律法威儀 +1力 ${hard ? 18 : 13}盾`, skillName: '律法威儀', tip: `獲得 +1 力量與 ${hard ? 18 : 13} 點格擋（擊破其格擋可觸發法典動搖施加 1 層虛弱！）` };
+    else if (m === 2) {
+      const blkAmt = Math.max(1, Math.round((hard ? 18 : 13) * blkScale));
+      e.intent = { ...mkBuff(1), blk: blkAmt, label: `律法威儀 +1力 ${blkAmt}盾`, skillName: '律法威儀', tip: `獲得 +1 力量與 ${blkAmt} 點格擋（擊破其格擋可觸發法典動搖施加 1 層虛弱！）` };
+    }
     else e.intent = mkAtk(hard ? 8 : 5, 3);
   } else if (e.behavior === 'hc_boss_automaton') {
     const hard = G.ascension >= 4;
@@ -23275,11 +24245,12 @@ function rollEnemyIntent(e) {
     } else if (charge === 0) {
       e.intent = { ...mkAtk(hard ? 10 : 7, 2), clockGain: 1 };
     } else if (charge === 1) {
+      const shield = scaleEnemyBlock(e, hard ? 20 : 15);
       const wepList = hard ? ['st_wep', 'st_wep'] : ['st_wep'];
       e.intent = {
-        ...mkDebuff({ skillName: '蒸汽封鎖', tip: `獲得 ${hard ? 20 : 15} 點格擋，往抽牌堆塞入 ${wepList.length} 張「WEP 雜訊」，發條充能 +1` }),
-        blk: hard ? 20 : 15, statusList: wepList, statusDest: 'draw', clockGain: 1,
-        label: `盾${hard ? 20 : 15} · 雜訊×${wepList.length}`
+        ...mkDebuff({ skillName: '蒸汽封鎖', tip: `獲得 ${shield} 點格擋，往抽牌堆塞入 ${wepList.length} 張「WEP 雜訊」，發條充能 +1` }),
+        blk: shield, statusList: wepList, statusDest: 'draw', clockGain: 1,
+        label: `盾${shield} · 雜訊×${wepList.length}`
       };
     } else {
       const strGain = hard ? 2 : 1;
@@ -23292,14 +24263,15 @@ function rollEnemyIntent(e) {
     const hard = G.ascension >= 4;
     const m = (step - 1) % 3;
     if (m === 0) e.intent = mkAtk(hard ? 9 : 7, 2);
-    else if (m === 1) e.intent = { ...mkBuff(e._eclipseAwakened ? 2 : 1), blk: hard ? 13 : 10, label: `曜日蓄鋒 +${e._eclipseAwakened ? 2 : 1}力`, skillName: '曜日蓄鋒' };
+    else if (m === 1) e.intent = { ...mkBuff(e._eclipseAwakened ? 2 : 1), blk: scaleEnemyBlock(e, hard ? 13 : 10), label: `曜日蓄鋒 +${e._eclipseAwakened ? 2 : 1}力`, skillName: '曜日蓄鋒' };
     else e.intent = mkAtk(hard ? 22 : 16, 1, true);
   } else if (e.behavior === 'hc_boss_twin_moon') {
     const hard = G.ascension >= 4;
+    const shield = scaleEnemyBlock(e, hard ? 11 : 8);
     const m = (step - 1) % 3;
     if (m === 0) e.intent = {
-      ...mkDebuff({ skillName: '月幕結界', status: 'st_corrupt', statusDest: 'discard', tip: `全體友軍獲得 ${hard ? 11 : 8} 格擋，並塞入「竄改封包」至棄牌堆` }),
-      allAllyBlock: hard ? 11 : 8, label: `全體盾+${hard ? 11 : 8}`
+      ...mkDebuff({ skillName: '月幕結界', status: 'st_corrupt', statusDest: 'discard', tip: `全體友軍獲得 ${shield} 格擋，並塞入「竄改封包」至棄牌堆` }),
+      allAllyBlock: shield, label: `全體盾+${shield}`
     };
     else if (m === 1) e.intent = mkDebuff({ skillName: '月蝕低語', weak: 1, frail: 1, tip: '施加 1 層虛弱與 1 層脆弱' });
     else e.intent = { ...mkAtk(hard ? 7 : 5, 2), allAllyStr: 1 };
@@ -23343,6 +24315,7 @@ function tickIncenseBurner() {
 }
 
 async function startCombatFromSnapshot(roomData) {
+  MP.introWaiter?.finish(false);
   const token = ++actionToken;
   isBusy = true;
   cancelCardDrag();
@@ -23358,6 +24331,10 @@ async function startCombatFromSnapshot(roomData) {
   const mpCanonical = !!roomData._mpCanonical;
   enemies.forEach(e => {
     if (mpCanonical) {
+      if (G.isMultiplayer) {
+        e.imprint = 0;
+        e.stolenGold = e.stolenGoldByPlayer?.[MP.playerId] || 0;
+      }
       if (e.behavior !== 'boss_ddos') delete e.coreProtocol;
       if (e.behavior !== 'hc_boss_automaton') delete e.clockCharge;
       if (e.id === 'en_final_boss' && typeof preloadLeeCombatVoices === 'function') preloadLeeCombatVoices();
@@ -23489,6 +24466,7 @@ async function startCombatFromSnapshot(roomData) {
     pet: G.relics.includes('rel_black_poodle') ? { hp: 6, maxHp: 6, damage: 6 + Math.floor(combatRng() * 2) } : null,
     facingFlank: enemies.some(e => e.flank === 'right') ? 'right' : null,
     turnNum: 1,
+    _mpTurnInitializedFor: 1,
     energy: startEnergy,
     maxEnergy: G.hero.energy,
     block: startBlock,
@@ -23551,6 +24529,7 @@ async function startCombatFromSnapshot(roomData) {
   if (ewInit) ewInit.dataset.uids = '';
   if (roomData.kind === 'primordial_boss' && enemies[0]) {
     enemies[0]._introHidden = true;
+    if (G.isMultiplayer && MP.connected && !roomData._mpQuietRestore) mpBeginIntroSync(G.combat);
   }
   if (G.isMultiplayer) {
     MP.localTurnEnded = false;
@@ -23567,8 +24546,10 @@ async function startCombatFromSnapshot(roomData) {
   renderCombat();
 
   if (roomData.kind === 'primordial_boss' && enemies[0]) {
+    const intro = MP.introWaiter;
     const ok = await playWangFinalBossIntro(enemies[0], token);
-    if (!ok || token !== actionToken) return;
+    if (!ok || token !== actionToken) { intro?.finish(false); return; }
+    if (intro && (!await intro.localReady() || token !== actionToken || G?.combat !== intro.combat || intro.combat._mpCombatEnded)) return;
   }
 
   const wasApplyingRemote = MP.applyingRemote;
@@ -23584,7 +24565,7 @@ async function startCombatFromSnapshot(roomData) {
     MP.applyingRemote = wasApplyingRemote;
   }
   renderCombat();
-  if (allEnemiesDefeated(enemies)) { isBusy = false; winCombat(); return; }
+  if (canResolveLocalVictory(G.combat)) { isBusy = false; winCombat(); return; }
 
   const isDoubleBoss = (roomData.kind === 'boss' && (G.ascension || 0) >= 5);
   const bannerTitle = G.tutorial ? '實戰教學'
@@ -25277,13 +26258,15 @@ async function triggerCombatDefeat(token = actionToken) {
       }
       return;
     }
+    mpSyncLocalState(true);
     if (MP.isHost && MP.connected) {
-      mpSend({ type: 'COMBAT_RELAY', event: 'RUN_ENDED', payload: { victory: false, reason: 'wipe', floor: G.floor, act: G.act } });
+      if (MP.room) MP.room.status = 'ended';
+      mpSend({ type: 'COMBAT_RELAY', event: 'RUN_ENDED', payload: { victory: false, reason: 'wipe', endingKind: 'wipe', towerKnockdown: false, floor: G.floor, act: G.act } });
     }
   }
   isBusy = true;
   await playHeroDeathAnimation(token);
-  if (token !== actionToken) return;
+  if (token !== actionToken || !G || G.runRecorded || G.combat?._mpCombatEnded) return;
   isBusy = false;
   showEnding(false);
 }
@@ -25696,22 +26679,94 @@ function startWangBossAuraLoop(canvas) {
   requestAnimationFrame(loop);
 }
 
-async function playInquisitorScaleCutin(token = actionToken) {
+async function playInquisitorScaleCutin(token = actionToken, opts = {}) {
+  const limit = Number(opts.limit) || 12;
+  const isMp = !!opts.isMultiplayer;
+  const partyCount = Math.max(1, Math.min(4, Math.floor(Number(opts.partyCount) || (isMp ? Math.max(2, Math.round(limit / 12)) : 1))));
   if (typeof document === 'undefined' || !document.body) return token === actionToken;
   const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const waitMs = reduced ? 560 : (fastModeEnabled ? 960 : 1700);
   const uid = 'inqSc_' + (++aesVfxUid);
+  const ROMAN_LIMITS = { 12: 'XII', 24: 'XXIV', 36: 'XXXVI', 48: 'XLVIII' };
+  const romanNum = ROMAN_LIMITS[limit] || String(limit);
+  const weightSpec = ({
+    3: { halfTop: 15, halfBot: 23, fontSize: 15.2, ls: '0.8px', y: 161.8 },
+    4: { halfTop: 17.5, halfBot: 25.5, fontSize: 13.6, ls: '0.4px', y: 161.2 },
+    5: { halfTop: 20, halfBot: 29, fontSize: 11.4, ls: '0.2px', y: 160.5 },
+    6: { halfTop: 22.5, halfBot: 31.5, fontSize: 10.4, ls: '0.1px', y: 160.2 }
+  })[Math.min(6, Math.max(3, romanNum.length))] || { halfTop: 19, halfBot: 27, fontSize: 12, ls: '0.3px', y: 161 };
+  const wLTop = (296 - weightSpec.halfTop).toFixed(1);
+  const wRTop = (296 + weightSpec.halfTop).toFixed(1);
+  const wLBot = (296 - weightSpec.halfBot).toFixed(1);
+  const wRBot = (296 + weightSpec.halfBot).toFixed(1);
+  const wInnerLTop = (296 - weightSpec.halfTop + 3.2).toFixed(1);
+  const wInnerRTop = (296 + weightSpec.halfTop - 3.2).toFixed(1);
+  const wInnerLBot = (296 - weightSpec.halfBot + 3.6).toFixed(1);
+  const wInnerRBot = (296 + weightSpec.halfBot - 3.6).toFixed(1);
+
   const ticks = Array.from({ length: 12 }, (_, idx) => {
     const a = (idx * 30 - 90) * Math.PI / 180;
-    const x1 = (180 + Math.cos(a) * 96).toFixed(1);
-    const y1 = (128 + Math.sin(a) * 96).toFixed(1);
-    const x2 = (180 + Math.cos(a) * (idx % 3 === 0 ? 112 : 106)).toFixed(1);
-    const y2 = (128 + Math.sin(a) * (idx % 3 === 0 ? 112 : 106)).toFixed(1);
-    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${idx === 0 ? '#fef08a' : '#eab308'}" stroke-width="${idx % 3 === 0 ? 3.2 : 2}" stroke-linecap="round"/>`;
+    const major = idx % 3 === 0;
+    const x1 = (180 + Math.cos(a) * (major ? 93 : 96)).toFixed(1);
+    const y1 = (128 + Math.sin(a) * (major ? 93 : 96)).toFixed(1);
+    const x2 = (180 + Math.cos(a) * (major ? 113 : 106)).toFixed(1);
+    const y2 = (128 + Math.sin(a) * (major ? 113 : 106)).toFixed(1);
+    const subA = ((idx * 30 + 15) - 90) * Math.PI / 180;
+    const px = (180 + Math.cos(subA) * 102.5).toFixed(1);
+    const py = (128 + Math.sin(subA) * 102.5).toFixed(1);
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${idx === 0 ? '#fef08a' : (major ? '#facc15' : '#eab308')}" stroke-width="${major ? 3.2 : 1.9}" stroke-linecap="round"/>`
+      + (isMp ? `<circle cx="${px}" cy="${py}" r="1.4" fill="#fde68a" fill-opacity="0.72"/>` : '');
   }).join('');
 
+  const covenantHalo = isMp ? (() => {
+    const dividers = Array.from({ length: partyCount }, (_, idx) => {
+      const a = (idx * (360 / partyCount) - 90) * Math.PI / 180;
+      const cos = Math.cos(a), sin = Math.sin(a);
+      const x1 = (180 + cos * 110).toFixed(1), y1 = (128 + sin * 110).toFixed(1);
+      const x2 = (180 + cos * 131).toFixed(1), y2 = (128 + sin * 131).toFixed(1);
+      const nx = (180 + cos * 121).toFixed(1), ny = (128 + sin * 121).toFixed(1);
+      const tx = -sin * 3.8, ty = cos * 3.8;
+      const dx1 = (180 + cos * 126.2).toFixed(1), dy1 = (128 + sin * 126.2).toFixed(1);
+      const dx2 = (180 + cos * 115.8).toFixed(1), dy2 = (128 + sin * 115.8).toFixed(1);
+      const dp = `${dx1},${dy1} ${(Number(nx) + tx).toFixed(1)},${(Number(ny) + ty).toFixed(1)} ${dx2},${dy2} ${(Number(nx) - tx).toFixed(1)},${(Number(ny) - ty).toFixed(1)}`;
+      return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fde047" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.88"/>`
+        + `<polygon points="${dp}" fill="#fef08a" stroke="#991b1b" stroke-width="1"/>`;
+    }).join('');
+    return `
+        <g class="inq-covenant-halo">
+          <circle cx="180" cy="128" r="121" fill="none" stroke="rgba(253,224,71,0.58)" stroke-width="1.6"/>
+          <circle cx="180" cy="128" r="128" fill="none" stroke="rgba(248,113,113,0.46)" stroke-width="1.4" stroke-dasharray="3 5"/>
+          <circle cx="180" cy="128" r="72" fill="none" stroke="rgba(250,204,21,0.28)" stroke-width="1.2" stroke-dasharray="4 4"/>
+          ${dividers}
+        </g>`;
+  })() : '';
+
+  const leftCrystals = ({
+    1: `
+          <polygon points="50,172 60,148 70,172" fill="#7dd3fc" stroke="#e0f2fe" stroke-width="1.5"/>
+          <polygon points="56,172 60,152 64,172" fill="#e0f2fe" fill-opacity="0.45"/>
+          <polygon points="67,172 75,156 83,172" fill="#bae6fd" stroke="#e0f2fe" stroke-width="1.3"/>`,
+    2: `
+          <polygon points="44,172 54,146 64,172" fill="#7dd3fc" stroke="#e0f2fe" stroke-width="1.5"/>
+          <polygon points="51,172 54,151 58,172" fill="#e0f2fe" fill-opacity="0.5"/>
+          <polygon points="63,172 73,149 83,172" fill="#a5b4fc" stroke="#e0e7ff" stroke-width="1.5"/>
+          <polygon points="70,172 73,154 77,172" fill="#eef2ff" fill-opacity="0.45"/>`,
+    3: `
+          <polygon points="39,172 48,150 57,172" fill="#7dd3fc" stroke="#e0f2fe" stroke-width="1.4"/>
+          <polygon points="54,172 64,142 74,172" fill="#a5b4fc" stroke="#e0e7ff" stroke-width="1.5"/>
+          <polygon points="60,172 64,148 68,172" fill="#eef2ff" fill-opacity="0.5"/>
+          <polygon points="71,172 80,152 89,172" fill="#fde68a" stroke="#fef9c3" stroke-width="1.4"/>`,
+    4: `
+          <polygon points="35,172 44,151 53,172" fill="#7dd3fc" stroke="#e0f2fe" stroke-width="1.4"/>
+          <polygon points="47,172 56,143 65,172" fill="#a5b4fc" stroke="#e0e7ff" stroke-width="1.4"/>
+          <polygon points="62,172 71,145 80,172" fill="#fde68a" stroke="#fef9c3" stroke-width="1.4"/>
+          <polygon points="75,172 84,152 93,172" fill="#99f6e4" stroke="#ecfeff" stroke-width="1.4"/>
+          <polygon points="53,172 56,149 60,172" fill="#eef2ff" fill-opacity="0.46"/>
+          <polygon points="68,172 71,150 75,172" fill="#fffbeb" fill-opacity="0.44"/>`
+  })[partyCount];
+
   const wrap = document.createElement('div');
-  wrap.className = 'inquisitor-scale-cutin';
+  wrap.className = 'inquisitor-scale-cutin' + (isMp ? ' is-mp-verdict' : '');
   wrap.setAttribute('aria-hidden', 'true');
   wrap.innerHTML = `
     <div class="inq-scale-stage">
@@ -25720,8 +26775,8 @@ async function playInquisitorScaleCutin(token = actionToken) {
       <svg class="inq-scale-svg" viewBox="0 0 360 280">
         <defs>
           <radialGradient id="${uid}_aura" cx="50%" cy="46%" r="52%">
-            <stop offset="0%" stop-color="#fde047" stop-opacity="0.46"/>
-            <stop offset="54%" stop-color="#991b1b" stop-opacity="0.28"/>
+            <stop offset="0%" stop-color="#fde047" stop-opacity="${isMp ? '0.56' : '0.46'}"/>
+            <stop offset="52%" stop-color="#991b1b" stop-opacity="${isMp ? '0.36' : '0.28'}"/>
             <stop offset="100%" stop-color="#090407" stop-opacity="0"/>
           </radialGradient>
           <linearGradient id="${uid}_gold" x1="0" y1="0" x2="1" y2="1">
@@ -25734,14 +26789,20 @@ async function playInquisitorScaleCutin(token = actionToken) {
             <stop offset="55%" stop-color="#7f1d1d"/>
             <stop offset="100%" stop-color="#2b070b"/>
           </linearGradient>
+          <filter id="${uid}_glow" x="-25%" y="-25%" width="150%" height="150%">
+            <feGaussianBlur stdDeviation="2.2" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
         </defs>
 
         <!-- 哥德十二時針玫瑰窗光環 -->
-        <circle cx="180" cy="128" r="126" fill="url(#${uid}_aura)"/>
+        <circle cx="180" cy="128" r="${isMp ? 132 : 126}" fill="url(#${uid}_aura)"/>
+        ${covenantHalo}
         <g class="inq-rose-halo">
-          <circle cx="180" cy="128" r="112" fill="none" stroke="rgba(234,179,8,0.52)" stroke-width="2"/>
-          <circle cx="180" cy="128" r="95" fill="none" stroke="rgba(254,240,138,0.42)" stroke-width="1.5" stroke-dasharray="7 6"/>
-          <polygon points="180,20 274,128 180,236 86,128" fill="none" stroke="rgba(220,38,38,0.34)" stroke-width="1.8"/>
+          <circle cx="180" cy="128" r="112" fill="none" stroke="rgba(234,179,8,${isMp ? '0.68' : '0.52'})" stroke-width="2"/>
+          <circle cx="180" cy="128" r="95" fill="none" stroke="rgba(254,240,138,${isMp ? '0.54' : '0.42'})" stroke-width="1.5" stroke-dasharray="7 6"/>
+          <polygon points="180,20 274,128 180,236 86,128" fill="none" stroke="rgba(220,38,38,${isMp ? '0.46' : '0.34'})" stroke-width="1.8"/>
+          ${isMp ? '<polygon points="104,52 256,52 256,204 104,204" fill="none" stroke="rgba(250,204,21,0.22)" stroke-width="1.3"/>' : ''}
           ${ticks}
         </g>
 
@@ -25763,23 +26824,24 @@ async function playInquisitorScaleCutin(token = actionToken) {
           <line x1="64" y1="96" x2="92" y2="174" stroke="#fde047" stroke-width="2.2"/>
           <path d="M26 174 H102 Q88 198 64 200 Q40 198 26 174 Z" fill="url(#${uid}_gold)" stroke="#fef9c3" stroke-width="2.2"/>
           <path d="M32 174 H96" stroke="#fffbeb" stroke-width="2.4" stroke-linecap="round"/>
-          <!-- 左盤輕量明文晶體 -->
-          <polygon points="52,172 60,152 68,172" fill="#7dd3fc" stroke="#e0f2fe" stroke-width="1.5"/>
-          <polygon points="68,172 75,158 82,172" fill="#bae6fd" stroke="#e0f2fe" stroke-width="1.3"/>
+          <!-- 左盤輕量明文晶體（依共鬥人數分層） -->
+          <g filter="url(#${uid}_glow)">${leftCrystals}</g>
         </g>
 
-        <!-- 右秤盤（XII 律法砝碼墜落，重壓下沉） -->
+        <!-- 右秤盤（動態羅馬數字律法砝碼墜落，重壓下沉） -->
         <g class="inq-pan-right">
           <line x1="296" y1="96" x2="268" y2="174" stroke="#fde047" stroke-width="2.2"/>
           <line x1="296" y1="96" x2="296" y2="174" stroke="rgba(254,240,138,0.7)" stroke-width="1.6"/>
           <line x1="296" y1="96" x2="324" y2="174" stroke="#fde047" stroke-width="2.2"/>
           <path d="M258 174 H334 Q320 198 296 200 Q272 198 258 174 Z" fill="url(#${uid}_gold)" stroke="#fef9c3" stroke-width="2.2"/>
           <path d="M264 174 H328" stroke="#fffbeb" stroke-width="2.4" stroke-linecap="round"/>
-          <!-- 墜落的十二印記審判砝碼 -->
+          <!-- 墜落的動態印記審判砝碼 -->
           <g class="inq-weight-drop">
-            <polygon points="282,136 310,136 318,172 274,172" fill="url(#${uid}_crimson)" stroke="#fde047" stroke-width="2.4"/>
-            <circle cx="296" cy="132" r="6" fill="none" stroke="#fde047" stroke-width="2.4"/>
-            <text x="296" y="162" text-anchor="middle" fill="#fef08a" font-size="16" font-weight="900" font-family="Georgia,serif">XII</text>
+            <polygon points="${wLTop},136 ${wRTop},136 ${wRBot},172 ${wLBot},172" fill="url(#${uid}_crimson)" stroke="#fde047" stroke-width="2.4" stroke-linejoin="round"/>
+            <polygon points="${wInnerLTop},139.5 ${wInnerRTop},139.5 ${wInnerRBot},168.5 ${wInnerLBot},168.5" fill="none" stroke="rgba(254,240,138,0.44)" stroke-width="1"/>
+            <circle cx="296" cy="131.5" r="6" fill="none" stroke="#fde047" stroke-width="2.4"/>
+            ${isMp ? '<circle cx="296" cy="131.5" r="2.2" fill="#fef08a"/>' : ''}
+            <text x="296" y="${weightSpec.y}" text-anchor="middle" fill="#fef08a" stroke="#3b0710" stroke-width="2.4" paint-order="stroke" font-size="${weightSpec.fontSize}" font-weight="900" font-family="Georgia,serif" letter-spacing="${weightSpec.ls}">${romanNum}</text>
           </g>
         </g>
 
@@ -25801,10 +26863,16 @@ async function playInquisitorScaleCutin(token = actionToken) {
       </svg>
     </div>
     <div class="inq-scale-banner">
-      <div class="inq-scale-kicker">大教堂審判官 · 律法裁決</div>
+      <div class="inq-scale-kicker"></div>
       <div class="inq-scale-title">⚖ 明 文 天 秤 ⚖</div>
-      <div class="inq-scale-sub">累計 12 張牌觸發 · 強制結束回合 · 力量 +1</div>
+      <div class="inq-scale-sub">${isMp ? '全隊' : ''}累計 ${limit} 張牌觸發 · 強制結束回合 · 力量 +1</div>
     </div>`;
+  const kicker = wrap.querySelector('.inq-scale-kicker');
+  if (kicker) {
+    kicker.textContent = isMp && opts.triggerName
+      ? `律法裁決 · ${partyCount} 人共鬥 · ${String(opts.triggerName)} 觸發`
+      : (isMp ? `大教堂審判官 · ${partyCount} 人共鬥 · 律法裁決` : '大教堂審判官 · 律法裁決');
+  }
   document.body.appendChild(wrap);
   await sleep(waitMs);
   wrap.remove();
@@ -27736,15 +28804,21 @@ function showEnemyHoverInfo(e, unitEl) {
 
   // 卡片 2：敵人特性卡 (仿圖1 下方卡片)
   const tr = ENEMY_TRAIT_INFO[e.behavior];
-  if (tr) cards.push({ title: `${e.name} · ${tr.title}`, icon: tr.icon, body: tr.desc });
+  if (tr) {
+    const body = G.isMultiplayer && e.behavior === 'hc_pickpocket'
+      ? '每次攻擊各偷取最多 10 金幣。任一人被偷滿 20 金幣或竊取兩次後，牠會架盾並在下回合逃跑。逃跑前擊殺可各自奪回失金。'
+      : tr.desc.replace(/(\d+)(?=(?:<\/span>)? 點?格擋)/g, n => scaleEnemyBlock(e, Number(n)));
+    cards.push({ title: `${e.name} · ${tr.title}`, icon: tr.icon, body: body + poodleCapText(e) });
+  }
 
   // 卡片 3+：敵人目前身上的狀態效果（與狀態徽章使用完全對應之獨立圖示）
   const eTipIco = (k) => `<span class="sts-tip-ico">${getStatusIconSVG(k)}</span>`;
-  if (e.hasImprint) cards.push({ title: `刻印 (+${(e.imprint || 0) * 10}%)`, icon: eTipIco('imprint'), body: `你本回合每打出 1 張牌，此敵人受到的傷害增加 <span class="hl-b">10%</span>（目前 <span class="hl-r">+${(e.imprint || 0) * 10}%</span>，回合結束後清零）。` });
+  if (e.hasImprint) cards.push({ title: `${G.isMultiplayer ? '個人刻印' : '刻印'} (+${(e.imprint || 0) * 10}%)`, icon: eTipIco('imprint'), body: `你本回合每打出 1 張牌，此敵人受到的傷害增加 <span class="hl-b">10%</span>（目前 <span class="hl-r">+${(e.imprint || 0) * 10}%</span>，回合結束後清零）。` });
   if (e.behavior === 'hc_boss_inquisitor') {
+    const limit = inquisitorDisplayLimit(e);
     const cnt = e.inquisitorCount || 0;
     const hasteState = e._inquisitorHasteUsed ? '（已觸發）' : '（未觸發）';
-    cards.push({ title: `明文天秤 (${cnt}/12)`, icon: eTipIco('inquisitor'), body: `你累計每打出 <span class="hl-y">12</span> 張牌，立即強制結束回合並使審判官獲得 <span class="hl-r">+1 力量</span>（目前 <span class="hl-b">${cnt}/12</span>）。生命首次低於 50% 時觸發【律法回溯】回至半血、清負面並獲得格擋${hasteState}。擊破其格擋觸發【法典動搖】施加 1 層虛弱（每回合限 1 次）。` });
+    cards.push({ title: `明文天秤 (${cnt}/${limit})`, icon: eTipIco('inquisitor'), body: `${limit > 12 ? '全隊' : '你'}累計每打出 <span class="hl-y">${limit}</span> 張牌，立即強制結束回合並使審判官獲得 <span class="hl-r">+1 力量</span>（目前 <span class="hl-b">${cnt}/${limit}</span>）。生命首次低於 50% 時觸發【律法回溯】回至半血、清負面並獲得格擋${hasteState}。擊破其格擋觸發【法典動搖】施加 1 層虛弱（每回合限 1 次）。` });
   }
   if (typeof e.clockCharge === 'number') cards.push({ title: `發條充能 (${e.clockCharge}/3)`, icon: eTipIco('clock_charge'), body: `充能達到 <span class="hl-b">3/3</span> 時，下回合必釋放毀滅重擊「鐘塔大崩鳴」，隨後歸零並自陷 2 層易傷。` });
   if (e.intangible > 0) cards.push({ title: '無實體', icon: eTipIco('intangible'), body: `當前回合受到的所有傷害均降為 <span class="hl-b">1</span>（剩餘 <span class="hl-b">${e.intangible}</span> 回合，回合結束減少 1 層）。` });
@@ -27760,7 +28834,7 @@ function showEnemyHoverInfo(e, unitEl) {
       cards.push({ title: `安全碼 (${e.safetyCode})`, icon: eTipIco('safety_code'), body: `受到傷害時，將傷害降為 <span class="hl-b">1</span>，並減少 <span class="hl-y">1</span> 層安全碼（剩餘 <span class="hl-b">${e.safetyCode}</span> 層）。` });
     }
   }
-  if (e.stolenGold > 0) cards.push({ title: `竊金 (${e.stolenGold}/20G)`, icon: eTipIco('stolen'), body: `已偷走你的 <span class="hl-y">${e.stolenGold}</span> 金幣；偷滿 <span class="hl-r">20 金幣</span>便會架盾準備烙跑，趁逃跑前擊殺即可全額奪回！` });
+  if (e.stolenGold > 0) cards.push({ title: `${G.isMultiplayer ? '個人失金' : '竊金'} (${e.stolenGold}/20G)`, icon: eTipIco('stolen'), body: `已偷走你的 <span class="hl-y">${e.stolenGold}</span> 金幣；${G.isMultiplayer ? '任一人被偷滿 20 金幣或竊取兩次' : '偷滿 20 金幣'}便會架盾準備烙跑，趁逃跑前擊殺即可全額奪回！` });
   if (e.str) cards.push({ title: '力量', icon: eTipIco('str'), body: strengthDescription(e.str) });
 
   const pop = document.getElementById('sts-info-popup');
@@ -27776,7 +28850,7 @@ function showEnemyHoverInfo(e, unitEl) {
 function getStatusIconSVG(key) {
   const icons = {
     core_protocol: `<circle cx="12" cy="12" r="9" fill="#183249" stroke="#7dd3fc" stroke-width="1.8"/><path d="m13 5-5 8h5l-2 6 6-8h-5z" fill="#fde68a"/>`,
-    pugnacious: `<path d="M6 17c0-4 3-6 6-6s6 2 6 6c0 4-4 4-6 2-2 2-6 2-6-2Z" fill="#fbbf24"/><g fill="#fde68a"><circle cx="4.5" cy="10" r="2.3"/><circle cx="9.5" cy="6" r="2.4"/><circle cx="14.5" cy="6" r="2.4"/><circle cx="19.5" cy="10" r="2.3"/></g>`,
+    pugnacious: `<path d="M6.2 16.8c0-3.7 2.7-5.6 5.8-5.6s5.8 1.9 5.8 5.6c0 3.6-3.7 3.8-5.8 2-2.1 1.8-5.8 1.6-5.8-2Z" fill="#d97706" stroke="#fef08a" stroke-width="1.3" stroke-linejoin="round"/><g fill="#f59e0b" stroke="#fef08a" stroke-width="1.1"><circle cx="4.8" cy="10.3" r="2.1"/><circle cx="9.4" cy="6.3" r="2.2"/><circle cx="14.6" cy="6.3" r="2.2"/><circle cx="19.2" cy="10.3" r="2.1"/></g>`,
     exploit_weakness: `<path d="M12 2 14 8 20 10 14 13 12 21 9 14 3 12 9 9Z" fill="#b184f4" stroke="#f1d0fe" stroke-width="1.5"/><path d="m18 3 1 3 3 1-3 1-1 3-1-3-3-1 3-1Z" fill="#ffe2a2"/>`,
     draw_locked: `<rect x="5" y="2.5" width="14" height="19" rx="2" fill="#334155" stroke="#e2e8f0" stroke-width="1.6"/><path d="m7 7 10 10m0-10L7 17" stroke="#ff555e" stroke-width="3.2" stroke-linecap="round"/>`,
     overload: `<rect x="4" y="5.5" width="4.5" height="13" rx="1.4" fill="#0284c7" stroke="#bae6fd" stroke-width="1.3"/><rect x="15.5" y="5.5" width="4.5" height="13" rx="1.4" fill="#0284c7" stroke="#bae6fd" stroke-width="1.3"/><path d="M8.5 9.5 L12 7 L11 12 L15.5 9.5 M8.5 14.5 L12.5 12 L11.5 17 L15.5 14.5" fill="none" stroke="#fde047" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>`,
@@ -27974,24 +29048,93 @@ function releasePuppets(C, e, el) {
   }
 }
 
-function hitEnemy(e, dmg, ignoreBlock = false, isAttack = false, includesWeakBonus = false, vfxStyle = 'slash') {
+function showPendulumBreak(el, resisted) {
+  popUnitText(el, resisted ? '⚙️ 人工製品抵禦!' : '🔔 破盾失衡！易傷 +1', resisted ? '#fde047' : '#fbbf24');
+}
+
+function breakSentinelPendulum(e, el) {
+  if (e.behavior !== 'hc_sentinel' || e._pendulumBroken) return;
+  e._pendulumBroken = true;
+  const resisted = e.artifact > 0;
+  if (resisted) e.artifact--;
+  else e.vuln = (e.vuln || 0) + 1;
+  showPendulumBreak(el, resisted);
+}
+
+const MP_POODLE_PUGNACIOUS_CAP = 4;
+
+function poodleCapText(e, inCombat = true) {
+  if (e.behavior !== 'black_poodle' || !G?.isMultiplayer || !MP.connected) return '';
+  const progress = inCombat ? `（本回合已觸發 ${e._poodlePugnaciousTurnCount || 0}/${MP_POODLE_PUGNACIOUS_CAP} 次）` : '';
+  return `多人模式每回合最多觸發 ${MP_POODLE_PUGNACIOUS_CAP} 次${progress}。`;
+}
+
+function triggerPoodlePugnacious(e, el) {
+  let progress = '';
+  if (G.isMultiplayer && MP.connected) {
+    const count = e._poodlePugnaciousTurnCount || 0;
+    if (count >= MP_POODLE_PUGNACIOUS_CAP) return;
+    e._poodlePugnaciousTurnCount = count + 1;
+    progress = ` (${count + 1}/${MP_POODLE_PUGNACIOUS_CAP})`;
+  }
+  e.str++;
+  popUnitText(el, '好戰 · 力量 +1' + progress, '#fbbf24');
+}
+
+async function drawCipherWedgeCard(C, token) {
+  if (!C.riftEyeActive && !C.drawLocked) await drawCardsAnimated(1, token);
+  if (token !== actionToken || G?.combat !== C || C._mpCombatEnded) return;
+  renderCombat();
+  mpSyncLocalState(true);
+}
+
+function triggerCipherWedge(C, { fromAllyName = null, immediateDraw = false } = {}) {
+  if (!C || C.cipherWedgeUsed || !G?.relics?.includes('rel_cipher_wedge') || G.hp <= 0 || MP.localDowned) return false;
+  C.cipherWedgeUsed = true;
+  const hero = document.getElementById('hero-unit');
+  const label = fromAllyName ? `${fromAllyName} 破陣共振` : '破陣';
+  if (G.isMultiplayer && (MP.localTurnEnded || C.resolvingRound || C.beforeEnemyPhase)) {
+    C.nextTurnExtraEnergy = (C.nextTurnExtraEnergy || 0) + 1;
+    C.nextTurnExtraDraw = (C.nextTurnExtraDraw || 0) + 1;
+    popUnitText(hero, `🧩 ${label} · ⏳ 下回 +1能 +1牌`, '#fbbf24');
+    showFsToast(`🧩 ${fromAllyName ? '隊友 ' + fromAllyName : '你'} 打破敵人格擋！破陣楔將於下回合 +1 能量並抽 1 牌`);
+    return true;
+  }
+  C.energy += 1;
+  popUnitText(hero, `🧩 ${label} +1能 +1牌`, '#fbbf24');
+  pulseAura(hero, 'aura-pulse-gold');
+  if (fromAllyName) showFsToast(`🧩 ${fromAllyName} 打破敵人格擋！觸發【破陣楔】+1 能量、抽 1 牌`);
+  if (immediateDraw) void drawCipherWedgeCard(C, actionToken);
+  else C.pendingCardDraw = (C.pendingCardDraw || 0) + 1;
+  return true;
+}
+
+function mpHostBlockBroken(C, e, breakerId, breakerName) {
+  const ally = breakerId !== MP.playerId;
+  triggerCipherWedge(C, { fromAllyName: ally ? breakerName : null, immediateDraw: ally });
+  mpSend({ type: 'COMBAT_RELAY', event: 'ENEMY_BLOCK_BROKEN', echo: false,
+    payload: { combatSeed: C.combatSeed, uid: e.uid, enemyName: e.name, breakerId, breakerName } });
+}
+
+function hitEnemy(e, dmg, ignoreBlock = false, isAttack = false, includesWeakBonus = false, vfxStyle = 'slash', killClaim = null) {
   if (!e || e.hp <= 0 || e.escaped) return;
   const mpSnap = (G && G.isMultiplayer && MP.connected && !MP.applyingRemote)
-    ? { hp: e.hp, block: e.block, safety: e.safetyCode || 0, inv: e.invincibleLeft || 0, str: e.str || 0 }
+    ? { hp: e.hp, block: e.block, safety: e.safetyCode || 0, inv: e.invincibleLeft || 0, str: e.str || 0, killClaim }
     : null;
   const el = document.getElementById('enemy-' + e.uid);
   if (isAttack && G && G.combat && G.combat.powerDesPivotBlock > 0) {
     gainPlayerBlock(G.combat, G.combat.powerDesPivotBlock);
   }
   if (isAttack && e.behavior === 'black_poodle' && dmg > 0) {
-    e.str++;
-    popUnitText(el, '好戰 · 力量 +1', '#fbbf24');
+    if (mpSnap) mpSnap.poodleHit = true;
+    triggerPoodlePugnacious(e, el);
   }
   if (isAttack && e.behavior === 'hc_knight' && !e._armorTriggeredThisTurn && dmg > 0) {
     e._armorTriggeredThisTurn = true;
-    e.block += 3;
-    if (mpSnap) mpSnap.armorGain = 3;
-    popUnitText(el, '🛡️ 明文鋼鎧 +3盾', '#38bdf8');
+    const armor = scaleEnemyBlock(e, 3);
+    e.block += armor;
+    if (mpSnap) mpSnap.armorGain = armor;
+    popUnitText(el, `🛡️ 明文鋼鎧 +${armor}盾`, '#38bdf8');
   }
   let rem = includesWeakBonus ? dmg : Math.floor(dmg * weakEnemyDamageMultiplier(e, G.combat) * imprintEnemyDamageMultiplier(e));
   if (e.intangible > 0 && rem > 1) rem = 1;
@@ -28000,22 +29143,17 @@ function hitEnemy(e, dmg, ignoreBlock = false, isAttack = false, includesWeakBon
     e.block -= abs; rem -= abs;
     const C = G.combat;
     if (e.block === 0) {
-      if (e.behavior === 'hc_sentinel' && !e._pendulumBroken) {
+      if ((!G.isMultiplayer || MP.isHost || !MP.connected) && e.behavior === 'hc_sentinel' && !e._pendulumBroken) {
         e._pendulumBroken = true;
-        applyEnemyDebuff(e, 'vuln', 1);
-        popUnitText(el, '🔔 破盾失衡！易傷 +1', '#fbbf24');
+        if (applyEnemyDebuff(e, 'vuln', 1)) showPendulumBreak(el, false);
       }
-      if (e.behavior === 'hc_boss_inquisitor' && !e._inquisitorBrokenThisTurn) {
+      if ((!G.isMultiplayer || MP.isHost || !MP.connected) && e.behavior === 'hc_boss_inquisitor' && !e._inquisitorBrokenThisTurn) {
         e._inquisitorBrokenThisTurn = true;
         applyEnemyDebuff(e, 'weak', 1);
         popUnitText(el, '⚖️ 法典動搖！虛弱 +1', '#f0abfc');
       }
-      if (C && !C.cipherWedgeUsed && G.relics.includes('rel_cipher_wedge')) {
-        C.cipherWedgeUsed = true;
-        C.energy += 1;
-        C.pendingCardDraw += 1;
-        popUnitText(document.getElementById('hero-unit'), '🧩 破陣 +1能 +1牌', '#fbbf24');
-      }
+      if (!G.isMultiplayer || !MP.connected) triggerCipherWedge(C);
+      else if (MP.isHost) mpHostBlockBroken(C, e, MP.playerId, MP.localName || '房主');
     }
   }
   if (vfxStyle === 'poison') spawnPoisonSplashVfx(el, rem >= 8);
@@ -28026,6 +29164,10 @@ function hitEnemy(e, dmg, ignoreBlock = false, isAttack = false, includesWeakBon
     return;
   }
   if (rem > 0 && (e.safetyCode || 0) > 0) {
+    if (mpSnap) {
+      mpSnap.rawHp = rem;
+      mpSnap.hitSafety = true;
+    }
     rem = 1;
     e.safetyCode--;
     if (e.endingDominion) {
@@ -28052,19 +29194,15 @@ function hitEnemy(e, dmg, ignoreBlock = false, isAttack = false, includesWeakBon
     e.hp = Math.max(0, e.hp - rem);
     if (e.hp === 0 && hpBefore > 0) {
       const C = G.combat;
-      if (e.stolenGold > 0) {
-        G.gold += e.stolenGold;
-        popUnitText(el, `💰 奪回 ${e.stolenGold}G`, '#fde047');
-        e.stolenGold = 0;
-        updateTopBar();
-      }
+      refundStolenGold(e, el);
       const mpHostAuth = !G.isMultiplayer || MP.isHost || !MP.connected;
       if (mpHostAuth && C && e.id && e.id.startsWith('en_hc_council_')) {
         C.enemies.forEach(other => {
           if (other !== e && other.hp > 0 && other.id && other.id.startsWith('en_hc_council_')) {
             other.str += 1;
-            other.block += 6;
-            popUnitText(document.getElementById('enemy-' + other.uid), '🤝 同盟誓約 +1力 +6盾', '#fbbf24');
+            const shield = scaleEnemyBlock(other, 6);
+            other.block += shield;
+            popUnitText(document.getElementById('enemy-' + other.uid), `🤝 同盟誓約 +1力 +${shield}盾`, '#fbbf24');
           }
         });
         if (G.isMultiplayer && MP.isHost && MP.connected) mpScheduleEnemySync(true);
@@ -28077,10 +29215,11 @@ function hitEnemy(e, dmg, ignoreBlock = false, isAttack = false, includesWeakBon
             other._eclipseAwakened = true;
             other.weak = other.vuln = other.poison = 0;
             other.str += 2;
-            other.block += 14;
+            const shield = scaleEnemyBlock(other, 14);
+            other.block += shield;
             const otherEl = document.getElementById('enemy-' + other.uid);
             syncBossVisualStates(other, otherEl);
-            popUnitText(otherEl, '🌗 日蝕覺醒！+2力 +14盾', '#f472b6');
+            popUnitText(otherEl, `🌗 日蝕覺醒！+2力 +${shield}盾`, '#f472b6');
             playBossFieldEffect('twin_eclipse', otherEl, actionToken);
           }
         });
@@ -28219,6 +29358,10 @@ function gainPlayerBlock(C, amount) {
   if (C.powerBlockDamage > 0) damageRandomEnemy(C, C.powerBlockDamage);
 }
 
+function isCombatChoiceCurrent(C, token) {
+  return token === actionToken && currentScreenId === 'scr-combat' && G?.combat === C && !C._mpCombatEnded;
+}
+
 function chooseCombatCard(title, cards, optional = false) {
   if (!cards.length) return Promise.resolve(null);
   return new Promise(resolve => {
@@ -28237,6 +29380,24 @@ function chooseCombatCard(title, cards, optional = false) {
       document.getElementById('modal-cards').prepend(done);
     }
   });
+}
+
+function applyRitualDaggerGrowth(C, cardUid, gain, playedCard = null) {
+  // 出牌中的密刃尚未進入消耗堆，同一張物件只加成一次。
+  const copies = new Set([playedCard]);
+  for (const pile of [G.deck, C.hand, C.discardPile, C.drawPile, C.exhaustPile]) {
+    for (const card of pile) if (card.uid === cardUid) copies.add(card);
+  }
+  for (const card of copies) {
+    if (!card) continue;
+    card.ritualBonus = (card.ritualBonus || 0) + gain;
+    card.damage += gain;
+    card.desc = card.desc.replace(/(\d+)(\s*點?傷害)/, `${card.damage}$2`);
+  }
+  const hero = document.getElementById('hero-unit');
+  pulseAura(hero, 'aura-pulse-purple');
+  popUnitText(hero, `🗡️ 儀式密刃永久 +${gain} 傷!`, '#f0abfc');
+  updateTopBar();
 }
 
 function upgradeRandomPermanentCard(C) {
@@ -28467,6 +29628,92 @@ async function triggerAesEndOfTurnNodes(token) {
   }
 }
 
+function mpInquisitorShared() {
+  return G.isMultiplayer && MP.connected && mpOnlinePlayerCount() >= 2;
+}
+
+function inquisitorDisplayLimit(e) {
+  return mpInquisitorShared() ? getInquisitorLimit(e) : 12;
+}
+
+function mpCountInquisitorCard(C, e, playerId, name, defer) {
+  if (e.hp <= 0 || C._mpCombatEnded || C.resolvingRound || C._mpInquisitorVerdictTurn === C.turnNum) return;
+  const limit = getInquisitorLimit(e);
+  e.inquisitorCount = (e.inquisitorCount || 0) + 1;
+  if (e.inquisitorCount < limit) {
+    mpScheduleEnemySync(false);
+    return;
+  }
+  e.inquisitorCount = 0;
+  e.str = (e.str || 0) + 1;
+  C._mpInquisitorVerdictTurn = C.turnNum;
+  const verdict = {
+    combatSeed: C.combatSeed, turnNum: C.turnNum, uid: e.uid, limit,
+    partyCount: Math.max(1, Math.round(limit / 12)),
+    triggerPlayerId: playerId, triggerName: name, enemies: mpSerializeEnemies(C.enemies)
+  };
+  if (defer) {
+    C._mpInquisitorLocked = MP.localTurnEnded = true;
+    C.inquisitorForceEndTurn = verdict;
+    mpUpdateEndTurnButton();
+  } else {
+    mpBroadcastInquisitorVerdict(verdict);
+  }
+}
+
+function mpBroadcastInquisitorVerdict(payload) {
+  mpSend({ type: 'COMBAT_RELAY', event: 'INQUISITOR_VERDICT', echo: false, payload });
+  return mpHandleInquisitorVerdict(payload);
+}
+
+async function mpHandleInquisitorVerdict(payload) {
+  const C = G?.combat;
+  if (!C || C._mpCombatEnded || C._mpVerdictHandledTurn === payload.turnNum || payload.turnNum !== C.turnNum) return;
+  const token = actionToken;
+  const active = () => token === actionToken && G?.combat === C && !C._mpCombatEnded &&
+    C.turnNum === payload.turnNum && !C.resolvingRound;
+  C._mpVerdictHandledTurn = payload.turnNum;
+  C._mpInquisitorLocked = MP.localTurnEnded = true;
+  if (!MP.isHost && Array.isArray(payload.enemies)) mpApplyRemoteEnemies(payload.enemies);
+  if (G?.combat !== C || C._mpCombatEnded) return;
+  mpUpdateEndTurnButton();
+  while (active() && isBusy) await sleep(60);
+  if (!active()) return;
+  isBusy = true;
+  const scaleOk = await playInquisitorScaleCutin(token, {
+    limit: payload.limit, partyCount: payload.partyCount, isMultiplayer: true, triggerName: payload.triggerName
+  });
+  if (token !== actionToken || G?.combat !== C) return;
+  isBusy = false;
+  if (!scaleOk || !active()) return;
+  if (MP.localDowned) {
+    if (MP.isHost) await mpRunHostEnemyTurnWhileDowned(true);
+  } else {
+    await endPlayerTurn({ mpExecuteNow: true });
+  }
+}
+
+// A host card may still kill the boss during delayed effects after the count advanced.
+async function finishInquisitorCard(C, token) {
+  const verdict = C.inquisitorForceEndTurn;
+  C.inquisitorForceEndTurn = false;
+  const shared = typeof verdict === 'object';
+  if (allEnemiesDefeated(C.enemies) || (shared && !C.enemies.some(e => e.uid === verdict.uid && e.hp > 0))) {
+    if (shared) C._mpInquisitorLocked = MP.localTurnEnded = false;
+    isBusy = false;
+    return;
+  }
+  renderCombat();
+  if (shared) {
+    verdict.enemies = mpSerializeEnemies(C.enemies);
+    isBusy = false;
+    return mpBroadcastInquisitorVerdict(verdict);
+  }
+  const scaleOk = await playInquisitorScaleCutin(token);
+  isBusy = false;
+  if (scaleOk && token === actionToken && G?.combat === C) await endPlayerTurn();
+}
+
 function onPlayerCardPlayedEnemies(C, card) {
   if (!C || !Array.isArray(C.enemies)) return;
   C.enemies.forEach(e => {
@@ -28475,6 +29722,16 @@ function onPlayerCardPlayedEnemies(C, card) {
       e.imprint = (e.imprint || 0) + 1;
     }
     if (e.behavior === 'hc_boss_inquisitor') {
+      if (mpInquisitorShared()) {
+        if (MP.isHost) {
+          mpCountInquisitorCard(C, e, MP.playerId, mpGetLocalPlayer()?.name || MP.localName || '房主', true);
+        } else if (!C._mpInquisitorLocked && !C.resolvingRound && !C._mpCombatEnded) {
+          e.inquisitorCount = Math.min(getInquisitorLimit(e), (e.inquisitorCount || 0) + 1);
+          mpSend({ type: 'COMBAT_RELAY', event: 'ENEMY_DELTA', toPlayerId: MP.room.hostId,
+            payload: { combatSeed: C.combatSeed, uid: e.uid, inquisitorCardPlayed: 1, turnNum: C.turnNum } });
+        }
+        return;
+      }
       e.inquisitorCount = (e.inquisitorCount || 0) + 1;
       if (e.inquisitorCount >= 12) {
         e.inquisitorCount = 0;
@@ -28547,21 +29804,14 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
       renderCombat();
     }
     if (canResolveLocalVictory(C)) {
+      if (C.inquisitorForceEndTurn) await finishInquisitorCard(C, token);
       await sleep(320);
       if (token !== actionToken) return;
       isBusy = false;
       winCombat();
       return;
     }
-    if (C.inquisitorForceEndTurn) {
-      C.inquisitorForceEndTurn = false;
-      renderCombat();
-      const scaleOk = await playInquisitorScaleCutin(token);
-      if (!scaleOk || token !== actionToken || !G || !G.combat) { isBusy = false; return; }
-      isBusy = false;
-      await endPlayerTurn();
-      return;
-    }
+    if (C.inquisitorForceEndTurn) return finishInquisitorCard(C, token);
     isBusy = false;
     return;
   }
@@ -28618,6 +29868,10 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
     const baseDmg = calcCardRawDmg(card, target);
     const targets = card.aoe ? C.enemies.filter(isEnemyTargetable) : (target ? [target] : []);
     const targetWasAlive = !!(target && target.hp > 0);
+    const coop = G.isMultiplayer && MP.connected;
+    const killClaim = coop && (card.special === 'evc_ritual_kill' || card.special === 'beta_bookworm')
+      ? { kind: card.special === 'evc_ritual_kill' ? 'ritual_dagger' : 'bookworm',
+          cardUid: card.uid, gain: card.upgraded ? 5 : 3 } : null;
     const triggerNecro = attackHits > 0 && (isXCostCard(card) ? xSpent : playCost) >= 2 && G.relics.includes('rel_necronomicon') && !C.necroUsed;
     if (triggerNecro) C.necroUsed = true;
     const passes = triggerNecro ? 2 : 1;
@@ -28633,14 +29887,21 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
         if (token !== actionToken) return;
         heroEl.classList.remove('lunge'); void heroEl.offsetWidth; heroEl.classList.add('lunge');
         targets.forEach(t => {
-          if (t.hp > 0) hitEnemy(t, calcDmg(card.aoe ? calcCardRawDmg(card, t) : baseDmg, t), false, true, true);
-          else if (t.coreBurstTurn && h === 0) popUnitText(document.getElementById('enemy-' + t.uid), '核心無敵', '#93c5fd');
+          if (t.hp > 0) {
+            hitEnemy(t, calcDmg(card.aoe ? calcCardRawDmg(card, t) : baseDmg, t), false, true, true, 'slash', killClaim);
+            // 必須在這一擊當下判定，避免重播動畫期間隊友的擊殺也被算入。
+            if (killClaim && MP.isHost && t.hp === 0 && !t._mpKillClaimed) {
+              t._mpKillClaimed = true;
+              if (killClaim.kind === 'ritual_dagger') applyRitualDaggerGrowth(C, card.uid, killClaim.gain, card);
+              else upgradeRandomPermanentCard(C);
+            }
+          } else if (t.coreBurstTurn && h === 0) popUnitText(document.getElementById('enemy-' + t.uid), '核心無敵', '#93c5fd');
         });
         renderCombat();
         if (h + 1 < attackHits) await animSleep(115);
       }
     }
-    if (targetWasAlive && target.hp <= 0) {
+    if (!coop && targetWasAlive && target.hp <= 0) {
       ritualKilled = true;
     }
     C.nextAtkBonus = 0;
@@ -28753,7 +30014,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
         const targetId = card.special === 'des_sac_offhand' ? 'des_c_offhand' : 'des_c_jab';
         const label = card.special === 'des_sac_offhand' ? '副手格架' : '快斬';
         const chosen = await chooseCombatCard(`選擇 1 張手牌轉化為「${label}${card.upgraded ? '+' : ''}」`, C.hand);
-        if (token !== actionToken) return;
+        if (!isCombatChoiceCurrent(C, token)) return;
         if (chosen) {
           const idx = C.hand.indexOf(chosen);
           if (idx >= 0) {
@@ -28864,7 +30125,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
     case 'tdes_firewall':
     case 'tdes_burn_shield': {
       const chosen = await chooseCombatCard('選擇一張手牌消耗', C.hand);
-      if (token !== actionToken) return;
+      if (!isCombatChoiceCurrent(C, token)) return;
       if (chosen) exhaustCard(C.hand.splice(C.hand.indexOf(chosen), 1)[0]);
       if (card.special === 'tdes_firewall') grantCardBlock();
       break;
@@ -28872,7 +30133,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
     case 'beta_rebirth': {
       for (let i = 0; i < 2 && C.hand.length < HAND_LIMIT && C.exhaustPile.length; i++) {
         const chosen = await chooseCombatCard('選擇至多兩張牌返回手牌', C.exhaustPile, true);
-        if (token !== actionToken) return;
+        if (!isCombatChoiceCurrent(C, token)) return;
         if (!chosen) break;
         C.hand.push(C.exhaustPile.splice(C.exhaustPile.indexOf(chosen), 1)[0]);
       }
@@ -29033,7 +30294,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
     case 'aes_recycle_shift': {
       if (C.hand.length > 0) {
         const pick = await chooseCombatCard('選擇 1 張手牌消耗（雜訊重編）', C.hand);
-        if (token !== actionToken) return;
+        if (!isCombatChoiceCurrent(C, token)) return;
         if (pick) {
           const idx = C.hand.indexOf(pick);
           if (idx >= 0) C.hand.splice(idx, 1);
@@ -29048,7 +30309,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
       for (let p = 0; p < picks; p++) {
         if (C.drawPile.length === 0 || C.hand.length >= HAND_LIMIT) break;
         const pick = await chooseCombatCard(picks > 1 ? `極速檢索：選擇第 ${p + 1}/${picks} 張牌加入手牌` : '極速檢索：選擇 1 張牌加入手牌', C.drawPile);
-        if (token !== actionToken) return;
+        if (!isCombatChoiceCurrent(C, token)) return;
         if (pick) {
           const idx = C.drawPile.indexOf(pick);
           if (idx >= 0) C.drawPile.splice(idx, 1);
@@ -29243,20 +30504,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
       break;
     }
     case 'evc_ritual_kill': {
-      if (ritualKilled) {
-        const gain = card.upgraded ? 5 : 3;
-        const deckCard = G.deck.find(dc => dc.uid === card.uid);
-        if (deckCard) {
-          deckCard.ritualBonus = (deckCard.ritualBonus || 0) + gain;
-          deckCard.damage += gain;
-          deckCard.desc = deckCard.desc.replace(/(\d+)(\s*點?傷害)/, `${deckCard.damage}$2`);
-        }
-        card.ritualBonus = (card.ritualBonus || 0) + gain;
-        card.damage += gain;
-        card.desc = card.desc.replace(/(\d+)(\s*點?傷害)/, `${card.damage}$2`);
-        pulseAura(document.getElementById('hero-unit'), 'aura-pulse-purple');
-        popUnitText(document.getElementById('hero-unit'), `🗡️ 儀式密刃永久 +${gain} 傷!`, '#f0abfc');
-      }
+      if (ritualKilled) applyRitualDaggerGrowth(C, card.uid, card.upgraded ? 5 : 3, card);
       break;
     }
   }
@@ -29343,7 +30591,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
   }
   if (focus) C.drawLocked = true;
 
-  if (!isEcho && shouldEcho && !C.inquisitorForceEndTurn && !allEnemiesDefeated(C.enemies) && token === actionToken && G && G.combat) {
+  if (!isEcho && shouldEcho && !C._mpInquisitorLocked && !C.inquisitorForceEndTurn && !allEnemiesDefeated(C.enemies) && token === actionToken && G && G.combat) {
     popUnitText(document.getElementById('hero-unit'), `🔊 回聲協議：${card.name}!`, '#7dd3fc');
     pulseAura(document.getElementById('hero-unit'), 'aura-pulse-blue');
     await animSleep(140);
@@ -29354,6 +30602,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
   if (isEcho) return;
 
   if (canResolveLocalVictory(C)) {
+    if (C.inquisitorForceEndTurn) await finishInquisitorCard(C, token);
     await sleep(320);
     if (token !== actionToken) return;
     isBusy = false;
@@ -29361,15 +30610,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
     return;
   }
 
-  if (C.inquisitorForceEndTurn) {
-    C.inquisitorForceEndTurn = false;
-    renderCombat();
-    const scaleOk = await playInquisitorScaleCutin(token);
-    if (!scaleOk || token !== actionToken || !G || !G.combat) { isBusy = false; return; }
-    isBusy = false;
-    await endPlayerTurn();
-    return;
-  }
+  if (C.inquisitorForceEndTurn) return finishInquisitorCard(C, token);
 
   if (G.tutorial?.phase === 'attack') G.tutorial.phase = 'guard';
   else if (G.tutorial?.phase === 'guard') G.tutorial.phase = 'end';
@@ -29600,9 +30841,37 @@ async function resolveEndTurnCurses(C, token = actionToken, opts = {}) {
   }
 }
 
+function refundStolenGold(e, el) {
+  if (e.escaped || !(e.stolenGold > 0)) return;
+  const amount = e.stolenGold;
+  e.stolenGold = 0;
+  G.gold += amount;
+  popUnitText(el, `💰 奪回 ${amount}G`, '#fde047');
+  updateTopBar();
+}
+
+function resolveEnemyTheft(C, e, amount, el) {
+  if (!amount || e.hp <= 0) return;
+  const shared = G.isMultiplayer && MP.connected;
+  if (!shared || MP.isHost) e.stealAttempts = (e.stealAttempts || 0) + 1;
+  if (G.hp <= 0 || (G.isMultiplayer && MP.localDowned)) return;
+  const stolen = Math.min(G.gold, amount);
+  if (stolen > 0) {
+    G.gold -= stolen;
+    e.stolenGold = (e.stolenGold || 0) + stolen;
+    if (shared && MP.isHost) (e.stolenGoldByPlayer ||= {})[MP.playerId] = e.stolenGold;
+    if (shared && !MP.isHost) mpSend({ type: 'COMBAT_RELAY', event: 'ENEMY_DELTA', toPlayerId: MP.room.hostId,
+      payload: { combatSeed: C.combatSeed, uid: e.uid, stolenGoldDelta: stolen } });
+    updateTopBar();
+    popUnitText(el, `💰 竊走 ${stolen}G (${e.stolenGold}/20G)`, '#fde047');
+  } else popUnitText(el, '💰 身上沒錢！', '#94a3b8');
+  renderCombat();
+}
+
 async function resolveEnemyActions(C, token, _mpEnemyActions = [], _mpPoisonTicks = []) {
   const guest = G.isMultiplayer && !MP.isHost;
   const waitForHost = guest && MP.connected && !C._mpVictoryConfirmed;
+  mpPrepareFinalAttack(C);
   // 雙手先一起卸下上一回合的盾，新給同伴的格擋才能跨過同一敵方回合。
   if (C.facingFlank) C.enemies.forEach(e => { e.block = 0; });
   for (const e of C.enemies) {
@@ -29630,12 +30899,14 @@ async function resolveEnemyActions(C, token, _mpEnemyActions = [], _mpPoisonTick
       e.coreBurstTurn = null;
       renderCombat();
       if (!MP.localDowned && G.hp <= 0 && !trySaveFromDeath(hero)) {
-        if (G.isMultiplayer && typeof mpHandleSelfFatalHp === 'function' && mpHandleSelfFatalHp()) {
-          continue;
+        if (G.isMultiplayer && MP.connected) {
+          if (!mpHandleSelfFatalHp()) mpEnterDownedState();
+        } else {
+          await triggerCombatDefeat(token);
+          return;
         }
-        await triggerCombatDefeat(token);
-        return;
       }
+      if (waitForHost) mpReportFinalAttack(C, 'CORE_BURST_RESULT');
       continue;
     }
     if (e.hp <= 0) continue;
@@ -29715,7 +30986,7 @@ async function resolveEnemyActions(C, token, _mpEnemyActions = [], _mpPoisonTick
         const ok = await playWangSkillCutin(it.skillName, sub, token);
         if (!ok) return;
       }
-      if (it.poodleRoar) {
+      if (!MP.localDowned && it.poodleRoar) {
         const roarParts = [];
         let roarBlk = 0;
         if (applyPlayerDebuff(C, 'weak', it.weak || 1)) roarParts.push(`虛弱 +${it.weak || 1}`); else roarBlk++;
@@ -29742,6 +31013,21 @@ async function resolveEnemyActions(C, token, _mpEnemyActions = [], _mpPoisonTick
         ? beginWangAttackAnimation(it, hEl)
         : beginBossAttackAnimation(e, it, hEl);
       const hits = MP.localDowned ? [] : getEnemyAttackHits(e, C);
+      const guestReflectHits = [];
+      const reflect = dmg => {
+        if (!waitForHost) return hitEnemy(e, dmg, true);
+        // 保留個人傷害加成，安全碼、無實體與鎖界則由房主逐擊結算。
+        dmg = Math.floor(dmg * weakEnemyDamageMultiplier(e, C) * imprintEnemyDamageMultiplier(e));
+        guestReflectHits.push({ dmg, ignoreBlock: true });
+        spawnSlashVFX(eEl, '#38bdf8');
+        popUnitText(eEl, `反傷 ${dmg}`, '#f87171');
+        triggerUnitClassAnim(eEl, 'shake');
+      };
+      const flushGuestReflect = () => {
+        if (!guestReflectHits.length || token !== actionToken || G?.combat !== C || C._mpCombatEnded) return;
+        mpSend({ type: 'COMBAT_RELAY', event: 'ENEMY_DELTA', toPlayerId: MP.room.hostId,
+          payload: { combatSeed: C.combatSeed, uid: e.uid, reflectHits: guestReflectHits.splice(0) } });
+      };
       const rapidBarrage = !!(it.wangFinalBarrage || hits.length >= 10);
       const lungeTimers = [];
       let bossAttackDone = false;
@@ -29764,15 +31050,15 @@ async function resolveEnemyActions(C, token, _mpEnemyActions = [], _mpPoisonTick
       }
       try {
         for (let hitIndex = 0; hitIndex < hits.length; hitIndex++) {
-          if (e.hp <= 0 || e.intent.cat === 'stun') break;
-          if (token !== actionToken) return;
+          if ((!waitForHost && e.hp <= 0) || e.intent.cat === 'stun') break;
+          if (token !== actionToken || C._mpCombatEnded) return;
           if (bossAttack) await bossAttack.waitForImpact(hitIndex);
           else {
             triggerEnemyLunge();
             await animSleep(rapidBarrage ? 42 : 110);
           }
           const raw = hits[hitIndex];
-          if (token !== actionToken) return;
+          if (token !== actionToken || C._mpCombatEnded) return;
 
           let rem = raw;
           if (C.block > 0) {
@@ -29815,34 +31101,38 @@ async function resolveEnemyActions(C, token, _mpEnemyActions = [], _mpPoisonTick
               pulseAura(hEl, 'aura-pulse-blue');
             }
             if (blockedAll && G.relics.includes('rel_zero') && raw > 0) {
-              hitEnemy(e, 6, true);
+              reflect(6);
               needFullRender = true;
             }
           }
-          if (G.relics.includes('rel_thorn_fw') && raw > 0 && e.hp > 0) {
-            hitEnemy(e, 3, true);
+          if (G.relics.includes('rel_thorn_fw') && raw > 0 && (waitForHost || e.hp > 0)) {
+            reflect(3);
             needFullRender = true;
           }
-          if (C.powerTdesCounter > 0 && raw > 0 && e.hp > 0) {
+          if (C.powerTdesCounter > 0 && raw > 0 && (waitForHost || e.hp > 0)) {
             const cntDmg = (blockedAll ? 11 : 6) * C.powerTdesCounter;
-            hitEnemy(e, cntDmg, true);
+            reflect(cntDmg);
             popUnitText(hEl, `🛡️ 反擊 ${cntDmg}!`, '#38bdf8');
             needFullRender = true;
           }
           if (needFullRender || G.hp <= 0 || allEnemiesDefeated(C.enemies)) renderCombat();
           else updateHeroVitalsFast(C);
           if (G.hp <= 0) {
+            // 倒下通知會解除房主的生存確認等待，反傷必須先送出。
+            flushGuestReflect();
             if (bossAttack) { bossAttackDone = true; await bossAttack.finish(true); }
             if (token !== actionToken) return;
+            if (it.wangFinalBarrage && G.isMultiplayer && MP.connected) {
+              if (!mpHandleSelfFatalHp()) mpEnterDownedState();
+              break;
+            }
             if (G.isMultiplayer && typeof mpHandleSelfFatalHp === 'function' && mpHandleSelfFatalHp()) {
               break;
             }
             await triggerCombatDefeat(token);
             return;
           }
-          if (allEnemiesDefeated(C.enemies)) {
-            // Finish phase cleanup and consume ROUND_START even after a lethal guest counter.
-            if (waitForHost) break;
+          if (!waitForHost && !C.finalAttack && allEnemiesDefeated(C.enemies)) {
             if (bossAttack) { bossAttackDone = true; await bossAttack.finish(); }
             else await animSleep(190);
             if (token !== actionToken) return;
@@ -29853,6 +31143,7 @@ async function resolveEnemyActions(C, token, _mpEnemyActions = [], _mpPoisonTick
           if (!bossAttack) await animSleep(rapidBarrage ? 55 : 165);
         }
       } finally {
+        flushGuestReflect();
         clearBossLunges();
         if (bossAttack && !bossAttackDone && token !== actionToken) {
           bossAttackDone = true;
@@ -29864,7 +31155,12 @@ async function resolveEnemyActions(C, token, _mpEnemyActions = [], _mpPoisonTick
         await bossAttack.finish();
         if (token !== actionToken) return;
       }
-      if (it.wangFinalBarrage && e.hp > 0 && (G.hp > 0 || (MP.isHost && mpCountOtherOnlineAlive()))) {
+      if (it.wangFinalBarrage && waitForHost) {
+        mpReportFinalAttack(C, 'WANG_BARRAGE_RESULT');
+        return;
+      }
+      if (it.wangFinalBarrage && (e.hp > 0 || C.finalAttack) && (G.hp > 0 || C.finalAttack)) {
+        if (C.finalAttack && !await mpResolveFinalAttack(C, token)) return;
         C._wangDissolvePlayed = true;
         await playWangDissolveAnimation(e, eEl, token);
         if (token !== actionToken) return;
@@ -29886,19 +31182,7 @@ async function resolveEnemyActions(C, token, _mpEnemyActions = [], _mpPoisonTick
         pulseAura(eEl, 'aura-pulse-blue');
         popUnitText(eEl, `+${it.blk}盾`, '#38bdf8');
       }
-      if (it.stealGold && e.hp > 0 && G.hp > 0) {
-        const stolen = Math.min(G.gold, it.stealGold);
-        e.stealAttempts = (e.stealAttempts || 0) + 1;
-        if (stolen > 0) {
-          G.gold -= stolen;
-          e.stolenGold = (e.stolenGold || 0) + stolen;
-          updateTopBar();
-          popUnitText(eEl, `💰 竊走 ${stolen}G (${e.stolenGold}/20G)`, '#fde047');
-        } else {
-          popUnitText(eEl, '💰 身上沒錢！', '#94a3b8');
-        }
-        renderCombat();
-      }
+      resolveEnemyTheft(C, e, it.stealGold, eEl);
       if (it.allAllyStr && e.hp > 0) {
         C.enemies.forEach(ally => {
           if (ally.hp > 0) {
@@ -29928,20 +31212,17 @@ async function resolveEnemyActions(C, token, _mpEnemyActions = [], _mpPoisonTick
       if (eEl) triggerUnitClassAnim(eEl, 'enemy-fleeing');
       await animSleep(460);
       if (token !== actionToken) return;
+      if (C._mpCombatEnded) return;
       e.escaped = true;
       e.hp = 0;
       e.block = 0;
       if (eEl) eEl.classList.remove('enemy-fleeing');
       renderCombat();
       if (allEnemiesDefeated(C.enemies)) {
-        if (waitForHost && !C.enemies.every(en => en.escaped)) continue;
+        if (waitForHost) continue;
         isBusy = false;
-        if (C.enemies.every(en => en.escaped)) {
-          showFsToast('💨 敵人全都逃跑了，這場戰鬥沒有戰利品。');
-          finishNode();
-        } else {
-          winCombat();
-        }
+        if (C.enemies.every(en => en.escaped)) finishEscapedCombat(C);
+        else winCombat();
         return;
       }
       continue;
@@ -29968,16 +31249,7 @@ async function resolveEnemyActions(C, token, _mpEnemyActions = [], _mpPoisonTick
         pulseAura(eEl, 'aura-pulse-blue');
         popUnitText(eEl, `+${it.blk}盾`, '#38bdf8');
       }
-      if (it.stealGold) {
-        const stolen = Math.min(G.gold, it.stealGold);
-        e.stealAttempts = (e.stealAttempts || 0) + 1;
-        if (stolen > 0) {
-          G.gold -= stolen;
-          e.stolenGold = (e.stolenGold || 0) + stolen;
-          updateTopBar();
-          popUnitText(eEl, `💰 竊走 ${stolen}G`, '#fde047');
-        }
-      }
+      resolveEnemyTheft(C, e, it.stealGold, eEl);
       if (it.prepFlee && e.hp > 0) {
         e._prepFlee = true;
         popUnitText(eEl, '💨 煙霧掩護 · 下回烙跑！', '#fde047');
@@ -30010,12 +31282,12 @@ async function resolveEnemyActions(C, token, _mpEnemyActions = [], _mpPoisonTick
         const subTxt = `+${it.buffStr} 力量 · +${it.blk} 格擋`;
         const ok = await playLeeSkillCutin(it.skillName, subTxt, token);
         if (!ok) return;
-        const awOk = await playLeeAwakenAnimation(eEl, hEl, { hasDebuff: !!(it.frail || it.vuln), cleanse: !!it.cleanse }, token);
+        const awOk = await playLeeAwakenAnimation(eEl, hEl, { hasDebuff: !MP.localDowned && !!(it.frail || it.vuln), cleanse: !!it.cleanse }, token);
         if (!awOk) return;
         if (it.cleanse) e.weak = e.vuln = e.poison = 0;
         if (it.artifact) e.artifact += it.artifact;
       }
-      if (it.frail || it.vuln) {
+      if (!MP.localDowned && (it.frail || it.vuln)) {
         const debuffs = [['frail', it.frail, '脆弱'], ['vuln', it.vuln, '易傷']].filter(([, amount]) => amount > 0);
         const applied = debuffs.filter(([kind, amount]) => applyPlayerDebuff(C, kind, amount));
         const results = applied.map(([, amount, name]) => name + ' +' + amount);
@@ -30167,7 +31439,7 @@ async function resolveEnemyActions(C, token, _mpEnemyActions = [], _mpPoisonTick
       }
       if (eEl) pulseAura(eEl, 'aura-pulse-purple');
       const appliedParts = [];
-      const debuffEntries = [
+      const debuffEntries = MP.localDowned ? [] : [
         ['forcedSort', it.forcedSort || 0, '強制整理'],
         ['vuln', it.vuln || 0, '易傷'],
         ['weak', it.weak || 0, '虛弱'],
@@ -30195,7 +31467,7 @@ async function resolveEnemyActions(C, token, _mpEnemyActions = [], _mpPoisonTick
       if (blockedCnt > 0 && appliedParts.length === 0) {
         pulseAura(hEl, 'aura-pulse-gold');
         showHeroEffectAnim(skillName, `人工製品抵禦${blockedCnt > 1 ? ` ×${blockedCnt}` : ''}！`, 'block');
-      } else {
+      } else if (!MP.localDowned) {
         pulseAura(hEl, 'aura-pulse-purple');
         if (blockedCnt > 0) appliedParts.unshift(`抵禦×${blockedCnt}`);
         if (statusCardName && appliedParts.length === 0) appliedParts.push(`塞入 ${statusCardName}`);
@@ -30204,7 +31476,7 @@ async function resolveEnemyActions(C, token, _mpEnemyActions = [], _mpPoisonTick
         showHeroEffectAnim(skillName, appliedParts.join(' · '), tone);
       }
       renderCombat();
-      if (statusList.length > 0) {
+      if (!MP.localDowned && statusList.length > 0) {
         await animSleep(it.specialLeeChallenger ? 380 : 620);
         if (token !== actionToken) return;
         for (const sid of statusList) {
@@ -30261,6 +31533,7 @@ async function resolveEnemyActions(C, token, _mpEnemyActions = [], _mpPoisonTick
   C.enemies.forEach(e => {
     if (e.invincibleCap > 0) e.invincibleLeft = e.invincibleCap;
     e._armorTriggeredThisTurn = false;
+    e._poodlePugnaciousTurnCount = 0;
     e._inquisitorBrokenThisTurn = false;
   });
   return !C._mpCombatEnded && G?.combat === C && token === actionToken;
@@ -30418,6 +31691,7 @@ async function endPlayerTurn(opts = {}) {
   const guest = G.isMultiplayer && !MP.isHost;
   const actions = [], poisonTicks = [];
   if (!await resolveEnemyActions(C, token, actions, poisonTicks)) return;
+  if (G.isMultiplayer && MP.isHost && await mpFinishHostEnemyPhase(C, token)) return;
   if (guest) {
     const next = await mpWaitForHostRoundStart(token);
     if (token !== actionToken || G?.combat !== C || C._mpCombatEnded || next.ended) return;
@@ -30434,6 +31708,28 @@ async function endPlayerTurn(opts = {}) {
   }
 
   C.turnNum++;
+  await beginPlayerTurn(C, token, { prevTurnPlayed, carriedEnergy, awaitHostVictory });
+}
+
+async function beginPlayerTurn(C, token, {
+  isRevive = false, prevTurnPlayed = C.playedThisTurn, carriedEnergy = 0,
+  awaitHostVictory = G.isMultiplayer && !MP.isHost && MP.connected && !C._mpVictoryConfirmed
+} = {}) {
+  C._mpTurnInitializedFor = C.turnNum;
+  if (isRevive) {
+    for (const card of C.hand.splice(0)) {
+      delete card._justDrawn;
+      if (typeof card._turnFreeOrig === 'number') {
+        card.cost = card._turnFreeOrig;
+        delete card._turnFreeOrig;
+      }
+      C.discardPile.push(card);
+    }
+    C.block = 0;
+    C.nextAtkBonus = 0;
+    C.aesRetainHand = false;
+  }
+  if (G.isMultiplayer) C._mpInquisitorLocked = false;
   C.playedThisTurn = 0;
   C.drawLocked = false;
   // 在回合開始的遺物、抽牌和手牌渲染之前套用新型態。
@@ -30539,7 +31835,7 @@ async function endPlayerTurn(opts = {}) {
   if (!awaitHostVictory && allEnemiesDefeated(C.enemies)) { isBusy = false; winCombat(); return; }
 
   // 橫幅：我方回合 + 第 X 回合
-  await showTurnBanner('我方回合', `第 ${C.turnNum} 回合`, token);
+  if (!isRevive) await showTurnBanner('我方回合', `第 ${C.turnNum} 回合`, token);
   if (token !== actionToken) return;
 
   // 恐懼模式：第一幕非尾關戰鬥的回合觸發支配效果
@@ -30635,7 +31931,12 @@ async function endPlayerTurn(opts = {}) {
   extraDraw += triggerLeeShadesIfDebuffed(C);
 
   await drawCardsAnimated(BASE_TURN_DRAW + extraDraw, token, HAND_LIMIT, BASE_TURN_DRAW);
-  if (token !== actionToken) return;
+  if (token !== actionToken || G?.combat !== C || C._mpCombatEnded) return;
+  for (const item of C.pendingNextTurnPotions?.splice(0) || []) {
+    if (G?.combat !== C || C._mpCombatEnded) return;
+    await applyCombatPotion(GAME_DATA.potions[item.potionId], -1);
+    if (token !== actionToken || G?.combat !== C || C._mpCombatEnded) return;
+  }
   if (!awaitHostVictory && allEnemiesDefeated(C.enemies)) { isBusy = false; winCombat(); return; }
   const aiTotal = (C.powerCreativeAi || 0) + (C.powerCreativeAiUpgraded || 0);
   if (aiTotal > 0) {
@@ -30663,9 +31964,11 @@ async function endPlayerTurn(opts = {}) {
   if (G.isMultiplayer) {
     C.resolvingRound = false;
     MP.localTurnEnded = false;
-    MP.turnReadyMap = {};
-    mpSyncLocalState(true);
-    mpRenderCombatBar();
+    if (!isRevive) {
+      MP.turnReadyMap = {};
+      mpSyncLocalState(true);
+      mpRenderCombatBar();
+    }
   }
   document.getElementById('btn-end-turn').disabled = false;
   if (G.isMultiplayer) mpUpdateEndTurnButton();
@@ -31156,14 +32459,17 @@ function renderCombat() {
 
     const backAtk = isBackAttack(e, C);
     const bruteRemaining = Number.isFinite(e.bruteDamage) ? e.bruteThreshold - e.bruteDamage : null;
+    const inqLimit = e.behavior === 'hc_boss_inquisitor' ? inquisitorDisplayLimit(e) : 12;
     const inqScaleCount = e.behavior === 'hc_boss_inquisitor' ? (e.inquisitorCount || 0) : -1;
-    const ebSig = `${bruteRemaining}|${e.coreProtocol ?? ''}|${burstCountdown}|${backAtk ? 1 : 0}|${e.intangible}|${e.artifact}|${e.vuln}|${e.weak}|${e.poison}|${e.str}|${e.bruteForce || 0}|${e.invincibleCap > 0 ? e.invincibleLeft : -1}|${e.safetyCode || 0}|${e.hasImprint ? (e.imprint || 0) : -1}|${e.stolenGold || 0}|${e._pendulumBroken ? 1 : 0}|${e._eclipseAwakened ? 1 : 0}|${e.clockCharge ?? -1}|${inqScaleCount}|${e._inquisitorBrokenThisTurn ? 1 : 0}|${e._inquisitorHasteUsed ? 1 : 0}`;
+    const poodleCount = e.behavior === 'black_poodle' && G.isMultiplayer && MP.connected
+      ? (e._poodlePugnaciousTurnCount || 0) : null;
+    const ebSig = `${bruteRemaining}|${e.coreProtocol ?? ''}|${burstCountdown}|${backAtk ? 1 : 0}|${e.intangible}|${e.artifact}|${e.vuln}|${e.weak}|${e.poison}|${e.str}|${e.bruteForce || 0}|${e.invincibleCap > 0 ? e.invincibleLeft : -1}|${e.safetyCode || 0}|${e.hasImprint ? (e.imprint || 0) : -1}|${e.stolenGold || 0}|${e._pendulumBroken ? 1 : 0}|${e._eclipseAwakened ? 1 : 0}|${e.clockCharge ?? -1}|${inqScaleCount}|${inqLimit}|${e._inquisitorBrokenThisTurn ? 1 : 0}|${e._inquisitorHasteUsed ? 1 : 0}|${poodleCount}`;
     if (eb && eb.dataset.sig !== ebSig) {
       eb.dataset.sig = ebSig;
       eb.innerHTML = '';
       const ebFrag = document.createDocumentFragment();
       if (backAtk) ebFrag.appendChild(createStatusBadge('mb-vuln', 'back_attack', '+50%', '背襲', '↔', '此敵人從背後攻擊，傷害提高 50%。'));
-      if (e.hasImprint) ebFrag.appendChild(createStatusBadge('mb-vuln', 'imprint', `${(e.imprint || 0) * 10}%`, '刻印', '🎯', `你本回合每打出 1 張牌，明文獵手受到的傷害增加 <span class="hl-b">10%</span>（目前 <span class="hl-r">+${(e.imprint || 0) * 10}%</span>，回合結束後清零）。`));
+      if (e.hasImprint) ebFrag.appendChild(createStatusBadge('mb-vuln', 'imprint', `${(e.imprint || 0) * 10}%`, G.isMultiplayer ? '個人刻印' : '刻印', '🎯', `你本回合每打出 1 張牌，明文獵手受到的傷害增加 <span class="hl-b">10%</span>（目前 <span class="hl-r">+${(e.imprint || 0) * 10}%</span>，回合結束後清零）。`));
       if ((e.safetyCode || 0) > 0) {
         if (e.endingDominion) {
           ebFrag.appendChild(createStatusBadge('mb-crack', 'ending_dominion_code', `${e.safetyCode}`, '？？？的支配', '❓', `【？？？的支配 · 安全碼】受到傷害時，將傷害降為 <span class="hl-b">1</span>，並減少 <span class="hl-y">1</span> 層（剩餘 <span class="hl-b">${e.safetyCode}</span> 層）。`));
@@ -31181,15 +32487,20 @@ function renderCombat() {
         `還需承受 ${bruteRemaining} 點生命傷害才會眩暈。啟動後每次重擊增加力量。`));
       if (e.behavior === 'boss_ddos' && Number.isFinite(e.coreProtocol)) ebFrag.appendChild(createStatusBadge('mb-mech', 'core_protocol', String(e.coreProtocol), '核心協議', '🌩️',
         burstCountdown ? `核心處於無敵狀態，還有 ${burstCountdown} 個敵方回合自爆。` : '生命歸零後進入無敵，在第二個敵方回合依此數值造成自爆傷害。'));
-      if (e.behavior === 'black_poodle') ebFrag.appendChild(createStatusBadge('mb-mech', 'pugnacious', '', '好戰', '🐾', '每次受到攻擊時，獲得 1 點力量。'));
-      if (e.behavior === 'hc_knight') ebFrag.appendChild(createStatusBadge('mb-mech', 'hc_armor', '+3', '明文鋼鎧', '🛡️', '每回合首次受到攻擊時獲得 3 點格擋。'));
-      if (e.stolenGold > 0) ebFrag.appendChild(createStatusBadge('mb-mech', 'stolen', `${e.stolenGold}/20G`, '竊金', '💰', `已偷走你的 ${e.stolenGold} 金幣（累計滿 20 金幣將架盾並烙跑）；趁逃跑前擊殺即可全額奪回！`));
-      if (e.id && e.id.startsWith('en_hc_council_')) ebFrag.appendChild(createStatusBadge('mb-mech', 'council', '誓約', '同盟誓約', '🤝', '任一議員陣亡時，其餘存活議員立即獲得 +1 力量與 6 點格擋。'));
-      if (e.behavior === 'hc_sentinel') ebFrag.appendChild(createStatusBadge('mb-mech', 'pendulum', e._pendulumBroken ? '失衡' : '+1力', '鐘擺回響', '🔔', e._pendulumBroken ? '格擋已被擊破！本回合結束不會獲得被動力量。' : '回合結束時被動力量 +1；擊破其格擋可中斷本次成長並施加 1 層易傷！'));
+      if (e.behavior === 'black_poodle') {
+        const capped = poodleCount >= MP_POODLE_PUGNACIOUS_CAP;
+        const countText = poodleCount === null ? '' : `${poodleCount}/${MP_POODLE_PUGNACIOUS_CAP}`;
+        ebFrag.appendChild(createStatusBadge(capped ? 'mb-mech is-capped' : 'mb-mech', 'pugnacious', countText,
+          '好戰', '🐾', '每次受到攻擊時，獲得 1 點力量。' + poodleCapText(e)));
+      }
+      if (e.behavior === 'hc_knight') ebFrag.appendChild(createStatusBadge('mb-mech', 'hc_armor', `+${scaleEnemyBlock(e, 3)}`, '明文鋼鎧', '🛡️', `每回合首次受到攻擊時獲得 ${scaleEnemyBlock(e, 3)} 點格擋。`));
+      if (e.stolenGold > 0) ebFrag.appendChild(createStatusBadge('mb-mech', 'stolen', `${e.stolenGold}/20G`, G.isMultiplayer ? '個人失金' : '竊金', '💰', `已偷走你的 ${e.stolenGold} 金幣（${G.isMultiplayer ? '任一人被偷滿 20 金幣或竊取兩次' : '累計滿 20 金幣'}將架盾並烙跑）；趁逃跑前擊殺即可全額奪回！`));
+      if (e.id && e.id.startsWith('en_hc_council_')) ebFrag.appendChild(createStatusBadge('mb-mech', 'council', '誓約', '同盟誓約', '🤝', `任一議員陣亡時，其餘存活議員立即獲得 +1 力量與 ${scaleEnemyBlock(e, 6)} 點格擋。`));
+      if (e.behavior === 'hc_sentinel') ebFrag.appendChild(createStatusBadge(e._pendulumBroken ? 'mb-mech is-broken' : 'mb-mech', 'pendulum', e._pendulumBroken ? '失衡' : '+1力', '鐘擺回響', '🔔', e._pendulumBroken ? '格擋已被擊破！本回合結束不會獲得被動力量。' : '回合結束時被動力量 +1；擊破其格擋可中斷本次成長並施加 1 層易傷！'));
       if (e.behavior === 'hc_puppeteer') ebFrag.appendChild(createStatusBadge('mb-mech', 'puppet_split', '×2', '殘絲傀儡', '🧵', '生命歸零時將分裂召喚 2 隻「失控木偶」（首回合眩暈）。'));
-      if (e.behavior === 'hc_boss_inquisitor') ebFrag.appendChild(createStatusBadge(inqScaleCount >= 10 ? 'mb-vuln' : 'mb-mech', 'inquisitor', `${inqScaleCount}`, '明文天秤', '⚖️', `你累計每打出 12 張牌，立即強制結束回合並使審判官 +1 力量（目前 ${inqScaleCount}/12）。生命首次低於 50% 時觸發【律法回溯】回血至半血、清負面並獲格擋${e._inquisitorHasteUsed ? '（已觸發）' : '（未觸發）'}。擊破其格擋觸發【法典動搖】施加 1 層虛弱（每回合限 1 次）。`));
+      if (e.behavior === 'hc_boss_inquisitor') ebFrag.appendChild(createStatusBadge(inqLimit - inqScaleCount <= Math.max(2, Math.round(inqLimit / 6)) ? 'mb-vuln' : 'mb-mech', 'inquisitor', `${inqScaleCount}/${inqLimit}`, '明文天秤', '⚖️', `${inqLimit > 12 ? '全隊' : '你'}累計每打出 ${inqLimit} 張牌，立即強制結束回合並使審判官 +1 力量（目前 ${inqScaleCount}/${inqLimit}）。生命首次低於 50% 時觸發【律法回溯】回血至半血、清負面並獲格擋${e._inquisitorHasteUsed ? '（已觸發）' : '（未觸發）'}。擊破其格擋觸發【法典動搖】施加 1 層虛弱（每回合限 1 次）。`));
       if (e.behavior === 'hc_boss_automaton' && Number.isFinite(e.clockCharge)) ebFrag.appendChild(createStatusBadge('mb-mech', 'clock_charge', `${e.clockCharge}/3`, '發條充能', '⚙️', '每次行動 +1 充能；滿 3 層時下回合釋放毀滅重擊「鐘塔大崩鳴」，隨後歸零並自陷 2 層易傷。'));
-      if (e.id === 'en_hc_boss_twin_sun' || e.id === 'en_hc_boss_twin_moon') ebFrag.appendChild(createStatusBadge('mb-mech', 'eclipse', e._eclipseAwakened ? '覺醒' : '雙子', '日蝕共鳴', '🌗', e._eclipseAwakened ? '已觸發日蝕覺醒！' : '同伴陣亡時清除負面並獲得 +2 力量與 14 點格擋。'));
+      if (e.id === 'en_hc_boss_twin_sun' || e.id === 'en_hc_boss_twin_moon') ebFrag.appendChild(createStatusBadge('mb-mech', 'eclipse', e._eclipseAwakened ? '覺醒' : '雙子', '日蝕共鳴', '🌗', e._eclipseAwakened ? '已觸發日蝕覺醒！' : `同伴陣亡時清除負面並獲得 +2 力量與 ${scaleEnemyBlock(e, 14)} 點格擋。`));
       if (e.str) ebFrag.appendChild(createStatusBadge('mb-mech', 'str', e.str > 0 ? `+${e.str}` : String(e.str), '力量', '💪', strengthDescription(e.str)));
       eb.appendChild(ebFrag);
     }
@@ -31527,7 +32838,11 @@ function winCombat() {
 
   if (isEliteLoot) {
     const isPoodle = C.enemies.some(enemy => enemy.id === 'en_black_poodle');
-    const got = isPoodle && !G.relics.includes('rel_black_poodle') ? GAME_DATA.relics.rel_black_poodle : rollRelicByRarity({ common: 30, uncommon: 45, rare: 25 });
+    const partyClaimed = isPoodle && G.isMultiplayer && G.relics.includes('rel_black_poodle')
+      && G._mpPoodleGrantedNodeId && G._mpPoodleGrantedNodeId === G.currentNodeId;
+    let got = null;
+    if (isPoodle && !G.relics.includes('rel_black_poodle')) got = GAME_DATA.relics.rel_black_poodle;
+    else if (!partyClaimed) got = rollRelicByRarity({ common: 30, uncommon: 45, rare: 25 });
     if (got) {
       markRelicsSeen([got.id]);
       items.push({ id: 'relic_' + got.id, type: 'relic', relicId: got.id, label: got.name, desc: got.desc, icon: got.icon });
@@ -31788,7 +33103,8 @@ function claimLootItem(idx) {
     updateTopBar();
     renderLootList();
   } else if (it.type === 'relic') {
-    grantRelic(it.relicId);
+    if (G.relics.includes(it.relicId)) showFsToast(`已持有「${GAME_DATA.relics[it.relicId]?.name || it.label}」`);
+    else grantRelic(it.relicId);
     G.lootState.items.splice(idx, 1);
     updateTopBar();
     renderLootList();
@@ -32768,6 +34084,7 @@ const TAINTED_POTION_REWARDS = new Map([
 ]);
 
 function eventUnavailable(act) {
+  if (act === 'bath_soak' && G.hp <= 6 + (G.bathVisits || 0)) return '生命值不足';
   if (TAINTED_POTION_REWARDS.has(act)) {
     const potions = (G.potions || []).slice(0, getMaxPotionSlots()).filter(Boolean);
     const count = TAINTED_POTION_REWARDS.get(act);
@@ -32932,10 +34249,28 @@ function arenaBounty(action) {
   return { gold, heal };
 }
 
+const MP_SHARED_VOTE_EVENTS = new Set([
+  'ev_black_poodle', 'ev_beast_arena', 'ev_face_fear', 'ev_hc_sewer_gate', 'ev_royal_bath'
+]);
+
+function mpIsSharedVoteEvent(eventId) {
+  return !!(G?.isMultiplayer && MP_SHARED_VOTE_EVENTS.has(eventId));
+}
+
 function openEventFromId(evId, doSave = false, eventSeed = null) {
   const ev = GAME_DATA.events.find(e => e.id === evId) || GAME_DATA.events[0];
   G.taintedPotionEventPending = ev.id === 'ev_tainted_potion';
-  const shared = G.isMultiplayer;
+  const shared = mpIsSharedVoteEvent(ev.id);
+  if (G.isMultiplayer && !shared) mpResetEventVote();
+  const screen = document.getElementById('scr-event');
+  screen.dataset.mpEventMode = G.isMultiplayer ? (shared ? 'shared' : 'personal') : 'solo';
+  const badge = document.getElementById('mp-event-mode-badge');
+  badge.hidden = !G.isMultiplayer;
+  badge.textContent = shared ? '🗳️ 全隊投票事件 · 意見分歧依票數比例抽選' : '👤 個人抉擇事件 · 依自身資源自由選擇';
+  const banner = document.getElementById('mp-bath-protect-banner');
+  banner.textContent = ev.id === 'ev_royal_bath' && G._mpBathProtectedNotice || '';
+  banner.hidden = !banner.textContent;
+  delete G._mpBathProtectedNotice;
   G.sharedEvent = shared ? ev.id : null;
   hideEventCardHoverPreview();
   G.eventSeed = eventSeed || ((G.floor * 2654435761 + GAME_DATA.events.indexOf(ev) + 1) >>> 0);
@@ -32944,7 +34279,7 @@ function openEventFromId(evId, doSave = false, eventSeed = null) {
   const hasCardPreview = ev.opts.some(o => EVENT_ACTION_CARD_PREVIEW[o.a] || EVENT_CURSE_BY_ACTION[o.a]);
   const hasRelicPreview = ev.opts.some(o => EVENT_ACTION_RELIC_PREVIEW[o.a]);
   const storyEl = document.getElementById('ev-story');
-  storyEl.textContent = ev.story + (shared ? '（全隊投票，意見分歧時依票數比例抽選。）' : '');
+  storyEl.textContent = ev.story;
   if (hasCardPreview || hasRelicPreview) {
     const hint = document.createElement('div');
     hint.className = 'ev-preview-hint';
@@ -33036,6 +34371,7 @@ function openEventFromId(evId, doSave = false, eventSeed = null) {
         bountyClaimed = true;
       }
       hideEventCardHoverPreview();
+      if (G.isMultiplayer) mpNotifyEventChoice(ev.title, o.t);
       runEventAction(o.a);
     };
     opts.appendChild(b);
@@ -33044,7 +34380,10 @@ function openEventFromId(evId, doSave = false, eventSeed = null) {
     const leave = document.createElement('button');
     leave.className = 'sts-choice-bar';
     leave.textContent = '離開';
-    leave.onclick = () => runEventAction('leave');
+    leave.onclick = () => {
+      if (G.isMultiplayer) mpNotifyEventChoice(ev.title, '離開');
+      runEventAction('leave');
+    };
     opts.appendChild(leave);
   }
   if (doSave) saveFloorSnapshot('event', { eventId: ev.id, eventSeed: G.eventSeed });
@@ -33073,6 +34412,12 @@ function showEventResult(msg, previewCards = []) {
 }
 
 function runEventAction(act) {
+  if (act === 'bath_soak' && G.isMultiplayer && G.hp <= 6 + (G.bathVisits || 0)) {
+    G.bathVisits = (G.bathVisits || 0) + 1;
+    G._mpBathProtectedNotice = '溫泉過於灼熱，你因生命值過低在池邊暫歇（保留目前生命，未承受傷害）。';
+    showFsToast(`♨️ 生命值過低，你在池邊歇息未入池（保留 ${G.hp} HP）`);
+    return openEventFromId('ev_royal_bath', true, G.eventSeed);
+  }
   if (eventUnavailable(act)) return;
   if (TAINTED_POTION_REWARDS.has(act)) {
     if (currentScreenId !== 'scr-event' || !G.taintedPotionEventPending) return;
@@ -33146,8 +34491,7 @@ function runEventAction(act) {
     G.hp = Math.max(0, G.hp - 6 - visits);
     G.bathVisits = visits + 1;
     updateTopBar();
-    if (G.hp <= 0) showEnding(false);
-    else openEventFromId('ev_royal_bath', true, G.eventSeed);
+    openEventFromId('ev_royal_bath', true, G.eventSeed);
     return;
   }
   if (act === 'bath_drink' || act === 'post_rest') {
@@ -33918,6 +35262,8 @@ function closeCardModal() {
   modalMandatory = false;
   pileModalContext = null;
   customModalContext = null;
+  document.getElementById('modal-cards').innerHTML = '';
+  document.getElementById('modal-forge-preview').innerHTML = '';
   document.getElementById('modal-forge-preview').style.display = 'none';
   document.getElementById('modal-cards').style.display = 'flex';
   document.getElementById('modal-footer').classList.remove('show');
@@ -33968,7 +35314,11 @@ function showEnding(victory, towerKnockdown = false, unlockedDread = false, unlo
   const isNewBest = recordRunStats(victory, elapsedSec, scoreInfo.finalScore, { towerKnockdown });
   const unlockedAsc = victory ? unlockAscensionForHero(G.hero.id) : 0;
   if (!G.isMultiplayer) clearSaveData();
-  else if (typeof mpOnLocalRunEnded === 'function') mpOnLocalRunEnded(victory);
+  else if (typeof mpOnLocalRunEnded === 'function') mpOnLocalRunEnded(victory, {
+    towerKnockdown,
+    endingKind: !victory ? 'wipe' : towerKnockdown ? 'tower_knockdown' : G.act === 2 && !G.endingMode ? 'lee_dread' : 'victory'
+  });
+  mpResetEndingUI();
   const elapsed = document.getElementById('tb-timer').textContent;
   const ascLabel = G.endingMode ? ' · 🌌 結局模式' : (G.dreadMode ? ' · 👁️ 恐懼模式' : (G.ascension > 0 ? ` · 進階 Lv.${G.ascension}` : ''));
   document.getElementById('end-title').textContent = towerKnockdown
@@ -34058,7 +35408,7 @@ async function showPrimordialWangEnding() {
   unlockDreadForHero(G.hero.id);
   unlockEndingForHero(G.hero.id);
   if (!G.isMultiplayer) clearSaveData();
-  else if (typeof mpOnLocalRunEnded === 'function') mpOnLocalRunEnded(true);
+  else if (typeof mpOnLocalRunEnded === 'function') mpOnLocalRunEnded(true, { endingKind: 'primordial_wang' });
 
   const elapsed = document.getElementById('tb-timer').textContent;
   document.getElementById('end-title').textContent = '原初之王：王條悟';
@@ -34121,6 +35471,15 @@ async function showPrimordialWangEnding() {
   noiseCanvas.className = 'wang-noise-canvas';
   document.body.appendChild(noiseCanvas);
   await animateWangStaticRamp(noiseCanvas, 0, 1, reduced ? 2000 : 5000, token);
+  if (token !== actionToken) { noiseCanvas.remove(); return; }
+  if (G.isMultiplayer) {
+    noiseCanvas.remove();
+    document.getElementById('mp-wang-crash-banner').hidden = false;
+    document.getElementById('scr-end').classList.add('mp-wang-ending-done');
+    document.querySelectorAll('#scr-end button').forEach(b => { b.disabled = false; b.style.visibility = ''; });
+    mpSyncEndingButtons();
+    return;
+  }
 
   // 切斷音樂並輸出短促爆音雜訊（安全包覆）
   if (typeof stopWangVoice === 'function') stopWangVoice(true);
@@ -34356,11 +35715,16 @@ const MP_PLAYER_CHECKPOINT_KEY = 'cs_mp_player_checkpoint_v1';
 const MP_SESSION_MAX_AGE_MS = 6 * 60 * 60 * 1000;
 const MP_MAX_SNAPSHOT_BYTES = 128 * 1024;
 const MP_MAX_RELAY_BYTES = 64 * 1024;
+const MP_WANG_PHASES = new Set(['wang', 'act2_intro', 'shop', 'chest', 'loot']);
 const MP_NEOW_PHASES = new Set(['neow', 'neow_done']);
 const MP_LOCKED_PHASES = new Set([...MP_NEOW_PHASES, 'combat', 'shop', 'loot', 'chest', 'event']);
 const MP_EPILOGUE_PHASES = new Set(['epilogue', 'lee_epilogue', 'act3_lee_farewell']);
+const MP_ACT_START_PHASES = { 1: MP_NEOW_PHASES, 2: MP_WANG_PHASES, 3: MP_EPILOGUE_PHASES };
+const MP_ACT_WAIT_LABEL = { 1: '等待初始祝福', 2: '等待王條悟祝福／商店', 3: '等待隊友進入終幕' };
+const MP_MODAL_POTIONS = new Set(['pot_attack', 'pot_skill', 'pot_power', 'pot_colorless']);
+const MP_DEFER_ON_TURN_END_POTIONS = new Set(['pot_swift', 'pot_energy', 'pot_memory', 'pot_blessing', 'pot_overclock']);
 const MP_SUPPORT_POTIONS = new Set(Object.values(GAME_DATA.potions)
-  .filter(p => p.target === 'self').map(p => p.id));
+  .filter(p => p.target === 'self' && !MP_MODAL_POTIONS.has(p.id)).map(p => p.id));
 const MP_HERO_META = {
   DES:   { name: 'DES 衛士',       short: 'DES',  icon: '⚔️', color: '#e8c76e' },
   '3DES':{ name: '3DES 堡壘',      short: '3DES', icon: '🛡️', color: '#bfa0d9' },
@@ -34404,11 +35768,17 @@ const MP = {
   applyingRemote: false,
   waitingCombatInit: false,
   queuedCombatInit: null,
+  introWaiter: null,
   roundStartWaiter: null,
   enemyPhaseWaiter: null,
+  finalAttackWaiter: null,
+  queuedNodeEntered: null,
+  nextActCheckpoints: new Map(),
   enemySyncTimer: null,
   localTurnEnded: false,
   localDowned: false,
+  forceResolveArmedUntil: 0,
+  forceResolveArmedTimer: null,
   supportTargetId: '',
   chestOffer: null,
   chestPicks: {},
@@ -34591,6 +35961,11 @@ function mpBuildSaveSnapshot(phase = 'map', roomData = null) {
   const seen = new Set();
   for (const p of (MP.players || [])) {
     if (!p) continue;
+    const queued = MP.nextActCheckpoints.get(p.playerId);
+    if (queued?.checkpoint.act === G.act && !G.floor && !G.currentNodeId) {
+      MP.rosterByPlayerId[p.playerId] = queued;
+      MP.nextActCheckpoints.delete(p.playerId);
+    }
     const saved = MP.rosterByPlayerId[p.playerId];
     if (saved) {
       roster.push({ ...saved, playerId: p.playerId, slot: p.slot ?? roster.length, name: p.name || saved.name, heroId: saved.heroId || p.heroId, isHost: !!p.isHost });
@@ -34700,7 +36075,7 @@ function mpRelayResumeSnapshot(snap) {
 }
 
 function mpIsSharedEventSnapshot(snap) {
-  return snap?.phase === 'event' && !!snap.roomData?.eventId;
+  return snap?.phase === 'event' && MP_SHARED_VOTE_EVENTS.has(snap.roomData?.eventId);
 }
 
 function mpRestartSharedEventCheckpoint(snap) {
@@ -34727,6 +36102,9 @@ function mpSameCheckpointLocation(checkpoint, act, nodeId) {
 
 function mpCheckpointApplies(checkpoint, snap) {
   if (!mpSameCheckpointLocation(checkpoint, snap.act || 1, snap.currentNodeId)) return false;
+  if ((snap.act === 2 || snap.act === 3) && !snap.floor && !snap.currentNodeId) {
+    return checkpoint.phase === 'map' || MP_ACT_START_PHASES[snap.act].has(checkpoint.phase);
+  }
   if (MP_NEOW_PHASES.has(checkpoint.phase) || MP_NEOW_PHASES.has(snap.phase)) {
     return snap.act === 1 && !snap.floor && !snap.currentNodeId &&
       [checkpoint.phase, snap.phase].every(p => p === 'map' || MP_NEOW_PHASES.has(p));
@@ -34943,6 +36321,10 @@ function mpRestoreFromSnapshot(snap, slotAssignments = null, quietCombat = false
   }
   let phase = snap.phase;
   if (mpCheckpointApplies(entry.checkpoint, snap)) phase = entry.checkpoint.phase;
+  else if (!snap.floor && !nodeId && (entry.checkpoint?.act || 1) < act) {
+    // 較慢的隊友重連時仍須完成開場，不能直接沿用房主的商店或地圖。
+    phase = act === 2 ? 'wang' : 'act3_lee_farewell';
+  }
   const evData = (phase === 'event' && mpCheckpointApplies(entry.checkpoint, snap) && entry.eventData) ||
     (snap.roomData?.eventId ? snap.roomData : snap.nodeEventData);
   const restoredEntry = { ...deepClone(entry), playerId: MP.playerId, isHost: MP.isHost };
@@ -35090,7 +36472,7 @@ function mpRestoreFromSnapshot(snap, slotAssignments = null, quietCombat = false
     rd._mpQuietRestore = quietCombat;
     if (!MP.isHost && rd._mpRestoring) mpSendPersonalCheckpoint(MP.localCheckpoint);
     startCombatFromSnapshot(rd);
-  } else if (phase === 'wang') {
+  } else if (phase === 'wang' || phase === 'act2_intro') {
     openWangIntro();
   } else if (phase === 'rest') {
     showScreen('scr-rest');
@@ -35116,6 +36498,7 @@ function mpRestoreFromSnapshot(snap, slotAssignments = null, quietCombat = false
   } else if (phase === 'lee_epilogue') {
     playLeeDreadEpilogue();
   } else if (phase === 'act3_lee_farewell') {
+    if (!MP.localCheckpoint) mpSaveRoomCheckpoint(phase);
     playAct3LeeFarewell();
   } else if (phase !== 'map' && entry.lootState) {
     openLootScreen(deepClone(entry.lootState), false);
@@ -35481,6 +36864,7 @@ function mpConnectWs({ roomCode, name, heroId, pid = '', token = '' }) {
     }
     MP.connected = false;
     MP.connecting = false;
+    MP.introWaiter?.check();
     if (MP.pingTimer) { clearInterval(MP.pingTimer); MP.pingTimer = null; }
     if (!MP.shouldReconnect || [1000, 4001, 4002, 4003, 4004, 4005, 4006].includes(ev.code)) {
       mpRenderLobby();
@@ -35525,6 +36909,10 @@ function mpSend(obj) {
 }
 
 function mpResetLocalState(statusMsg = '', statusKind = 'info', clearSession = true) {
+  MP.introWaiter?.finish(false);
+  MP.queuedNodeEntered = null;
+  MP.nextActCheckpoints.clear();
+  mpClearForceResolve();
   mpClearTimers();
   MP.shouldReconnect = false;
   MP.connected = false;
@@ -35674,7 +37062,9 @@ function mpHandleServerMessage(msg) {
       const prevStatus = MP.room?.status;
       MP.room = msg.room || MP.room;
       MP.players = Array.isArray(msg.players) ? msg.players : MP.players;
+      MP.introWaiter?.check();
       MP.enemyPhaseWaiter?.check();
+      MP.finalAttackWaiter?.check();
       MP.isHost = !!(MP.room && MP.room.hostId === MP.playerId);
       if (MP.room?.votes) MP.votes = { ...MP.room.votes };
       if (MP.isHost && MP.pendingSaveToLoad && MP.room?.status === 'lobby') {
@@ -35700,6 +37090,7 @@ function mpHandleServerMessage(msg) {
 
     case 'PLAYER_LEFT':
       MP.players = MP.players.filter(p => p.playerId !== msg.playerId);
+      MP.introWaiter?.check();
       MP.enemyPhaseWaiter?.check();
       delete MP.votes[msg.playerId];
       mpRefreshEventParty();
@@ -35712,11 +37103,13 @@ function mpHandleServerMessage(msg) {
     case 'PLAYER_CONNECTION': {
       const target = MP.players.find(p => p.playerId === msg.playerId);
       if (target) target.online = !!msg.online;
+      MP.introWaiter?.check();
       mpRefreshEventParty();
       MP.enemyPhaseWaiter?.check();
+      MP.finalAttackWaiter?.check();
       // 房主離線期間，隊友仍可完成祝福；重連後補送最新個人進度。
       if (msg.online && msg.playerId === MP.room?.hostId && G?.isMultiplayer &&
-          G.act === 1 && !G.floor && MP.localCheckpoint) mpSendPersonalCheckpoint(MP.localCheckpoint);
+          !G.floor && !G.currentNodeId && MP.localCheckpoint) mpSendPersonalCheckpoint(MP.localCheckpoint);
       if (msg.playerId === MP.room?.hostId && !msg.online) showFsToast('房主斷線，等待重新連線…');
       mpRenderLobby();
       mpRenderMapBar();
@@ -35767,10 +37160,19 @@ function mpHandleServerMessage(msg) {
       break;
 
     case 'NODE_ENTERED':
-      MP.votes = {};
-      MP.selectedNodeId = null;
-      if (G && G.isMultiplayer && msg.nodeId) {
-        if (msg.act && msg.act !== G.act) break;
+      mpClearForceResolve();
+      if (G?.isMultiplayer && msg.nodeId) {
+        const act = msg.act || G.act;
+        if (act < G.act || act < MP.queuedNodeEntered?.act) break;
+        MP.votes = {};
+        MP.selectedNodeId = null;
+        if (act > G.act || ['scr-act-transition', 'scr-tower-epilogue', 'scr-neow'].includes(currentScreenId) ||
+            (!G.floor && !G.currentNodeId && MP_ACT_START_PHASES[G.act]?.has(MP.localCheckpoint?.checkpoint?.phase))) {
+          MP.queuedNodeEntered = { nodeId: msg.nodeId, act, floor: msg.floor, roomKind: msg.roomKind, payload: msg.payload };
+          if (act > G.act) showFsToast(`🌌 隊伍已進入第 ${act} 幕，完成目前畫面後將自動匯合！`);
+          break;
+        }
+        MP.queuedNodeEntered = null;
         enterMapNode(msg.nodeId, { fromMpServer: true, visit: msg.payload });
       }
       break;
@@ -35816,9 +37218,27 @@ function mpHandleServerMessage(msg) {
   }
 }
 
-function mpReturnToLobbyFromRun() {
-  mpCancelEnemyPhaseWait();
+function mpResetEndingUI() {
+  document.getElementById('scr-end').classList.remove('mp-wang-ending-done');
+  document.getElementById('mp-wang-crash-banner').hidden = true;
+  document.getElementById('mp-epilogue-sync-hint').hidden = true;
+}
+
+function mpCancelEndingEffects() {
   actionToken++;
+  towerEpilogueDoneFn = null;
+  skipCreditsRoll(true);
+  stopLeeVoice(true);
+  stopWangVoice(true);
+  document.querySelectorAll('.hero-death-overlay, .wang-noise-canvas, .wang-intro-overlay').forEach(el => el.remove());
+}
+
+function mpReturnToLobbyFromRun() {
+  MP.queuedNodeEntered = null;
+  MP.nextActCheckpoints.clear();
+  mpCancelEnemyPhaseWait();
+  mpCancelEndingEffects();
+  mpResetEndingUI();
   isBusy = false;
   cancelCardDrag();
   closeCardModal();
@@ -35865,14 +37285,17 @@ function mpRequestRestartLobby() {
   mpSend({ type: 'RESTART_LOBBY' });
 }
 
-function mpOnLocalRunEnded(victory) {
+function mpOnLocalRunEnded(victory, opts = {}) {
   mpClearSavedRun();
   if (MP.isHost && MP.connected && MP.room?.status !== 'ended') {
     if (MP.room) MP.room.status = 'ended';
     mpSend({
       type: 'COMBAT_RELAY',
       event: 'RUN_ENDED',
-      payload: { victory: !!victory, reason: victory ? 'victory' : 'wipe', floor: G?.floor || 0, act: G?.act || 1 }
+      payload: {
+        victory: !!victory, reason: victory ? 'victory' : 'wipe', floor: G?.floor || 0, act: G?.act || 1,
+        towerKnockdown: !!opts.towerKnockdown, endingKind: opts.endingKind || (victory ? 'victory' : 'wipe')
+      }
     });
   }
 }
@@ -36310,6 +37733,8 @@ function mpRenderLobby() {
 }
 
 function startMultiplayerRun(msg) {
+  MP.queuedNodeEntered = null;
+  MP.nextActCheckpoints.clear();
   const seed = (Number(msg?.seed) >>> 0) || 1;
   const settings = msg?.settings || MP.room?.settings || {};
   if (Array.isArray(msg?.players)) MP.players = msg.players;
@@ -36412,7 +37837,7 @@ function mpResetEventVote() {
 
 function mpOpenEventVote(eventId, options) {
   const key = { nodeId: G.currentNodeId, eventId, voteRound: eventId === 'ev_royal_bath' ? G.bathVisits || 0 : 0 };
-  // Discarding a potion redraws this same ballot.
+  // 同一輪重繪時保留已投的票。
   if (!mpMatchesEventVote(key, true)) {
     MP.eventVoteResolving = false;
     MP.eventVote = { key, votes: {}, buttons: new Map() };
@@ -36527,6 +37952,9 @@ function mpRunEventDecision(ballot, decision, replay = false) {
     mpResetEventVote();
     hideEventCardHoverPreview();
     const reason = eventUnavailable(decision.action);
+    if (reason === '生命值不足' && ballot.key.eventId === 'ev_royal_bath' && decision.action === 'bath_soak') {
+      return runEventAction(decision.action);
+    }
     if (reason) {
       G.taintedPotionEventPending = false;
       showEventResult('全隊選擇了「' + mpEsc(ballot.titles.get(decision.action)) + '」，但你因' + reason + '，無法執行此選項。');
@@ -36885,8 +38313,12 @@ function mpGetOnlineMapVoteStatus() {
 
 function mpPendingNeowPlayer() {
   // 暫時斷線不代表完成祝福，否則投票會在隊友重連前自動結算。
-  if (!MP.isHost || G?.act !== 1 || G.floor || G.currentNodeId) return null;
-  return MP.players.find(p => MP_NEOW_PHASES.has(MP.rosterByPlayerId[p.playerId]?.checkpoint?.phase));
+  if (!MP.isHost || !G || G.floor || G.currentNodeId) return null;
+  return MP.players.find(p => {
+    const cp = MP.rosterByPlayerId[p.playerId]?.checkpoint;
+    if (G.act === 1) return MP_NEOW_PHASES.has(cp?.phase);
+    return (cp?.act || 1) < G.act || (cp?.act === G.act && !cp.nodeId && MP_ACT_START_PHASES[G.act]?.has(cp.phase));
+  });
 }
 
 function mpRemoveOfflineNeowPlayer() {
@@ -36896,10 +38328,42 @@ function mpRemoveOfflineNeowPlayer() {
   }
 }
 
+function mpGetPlayerRoomActivity(player) {
+  const screen = player.state?.screen;
+  if (!screen && MP.votes?.[player.playerId]) return null;
+  const phase = screen || MP.rosterByPlayerId?.[player.playerId]?.checkpoint?.phase;
+  if (typeof phase !== 'string') return null;
+  switch (phase.replace(/^scr-/, '')) {
+    case 'loot': return { key: 'loot', icon: '🎁', label: '戰利品' };
+    case 'shop': case 'merchant': return { key: 'shop', icon: '🛒', label: '商店' };
+    case 'rest': return { key: 'rest', icon: '🔥', label: '營火' };
+    case 'event': return { key: 'event', icon: '📜', label: '事件' };
+    case 'chest': return { key: 'chest', icon: '🧰', label: '寶箱' };
+    case 'combat': return { key: 'combat', icon: '⚔️', label: '戰鬥' };
+    case 'neow': case 'wang': case 'tower-scene': case 'act-transition':
+      return { key: 'prep', icon: '✨', label: '整備' };
+    default: return null;
+  }
+}
+
+function mpGetBusyMapAllies() {
+  return MP.players.filter(p => p.online !== false && p.playerId !== MP.playerId && mpGetPlayerRoomActivity(p));
+}
+
+function mpBusySummary(allies) {
+  return allies.map(p => `${p.name}（${mpGetPlayerRoomActivity(p).label}）`).join('、');
+}
+
+function mpClearForceResolve() {
+  clearTimeout(MP.forceResolveArmedTimer);
+  MP.forceResolveArmedTimer = null;
+  MP.forceResolveArmedUntil = 0;
+}
+
 function mpResolveMapVotes(force = false) {
   if (!MP.isHost || !G || !G.isMultiplayer || !MP.connected) return false;
   if (mpPendingNeowPlayer()) {
-    if (force) showFsToast('請等待隊友完成初始祝福');
+    if (force) showFsToast(MP_ACT_WAIT_LABEL[G.act]);
     return false;
   }
   const { validVotes, votedCount, totalCount } = mpGetOnlineMapVoteStatus();
@@ -36908,6 +38372,19 @@ function mpResolveMapVotes(force = false) {
     return false;
   }
   if (!force && (totalCount === 0 || votedCount < totalCount)) return false;
+  const busy = mpGetBusyMapAllies();
+  if (force && busy.length && Date.now() >= (MP.forceResolveArmedUntil || 0)) {
+    mpClearForceResolve();
+    MP.forceResolveArmedUntil = Date.now() + 6000;
+    MP.forceResolveArmedTimer = setTimeout(() => {
+      mpClearForceResolve();
+      mpRenderMapBar();
+    }, 6000);
+    showFsToast(`⚠️ ${mpBusySummary(busy)} 尚未回到地圖！再次點擊「強制出發 ▸」將直接帶全隊前往下一層`);
+    mpRenderMapBar();
+    return false;
+  }
+  mpClearForceResolve();
   const counts = {};
   for (const nid of Object.values(validVotes)) {
     counts[nid] = (counts[nid] || 0) + 1;
@@ -36950,7 +38427,7 @@ function mpCheckAutoResolveMapVotes() {
 }
 
 function mpHandleMapNodeClick(nodeId) {
-  if (MP_NEOW_PHASES.has(MP.localCheckpoint?.checkpoint?.phase)) return;
+  if (!G.floor && !G.currentNodeId && MP_ACT_START_PHASES[G.act]?.has(MP.localCheckpoint?.checkpoint?.phase)) return;
   if (!MP.connected) {
     showFsToast('⚠️ 尚未連上聯機房間，無法同步前進');
     return;
@@ -36981,6 +38458,7 @@ function mpHostConfirmNode(nodeId = null) {
     return;
   }
   const nd = G.map.nodes[targetId];
+  mpClearForceResolve();
   mpSend({
     type: 'ENTER_NODE',
     nodeId: targetId,
@@ -37045,16 +38523,20 @@ function mpRenderMapBar() {
   bar.hidden = false;
   const cbBar = document.getElementById('mp-combat-bar');
   if (cbBar && currentScreenId === 'scr-map') cbBar.hidden = true;
+  const busy = mpGetBusyMapAllies();
+  if (!busy.length) mpClearForceResolve();
   const chips = MP.players.map(p => {
+    const act = busy.includes(p) && mpGetPlayerRoomActivity(p);
     const meta = MP_HERO_META[p.heroId] || MP_HERO_META.DES;
     const hp = p.state?.hp ?? 0;
     const maxHp = p.state?.maxHp ?? 80;
     const emote = MP.emotes[p.playerId];
     return `
-      <div class="mp-map-ally ${p.playerId === MP.playerId ? 'is-me' : ''} ${p.online ? '' : 'is-offline'}">
+      <div class="mp-map-ally ${act ? 'is-busy' : ''} ${p.playerId === MP.playerId ? 'is-me' : ''} ${p.online ? '' : 'is-offline'}">
         <span style="color:${meta.color};">${meta.icon}</span>
         <span class="mp-map-ally-name">${p.isHost ? '👑' : ''}${mpEsc(p.name)}</span>
         <span class="mp-map-ally-hp">♥${hp}/${maxHp}</span>
+        ${act ? `<span class="mp-map-ally-status" data-activity="${act.key}">${act.icon} ${act.label}</span>` : ''}
         ${emote ? `<span class="mp-map-emote">${mpEsc(emote.text)}</span>` : ''}
       </div>
     `;
@@ -37062,6 +38544,8 @@ function mpRenderMapBar() {
   const { votedCount, totalCount } = mpGetOnlineMapVoteStatus();
   const pendingNeow = mpPendingNeowPlayer();
   const canForceResolve = MP.isHost && !pendingNeow && votedCount > 0 && totalCount > 1 && votedCount < totalCount;
+  const warn = canForceResolve && busy.length > 0;
+  const armed = warn && MP.forceResolveArmedUntil > Date.now();
   bar.innerHTML = `
     <div class="mp-map-left">
       <button type="button" class="mp-mini-btn" onclick="mpCopyRoomCode()">房號 ${mpEsc(MP.roomCode)}</button>
@@ -37069,9 +38553,10 @@ function mpRenderMapBar() {
     </div>
     <div class="mp-map-right">
       ${totalCount > 1 ? `<span class="mp-map-ally" title="全員投完後多數決出發，平手隨機">🗳 ${votedCount}/${totalCount}</span>` : ''}
-      ${pendingNeow ? '<span class="mp-map-ally">等待初始祝福</span>' : ''}
+      ${pendingNeow ? `<span class="mp-map-ally mp-act-start-wait" data-act="${G.act}">${MP_ACT_WAIT_LABEL[G.act]}</span>` : ''}
       ${pendingNeow?.online === false ? '<button type="button" class="mp-mini-btn danger" onclick="mpRemoveOfflineNeowPlayer()">移除離線隊友</button>' : ''}
-      ${canForceResolve ? `<button type="button" class="mp-mini-btn primary" onclick="mpResolveMapVotes(true)" title="若有隊友暫離，房主可提前依目前票數多數決出發">結算 ▸</button>` : ''}
+      ${warn ? `<span class="mp-map-busy-warn" title="${mpEsc(mpBusySummary(busy))}">⏳ ${busy.length} 位隊友尚未回到地圖</span>` : ''}
+      ${canForceResolve ? `<button type="button" class="mp-mini-btn primary ${warn ? 'is-busy-warn' : ''} ${armed ? 'is-armed' : ''}" onclick="mpResolveMapVotes(true)" title="依目前票數多數決出發">${armed ? '強制出發' : '結算'} ▸</button>` : ''}
       <button type="button" class="mp-mini-btn" onclick="mpSendEmote('hi','👋')">👋</button>
       <button type="button" class="mp-mini-btn" onclick="mpSendEmote('go','🔥')">🔥</button>
       <button type="button" class="mp-mini-btn danger" onclick="mpLeaveRoom(false)">離開</button>
@@ -37083,6 +38568,8 @@ function mpRenderMapBar() {
 function mpSyncLocalState(immediate = false) {
   if (!G || !G.isMultiplayer || !MP.connected) return;
   const payload = {
+    screen: currentScreenId || '',
+    nodeId: G.currentNodeId || '',
     hp: G.hp,
     maxHp: G.maxHp,
     block: G.combat?.block || 0,
@@ -37152,16 +38639,95 @@ function mpHandleSelfFatalHp() {
   return false;
 }
 
-function mpCheckPartyWipeOnHost() {
+// 先記下本輪參與者，避免動畫較快的隊友先送達結果。逾時只替未回報者採用線上狀態。
+function mpPrepareFinalAttack(C) {
+  if (!G.isMultiplayer || !MP.connected || !MP.isHost) return;
+  if (C.finalAttack?.turnNum === C.turnNum) return;
+  const event = C.enemies.some(e => e.coreBurstTurn === C.turnNum) ? 'CORE_BURST_RESULT'
+    : C.enemies.some(e => e.hp > 0 && e.intent?.wangFinalBarrage) ? 'WANG_BARRAGE_RESULT' : null;
+  if (!event) return;
+  const candidates = MP.players.filter(p => p.playerId !== MP.playerId && p.online !== false && p.state?.alive !== false);
+  C.finalAttack = { event, turnNum: C.turnNum, candidates: candidates.map(p => p.playerId), results: new Map() };
+}
+
+function mpReportFinalAttack(C, event) {
+  mpSend({ type: 'COMBAT_RELAY', event, toPlayerId: MP.room.hostId,
+    payload: { combatSeed: C.combatSeed, turnNum: C.turnNum, survived: G.hp > 0 && !MP.localDowned } });
+}
+
+async function mpResolveFinalAttack(C, token) {
+  const attack = C.finalAttack;
+  if (!attack || attack.turnNum !== C.turnNum) return true;
+  const stillAlive = id => MP.players.some(p => p.playerId === id && p.online !== false && p.state?.alive !== false);
+  const pending = () => attack.candidates.some(id => !attack.results.has(id) && stillAlive(id));
+  if (pending()) {
+    const ok = await new Promise(resolve => {
+      const waiter = {
+        finish(value) {
+          clearTimeout(timer);
+          if (MP.finalAttackWaiter === waiter) MP.finalAttackWaiter = null;
+          resolve(value);
+        },
+        check() { if (!pending()) waiter.finish(true); }
+      };
+      const timer = setTimeout(() => waiter.finish(true), 15000);
+      MP.finalAttackWaiter = waiter;
+    });
+    if (!ok) return false;
+  }
+  if (token !== actionToken || G?.combat !== C || C._mpCombatEnded || G.runRecorded) return false;
+  const survived = (G.hp > 0 && !MP.localDowned) ||
+    attack.candidates.some(id => attack.results.get(id) ?? stillAlive(id));
+  C.finalAttack = null;
+  if (!survived) mpCheckPartyWipeOnHost(true);
+  return survived;
+}
+
+function mpCheckPartyWipeOnHost(confirmedWipe = false) {
   if (!MP.isHost || !MP.connected || !G || !G.isMultiplayer || !G.combat || G.combat._mpCombatEnded || G.runRecorded) return;
-  if (mpOnlinePlayerCount() > 0 && mpOnlineAliveCount() === 0 && G.hp <= 0) {
-    mpSend({ type: 'COMBAT_RELAY', event: 'RUN_ENDED', payload: { victory: false, reason: 'wipe', floor: G.floor, act: G.act } });
+  if (G.combat.finalAttack) {
+    MP.finalAttackWaiter?.check();
+    return;
+  }
+  if (confirmedWipe || (mpOnlinePlayerCount() > 0 && mpOnlineAliveCount() === 0 && G.hp <= 0)) {
+    G.combat._mpCombatEnded = true;
+    mpCancelEnemyPhaseWait();
+    isBusy = false;
+    mpSend({ type: 'COMBAT_RELAY', event: 'RUN_ENDED', payload: { victory: false, reason: 'wipe', endingKind: 'wipe', towerKnockdown: false, floor: G.floor, act: G.act } });
     if (MP.room) MP.room.status = 'ended';
     showEnding(false);
   }
 }
 
-async function mpRunHostEnemyTurnWhileDowned() {
+function finishEscapedCombat(C) {
+  if (C._mpCombatEnded) return;
+  if (G.isMultiplayer) {
+    C._mpCombatEnded = true;
+    MP.localDowned = MP.localTurnEnded = false;
+    MP.turnReadyMap = {};
+    MP.turnReadySnap = null;
+    mpCancelEnemyPhaseWait();
+    if (G.hp <= 0) G.hp = Math.max(1, Math.round(G.maxHp * 0.25));
+    if (MP.isHost && MP.connected) mpSend({ type: 'COMBAT_RELAY', event: 'COMBAT_END',
+      payload: { victory: true, escaped: true, reviveDowned: true } });
+    mpSyncLocalState(true);
+  }
+  isBusy = false;
+  showFsToast('💨 敵人全都逃跑了，這場戰鬥沒有戰利品。');
+  finishNode();
+}
+
+async function mpFinishHostEnemyPhase(C, token) {
+  if (C.finalAttack && !await mpResolveFinalAttack(C, token)) return true;
+  if (C._mpCombatEnded || G?.combat !== C || token !== actionToken) return true;
+  if (!allEnemiesDefeated(C.enemies)) return false;
+  isBusy = false;
+  if (C.enemies.every(en => en.escaped)) finishEscapedCombat(C);
+  else winCombat();
+  return true;
+}
+
+async function mpRunHostEnemyTurnWhileDowned(forceEnemyPhase = false) {
   if (!MP.isHost || !G || !G.isMultiplayer || !G.combat || G.combat._mpCombatEnded || isBusy) return;
   const C = G.combat;
   const token = actionToken;
@@ -37169,15 +38735,17 @@ async function mpRunHostEnemyTurnWhileDowned() {
   try {
     const enemyActions = [], poisonTicks = [];
     C.resolvingRound = true;
-    if (MP.connected && MP.turnReadySnap?.allAliveReady) {
+    if (MP.connected && (forceEnemyPhase || MP.turnReadySnap?.allAliveReady)) {
       C.beforeEnemyPhase = true;
       if (!await mpBeginEnemyPhase(C, token)) return;
     }
     C.beforeEnemyPhase = false;
     if (!await resolveEnemyActions(C, token, enemyActions, poisonTicks)) return;
+    if (await mpFinishHostEnemyPhase(C, token)) return;
     mpBroadcastEnemyTurnResult(C.turnNum, enemyActions, poisonTicks, C.enemies);
     mpBroadcastRoundStart(C.turnNum + 1, C.enemies);
     C.turnNum++;
+    C._mpInquisitorLocked = MP.localTurnEnded = false;
     renderCombat();
     mpRenderCombatBar();
     mpUpdateEndTurnButton();
@@ -37199,11 +38767,19 @@ function mpGetPartyBlockScale(partyCount = null) {
   return [1, 1, 1.5, 2.25, 3.0][n] || 1;
 }
 
+function scaleEnemyBlock(e, baseAmt) {
+  return Math.max(1, Math.round(baseAmt * (Number(e?.mpBlockScale) > 1 ? e.mpBlockScale : 1)));
+}
+
 function mpApplyPartyEnemyScaling(e, partyCount, hpScale, blockScale) {
   const n = Math.max(1, Math.min(4, Number(partyCount) || 1));
   if (!e || n < 2) return e;
   const hScale = Number(hpScale) || 1;
   const bScale = Number(blockScale) || mpGetPartyBlockScale(n);
+  if (e.behavior === 'hc_boss_inquisitor') {
+    e.inquisitorLimit = 12 * n;
+  }
+  if (bScale > 1) e.mpBlockScale = bScale;
   if (hScale > 1 && e.maxHp !== 1) {
     e.maxHp = Math.max(1, Math.round(e.maxHp * hScale));
     e.hp = e.maxHp;
@@ -37224,6 +38800,21 @@ function mpApplyPartyEnemyScaling(e, partyCount, hpScale, blockScale) {
   return e;
 }
 
+function getInquisitorLimit(e) {
+  return Math.max(12, Number(e?.inquisitorLimit) || 12);
+}
+
+function mpInquisitorState(e) {
+  if (e.behavior !== 'hc_boss_inquisitor') return {};
+  return {
+    inquisitorCount: e.inquisitorCount || 0,
+    inquisitorLimit: getInquisitorLimit(e),
+    _inquisitorHasteUsed: !!e._inquisitorHasteUsed,
+    _inquisitorBrokenThisTurn: !!e._inquisitorBrokenThisTurn,
+    _inqSanctified: !!e._inqSanctified
+  };
+}
+
 function mpSerializeEnemy(e) {
   return {
     uid: e.uid,
@@ -37232,6 +38823,8 @@ function mpSerializeEnemy(e) {
     art: e.art,
     behavior: e.behavior,
     flank: e.flank || null,
+    cpaRole: e.cpaRole || undefined,
+    _autoOverheated: !!e._autoOverheated,
     hp: e.hp,
     maxHp: e.maxHp,
     atk: e.atk || 0,
@@ -37253,15 +38846,22 @@ function mpSerializeEnemy(e) {
     coreProtocol: e.behavior === 'boss_ddos' ? e.coreProtocol : undefined,
     coreBurstTurn: e.coreBurstTurn || null,
     riftPhase: e.riftPhase || null,
-    imprint: e.imprint || 0,
+    imprint: 0,
     hasImprint: !!e.hasImprint,
     isMingenVariant: !!e.isMingenVariant,
     mingenAwake: !!e.mingenAwake,
+    ...mpInquisitorState(e),
+    mpBlockScale: e.mpBlockScale > 1 ? e.mpBlockScale : undefined,
+    colossusNextTurn: Number.isFinite(e.colossusNextTurn) ? e.colossusNextTurn : null,
     clockCharge: e.behavior === 'hc_boss_automaton' ? e.clockCharge : undefined,
-    stolenGold: e.stolenGold || 0,
+    stolenGoldByPlayer: e.stolenGoldByPlayer ? { ...e.stolenGoldByPlayer } : undefined,
+    stealAttempts: e.stealAttempts || 0,
+    _prepFlee: !!e._prepFlee,
+    _pendulumBroken: !!e._pendulumBroken,
     _eclipseAwakened: !!e._eclipseAwakened,
     _splitTriggered: !!e._splitTriggered,
     _armorTriggeredThisTurn: !!e._armorTriggeredThisTurn,
+    _poodlePugnaciousTurnCount: e._poodlePugnaciousTurnCount || 0,
     escaped: !!e.escaped,
     turn: e.turn || 0,
     intent: e.intent ? deepClone(e.intent) : null
@@ -37282,13 +38882,20 @@ function mpApplyRemoteEnemies(list) {
       let local = byUid.get(remote.uid);
       if (!local) {
         const tmpl = getEnemyTmpl(remote.id) || {};
-        local = { ...tmpl, ...deepClone(remote) };
+        local = { ...tmpl, ...deepClone(remote), imprint: 0, stolenGold: remote.stolenGoldByPlayer?.[MP.playerId] || 0 };
         G.combat.enemies.push(local);
         byUid.set(remote.uid, local);
       } else {
+        const prevHp = local.hp;
+        const wasPendulumBroken = local._pendulumBroken;
+        const wasInqBroken = local._inquisitorBrokenThisTurn;
+        const prevArtifact = local.artifact;
         const wasStun = local.intent?.cat === 'stun';
         const nowStun = remote.intent?.cat === 'stun';
         Object.assign(local, {
+          ...mpInquisitorState(remote),
+          mpBlockScale: remote.mpBlockScale > 1 ? remote.mpBlockScale : undefined,
+          colossusNextTurn: Number.isFinite(remote.colossusNextTurn) ? remote.colossusNextTurn : null,
           name: remote.name || local.name,
           hasImprint: !!remote.hasImprint,
           art: remote.art || local.art,
@@ -37311,24 +38918,37 @@ function mpApplyRemoteEnemies(list) {
           coreProtocol: remote.behavior === 'boss_ddos' ? remote.coreProtocol : undefined,
           coreBurstTurn: remote.coreBurstTurn || null,
           riftPhase: remote.riftPhase || local.riftPhase,
-          imprint: remote.imprint || 0,
           isMingenVariant: !!remote.isMingenVariant,
           mingenAwake: !!remote.mingenAwake,
           clockCharge: remote.behavior === 'hc_boss_automaton' ? remote.clockCharge : undefined,
-          stolenGold: remote.stolenGold || 0,
+          stolenGoldByPlayer: remote.stolenGoldByPlayer ? { ...remote.stolenGoldByPlayer } : undefined,
+          stealAttempts: remote.stealAttempts || 0,
+          _prepFlee: !!remote._prepFlee,
+          _pendulumBroken: !!remote._pendulumBroken,
           _eclipseAwakened: !!remote._eclipseAwakened,
           _splitTriggered: !!remote._splitTriggered,
           _armorTriggeredThisTurn: !!remote._armorTriggeredThisTurn,
+          _poodlePugnaciousTurnCount: remote._poodlePugnaciousTurnCount || 0,
           escaped: !!remote.escaped,
           turn: remote.turn || 0
         });
         if (remote.intent) local.intent = deepClone(remote.intent);
         const el = document.getElementById('enemy-' + local.uid);
+        if (prevHp > 0 && local.hp === 0) refundStolenGold(local, el);
+        if (el && local.behavior === 'hc_sentinel' && !wasPendulumBroken && local._pendulumBroken) {
+          showPendulumBreak(el, remote.artifact < prevArtifact);
+        }
+        if (el && local.behavior === 'hc_boss_inquisitor' && !wasInqBroken && remote._inquisitorBrokenThisTurn) {
+          const resisted = remote.artifact < prevArtifact;
+          popUnitText(el, resisted ? '⚙️ 人工製品抵禦!' : '⚖️ 法典動搖！虛弱 +1', resisted ? '#fde047' : '#f0abfc');
+        }
         if (!wasStun && nowStun && el && local.id === 'en_boss') {
           if (typeof playBossFieldEffect === 'function') playBossFieldEffect('colossus_stagger', el, actionToken);
           popUnitText(el, '力量歸零 · 眩暈', '#f0d788');
         }
       }
+      local.cpaRole = remote.cpaRole || undefined;
+      local._autoOverheated = !!remote._autoOverheated;
       const el = document.getElementById('enemy-' + local.uid);
       if (el && typeof syncBossVisualStates === 'function') syncBossVisualStates(local, el);
     }
@@ -37337,10 +38957,61 @@ function mpApplyRemoteEnemies(list) {
   }
   renderCombat();
   if (list.length && allEnemiesDefeated(list) && allEnemiesDefeated(G.combat.enemies) && !G.combat._mpCombatEnded) {
+    if (list.every(e => e.escaped)) return finishEscapedCombat(G.combat);
     G.combat._mpVictoryConfirmed = true;
     isBusy = false;
     winCombat();
   }
+}
+
+// 在廣播前登記，保留比房主更早完成過場的隊友回報。
+function mpBeginIntroSync(C) {
+  C._mpIntroLocked = true;
+  const banner = document.getElementById('mp-intro-sync-banner');
+  const ready = new Set();
+  let resolve, timer, reported = 0;
+  const done = new Promise(r => { resolve = r; });
+  const waiter = MP.introWaiter = {
+    combat: C, ready,
+    finish(proceed) {
+      if (MP.introWaiter !== waiter) return;
+      MP.introWaiter = null;
+      clearTimeout(timer);
+      C._mpIntroLocked = false;
+      if (banner) banner.hidden = true;
+      if (proceed && MP.isHost && MP.connected && G?.combat === C && !C._mpCombatEnded) {
+        mpSend({ type: 'COMBAT_RELAY', event: 'COMBAT_INTRO_START', payload: { combatSeed: C.combatSeed } });
+      }
+      resolve(proceed);
+    },
+    check(count) {
+      if (MP.introWaiter !== waiter) return;
+      if (!MP.isHost && Number.isInteger(count)) reported = count;
+      const localReady = ready.has(MP.playerId);
+      const online = MP.players.filter(p => p.online !== false);
+      const total = online.length;
+      const n = MP.isHost ? online.filter(p => ready.has(p.playerId)).length : Math.min(total, Math.max(1, reported));
+      if (localReady && (!mpHostAvailable() || (MP.isHost && n === total))) return waiter.finish(true);
+      if (MP.isHost && n !== reported) {
+        reported = n;
+        mpSend({ type: 'COMBAT_RELAY', event: 'COMBAT_INTRO_READY', payload: { combatSeed: C.combatSeed, readyCount: n } });
+      }
+      if (localReady && banner) {
+        banner.dataset.role = MP.isHost ? 'host' : 'guest';
+        banner.textContent = '⏳ 原初之王降臨同步中…（' + (MP.isHost ? '等待隊友完成過場' : '等待房主開戰') + '） 已就緒 ' + n + '/' + total;
+        banner.hidden = false;
+      }
+    },
+    localReady() {
+      if (MP.introWaiter !== waiter) return done;
+      ready.add(MP.playerId);
+      timer = setTimeout(() => waiter.finish(true), 15000);
+      if (!MP.isHost) mpSend({ type: 'COMBAT_RELAY', event: 'COMBAT_INTRO_READY',
+        toPlayerId: MP.room?.hostId, payload: { combatSeed: C.combatSeed } });
+      waiter.check();
+      return done;
+    }
+  };
 }
 
 function mpBroadcastCombatInit(combat, roomData) {
@@ -37395,6 +39066,8 @@ function mpFlushEnemySync() {
   if (MP.enemySyncTimer) { clearTimeout(MP.enemySyncTimer); MP.enemySyncTimer = null; }
   if (!MP.isHost || !MP.connected || !G || !G.combat) return;
   const C = G.combat;
+  // 不能讓同步快照在全隊結算傷害前觸發隊友端的勝利判定。
+  if (C.finalAttack && allEnemiesDefeated(C.enemies)) return;
   const elitesDefeated = (G.mpElitesDefeated ?? G.elitesDefeated ?? 0) +
     (C.kind === 'elite' && !C._mpCombatEnded && allEnemiesDefeated(C.enemies) ? 1 : 0);
   mpSend({
@@ -37418,9 +39091,9 @@ function mpNotifyEnemyHit(e, before) {
   const dBlock = before.block - e.block;
   const dSafety = before.safety - (e.safetyCode || 0);
   const dInv = before.inv - (e.invincibleLeft || 0);
-  const dStr = (e.str || 0) - before.str;
+  const dStr = e.behavior === 'black_poodle' ? undefined : (e.str || 0) - before.str;
   const armorGain = before.armorGain || 0;
-  if (!dHp && !dBlock && !dSafety && !dInv && !dStr && !armorGain) return;
+  if (!dHp && !dBlock && !dSafety && !dInv && !dStr && !armorGain && !before.poodleHit && !before.killClaim) return;
   if (MP.isHost) {
     mpScheduleEnemySync(e.hp <= 0 || allEnemiesDefeated(G.combat?.enemies || []));
   } else if (MP.room?.hostId) {
@@ -37428,7 +39101,9 @@ function mpNotifyEnemyHit(e, before) {
       type: 'COMBAT_RELAY',
       event: 'ENEMY_DELTA',
       toPlayerId: MP.room.hostId,
-      payload: { combatSeed: G.combat.combatSeed, uid: e.uid, dHp, dBlock, dSafety, dInv, dStr, armorGain }
+      payload: { combatSeed: G.combat.combatSeed, uid: e.uid, dHp, dBlock, dSafety, dInv, dStr, armorGain,
+        rawHp: before.rawHp || 0, hitSafety: !!before.hitSafety, poodleHit: before.poodleHit,
+        killClaim: before.killClaim || undefined }
     });
   }
 }
@@ -37442,7 +39117,10 @@ function mpNotifyEnemyDebuff(e, kind, amt, consumedArtifact) {
       type: 'COMBAT_RELAY',
       event: 'ENEMY_DELTA',
       toPlayerId: MP.room.hostId,
-      payload: { combatSeed: G.combat.combatSeed, uid: e.uid, debuffKind: kind, debuffAmt: amt, consumedArtifact: !!consumedArtifact }
+      payload: {
+        combatSeed: G.combat.combatSeed, uid: e.uid, debuffKind: kind, debuffAmt: amt, consumedArtifact: !!consumedArtifact,
+        snowFallback: consumedArtifact && kind === 'vuln' && G.relics.includes('rel_snow') || undefined
+      }
     });
   }
 }
@@ -37450,12 +39128,14 @@ function mpNotifyEnemyDebuff(e, kind, amt, consumedArtifact) {
 function mpTriggerHostSpecialDeathAndStagger(C, e, hpBefore, el) {
   if (!C || !e) return;
   if (e.hp === 0 && hpBefore > 0) {
+    refundStolenGold(e, el);
     if (e.id && e.id.startsWith('en_hc_council_')) {
       C.enemies.forEach(other => {
         if (other !== e && other.hp > 0 && other.id && other.id.startsWith('en_hc_council_')) {
           other.str += 1;
-          other.block += 6;
-          popUnitText(document.getElementById('enemy-' + other.uid), '🤝 同盟誓約 +1力 +6盾', '#fbbf24');
+          const shield = scaleEnemyBlock(other, 6);
+          other.block += shield;
+          popUnitText(document.getElementById('enemy-' + other.uid), `🤝 同盟誓約 +1力 +${shield}盾`, '#fbbf24');
         }
       });
     }
@@ -37467,10 +39147,11 @@ function mpTriggerHostSpecialDeathAndStagger(C, e, hpBefore, el) {
           other._eclipseAwakened = true;
           other.weak = other.vuln = other.poison = 0;
           other.str += 2;
-          other.block += 14;
+          const shield = scaleEnemyBlock(other, 14);
+          other.block += shield;
           const otherEl = document.getElementById('enemy-' + other.uid);
           if (typeof syncBossVisualStates === 'function') syncBossVisualStates(other, otherEl);
-          popUnitText(otherEl, '🌗 日蝕覺醒！+2力 +14盾', '#f472b6');
+          popUnitText(otherEl, `🌗 日蝕覺醒！+2力 +${shield}盾`, '#f472b6');
         }
       });
     }
@@ -37500,54 +39181,140 @@ function mpTriggerHostSpecialDeathAndStagger(C, e, hpBefore, el) {
   }
 }
 
+function mpApplyHostHpHit(C, e, damage, el) {
+  if (e.hp <= 0 || !(damage > 0)) return 0;
+  const hpBefore = e.hp;
+  if (e.safetyCode > 0) {
+    e.safetyCode--;
+    damage = 1;
+  }
+  if (e.intangible > 0) damage = Math.min(damage, 1);
+  if (e.invincibleCap > 0) {
+    const left = Math.max(0, e.invincibleLeft || 0);
+    damage = Math.min(damage, left);
+    e.invincibleLeft = left - damage;
+  }
+  e.hp = Math.max(0, hpBefore - damage);
+  if (e.hp < hpBefore) mpTriggerHostSpecialDeathAndStagger(C, e, hpBefore, el);
+  return hpBefore - e.hp;
+}
+
+function mpGrantKillClaim(C, e, claim, fromPlayerId) {
+  if (!claim || e._mpKillClaimed || !fromPlayerId || !['ritual_dagger', 'bookworm'].includes(claim.kind) ||
+      typeof claim.cardUid !== 'string' || !claim.cardUid) return;
+  e._mpKillClaimed = true;
+  const gain = claim.kind === 'ritual_dagger' ? (claim.gain === 5 ? 5 : 3) : 0;
+  mpSend({ type: 'COMBAT_RELAY', event: 'KILL_CLAIM_GRANTED', toPlayerId: fromPlayerId,
+    payload: { combatSeed: C.combatSeed, uid: e.uid, kind: claim.kind, cardUid: claim.cardUid, gain } });
+}
+
 function mpApplyEnemyDeltaOnHost(payload, fromPlayerId) {
   if (!MP.isHost || !G || !G.combat || !payload || !payload.uid) return;
   if (G.combat._mpCombatEnded || (payload.combatSeed && payload.combatSeed !== G.combat.combatSeed)) return;
-  const e = G.combat.enemies.find(en => en.uid === payload.uid);
+  const C = G.combat;
+  if (C._mpIntroLocked || C.enemies.some(en => en._introHidden)) return;
+  const e = C.enemies.find(en => en.uid === payload.uid);
   if (!e) return;
+  if (payload.stolenGoldDelta !== undefined) {
+    const amount = payload.stolenGoldDelta;
+    if (e.behavior !== 'hc_pickpocket' || e.hp <= 0 || !Number.isInteger(amount) || amount < 1 || amount > 10 ||
+        !MP.players.some(p => p.playerId === fromPlayerId && p.playerId !== MP.playerId)) return;
+    const ledger = e.stolenGoldByPlayer ||= {};
+    ledger[fromPlayerId] = (ledger[fromPlayerId] || 0) + amount;
+    mpScheduleEnemySync();
+    return;
+  }
+  if (payload.inquisitorCardPlayed !== undefined) {
+    if (payload.inquisitorCardPlayed !== 1 || !mpInquisitorShared() || e.behavior !== 'hc_boss_inquisitor' ||
+        (payload.turnNum !== undefined && payload.turnNum !== C.turnNum)) return;
+    const sender = MP.players.find(p => p.playerId === fromPlayerId);
+    mpCountInquisitorCard(C, e, fromPlayerId, sender?.name || '隊友', false);
+    renderCombat();
+    return;
+  }
+  if (e.hp <= 0 || e.escaped) return;
+  const reflectHits = payload.reflectHits;
+  if (reflectHits !== undefined && (payload.combatSeed !== C.combatSeed || !Array.isArray(reflectHits) ||
+      !reflectHits.length || reflectHits.length > 64)) return;
+  const el = document.getElementById('enemy-' + e.uid);
+  const sender = MP.players.find(p => p.playerId === fromPlayerId);
+  const name = sender?.name || '隊友';
   MP.applyingRemote = true;
   try {
-    const el = document.getElementById('enemy-' + e.uid);
-    const sender = MP.players.find(p => p.playerId === fromPlayerId);
-    const tag = sender ? `${sender.name} ` : '隊友 ';
-    const hpBefore = e.hp;
-    // 分開結算鋼鎧增益與這次命中消耗的盾，避免同回合的多次回報重複加盾。
-    const blockDelta = Number(payload.dBlock) || 0;
-    const armorGain = payload.armorGain === 3 && e.behavior === 'hc_knight' ? 3 : 0;
-    const blocked = Math.max(0, blockDelta + armorGain);
-    let availableBlock = e.block || 0;
-    if (armorGain && !e._armorTriggeredThisTurn) {
-      e._armorTriggeredThisTurn = true;
-      availableBlock += armorGain;
-    } else if (!armorGain && blockDelta < 0) {
-      availableBlock -= blockDelta;
-    }
-    let damage = Math.max(0, Number(payload.dHp) || 0) + Math.max(0, blocked - availableBlock);
-    e.block = Math.max(0, availableBlock - blocked);
-    if (e.invincibleCap > 0) damage = Math.min(damage, e.invincibleLeft || 0);
-    if (damage > 0 && e.safetyCode > 0) {
-      e.safetyCode--;
-      damage = 1;
-    }
-    if (e.invincibleCap > 0) e.invincibleLeft = Math.max(0, (e.invincibleLeft || 0) - damage);
-    if (payload.dStr) e.str = (e.str || 0) + payload.dStr;
-    if (damage > 0 && e.hp > 0) {
-      e.hp = Math.max(0, e.hp - damage);
-      if (el) popUnitText(el, `${tag}-${hpBefore - e.hp}`, '#fb923c');
-      mpTriggerHostSpecialDeathAndStagger(G.combat, e, hpBefore, el);
-    }
-    if (['vuln', 'weak', 'poison'].includes(payload.debuffKind) && payload.debuffAmt > 0 && isEnemyTargetable(e)) {
-      if (e.artifact > 0) e.artifact--;
-      else e[payload.debuffKind] = (e[payload.debuffKind] || 0) + payload.debuffAmt;
+    if (reflectHits) {
+      let total = 0;
+      for (const hit of reflectHits) {
+        if (e.hp <= 0) break;
+        if (!Number.isSafeInteger(hit?.dmg) || hit.dmg <= 0) continue;
+        total += mpApplyHostHpHit(C, e, hit.dmg, el);
+      }
+      if (total) popUnitText(el, `${name} 反傷 -${total}`, '#fb923c');
+    } else {
+      mpApplyGuestEnemyHit(C, e, payload, el, fromPlayerId, name);
     }
   } finally {
     MP.applyingRemote = false;
   }
   renderCombat();
   mpFlushEnemySync();
-  if (allEnemiesDefeated(G.combat.enemies) && !G.combat._mpCombatEnded) {
+  if (!C.finalAttack && allEnemiesDefeated(C.enemies) && !C._mpCombatEnded) {
     isBusy = false;
     winCombat();
+  }
+}
+
+function mpApplyGuestEnemyHit(C, e, payload, el, fromPlayerId, name) {
+  if (payload.poodleHit === true && e.behavior === 'black_poodle') triggerPoodlePugnacious(e, el);
+  if (payload.dStr && e.behavior !== 'black_poodle') e.str = (e.str || 0) + payload.dStr;
+  // 分開結算鋼鎧增益與這次命中消耗的盾，避免同回合的多次回報重複加盾。
+  const blockDelta = Number(payload.dBlock) || 0;
+  const expectedArmor = scaleEnemyBlock(e, 3);
+  const armorGain = Number(payload.armorGain) > 0 && e.behavior === 'hc_knight' ? expectedArmor : 0;
+  const blocked = Math.max(0, blockDelta + armorGain);
+  let availableBlock = e.block || 0;
+  if (armorGain && !e._armorTriggeredThisTurn) {
+    e._armorTriggeredThisTurn = true;
+    availableBlock += armorGain;
+  } else if (!armorGain && blockDelta < 0) {
+    availableBlock -= blockDelta;
+  }
+  // rawHp 已扣除客端格擋。房主剩餘的盾較少時，只補回差額一次。
+  const overflowFromBlock = Math.max(0, blocked - availableBlock);
+  let damage = Math.max(0, Number(payload.dHp) || 0);
+  const rawHp = Number(payload.rawHp);
+  if (!(e.safetyCode > 0) && payload.hitSafety === true && Number.isFinite(rawHp) && rawHp > 0) {
+    damage = Math.max(damage, Math.round(rawHp));
+  }
+  const blockBefore = availableBlock;
+  e.block = Math.max(0, availableBlock - blocked);
+  if (blockBefore > 0 && !e.block) {
+    breakSentinelPendulum(e, el);
+    mpHostBlockBroken(C, e, fromPlayerId, name);
+  }
+  if (blockBefore > 0 && !e.block && e.behavior === 'hc_boss_inquisitor' && !e._inquisitorBrokenThisTurn) {
+    e._inquisitorBrokenThisTurn = true;
+    if (e.artifact > 0) {
+      e.artifact--;
+      if (el) popUnitText(el, '⚙️ 人工製品抵禦!', '#fde047');
+    } else {
+      e.weak = (e.weak || 0) + 1;
+      if (el) popUnitText(el, '⚖️ 法典動搖！虛弱 +1', '#f0abfc');
+    }
+  }
+  const dealt = mpApplyHostHpHit(C, e, damage + overflowFromBlock, el);
+  if (dealt > 0) {
+    if (e.hp === 0) mpGrantKillClaim(C, e, payload.killClaim, fromPlayerId);
+    popUnitText(el, `${name} -${dealt}`, '#fb923c');
+  }
+  if (['vuln', 'weak', 'poison'].includes(payload.debuffKind) && payload.debuffAmt > 0 && isEnemyTargetable(e)) {
+    if (e.artifact > 0) e.artifact--;
+    else {
+      e[payload.debuffKind] = (e[payload.debuffKind] || 0) + payload.debuffAmt;
+      if (payload.debuffKind === 'vuln' && payload.snowFallback === true && e.hp > 0) {
+        const snowDamage = mpApplyHostHpHit(C, e, 4, el);
+        if (snowDamage > 0 && el) popUnitText(el, `${name} ❄️ -${snowDamage}`, '#7dd3fc');
+      }
+    }
   }
 }
 
@@ -37573,6 +39340,19 @@ function mpHandleCombatEvent(msg) {
       if (attack && target) spawnSlashVFX(target, '#ffe2a0');
       break;
     }
+    case 'COMBAT_INTRO_READY': {
+      const intro = MP.introWaiter;
+      if (!intro || payload.combatSeed !== intro.combat.combatSeed) return;
+      if (MP.isHost) {
+        if (msg.fromPlayerId === MP.playerId || !MP.players.some(p => p.playerId === msg.fromPlayerId && p.online !== false)) return;
+        intro.ready.add(msg.fromPlayerId);
+        intro.check();
+      } else if (msg.fromPlayerId === MP.room?.hostId) intro.check(payload.readyCount);
+      break;
+    }
+    case 'COMBAT_INTRO_START':
+      if (!MP.isHost && msg.fromPlayerId === MP.room?.hostId && payload.combatSeed === G?.combat?.combatSeed) MP.introWaiter?.finish(true);
+      break;
     case 'COMBAT_INIT': {
       if (MP.isHost || !G || !G.isMultiplayer) return;
       const roomData = {
@@ -37635,6 +39415,48 @@ function mpHandleCombatEvent(msg) {
       MP.enemyPhaseWaiter?.check();
       break;
     }
+    case 'INQUISITOR_VERDICT':
+      if (!MP.isHost) mpHandleInquisitorVerdict(payload);
+      break;
+    case 'WANG_BARRAGE_RESULT':
+    case 'CORE_BURST_RESULT': {
+      const C = G?.combat;
+      const attack = C?.finalAttack;
+      if (!MP.isHost || !attack || C._mpCombatEnded || attack.event !== msg.event ||
+          payload.combatSeed !== C.combatSeed || payload.turnNum !== attack.turnNum ||
+          typeof payload.survived !== 'boolean' || !attack.candidates.includes(msg.fromPlayerId) ||
+          attack.results.has(msg.fromPlayerId)) return;
+      attack.results.set(msg.fromPlayerId, payload.survived);
+      MP.finalAttackWaiter?.check();
+      break;
+    }
+    case 'KILL_CLAIM_GRANTED':
+    case 'ENEMY_BLOCK_BROKEN': {
+      const C = G?.combat;
+      if (MP.isHost || !MP.room?.hostId || msg.fromPlayerId !== MP.room.hostId ||
+          !C || C._mpCombatEnded || payload.combatSeed !== C.combatSeed) return;
+      if (msg.event === 'ENEMY_BLOCK_BROKEN') {
+        triggerCipherWedge(C, { fromAllyName: payload.breakerId === MP.playerId ? null : (payload.breakerName || '隊友'),
+          immediateDraw: true });
+        break;
+      }
+      if (!payload.uid || !['ritual_dagger', 'bookworm'].includes(payload.kind)) return;
+      const granted = C._mpGrantedKills ||= [];
+      if (granted.includes(payload.uid)) return;
+      granted.push(payload.uid);
+      if (payload.kind === 'ritual_dagger') {
+        const gain = payload.gain === 5 ? 5 : 3;
+        applyRitualDaggerGrowth(C, payload.cardUid, gain);
+        showFsToast(`🗡️ 斬殺確認！儀式密刃永久 +${gain} 傷`);
+      } else {
+        upgradeRandomPermanentCard(C);
+        updateTopBar();
+        showFsToast('📚 斬殺確認！博覽群書永久鍛造 1 張牌');
+      }
+      renderCombat();
+      mpSyncLocalState(true);
+      break;
+    }
     case 'ENEMY_DELTA':
       mpApplyEnemyDeltaOnHost(payload, msg.fromPlayerId);
       break;
@@ -37647,8 +39469,15 @@ function mpHandleCombatEvent(msg) {
         }
         const C = G?.combat;
         if (!C || C._mpCombatEnded) return;
-        if (C.resolvingRound) C.pendingEnemySync = payload.enemies;
-        else mpApplyRemoteEnemies(payload.enemies);
+        if (C.resolvingRound) {
+          // 最後一擊可能在動畫期間抵達，COMBAT_END 之後不會再套用暫存快照。
+          for (const remote of payload.enemies) {
+            if (remote.hp !== 0 || remote.escaped) continue;
+            const local = C.enemies.find(e => e.uid === remote.uid);
+            if (local?.hp > 0 && local.stolenGold > 0) refundStolenGold(local, document.getElementById('enemy-' + local.uid));
+          }
+          C.pendingEnemySync = payload.enemies;
+        } else mpApplyRemoteEnemies(payload.enemies);
       }
       break;
     case 'ENEMY_TURN_RESULT':
@@ -37658,11 +39487,13 @@ function mpHandleCombatEvent(msg) {
       mpHandleAllySupport(msg);
       break;
     case 'ROUND_START': {
+      if (!MP.isHost) MP.introWaiter?.finish(true);
       const C = G?.combat;
       if (MP.isHost || !C || C._mpCombatEnded || payload.turnNum <= C.turnNum) return;
       MP.turnReadySnap = null;
       MP.turnReadyMap = {};
       MP.localTurnEnded = false;
+      C._mpInquisitorLocked = false;
       C.pendingEnemySync = null;
       if (MP.localDowned && !C.resolvingRound) {
         C.turnNum = payload.turnNum;
@@ -37681,6 +39512,7 @@ function mpHandleCombatEvent(msg) {
     }
     case 'COMBAT_END':
       if (MP.isHost || payload.victory !== true) return;
+      MP.introWaiter?.finish(false);
       if (Number.isInteger(payload.elitesDefeated)) G.mpElitesDefeated = payload.elitesDefeated;
       MP.turnReadyMap = {};
       MP.localTurnEnded = false;
@@ -37694,14 +39526,23 @@ function mpHandleCombatEvent(msg) {
         resolve({ ended: true });
       }
       if (G && G.combat && !G.combat._mpCombatEnded) {
+        if (payload.escaped) return finishEscapedCombat(G.combat);
         G.combat._mpVictoryConfirmed = true;
         isBusy = false;
         winCombat();
       }
       break;
-    case 'RUN_ENDED':
+    case 'RUN_ENDED': {
       if (MP.room) MP.room.status = 'ended';
       mpClearSavedRun();
+      const credits = document.getElementById('credits-overlay')?.classList;
+      if (!MP.isHost && G?.isMultiplayer && payload.victory === true &&
+          (typeof towerEpilogueDoneFn === 'function' || credits?.contains('open') ||
+           credits?.contains('show') || currentScreenId === 'scr-tower-epilogue')) {
+        document.getElementById('mp-epilogue-sync-hint').hidden = false;
+        break;
+      }
+      MP.introWaiter?.finish(false);
       mpCancelEnemyPhaseWait();
       if (MP.roundStartWaiter) {
         const resolve = MP.roundStartWaiter;
@@ -37709,13 +39550,43 @@ function mpHandleCombatEvent(msg) {
         resolve({ ended: true });
       }
       if (G && G.isMultiplayer && !G.runRecorded) {
+        mpCancelEndingEffects();
+        if (G.combat) G.combat._mpCombatEnded = true;
         isBusy = false;
-        showEnding(!!payload.victory);
+        if (payload.endingKind === 'primordial_wang') return showPrimordialWangEnding();
+        const tk = !!payload.towerKnockdown;
+        const lee = payload.victory && !tk && (payload.endingKind === 'lee_dread' || (G.act === 2 && !G.endingMode));
+        const dread = lee && G.ascension >= MAX_ASCENSION_LEVEL && unlockDreadForHero(G.hero.id);
+        const ending = lee && G.dreadMode && !G.endingMode && unlockEndingForHero(G.hero.id);
+        showEnding(!!payload.victory, tk, dread, ending);
       } else {
         mpSyncEndingButtons();
       }
       break;
+    }
   }
+}
+
+function mpHandlePoodleJoined(payload) {
+  if (!G?.isMultiplayer) return;
+  G._mpPoodleGrantedNodeId = payload?.nodeId || G.currentNodeId || null;
+  G._mpLootPoodle = false;
+  if (!G.relics.includes('rel_black_poodle')) {
+    grantRelic('rel_black_poodle', { fromParty: true });
+    showFsToast('🐩 隊友已帶回黑貴賓，全隊獲得遺物「黑貴賓」！');
+  }
+  for (const items of new Set([G.lootState?.items, G._returnBattleLoot?.items])) {
+    if (!items) continue;
+    for (let i = items.length - 1; i >= 0; i--) {
+      if (items[i].type === 'relic' && items[i].relicId === 'rel_black_poodle') items.splice(i, 1);
+    }
+  }
+  if (G._returnBattleLoot?.items?.length === 0) {
+    G._returnBattleLoot = null;
+    document.getElementById('btn-return-loot').hidden = true;
+  }
+  if (currentScreenId === 'scr-loot' && G.lootState) renderLootList();
+  updateTopBar();
 }
 
 function mpHandleRoomEvent(msg) {
@@ -37740,13 +39611,16 @@ function mpHandleRoomEvent(msg) {
       if (msg.fromPlayerId === MP.room?.hostId) mpApplyEventDecision(payload);
       break;
     case 'POODLE_JOINED':
-      if (G?.isMultiplayer) grantRelic('rel_black_poodle', { fromParty: true });
+      mpHandlePoodleJoined(payload);
       break;
     case 'CAMPFIRE_MEND': {
       if (!G || !G.isMultiplayer) return;
-      const amt = Math.max(0, Number(payload.healAmount) || 0);
+      if (payload.act && G.act && payload.act !== G.act) return;
+      if (payload.nodeId && G.currentNodeId && payload.nodeId !== G.currentNodeId) return;
+      if ((G.combat && !G.combat._mpCombatEnded) || currentScreenId === 'scr-combat') return;
+      const amt = Math.max(0, Math.min(Number(payload.healAmount) || 0, G.maxHp - G.hp));
       if (amt > 0) {
-        G.hp = Math.min(G.maxHp, G.hp + amt);
+        G.hp += amt;
         updateTopBar();
         mpSyncLocalState(true);
         mpSyncPlayerSaveToHost();
@@ -37757,7 +39631,7 @@ function mpHandleRoomEvent(msg) {
     }
     case 'CHEST_OFFER': {
       if (!payload.nodeId || !Array.isArray(payload.relicIds)) return;
-      MP.chestOffer = { nodeId: payload.nodeId, relicIds: payload.relicIds, goldAmt: Number(payload.goldAmt) || 40 };
+      MP.chestOffer = { nodeId: payload.nodeId, relicIds: payload.relicIds, baseGold: payload.baseGold, goldAmt: Number(payload.goldAmt) || 40 };
       MP.chestPicks = {};
       MP.chestResult = null;
       if (currentScreenId === 'scr-chest' && document.getElementById('mp-chest-panel') && !document.getElementById('mp-chest-panel').hidden) {
@@ -37797,8 +39671,16 @@ function mpHandleRoomEvent(msg) {
     }
     case 'PLAYER_SAVE_SYNC': {
       const snap = MP.lastSaveSnapshot;
-      if (!MP.isHost || !snap || !payload.playerId || payload.playerId !== msg.fromPlayerId ||
-          !mpCheckpointApplies(payload.checkpoint, snap)) return;
+      if (!MP.isHost || !snap || !payload.playerId || payload.playerId !== msg.fromPlayerId) return;
+      // 隊友可能比房主更早離開上一幕，先保留其下一幕開場進度，避免房主抵達後永遠等不到同步。
+      const cp = payload.checkpoint;
+      if (cp?.act === snap.act + 1 && !cp.nodeId && MP_ACT_START_PHASES[cp.act] &&
+          (cp.phase === 'map' || MP_ACT_START_PHASES[cp.act].has(cp.phase))) {
+        const queued = MP.nextActCheckpoints.get(payload.playerId);
+        if (!queued || cp.revision > queued.checkpoint.revision) MP.nextActCheckpoints.set(payload.playerId, deepClone(payload));
+        return;
+      }
+      if (!mpCheckpointApplies(cp, snap)) return;
       const previous = MP.rosterByPlayerId[payload.playerId]?.checkpoint;
       if (mpSameCheckpointLocation(previous, snap.act, snap.currentNodeId) &&
           (previous.revision >= payload.checkpoint.revision ||
@@ -37808,7 +39690,8 @@ function mpHandleRoomEvent(msg) {
       const roster = snap.roster.map(entry => entry.playerId === payload.playerId ? payload : entry);
       if (!roster.some(entry => entry.playerId === payload.playerId)) roster.push(payload);
       mpPersistAndUploadSnapshot({ ...snap, savedAt: Date.now(), roster: deepClone(roster) }, true);
-      if (MP_NEOW_PHASES.has(previous?.phase) && payload.checkpoint.phase === 'map') {
+      if (!snap.floor && !snap.currentNodeId && payload.checkpoint.phase === 'map' &&
+          (previous?.act !== snap.act || previous?.phase !== 'map')) {
         mpRenderMapBar();
         mpCheckAutoResolveMapVotes();
       }
@@ -37869,6 +39752,8 @@ function mpOpenAllySupport(targetPlayerId) {
       <span>丟藥水給 ${mpEsc(ally.name)}${downed ? '（倒下）' : ''}</span>
       <button type="button" class="mp-mini-btn" onclick="mpCloseAllySupport()">✕</button>
     </div>
+    ${ally.state?.turnReady || MP.turnReadyMap[targetPlayerId] ? '<span class="mp-support-ended-tag">已結回 · 抽牌／能量下回生效</span>' : ''}
+    ${!potButtons && G.potions?.some(pid => MP_MODAL_POTIONS.has(pid)) ? '<span class="mp-support-modal-hint">選牌藥水僅限自己使用</span>' : ''}
     <div class="mp-support-actions">
       ${potButtons || `<span style="font-size:0.75rem;color:#94a3b8;">${downed ? '攜帶「修復藥劑」可立即丟給倒下隊友急救復活' : '目前沒有可丟給隊友的增益藥水'}</span>`}
     </div>`;
@@ -37935,29 +39820,49 @@ async function mpHandleAllySupport(msg) {
   if (C._mpCombatEnded || (p.combatSeed && p.combatSeed !== C.combatSeed)) return;
   const from = p.fromName || (MP.players.find(pl => pl.playerId === msg.fromPlayerId)?.name) || '隊友';
   const hEl = document.getElementById('hero-unit');
-  if (p.kind === 'batch') {
-    const parts = [];
-    const healAmt = Math.max(0, Number(p.heal) || 0);
-    if (healAmt > 0) {
-      if (MP.localDowned) {
-        MP.localDowned = false;
-        showFsToast(`💚 ${from} 的【${p.cardName || '急救'}】復活了你！`);
+  const batch = ['batch', 'energy', 'draw'].includes(p.kind);
+  const regen = p.kind === 'potion' && p.potionId === 'pot_regen';
+  const healAmt = Math.max(0, Number(batch ? p.heal : p.kind === 'heal' ? p.amount : 0) || 0);
+  const wasDowned = MP.localDowned;
+  if (!healAmt && (p.kind === 'heal' || (wasDowned && !regen))) return;
+  if (healAmt) G.hp = Math.min(G.maxHp, G.hp + healAmt);
+  // 回合初始化前只結算回血，待抽牌留給新回合。
+  if (wasDowned) {
+    if (regen) applyRegenHeal(hEl);
+    if (G.hp <= 0) return;
+    MP.localDowned = MP.localTurnEnded = false;
+    showFsToast(`💚 ${from} 復活了你！`);
+    if ((C._mpTurnInitializedFor || 1) < C.turnNum && !C.resolvingRound && !C.beforeEnemyPhase) {
+      const token = actionToken;
+      isBusy = true;
+      try {
+        await beginPlayerTurn(C, token, { isRevive: true });
+      } finally {
+        if (token === actionToken && G?.combat === C) isBusy = false;
       }
-      G.hp = Math.min(G.maxHp, G.hp + healAmt);
-      parts.push(`+${healAmt}HP`);
+      if (token !== actionToken || G?.combat !== C || C._mpCombatEnded || MP.localDowned) return;
     }
+  }
+  const receiverEnded = !!(MP.localTurnEnded || C.resolvingRound || C.beforeEnemyPhase);
+  if (batch) {
+    const parts = [];
+    if (healAmt) parts.push(`+${healAmt}HP`);
     const blkAmt = Math.max(0, Number(p.block) || 0);
     if (blkAmt > 0) { C.block += blkAmt; parts.push(`+${blkAmt}盾`); }
-    const enAmt = Math.max(0, Number(p.energy) || 0);
-    if (enAmt > 0) { C.energy += enAmt; parts.push(`+${enAmt}能`); }
+    const enAmt = Math.max(0, p.kind === 'energy' ? Number(p.amount) || 1 : Number(p.energy) || 0);
+    const drawAmt = Math.max(0, p.kind === 'draw' ? Number(p.amount) || 1 : Number(p.draw) || 0);
+    if (receiverEnded && (enAmt || drawAmt)) {
+      C.nextTurnExtraEnergy = (C.nextTurnExtraEnergy || 0) + enAmt;
+      C.nextTurnExtraDraw = (C.nextTurnExtraDraw || 0) + drawAmt;
+      parts.push('⏳ 下回 ' + [enAmt && `+${enAmt}能`, drawAmt && `+${drawAmt}抽`].filter(Boolean).join(' / '));
+    } else if (enAmt > 0) { C.energy += enAmt; parts.push(`+${enAmt}能`); }
     const strAmt = Math.max(0, Number(p.str) || 0);
     if (strAmt > 0) { C.bonusStr += strAmt; parts.push(`+${strAmt}力`); }
     const dexAmt = Math.max(0, Number(p.dex) || 0);
     if (dexAmt > 0) { C.dexterity = (C.dexterity || 0) + dexAmt; parts.push(`+${dexAmt}敏`); }
     const artAmt = Math.max(0, Number(p.artifact) || 0);
     if (artAmt > 0) { C.artifact = (C.artifact || 0) + artAmt; parts.push(`+${artAmt}人工製品`); }
-    const drawAmt = Math.max(0, Number(p.draw) || 0);
-    if (drawAmt > 0 && !MP.localDowned && !C.riftEyeActive && !C.drawLocked) {
+    if (!receiverEnded && drawAmt > 0 && !MP.localDowned && !C.riftEyeActive && !C.drawLocked) {
       const before = C.combatDrawnCount || 0;
       await drawCardsAnimated(drawAmt, actionToken);
       if (G?.combat !== C || C._mpCombatEnded) return;
@@ -37977,32 +39882,32 @@ async function mpHandleAllySupport(msg) {
       if (typeof pulseAura === 'function') pulseAura(hEl, 'aura-pulse-blue');
       popUnitText(hEl, `🛡️ ${from} +${amt}盾`, '#38bdf8');
     }
-  } else if (p.kind === 'energy') {
-    const amt = Math.max(0, Number(p.amount) || 1);
-    C.energy += amt;
-    if (hEl) {
-      if (typeof pulseAura === 'function') pulseAura(hEl, 'aura-pulse-gold');
-      popUnitText(hEl, `⚡ ${from} +${amt}能量`, '#fde047');
-    }
   } else if (p.kind === 'str') {
     const amt = Math.max(0, Number(p.amount) || 1);
     C.bonusStr += amt;
     if (hEl) popUnitText(hEl, `💪 ${from} +${amt}力量`, '#fbbf24');
   } else if (p.kind === 'heal') {
-    const amt = Math.max(0, Number(p.amount) || 0);
-    if (MP.localDowned && amt > 0) {
-      MP.localDowned = false;
-      showFsToast(`💚 ${from} 急救復活了你！`);
-    }
-    G.hp = Math.min(G.maxHp, G.hp + amt);
-    if (hEl) popUnitText(hEl, `💚 ${from} +${amt}HP`, '#4ade80');
-  } else if (p.kind === 'potion') {
+    if (hEl) popUnitText(hEl, `💚 ${from} +${healAmt}HP`, '#4ade80');
+  } else if (p.kind === 'potion' && !wasDowned) {
     const pid = p.potionId;
-    if (!MP_SUPPORT_POTIONS.has(pid) || (MP.localDowned && pid !== 'pot_regen')) return;
-    if (pid === 'pot_regen') MP.localDowned = false;
-    showFsToast(`${from} 投來了${GAME_DATA.potions[pid].name}`);
-    await applyCombatPotion(GAME_DATA.potions[pid], -1);
-    if (G?.combat !== C || C._mpCombatEnded) return;
+    if (!MP_SUPPORT_POTIONS.has(pid)) return;
+    const pot = GAME_DATA.potions[pid];
+    if (receiverEnded && (MP_DEFER_ON_TURN_END_POTIONS.has(pid) || pid === 'pot_artifact')) {
+      let notice = `⏳ ${from} 投來【${pot.name}】（已結束回合，下回合自動生效）`;
+      if (pid === 'pot_artifact') {
+        C.artifact = (C.artifact || 0) + 1;
+        C.nextTurnExtraDraw = (C.nextTurnExtraDraw || 0) + 1;
+        notice = `⚙️ ${from} 投來【${pot.name}】人工製品 +1 · ⏳ 下回 +1抽`;
+      } else {
+        (C.pendingNextTurnPotions ||= []).push({ potionId: pid, from });
+      }
+      showFsToast(notice);
+      if (hEl) popUnitText(hEl, notice, '#7dd3fc');
+    } else {
+      showFsToast(`${from} 投來了${pot.name}`);
+      await applyCombatPotion(pot, -1);
+      if (G?.combat !== C || C._mpCombatEnded) return;
+    }
   }
   updateTopBar();
   renderCombat();
@@ -38012,6 +39917,15 @@ async function mpHandleAllySupport(msg) {
 }
 
 // ---------- 營火幫隊友補血 (CAMPFIRE_MEND) ----------
+function mpMendRestriction(ally) {
+  if (!ally || ally.online === false) return { label: '離線', css: 'is-ally-offline' };
+  const state = ally.state || {};
+  if (state.screen === 'scr-combat' || (state.nodeId && G.currentNodeId && state.nodeId !== G.currentNodeId))
+    return { label: '已離開營火', css: 'is-ally-away' };
+  if ((state.hp ?? 0) >= (state.maxHp ?? 80)) return { label: '已滿血', css: 'is-ally-full' };
+  return null;
+}
+
 function mpRenderRestPanel() {
   const panel = document.getElementById('mp-rest-ally-panel');
   if (!panel) return;
@@ -38035,22 +39949,28 @@ function mpRenderRestPanel() {
         const hp = a.state?.hp ?? 0;
         const maxHp = a.state?.maxHp ?? 80;
         const healAmt = Math.round(maxHp * 0.30) + extra;
-        const full = hp >= maxHp;
-        return `<button type="button" class="action-btn" ${full ? 'disabled' : ''} onclick="mpSendCampfireMend('${mpEsc(a.playerId)}', ${healAmt})">🩹 療傷 ${mpEsc(a.name)} (+${healAmt} HP · ${hp}/${maxHp})</button>`;
+        const restriction = mpMendRestriction(a);
+        const status = restriction ? `<span class="mp-mend-status">(${restriction.label})</span>` : '';
+        return `<button type="button" class="action-btn ${restriction?.css || ''}" ${restriction ? 'disabled' : ''} onclick="mpSendCampfireMend('${mpEsc(a.playerId)}', ${healAmt})">🩹 療傷 ${mpEsc(a.name)}${status} (+${healAmt} HP · ${hp}/${maxHp})</button>`;
       }).join('')}
     </div>`;
 }
 
 function mpSendCampfireMend(targetPlayerId, healAmount) {
-  if (!G || !G.isMultiplayer || !MP.connected) return;
-  const ally = MP.players.find(p => p.playerId === targetPlayerId);
-  mpSend({
+  if (!G?.isMultiplayer) return;
+  if (!mpHostAvailable()) return showFsToast('尚未連上房主，無法療傷');
+  const ally = MP.players.find(p => p.playerId === targetPlayerId && p.playerId !== MP.playerId);
+  const restriction = mpMendRestriction(ally);
+  if (restriction) return showFsToast(`隊友${restriction.label}，無法療傷`);
+  const amount = Math.max(1, Number(healAmount) || 15);
+  const sent = mpSend({
     type: 'ROOM_EVENT_RELAY',
     event: 'CAMPFIRE_MEND',
     toPlayerId: targetPlayerId,
-    payload: { healAmount: Math.max(1, Number(healAmount) || 15), fromName: MP.localName || '隊友' }
+    payload: { healAmount: amount, fromName: MP.localName || '隊友', nodeId: G.currentNodeId || '', act: G.act || 1 }
   });
-  showFsToast(`🔥 已在營火旁為 ${ally?.name || '隊友'} 療傷 +${healAmount} HP！`);
+  if (!sent) return showFsToast('療傷未送出，請確認連線後再試');
+  showFsToast(`🔥 已在營火旁為 ${ally.name} 包紮療傷！`);
   finishNode();
 }
 
@@ -38073,16 +39993,15 @@ function mpCreateAndBroadcastChestOffer(nodeId) {
     used.add(picked.id);
     relicIds.push(picked.id);
   }
-  const bonus = G.relics?.includes('rel_mirror') ? 35 : 0;
-  const goldAmt = applyAscGoldGain(35 + Math.floor(Math.random() * 25) + bonus);
-  MP.chestOffer = { nodeId, relicIds, goldAmt };
+  const baseGold = 35 + Math.floor(Math.random() * 25);
+  MP.chestOffer = { nodeId, relicIds, baseGold, goldAmt: applyAscGoldGain(baseGold) };
   MP.chestPicks = {};
   MP.chestResult = null;
   mpSend({
     type: 'ROOM_EVENT_RELAY',
     event: 'CHEST_OFFER',
     echo: false,
-    payload: { nodeId, relicIds, goldAmt }
+    payload: MP.chestOffer
   });
 }
 
@@ -38094,10 +40013,20 @@ function mpOpenChestPicker() {
   mpRenderChestPanel();
 }
 
+function mpCalcPersonalChestGold(data) {
+  const hasBase = Number.isFinite(data.baseGold);
+  const baseGoldAmt = hasBase ? applyAscGoldGain(data.baseGold) : (data.goldAmt || 40);
+  const hasMirror = !!G?.relics?.includes('rel_mirror');
+  const totalGold = hasBase ? applyAscGoldGain(data.baseGold + (hasMirror ? 35 : 0))
+    : baseGoldAmt + (hasMirror ? applyAscGoldGain(35) : 0);
+  return { baseGoldAmt, mirrorBonus: totalGold - baseGoldAmt, totalGold };
+}
+
 function mpRenderChestPanel() {
   const panel = document.getElementById('mp-chest-panel');
   if (!panel || !MP.chestOffer) return;
   const offer = MP.chestOffer;
+  const { totalGold, mirrorBonus } = mpCalcPersonalChestGold(offer);
   const myPick = MP.chestPicks[MP.playerId] || '';
   const picksByRelic = {};
   for (const [pid, rid] of Object.entries(MP.chestPicks || {})) {
@@ -38125,7 +40054,8 @@ function mpRenderChestPanel() {
       }).join('')}
     </div>
     <div class="mp-chest-footer">
-      <span style="font-size:0.78rem;color:#fde68a;">🪙 每人額外獲得 ${offer.goldAmt} 金幣</span>
+      <span style="font-size:0.78rem;color:#fde68a;">🪙 你額外獲得 ${totalGold} 金幣</span>
+      ${mirrorBonus > 0 ? `<span class="mp-chest-mirror-bonus">🪞 魔鏡雜湊 +${mirrorBonus}G</span>` : ''}
       ${MP.isHost
         ? `<button type="button" class="action-btn primary" onclick="mpResolveChestOffer()">確認分配</button>`
         : `<span style="font-size:0.76rem;color:#94a3b8;">全員選定後自動分配</span>`}
@@ -38190,7 +40120,7 @@ function mpResolveChestOffer() {
       assignments[p.playerId] = leftoverRelics.shift();
     }
   }
-  const result = { nodeId: offer.nodeId, assignments, goldAmt: offer.goldAmt, contested };
+  const result = { nodeId: offer.nodeId, assignments, baseGold: offer.baseGold, goldAmt: offer.goldAmt, contested };
   mpSend({
     type: 'ROOM_EVENT_RELAY',
     event: 'CHEST_RESULT',
@@ -38207,7 +40137,8 @@ function mpApplyChestResult(result) {
   const panel = document.getElementById('mp-chest-panel');
   if (panel) panel.hidden = true;
   const myRelicId = result.assignments[MP.playerId];
-  const items = [{ id: 'gold', type: 'gold', amount: result.goldAmt || 40, label: `${result.goldAmt || 40} 金幣`, icon: '🪙' }];
+  const { totalGold } = mpCalcPersonalChestGold(result);
+  const items = [{ id: 'gold', type: 'gold', amount: totalGold, label: `${totalGold} 金幣`, icon: '🪙' }];
   if (myRelicId && GAME_DATA.relics[myRelicId]) {
     const r = GAME_DATA.relics[myRelicId];
     markRelicsSeen([r.id]);
@@ -38248,6 +40179,7 @@ function mpNotifyShopAction(label, kind) {
 }
 
 function mpToggleTurnReady() {
+  if (G?.combat?._mpInquisitorLocked) return;
   if (!G || !G.isMultiplayer || !MP.connected || MP.localDowned) return;
   const next = !MP.turnReadyMap[MP.playerId];
   MP.turnReadyMap[MP.playerId] = next;
@@ -38258,6 +40190,7 @@ function mpToggleTurnReady() {
 }
 
 function mpHandleTurnReadyUpdate(msg) {
+  if (G?.combat?._mpInquisitorLocked) return;
   MP.turnReadyMap = (msg && msg.readyMap) ? { ...msg.readyMap } : {};
   MP.turnReadySnap = {
     aliveOnlineCount: msg.aliveOnlineCount ?? mpOnlineAliveCount(),
@@ -38291,6 +40224,7 @@ function mpSendEndTurnDone(C) {
 }
 
 function mpCancelEnemyPhaseWait() {
+  MP.finalAttackWaiter?.finish(false);
   MP.enemyPhaseWaiter?.finish(false);
 }
 
@@ -38309,7 +40243,7 @@ function mpWaitForEnemyPhase(C, token, ready) {
         else if (ready()) waiter.finish(true);
       }
     };
-    const deadline = MP.isHost ? setTimeout(() => waiter.finish(true), 3000) : null;
+    const deadline = MP.isHost ? setTimeout(() => waiter.finish(true), C._mpVerdictHandledTurn === C.turnNum ? 5000 : 3000) : null;
     const timer = setInterval(() => {
       waiter.check();
       if (!MP.isHost && MP.enemyPhaseWaiter === waiter) {
@@ -38330,10 +40264,12 @@ async function mpBeginEnemyPhase(C, token) {
     if (!ok || token !== actionToken || G?.combat !== C || C._mpCombatEnded) return false;
     if (allEnemiesDefeated(C.enemies)) {
       isBusy = false;
-      winCombat();
+      if (C.enemies.every(en => en.escaped)) finishEscapedCombat(C);
+      else winCombat();
       return false;
     }
     if (MP.enemySyncTimer) { clearTimeout(MP.enemySyncTimer); MP.enemySyncTimer = null; }
+    mpPrepareFinalAttack(C);
     C._mpEnemyPhaseSnapshot = { turnNum: C.turnNum, enemies: mpSerializeEnemies(C.enemies) };
     mpSend({ type: 'COMBAT_RELAY', event: 'ENEMY_PHASE_START', payload: C._mpEnemyPhaseSnapshot });
   } else {
@@ -38363,14 +40299,19 @@ function mpWaitForHostRoundStart(token) {
     return Promise.resolve(next);
   }
   return new Promise(resolve => {
+    const btn = document.getElementById('btn-end-turn');
+    if (btn) btn.dataset.waitState = 'resolving';
     const timer = setInterval(() => {
       if (token !== actionToken || G?.combat !== C || C._mpCombatEnded) {
-        clearInterval(timer);
         if (MP.roundStartWaiter === finish) MP.roundStartWaiter = null;
-        resolve({ ended: true });
+        finish({ ended: true });
       } else mpSend({ type: 'COMBAT_RELAY', event: 'REQ_SYNC', toPlayerId: MP.room?.hostId });
     }, 5000);
-    const finish = data => { clearInterval(timer); resolve(data); };
+    const finish = data => {
+      clearInterval(timer);
+      if (btn && (!MP.roundStartWaiter || MP.roundStartWaiter === finish)) delete btn.dataset.waitState;
+      resolve(data);
+    };
     MP.roundStartWaiter = finish;
   });
 }
@@ -38379,6 +40320,14 @@ function mpUpdateEndTurnButton() {
   const btn = document.getElementById('btn-end-turn');
   if (!btn) return;
   const txt = btn.querySelector('.end-turn-txt');
+  const verdictLocked = !!G?.combat?._mpInquisitorLocked;
+  btn.classList.toggle('mp-verdict-locked', verdictLocked);
+  if (verdictLocked) {
+    btn.disabled = true;
+    btn.classList.remove('mp-waiting');
+    if (txt) txt.textContent = '⚖️ 律法裁決';
+    return;
+  }
   if (G?.isMultiplayer && G.combat && !mpHostAvailable()) {
     btn.disabled = true;
     if (txt) txt.textContent = '等待連線';

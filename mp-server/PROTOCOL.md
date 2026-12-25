@@ -39,7 +39,7 @@ wss://<worker-host>/ws/<ROOM_CODE>?name=<nickname>&hero=<DES|3DES|AES>&pid=<opti
 | `START_RUN` | Host (lobby) | `seed?` | Start run; broadcasts shared RNG seed |
 | `MAP_VOTE` | Any | `nodeId` (empty clears) | Vote next node on shared map |
 | `ENTER_NODE` | Host | `nodeId, floor, act, roomKind, payload?` | Advance entire party to room & clear votes |
-| `PLAYER_STATE` | Any | `state: { hp, maxHp, block, energy, maxEnergy, gold, deckSize, alive, turnReady, statusSummary, heroNote? }` | Sync teammate HUD bar |
+| `PLAYER_STATE` | Any | `state: { hp, maxHp, block, energy, maxEnergy, gold, deckSize, alive, turnReady, statusSummary, heroNote?, screen?, nodeId? }` | Sync teammate HUD bar |
 | `TURN_READY` | Any | `ready: boolean` | Toggle End Turn readiness |
 | `RESET_TURN_READY` | Host | — | Reset all turn-ready flags |
 | `COMBAT_RELAY` | Any | `event, payload?, toPlayerId?, echo?` | Host-authoritative combat messages |
@@ -52,25 +52,35 @@ wss://<worker-host>/ws/<ROOM_CODE>?name=<nickname>&hero=<DES|3DES|AES>&pid=<opti
 
 ## 3. Recommended `COMBAT_RELAY` `event` Names
 
-- `COMBAT_INIT` (Host → All): `{ enemies, act, floor, roomKind, partyScale }`
+- `COMBAT_INIT` (Host → All): `{ enemies, act, floor, kind, partyScale, combatSeed, mpAttempt }`
+- `COMBAT_INTRO_READY` (Guest → Host) reports completion of the primordial boss intro using `{ combatSeed, mpAttempt }`. The host can broadcast the same event with `readyCount` for display. Count online players once per attempt.
+- `COMBAT_INTRO_START` (Host → All only) releases the intro barrier before opening relics and turn one. Scope by `{ combatSeed, mpAttempt }`. Each client waits at most 15 seconds after its own intro. Restored checkpoints skip the barrier.
 - `ENEMY_ACTION` (Client → Host via `toPlayerId: hostId`): `{ actionId, targetIdx, damage?, hits?, debuffs?, special? }`
-- `ENEMY_SYNC` (Host → All): `{ enemies, floatingText? }` (canonical HP / block / debuffs / `invincibleLeft`)
-- `ALLY_SUPPORT` (Client → Target or All): `{ kind: 'block'|'energy'|'str'|'heal'|'potion', amount, cardName? }`
+- `INQUISITOR_VERDICT` (Host → All, `echo: false`): `{ combatSeed, turnNum, uid, limit, partyCount, triggerPlayerId, triggerName, enemies }`. Guests report each non-echo card via `ENEMY_DELTA` with `{ combatSeed, turnNum, uid, inquisitorCardPlayed: 1 }`. At 12 cards per party member the host resets the shared count and grants one Strength. Apply the snapshot and lock readiness once per turn, finish pending effects, then use the normal end-turn handshake. Non-host verdicts return `FORBIDDEN`.
+- `ENEMY_DELTA` (Guest → Host) reports personal theft as `{ combatSeed, uid, stolenGoldDelta }`. The host tracks `stolenGoldByPlayer` and `stealAttempts`. Each client retains its own stolen gold and imprint on sync.
+- Damage `ENEMY_DELTA` packets target the host and identify `combatSeed`, `mpAttempt` and enemy `uid`. For a hit reduced by a safety code, `hitSafety: true` carries `rawHp` after local block but before the code. If the last code was already consumed, the host restores that damage plus any block overflow, then applies intangible and invincibility limits. `poodleHit: true` reports an attack instead of `dStr`. The host caps the team's triggers at four per round.
+- Reflections use one `ENEMY_DELTA` per attacker with `reflectHits: [{ dmg, ignoreBlock: true }]` (up to 64 positive integer hits in order). Send before downed status or `WANG_BARRAGE_RESULT`. The host accepts late batches after `ROUND_START` in the same combat attempt. Final attacks still wait for survival results.
+- `KILL_CLAIM_GRANTED` (Host → killer via `toPlayerId`) carries `{ combatSeed, uid, kind, cardUid, gain }`. Only a lethal `ENEMY_DELTA` with `killClaim: { kind, cardUid, gain }` qualifies. Grant once before the lethal snapshot, with `ritual_dagger` gaining 3 or 5 damage or `bookworm` upgrading one card.
+- `ENEMY_BLOCK_BROKEN` (Host → All, `echo: false`) carries `{ combatSeed, uid, enemyName, breakerId, breakerName }`. Each living Cipher Wedge owner gains one energy and draws one card once per turn. After turn end both rewards move to the next turn. Guests sending either host-only reward event receive `HOST_ONLY`.
+- `ENEMY_SYNC` (Host → All): `{ enemies, floatingText? }` (canonical HP / block / debuffs / `invincibleLeft` / `_poodlePugnaciousTurnCount`)
+- `ALLY_SUPPORT` (Client → Target or All): `{ kind: 'batch'|'block'|'energy'|'draw'|'str'|'heal'|'potion', amount?, potionId?, cardName? }`. After turn end, defer energy, draws and hand-dependent potions to the next turn. Card-choice potions are self-use only.
 - `ENEMY_TURN_RESULT` (Host → All): `{ enemyAttacks, poisonTicks, nextEnemies, round }`
 - `END_TURN_DONE` (Guest → Host via `toPlayerId`): Send `{ turnNum }` once after all end-turn deltas, including on end-turn defeat. The host waits up to 3 seconds for online living guests.
 - `ENEMY_PHASE_START` (Host → All): Apply `{ turnNum, enemies }` before resolving enemy intents. The host can replay this snapshot to a late guest on `END_TURN_DONE` or `REQ_SYNC` with the same turn number. Neither event resets readiness.
+- `WANG_BARRAGE_RESULT` and `CORE_BURST_RESULT` (Guest → Host via `toPlayerId`) carry `{ combatSeed, turnNum, survived }` after local damage. The host waits for each living guest at phase start to report, disconnect or fall. After 15 seconds the host uses current online and alive status for missing reports, then decides victory or wipe.
 - `ROUND_START` (Host → All): Clears server `turnReady` flags for new turn
-- `COMBAT_END` (Host → All): `{ victory, reviveDowned: true }` — clears `turnReady` flags
+- `COMBAT_END` (Host → All): `{ victory, reviveDowned: true, escaped? }` — clears `turnReady` flags. If all enemies escaped, return to the map without loot.
 - `RUN_ENDED` (Host → All): `{ victory }` — sets room `status = 'ended'`
 
 ## 4. Recommended `ROOM_EVENT_RELAY` `event` Names
 
 - `CAMPFIRE_MEND` (Client → Target): `{ healAmount, fromName }`
-- `CHEST_OFFER` (Host → All): `{ relicIds }`
+- `CHEST_OFFER` (Host → All): `{ nodeId, relicIds, baseGold, goldAmt }`
 - `CHEST_PICK` (Client → All): `{ relicId }`
-- `CHEST_RESULT` (Host → All): `{ assignments }` (tie-break resolved by host)
+- `CHEST_RESULT` (Host → All): `{ nodeId, assignments, baseGold, goldAmt }`. The host resolves ties. Each player adds their own Mirror bonus to `baseGold` before applying ascension scaling. `goldAmt` is the scaled base for older clients.
+- `EVENT_CHOICE` (Client → All) announces `{ nodeId, eventTitle, choiceText }` for personal events. Only `ev_black_poodle`, `ev_beast_arena`, `ev_face_fear`, `ev_hc_sewer_gate` and `ev_royal_bath` use voting.
 - `EVENT_VOTE` (Client → All): `{ nodeId, eventId, voteRound, action }`. The latest vote per server-assigned `fromPlayerId` replaces earlier votes for this round. Only online players count.
-- `EVENT_DECISION` (Host → All): `{ nodeId, eventId, voteRound, action, winningTitle, votes, isLottery, candidates, lotterySeed }`. All multiplayer events start at round 0. Each bath soak advances one round. The host resolves after everyone votes or manually after one vote. For each distinct action, `{ action, title, voters, count, probability }` lists player IDs and the fraction of cast votes. A single candidate wins directly (null seed). Every split uses a seeded uniform draw over vote slots, including unequal splits.
+- `EVENT_DECISION` (Host → All): `{ nodeId, eventId, voteRound, action, winningTitle, votes, isLottery, candidates, lotterySeed }`. Shared events start at round 0. Each bath soak advances one round. The host resolves after everyone votes or manually after one vote. For each distinct action, `{ action, title, voters, count, probability }` lists player IDs and the fraction of cast votes. A single candidate wins directly (null seed). Every split uses a seeded uniform draw over vote slots, including unequal splits.
 - `EVENT_VOTE_REQUEST` (Client → Host): `{ nodeId, eventId, voteRound }` requests current state after reconnect.
 - `EVENT_VOTE_STATE` (Host → Client or All): `{ decisions, nodeId?, eventId?, voteRound?, votes? }`. Replay missed decisions for the current node in order, then refresh the active round's player ID to action map. Ignore stale rounds and locked ballots.
 
@@ -81,7 +91,7 @@ wss://<worker-host>/ws/<ROOM_CODE>?name=<nickname>&hero=<DES|3DES|AES>&pid=<opti
 - `PLAYER_JOINED` / `PLAYER_LEFT` / `PLAYER_CONNECTION` / `ROOM_CLOSED`
 - `RUN_STARTED`
 - `MAP_VOTES_UPDATE` / `NODE_ENTERED`
-- `PLAYER_STATE_UPDATE`
+- `PLAYER_STATE_UPDATE` includes the player's current screen and map node for party activity and campfire eligibility. Optional `screen` (up to 32 characters) and `nodeId` (up to 40) accept ASCII letters, digits, underscores and hyphens. Both default to an empty string. Omitted or invalid values retain the last valid value. Send an empty string to clear a field.
 - `TURN_READY_UPDATE` (`{ readyMap, aliveOnlineCount, readyAliveCount, offlineCount, allAliveReady }`)
 - `COMBAT_EVENT` / `ROOM_EVENT` (include monotonic `seq` and `ts`)
 - `EMOTE_EVENT`

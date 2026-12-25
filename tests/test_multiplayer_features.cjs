@@ -70,6 +70,7 @@ function makeSandbox() {
         return child;
       },
       append(...children) { el.children.push(...children); },
+      replaceChildren(...children) { el.children = children; },
       remove() {},
       querySelector(sel) {
         if (sel === '.end-turn-txt') return el._txt || (el._txt = makeEl(id + '-txt'));
@@ -591,6 +592,185 @@ function assertEventOpening(client, data) {
     assert.strictEqual(aesRareUp.cost, 1, 'AES MP rare+ costs 1');
   }
 
+  // Modal potions never leave the belt. Turn-sensitive effects survive a finished hand.
+  {
+    const peer = makeSandbox();
+    const { sandbox, ref, sent, getEl, toasts } = peer;
+    const g = startCheckpointRun(peer, true);
+    await sandbox.startCombatFromSnapshot(sandbox.createEncounterRoomData('enemy'));
+    const c = g.combat;
+    g.potions = ['pot_attack', 'pot_skill', 'pot_power', 'pot_colorless'];
+    ref.MP.players[1].state.turnReady = true;
+    sandbox.mpOpenAllySupport('p2');
+    const pop = getEl('mp-ally-support-pop').innerHTML;
+    assert.match(pop, /mp-support-ended-tag/);
+    assert.match(pop, /選牌藥水僅限自己使用/);
+    for (const [i, pid] of g.potions.entries()) {
+      assert.ok(!vm.runInContext('MP_SUPPORT_POTIONS', sandbox).has(pid));
+      sandbox.mpSendAllySupport('p2', 'potion', i);
+      assert.equal(g.potions[i], pid);
+    }
+    assert.ok(!sent.some(m => m.event === 'ALLY_SUPPORT'));
+    const support = payload => sandbox.mpHandleAllySupport({ fromPlayerId: 'p2', payload });
+    const before = { hand: c.hand.length, energy: c.energy, block: c.block };
+    ref.MP.localTurnEnded = true;
+    await support({ kind: 'batch', energy: 1, draw: 1, block: 6, artifact: 1, str: 2, dex: 3 });
+    assert.ok(toasts.some(t => t.includes('⏳ 下回 +1能 / +1抽')));
+    assert.equal(c.block, before.block + 6);
+    assert.equal(c.bonusStr, 2);
+    assert.equal(c.dexterity, 3);
+    await support({ kind: 'energy', amount: 2 });
+    ref.MP.localTurnEnded = false;
+    c.beforeEnemyPhase = true;
+    await support({ kind: 'draw', amount: 1 });
+    await support({ kind: 'potion', potionId: 'pot_artifact' });
+    assert.equal(c.artifact, 2);
+    c.beforeEnemyPhase = false;
+    c.resolvingRound = true;
+    const deferred = ['pot_swift', 'pot_energy', 'pot_memory', 'pot_blessing', 'pot_overclock'];
+    for (const potionId of deferred) await support({ kind: 'potion', potionId });
+    assert.equal(c.pendingNextTurnPotions.length, deferred.length);
+    assert.equal(c.nextTurnExtraDraw, 3);
+    assert.equal(c.nextTurnExtraEnergy, 3);
+    assert.equal(c.energy, before.energy);
+    assert.equal(c.hand.length, before.hand);
+    const applied = [];
+    sandbox.applyCombatPotion = async (pot, idx) => {
+      assert.equal(idx, -1);
+      assert.equal(c.turnNum, 2);
+      assert.equal(c.hand.length, 8);
+      assert.equal(c.energy, c.maxEnergy + 3);
+      applied.push(pot.id);
+    };
+    c.resolvingRound = false;
+    c._mpEndTurnDone = { p2: 1 };
+    c.enemies = [c.enemies[0]];
+    c.enemies[0].intent = { cat: 'defend', blk: 5 };
+    await sandbox.endPlayerTurn({ mpExecuteNow: true });
+    assert.deepEqual(applied, deferred);
+    assert.equal(c.pendingNextTurnPotions.length, 0);
+    assert.equal(c.nextTurnExtraDraw + c.nextTurnExtraEnergy, 0);
+  }
+
+  // Campfire eligibility is rechecked at click time and on delivery.
+  {
+    const h = makeSandbox();
+    const G = startCheckpointRun(h, true);
+    const { sandbox: s, ref: { MP }, sent, getEl, toasts } = h;
+    s.showScreen('scr-rest');
+    const ally = MP.players[1];
+    MP.players.push({ ...ally, playerId: 'p3', state: { hp: 80, maxHp: 80 } });
+    let spent = 0;
+    s.finishNode = () => spent++;
+    for (const [online, state, tag] of [
+      [false, {}, 'is-ally-offline'], [true, { hp: 76 }, 'is-ally-full'],
+      [true, { screen: 'scr-combat' }, 'is-ally-away'], [true, { nodeId: 'other' }, 'is-ally-away']
+    ]) {
+      ally.online = online;
+      ally.state = { hp: 30, maxHp: 76, nodeId: G.currentNodeId, screen: 'scr-map', ...state };
+      s.mpRenderRestPanel();
+      assert.match(getEl('mp-rest-ally-panel').innerHTML, new RegExp(tag + '" disabled'));
+      s.mpSendCampfireMend('p2', 23);
+    }
+    ally.state.nodeId = G.currentNodeId;
+    MP.ws.readyState = 3;
+    s.mpSendCampfireMend('p2', 23);
+    assert.equal(spent, 0);
+    MP.ws.readyState = 1;
+    s.mpSendCampfireMend('p2', 23);
+    assert.equal(spent, 1);
+    const msg = sent.find(m => m.event === 'CAMPFIRE_MEND');
+    assert.equal(msg.payload.nodeId, G.currentNodeId);
+    assert.equal(msg.payload.act, G.act);
+    const mend = change => s.mpHandleRoomEvent({ ...msg, payload: { ...msg.payload, ...change } });
+    G.hp = G.maxHp - 3;
+    mend({ act: G.act + 1 });
+    mend({ nodeId: 'elsewhere' });
+    G.combat = {};
+    mend({});
+    G.combat = null;
+    s.showScreen('scr-combat');
+    mend({});
+    assert.equal(G.hp, G.maxHp - 3);
+    s.showScreen('scr-map');
+    mend({});
+    assert.equal(G.hp, G.maxHp);
+    assert.match(toasts.at(-1), /[+]3 HP/);
+    const count = toasts.length;
+    mend({});
+    assert.equal(toasts.length, count);
+  }
+
+  // The party grant can precede loot construction or arrive after opening the map.
+  for (const timing of ['early', 'loot', 'map']) {
+    const h = makeSandbox();
+    const G = startCheckpointRun(h, true);
+    const s = h.sandbox;
+    await s.startCombatFromSnapshot(s.createEncounterRoomData('elite'));
+    for (const e of G.combat.enemies) e.hp = 0;
+    G.combat.enemies[0].id = 'en_black_poodle';
+    const joined = () => s.mpHandleRoomEvent({ event: 'POODLE_JOINED', payload: { nodeId: G.currentNodeId } });
+    if (timing === 'early') joined();
+    s.winCombat();
+    const relic = G.lootState.items.find(it => it.type === 'relic');
+    if (timing === 'early') {
+      assert.ok(!relic);
+      continue;
+    }
+    assert.equal(relic.relicId, 'rel_black_poodle');
+    G.lootState.items = [relic];
+    G._returnBattleLoot = timing === 'map' ? G.lootState : { items: [relic] };
+    if (timing === 'map') s.showScreen('scr-map');
+    joined();
+    joined();
+    assert.equal(G.relics.filter(id => id === 'rel_black_poodle').length, 1);
+    assert.equal(G.lootState.items.length, 0);
+    assert.equal(G._returnBattleLoot, null);
+    assert.ok(h.getEl('btn-return-loot').hidden);
+    if (timing === 'loot') {
+      assert.equal(h.getEl('loot-proceed-btn').textContent, '前進 ➔');
+      G.lootState.items.push(relic);
+      s.claimLootItem(0);
+      assert.match(h.toasts.at(-1), /已持有/);
+      assert.equal(G.lootState.items.length, 0);
+    }
+  }
+
+  for (const phase of ['shop', 'merchant', 'loot', 'rest', 'event', 'map']) {
+    const h = makeSandbox();
+    const G = startCheckpointRun(h, true);
+    const { sandbox: s, ref: { MP }, sent } = h;
+    const expectedKey = phase === 'merchant' ? 'shop' : phase;
+    s.showScreen('scr-map');
+    const state = sent.findLast(m => m.type === 'PLAYER_STATE').state;
+    assert.equal(state.screen, 'scr-map');
+    assert.equal(state.nodeId, G.currentNodeId);
+    const ally = MP.players[1];
+    MP.rosterByPlayerId.p2 = { checkpoint: { phase: 'shop' } };
+    assert.equal(s.mpGetPlayerRoomActivity(ally).key, 'shop');
+    MP.votes = { p1: Object.values(G.map.nodes).find(n => n.floor === 3).id };
+    MP.votes.p2 = MP.votes.p1;
+    assert.equal(s.mpGetPlayerRoomActivity(ally), null);
+    ally.state.screen = 'scr-' + phase;
+    assert.equal(s.mpGetPlayerRoomActivity(ally)?.key || 'map', expectedKey);
+    delete MP.votes.p2;
+    s.mpRenderMapBar();
+    const bar = h.getEl('mp-map-bar');
+    if (phase !== 'map') {
+      assert.ok(bar.innerHTML.includes('data-activity="' + expectedKey + '"'));
+      assert.match(bar.innerHTML, /mp-map-busy-warn/);
+      assert.equal(s.mpResolveMapVotes(true), false);
+      assert.match(bar.innerHTML, /is-armed.*強制出發/);
+      h.runTimeouts(6000);
+      assert.equal(MP.forceResolveArmedUntil, 0);
+      assert.equal(s.mpResolveMapVotes(true), false);
+      assert.ok(!sent.some(m => m.type === 'ENTER_NODE'));
+    }
+    assert.equal(s.mpResolveMapVotes(true), true);
+    assert.equal(sent.filter(m => m.type === 'ENTER_NODE').length, 1);
+    assert.equal(MP.forceResolveArmedUntil, 0);
+  }
+
   // 6. CAMPFIRE_MEND & CHEST conflict tie-break
   {
     const { sandbox, ref, sent, setup } = makeSandbox();
@@ -616,6 +796,32 @@ function assertEventOpening(client, data) {
     const a2 = resMsg.payload.assignments.p2;
     assert.ok(a1 && a2 && a1 !== a2, 'Tie-break must assign distinct relics to both players');
     assert.strictEqual(resMsg.payload.contested.length, 1, 'Contested array should record the tie-break');
+  }
+
+  for (const hostMirror of [true,false]) {
+    const h = makeSandbox(), g = makeSandbox();
+    const H = startCheckpointRun(h, true, { ascension: 2 }), P = startCheckpointRun(g, false, { ascension: 2 });
+    (hostMirror ? H : P).relics.push('rel_mirror');
+    h.sandbox.mpCreateAndBroadcastChestOffer(H.currentNodeId);
+    const offer = h.sent.find(m => m.event === 'CHEST_OFFER');
+    const base = offer.payload.baseGold;
+    assert.ok(base >= 35 && base <= 59);
+    assert.equal(offer.payload.goldAmt, Math.round(base * 0.8));
+    g.sandbox.mpHandleRoomEvent({ ...offer, fromPlayerId: 'p1' });
+    assert.equal(g.ref.MP.chestOffer.baseGold, base);
+    for (const peer of [h, g]) {
+      peer.sandbox.mpRenderChestPanel();
+      const mirror = (peer === h) === hostMirror;
+      const panel = peer.getEl('mp-chest-panel').innerHTML;
+      assert.equal(panel.includes('mp-chest-mirror-bonus'), mirror);
+      assert.equal(peer.sandbox.mpCalcPersonalChestGold({ goldAmt: 40 }).totalGold, mirror ? 68 : 40);
+    }
+    h.sandbox.mpResolveChestOffer();
+    const result = h.sent.find(m => m.event === 'CHEST_RESULT');
+    assert.equal(result.payload.baseGold, base);
+    g.sandbox.mpHandleRoomEvent({ ...result, fromPlayerId: 'p1' });
+    assert.equal(H.lootState.items[0].amount, Math.round((base + (hostMirror ? 35 : 0)) * 0.8));
+    assert.equal(P.lootState.items[0].amount, Math.round((base + (hostMirror ? 0 : 35)) * 0.8));
   }
 
   // 7. STS2-style multiplayer SL (Save & Quit -> Host from Save -> Claim Slot -> Resume) + sessionStorage reconnect
@@ -974,8 +1180,75 @@ function assertEventOpening(client, data) {
     }
   }
 
-  // Every event waits for the party. Repeated clicks replace the same player's vote.
-  for (const eventId of ['ev_assembly_court', 'ev_tainted_potion', 'ev_arena_bounty', 'ev_black_poodle', 'ev_beast_arena', 'ev_royal_bath']) {
+  // The host may reach an act map before or after the guest.
+  for (const act of [2, 3]) {
+    const host = makeSandbox(), guest = makeSandbox();
+    const H = startCheckpointRun(host, true), P = startCheckpointRun(guest, false);
+    const phases = act === 2 ? ['wang', 'shop', 'chest', 'loot'] : ['act3_lee_farewell'];
+    Object.assign(H, { act, floor: 0, currentNodeId: null });
+    host.sandbox.openMainMap(true);
+    assert.equal(host.sandbox.mpPendingNeowPlayer().playerId, 'p2');
+    assert.equal(host.sandbox.mpResolveMapVotes(true), false);
+    assert.match(host.toasts.at(-1), act === 2 ? /王條悟/ : /終幕/);
+    assert.match(host.getEl('mp-map-bar').innerHTML, /mp-act-start-wait/);
+    const fresh = makeSandbox();
+    fresh.setup(false);
+    fresh.sandbox.playAct3LeeFarewell = () => {};
+    rejoinRun(fresh, host.ref.MP.lastSaveSnapshot);
+    assert.equal(fresh.ref.MP.localCheckpoint.checkpoint.phase, phases[0]);
+    Object.assign(P, { act, floor: 0, currentNodeId: null });
+    for (const phase of phases) {
+      guest.sandbox.mpSaveRoomCheckpoint(phase, {});
+      sendGuestCheckpoint(host, guest);
+      const saved = host.ref.MP.rosterByPlayerId.p2.checkpoint;
+      assert.equal(saved.phase, phase);
+      assert.ok(host.sandbox.mpCheckpointApplies(saved, host.ref.MP.lastSaveSnapshot));
+      assert.equal(host.sandbox.mpPendingNeowPlayer().playerId, 'p2');
+      guest.sandbox.mpHandleMapNodeClick('blocked');
+      assert.ok(!guest.sent.some(m => m.type === 'MAP_VOTE'));
+    }
+    let checked = 0;
+    host.sandbox.mpCheckAutoResolveMapVotes = () => checked++;
+    guest.sandbox.openMainMap(true);
+    sendGuestCheckpoint(host, guest);
+    assert.equal(checked, 1);
+    assert.ok(!host.sandbox.mpPendingNeowPlayer());
+    assert.ok(!host.getEl('mp-map-bar').innerHTML.includes('mp-act-start-wait'));
+  }
+  {
+    const host = makeSandbox(), guest = makeSandbox();
+    const H = startCheckpointRun(host, true), P = startCheckpointRun(guest, false);
+    host.sandbox.mpSaveRoomCheckpoint('loot', {});
+    Object.assign(P, { act: 2, floor: 0, currentNodeId: null });
+    guest.sandbox.openMainMap(true);
+    sendGuestCheckpoint(host, guest);
+    Object.assign(H, { act: 2, floor: 0, currentNodeId: null });
+    host.sandbox.openMainMap(true);
+    assert.ok(!host.sandbox.mpPendingNeowPlayer());
+  }
+  for (const screen of ['scr-loot','scr-neow','scr-tower-epilogue','scr-act-transition']) {
+    const guest = makeSandbox();
+    const P = startCheckpointRun(guest, false);
+    P.act = screen === 'scr-loot' ? 2 : 3;
+    guest.sandbox.showScreen(screen);
+    const map = guest.sandbox.buildFinalEndingMap();
+    const nodeId = Object.values(map.nodes).find(n => n.floor === 1).id;
+    const msg = { type: 'NODE_ENTERED', nodeId, act: 3, floor: 1, payload: { kind: 'rest' } };
+    guest.sandbox.mpHandleServerMessage(msg);
+    assert.equal(guest.ref.getScreen(), screen);
+    assert.equal(guest.ref.MP.queuedNodeEntered.nodeId, nodeId);
+    guest.sandbox.mpHandleServerMessage({ ...msg, act: 1, nodeId: 'stale' });
+    Object.assign(P, { act: 3, floor: 0, map, currentNodeId: null });
+    guest.sandbox.openMainMap(true);
+    assert.equal(P.currentNodeId, nodeId);
+    assert.equal(P.floor, 1);
+    assert.equal(guest.ref.getScreen(), 'scr-rest');
+    assert.equal(guest.ref.MP.queuedNodeEntered, null);
+  }
+
+  // Only the five route, combat and multi-round events wait for votes.
+  const sharedEvents = ['ev_black_poodle', 'ev_beast_arena', 'ev_face_fear', 'ev_hc_sewer_gate', 'ev_royal_bath'];
+  for (const eventId of sharedEvents) {
     const host = makeSandbox(), guest = makeSandbox();
     for (const client of [host, guest]) {
       const G = startCheckpointRun(client, client === host);
@@ -983,16 +1256,19 @@ function assertEventOpening(client, data) {
       G.potions = [null, null, null];
       client.sandbox.openEventFromId(eventId, false, 123);
       assert.equal(client.getEl('mp-event-vote-bar').hidden, false);
+      assert.equal(client.getEl('scr-event').dataset.mpEventMode, 'shared');
+      assert.ok(client.sandbox.mpIsSharedEventSnapshot({ phase: 'event', roomData: { eventId } }));
     }
     const pick = (client, i) => client.getEl('ev-opts').children[i].onclick();
     const relay = () => host.sandbox.mpHandleRoomEvent({ ...guest.sent.findLast(m => m.event === 'EVENT_VOTE'), fromPlayerId: 'p2' });
     pick(guest, 1);
     relay();
-    pick(guest, 0);
+    const choice = ['ev_face_fear','ev_hc_sewer_gate'].includes(eventId) ? 2 : 0;
+    pick(guest, choice);
     relay();
     assert.equal(host.sandbox.mpEventVoteStatus().total, 1);
     assert.ok(!host.sent.some(m => m.event === 'EVENT_DECISION'));
-    pick(host, 0);
+    pick(host, choice);
     const decision = host.sent.find(m => m.event === 'EVENT_DECISION');
     assert.equal(decision.payload.isLottery, false);
     assert.equal(decision.payload.candidates[0].probability, 1);
@@ -1011,11 +1287,11 @@ function assertEventOpening(client, data) {
       assert.equal(host.sent.findLast(m => m.event === 'EVENT_DECISION').payload.action, 'leave');
     }
   }
-  for (const actions of [['court_guilty','court_innocent'], ['court_guilty','court_innocent','court_guilty']]) {
+  for (const actions of [['bath_soak','bath_drink'], ['bath_soak','bath_drink','bath_soak']]) {
     const host = makeSandbox();
     startCheckpointRun(host, true);
     if (actions.length === 3) host.ref.MP.players.push({ playerId: 'p3', online: true, name: '丙' });
-    host.sandbox.openEventFromId('ev_assembly_court');
+    host.sandbox.openEventFromId('ev_royal_bath');
     const key = host.ref.MP.eventVote.key;
     let animated = 0;
     host.sandbox.playCardUpgradeAnim = async () => {};
@@ -1042,25 +1318,81 @@ function assertEventOpening(client, data) {
   }
   {
     const host = makeSandbox(), guest = makeSandbox();
-    startCheckpointRun(host, true).potions = [null, null, null];
-    startCheckpointRun(guest, false).potions = Array(3).fill('pot_block');
-    for (const client of [host, guest]) client.sandbox.openEventFromId('ev_tainted_potion');
+    const H = startCheckpointRun(host, true), P = startCheckpointRun(guest, false);
+    H.hp = 40;
+    P.hp = 6;
+    const max = P.maxHp;
+    for (const client of [host, guest]) client.sandbox.openEventFromId('ev_royal_bath', false, 173);
     assert.equal(host.sandbox.mpResolveEventVotes(true), false);
+    guest.getEl('ev-opts').children[0].onclick();
+    assert.ok(!guest.sent.some(m => m.event === 'EVENT_VOTE'));
+    assert.equal(guest.sandbox.eventUnavailable('bath_soak'), '生命值不足');
     host.getEl('ev-opts').children[0].onclick();
     host.getEl('mp-event-vote-bar').children[0].onclick();
     const d = host.sent.find(m => m.event === 'EVENT_DECISION');
     guest.sandbox.mpHandleRoomEvent({ ...d, fromPlayerId: 'p2' });
-    assert.ok(guest.ref.MP.eventVote);
-    guest.sandbox.mpHandleRoomEvent({ ...d, fromPlayerId: 'p1' });
-    assert.match(guest.getEl('ev-result').innerHTML, /藥水欄空位不足/);
-    guest.getEl('ev-result').children[0].onclick();
-    assert.equal(guest.ref.getScreen(), 'scr-map');
+    assert.equal(P.bathVisits || 0, 0);
+    guest.sandbox.mpPlayEventLotteryAnimation = (_, complete) => complete();
+    guest.sandbox.mpHandleRoomEvent({ ...d, payload: { ...d.payload, isLottery: true }, fromPlayerId: 'p1' });
+    assert.equal(P.hp, 6);
+    assert.equal(P.maxHp, max);
+    assert.equal(H.hp, 34);
+    assert.equal(guest.ref.getScreen(), 'scr-event');
+    assert.equal(guest.ref.MP.eventVote.key.voteRound, 1);
+    assert.equal(host.ref.MP.eventVote.key.voteRound, 1);
+    assert.equal(P.eventSeed, 173);
+    assert.match(guest.getEl('mp-bath-protect-banner').textContent, /池邊暫歇/);
+    assert.ok(!P._mpBathProtectedNotice && !P.runRecorded);
+    P.hp = 7;
+    P.isMultiplayer = false;
+    guest.sandbox.runEventAction('bath_soak');
+    assert.equal(P.hp, 7);
+    assert.equal(P.bathVisits, 1);
+  }
+  for (const eventId of ['ev_tainted_potion', 'ev_assembly_court', 'ev_arena_bounty', 'ev_altar']) {
+    const host = makeSandbox(), guest = makeSandbox();
+    for (const c of [host, guest]) {
+      const g = startCheckpointRun(c, c === host);
+      g.hp = 30;
+      g.gold = 100;
+      g.potions = c === guest ? ['pot_block', 'pot_block', null] : [null, null, null];
+      c.sandbox.playCardUpgradeAnim = async () => {};
+      c.sandbox.openEventFromId('ev_royal_bath');
+      c.sandbox.openEventFromId(eventId);
+      assert.equal(c.getEl('scr-event').dataset.mpEventMode, 'personal');
+      assert.equal(c.getEl('mp-event-vote-bar').hidden, true);
+      assert.equal(c.ref.MP.eventVote, null);
+      assert.ok(!c.sandbox.mpIsSharedEventSnapshot({ phase: 'event', roomData: { eventId } }));
+      const events = vm.runInContext('GAME_DATA.events', c.sandbox);
+      for (const ev of events) assert.equal(c.sandbox.mpIsSharedVoteEvent(ev.id), sharedEvents.includes(ev.id));
+    }
+    const H = host.ref.getG(), P = guest.ref.getG();
+    host.getEl('ev-opts').children[eventId === 'ev_tainted_potion' ? 2 : 0].onclick();
+    assert.equal(P.hp, 30);
+    assert.equal(P.gold, 100);
+    guest.getEl('ev-opts').children[eventId === 'ev_tainted_potion' ? 0 : eventId === 'ev_altar' ? 2 : 1].onclick();
+    for (const c of [host, guest]) {
+      assert.equal(c.sent.filter(m => m.event === 'EVENT_CHOICE').length, 1);
+      assert.ok(!c.sent.some(m => m.event === 'EVENT_VOTE'));
+    }
+    if (eventId === 'ev_tainted_potion') {
+      assert.equal(H.potions.filter(id => id === 'pot_tainted').length, 3);
+      assert.equal(P.potions.filter(id => id === 'pot_tainted').length, 1);
+    } else if (eventId === 'ev_assembly_court') {
+      assert.equal(H.hp, 40);
+      assert.equal(P.maxHp, 41);
+    } else if (eventId === 'ev_arena_bounty') {
+      assert.ok(H.gold > P.gold && P.hp > H.hp);
+    } else {
+      assert.equal(H.hp, 22);
+      assert.equal(P.hp, 30);
+    }
   }
   {
     const host = makeSandbox();
     startCheckpointRun(host, true);
     host.sandbox.eventUnavailable = a => a === 'leave' ? '' : '生命值不足';
-    host.sandbox.openEventFromId('ev_assembly_court');
+    host.sandbox.openEventFromId('ev_royal_bath');
     const fallback = host.getEl('ev-opts').children.at(-1);
     assert.equal(fallback.dataset.eventAction, 'leave');
     fallback.onclick();

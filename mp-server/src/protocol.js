@@ -96,6 +96,8 @@ export function defaultPlayerState(heroId = 'DES') {
   const hpByHero = { DES: 80, '3DES': 78, AES: 76 };
   const maxHp = hpByHero[heroId] || 80;
   return {
+    screen: '',
+    nodeId: '',
     hp: maxHp,
     maxHp,
     block: 0,
@@ -115,7 +117,11 @@ export function sanitizePlayerState(raw, prev = {}) {
     if (!Number.isFinite(n)) return fb;
     return Math.max(min, Math.min(max, Math.round(n)));
   };
+  const location = (value, previous, pattern) =>
+    typeof value === 'string' && pattern.test(value) ? value : (previous ?? '');
   const next = {
+    screen: location(raw?.screen, prev.screen, /^[a-z0-9_-]{0,32}$/i),
+    nodeId: location(raw?.nodeId, prev.nodeId, /^[a-z0-9_-]{0,40}$/i),
     hp: num(raw?.hp, prev.hp ?? 0, 0, 999999),
     maxHp: num(raw?.maxHp, prev.maxHp ?? 80, 1, 999999),
     block: num(raw?.block, prev.block ?? 0, 0, 999999),
