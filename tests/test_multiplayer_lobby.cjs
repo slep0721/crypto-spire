@@ -9,17 +9,27 @@ const ROOT = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(ROOT, 'crypto_spire.html'), 'utf8');
 
 // 1. Check UI naming, home menu placement & live server URL
-assert.ok(html.includes('🌐 聯機模式(beta)'), 'Home screen should show 聯機模式(beta) button');
-assert.ok(html.includes('<div class="mp-title">🌐 聯機模式(beta)</div>'), 'Lobby title should be 聯機模式(beta)');
+assert.ok(html.includes('<title>Crypto Spire · 密碼學尖塔 v1.5.0</title>'));
+assert.ok(html.includes('<div class="home-version">CRYPTO SPIRE · v1.5.0</div>'));
+assert.ok(html.includes('>🌐 聯機模式</button>'));
+assert.ok(html.includes('<div class="mp-entry-title">聯機模式</div>'));
+assert.ok(!html.includes('聯機模式(beta)'));
+const lobby = html.match(/<section id="scr-mp-lobby"[^]*?<\/section>/)[0];
+assert.ok(lobby.includes('id="mp-btn-invite" onclick="mpCopyInviteLink()">邀請好友'));
+assert.ok(lobby.includes('id="mp-room-code-badge" onclick="mpCopyRoomCode()"'));
+assert.ok(!/mp-emote|mpSendEmote|mp-room-strip|mp-room-controls/.test(lobby));
+for (const id of ['mp-hero-info-card', 'mp-asc-capsule', 'mp-stone-row', 'mp-rename-popover']) {
+  assert.ok(lobby.includes('id="' + id + '"'));
+}
 assert.ok(html.includes('https://crypto-spire-mp.franky33434010.workers.dev'), 'Should default to deployed Cloudflare Worker URL');
 assert.ok(!html.includes('聯機共闘'), 'Should not retain old mode label 聯機共闘');
 const homeMenuMatch = html.match(/<nav class="home-menu">([\s\S]*?)<\/nav>/);
 assert.ok(homeMenuMatch, 'Missing .home-menu');
 assert.ok(!homeMenuMatch[1].includes('新手教學'), 'Home menu should no longer have standalone 新手教學 button');
 assert.ok(
-  homeMenuMatch[1].indexOf('故事線') < homeMenuMatch[1].indexOf('聯機模式(beta)') &&
-  homeMenuMatch[1].indexOf('聯機模式(beta)') < homeMenuMatch[1].indexOf('百科大全'),
-  '聯機模式(beta) should occupy the former 新手教學 slot between 故事線 and 百科大全'
+  homeMenuMatch[1].indexOf('故事線') < homeMenuMatch[1].indexOf('聯機模式') &&
+  homeMenuMatch[1].indexOf('聯機模式') < homeMenuMatch[1].indexOf('百科大全'),
+  '聯機模式 should occupy the former 新手教學 slot between 故事線 and 百科大全'
 );
 assert.ok(html.includes('id="comp-mode-tutorial"'), 'Encyclopedia should include 新手教學 tab');
 assert.ok(html.includes('id="comp-tutorial-pane"'), 'Encyclopedia should include 新手教學 pane');
@@ -253,6 +263,75 @@ assert.ok(gridHtml.includes('✅'), 'Ready player card must show ✅');
 assert.ok(!/READY|已準備/i.test(gridText), 'Lobby player cards must not render READY text badge');
 assert.strictEqual(getEl('mp-btn-ready').textContent, '✅', 'Ready toggle button must show pure ✅');
 
+assert.strictEqual(getEl('mp-room-code-text').textContent, 'K7QM');
+assert.strictEqual(getEl('mp-room-view').style.display, 'block');
+assert.strictEqual((gridHtml.match(/mp-squad-row/g) || []).length, 2);
+assert.ok(!gridHtml.includes('mp-emote-bubble'));
+assert.ok(gridHtml.includes('mp-host-crown') && gridHtml.includes('mp-inline-edit-btn'));
+assert.ok(getEl('mp-sel-relic-name').textContent && getEl('mp-lobby-portrait').innerHTML.includes('<svg'));
+const start = getEl('mp-btn-start');
+const [host, ally] = ctx.MP.players;
+const waitingHost = { ...host, ready:false };
+const readyAlly = { ...ally, ready:true };
+for (const [players, count] of [
+  [[host, ally], '1/2'], [[waitingHost], '0/1'],
+  [[waitingHost, readyAlly], '1/2'], [[{ ...host, online:false }], '0/0']
+]) {
+  ctx.MP.players = players;
+  sandbox.mpRenderLobby();
+  assert.strictEqual(start.disabled, true);
+  assert.ok(start.classList.contains('is-locked'));
+  assert.strictEqual(start.textContent, '等待準備 ' + count);
+  sentPackets.length = 0;
+  sandbox.mpStartRun();
+  assert.strictEqual(sentPackets.length, 0);
+}
+for (const players of [[host], [host, readyAlly], [host, { ...ally, online:false }]]) {
+  ctx.MP.players = players;
+  sandbox.mpRenderLobby();
+  assert.strictEqual(start.disabled, false);
+  assert.ok(!start.classList.contains('is-locked'));
+  assert.strictEqual(start.textContent, '開始遊戲');
+  sentPackets.length = 0;
+  sandbox.mpStartRun();
+  assert.strictEqual(sentPackets[0].type, 'START_RUN');
+}
+ctx.MP.pendingSaveToLoad = { seed: 123, roster: [host] };
+ctx.MP.players = [waitingHost];
+sentPackets.length = 0;
+sandbox.mpRenderLobby();
+sandbox.mpStartRun();
+assert.strictEqual(sentPackets.length, 0);
+assert.ok(!ctx.MP.pendingResumeEmit);
+ctx.MP.players = [host];
+sandbox.mpRenderLobby();
+assert.strictEqual(start.textContent, '載入並繼續冒險');
+sandbox.mpStartRun();
+assert.deepStrictEqual(sentPackets, [{ type: 'START_RUN', seed: 123 }]);
+ctx.MP.pendingSaveToLoad = ctx.MP.pendingResumeEmit = null;
+sandbox.mpRenderLobby();
+assert.strictEqual(getEl('mp-squad-title').textContent, '你目前是唯一的玩家！');
+let previous = 0;
+for (const level of [1,2,3,4,5,6,7,6,5]) {
+  sandbox.mpStepDifficulty(level - previous);
+  previous = level;
+  assert.strictEqual(getEl('mp-setting-asc').value, String(Math.min(level, 5)));
+  assert.strictEqual(getEl('mp-setting-dread').checked, level >= 6);
+  assert.strictEqual(getEl('mp-setting-ending').checked, level === 7);
+  assert.strictEqual(sentPackets.at(-1).type, 'UPDATE_SETTINGS');
+}
+sandbox.mpCycleRouteVariant();
+assert.strictEqual(getEl('mp-setting-variant').value, 'corridor');
+ctx.MP.isHost = false;
+sandbox.mpRenderLobby();
+assert.strictEqual(start.style.display, 'none');
+assert.ok(['mp-asc-prev','mp-asc-next','mp-route-chip'].every(id => getEl(id).disabled));
+sentPackets.length = 0;
+sandbox.mpStepDifficulty(-1);
+sandbox.mpCycleRouteVariant();
+assert.strictEqual(sentPackets.length, 0);
+ctx.MP.isHost = true;
+
 // Exit multiplayer run leaves single-player save intact
 sandbox.exitToTitle(true);
 assert.strictEqual(storage.getItem(ctx.SAVE_KEY), '{"sentinel":"keep-solo"}', 'exitToTitle(true) after MP must not wipe single-player save');
@@ -291,4 +370,4 @@ sandbox.goToCharacterSelect();
 assert.strictEqual(launchedHero, null, 'Subsequent Start Game clicks should go straight to character select');
 sandbox.openTutorial = origOpenTutorial;
 
-console.log('[OK] Multiplayer lobby, 聯機模式(beta) slot, encyclopedia tutorial, auto-tutorial, and ✅ checks passed.');
+console.log('[OK] Multiplayer lobby, 聯機模式 slot, encyclopedia tutorial, auto-tutorial, and ✅ checks passed.');

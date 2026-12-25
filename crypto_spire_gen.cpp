@@ -1584,7 +1584,7 @@ body.fast-mode .screen.active { animation-duration: 0.11s; }
   text-shadow: 0 4px 24px rgba(0,0,0,0.85); pointer-events: none;
 }
 .select-prompt {
-  position: absolute; bottom: 210px; left: 50%; transform: translateX(-50%);
+  position: absolute; bottom: 168px; left: 50%; transform: translateX(-50%);
   font-size: 1.45rem; font-weight: 900; color: #f0e3c6; font-family: var(--sts-serif);
   text-shadow: 0 2px 10px #000; letter-spacing: 3px;
 }
@@ -1609,81 +1609,91 @@ body.fast-mode .screen.active { animation-duration: 0.11s; }
 #select-portrait.show { opacity: 1; transform: translate3d(0, 0, 0); }
 
 #select-info {
-  position: absolute; left: 7%; top: 22%; max-width: 430px; z-index: 20;
+  position: absolute; left: 6%; top: 18%; width: min(430px, 38vw); z-index: 20;
+  padding: 20px 24px 18px; border-radius: 14px;
+  background: linear-gradient(115deg, rgba(16, 13, 18, 0.78) 0%, rgba(18, 14, 19, 0.62) 68%, rgba(18, 14, 19, 0.28) 100%);
+  border: 1px solid rgba(212, 172, 103, 0.18);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.44);
+  backdrop-filter: blur(8px);
   opacity: 0; transform: translate3d(-18px, 0, 0); transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none;
 }
 #select-info.show { opacity: 1; transform: translate3d(0, 0, 0); pointer-events: auto; }
-#sel-name { font-size: 2.8rem; font-weight: 900; color: #e8c76e; font-family: var(--sts-serif); letter-spacing: 2px; text-shadow: 0 3px 12px #000; margin-bottom: 10px; }
-.sel-stats { display: flex; gap: 20px; font-size: 1.05rem; font-weight: 700; margin-bottom: 16px; text-shadow: 0 2px 6px #000; }
-.sel-desc { font-size: 1rem; line-height: 1.72; color: #e6dac4; text-shadow: 0 2px 6px #000; margin-bottom: 18px; }
-.sel-relic-box { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+#sel-name { font-size: clamp(1.8rem, 3.2vw, 2.65rem); font-weight: 900; color: #e8c76e; font-family: var(--sts-serif); letter-spacing: 2px; text-shadow: 0 3px 12px #000; margin-bottom: 8px; line-height: 1.1; }
+.sel-stats { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.98rem; font-weight: 800; margin-bottom: 12px; text-shadow: 0 2px 6px #000; }
+.sel-desc { font-size: 0.92rem; line-height: 1.62; color: #ece0c8; text-shadow: 0 2px 6px #000; margin-bottom: 14px; }
+.sel-relic-box { display: flex; align-items: center; gap: 11px; padding-top: 10px; border-top: 1px solid rgba(212, 172, 103, 0.18); }
 .sel-relic-icon {
-  width: 44px; height: 44px; background: transparent; border: none;
-  display: grid; place-items: center; font-size: 2rem; flex-shrink: 0;
-  text-shadow: 0 3px 8px rgba(0,0,0,0.9);
+  width: 40px; height: 40px; background: transparent; border: none;
+  display: grid; place-items: center; font-size: 1.75rem; flex-shrink: 0;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,0.88));
 }
-.sel-relic-name { color: #e8c76e; font-weight: 900; font-size: 1.02rem; font-family: var(--sts-serif); text-shadow: 0 1px 4px #000; }
-.sel-relic-desc { color: #cfc2aa; font-size: 0.9rem; text-shadow: 0 1px 4px #000; }
+.sel-relic-name { color: #e8c76e; font-weight: 900; font-size: 0.98rem; font-family: var(--sts-serif); text-shadow: 0 1px 4px #000; }
+.sel-relic-desc { color: #d6c8ad; font-size: 0.84rem; line-height: 1.4; text-shadow: 0 1px 4px #000; }
 .sel-asc-row {
-  margin-top: 10px; padding: 9px 13px; border-radius: 6px;
-  background: linear-gradient(180deg, rgba(35, 31, 27, 0.9), rgba(20, 18, 15, 0.94));
-  border: 1.5px solid #6b5b42;
-  box-shadow: inset 0 0 0 1px rgba(235, 215, 170, 0.1), 0 6px 18px rgba(0,0,0,0.72);
-  display: flex; flex-direction: column; gap: 5px;
+  position: absolute; bottom: 156px; left: 50%; z-index: 30;
+  width: min(468px, calc(100vw - 380px));
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 10px; border-radius: 12px;
+  background: linear-gradient(180deg, rgba(20, 17, 22, 0.78), rgba(12, 10, 15, 0.84));
+  border: 1px solid rgba(212, 172, 103, 0.3);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+  opacity: 0; pointer-events: none;
+  transform: translate3d(-50%, 8px, 0);
+  transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
+.sel-asc-row.show { opacity: 1; pointer-events: auto; transform: translate3d(-50%, 0, 0); }
 .sel-asc-row.active {
-  background: linear-gradient(180deg, rgba(72, 22, 20, 0.86), rgba(38, 12, 11, 0.92));
-  border-color: #c25b4e;
+  border-color: rgba(245, 158, 11, 0.52);
+  background: linear-gradient(180deg, rgba(48, 28, 14, 0.82), rgba(24, 14, 10, 0.88));
 }
 .sel-asc-row.dread-active {
-  background: linear-gradient(180deg, rgba(56, 20, 62, 0.88), rgba(28, 10, 34, 0.94));
-  border-color: #b478c9;
-  box-shadow: inset 0 0 14px rgba(156, 40, 74, 0.28), 0 6px 20px rgba(0,0,0,0.8);
+  border-color: rgba(192, 132, 252, 0.62);
+  background: linear-gradient(180deg, rgba(58, 20, 72, 0.84), rgba(26, 10, 36, 0.9));
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.25), 0 8px 22px rgba(0, 0, 0, 0.55);
 }
-.sel-dread-bar {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-  margin-top: 4px; padding-top: 6px; border-top: 1px solid rgba(180, 120, 201, 0.32);
+.sel-asc-btn {
+  width: 28px; height: 32px; padding: 0; border: none; border-radius: 6px;
+  display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
+  background: transparent; color: #e8c76e;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85));
+  transition: transform 0.14s ease, color 0.14s ease, opacity 0.14s ease;
 }
-.sel-dread-toggle {
-  display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
-  font-size: 0.88rem; font-weight: 900; color: #e8c7f2; font-family: var(--sts-serif);
+.sel-asc-btn:hover:not(:disabled) { color: #fef08a; transform: scale(1.12); }
+.sel-asc-btn:disabled { opacity: 0.24; cursor: default; }
+.sel-asc-core { flex: 1; min-width: 0; display: flex; align-items: center; gap: 9px; }
+.sel-asc-emblem {
+  width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+  display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 42%, #38bdf8, #1d4ed8 72%, #172554);
+  border: 1.5px solid #bae6fd;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.45);
 }
-.sel-dread-toggle input { width: 16px; height: 16px; accent-color: #a864c4; cursor: pointer; }
-.sel-dread-tag {
-  font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 4px;
-  background: rgba(98, 36, 122, 0.55); border: 1px solid #b478c9; color: #f0daf7;
+.sel-asc-emblem svg { width: 100%; height: 100%; }
+.sel-asc-row.dread-active .sel-asc-emblem {
+  background: radial-gradient(circle at 50% 42%, #e879f9, #6b21a8 72%, #2e1065);
+  border-color: #f5d0fe; box-shadow: 0 0 12px rgba(217, 70, 239, 0.55);
+}
+.sel-asc-row.ending-active .sel-asc-emblem {
+  background: radial-gradient(circle at 50% 42%, #fb7185, #9f1239 72%, #4c0519);
+  border-color: #fecdd3; box-shadow: 0 0 12px rgba(244, 63, 94, 0.58);
+}
+.sel-asc-text { flex: 1; min-width: 0; }
+.sel-asc-lvl {
+  font-family: var(--sts-serif); font-size: 0.9rem; font-weight: 900; color: #f7ebd2;
+  line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sel-asc-desc {
+  font-size: 0.72rem; color: #cfc2aa; line-height: 1.28;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .tb-dread-badge {
   background: linear-gradient(180deg, #5d2375, #7d1936) !important;
   border-color: #d69ce8 !important; color: #f7e4fc !important;
 }
-.sel-asc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.sel-asc-toggle {
-  display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
-  font-size: 0.9rem; font-weight: 900; color: #e8c76e; font-family: var(--sts-serif);
-}
-.sel-asc-toggle input { width: 16px; height: 16px; accent-color: #b5453c; cursor: pointer; }
-.sel-asc-step { display: inline-flex; align-items: center; gap: 5px; }
-.sel-asc-btn {
-  width: 24px; height: 24px; border-radius: 4px; border: 1.5px solid #7a6849;
-  background: #24201b; color: #f2e6cf; font-weight: 900; font-size: 0.9rem;
-  cursor: pointer; display: grid; place-items: center; padding: 0;
-}
-.sel-asc-btn:hover:not(:disabled) { border-color: #e8c76e; color: #e8c76e; }
-.sel-asc-btn:disabled { opacity: 0.38; cursor: not-allowed; }
-.sel-asc-lvl { font-size: 0.86rem; font-weight: 900; color: #e69d92; min-width: 44px; text-align: center; }
-.sel-asc-desc { font-size: 0.78rem; color: #cfc2aa; line-height: 1.4; }
-.sel-asc-list {
-  display: flex; flex-direction: column; gap: 3px;
-  max-height: 118px; overflow-y: auto; padding-right: 4px; touch-action: pan-y;
-}
-.sel-asc-item { font-size: 0.75rem; color: #cfc2aa; line-height: 1.38; }
-.sel-asc-item.cur { color: #f0d788; font-weight: 800; }
-.sel-asc-item strong { color: #e89d92; }
-.sel-asc-locked { font-size: 0.8rem; color: #a89b84; font-weight: 700; }
 
 .stone-row {
-  position: absolute; bottom: 88px; left: 50%; transform: translateX(-50%);
+  position: absolute; bottom: 44px; left: 50%; transform: translateX(-50%);
   display: flex; gap: 24px; z-index: 30;
 }
 .stone-btn {
@@ -4118,10 +4128,14 @@ body.fast-mode #turn-banner.play {
   .card-orb { width: 23px; height: 23px; font-size: 0.78rem; top: -6px; left: -6px; }
   .card-banner { font-size: 0.65rem; padding: 2px 2px 2px 12px; }
   .card-body-text { font-size: 0.61rem; line-height: 1.24; }
-  #select-info { left: 5%; top: 10%; max-width: 90vw; }
-  #sel-name { font-size: 1.9rem; }
-  #select-portrait { opacity: 0.28 !important; }
-  .stone-row { bottom: 72px; gap: 12px; }
+  #select-info { left: max(14px, var(--safe-l)); right: max(14px, var(--safe-r)); top: max(54px, calc(var(--safe-t) + 46px)); width: auto; max-width: 460px; padding: 14px 16px; }
+  #sel-name { font-size: 1.65rem; }
+  #select-portrait { opacity: 0.32 !important; }
+  .sel-asc-row { bottom: calc(162px + var(--safe-b)); width: min(460px, calc(100vw - 28px)); padding: 5px 8px; gap: 6px; }
+  .sel-asc-emblem { width: 28px; height: 28px; }
+  .sel-asc-lvl { font-size: 0.82rem; }
+  .sel-asc-desc { font-size: 0.68rem; }
+  .stone-row { bottom: calc(74px + var(--safe-b)); gap: 14px; }
   .stone-btn { width: 76px; height: 76px; }
   .ribbon-btn { padding: 9px 24px; font-size: 0.94rem; bottom: calc(14px + var(--safe-b)); }
   #neow-whale { width: min(56vw, 340px); right: max(12px, var(--safe-r)); bottom: 24%; }
@@ -4200,22 +4214,30 @@ body.fast-mode #turn-banner.play {
   .select-prompt { top: 14%; bottom: auto; font-size: 1.05rem; }
   #select-portrait { right: 2%; width: 38vw; height: 92%; opacity: 0.28 !important; }
   #select-info {
-    left: max(12px, var(--safe-l)); top: 10px; bottom: 48px;
-    max-width: 52vw; overflow-y: auto; padding-right: 6px; touch-action: pan-y;
+    left: max(12px, var(--safe-l)); right: auto; top: 10px; bottom: 52px;
+    width: min(49vw, 420px); max-width: none; padding: 10px 14px;
+    overflow-y: auto; touch-action: pan-y;
   }
-  #sel-name { font-size: 1.4rem; margin-bottom: 4px; }
-  .sel-stats { gap: 10px; font-size: 0.78rem; margin-bottom: 6px; flex-wrap: wrap; }
-  .sel-desc { font-size: 0.74rem; line-height: 1.38; margin-bottom: 6px; }
-  .sel-relic-box { gap: 8px; margin-bottom: 6px; }
-  .sel-relic-icon { width: 28px; height: 28px; font-size: 1.35rem; }
-  .sel-relic-name { font-size: 0.82rem; }
-  .sel-relic-desc { font-size: 0.72rem; line-height: 1.3; }
-  .sel-asc-row { margin-top: 5px; padding: 5px 8px; gap: 3px; }
-  .sel-asc-toggle { font-size: 0.74rem; }
-  .sel-asc-desc, .sel-asc-locked { font-size: 0.66rem; }
+  #sel-name { font-size: 1.32rem; margin-bottom: 4px; }
+  .sel-stats { gap: 10px; font-size: 0.76rem; margin-bottom: 6px; flex-wrap: wrap; }
+  .sel-desc { font-size: 0.73rem; line-height: 1.38; margin-bottom: 7px; }
+  .sel-relic-box { gap: 8px; padding-top: 6px; }
+  .sel-relic-icon { width: 28px; height: 28px; font-size: 1.3rem; }
+  .sel-relic-name { font-size: 0.8rem; }
+  .sel-relic-desc { font-size: 0.7rem; line-height: 1.3; }
+  .sel-asc-row {
+    left: auto; right: max(14px, var(--safe-r)); top: max(42px, calc(var(--safe-t) + 36px)); bottom: auto;
+    width: min(244px, 44vw); padding: 5px 7px; gap: 4px;
+    transform: translate3d(0, 6px, 0);
+  }
+  .sel-asc-row.show { transform: translate3d(0, 0, 0); }
+  .sel-asc-btn { width: 22px; height: 26px; }
+  .sel-asc-emblem { width: 24px; height: 24px; }
+  .sel-asc-lvl { font-size: 0.76rem; }
+  .sel-asc-desc { display: none; }
   .stone-row {
-    left: auto; right: max(14px, var(--safe-r)); top: 46%; bottom: auto;
-    transform: translateY(-50%); gap: 8px;
+    left: auto; right: max(14px, var(--safe-r)); top: auto; bottom: calc(56px + var(--safe-b));
+    transform: none; gap: 10px;
   }
   .stone-btn { width: 66px; height: 66px; border-width: 3px; }
   .stone-btn svg { width: 34px; height: 34px; }
@@ -4258,6 +4280,10 @@ body.fast-mode #turn-banner.play {
   .card-body-text { font-size: 0.56rem; line-height: 1.16; }
   .stone-btn { width: 56px; height: 56px; }
   .stone-btn svg { width: 28px; height: 28px; }
+  .sel-asc-row { top: 40px; width: min(204px, 44vw); padding: 4px 5px; }
+  .sel-asc-emblem { width: 21px; height: 21px; }
+  .sel-asc-lvl { font-size: 0.68rem; }
+  .stone-row { bottom: 48px; gap: 8px; }
   #sel-name { font-size: 1.18rem; }
   .sel-stats, .sel-desc, .sel-relic-desc { font-size: 0.7rem; }
   .ribbon-btn { padding: 5px 18px; font-size: 0.82rem; bottom: 6px; }
@@ -6719,13 +6745,13 @@ html.android-low-power .wang-primordial-glitch-c {
 
 /* ==================== 結局模式、終幕與原初之王特效 ==================== */
 .sel-asc-row.ending-active {
-  border-color: rgba(255, 42, 109, 0.85) !important;
-  background: linear-gradient(135deg, rgba(46, 8, 28, 0.92), rgba(14, 16, 40, 0.94)) !important;
-  box-shadow: 0 0 18px rgba(255, 42, 109, 0.35), inset 0 0 14px rgba(0, 240, 255, 0.16);
+  border-color: rgba(251, 113, 133, 0.72) !important;
+  background: linear-gradient(180deg, rgba(72, 16, 34, 0.86), rgba(32, 8, 18, 0.92)) !important;
+  box-shadow: 0 0 18px rgba(244, 63, 94, 0.3), 0 8px 22px rgba(0, 0, 0, 0.55);
 }
 .sel-asc-row.ending-active .sel-asc-lvl {
   color: #ffe4ec !important;
-  text-shadow: 0 0 10px #ff2a6d, 1px 0 0 #00f0ff;
+  text-shadow: 0 0 10px rgba(251, 113, 133, 0.7);
 }
 .tb-ending-badge {
   background: linear-gradient(135deg, #4c0519, #1e1b4b) !important;
@@ -8016,102 +8042,857 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
   .tl-reward-box { padding: 9px 11px; margin-top: 10px; }
   .tl-reward-card-preview { transform: scale(0.72); margin: -26px -26px -26px 0; }
 }
-/* ==================== 聯機模式大廳 & 共享地圖投票 ==================== */
+/* ==================== v1.5.0 聯機模式大廳 & STS2 選角介面 ==================== */
 #scr-mp-lobby {
+  --mp-brass: #d4ac67;
+  --mp-brass-hi: #f2d98b;
+  --mp-vellum: #f5e7c8;
+  --mp-ink: #120f14;
+  --mp-teal-btn: #25736e;
+  --mp-check-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Cpath d='M7.5 19.2L14.6 26.1L28.8 10.6' stroke='%230e2228' stroke-width='7.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M7.5 19.2L14.6 26.1L28.8 10.6' stroke='%23f4ead3' stroke-width='4.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --mp-check-active-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Cpath d='M7.2 19.4L14.6 26.4L29.1 10.2' stroke='%23072b1f' stroke-width='7.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M7.2 19.4L14.6 26.4L29.1 10.2' stroke='%23fef3c7' stroke-width='4.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M10.5 19.2L14.6 23.1L25.6 11' stroke='%236ee7b7' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' opacity='0.72'/%3E%3C/svg%3E");
+  --mp-mini-check-on: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Ccircle cx='10' cy='10' r='8.5' fill='rgba(16,185,129,0.22)' stroke='%234ade80' stroke-width='1.5'/%3E%3Cpath d='M5.8 10.3L8.7 13.1L14.3 7.2' stroke='%23fef3c7' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --mp-mini-check-off: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Ccircle cx='10' cy='10' r='7.4' stroke='rgba(212,172,103,0.28)' stroke-width='1.3' stroke-dasharray='3 2.5'/%3E%3C/svg%3E");
+
+  display: none;
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: var(--app-h, 100dvh);
+  overflow: hidden;
+  padding: 0;
+  background: radial-gradient(circle at 72% 45%, #5e2418 0%, #26100d 50%, #0d0a09 100%);
+  transition: background 0.32s ease;
+}
+#scr-mp-lobby.active { display: block; }
+#scr-mp-lobby > * { max-width: none; }
+
+/* 背景層：尖塔剪影 + 右側巨幅立繪 + 柔和暗角 */
+#scr-mp-lobby .mp-lobby-bg-art {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 15%, rgba(56, 189, 248, 0.14) 0%, transparent 52%),
-    radial-gradient(ellipse at 18% 82%, rgba(217, 178, 89, 0.14) 0%, transparent 50%),
-    linear-gradient(180deg, #0b0d14 0%, #111520 55%, #090b10 100%);
-  display: none; flex-direction: column; overflow: hidden;
-  padding: max(12px, var(--safe-t)) max(16px, var(--safe-r)) max(12px, var(--safe-b)) max(16px, var(--safe-l));
-  gap: 10px;
+    radial-gradient(ellipse at 50% 0%, rgba(255, 224, 160, 0.08) 0%, transparent 48%),
+    radial-gradient(ellipse at 50% 50%, transparent 42%, rgba(5, 4, 7, 0.62) 100%);
 }
-#scr-mp-lobby.active { display: flex; }
-.mp-header {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding-bottom: 8px; border-bottom: 1px solid rgba(216, 181, 102, 0.25); flex-shrink: 0;
+#scr-mp-lobby .mp-lobby-bg-art svg {
+  width: 100%; height: 100%; opacity: 0.22;
 }
-.mp-header-center { text-align: center; flex: 1; min-width: 0; }
-.mp-title {
-  font-family: var(--sts-serif); font-size: clamp(1.1rem, 2.5vw, 1.65rem); font-weight: 900;
-  letter-spacing: 2px; color: #fef3c7; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+#scr-mp-lobby .mp-lobby-portrait {
+  position: absolute; right: 1%; bottom: -2%; z-index: 2;
+  width: min(50vw, 660px); height: 94%;
+  display: flex; align-items: flex-end; justify-content: center;
+  pointer-events: none;
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.62));
+  transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.mp-subtitle { font-size: 0.76rem; color: #94a3b8; margin-top: 2px; }
-.mp-conn-badge {
-  padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; white-space: nowrap;
-  border: 1px solid rgba(148, 163, 184, 0.35); background: rgba(15, 23, 42, 0.78); color: #cbd5e1;
+#scr-mp-lobby .mp-lobby-portrait svg {
+  width: 100%; height: 100%; max-height: 100%; object-fit: contain;
 }
-.mp-conn-badge.online { border-color: rgba(74, 222, 128, 0.55); color: #86efac; background: rgba(20, 83, 45, 0.4); }
-.mp-conn-badge.busy { border-color: rgba(251, 191, 36, 0.55); color: #fde68a; background: rgba(120, 53, 15, 0.35); }
-.mp-conn-badge.offline { border-color: rgba(248, 113, 113, 0.45); color: #fca5a5; }
-.mp-status-bar {
-  flex-shrink: 0; text-align: center; padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 700;
-  background: rgba(30, 41, 59, 0.85); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0;
-}
-.mp-status-bar[data-kind="error"] { background: rgba(127, 29, 29, 0.55); border-color: rgba(248, 113, 113, 0.6); color: #fecaca; }
-.mp-status-bar[data-kind="ok"] { background: rgba(20, 83, 45, 0.48); border-color: rgba(74, 222, 128, 0.55); color: #bbf7d0; }
-
-.mp-entry-view {
-  flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow-y: auto;
-}
-.mp-panel {
-  width: min(560px, 100%); display: flex; flex-direction: column; gap: 12px;
-  padding: 18px 20px; border-radius: 14px;
-  background: linear-gradient(180deg, rgba(24, 28, 40, 0.92), rgba(14, 17, 26, 0.96));
-  border: 1px solid rgba(216, 181, 102, 0.4); box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
-}
-.mp-field { display: flex; flex-direction: column; gap: 6px; }
-.mp-field label { font-size: 0.82rem; color: #fde68a; font-weight: 800; letter-spacing: 0.5px; }
-.mp-input {
-  width: 100%; padding: 9px 12px; border-radius: 8px;
-  border: 1px solid rgba(148, 163, 184, 0.4); background: rgba(9, 13, 22, 0.9);
-  color: #f8fafc; font-size: 0.98rem; font-weight: 700; outline: none;
-}
-.mp-input:focus { border-color: #eab308; box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.25); }
-.mp-hero-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-.mp-hero-pills.compact { gap: 6px; }
-.mp-hero-pill {
-  flex: 1 1 auto; min-width: 84px; padding: 7px 10px; border-radius: 8px; cursor: pointer;
-  border: 1px solid rgba(148, 163, 184, 0.35); background: rgba(15, 23, 42, 0.78);
-  color: #cbd5e1; font-size: 0.85rem; font-weight: 800; transition: all 0.14s ease;
-}
-.mp-hero-pill.active {
-  border-color: #facc15; background: rgba(161, 98, 7, 0.32); color: #fef08a;
-  box-shadow: 0 0 12px rgba(250, 204, 21, 0.28);
-}
-.mp-entry-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 2px; }
-.mp-create-btn { width: 100%; justify-content: center; padding: 10px 14px; font-size: 1rem; }
-.mp-join-row { display: flex; gap: 8px; align-items: stretch; }
-.mp-code-input {
-  flex: 1; text-transform: uppercase; letter-spacing: 5px; text-align: center;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.15rem;
-}
-.mp-join-btn { flex: 0 0 auto; white-space: nowrap; }
-.mp-entry-tip {
-  font-size: 0.76rem; color: #94a3b8; line-height: 1.45;
-  padding-top: 4px; border-top: 1px dashed rgba(148, 163, 184, 0.22);
+#scr-mp-lobby .mp-lobby-scrim {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: linear-gradient(90deg, rgba(8, 6, 9, 0.42) 0%, rgba(8, 6, 9, 0.08) 46%, transparent 72%);
 }
 
-.mp-room-view {
-  flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; overflow: hidden;
+/* 精簡通知條 */
+#scr-mp-lobby .mp-status-bar {
+  position: absolute; top: max(16px, var(--safe-t)); left: 50%; transform: translateX(-50%);
+  z-index: 40; padding: 6px 16px; border-radius: 999px;
+  font-size: 0.8rem; font-weight: 800; letter-spacing: 0.4px; white-space: nowrap;
+  max-width: calc(100vw - 180px); overflow: hidden; text-overflow: ellipsis;
+  background: rgba(18, 15, 20, 0.9); border: 1px solid rgba(212, 172, 103, 0.55);
+  color: var(--mp-vellum); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
 }
-.mp-room-strip {
-  flex-shrink: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 8px 14px; border-radius: 10px;
-  background: rgba(19, 24, 36, 0.9); border: 1px solid rgba(216, 181, 102, 0.38);
+#scr-mp-lobby .mp-status-bar[data-kind="error"] {
+  background: rgba(98, 22, 22, 0.92); border-color: rgba(248, 113, 113, 0.72); color: #fecaca;
 }
-.mp-code-group { display: inline-flex; align-items: center; gap: 8px; }
-.mp-code-label { font-size: 0.8rem; color: #94a3b8; font-weight: 700; }
-.mp-room-code-text {
+#scr-mp-lobby .mp-status-bar[data-kind="ok"] {
+  background: rgba(16, 72, 52, 0.92); border-color: rgba(74, 222, 128, 0.62); color: #d1fae5;
+}
+
+/* ==================== 入口畫面（極簡暗金奇幻） ==================== */
+#scr-mp-lobby .mp-entry-view {
+  position: relative; z-index: 10; width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  padding: max(20px, var(--safe-t)) max(20px, var(--safe-r)) max(78px, var(--safe-b)) max(20px, var(--safe-l));
+  overflow-y: auto;
+}
+#scr-mp-lobby .mp-conn-badge {
+  position: absolute; top: max(18px, var(--safe-t)); right: max(20px, var(--safe-r));
+  padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800;
+  border: 1px solid rgba(212, 172, 103, 0.35); background: rgba(14, 12, 16, 0.78); color: #cfc2aa;
+  backdrop-filter: blur(6px);
+}
+#scr-mp-lobby .mp-conn-badge.online { border-color: rgba(74, 222, 128, 0.55); color: #86efac; }
+#scr-mp-lobby .mp-conn-badge.busy { border-color: rgba(251, 191, 36, 0.55); color: #fde68a; }
+#scr-mp-lobby .mp-conn-badge.offline { border-color: rgba(248, 113, 113, 0.5); color: #fca5a5; }
+
+#scr-mp-lobby .mp-panel {
+  width: min(410px, 100%);
+  display: flex; flex-direction: column; gap: 14px;
+  padding: 26px 26px 24px; border-radius: 14px;
+  background: linear-gradient(155deg, rgba(22, 18, 22, 0.88), rgba(11, 10, 14, 0.92));
+  border: 1px solid rgba(212, 172, 103, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.14), inset 0 0 0 4px rgba(10, 9, 12, 0.55), 0 22px 54px rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(10px);
+}
+#scr-mp-lobby .mp-entry-title {
+  text-align: center; font-family: var(--sts-serif); font-size: 1.55rem; font-weight: 900;
+  letter-spacing: 0.2em; color: var(--mp-vellum); text-shadow: 0 2px 10px #000;
+}
+#scr-mp-lobby .mp-entry-title::before,
+#scr-mp-lobby .mp-entry-title::after {
+  content: '◆'; font-size: 0.5em; margin: 0 0.7em; color: var(--mp-brass); vertical-align: middle;
+}
+#scr-mp-lobby .mp-field { display: flex; flex-direction: column; gap: 6px; }
+#scr-mp-lobby .mp-field label {
+  font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; color: #e8c76e;
+  font-family: var(--sts-serif);
+}
+#scr-mp-lobby .mp-input {
+  width: 100%; padding: 10px 13px; border-radius: 7px;
+  border: 1px solid rgba(212, 172, 103, 0.34); background: rgba(9, 8, 12, 0.85);
+  color: #f9f2e1; font-size: 0.98rem; font-weight: 700; outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+#scr-mp-lobby .mp-input:focus {
+  border-color: var(--mp-brass-hi); box-shadow: 0 0 0 2px rgba(232, 199, 110, 0.22);
+}
+#scr-mp-lobby .mp-entry-actions { display: flex; flex-direction: column; gap: 11px; }
+#scr-mp-lobby .mp-create-btn {
+  width: 100%; padding: 11px 16px; border-radius: 8px;
+  font-size: 1rem; font-weight: 900; font-family: var(--sts-serif); letter-spacing: 0.14em;
+  background: linear-gradient(180deg, #2e6d68 0%, #194442 64%, #102e2d 100%);
+  border: 1.5px solid #d4ac67; color: var(--mp-vellum);
+  box-shadow: inset 0 1px 0 rgba(255, 245, 214, 0.25), 0 8px 20px rgba(0, 0, 0, 0.55);
+}
+#scr-mp-lobby .mp-create-btn:hover { border-color: var(--mp-brass-hi); transform: translateY(-1px); }
+#scr-mp-lobby .mp-entry-divider {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.72rem; color: #9c8f78; letter-spacing: 0.08em;
+}
+#scr-mp-lobby .mp-entry-divider::before,
+#scr-mp-lobby .mp-entry-divider::after {
+  content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(212, 172, 103, 0.3), transparent);
+}
+#scr-mp-lobby .mp-join-row { display: flex; gap: 8px; align-items: stretch; }
+#scr-mp-lobby .mp-code-input {
+  flex: 1; min-width: 0; text-transform: uppercase; text-align: center;
+  letter-spacing: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.12rem; font-weight: 900; color: #f7df91;
+}
+#scr-mp-lobby .mp-join-btn {
+  flex: 0 0 auto; padding: 0 20px; border-radius: 7px; font-weight: 900; font-family: var(--sts-serif);
+  background: linear-gradient(180deg, #322a23, #1e1915);
+  border: 1px solid rgba(212, 172, 103, 0.55); color: var(--mp-vellum);
+}
+#scr-mp-lobby .mp-join-btn:hover { border-color: var(--mp-brass-hi); }
+
+/* ==================== 房內選角視圖（STS2 多人大廳） ==================== */
+#scr-mp-lobby .mp-room-view {
+  position: relative; z-index: 10; width: 100%; height: 100%;
+  display: block; overflow: hidden;
+}
+
+/* 右上極簡房號浮標（只顯示 4 碼） */
+#scr-mp-lobby .mp-room-code-badge {
+  position: absolute; top: max(18px, var(--safe-t)); right: max(22px, var(--safe-r));
+  z-index: 22;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 14px; border-radius: 8px; cursor: pointer;
+  background: rgba(14, 12, 16, 0.66);
+  border: 1px solid rgba(212, 172, 103, 0.42);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+#scr-mp-lobby .mp-room-code-badge:hover {
+  border-color: var(--mp-brass-hi); background: rgba(24, 20, 26, 0.84); transform: translateY(-1px);
+}
+#scr-mp-lobby .mp-room-code-badge:active { transform: scale(0.97); }
+#scr-mp-lobby .mp-code-dot {
+  width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+  background: #f87171; box-shadow: 0 0 8px rgba(248, 113, 113, 0.65);
+}
+#scr-mp-lobby .mp-code-dot.online { background: #4ade80; box-shadow: 0 0 8px rgba(74, 222, 128, 0.72); }
+#scr-mp-lobby .mp-code-dot.busy { background: #fbbf24; box-shadow: 0 0 8px rgba(251, 191, 36, 0.72); }
+#scr-mp-lobby .mp-room-code-text {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 1.35rem; font-weight: 900; letter-spacing: 5px; color: #fde047;
-  user-select: text;
+  font-size: 1.24rem; font-weight: 900; letter-spacing: 5px; line-height: 1;
+  color: #f8e3a1; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+  padding-left: 3px; user-select: text;
 }
-.mp-room-count {
-  padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
-  color: #cbd5e1; background: rgba(51, 65, 85, 0.65);
+
+/* 左欄堆疊：小隊清單 + 存檔認領條 + 深墨玻璃角色資訊卡（保證零重疊） */
+#scr-mp-lobby .mp-left-stack {
+  position: absolute;
+  top: max(18px, var(--safe-t));
+  left: max(24px, var(--safe-l));
+  z-index: 12;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 16px;
+  width: min(418px, 42vw);
+  max-height: calc(100% - max(18px, var(--safe-t)) - 178px);
+  pointer-events: none;
 }
-.mp-code-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+#scr-mp-lobby .mp-left-stack > * { pointer-events: auto; }
+
+/* 左上小隊成員區 */
+#scr-mp-lobby .mp-squad-zone {
+  position: relative;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 7px;
+  width: min(268px, 100%);
+}
+#scr-mp-lobby .mp-squad-head {
+  display: flex; align-items: baseline; gap: 8px; padding-left: 2px;
+}
+#scr-mp-lobby .mp-squad-title {
+  font-family: var(--sts-serif); font-size: 0.98rem; font-weight: 900; letter-spacing: 0.04em;
+  color: #f7ebd2; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+}
+#scr-mp-lobby .mp-room-count {
+  font-size: 0.72rem; font-weight: 800; color: rgba(232, 199, 110, 0.85);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+}
+#scr-mp-lobby .mp-squad-list {
+  display: flex; flex-direction: column; gap: 4px; width: 100%;
+}
+#scr-mp-lobby .mp-squad-row {
+  position: relative;
+  display: flex; align-items: center; gap: 9px;
+  padding: 4px 8px 4px 5px; border-radius: 9px;
+  background: rgba(14, 11, 16, 0.44);
+  border: 1px solid rgba(255, 240, 210, 0.08);
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+#scr-mp-lobby .mp-squad-row.is-me {
+  background: rgba(24, 18, 16, 0.62);
+  border-color: rgba(232, 199, 110, 0.34);
+}
+#scr-mp-lobby .mp-squad-row.is-offline { opacity: 0.48; }
+#scr-mp-lobby .mp-squad-row:hover { background: rgba(22, 18, 24, 0.72); }
+
+#scr-mp-lobby .mp-squad-avatar {
+  width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+  display: grid; place-items: center; padding: 3px;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.18), rgba(20, 17, 22, 0.85) 76%);
+  border: 1.5px solid var(--hero-color, #d4ac67);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+#scr-mp-lobby .mp-squad-avatar svg { width: 100%; height: 100%; display: block; filter: brightness(1.65) saturate(0.45); }
+#scr-mp-lobby .mp-squad-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+#scr-mp-lobby .mp-squad-name-line {
+  display: flex; align-items: center; gap: 4px; min-width: 0;
+}
+#scr-mp-lobby .mp-host-crown {
+  display: inline-flex; align-items: center; flex-shrink: 0;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9));
+}
+#scr-mp-lobby .mp-squad-name {
+  font-size: 0.84rem; font-weight: 800; color: #f8f1e1; line-height: 1.15;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.92);
+}
+#scr-mp-lobby .mp-squad-row.is-me .mp-squad-name { color: #fce8a6; }
+#scr-mp-lobby .mp-squad-role {
+  font-size: 0.69rem; font-weight: 700; color: rgba(232, 220, 196, 0.78); line-height: 1.1;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+/* 極低調內聯編輯按鈕（自己限定） */
+#scr-mp-lobby .mp-inline-edit-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; padding: 0; border: none; border-radius: 4px;
+  background: transparent; color: rgba(232, 199, 110, 0.52); cursor: pointer; flex-shrink: 0;
+  transition: color 0.14s ease, background 0.14s ease;
+}
+#scr-mp-lobby .mp-inline-edit-btn:hover,
+#scr-mp-lobby .mp-inline-edit-btn:focus-visible {
+  color: #fde68a; background: rgba(232, 199, 110, 0.16);
+}
+#scr-mp-lobby .mp-rename-popover {
+  display: flex; align-items: center; gap: 5px; width: 100%;
+  padding: 5px 6px; border-radius: 8px;
+  background: rgba(14, 12, 18, 0.94); border: 1px solid rgba(212, 172, 103, 0.55);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
+}
+#scr-mp-lobby .mp-rename-popover[hidden] { display: none; }
+#scr-mp-lobby .mp-rename-input {
+  flex: 1; min-width: 0; padding: 4px 8px; border-radius: 5px;
+  border: 1px solid rgba(212, 172, 103, 0.35); background: rgba(8, 7, 10, 0.92);
+  color: #f8f1e1; font-size: 0.78rem; font-weight: 700; outline: none;
+}
+#scr-mp-lobby .mp-rename-ok {
+  padding: 4px 9px; border-radius: 5px; border: 1px solid var(--mp-brass);
+  background: #245753; color: var(--mp-vellum); font-size: 0.72rem; font-weight: 800; cursor: pointer;
+}
+
+/* 準備勾勾（純視覺 SVG，DOM 保留 ✅ 相容測試） */
+#scr-mp-lobby .mp-ready-check {
+  width: 18px; height: 18px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 0; color: transparent; line-height: 0;
+}
+#scr-mp-lobby .mp-ready-check::before {
+  content: ''; width: 16px; height: 16px; display: block;
+  background: var(--mp-mini-check-off) center / contain no-repeat;
+  transition: transform 0.18s cubic-bezier(0.22, 1.4, 0.36, 1), filter 0.18s ease;
+}
+#scr-mp-lobby .mp-ready-check.is-ready::before,
+#scr-mp-lobby .mp-ready-check[data-ready="1"]::before {
+  background-image: var(--mp-mini-check-on);
+  filter: drop-shadow(0 0 6px rgba(74, 222, 128, 0.55));
+  transform: scale(1.08);
+}
+
+/* 房主踢人微按鈕（平時極低調，hover / focus 顯現，不推移右側勾勾對齊） */
+#scr-mp-lobby .mp-kick-btn {
+  position: absolute; right: 30px; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 18px; height: 18px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0; border: 1px solid rgba(248, 113, 113, 0.45); background: rgba(24, 16, 20, 0.92);
+  color: rgba(248, 113, 113, 0.85); font-size: 0.65rem; font-weight: 900; cursor: pointer;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+}
+#scr-mp-lobby .mp-squad-row:hover .mp-kick-btn,
+#scr-mp-lobby .mp-squad-row:focus-within .mp-kick-btn { opacity: 1; pointer-events: auto; }
+#scr-mp-lobby .mp-kick-btn:hover {
+  background: rgba(127, 29, 29, 0.88); border-color: rgba(248, 113, 113, 0.8); color: #fecaca;
+}
+
+
+/* 青綠鍛銅「邀請好友」膠囊 */
+#scr-mp-lobby .mp-invite-pill {
+  min-width: 118px; height: 33px; padding: 0 22px; border-radius: 999px; cursor: pointer;
+  font-family: var(--sts-serif); font-size: 0.86rem; font-weight: 900; letter-spacing: 0.12em;
+  color: #f3f7f4; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+  background: linear-gradient(180deg, #277974 0%, #195350 68%, #103937 100%);
+  border: 1.5px solid #59b3a7;
+  box-shadow: inset 0 1px 0 rgba(209, 250, 229, 0.3), 0 4px 14px rgba(0, 0, 0, 0.52);
+  transition: transform 0.14s ease, border-color 0.14s ease, filter 0.14s ease;
+}
+#scr-mp-lobby .mp-invite-pill:hover {
+  border-color: #99f6e4; filter: brightness(1.08); transform: translateY(-1px);
+}
+#scr-mp-lobby .mp-invite-pill:active { transform: scale(0.97); }
+
+/* 中左：半透明深墨玻璃角色資訊面板 */
+#scr-mp-lobby .mp-hero-info-card {
+  width: 100%; padding: 18px 22px 16px; border-radius: 14px;
+  background: linear-gradient(115deg, rgba(16, 13, 18, 0.78) 0%, rgba(18, 14, 19, 0.62) 68%, rgba(18, 14, 19, 0.28) 100%);
+  border: 1px solid rgba(212, 172, 103, 0.16);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(8px);
+}
+#scr-mp-lobby .mp-hero-title {
+  font-family: var(--sts-serif); font-size: clamp(1.65rem, 3.1vw, 2.55rem); font-weight: 900;
+  color: #e8c76e; letter-spacing: 0.06em; line-height: 1.1;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.92); margin-bottom: 8px;
+}
+#scr-mp-lobby .mp-hero-stats {
+  display: flex; flex-wrap: wrap; gap: 14px;
+  font-size: 0.94rem; font-weight: 800; margin-bottom: 10px;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);
+}
+#scr-mp-lobby .mp-hero-stats .is-hp { color: #f87171; }
+#scr-mp-lobby .mp-hero-stats .is-gold { color: #fbbf24; }
+#scr-mp-lobby .mp-hero-stats .is-floor { color: #7dd3fc; }
+#scr-mp-lobby .mp-hero-desc {
+  font-size: 0.88rem; line-height: 1.58; color: #ece0c8;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.9); margin-bottom: 12px;
+}
+#scr-mp-lobby .mp-hero-relic {
+  display: flex; align-items: center; gap: 10px;
+  padding-top: 8px; border-top: 1px solid rgba(212, 172, 103, 0.18);
+}
+#scr-mp-lobby .mp-hero-relic-ico {
+  width: 38px; height: 38px; flex-shrink: 0; display: grid; place-items: center;
+  font-size: 1.65rem; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.85));
+}
+#scr-mp-lobby .mp-hero-relic-name {
+  font-family: var(--sts-serif); font-size: 0.94rem; font-weight: 900; color: #e8c76e;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+#scr-mp-lobby .mp-hero-relic-desc {
+  font-size: 0.8rem; color: #d6c8ad; line-height: 1.38;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+/* ==================== 中下：難度膠囊 + 石碑列 + 小人 pips ==================== */
+#scr-mp-lobby .mp-select-dock {
+  position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
+  z-index: 14;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  width: min(508px, calc(100vw - 380px));
+}
+
+/* 難度／進階膠囊 */
+#scr-mp-lobby .mp-asc-capsule {
+  position: relative; width: 100%;
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 10px; border-radius: 12px;
+  background: linear-gradient(180deg, rgba(20, 17, 22, 0.78), rgba(12, 10, 15, 0.84));
+  border: 1px solid rgba(212, 172, 103, 0.28);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+#scr-mp-lobby .mp-asc-capsule.mode-asc {
+  border-color: rgba(245, 158, 11, 0.52);
+  background: linear-gradient(180deg, rgba(48, 28, 14, 0.82), rgba(24, 14, 10, 0.88));
+}
+#scr-mp-lobby .mp-asc-capsule.mode-dread {
+  border-color: rgba(192, 132, 252, 0.62);
+  background: linear-gradient(180deg, rgba(58, 20, 72, 0.84), rgba(26, 10, 36, 0.9));
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.25), 0 8px 22px rgba(0, 0, 0, 0.55);
+}
+#scr-mp-lobby .mp-asc-capsule.mode-ending {
+  border-color: rgba(251, 113, 133, 0.66);
+  background: linear-gradient(180deg, rgba(72, 16, 34, 0.86), rgba(32, 8, 18, 0.92));
+  box-shadow: 0 0 18px rgba(244, 63, 94, 0.28), 0 8px 22px rgba(0, 0, 0, 0.55);
+}
+#scr-mp-lobby .mp-asc-arrow {
+  width: 28px; height: 32px; padding: 0; border: none; border-radius: 6px;
+  display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
+  background: transparent; color: #e8c76e;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85));
+  transition: transform 0.14s ease, color 0.14s ease, opacity 0.14s ease;
+}
+#scr-mp-lobby .mp-asc-arrow:hover:not(:disabled) { color: #fef08a; transform: scale(1.12); }
+#scr-mp-lobby .mp-asc-arrow:disabled { opacity: 0.24; cursor: default; }
+#scr-mp-lobby .mp-asc-core {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 9px;
+}
+#scr-mp-lobby .mp-asc-emblem {
+  width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+  display: grid; place-items: center;
+  font-family: var(--sts-serif); font-size: 0.95rem; font-weight: 900; color: #f0f9ff;
+  background: radial-gradient(circle at 50% 42%, #38bdf8, #1d4ed8 72%, #172554);
+  border: 1.5px solid #bae6fd;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.45);
+}
+#scr-mp-lobby .mp-asc-capsule.mode-dread .mp-asc-emblem {
+  background: radial-gradient(circle at 50% 42%, #e879f9, #6b21a8 72%, #2e1065);
+  border-color: #f5d0fe; box-shadow: 0 0 12px rgba(217, 70, 239, 0.55);
+}
+#scr-mp-lobby .mp-asc-capsule.mode-ending .mp-asc-emblem {
+  background: radial-gradient(circle at 50% 42%, #fb7185, #9f1239 72%, #4c0519);
+  border-color: #fecdd3; box-shadow: 0 0 12px rgba(244, 63, 94, 0.58);
+}
+#scr-mp-lobby .mp-asc-text { flex: 1; min-width: 0; }
+#scr-mp-lobby .mp-asc-label {
+  font-family: var(--sts-serif); font-size: 0.9rem; font-weight: 900; color: #f7ebd2;
+  line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#scr-mp-lobby .mp-asc-sub {
+  font-size: 0.72rem; color: #cfc2aa; line-height: 1.25;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#scr-mp-lobby .mp-route-chip {
+  flex-shrink: 0; padding: 4px 10px; border-radius: 999px; cursor: pointer;
+  background: rgba(16, 22, 28, 0.72); border: 1px solid rgba(212, 172, 103, 0.36);
+  color: #e8dcc4; font-size: 0.72rem; font-weight: 800; white-space: nowrap;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+#scr-mp-lobby .mp-route-chip:hover:not(:disabled) { border-color: var(--mp-brass-hi); background: rgba(34, 48, 56, 0.85); }
+#scr-mp-lobby .mp-route-chip:disabled { opacity: 0.6; cursor: default; }
+
+/* 隱藏同步表單項（保留原生 DOM / onchange 供測試與既有邏輯相容） */
+#scr-mp-lobby .mp-sr-settings {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); opacity: 0; pointer-events: none;
+}
+
+/* 角色石碑列（復用 .stone-btn）+ 正下方小人 pips */
+#scr-mp-lobby .mp-stone-row {
+  display: flex; align-items: flex-start; justify-content: center; gap: 20px;
+}
+#scr-mp-lobby .mp-stone-slot {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+#scr-mp-lobby .mp-stone-slot .stone-btn {
+  width: 88px; height: 88px;
+}
+#scr-mp-lobby .mp-stone-slot .stone-btn.active,
+#scr-mp-lobby .mp-stone-slot .stone-btn.selected {
+  border-color: #e8c76e;
+  box-shadow: 0 0 22px rgba(216, 181, 102, 0.75), inset 0 0 10px rgba(246, 224, 152, 0.52);
+  transform: translate3d(0, -4px, 0) scale3d(1.06, 1.06, 1);
+}
+#scr-mp-lobby .mp-stone-pips {
+  min-height: 20px; display: flex; align-items: center; justify-content: center; gap: 3px;
+}
+#scr-mp-lobby .mp-pip {
+  position: relative; width: 14px; height: 18px; display: inline-flex; align-items: center; justify-content: center;
+  color: #cbd5e1; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.9));
+  animation: mpPipPop 0.2s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+#scr-mp-lobby .mp-pip.is-ally { color: #7dd3fc; }
+#scr-mp-lobby .mp-pip.is-me {
+  color: #facc15; transform: scale(1.1);
+  filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.78)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.9));
+}
+#scr-mp-lobby .mp-pip.is-ready::after {
+  content: ''; position: absolute; right: -2px; bottom: 0;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #4ade80; border: 1px solid #0f2419;
+}
+@keyframes mpPipPop {
+  from { opacity: 0; transform: translateY(4px) scale(0.7); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ==================== 左下 / 右下 原版 STS2 絲帶大按鈕 ==================== */
+#scr-mp-lobby .mp-ribbon-btn {
+  position: absolute; bottom: max(26px, var(--safe-b)); z-index: 30;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; padding: 0;
+  border: 2px solid #c9a456;
+  box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.3), 0 8px 20px rgba(0, 0, 0, 0.78);
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+#scr-mp-lobby .mp-ribbon-btn:hover { border-color: var(--mp-brass-hi); transform: scale(1.04); }
+#scr-mp-lobby .mp-ribbon-btn:active { transform: scale(0.97); }
+
+/* 左下：深紅蠟封返回絲帶 */
+#scr-mp-lobby .mp-ribbon-left {
+  left: 0; width: 94px; height: 60px; border-left: none;
+  padding-right: 12px;
+  border-radius: 0 20px 20px 0;
+  background: linear-gradient(180deg, #912c24 0%, #631915 62%, #420f0d 100%);
+  clip-path: polygon(0 0, 100% 0, 92% 50%, 100% 100%, 0 100%);
+}
+#scr-mp-lobby .mp-ribbon-left svg {
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.75));
+}
+
+/* 右下：青鋼石準備勾勾絲帶（保留 textContent === '✅'，視覺用 SVG Data URI） */
+#scr-mp-lobby .mp-ribbon-right.mp-ready-btn {
+  right: 0; width: 108px; height: 62px; border-right: none;
+  padding-left: 14px;
+  border-radius: 20px 0 0 20px;
+  background: linear-gradient(180deg, #2d5e69 0%, #1c3f48 64%, #12292f 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 8% 50%);
+  font-size: 0; color: transparent; line-height: 0;
+}
+#scr-mp-lobby .mp-ribbon-right.mp-ready-btn::before {
+  content: ''; width: 34px; height: 34px; display: block;
+  background: var(--mp-check-svg) center / contain no-repeat;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.65));
+  transition: transform 0.2s cubic-bezier(0.22, 1.4, 0.36, 1), filter 0.2s ease;
+}
+#scr-mp-lobby .mp-ribbon-right.mp-ready-btn.active,
+#scr-mp-lobby .mp-ribbon-right.mp-ready-btn[aria-pressed="true"] {
+  border-color: #f4d57d;
+  background: linear-gradient(180deg, #228760 0%, #145a40 62%, #0c3a2a 100%);
+  box-shadow: inset 0 1px 0 rgba(254, 243, 199, 0.42), 0 0 24px rgba(52, 211, 153, 0.56), 0 0 12px rgba(244, 213, 125, 0.42);
+}
+#scr-mp-lobby .mp-ribbon-right.mp-ready-btn.active::before,
+#scr-mp-lobby .mp-ribbon-right.mp-ready-btn[aria-pressed="true"]::before {
+  background-image: var(--mp-check-active-svg);
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 10px rgba(110, 231, 183, 0.72));
+}
+
+/* 右下（勾勾上方）：房主暗金開始戰旗 */
+#scr-mp-lobby .mp-start-banner {
+  position: absolute; right: 0; bottom: 102px; z-index: 30;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 168px; height: 42px; padding: 0 20px 0 24px;
+  border-right: none; border-radius: 14px 0 0 14px; cursor: pointer;
+  font-family: var(--sts-serif); font-size: 0.92rem; font-weight: 900; letter-spacing: 0.08em;
+  white-space: nowrap;
+  background: linear-gradient(180deg, #8c6222 0%, #5c3e14 58%, #3c280b 100%);
+  border: 2px solid #f2d57c; color: #fef6df;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.35), 0 0 20px rgba(242, 213, 124, 0.38), 0 6px 18px rgba(0, 0, 0, 0.65);
+  transition: transform 0.14s ease, filter 0.18s ease, opacity 0.18s ease;
+}
+#scr-mp-lobby .mp-start-banner:hover:not(:disabled) {
+  filter: brightness(1.1); transform: translateX(-2px);
+}
+#scr-mp-lobby .mp-start-banner:disabled,
+#scr-mp-lobby .mp-start-banner.is-locked {
+  background: linear-gradient(180deg, rgba(38, 34, 30, 0.9), rgba(22, 19, 17, 0.92));
+  border-color: rgba(180, 152, 102, 0.38); color: #a89a82;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55); cursor: not-allowed;
+}
+#scr-mp-lobby .mp-start-banner:not(:disabled):not(.is-locked) {
+  animation: mpStartGlow 2.4s ease-in-out infinite;
+}
+@keyframes mpStartGlow {
+  0%, 100% { box-shadow: inset 0 1px 0 rgba(255,244,214,0.35), 0 0 14px rgba(242,213,124,0.3), 0 6px 18px rgba(0,0,0,0.65); }
+  50%      { box-shadow: inset 0 1px 0 rgba(255,244,214,0.45), 0 0 26px rgba(242,213,124,0.62), 0 6px 18px rgba(0,0,0,0.65); }
+}
+
+/* ==================== RWD 1：Tablet Portrait (≤ 960px 豎屏) ==================== */
+@media (max-width: 960px) and (orientation: portrait) {
+  #scr-mp-lobby .mp-lobby-portrait {
+    right: -8%; bottom: 130px; width: 82vw; height: 70%; opacity: 0.55;
+  }
+  #scr-mp-lobby .mp-lobby-scrim {
+    background: linear-gradient(180deg, rgba(8,6,9,0.52) 0%, rgba(8,6,9,0.28) 44%, rgba(8,6,9,0.72) 100%);
+  }
+  #scr-mp-lobby .mp-left-stack {
+    left: max(22px, var(--safe-l)); right: max(22px, var(--safe-r));
+    width: auto; max-width: 480px; max-height: calc(100% - 310px);
+  }
+  #scr-mp-lobby .mp-select-dock {
+    bottom: 108px; width: min(520px, calc(100vw - 44px));
+  }
+  #scr-mp-lobby .mp-stone-slot .stone-btn { width: 90px; height: 90px; }
+  /* 豎屏底部：房主開始戰旗排在勾勾左側，免得壓到石碑 */
+  #scr-mp-lobby .mp-start-banner {
+    right: 118px; bottom: max(26px, var(--safe-b));
+    min-width: 146px; height: 54px; padding: 0 18px;
+    border-right: 2px solid #f2d57c; border-radius: 999px;
+  }
+  #scr-mp-lobby .mp-start-banner:disabled,
+  #scr-mp-lobby .mp-start-banner.is-locked { border-right-color: rgba(180,152,102,0.38); }
+  #scr-mp-lobby .mp-ribbon-left { width: 90px; height: 58px; }
+  #scr-mp-lobby .mp-ribbon-right.mp-ready-btn { width: 104px; height: 58px; }
+}
+
+/* ==================== RWD 2：Mobile Portrait (390×844) ==================== */
+@media (max-width: 520px) and (orientation: portrait) {
+  #scr-mp-lobby .mp-lobby-portrait {
+    right: -14%; bottom: 138px; width: 94vw; height: 58%; opacity: 0.36;
+  }
+  #scr-mp-lobby .mp-room-code-badge {
+    top: max(12px, var(--safe-t)); right: max(12px, var(--safe-r));
+    padding: 6px 10px; gap: 6px;
+  }
+  #scr-mp-lobby .mp-room-code-text { font-size: 1rem; letter-spacing: 3.5px; padding-left: 2px; }
+  #scr-mp-lobby .mp-left-stack {
+    top: max(12px, var(--safe-t));
+    left: max(12px, var(--safe-l)); right: max(12px, var(--safe-r));
+    max-width: none; gap: 10px;
+    max-height: calc(100% - 266px);
+  }
+  #scr-mp-lobby .mp-squad-zone {
+    width: calc(100% - 104px); max-width: 260px; gap: 5px;
+  }
+  #scr-mp-lobby .mp-squad-title { font-size: 0.86rem; }
+  #scr-mp-lobby .mp-squad-row { padding: 3px 6px 3px 4px; gap: 7px; }
+  #scr-mp-lobby .mp-squad-avatar { width: 26px; height: 26px; }
+  #scr-mp-lobby .mp-squad-name { font-size: 0.78rem; }
+  #scr-mp-lobby .mp-squad-role { font-size: 0.64rem; }
+  #scr-mp-lobby .mp-invite-pill { height: 29px; min-width: 104px; padding: 0 16px; font-size: 0.78rem; }
+
+  #scr-mp-lobby .mp-hero-info-card { padding: 12px 14px; border-radius: 12px; }
+  #scr-mp-lobby .mp-hero-title { font-size: 1.48rem; margin-bottom: 5px; }
+  #scr-mp-lobby .mp-hero-stats { font-size: 0.82rem; gap: 10px; margin-bottom: 6px; }
+  #scr-mp-lobby .mp-hero-desc { font-size: 0.78rem; line-height: 1.45; margin-bottom: 8px; }
+  #scr-mp-lobby .mp-hero-relic { padding-top: 6px; gap: 8px; }
+  #scr-mp-lobby .mp-hero-relic-ico { width: 30px; height: 30px; font-size: 1.35rem; }
+  #scr-mp-lobby .mp-hero-relic-name { font-size: 0.84rem; }
+  #scr-mp-lobby .mp-hero-relic-desc { font-size: 0.72rem; }
+
+  #scr-mp-lobby .mp-select-dock {
+    bottom: calc(74px + var(--safe-b));
+    width: calc(100vw - 24px); gap: 10px;
+  }
+  #scr-mp-lobby .mp-asc-capsule { padding: 5px 7px; gap: 5px; }
+  #scr-mp-lobby .mp-asc-emblem { width: 28px; height: 28px; font-size: 0.82rem; }
+  #scr-mp-lobby .mp-asc-label { font-size: 0.8rem; }
+  #scr-mp-lobby .mp-asc-sub { font-size: 0.65rem; }
+  #scr-mp-lobby .mp-route-chip { padding: 3px 8px; font-size: 0.66rem; }
+  #scr-mp-lobby .mp-stone-row { gap: 14px; }
+  #scr-mp-lobby .mp-stone-slot .stone-btn { width: 76px; height: 76px; border-width: 3px; }
+  #scr-mp-lobby .mp-stone-slot .stone-btn svg { width: 40px; height: 40px; }
+
+  #scr-mp-lobby .mp-ribbon-left {
+    bottom: max(12px, var(--safe-b)); width: 68px; height: 48px; padding-right: 8px;
+  }
+  #scr-mp-lobby .mp-ribbon-left svg { width: 24px; height: 24px; }
+  #scr-mp-lobby .mp-ribbon-right.mp-ready-btn {
+    bottom: max(12px, var(--safe-b)); width: 74px; height: 48px; padding-left: 8px;
+  }
+  #scr-mp-lobby .mp-ribbon-right.mp-ready-btn::before { width: 26px; height: 26px; }
+  #scr-mp-lobby .mp-start-banner {
+    right: 84px; bottom: max(12px, var(--safe-b));
+    min-width: 0; max-width: calc(100vw - 178px); height: 48px;
+    padding: 0 14px; font-size: 0.82rem; letter-spacing: 0.04em;
+    border-right: 2px solid #f2d57c; border-radius: 999px;
+  }
+}
+
+/* ==================== RWD 3：Compact Mobile Portrait (≤ 370px / 360×740) ==================== */
+@media (max-width: 375px) and (orientation: portrait) {
+  #scr-mp-lobby .mp-squad-zone { width: calc(100% - 96px); }
+  #scr-mp-lobby .mp-squad-row { padding: 2px 5px 2px 3px; gap: 6px; }
+  #scr-mp-lobby .mp-squad-avatar { width: 24px; height: 24px; }
+  #scr-mp-lobby .mp-hero-info-card { padding: 10px 12px; }
+  #scr-mp-lobby .mp-hero-title { font-size: 1.32rem; }
+  #scr-mp-lobby .mp-hero-desc { font-size: 0.72rem; line-height: 1.38; margin-bottom: 6px; }
+  #scr-mp-lobby .mp-select-dock { bottom: calc(64px + var(--safe-b)); gap: 8px; }
+  #scr-mp-lobby .mp-stone-row { gap: 11px; }
+  #scr-mp-lobby .mp-stone-slot .stone-btn { width: 68px; height: 68px; }
+  #scr-mp-lobby .mp-stone-slot .stone-btn svg { width: 34px; height: 34px; }
+  #scr-mp-lobby .mp-ribbon-left { width: 60px; height: 44px; bottom: max(10px, var(--safe-b)); }
+  #scr-mp-lobby .mp-ribbon-right.mp-ready-btn { width: 68px; height: 44px; bottom: max(10px, var(--safe-b)); }
+  #scr-mp-lobby .mp-start-banner {
+    right: 76px; bottom: max(10px, var(--safe-b)); height: 44px;
+    max-width: calc(100vw - 156px); padding: 0 12px; font-size: 0.78rem;
+  }
+}
+
+/* ==================== RWD 4：Mobile Landscape (844×390，三欄橫排零重疊) ==================== */
+@media (max-height: 500px) and (orientation: landscape) {
+  #scr-mp-lobby .mp-lobby-portrait {
+    right: 14%; bottom: 0; width: 42vw; height: 100%; opacity: 0.22;
+  }
+  #scr-mp-lobby .mp-lobby-scrim {
+    background: linear-gradient(90deg, rgba(8,6,9,0.58) 0%, rgba(8,6,9,0.34) 50%, rgba(8,6,9,0.62) 100%);
+  }
+  /* 取消垂直堆疊，左欄只留小隊、中欄放資訊卡、右欄放難度與石碑 */
+  #scr-mp-lobby .mp-left-stack {
+    position: static; width: auto; max-height: none; display: contents;
+  }
+  #scr-mp-lobby .mp-squad-zone {
+    position: absolute; top: max(8px, var(--safe-t)); left: max(10px, var(--safe-l));
+    bottom: calc(52px + var(--safe-b)); width: 222px; z-index: 12;
+    gap: 4px; overflow-y: auto; pointer-events: auto;
+  }
+  #scr-mp-lobby .mp-squad-title { font-size: 0.78rem; }
+  #scr-mp-lobby .mp-squad-row { padding: 2px 6px 2px 4px; gap: 6px; }
+  #scr-mp-lobby .mp-squad-avatar { width: 23px; height: 23px; padding: 2px; }
+  #scr-mp-lobby .mp-squad-name { font-size: 0.74rem; }
+  #scr-mp-lobby .mp-squad-role { font-size: 0.6rem; }
+  #scr-mp-lobby .mp-invite-pill { height: 26px; min-width: 96px; padding: 0 14px; font-size: 0.72rem; }
+
+  #scr-mp-lobby .mp-hero-info-card {
+    position: absolute; top: max(8px, var(--safe-t));
+    left: calc(max(10px, var(--safe-l)) + 230px);
+    right: calc(max(10px, var(--safe-r)) + 248px);
+    bottom: calc(52px + var(--safe-b));
+    z-index: 12; width: auto; padding: 10px 13px; border-radius: 11px;
+    overflow-y: auto; pointer-events: auto; touch-action: pan-y;
+  }
+  #scr-mp-lobby .mp-hero-title { font-size: 1.24rem; margin-bottom: 4px; }
+  #scr-mp-lobby .mp-hero-stats { font-size: 0.74rem; gap: 9px; margin-bottom: 5px; }
+  #scr-mp-lobby .mp-hero-desc { font-size: 0.72rem; line-height: 1.38; margin-bottom: 7px; }
+  #scr-mp-lobby .mp-hero-relic { padding-top: 5px; gap: 7px; }
+  #scr-mp-lobby .mp-hero-relic-ico { width: 26px; height: 26px; font-size: 1.2rem; }
+  #scr-mp-lobby .mp-hero-relic-name { font-size: 0.76rem; }
+  #scr-mp-lobby .mp-hero-relic-desc { font-size: 0.68rem; line-height: 1.28; }
+
+  #scr-mp-lobby .mp-room-code-badge {
+    top: max(8px, var(--safe-t)); right: max(10px, var(--safe-r));
+    padding: 4px 10px; gap: 6px;
+  }
+  #scr-mp-lobby .mp-room-code-text { font-size: 0.94rem; letter-spacing: 3.5px; }
+
+  #scr-mp-lobby .mp-select-dock {
+    left: auto; right: max(10px, var(--safe-r)); top: calc(max(8px, var(--safe-t)) + 40px);
+    bottom: auto; transform: none;
+    width: 238px; gap: 10px; align-items: stretch;
+  }
+  #scr-mp-lobby .mp-asc-capsule { flex-wrap: wrap; padding: 5px 7px; gap: 4px; }
+  #scr-mp-lobby .mp-asc-arrow { width: 22px; height: 26px; }
+  #scr-mp-lobby .mp-asc-emblem { width: 24px; height: 24px; font-size: 0.76rem; }
+  #scr-mp-lobby .mp-asc-label { font-size: 0.76rem; }
+  #scr-mp-lobby .mp-asc-sub { display: none; }
+  #scr-mp-lobby .mp-route-chip { width: 100%; text-align: center; padding: 2px 6px; font-size: 0.64rem; }
+  #scr-mp-lobby .mp-stone-row { gap: 10px; }
+  #scr-mp-lobby .mp-stone-slot .stone-btn { width: 62px; height: 62px; border-width: 3px; }
+  #scr-mp-lobby .mp-stone-slot .stone-btn svg { width: 32px; height: 32px; }
+  #scr-mp-lobby .mp-stone-slot .stone-label { font-size: 0.62rem; }
+
+  #scr-mp-lobby .mp-ribbon-left {
+    bottom: max(6px, var(--safe-b)); width: 72px; height: 42px; padding-right: 8px;
+  }
+  #scr-mp-lobby .mp-ribbon-left svg { width: 22px; height: 22px; }
+  #scr-mp-lobby .mp-ribbon-right.mp-ready-btn {
+    bottom: max(6px, var(--safe-b)); width: 80px; height: 42px; padding-left: 8px;
+  }
+  #scr-mp-lobby .mp-ribbon-right.mp-ready-btn::before { width: 24px; height: 24px; }
+  #scr-mp-lobby .mp-start-banner {
+    right: 90px; bottom: max(6px, var(--safe-b));
+    min-width: 0; height: 42px; padding: 0 16px;
+    font-size: 0.8rem; border-right: 2px solid #f2d57c; border-radius: 999px;
+  }
+}
+
+/* ==================== RWD 5：Ultra-Short Landscape (≤ 360px / 640×340) ==================== */
+@media (max-height: 360px) and (orientation: landscape) {
+  #scr-mp-lobby .mp-lobby-portrait { opacity: 0.14; }
+  #scr-mp-lobby .mp-squad-zone {
+    top: 6px; left: 8px; bottom: 48px; width: 170px; gap: 3px;
+  }
+  #scr-mp-lobby .mp-squad-title { font-size: 0.7rem; }
+  #scr-mp-lobby .mp-squad-row { padding: 2px 5px 2px 3px; gap: 5px; }
+  #scr-mp-lobby .mp-squad-avatar { width: 20px; height: 20px; }
+  #scr-mp-lobby .mp-squad-name { font-size: 0.68rem; }
+  #scr-mp-lobby .mp-squad-role { display: none; }
+  #scr-mp-lobby .mp-invite-pill { height: 24px; min-width: 84px; padding: 0 10px; font-size: 0.66rem; }
+
+  #scr-mp-lobby .mp-hero-info-card {
+    top: 6px; left: 184px; right: 202px; bottom: 48px; padding: 7px 10px;
+  }
+  #scr-mp-lobby .mp-hero-title { font-size: 1.04rem; margin-bottom: 3px; }
+  #scr-mp-lobby .mp-hero-stats { font-size: 0.66rem; gap: 7px; margin-bottom: 4px; }
+  #scr-mp-lobby .mp-hero-desc { font-size: 0.65rem; line-height: 1.3; margin-bottom: 5px; }
+  #scr-mp-lobby .mp-hero-relic-ico { width: 22px; height: 22px; font-size: 1rem; }
+  #scr-mp-lobby .mp-hero-relic-name { font-size: 0.68rem; }
+  #scr-mp-lobby .mp-hero-relic-desc { font-size: 0.62rem; }
+
+  #scr-mp-lobby .mp-room-code-badge { top: 6px; right: 8px; padding: 3px 8px; }
+  #scr-mp-lobby .mp-room-code-text { font-size: 0.84rem; letter-spacing: 3px; }
+
+  #scr-mp-lobby .mp-select-dock {
+    top: 34px; right: 8px; width: 186px; gap: 7px;
+  }
+  #scr-mp-lobby .mp-asc-capsule { padding: 4px 5px; gap: 3px; }
+  #scr-mp-lobby .mp-asc-emblem { width: 21px; height: 21px; font-size: 0.7rem; }
+  #scr-mp-lobby .mp-asc-label { font-size: 0.68rem; }
+  #scr-mp-lobby .mp-route-chip { font-size: 0.6rem; padding: 2px 5px; }
+  #scr-mp-lobby .mp-stone-row { gap: 7px; }
+  #scr-mp-lobby .mp-stone-slot .stone-btn { width: 54px; height: 54px; }
+  #scr-mp-lobby .mp-stone-slot .stone-btn svg { width: 26px; height: 26px; }
+  #scr-mp-lobby .mp-stone-slot .stone-label { font-size: 0.56rem; }
+
+  #scr-mp-lobby .mp-ribbon-left { bottom: 5px; width: 62px; height: 38px; }
+  #scr-mp-lobby .mp-ribbon-right.mp-ready-btn { bottom: 5px; width: 68px; height: 38px; }
+  #scr-mp-lobby .mp-ribbon-right.mp-ready-btn::before { width: 21px; height: 21px; }
+  #scr-mp-lobby .mp-start-banner {
+    right: 76px; bottom: 5px; height: 38px; padding: 0 11px; font-size: 0.72rem;
+  }
+}
+
+/* ==================== 入口畫面超矮橫屏防裁切 ==================== */
+@media (max-height: 460px) {
+  #scr-mp-lobby .mp-entry-view {
+    padding: max(8px, var(--safe-t)) max(12px, var(--safe-r)) max(54px, var(--safe-b)) max(12px, var(--safe-l));
+    align-items: safe center;
+  }
+  #scr-mp-lobby .mp-panel { padding: 14px 18px; gap: 9px; }
+  #scr-mp-lobby .mp-entry-title { font-size: 1.2rem; }
+  #scr-mp-lobby .mp-input { padding: 7px 10px; font-size: 0.9rem; }
+  #scr-mp-lobby .mp-create-btn { padding: 8px 14px; font-size: 0.92rem; }
+}
+#scr-mp-lobby .mp-entry-view { align-items: safe center; }
+#scr-mp-lobby .mp-asc-emblem svg { width: 100%; height: 100%; }
+#scr-mp-lobby .mp-sr-settings { display: none; }
+#scr-mp-lobby .mp-left-stack { overflow-y: auto; pointer-events: auto; touch-action: pan-y; }
+#scr-mp-lobby .mp-left-stack > * { flex-shrink: 0; }
+#scr-mp-lobby .mp-save-lobby-banner { max-width: 100%; overflow-wrap: anywhere; }
+#scr-mp-lobby .mp-status-bar { pointer-events: none; white-space: normal; max-width: 92vw; }
+@media (orientation: landscape) and (min-height: 501px) {
+  #scr-mp-lobby .mp-left-stack { max-height: calc(100% - 242px); }
+  #scr-mp-lobby .mp-squad-row { padding-block: 2px; }
+  #scr-mp-lobby .mp-hero-info-card { padding: 12px 16px; }
+  #scr-mp-lobby .mp-hero-title { font-size: 1.85rem; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  #scr-mp-lobby .mp-squad-zone { bottom: calc(58px + var(--safe-b)); }
+  #scr-mp-lobby .mp-hero-info-card { bottom: calc(58px + var(--safe-b)); }
+  #scr-mp-lobby .mp-save-lobby-banner { font-size: .68rem; padding: 4px; }
+  #scr-mp-lobby .mp-asc-core { gap: 4px; }
+  #scr-mp-lobby .mp-pip { width: 11px; }
+  #scr-mp-lobby .mp-stone-pips { gap: 1px; }
+}
+
 .mp-mini-btn {
   padding: 5px 10px; border-radius: 7px; border: 1px solid rgba(148, 163, 184, 0.4);
   background: rgba(15, 23, 42, 0.85); color: #e2e8f0; font-size: 0.78rem; font-weight: 800;
@@ -8120,62 +8901,6 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
 .mp-mini-btn:hover { background: rgba(51, 65, 85, 0.85); }
 .mp-mini-btn.primary { border-color: #facc15; background: rgba(161, 98, 7, 0.55); color: #fef9c3; }
 .mp-mini-btn.danger { border-color: rgba(248, 113, 113, 0.45); color: #fca5a5; }
-
-.mp-player-grid {
-  flex: 1; min-height: 0; display: grid; gap: 10px; overflow-y: auto;
-  grid-template-columns: repeat(4, minmax(0, 1fr)); align-content: center;
-}
-.mp-player-card {
-  position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
-  min-height: 120px; padding: 12px; border-radius: 12px;
-  background: linear-gradient(160deg, rgba(25, 31, 46, 0.92), rgba(14, 18, 28, 0.96));
-  border: 1px solid rgba(148, 163, 184, 0.35);
-}
-.mp-player-card.is-me { border-color: rgba(250, 204, 21, 0.65); box-shadow: 0 0 14px rgba(250, 204, 21, 0.16); }
-.mp-player-card.is-offline { opacity: 0.55; }
-.mp-player-card.empty {
-  align-items: center; justify-content: center; border-style: dashed;
-  color: #64748b; font-size: 0.84rem; font-weight: 700;
-}
-.mp-empty-plus { font-size: 1.5rem; line-height: 1; opacity: 0.6; }
-.mp-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
-.mp-player-name { font-size: 0.9rem; font-weight: 900; color: #f8fafc; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mp-player-name small { color: #fde68a; font-weight: 700; }
-.mp-ready-check { font-size: 1.15rem; line-height: 1; flex-shrink: 0; min-width: 1.2rem; text-align: right; }
-.mp-card-body { display: flex; align-items: center; gap: 10px; }
-.mp-hero-emblem { width: 46px; height: 46px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-.mp-hero-emblem svg { width: 100%; height: 100%; }
-.mp-hero-meta { min-width: 0; }
-.mp-hero-name { font-size: 0.86rem; font-weight: 800; }
-.mp-hero-hp { font-size: 0.78rem; color: #cbd5e1; margin-top: 2px; }
-.mp-kick-btn {
-  position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%;
-  border: 1px solid rgba(248, 113, 113, 0.4); background: rgba(127, 29, 29, 0.65); color: #fecaca;
-  font-size: 0.68rem; font-weight: 900; cursor: pointer; display: none;
-}
-.mp-player-card:hover .mp-kick-btn, .mp-player-card:focus-within .mp-kick-btn { display: flex; align-items: center; justify-content: center; }
-.mp-emote-bubble {
-  position: absolute; top: -12px; left: 50%; transform: translateX(-50%); z-index: 4;
-  padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; white-space: nowrap;
-  background: #fef08a; color: #1c1917; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
-}
-
-.mp-room-controls {
-  flex-shrink: 0; display: flex; flex-direction: column; gap: 8px;
-  padding: 10px 12px; border-radius: 10px;
-  background: rgba(15, 20, 32, 0.9); border: 1px solid rgba(148, 163, 184, 0.28);
-}
-.mp-ctrl-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-.mp-settings-inline { display: flex; gap: 10px; align-items: center; font-size: 0.8rem; color: #cbd5e1; font-weight: 700; }
-.mp-select {
-  margin-left: 4px; padding: 4px 8px; border-radius: 6px;
-  border: 1px solid rgba(148, 163, 184, 0.4); background: #0f172a; color: #f8fafc; font-weight: 700;
-}
-.mp-emote-row { display: flex; flex-wrap: wrap; gap: 6px; }
-.mp-action-group { display: flex; gap: 8px; align-items: center; margin-left: auto; }
-.mp-ready-btn { min-width: 68px; font-size: 1.05rem; }
-.mp-ready-btn.active { border-color: #4ade80; background: rgba(20, 83, 45, 0.65); color: #dcfce7; }
-.mp-start-btn { white-space: nowrap; }
 
 /* 共享地圖投票圖釘與底部小隊列 */
 .mp-vote-pins {
@@ -8315,22 +9040,6 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
   background: rgba(120, 53, 15, 0.42); border: 1px solid rgba(250, 204, 21, 0.48);
 }
 .mp-save-slots { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.mp-room-rename {
-  display: inline-flex; align-items: center; gap: 4px;
-}
-.mp-rename-input {
-  width: 112px; padding: 3px 7px; border-radius: 6px; font-size: 0.78rem; font-weight: 700;
-  border: 1px solid rgba(148, 163, 184, 0.4); background: rgba(9, 13, 22, 0.9); color: #f8fafc;
-}
-.mp-toggle-pill {
-  display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px;
-  border: 1px solid rgba(148, 163, 184, 0.35); background: rgba(15, 23, 42, 0.85);
-  color: #cbd5e1; font-size: 0.76rem; font-weight: 800; cursor: pointer; user-select: none;
-}
-.mp-toggle-pill input { accent-color: #e879f9; cursor: pointer; margin: 0; }
-.mp-toggle-pill.dread.active { border-color: #c084fc; background: rgba(88, 28, 135, 0.48); color: #f5d0fe; }
-.mp-toggle-pill.ending.active { border-color: #fb7185; background: rgba(136, 19, 55, 0.52); color: #ffe4e6; }
-.mp-toggle-pill.is-disabled { opacity: 0.6; cursor: not-allowed; }
 .mp-combat-ally.is-clickable { cursor: pointer; }
 .mp-combat-ally.is-clickable:hover { border-color: #38bdf8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.45); }
 .mp-ally-support-pop {
@@ -8381,19 +9090,9 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
 }
 .mp-save-slot-chip.is-mine { border-color: #4ade80; background: rgba(20, 83, 45, 0.55); color: #dcfce7; }
 
-@media (max-width: 900px) {
-  .mp-player-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 @media (max-height: 460px) {
   .home-menu { bottom: 4%; gap: 3px; }
   .home-menu-btn { padding-block: 4px; font-size: 0.9rem; }
-  #scr-mp-lobby { padding: max(6px, var(--safe-t)) max(10px, var(--safe-r)) max(6px, var(--safe-b)) max(10px, var(--safe-l)); gap: 6px; }
-  .mp-header { padding-bottom: 4px; }
-  .mp-subtitle { display: none; }
-  .mp-panel { padding: 10px 14px; gap: 8px; }
-  .mp-player-card { min-height: 76px; padding: 8px 10px; gap: 4px; }
-  .mp-hero-emblem { width: 34px; height: 34px; }
-  .mp-room-controls { padding: 6px 10px; gap: 5px; }
   .mp-ally-support-pop { top: calc(var(--mp-cb-bottom, calc(var(--topbar-h, 34px) + 52px)) + 4px); padding: 7px 10px; }
   .mp-chest-panel { padding: 10px 12px; gap: 7px; max-height: calc(100% - var(--chest-top, var(--topbar-h, 34px)) - 10px - var(--safe-b)); }
   .mp-chest-grid { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 6px; }
@@ -8414,67 +9113,12 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
 .sts-choice-bar { background: linear-gradient(100deg,#253c41f5,#19252cf2 78%,#342c28); border-radius: 3px 12px 12px 3px; }
 .home-menu-btn { text-shadow: 1px 2px 2px #0d0a09, 0 0 10px #120d07; }
 #sts-topbar { background: linear-gradient(#303339,#161920 82%,#0f1016); border-bottom: 2px solid #8d744a; }
-#scr-mp-lobby {
-  background: radial-gradient(ellipse at 50% 42%,#34444a 0%,#151c26 56%,#0c0c12 98%);
-  align-items: center;
-}
-#scr-mp-lobby > * { width: min(1110px, 100%); }
-.mp-title { font-family: var(--sts-serif); color: var(--vellum); letter-spacing: .18em; }
-.mp-title::before, .mp-title::after { content:'◆'; font-size:.55em; margin:0 1em; color:var(--brass); vertical-align:middle; }
-.mp-header { border-bottom: 1px solid #be98536b; }
-.mp-entry-view { align-items: safe center; }
-.mp-panel, .mp-room-strip, .mp-room-controls, .market-dialog {
+.market-dialog {
   border: 1px solid #a88755; border-radius: 5px;
   background: linear-gradient(135deg,#282731f7,#141820f7);
   box-shadow: inset 0 0 0 3px #12121a, inset 0 0 0 4px #a887554d, 0 10px 25px #06070b55;
 }
-.mp-panel { width: min(480px,100%); padding: clamp(12px,3vh,28px); }
-.mp-panel .mp-hero-pills { display: grid; grid-template-columns: repeat(3,1fr); }
-.mp-entry-hero-btn { display: flex; flex-direction: column; align-items: center; border-radius: 4px; gap: 5px; }
-.mp-entry-hero-btn svg { width: clamp(32px,9vh,84px); height: auto; }
-.mp-entry-hero-btn.active { color: #f9df9e; border-color: #d4ac67; background: radial-gradient(ellipse at center,#644e33,#28201f); }
-.mp-mini-btn, .mp-input, .mp-hero-pill, .mp-select { border-radius: 5px; }
-.mp-room-view { overflow: hidden; }
-.mp-player-grid { flex: 1 1 auto; min-height: 0; overflow-y: auto; align-content: safe center; padding: 6px 3px; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
-.mp-player-card { border-radius: 45% 45% 6px 6px / 18% 18% 6px 6px; padding: 15px 10px; justify-content: center; align-items:center;
-  background: radial-gradient(ellipse at 50% 72%,#4d4c43,#1b2932 58%,#11151c); border: 1px solid #b9955d;
-  box-shadow: inset 0 0 0 4px #11161d, inset 0 0 0 5px #a8865044; }
-.mp-player-card.empty { color: #a39b8d; background:#16192166; border-color: #94836588; box-shadow:none; }
-.mp-player-card.is-me { box-shadow:inset 0 0 0 4px #141519,inset 0 0 0 5px #cfa461,0 0 18px #eab95a27; }
-.mp-player-card .mp-card-top { max-width: 95%; margin-top: 8px; }
-.mp-card-body { flex-direction: column; text-align: center; gap: 5px; }
-.mp-hero-emblem { width: min(16vw,170px); height: clamp(65px,21vh,200px); filter:drop-shadow(0 6px 7px #070810aa); }
-.mp-kick-btn { display:flex; align-items:center; justify-content:center; }
-.mp-settings-inline { flex-wrap: wrap; }
-.mp-join-row input { min-width: 0; }
-.mp-room-controls, .mp-room-strip { padding: 12px 15px; }
-.mp-action-group { flex-wrap: wrap; }
-@media (max-width:600px) {
-  .mp-hero-emblem { width: 22vw; height: 10vh; }
-  .mp-header-center .mp-title { font-size:16px; letter-spacing:1px; }
-  .mp-title::before, .mp-title::after { margin: 0 .35em; }
-  .mp-room-strip, .mp-room-controls { padding: 9px; }
-  .mp-room-rename { flex-wrap: wrap; }
-  .mp-player-card { min-height: 126px; padding: 6px; }
-  .mp-player-name, .mp-hero-name { font-size: 12px; }
-}
-@media (max-height:500px) and (orientation:landscape) {
-  .mp-room-view { gap:5px; }
-  .mp-room-controls, .mp-ctrl-row { gap:4px; }
-  .mp-room-controls .action-btn { padding:5px 12px; font-size:13px; }
-  .mp-player-grid { padding-block:3px; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; }
-  .mp-hero-emblem { width: 34px; height: 40px; }
-  .mp-card-body { flex-direction: row; }
-  .mp-card-top, .mp-card-body { gap: 3px; }
-  .mp-player-card { min-height: 62px; padding: 5px 4px; gap: 3px; }
-  .mp-player-name, .mp-hero-name, .mp-hero-hp { font-size: 11px; }
-  .mp-panel { width: min(750px,98%); display:grid; grid-template-columns: 1fr 1fr; gap:8px 16px; }
-  .mp-panel > [id] { grid-column: 1/-1; }
-  .mp-entry-actions { grid-column: 2; grid-row: span 2; align-self: center; }
-  .mp-panel .mp-field { grid-column: 1; }
-  .mp-panel .mp-field + .mp-field { grid-row: 4; }
-  .mp-room-strip, .mp-room-controls { padding: 4px 8px; }
-}
+.mp-mini-btn { border-radius: 5px; }
 .market-encounter {
   position: absolute; inset: max(54px,12%) 5% 5%; display:flex; gap:5vw;
   align-items:center; justify-content:center; z-index:5; overflow:auto;
@@ -8702,12 +9346,12 @@ void writeHTMLBody(std::ofstream& out) {
     <button class="home-menu-btn" id="home-btn-timeline" onclick="openStoryTimeline()">
       <span class="home-btn-row"><span>📜 故事線</span><span class="timeline-new-badge" id="timeline-new-badge" style="display:none;">NEW</span></span>
     </button>
-    <button class="home-menu-btn" id="home-btn-mp" onclick="openMultiplayerLobby()">🌐 聯機模式(beta)</button>
+    <button class="home-menu-btn" id="home-btn-mp" onclick="openMultiplayerLobby()">🌐 聯機模式</button>
     <button class="home-menu-btn" onclick="openHomeCompendium()">📖 百科大全</button>
     <button class="home-menu-btn" onclick="openHomeStats()">🏆 遊玩紀錄</button>
     <button class="home-menu-btn" onclick="openSettingsModal()">⚙️ 遊戲設定</button>
   </nav>
-  <div class="home-version">CRYPTO SPIRE · v1.5.0-beta</div>
+  <div class="home-version">CRYPTO SPIRE · v1.5.0</div>
 </section>
 
 <!-- 0.5 紀元故事線畫面 (仿 Slay the Spire 2 Timeline) -->
@@ -8734,116 +9378,160 @@ void writeHTMLBody(std::ofstream& out) {
 
 <!-- 0.6 聯機模式大廳畫面 -->
 <section id="scr-mp-lobby" class="screen">
-  <div class="mp-header">
-    <button class="action-btn" type="button" onclick="closeMultiplayerLobby()">← 返回</button>
-    <div class="mp-header-center">
-      <div class="mp-title">🌐 聯機模式(beta)</div>
-      <div class="mp-subtitle">2 至 4 人協作</div>
-    </div>
-    <span class="mp-conn-badge offline" id="mp-conn-badge">未連線</span>
-  </div>
+  <!-- 共用全螢幕尖塔剪影與主題氛圍層 -->
+  <div class="mp-lobby-bg-art" id="mp-lobby-bg-art" aria-hidden="true"></div>
+  <div class="mp-lobby-portrait" id="mp-lobby-portrait" aria-hidden="true"></div>
+  <div class="mp-lobby-scrim" aria-hidden="true"></div>
 
-  <div class="mp-status-bar" id="mp-status-bar" style="display:none;"></div>
+  <!-- 精簡浮動狀態提示（僅在錯誤 / 複製成功等短暫通知顯示） -->
+  <div class="mp-status-bar" id="mp-status-bar" role="status" style="display:none;"></div>
 
-  <!-- 尚未進房：輸入暱稱、選職業、建立或加入房間 -->
+  <!-- ==================== 入口畫面（尚未進房） ==================== -->
   <div class="mp-entry-view" id="mp-entry-view">
+    <span class="mp-conn-badge offline" id="mp-conn-badge" title="連線狀態">未連線</span>
+
     <div class="mp-panel">
+      <div class="mp-entry-title">聯機模式</div>
+
       <div class="mp-reconnect-card" id="mp-reconnect-banner" style="display:none;"></div>
       <div class="mp-save-card" id="mp-save-banner" style="display:none;"></div>
+
       <div class="mp-field">
-        <label for="mp-name-input">你的暱稱</label>
-        <input id="mp-name-input" class="mp-input" type="text" maxlength="16" placeholder="輸入暱稱（最多 16 字）" autocomplete="nickname">
+        <label for="mp-name-input">暱稱</label>
+        <input id="mp-name-input" class="mp-input" type="text" maxlength="16" placeholder="輸入冒險者暱稱" autocomplete="nickname">
       </div>
-      <div class="mp-field">
-        <label>初始職業（可重複選擇）</label>
-        <div class="mp-hero-pills">
-          <button type="button" class="mp-hero-pill mp-entry-hero-btn active" data-hero="DES" onclick="mpPickEntryHero('DES')">⚔️ DES 衛士</button>
-          <button type="button" class="mp-hero-pill mp-entry-hero-btn" data-hero="3DES" onclick="mpPickEntryHero('3DES')">🛡️ 3DES 堡壘</button>
-          <button type="button" class="mp-hero-pill mp-entry-hero-btn" data-hero="AES" onclick="mpPickEntryHero('AES')">💠 AES-256</button>
-        </div>
-      </div>
+
       <div class="mp-entry-actions">
         <button type="button" class="action-btn primary mp-create-btn" onclick="mpCreateRoom()">建立房間</button>
+        <div class="mp-entry-divider"><span>或加入好友</span></div>
         <div class="mp-join-row">
-          <input id="mp-code-input" class="mp-input mp-code-input" type="text" maxlength="4" placeholder="4碼房號" autocapitalize="characters" autocomplete="off" onkeydown="if(event.key==='Enter')mpJoinRoom()">
-          <button type="button" class="action-btn mp-join-btn" onclick="mpJoinRoom()">加入房間</button>
+          <input id="mp-code-input" class="mp-input mp-code-input" type="text" maxlength="4" placeholder="4 碼房號" autocapitalize="characters" autocomplete="off" onkeydown="if(event.key==='Enter')mpJoinRoom()">
+          <button type="button" class="action-btn mp-join-btn" onclick="mpJoinRoom()">加入</button>
         </div>
       </div>
     </div>
+
+    <!-- 左下紅絲帶返回主頁 -->
+    <button type="button" class="mp-ribbon-btn mp-ribbon-left" onclick="closeMultiplayerLobby()" aria-label="返回主頁" title="返回">
+      <svg viewBox="0 0 36 36" width="30" height="30" fill="none" aria-hidden="true">
+        <path d="M14.5 9.5L5.5 17.2L14.5 24.8V19.6C21.2 19.6 25.4 21.6 28.4 26.8C27.5 18.9 22.8 14.3 14.5 14.3V9.5Z" fill="#f7ecd4" stroke="#2c0b09" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+    </button>
   </div>
 
-  <!-- 已在房內：房號、4 人玩家格、設定、✅ 與開始 -->
   <div class="mp-room-view" id="mp-room-view" style="display:none;">
-    <div class="mp-room-strip">
-      <div class="mp-code-group">
-        <span class="mp-code-label">房號</span>
-        <span class="mp-room-code-text" id="mp-room-code-text">----</span>
-        <span class="mp-room-count" id="mp-room-count">1 / 4</span>
-      </div>
-      <div class="mp-room-rename">
-        <input id="mp-room-name-input" class="mp-rename-input" type="text" maxlength="16" placeholder="修改暱稱" onkeydown="if(event.key==='Enter')mpRenameInLobby()">
-        <button type="button" class="mp-mini-btn" onclick="mpRenameInLobby()">改名</button>
-      </div>
-      <div class="mp-code-actions">
-        <button type="button" class="mp-mini-btn" onclick="mpCopyRoomCode()">📋 複製房號</button>
-        <button type="button" class="mp-mini-btn" onclick="mpCopyInviteLink()">🔗 邀請連結</button>
-        <button type="button" class="mp-mini-btn danger" onclick="mpLeaveRoom(false)">離開房間</button>
-      </div>
-    </div>
+    <!-- 頂部右上：極簡 4 碼房號（點擊複製） -->
+    <button type="button" class="mp-room-code-badge" id="mp-room-code-badge" onclick="mpCopyRoomCode()" title="點擊複製房號" aria-label="點擊複製房號">
+      <span class="mp-code-dot" id="mp-code-dot"></span>
+      <span class="mp-room-code-text" id="mp-room-code-text">----</span>
+    </button>
 
-    <div class="mp-save-lobby-banner" id="mp-save-lobby-banner" style="display:none;"></div>
-
-    <div class="mp-player-grid" id="mp-player-grid"></div>
-
-    <div class="mp-room-controls">
-      <div class="mp-ctrl-row">
-        <div class="mp-hero-pills compact">
-          <button type="button" class="mp-hero-pill mp-room-hero-btn" data-hero="DES" onclick="mpPickEntryHero('DES')">⚔️ DES</button>
-          <button type="button" class="mp-hero-pill mp-room-hero-btn" data-hero="3DES" onclick="mpPickEntryHero('3DES')">🛡️ 3DES</button>
-          <button type="button" class="mp-hero-pill mp-room-hero-btn" data-hero="AES" onclick="mpPickEntryHero('AES')">💠 AES</button>
+    <!-- 左欄：小隊成員清單 + 邀請按鈕（與資訊卡同流避免重疊） -->
+    <div class="mp-left-stack">
+      <aside class="mp-squad-zone" aria-label="小隊成員">
+        <div class="mp-squad-head">
+          <span class="mp-squad-title" id="mp-squad-title">你目前是唯一的玩家！</span>
+          <span class="mp-room-count" id="mp-room-count" hidden>1 / 4</span>
         </div>
-        <div class="mp-settings-inline">
-          <label>路線
-            <select id="mp-setting-variant" class="mp-select" onchange="mpUpdateSetting('act1Variant', this.value)">
-              <option value="random">隨機</option>
-              <option value="corridor">密文迴廊</option>
-              <option value="human_city">人類之都</option>
-            </select>
-          </label>
-          <label>進階
-            <select id="mp-setting-asc" class="mp-select" onchange="mpUpdateSetting('ascension', this.value)">
-              <option value="0">A0</option>
-              <option value="1">A1</option>
-              <option value="2">A2</option>
-              <option value="3">A3</option>
-              <option value="4">A4</option>
-              <option value="5">A5</option>
-            </select>
-          </label>
-          <label class="mp-toggle-pill dread" id="mp-setting-dread-wrap">
-            <input type="checkbox" id="mp-setting-dread" onchange="mpUpdateSetting('dreadMode', this.checked)">
-            <span>👁️ 恐懼</span>
-          </label>
-          <label class="mp-toggle-pill ending" id="mp-setting-ending-wrap">
-            <input type="checkbox" id="mp-setting-ending" onchange="mpUpdateSetting('endingMode', this.checked)">
-            <span>🌌 終幕</span>
-          </label>
-        </div>
-      </div>
 
-      <div class="mp-ctrl-row mp-ctrl-bottom">
-        <div class="mp-emote-row">
-          <button type="button" class="mp-mini-btn" onclick="mpSendEmote('hi','👋 嗨')">👋 嗨</button>
-          <button type="button" class="mp-mini-btn" onclick="mpSendEmote('go','🔥 衝了')">🔥 衝了</button>
-          <button type="button" class="mp-mini-btn" onclick="mpSendEmote('wait','⏳ 等等')">⏳ 等等</button>
-          <button type="button" class="mp-mini-btn" onclick="mpSendEmote('help','🆘 救命')">🆘 救命</button>
+        <div class="mp-squad-list" id="mp-player-grid"></div>
+
+        <!-- 隱藏式內聯改名欄：點自己名稱旁鉛筆圖示才展開，#mp-room-name-input 常駐 DOM -->
+        <div class="mp-rename-popover" id="mp-rename-popover" hidden>
+          <input id="mp-room-name-input" class="mp-rename-input" type="text" maxlength="16" placeholder="輸入新暱稱" onkeydown="if(event.key==='Enter'){mpRenameInLobby();this.parentElement.hidden=true;}if(event.key==='Escape'){this.parentElement.hidden=true;}">
+          <button type="button" class="mp-rename-ok" onclick="mpRenameInLobby();document.getElementById('mp-rename-popover').hidden=true;">確認</button>
         </div>
-        <div class="mp-action-group">
-          <button type="button" class="action-btn mp-ready-btn" id="mp-btn-ready" onclick="mpToggleReady()">✅</button>
-          <button type="button" class="action-btn primary mp-start-btn" id="mp-btn-start" onclick="mpStartRun()">⚔️ 開始冒險</button>
+
+        <button type="button" class="mp-invite-pill" id="mp-btn-invite" onclick="mpCopyInviteLink()">邀請好友</button>
+      <!-- 載入 SL 存檔時才顯示的精簡認領條 -->
+      <div class="mp-save-lobby-banner" id="mp-save-lobby-banner" style="display:none;"></div>
+      </aside>
+
+
+      <!-- 中左：半透明深墨玻璃角色資訊面板 -->
+      <div class="mp-hero-info-card" id="mp-hero-info-card">
+        <div class="mp-hero-title" id="mp-sel-name">DES 衛士</div>
+        <div class="mp-hero-stats">
+          <span class="is-hp">❤️ <b id="mp-sel-hp">80/80</b></span>
+          <span class="is-gold">💰 <b id="mp-sel-gold">99</b></span>
+          <span class="is-floor">🪜 <b id="mp-sel-rounds">16 層</b></span>
+        </div>
+        <div class="mp-hero-desc" id="mp-sel-desc"></div>
+        <div class="mp-hero-relic">
+          <div class="mp-hero-relic-ico" id="mp-sel-relic-ico">🔥</div>
+          <div class="mp-hero-relic-copy">
+            <div class="mp-hero-relic-name" id="mp-sel-relic-name"></div>
+            <div class="mp-hero-relic-desc" id="mp-sel-relic-desc"></div>
+          </div>
         </div>
       </div>
     </div>
+
+    <!-- 中下（橫屏時自動移至右欄）：難度膠囊 + 角色石碑列（含下方 player pips） -->
+    <div class="mp-select-dock" id="mp-select-dock">
+      <div class="mp-asc-capsule" id="mp-asc-capsule">
+        <button type="button" class="mp-asc-arrow is-prev" id="mp-asc-prev" onclick="mpStepDifficulty(-1)" aria-label="降低難度">
+          <svg viewBox="0 0 18 22" width="14" height="18" fill="none"><path d="M14 2L3 11L14 20V2Z" fill="currentColor" stroke="#1b1409" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        </button>
+
+        <div class="mp-asc-core" id="mp-asc-core">
+          <span class="mp-asc-emblem" id="mp-asc-emblem">0</span>
+          <div class="mp-asc-text">
+            <div class="mp-asc-label" id="mp-asc-label">無進階</div>
+            <div class="mp-asc-sub" id="mp-asc-sub">在沒有任何進階調整的影響下游玩。</div>
+          </div>
+        </div>
+
+        <button type="button" class="mp-asc-arrow is-next" id="mp-asc-next" onclick="mpStepDifficulty(1)" aria-label="提高難度">
+          <svg viewBox="0 0 18 22" width="14" height="18" fill="none"><path d="M4 2L15 11L4 20V2Z" fill="currentColor" stroke="#1b1409" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        </button>
+
+        <button type="button" class="mp-route-chip" id="mp-route-chip" onclick="mpCycleRouteVariant()" title="切換第一章路線">
+          <span id="mp-route-chip-label">隨機路線</span>
+        </button>
+
+        <div class="mp-sr-settings" aria-hidden="true">
+          <select id="mp-setting-variant" onchange="mpUpdateSetting('act1Variant', this.value)">
+            <option value="random">隨機</option>
+            <option value="corridor">密文迴廊</option>
+            <option value="human_city">人類之都</option>
+          </select>
+          <select id="mp-setting-asc" onchange="mpUpdateSetting('ascension', this.value)">
+            <option value="0">A0</option><option value="1">A1</option><option value="2">A2</option>
+            <option value="3">A3</option><option value="4">A4</option><option value="5">A5</option>
+          </select>
+          <label id="mp-setting-dread-wrap"><input type="checkbox" id="mp-setting-dread" onchange="mpUpdateSetting('dreadMode', this.checked)"></label>
+          <label id="mp-setting-ending-wrap"><input type="checkbox" id="mp-setting-ending" onchange="mpUpdateSetting('endingMode', this.checked)"></label>
+        </div>
+      </div>
+
+      <!-- 角色石碑列：復用 .stone-btn，下方掛載小人選角 pips -->
+      <div class="mp-stone-row" id="mp-stone-row">
+        <div class="mp-stone-slot" data-hero="DES">
+          <button type="button" class="stone-btn mp-room-hero-btn" data-hero="DES" onclick="mpPickEntryHero('DES')"></button>
+          <div class="mp-stone-pips" data-pips-for="DES"></div>
+        </div>
+        <div class="mp-stone-slot" data-hero="3DES">
+          <button type="button" class="stone-btn mp-room-hero-btn" data-hero="3DES" onclick="mpPickEntryHero('3DES')"></button>
+          <div class="mp-stone-pips" data-pips-for="3DES"></div>
+        </div>
+        <div class="mp-stone-slot" data-hero="AES">
+          <button type="button" class="stone-btn mp-room-hero-btn" data-hero="AES" onclick="mpPickEntryHero('AES')"></button>
+          <div class="mp-stone-pips" data-pips-for="AES"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 左下紅絲帶：離開房間 -->
+    <button type="button" class="mp-ribbon-btn mp-ribbon-left" onclick="mpLeaveRoom(false)" aria-label="離開房間" title="離開房間">
+      <svg viewBox="0 0 36 36" width="30" height="30" fill="none" aria-hidden="true">
+        <path d="M14.5 9.5L5.5 17.2L14.5 24.8V19.6C21.2 19.6 25.4 21.6 28.4 26.8C27.5 18.9 22.8 14.3 14.5 14.3V9.5Z" fill="#f7ecd4" stroke="#2c0b09" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <!-- 右下：房主開始戰旗（僅房主顯示） + 準備勾勾絲帶 -->
+    <button type="button" class="mp-start-banner" id="mp-btn-start" disabled onclick="mpStartRun()" style="display:none;">等待準備 0/2</button>
+    <button type="button" class="mp-ribbon-btn mp-ribbon-right mp-ready-btn" id="mp-btn-ready" aria-label="切換準備" onclick="mpToggleReady()" aria-pressed="false" title="點擊切換準備">✅</button>
   </div>
 </section>
 
@@ -8906,10 +9594,10 @@ void writeHTMLBody(std::ofstream& out) {
         <div class="sel-relic-desc" id="sel-relic-desc"></div>
       </div>
     </div>
-    <div id="sel-asc-row" class="sel-asc-row"></div>
   </div>
 
   <div class="select-prompt" id="select-prompt">選擇你的角色</div>
+  <div id="sel-asc-row" class="sel-asc-row"></div>
   <div class="stone-row" id="stone-row"></div>
 
   <button class="ribbon-btn ribbon-left" onclick="returnToHome()">返回</button>
@@ -19409,15 +20097,18 @@ function renderCompendium() {
 }
 
 // ==================== 1. 角色選擇畫面 ====================
-function initSelectScreen() {
-  const bg = document.getElementById('spire-bg-art');
-  bg.innerHTML = `<svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1200 680">
+function getSpireBackdropSVG() {
+  return `<svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1200 680">
     <path d="M180 680 L215 80 L245 80 L285 680 Z" fill="#0c090c" opacity="0.85"/>
     <ellipse cx="220" cy="360" rx="220" ry="42" fill="#1e1316" opacity="0.7"/>
     <ellipse cx="880" cy="430" rx="310" ry="58" fill="#1d1417" opacity="0.65"/>
     <ellipse cx="620" cy="110" rx="450" ry="68" fill="#0b0c10" opacity="0.8"/>
   </svg>`;
 
+}
+
+function initSelectScreen() {
+  document.getElementById('spire-bg-art').innerHTML = getSpireBackdropSVG();
   const row = document.getElementById('stone-row');
   row.innerHTML = '';
   ['DES', '3DES', 'AES'].forEach(hid => {
@@ -19442,8 +20133,9 @@ function clearHeroPreview() {
   document.getElementById('select-prompt').style.opacity = '1';
   document.getElementById('select-info').classList.remove('show');
   document.getElementById('select-portrait').classList.remove('show');
+  document.getElementById('sel-asc-row').classList.remove('show');
   document.getElementById('btn-embark').style.display = 'none';
-  document.querySelectorAll('.stone-btn').forEach(b => b.classList.remove('selected'));
+  document.querySelectorAll('#scr-select .stone-btn').forEach(b => b.classList.remove('selected'));
 }
 
 function renderAscensionSelector(hid) {
@@ -19454,23 +20146,40 @@ function renderAscensionSelector(hid) {
   const canEnding = canDread && isEndingUnlocked(hid);
   endingEnabled = endingEnabled && canEnding;
   dreadEnabled = (dreadEnabled || endingEnabled) && canDread;
-  const label = endingEnabled ? '🌌 結局' : (dreadEnabled ? '👁️ 恐懼模式' : `A${selectedAscension}`);
+  const mode = endingEnabled ? 'ending' : (dreadEnabled ? 'dread' : 'asc');
   const rule = ASCENSION_RULES[selectedAscension];
-  const description = endingEnabled
-    ? '最高難度：含恐懼模式全部負面增益，擊敗第二幕 CodeName:Lee 後開啟終幕「???」。（全職業共用解鎖）'
+  const label = endingEnabled
+    ? '終幕模式'
     : dreadEnabled
-    ? (canEnding ? '沿用 A5 的強化，並在兩幕追加首領的支配。（按 ▶ 可切換至「結局」模式，全職業共用）' : '沿用 A5 的強化，並在兩幕追加首領的支配。任意職業通關此模式後全職業解鎖「結局」。')
-    : rule ? `【${rule.name}】${rule.desc}`
-    : max === 0 ? '任意職業通關後全職業解鎖 A1。' : '基礎難度（全職業共用難度進度）。';
-  box.classList.toggle('active', selectedAscension > 0);
+    ? '恐懼模式'
+    : `A${selectedAscension} · ${rule?.name || '無進階'}`;
+  const description = endingEnabled
+    ? '含恐懼模式全效果，擊敗第二幕首領後開啟終幕'
+    : dreadEnabled
+    ? (canEnding ? '沿用 A5 強化，兩幕追加首領支配（按 ▶ 切換終幕）' : '沿用 A5 強化，兩幕追加首領支配（通關解鎖終幕）')
+    : rule ? rule.desc
+    : max === 0 ? '任意職業通關後全職業解鎖 A1' : '基礎難度（全職業共用進度）';
+  box.classList.toggle('active', selectedAscension > 0 && !dreadEnabled && !endingEnabled);
   box.classList.toggle('dread-active', dreadEnabled && !endingEnabled);
   box.classList.toggle('ending-active', endingEnabled);
+  const prevDisabled = selectedAscension === 0 && !dreadEnabled && !endingEnabled;
   const nextDisabled = endingEnabled || (dreadEnabled && !canEnding) || (!dreadEnabled && selectedAscension === max && !canDread);
-  box.innerHTML = `<div class="sel-asc-step beta-asc-step">
-    <button class="sel-asc-btn" aria-label="降低進階難度" onclick="stepAscensionLevel(-1)" ${selectedAscension === 0 && !dreadEnabled && !endingEnabled ? 'disabled' : ''}>◀</button>
-    <span class="sel-asc-lvl">${label}</span>
-    <button class="sel-asc-btn" aria-label="提高進階難度" onclick="stepAscensionLevel(1)" ${nextDisabled ? 'disabled' : ''}>▶</button>
-  </div><div class="sel-asc-desc">${description}</div>`;
+  const emblemSvg = (typeof MP_LOBBY_ICONS !== 'undefined' && MP_LOBBY_ICONS[mode])
+    ? MP_LOBBY_ICONS[mode].replaceAll('mpFlameGrad', 'selFlameGrad')
+    : String(selectedAscension);
+  box.innerHTML = `<button type="button" class="sel-asc-btn" aria-label="降低進階難度" onclick="stepAscensionLevel(-1)" ${prevDisabled ? 'disabled' : ''}>
+      <svg viewBox="0 0 18 22" width="14" height="18" fill="none"><path d="M14 2L3 11L14 20V2Z" fill="currentColor" stroke="#1b1409" stroke-width="1.4" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="sel-asc-core">
+      <span class="sel-asc-emblem">${emblemSvg}</span>
+      <div class="sel-asc-text">
+        <div class="sel-asc-lvl">${label}</div>
+        <div class="sel-asc-desc" title="${description}">${description}</div>
+      </div>
+    </div>
+    <button type="button" class="sel-asc-btn" aria-label="提高進階難度" onclick="stepAscensionLevel(1)" ${nextDisabled ? 'disabled' : ''}>
+      <svg viewBox="0 0 18 22" width="14" height="18" fill="none"><path d="M4 2L15 11L4 20V2Z" fill="currentColor" stroke="#1b1409" stroke-width="1.4" stroke-linejoin="round"/></svg>
+    </button>`;
 }
 
 function stepAscensionLevel(delta) {
@@ -19528,9 +20237,10 @@ function selectHeroPreview(hid) {
   document.getElementById('select-portrait').innerHTML = getHeroPortraitSVG(hid);
   document.getElementById('select-portrait').classList.add('show');
   document.getElementById('select-info').classList.add('show');
+  document.getElementById('sel-asc-row').classList.add('show');
   document.getElementById('btn-embark').style.display = 'block';
 
-  document.querySelectorAll('.stone-btn').forEach(b => b.classList.remove('selected'));
+  document.querySelectorAll('#scr-select .stone-btn').forEach(b => b.classList.remove('selected'));
   document.getElementById('stone-' + hid).classList.add('selected');
 }
 
@@ -23994,7 +24704,9 @@ async function playMingenAwakening(enemy, token = actionToken) {
   document.body.appendChild(effect);
 
   try {
-    await animSleep(Math.round(durMs * 0.52));
+    // durMs 已套用極速模式倍率並寫入 --mingen-dur；這裡須用 sleep() 避免 animSleep() 重複縮短導致台詞與眼鏡反光被提前移除
+    const revealAt = Math.round(durMs * 0.52);
+    await sleep(revealAt);
     if (token !== actionToken || !G || !G.combat) return false;
     enemy.mingenAwake = true;
     enemy.art = 'elite_mingen_awake';
@@ -24009,7 +24721,7 @@ async function playMingenAwakening(enemy, token = actionToken) {
     }
     renderCombat();
 
-    await animSleep(Math.round(durMs * 0.48));
+    await sleep(durMs - revealAt);
     if (token !== actionToken || !G || !G.combat) return false;
     return true;
   } finally {
@@ -32931,7 +33643,7 @@ function updateFullscreenUI() {
   const fs = isFullscreenActive();
   const topbarVisible = document.getElementById('sts-topbar')?.classList.contains('show');
   if (fl) {
-    fl.classList.toggle('hide', !!topbarVisible || currentScreenId === 'scr-timeline');
+    fl.classList.toggle('hide', !!topbarVisible || currentScreenId === 'scr-timeline' || currentScreenId === 'scr-mp-lobby');
     fl.textContent = fs ? '🗗 退出全螢幕' : '⛶ 全螢幕';
   }
   if (tb) tb.textContent = fs ? '🗗' : '⛶';
@@ -33904,10 +34616,7 @@ function mpInitUI() {
   if (MP.initialized) return;
   MP.initialized = true;
   MP.serverUrl = mpGetServerUrl();
-  document.querySelectorAll('.mp-entry-hero-btn').forEach(button => {
-    const id = button.dataset.hero;
-    button.innerHTML = getStoneEmblemSVG(id) + MP_HERO_META[id].short;
-  });
+  document.getElementById('mp-lobby-bg-art').innerHTML = getSpireBackdropSVG();
   MP.localName = mpLoadSavedName();
   const nameInput = document.getElementById('mp-name-input');
   if (nameInput && MP.localName) nameInput.value = MP.localName;
@@ -34591,7 +35300,11 @@ function mpToggleReady() {
 function mpUpdateSetting(key, value) {
   if (!MP.isHost || !MP.room || MP.room.status !== 'lobby') return;
   const next = { ...(MP.room.settings || {}) };
-  if (key === 'ascension') {
+  if (key === 'difficulty') {
+    next.ascension = Math.min(value, MAX_ASCENSION_LEVEL);
+    next.dreadMode = value >= 6;
+    next.endingMode = value === 7;
+  } else if (key === 'ascension') {
     next.ascension = Math.max(0, Math.min(MAX_ASCENSION_LEVEL, Number(value) || 0));
     if (next.ascension < MAX_ASCENSION_LEVEL) {
       next.dreadMode = false;
@@ -34615,8 +35328,147 @@ function mpUpdateSetting(key, value) {
   mpRenderLobby();
 }
 
+function mpLobbyReadiness() {
+  const onlinePlayers = MP.players.filter(p => p.online !== false);
+  const readyCount = onlinePlayers.filter(p => p.ready).length;
+  const allOnlineReady = onlinePlayers.length > 0 && readyCount === onlinePlayers.length;
+  return { readyCount, total: onlinePlayers.length, allOnlineReady };
+}
+
+function mpToggleRenamePopover() {
+  const pop = document.getElementById('mp-rename-popover');
+  pop.hidden = !pop.hidden;
+  if (!pop.hidden) document.getElementById('mp-room-name-input').select();
+}
+
+const MP_ROUTES = { random: '隨機路線', corridor: '密文迴廊', human_city: '人類之都' };
+function mpCycleRouteVariant() {
+  const routes = Object.keys(MP_ROUTES);
+  const index = routes.indexOf(MP.room?.settings?.act1Variant || 'random');
+  mpUpdateSetting('act1Variant', routes[(index + 1) % routes.length]);
+}
+
+function mpDifficultyIndex(settings = {}) {
+  return settings.endingMode ? 7 : settings.dreadMode ? 6 : Number(settings.ascension || 0);
+}
+
+function mpStepDifficulty(delta) {
+  const index = mpDifficultyIndex(MP.room?.settings) + delta;
+  if (index >= 0 && index <= 7) mpUpdateSetting('difficulty', index);
+}
+
+const MP_LOBBY_ICONS = {
+  pip: `<svg viewBox="0 0 18 22" width="14" height="17" fill="none" aria-hidden="true">
+  <circle cx="9" cy="5.5" r="3.6" fill="currentColor" stroke="#18120c" stroke-width="1.4"/>
+  <path d="M3.2 19.2C3.2 13.8 5.4 10.8 9 10.8C12.6 10.8 14.8 13.8 14.8 19.2C14.8 20 14.2 20.5 13.4 20.5H4.6C3.8 20.5 3.2 20 3.2 19.2Z"
+        fill="currentColor" stroke="#18120c" stroke-width="1.4" stroke-linejoin="round"/>
+</svg>`,
+  crown: `<svg viewBox="0 0 18 14" width="13" height="10" fill="none" aria-hidden="true">
+  <path d="M2 11.5L1 3.5L5.6 6.8L9 2L12.4 6.8L17 3.5L16 11.5H2Z"
+        fill="#e8c76e" stroke="#2c1d07" stroke-width="1.3" stroke-linejoin="round"/>
+  <rect x="2.5" y="11.5" width="13" height="1.6" rx="0.8" fill="#c9a456"/>
+</svg>`,
+  edit: `<svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true">
+  <path d="M11.6 2.1L13.9 4.4L5.6 12.7L2.5 13.5L3.3 10.4L11.6 2.1Z"
+        stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>`,
+  asc: `<svg viewBox="0 0 32 32" width="28" height="28" fill="none" aria-hidden="true">
+  <path d="M16.4 3.5C15.8 8.2 10.8 10.6 9.2 15.8C7.6 21 10.7 26.8 16 27.5C21.6 28.2 25.5 23.2 24.4 17.4C23.7 13.5 21.4 10.8 19.6 8.6C19.2 11.1 18.2 12.5 16.9 13.2C18.1 9.8 17.9 6.3 16.4 3.5Z"
+        fill="url(#mpFlameGrad)" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round"/>
+  <defs>
+    <linearGradient id="mpFlameGrad" x1="16" y1="4" x2="16" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#bae6fd"/>
+      <stop offset="55%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+</svg>`,
+  dread: `<svg viewBox="0 0 32 32" width="28" height="28" fill="none" aria-hidden="true">
+  <path d="M3.5 16C6.8 10.2 11.1 7.6 16 7.6C20.9 7.6 25.2 10.2 28.5 16C25.2 21.8 20.9 24.4 16 24.4C11.1 24.4 6.8 21.8 3.5 16Z"
+        fill="#3b0764" stroke="#d8b4fe" stroke-width="1.8"/>
+  <circle cx="16" cy="16" r="5" fill="#e879f9" stroke="#1e1b4b" stroke-width="1.4"/>
+  <circle cx="16" cy="16" r="2" fill="#1e1033"/>
+</svg>`,
+  ending: `<svg viewBox="0 0 32 32" width="28" height="28" fill="none" aria-hidden="true">
+  <circle cx="16" cy="16" r="10.5" fill="#2a0a1e" stroke="#fb7185" stroke-width="1.8"/>
+  <path d="M16 7L18.2 13.8L25 16L18.2 18.2L16 25L13.8 18.2L7 16L13.8 13.8L16 7Z"
+        fill="#fda4af" stroke="#4c0519" stroke-width="1.1" stroke-linejoin="round"/>
+</svg>`
+};
+
+function mpRenderSelection(me, settings) {
+  const el = id => document.getElementById('mp-' + id);
+  const heroId = MP.localHeroId || me?.heroId || 'DES';
+  const hero = GAME_DATA.heroes[heroId];
+  const relic = GAME_DATA.relics[hero.relicId];
+  const level = mpDifficultyIndex(settings);
+  const mode = settings.endingMode ? 'ending' : settings.dreadMode ? 'dread' : 'asc';
+  const descriptions = ['基礎難度', '追加詛咒與精英房', '金幣與藥水欄減少', '以八成生命啟程', '敵人變得更強', '連戰兩位首領', '兩幕追加首領支配', '擊敗第二幕首領後開啟終幕'];
+  el('asc-capsule').className = 'mp-asc-capsule mode-' + mode;
+  el('asc-emblem').innerHTML = MP_LOBBY_ICONS[mode];
+  el('asc-label').textContent = level === 7 ? '終幕模式' : level === 6 ? '恐懼模式'
+    : `A${level} · ${ASCENSION_RULES[level]?.name || '無進階'}`;
+  el('asc-sub').textContent = descriptions[level];
+  el('asc-prev').disabled = !MP.isHost || level === 0;
+  el('asc-next').disabled = !MP.isHost || level === 7;
+  el('route-chip').disabled = !MP.isHost;
+  el('route-chip-label').textContent = MP_ROUTES[settings.act1Variant] || MP_ROUTES.random;
+
+  const portrait = el('lobby-portrait');
+  if (portrait.dataset.hero !== heroId) {
+    document.getElementById('scr-mp-lobby').style.background = hero.bgGrad;
+    portrait.dataset.hero = heroId;
+    portrait.innerHTML = getHeroPortraitSVG(heroId).replaceAll('id="', 'id="mp-').replaceAll('url(#', 'url(#mp-');
+    el('sel-name').textContent = hero.name;
+    el('sel-name').style.color = hero.accent;
+    el('sel-gold').textContent = hero.gold;
+    el('sel-rounds').textContent = '16 層';
+    el('sel-desc').innerHTML = `${hero.descLine1}<br>${hero.descLine2}`;
+    el('sel-relic-ico').textContent = relic.icon;
+    el('sel-relic-name').textContent = relic.name;
+    el('sel-relic-desc').textContent = relic.desc;
+  }
+  const hp = level >= 3 ? Math.max(1, Math.round(hero.maxHp * 0.8)) : hero.maxHp;
+  el('sel-hp').textContent = `${hp}/${hero.maxHp}`;
+
+  document.querySelectorAll('.mp-room-hero-btn').forEach(btn => {
+    const hid = btn.dataset.hero;
+    if (!btn.innerHTML) btn.innerHTML = `${getStoneEmblemSVG(hid)}<span class="stone-label">${hid}</span>`;
+    btn.classList.toggle('selected', hid === heroId);
+    btn.classList.toggle('active', hid === heroId);
+    btn.setAttribute('aria-pressed', String(hid === heroId));
+    const players = MP.players.filter(p => (p === me ? heroId : p.heroId) === hid);
+    btn.nextElementSibling.innerHTML = players.map(p =>
+      `<span class="mp-pip ${p === me ? 'is-me' : 'is-ally'} ${p.ready ? 'is-ready' : ''}" title="${mpEsc(p.name)}">${MP_LOBBY_ICONS.pip}</span>`
+    ).join('');
+  });
+
+  el('player-grid').innerHTML = MP.players.map(p => {
+    const mine = p === me;
+    const hid = mine ? heroId : p.heroId;
+    const role = GAME_DATA.heroes[hid] || GAME_DATA.heroes.DES;
+    return `<div class="mp-squad-row ${mine ? 'is-me' : ''} ${p.online === false ? 'is-offline' : ''}" data-player-id="${mpEsc(p.playerId)}">
+      <div class="mp-squad-avatar" style="--hero-color:${role.color}">${getStoneEmblemSVG(hid)}</div>
+      <div class="mp-squad-meta">
+        <div class="mp-squad-name-line">
+          ${p.isHost ? `<span class="mp-host-crown" title="房主">${MP_LOBBY_ICONS.crown}</span>` : ''}
+          <span class="mp-squad-name">${mpEsc(p.name)}</span>
+          ${mine ? `<button class="mp-inline-edit-btn" onclick="mpToggleRenamePopover()" aria-label="修改暱稱">${MP_LOBBY_ICONS.edit}</button>` : ''}
+        </div>
+        <div class="mp-squad-role">${role.name}${p.online === false ? ' · 離線' : ''}</div>
+      </div>
+      <span class="mp-ready-check ${p.ready ? 'is-ready' : ''}" aria-label="${p.ready ? '已勾選' : '未勾選'}">${p.ready ? '✅' : ''}</span>
+      ${MP.isHost && !mine ? '<button class="mp-kick-btn" onclick="mpKickPlayer(this.parentElement.dataset.playerId)" title="移出房間" aria-label="移出房間">✕</button>' : ''}
+    </div>`;
+  }).join('');
+}
+
 function mpStartRun() {
   if (!MP.isHost || MP.room?.status !== 'lobby') return;
+  if (!mpLobbyReadiness().allOnlineReady) {
+    showFsToast('需等待所有玩家點選右側勾勾準備');
+    return;
+  }
   if (MP.pendingSaveToLoad) {
     const snap = MP.pendingSaveToLoad;
     const assignments = mpAssignSaveSlots(snap, MP.players);
@@ -34733,14 +35585,14 @@ function mpRenderLobby() {
 
   const inRoom = !!MP.roomCode && !!MP.room;
   entryEl.style.display = inRoom ? 'none' : 'flex';
-  roomEl.style.display = inRoom ? 'flex' : 'none';
-
-  // Entry hero selector highlight
-  document.querySelectorAll('.mp-entry-hero-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.hero === MP.localHeroId);
-  });
+  roomEl.style.display = inRoom ? 'block' : 'none';
+  document.getElementById('mp-code-dot').className = 'mp-code-dot ' + (MP.connected ? 'online' : MP.connecting ? 'busy' : 'offline');
 
   if (!inRoom) {
+    document.getElementById('mp-rename-popover').hidden = true;
+    document.getElementById('mp-lobby-portrait').style.display = 'none';
+    delete document.getElementById('mp-lobby-portrait').dataset.hero;
+    document.getElementById('scr-mp-lobby').style.background = '';
     mpRenderEntryBanners();
     return;
   }
@@ -34748,7 +35600,11 @@ function mpRenderLobby() {
   const codeDisplay = document.getElementById('mp-room-code-text');
   if (codeDisplay) codeDisplay.textContent = MP.roomCode;
 
+  document.getElementById('mp-lobby-portrait').style.display = '';
+  const solo = MP.players.length <= 1;
+  document.getElementById('mp-squad-title').textContent = solo ? '你目前是唯一的玩家！' : '小隊成員';
   const countEl = document.getElementById('mp-room-count');
+  countEl.hidden = solo;
   if (countEl) countEl.textContent = `${MP.players.length} / ${MP.room.maxPlayers || 4}`;
 
   const rn = document.getElementById('mp-room-name-input');
@@ -34783,45 +35639,6 @@ function mpRenderLobby() {
     }
   }
 
-  // Player cards (2-4 slots, clean ✅ checkmark only — no READY text badge!)
-  const grid = document.getElementById('mp-player-grid');
-  if (grid) {
-    let html = '';
-    for (let slot = 0; slot < (MP.room.maxPlayers || 4); slot++) {
-      const p = MP.players[slot];
-      if (!p) {
-        html += `<div class="mp-player-card empty"><span class="mp-empty-plus">＋</span><span>等待好友加入</span></div>`;
-        continue;
-      }
-      const meta = MP_HERO_META[p.heroId] || MP_HERO_META.DES;
-      const isMe = p.playerId === MP.playerId;
-      const emote = MP.emotes[p.playerId];
-      const emblem = getHeroSpriteSVG(p.heroId);
-      html += `
-        <div class="mp-player-card ${isMe ? 'is-me' : ''} ${p.online ? '' : 'is-offline'}">
-          ${emote ? `<div class="mp-emote-bubble">${mpEsc(emote.text)}</div>` : ''}
-          <div class="mp-card-top">
-            <span class="mp-player-name">${p.isHost ? '👑 ' : ''}${mpEsc(p.name)}${isMe ? ' <small>(你)</small>' : ''}</span>
-            <span class="mp-ready-check" aria-label="${p.ready ? '已勾選' : ''}">${p.ready ? '✅' : ''}</span>
-          </div>
-          <div class="mp-card-body">
-            <div class="mp-hero-emblem" style="color:${meta.color};">${emblem}</div>
-            <div class="mp-hero-meta">
-              <div class="mp-hero-name" style="color:${meta.color};">${mpEsc(meta.name)}</div>
-              <div class="mp-hero-hp">♥ ${p.state?.hp ?? 80}/${p.state?.maxHp ?? 80}${p.online ? '' : ' · 離線'}</div>
-            </div>
-          </div>
-          ${(MP.isHost && !isMe) ? `<button type="button" class="mp-kick-btn" onclick="mpKickPlayer('${mpEsc(p.playerId)}')" title="移出房間">✕</button>` : ''}
-        </div>
-      `;
-    }
-    grid.innerHTML = html;
-  }
-
-  // Hero quick-switch pills in room
-  document.querySelectorAll('.mp-room-hero-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.hero === MP.localHeroId);
-  });
 
   // Settings controls
   const settings = MP.room.settings || {};
@@ -34856,8 +35673,8 @@ function mpRenderLobby() {
     endingWrap.classList.toggle('is-disabled', !MP.isHost);
   }
 
-  // Ready & Start buttons
   const me = mpGetLocalPlayer();
+  mpRenderSelection(me, settings);
   const readyBtn = document.getElementById('mp-btn-ready');
   if (readyBtn && me) {
     readyBtn.classList.toggle('active', !!me.ready);
@@ -34868,10 +35685,12 @@ function mpRenderLobby() {
   const startBtn = document.getElementById('mp-btn-start');
   if (startBtn) {
     startBtn.style.display = MP.isHost ? 'inline-flex' : 'none';
-    startBtn.disabled = !MP.connected || MP.players.length < 1;
-    startBtn.textContent = MP.pendingSaveToLoad
-      ? '⚔️ 載入並繼續冒險'
-      : (MP.players.length >= 2 ? '⚔️ 開始冒險' : '⚔️ 單人先行測試');
+    const { readyCount, total, allOnlineReady } = mpLobbyReadiness();
+    startBtn.disabled = !allOnlineReady;
+    startBtn.classList.toggle('is-locked', !allOnlineReady);
+    startBtn.textContent = allOnlineReady
+      ? (MP.pendingSaveToLoad ? '載入並繼續冒險' : '開始遊戲')
+      : '等待準備 ' + readyCount + '/' + total;
   }
 }
 

@@ -123,22 +123,33 @@ vm.runInContext(mainJs, ctx);
   assert(cpp.includes(titleMatch[1]), 'C++ generator title must match index.html');
   console.log('[PASS 0] Version synced:', titleMatch[1]);
 
-  // 1. Mingen mobile animation fix (no double-translate)
+  // 1. Mingen mobile animation fix (no double-translate) & full --mingen-dur duration in normal + fast mode
   assert(!/\.mingen-tf-sigil,\s*\.mingen-tf-wave[\s\S]{0,160}translate:\s*-50%/.test(html), 'Mingen sigil/wave must not have double translate');
   assert(html.includes('@keyframes mingenOldForm') && html.includes('@keyframes mingenNewForm'), 'Mingen dedicated transform keyframes must exist');
-  spawned.length = 0;
-  vm.runInContext(`
-    G = { hero: GAME_DATA.heroes.DES, hp: 80, maxHp: 80, gold: 99, relics: [], deck: [], combat: { enemies: [], kpaBgmStarted: false } };
-    const mingen = { uid: 'm1', id: 'en_elite_kpa', name: '名恩獵手', isMingenVariant: true, mingenAwake: false, hp: 100, maxHp: 100, intent: { cat: 'sleep' } };
-    G.combat.enemies = [mingen];
-    renderCombat = () => {};
-    syncBgmForScreen = () => {};
-    ctxMingenPromise = playMingenAwakening(mingen, actionToken);
-  `, ctx);
-  await runClockUntilIdle();
-  assert.strictEqual(await ctx.ctxMingenPromise, true, 'playMingenAwakening must resolve true');
-  assert(spawned.some(el => el.className.includes('mingen-transformation') && el._removed), 'Mingen overlay must spawn and clean up');
-  console.log('[PASS 1] Mingen awakening animation verified');
+  for (const fastMode of [false, true]) {
+    spawned.length = 0;
+    const tStart = nowMs;
+    vm.runInContext(`{
+      fastModeEnabled = ${fastMode};
+      G = { hero: GAME_DATA.heroes.DES, hp: 80, maxHp: 80, gold: 99, relics: [], deck: [], combat: { enemies: [], kpaBgmStarted: false } };
+      const mingen = { uid: 'm1', id: 'en_elite_kpa', name: '名恩獵手', isMingenVariant: true, mingenAwake: false, hp: 100, maxHp: 100, intent: { cat: 'sleep' } };
+      G.combat.enemies = [mingen];
+      renderCombat = () => {};
+      syncBgmForScreen = () => {};
+      ctxMingenPromise = playMingenAwakening(mingen, actionToken);
+    }`, ctx);
+    await runClockUntilIdle();
+    const elapsed = nowMs - tStart;
+    const expectedDur = fastMode ? 1150 : 1850;
+    assert.strictEqual(await ctx.ctxMingenPromise, true, `playMingenAwakening (fast=${fastMode}) must resolve true`);
+    const ov = spawned.find(el => el.className.includes('mingen-transformation') && el._removed);
+    assert(ov, `Mingen overlay (fast=${fastMode}) must spawn and clean up`);
+    assert.strictEqual(ov.style._p['--mingen-dur'], `${expectedDur}ms`, `Mingen --mingen-dur (fast=${fastMode}) must match expected`);
+    assert(ov.innerHTML.includes('我不信你卷的過我！'), 'Mingen overlay must include callout text');
+    assert.strictEqual(elapsed, expectedDur, `Mingen overlay (fast=${fastMode}) must stay mounted for full --mingen-dur (${expectedDur}ms), not ${elapsed}ms`);
+  }
+  vm.runInContext('fastModeEnabled = false;', ctx);
+  console.log('[PASS 1] Mingen awakening animation verified (normal 1850ms + fast 1150ms)');
 
   // 2. Info popup clamping + hero long-press binding
   assert.strictEqual(vm.runInContext('typeof bindHeroInfo', ctx), 'function', 'bindHeroInfo must exist');

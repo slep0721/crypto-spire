@@ -655,6 +655,11 @@ export class GameRoomController {
           this.sendError(ws, 'INVALID_PHASE', '房間已不在大廳狀態。');
           return;
         }
+        const onlinePlayers = this.room.playerOrder.map(id => this.room.players[id]).filter(p => p && p.online);
+        if (!onlinePlayers.length || !onlinePlayers.every(p => p.ready)) {
+          this.sendError(ws, 'NOT_ALL_READY', '需等待所有玩家點選右側勾勾準備後才能開始遊戲。');
+          return;
+        }
         const providedSeed = Number(msg.seed);
         this.room.seed = Number.isFinite(providedSeed) && providedSeed > 0
           ? (providedSeed >>> 0)

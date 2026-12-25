@@ -156,6 +156,14 @@ test('lobby flow: create, join up to 4, reject 5th, hero select, ready, start ru
     type: 'UPDATE_SETTINGS',
     settings: { ascension: 3, dreadMode: true, endingMode: false, act1Variant: 'human_city' }
   }));
+  for (const c of clients.slice(1)) {
+    await ctrl.handleMessage(c.ws, JSON.stringify({ type: 'SET_READY', ready: true }));
+  }
+  await ctrl.handleMessage(clients[0].ws, JSON.stringify({ type: 'START_RUN' }));
+  assert.equal(clients[0].ws.lastOfType('ERROR')?.code, 'NOT_ALL_READY');
+  assert.equal(ctrl.room.status, 'lobby');
+  assert.equal(ctrl.room.seed, null);
+  await ctrl.handleMessage(clients[0].ws, JSON.stringify({ type: 'SET_READY', ready: true }));
   await ctrl.handleMessage(clients[0].ws, JSON.stringify({ type: 'START_RUN' }));
   for (const c of clients) {
     const started = c.ws.lastOfType('RUN_STARTED');
@@ -171,6 +179,26 @@ test('lobby flow: create, join up to 4, reject 5th, hero select, ready, start ru
   assert.equal(late.closed?.code, 4003);
 });
 
+test('start requires the solo host and every online teammate, ignoring disconnected slots', async () => {
+  const h = createHarness();
+  const ctrl = h.makeController();
+  await ctrl.initRoom('R8NP');
+  const host = h.newSocket('host');
+  const guest = h.newSocket('guest');
+  await ctrl.handleConnect(host, { roomCode: 'R8NP', name: 'Host' });
+  const start = () => ctrl.handleMessage(host, JSON.stringify({ type: 'START_RUN' }));
+  await start();
+  assert.equal(host.lastOfType('ERROR').code, 'NOT_ALL_READY');
+  await ctrl.handleConnect(guest, { roomCode: 'R8NP', name: 'Guest' });
+  await ctrl.handleMessage(host, JSON.stringify({ type: 'SET_READY', ready: true }));
+  await start();
+  assert.equal(ctrl.room.status, 'lobby');
+  await ctrl.handleDisconnect(guest);
+  await start();
+  assert.equal(ctrl.room.status, 'in_run');
+  assert.ok(host.lastOfType('RUN_STARTED'));
+});
+
 test('simultaneous turn ready, dead/offline handling, combat relay, and map vote', async () => {
   const h = createHarness();
   const ctrl = h.makeController();
@@ -183,6 +211,9 @@ test('simultaneous turn ready, dead/offline handling, combat relay, and map vote
   const r2 = await ctrl.handleConnect(p2, { roomCode: 'K7QM', name: 'Ally2', heroId: 'AES' });
   const r3 = await ctrl.handleConnect(p3, { roomCode: 'K7QM', name: 'Ally3', heroId: '3DES' });
 
+  for (const ws of [p1, p2, p3]) {
+    await ctrl.handleMessage(ws, JSON.stringify({ type: 'SET_READY', ready: true }));
+  }
   await ctrl.handleMessage(p1, JSON.stringify({ type: 'START_RUN', seed: 999 }));
 
   // Map vote and host enter node.
@@ -262,6 +293,9 @@ test('hibernation wake-up and reconnect token preserve room state and host snaps
   const r1 = await ctrl.handleConnect(p1, { roomCode: 'W4TZ', name: '房主', heroId: 'AES' });
   const r2 = await ctrl.handleConnect(p2, { roomCode: 'W4TZ', name: '夥伴', heroId: 'DES' });
 
+  for (const ws of [p1, p2]) {
+    await ctrl.handleMessage(ws, JSON.stringify({ type: 'SET_READY', ready: true }));
+  }
   await ctrl.handleMessage(p1, JSON.stringify({ type: 'START_RUN', seed: 4242 }));
   await ctrl.handleMessage(p1, JSON.stringify({
     type: 'HOST_SNAPSHOT',
@@ -383,6 +417,9 @@ test('PLAYER_STATE alive change during in_run re-evaluates TURN_READY_UPDATE', a
   const p2 = h.newSocket('p2');
   await ctrl.handleConnect(p1, { roomCode: 'D2K9', name: 'Host' });
   await ctrl.handleConnect(p2, { roomCode: 'D2K9', name: 'Ally' });
+  for (const ws of [p1, p2]) {
+    await ctrl.handleMessage(ws, JSON.stringify({ type: 'SET_READY', ready: true }));
+  }
   await ctrl.handleMessage(p1, JSON.stringify({ type: 'START_RUN', seed: 99 }));
   await ctrl.handleMessage(p1, JSON.stringify({ type: 'TURN_READY', ready: true }));
   assert.equal(p1.lastOfType('TURN_READY_UPDATE').allAliveReady, false);

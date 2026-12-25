@@ -474,6 +474,26 @@ async function waitForDevTools(port, timeoutMs = 15000) {
           if (startR.top < 0 || startR.bottom > window.innerHeight + 1 || startR.height === 0) issues.push('lobby-start-out-of-view');
           if (readyR.top < 0 || readyR.bottom > window.innerHeight + 1 || readyR.height === 0) issues.push('lobby-ready-out-of-view');
 
+          const lobbyParts = ['#mp-btn-start', '#mp-btn-ready', '#mp-room-view .mp-ribbon-left',
+            '#mp-room-code-badge', '.mp-squad-head', '#mp-player-grid', '#mp-btn-invite',
+            '#mp-hero-info-card', '#mp-asc-capsule', '#mp-stone-row'];
+          const boxes = lobbyParts.map(sel => document.querySelector(sel).getBoundingClientRect());
+          boxes.forEach((box, i) => {
+            if (!box.width || !box.height || box.left < -0.5 || box.top < -0.5 ||
+                box.right > innerWidth + 0.5 || box.bottom > innerHeight + 0.5) {
+              issues.push('lobby-out-of-view:' + lobbyParts[i]);
+            }
+            for (let j = 0; j < i; j++) {
+              if (overlaps(box, boxes[j])) issues.push('lobby-overlap:' + lobbyParts[i] + '/' + lobbyParts[j]);
+            }
+          });
+          if (document.querySelectorAll('#mp-stone-row .stone-btn svg').length !== 3 ||
+              document.querySelectorAll('.mp-stone-pips .mp-pip svg').length !== MP.players.length ||
+              !document.querySelector('.mp-pip.is-me.is-ready') || !document.querySelector('.mp-pip.is-ally')) {
+            issues.push('lobby-missing-stones-or-pips');
+          }
+          if (!document.getElementById('btn-fs-float').classList.contains('hide')) issues.push('lobby-fullscreen-visible');
+
           // 12b: 4-player map bar buttons never clipped & single-row on desktop (B4)
           showScreen('scr-map');
           MP.votes = { p1: Object.keys(G.map.nodes)[0] };

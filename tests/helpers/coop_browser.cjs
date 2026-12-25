@@ -61,7 +61,8 @@ module.exports = async function verifyCoop(cdp) {
   }
   await until('MP.players.length===2');
   await client(1,'mpToggleReady()');
-  await until('MP.players[1].ready');
+  await client(0,'mpToggleReady()');
+  await until('MP.players.length===2 && MP.players.every(p=>p.ready)');
   await client(0,'mpStartRun()');
   await until('G?.isMultiplayer && currentScreenId==="scr-neow"');
   for (let i = 0; i < 2; i++) {

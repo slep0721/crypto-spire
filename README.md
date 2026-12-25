@@ -15,20 +15,19 @@
 | 平台 | 連結與說明 |
 |---|---|
 | 🌐 **網頁版（免安裝）** | [https://slep0721.github.io/crypto-spire/](https://slep0721.github.io/crypto-spire/) |
-| 🪟 **Windows 獨立執行版** | [下載 v1.4.3 (`CryptoSpire-v1.4.3-Windows.zip`)](https://github.com/slep0721/crypto-spire/releases/tag/v1.4.3) — 解壓後雙擊 `CryptoSpire.exe` 即可遊玩 |
-| 📱 **Android 手機版** | [下載 v1.4.3 (`CryptoSpire-v1.4.3.apk`)](https://github.com/slep0721/crypto-spire/releases/tag/v1.4.3) |
+| 🪟 **Windows 獨立執行版** | [下載 v1.5.0 (`CryptoSpire-v1.5.0-Windows.zip`)](https://github.com/slep0721/crypto-spire/releases/tag/v1.5.0) — 解壓後雙擊 `CryptoSpire.exe` 即可遊玩 |
+| 📱 **Android 手機版** | [下載 v1.5.0 (`CryptoSpire-v1.5.0.apk`)](https://github.com/slep0721/crypto-spire/releases/tag/v1.5.0) |
 
 ---
 
-## v1.5.0-beta 預覽更新（聯機合作模式 Beta）
+## v1.5.0 正式版更新（多人聯機合作模式 & 選角介面大改版）
 
-> 🧪 Beta 預覽版（分支 `feat/coop-v15`）：可至 [GitHub Releases (`v1.5.0-beta`)](https://github.com/slep0721/crypto-spire/releases/tag/v1.5.0-beta) 下載 Windows / Android 測試包。
-
-- **多人聯機戰鬥與特殊事件同步（支援 2～4 人）**：統一房主與隊友的倒下／復活／團滅（`RUN_ENDED`）與回大廳再戰（`RESTART_LOBBY`）流程；補齊進階 Lv.5 雙重 Boss 第二階段倍率與廣播、敵方回合動畫／中毒結算（`ENEMY_TURN_RESULT`），以及偶劇師分裂、巨像眩暈、日蝕覺醒等邊界同步。
-- **聯機專屬卡與藥水投擲**：移除消耗能量的直接援護按鈕，僅保留丟藥水給隊友（`pot_regen` 可復活倒下隊友），並為三大職業各新增 3 張僅限聯機牌池出現的協同卡牌（DES 易傷／姿態、3DES 虛弱／共鳴要塞敏捷與格擋共享、AES 運算力與回能量子糾纏）。
-- **STS2 風格多人 SL 存檔與斷線重連**：獨立 `cs_mp_save_v1` 多人存檔與 `sessionStorage`／`localStorage` 斷線重連（支援 `HOST_SNAPSHOT` 還原、開房讀取存檔與槽位認領），不影響單人存檔。
-- **非戰鬥房間互動與地圖投票**：營火協助隊友回血、寶箱共同選遺物與衝突平手分配、問號事件與商店動態廣播；地圖節點改為全員線上投票後自動結算（多數決＋平手隨機，並保留房主防掛機結算按鈕）。
-- **大廳設定補齊與行動端排版最佳化**：新增大廳改名、恐懼模式與終幕模式切換；調整手機橫豎屏 `#mp-combat-bar` 與 `#mp-map-bar` 排版避免遮擋手牌與敵人意圖。
+- **全新 *Slay the Spire 2* 風格選角與多人大廳介面**：多人房間直接沿用單人選角全螢幕立繪、角色資訊卡與石碑切換，左上顯示極簡小隊成員與「邀請好友」一鍵複製連結、右上僅顯示 4 碼房號、移除大廳對話氣泡與多餘工具列；單人選角畫面同步升級為一致的暗墨玻璃資訊卡與難度膠囊。
+- **全員勾選準備開局規則**：前後端同步驗證，待房間內所有線上玩家（含房主）皆點選右側勾勾準備後，房主才可解鎖並開始遊戲。
+- **多人聯機戰鬥與特殊事件同步（支援 2～4 人）**：統一房主與隊友的倒下／復活／團滅（`RUN_ENDED`）與回大廳再戰（`RESTART_LOBBY`）流程；補齊進階 Lv.5 雙重 Boss 第二階段倍率與廣播、敵方回合動畫／中毒結算，以及偶劇師分裂、巨像眩暈、日蝕覺醒等邊界同步。
+- **聯機專屬卡與藥水投擲**：支援將藥水投擲給隊友（`pot_regen` 可復活倒下隊友），並為三大職業各新增 3 張僅限聯機牌池出現的協同卡牌。
+- **STS2 風格多人 SL 存檔與斷線重連**：獨立 `cs_mp_save_v1` 多人存檔與斷線重連（支援 `HOST_SNAPSHOT` 還原、開房讀取存檔與槽位認領），與單人存檔完全隔離。
+- **非戰鬥房間互動與地圖投票**：營火協助隊友回血、寶箱共同選遺物與衝突平手分配、問號事件與商店動態廣播；地圖節點全員線上投票後自動結算（多數決＋平手隨機，並保留房主防掛機結算按鈕）。
 
 ## v1.4.3 更新
 
