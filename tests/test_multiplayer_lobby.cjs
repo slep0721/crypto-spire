@@ -101,6 +101,7 @@ assert.ok(scriptMatch, 'Missing <script> block');
 
 const sentPackets = [];
 const sandbox = {
+  TextEncoder,
   console,
   Math,
   Date,
@@ -303,11 +304,18 @@ sandbox.mpRenderLobby();
 sandbox.mpStartRun();
 assert.strictEqual(sentPackets.length, 0);
 assert.ok(!ctx.MP.pendingResumeEmit);
+ctx.MP.players = [host, readyAlly];
+sandbox.mpRenderLobby();
+assert.equal(start.disabled, true);
+assert.match(start.textContent, /超過存檔槽位/);
+sandbox.mpStartRun();
+assert.ok(!ctx.MP.pendingResumeEmit);
+assert.equal(sentPackets.length, 0);
 ctx.MP.players = [host];
 sandbox.mpRenderLobby();
 assert.strictEqual(start.textContent, '載入並繼續冒險');
 sandbox.mpStartRun();
-assert.deepStrictEqual(sentPackets, [{ type: 'START_RUN', seed: 123 }]);
+assert.deepStrictEqual(sentPackets, [{ type: 'START_RUN', seed: 123, resumeHeroes: { [host.playerId]: host.heroId } }]);
 ctx.MP.pendingSaveToLoad = ctx.MP.pendingResumeEmit = null;
 sandbox.mpRenderLobby();
 assert.strictEqual(getEl('mp-squad-title').textContent, '你目前是唯一的玩家！');

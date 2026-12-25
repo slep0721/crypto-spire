@@ -227,7 +227,7 @@ export class GameRoomController {
     for (const id of room.playerOrder || []) {
       const p = room.players[id];
       if (!p) continue;
-      const isReady = !!p.state?.turnReady;
+      const isReady = !!p.online && p.state?.alive !== false && !!p.state?.turnReady;
       readyMap[id] = isReady;
       if (!p.online) {
         offlineCount++;
@@ -247,7 +247,7 @@ export class GameRoomController {
     const sockets = this.getWebSockets();
     for (const ws of sockets) {
       const att = getAttachment(ws);
-      if (att && att.playerId === playerId) return ws;
+      if (att && !att.replaced && att.playerId === playerId) return ws;
     }
     return null;
   }
@@ -270,7 +270,7 @@ export class GameRoomController {
     const payload = typeof message === 'string' ? message : JSON.stringify(message);
     for (const ws of this.getWebSockets()) {
       const att = getAttachment(ws);
-      if (excludePlayerId && att?.playerId === excludePlayerId) continue;
+      if (att?.replaced || (excludePlayerId && att?.playerId === excludePlayerId)) continue;
       safeSend(ws, payload);
     }
   }
@@ -347,6 +347,7 @@ export class GameRoomController {
           safeClose(otherWs, 4001, 'Replaced by reconnect');
         }
       }
+      if (existing.state) existing.state.turnReady = false;
       existing.online = true;
       if (params.name) existing.name = sanitizeName(params.name, existing.name);
       if (this.room.status === 'lobby' && params.heroId) {
@@ -429,7 +430,7 @@ export class GameRoomController {
     }
     this.broadcastRoomUpdate();
 
-    if (isRejoin && this.room.status === 'in_run' && player.playerId === this.room.hostId) {
+    if (isRejoin && this.room.status === 'in_run') {
       this.broadcast({ type: 'TURN_READY_UPDATE', ...this.computeTurnReadySnapshot(this.room) });
     }
     return {
@@ -504,6 +505,7 @@ export class GameRoomController {
     if (currentWs && currentWs !== ws) return;
 
     player.online = false;
+    if (player.state) player.state.turnReady = false;
     if (this.room.status === 'lobby') {
       player.ready = false;
     }
@@ -660,6 +662,13 @@ export class GameRoomController {
           this.sendError(ws, 'NOT_ALL_READY', '需等待所有玩家點選右側勾勾準備後才能開始遊戲。');
           return;
         }
+        // A lobby member could join or leave while the host is starting a saved run.
+        const heroes = msg.resumeHeroes;
+        if (heroes && (Object.keys(heroes).length !== this.room.playerOrder.length ||
+            this.room.playerOrder.some(id => typeof heroes[id] !== 'string'))) {
+          this.sendError(ws, 'ROSTER_CHANGED', '房間成員已變動，請重新確認存檔槽位。');
+          return;
+        }
         const providedSeed = Number(msg.seed);
         this.room.seed = Number.isFinite(providedSeed) && providedSeed > 0
           ? (providedSeed >>> 0)
@@ -673,6 +682,10 @@ export class GameRoomController {
         for (const id of this.room.playerOrder) {
           const p = this.room.players[id];
           if (!p) continue;
+          if (heroes) {
+            p.heroId = sanitizeHeroId(heroes[id]);
+            this.syncSocketAttachment(id);
+          }
           p.ready = false;
           p.state = defaultPlayerState(p.heroId);
         }
@@ -761,6 +774,7 @@ export class GameRoomController {
       }
 
       case 'TURN_READY': {
+        if (this.room.status !== 'in_run' || !player.online || player.state?.alive === false) return;
         const ready = !!msg.ready;
         player.state = sanitizePlayerState({ ...player.state, turnReady: ready }, player.state);
         await this.saveRoom();

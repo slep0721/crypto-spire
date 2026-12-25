@@ -318,6 +318,7 @@ function assertEventOpening(client, data) {
     assert.equal(snapshot.phase, 'neow');
     const resumed = makeSandbox();
     resumed.setup(false);
+    resumed.ref.MP.room.status = 'lobby';
     resumed.sandbox.mpHandleRoomEvent({ event: 'MP_SAVE_ROSTER', fromPlayerId: 'p1', payload: { roster: snapshot.roster, assignments: {} } });
     resumed.sandbox.mpHandleServerMessage({ type: 'RUN_STARTED', seed: 123 });
     assert.ok(!resumed.sent.some(m => m.event === 'PLAYER_SAVE_SYNC'));
@@ -1180,6 +1181,21 @@ function assertEventOpening(client, data) {
     }
   }
 
+  // A short reconnect cannot rewind a guest already in the next act.
+  for (const act of [2, 3]) {
+    const host = makeSandbox(), guest = makeSandbox();
+    const H = startCheckpointRun(host, true), P = startCheckpointRun(guest, false);
+    H.act = act - 1;
+    host.sandbox.mpSaveRoomCheckpoint('loot', {});
+    Object.assign(P, { act, floor: 0, currentNodeId: null });
+    guest.sandbox.openMainMap(true);
+    guest.sent.length = 0;
+    rejoinRun(guest, host.ref.MP.lastSaveSnapshot);
+    assert.equal(guest.ref.getG(), P);
+    assert.equal(guest.ref.getScreen(), 'scr-map');
+    assert.equal(guest.sent.find(m => m.event === 'PLAYER_SAVE_SYNC').payload.checkpoint.act, act);
+  }
+
   // The host may reach an act map before or after the guest.
   for (const act of [2, 3]) {
     const host = makeSandbox(), guest = makeSandbox();
@@ -1247,6 +1263,24 @@ function assertEventOpening(client, data) {
   }
 
   // Only the five route, combat and multi-round events wait for votes.
+  // A guest still watching a transition may skip a whole combat.
+  {
+    const guest = makeSandbox();
+    const G = startCheckpointRun(guest, false);
+    const { sandbox: s, ref: { MP } } = guest;
+    s.showScreen('scr-tower-epilogue');
+    s.mpHandleServerMessage({ type: 'NODE_ENTERED', act: 3, nodeId: 'first' });
+    s.mpHandleCombatEvent({ event: 'COMBAT_INIT', fromPlayerId: 'p1',
+      payload: { act: 3, nodeId: 'first', combatSeed: 77 } });
+    assert.equal(MP.queuedCombatInit.nodeId, 'first');
+    s.mpHandleServerMessage({ type: 'NODE_ENTERED', act: 3, nodeId: 'rest' });
+    assert.equal(MP.queuedCombatInit, null);
+    MP.queuedCombatInit = { act: G.act + 1, nodeId: G.currentNodeId };
+    s.startCombatFromSnapshot = () => assert.fail('stale combat');
+    s.startPartyEncounter();
+    assert.ok(MP.waitingCombatInit && !MP.queuedCombatInit);
+  }
+
   const sharedEvents = ['ev_black_poodle', 'ev_beast_arena', 'ev_face_fear', 'ev_hc_sewer_gate', 'ev_royal_bath'];
   for (const eventId of sharedEvents) {
     const host = makeSandbox(), guest = makeSandbox();
@@ -1315,6 +1349,24 @@ function assertEventOpening(client, data) {
       if (host.sandbox.mpDrawEventAction(d.candidates, seed).action === actions[1]) minority++;
     }
     assert.ok(Math.abs(minority / 3000 - 1 / actions.length) < 0.035);
+  }
+  {
+    const host = makeSandbox();
+    startCheckpointRun(host, true).hp = 40;
+    const { sandbox: s, ref: { MP } } = host;
+    s.openEventFromId('ev_royal_bath');
+    const key = MP.eventVote.key;
+    let finish;
+    s.mpPlayEventLotteryAnimation = (_, done) => { finish = done; };
+    s.mpApplyEventDecision({ ...key, votes: {}, action: 'bath_soak', isLottery: true });
+    const early = { ...key, voteRound: 1, action: 'leave' };
+    assert.equal(s.mpReceiveEventVote('p2', { ...early, voteRound: 2 }), false);
+    assert.equal(s.mpReceiveEventVote('p2', { ...early, nodeId: 'elsewhere' }), false);
+    assert.ok(s.mpReceiveEventVote('p2', early));
+    finish();
+    assert.equal(MP.eventVote.votes.p2, 'leave');
+    assert.ok(s.mpReceiveEventVote('p1', early));
+    assert.equal(host.sent.findLast(m => m.event === 'EVENT_DECISION').payload.voteRound, 1);
   }
   {
     const host = makeSandbox(), guest = makeSandbox();
@@ -1568,6 +1620,21 @@ function assertEventOpening(client, data) {
     const opening = host.ref.MP.lastSaveSnapshot;
     assert.equal(opening.phase, 'event');
     assert.equal(opening.roster[0].gold, 90);
+    if (action !== 'poodle_fight') {
+      const screen = host.ref.getScreen();
+      online();
+      assert.equal(host.ref.getScreen(), screen);
+      assert.ok(!host.sent.some(m => m.event === 'MP_RESUME_RUN'));
+      assert.equal(relay('EVENT_VOTE_STATE').toPlayerId, 'p2');
+      if (action === 'poodle_adopt') {
+        guest.ref.setG(null);
+        rejoinRun(guest, opening);
+        guest.sandbox.mpHandleRoomEvent(relay('EVENT_VOTE_STATE'));
+        assert.ok(guest.ref.getG().relics.includes('rel_black_poodle'));
+        assert.equal(guest.ref.MP.eventVote, null);
+        continue;
+      }
+    }
     if (action === 'guest_first' || action === 'arena_flee') {
       host.ref.setG(null);
       rejoinRun(host, opening);
@@ -1746,10 +1813,17 @@ function assertEventOpening(client, data) {
     );
     assert.ok(relicChecks(offer.relicIds));
     host.sandbox.openChestRoom(host.sandbox.generateChestLoot());
+    host.sandbox.mpPickChestRelic(offer.relicIds[0]);
     const chest = host.ref.MP.lastSaveSnapshot;
+    ally.sandbox.openChestRoom(ally.sandbox.generateChestLoot());
+    rejoinRun(ally, chest);
+    assert.equal(ally.ref.MP.chestOffer.nodeId, offer.nodeId);
+    assert.equal(ally.ref.MP.chestPicks.p1, offer.relicIds[0]);
     host.sandbox.mpRestoreFromSnapshot(chest);
     assert.deepEqual(JSON.parse(JSON.stringify(host.ref.MP.chestOffer)), offer);
-    host.sandbox.mpResolveChestOffer();
+    assert.equal(host.ref.MP.chestPicks.p1, offer.relicIds[0]);
+    host.sandbox.mpHandleRoomEvent({ event: 'CHEST_PICK', fromPlayerId: 'p2',
+      payload: { nodeId: offer.nodeId, relicId: offer.relicIds[1] } });
     const result = host.sent.findLast(m => m.event === 'CHEST_RESULT');
     ally.sandbox.mpHandleRoomEvent({ ...result, fromPlayerId: 'p1' });
     const guestLoot = ally.sent.findLast(m => m.event === 'PLAYER_SAVE_SYNC');
@@ -1765,6 +1839,64 @@ function assertEventOpening(client, data) {
     assert.equal(ally.ref.getScreen(), 'scr-loot');
     assert.equal(ally.ref.getG().gold, gold);
     assert.equal(JSON.stringify(ally.ref.getG().lootState), opening);
+    const offline = makeSandbox();
+    startCheckpointRun(offline, false);
+    const saved = JSON.parse(JSON.stringify(host.ref.MP.lastSaveSnapshot));
+    const absent = saved.roster.find(p => p.playerId === 'p2');
+    absent.checkpoint = { act: saved.act, nodeId: 'previous', phase: 'map' };
+    delete absent.lootState;
+    offline.sandbox.mpRestoreFromSnapshot(saved);
+    assert.equal(offline.ref.getScreen(), 'scr-loot');
+    const items = offline.ref.getG().lootState.items;
+    assert.equal(items[0].amount, offer.goldAmt);
+    assert.equal(items[1].relicId, result.payload.assignments.p2);
+    absent.checkpoint.nodeId = saved.currentNodeId;
+    offline.sandbox.mpRestoreFromSnapshot(saved);
+    assert.equal(offline.ref.getScreen(), 'scr-map');
+  }
+
+  // Slot swaps update both heroes. Unassigned players cannot inherit the host.
+  {
+    const host = makeSandbox(), guest = makeSandbox();
+    startCheckpointRun(host, true);
+    host.sandbox.mpSaveRoomCheckpoint('map');
+    const snap = host.ref.MP.lastSaveSnapshot;
+    const { MP } = host.ref;
+    guest.setup(false);
+    guest.ref.MP.room.status = MP.room.status = 'lobby';
+    MP.pendingSaveToLoad = snap;
+    host.sandbox.mpBroadcastSaveRoster();
+    host.sandbox.mpClaimSaveSlot(1);
+    const roster = host.sent.findLast(m => m.event === 'MP_SAVE_ROSTER');
+    guest.sandbox.mpHandleRoomEvent({ ...roster, fromPlayerId: 'p1' });
+    assert.equal(host.sent.findLast(m => m.type === 'SELECT_HERO').heroId, 'AES');
+    assert.equal(guest.sent.findLast(m => m.type === 'SELECT_HERO').heroId, 'DES');
+    const remapped = host.sandbox.mpReassignSnapshot(snap, MP.saveSlotAssignments);
+    assert.equal(remapped.roster[0].heroId, 'AES');
+    guest.ref.MP.playerId = 'extra';
+    assert.equal(guest.sandbox.mpRestoreFromSnapshot(remapped), false);
+  }
+
+  // Leaving during the lottery pause must cancel callbacks and pending uploads.
+  for (const exit of ['mpReturnToLobbyFromRun', 'mpSaveAndQuit', 'mpRoomClosed', 'mpLeaveRoom']) {
+    const host = makeSandbox();
+    startCheckpointRun(host, true);
+    const { sandbox: s, ref: { MP } } = host;
+    const timer = s.setTimeout(() => assert.fail('stale lottery'), 420);
+    MP._eventLotteryCancel = () => s.clearTimeout(timer);
+    s.mpShowEmote('p2', 'hi');
+    s.mpPersistAndUploadSnapshot(MP.lastSaveSnapshot, true);
+    let stopped = 0;
+    s.skipCreditsRoll = s.stopWangVoice = s.stopLeeVoice = () => stopped++;
+    s[exit]();
+    assert.ok(stopped >= 3);
+    assert.equal(MP.snapshotUploadTimer, null);
+    assert.equal(MP._eventLotteryCancel, null);
+    assert.deepEqual(Object.keys(MP.emotes), []);
+    host.sent.length = 0;
+    s.mpRenderLobby = () => assert.fail('stale emote');
+    for (const delay of [100, 420, 2800]) host.runTimeouts(delay);
+    assert.ok(!host.sent.some(m => m.type === 'HOST_SNAPSHOT'));
   }
 
   // Byte budgets count UTF-8 and preserve the resume phase when using targeted relays.
@@ -1781,6 +1913,9 @@ function assertEventOpening(client, data) {
     assert.equal(relay.toPlayerId, 'p2');
     assert.equal(relay.payload.snapshot.phase, 'loot');
     assert.ok(Buffer.byteLength(JSON.stringify(relay), 'utf8') <= 64 * 1024);
+    snap.roster[1].padding = '中'.repeat(22000);
+    assert.equal(host.sandbox.mpResumeMessages(snap), null);
+    delete snap.roster[1].padding;
     snap.roster[0].padding = '中'.repeat(45000);
     host.sandbox.mpPersistAndUploadSnapshot(snap);
     assert.ok(!host.sent.some(m => m.type === 'HOST_SNAPSHOT'));

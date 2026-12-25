@@ -36,11 +36,11 @@ wss://<worker-host>/ws/<ROOM_CODE>?name=<nickname>&hero=<DES|3DES|AES>&pid=<opti
 | `SELECT_HERO` | Any (lobby) | `heroId` (`DES`/`3DES`/`AES`) | Choose character (duplicates allowed) |
 | `SET_READY` | Any (lobby) | `ready: boolean` | Toggle lobby ready flag |
 | `UPDATE_SETTINGS` | Host (lobby) | `settings: { ascension, dreadMode, endingMode, act1Variant }` | Update run settings |
-| `START_RUN` | Host (lobby) | `seed?` | Start run; broadcasts shared RNG seed |
+| `START_RUN` | Host (lobby) | `seed?`, `resumeHeroes?: Record<playerId, heroId>` | Start a run with a shared seed. On resume, assign each player's saved hero before broadcasting the roster. A mismatched roster returns `ROSTER_CHANGED` and leaves the room in the lobby. |
 | `MAP_VOTE` | Any | `nodeId` (empty clears) | Vote next node on shared map |
 | `ENTER_NODE` | Host | `nodeId, floor, act, roomKind, payload?` | Advance entire party to room & clear votes |
 | `PLAYER_STATE` | Any | `state: { hp, maxHp, block, energy, maxEnergy, gold, deckSize, alive, turnReady, statusSummary, heroNote?, screen?, nodeId? }` | Sync teammate HUD bar |
-| `TURN_READY` | Any | `ready: boolean` | Toggle End Turn readiness |
+| `TURN_READY` | Online, living player in a run | `ready: boolean` | Toggle End Turn readiness. Disconnecting or reconnecting clears the player's flag and broadcasts the updated counts. |
 | `RESET_TURN_READY` | Host | — | Reset all turn-ready flags |
 | `COMBAT_RELAY` | Any | `event, payload?, toPlayerId?, echo?` | Host-authoritative combat messages |
 | `ROOM_EVENT_RELAY` | Any | `event, payload?, toPlayerId?, echo?` | Campfire mend, chest relic pick, events |

@@ -384,6 +384,45 @@ test('hibernation wake-up and reconnect token preserve room state and host snaps
   assert.equal(await h.storage.get('room'), undefined);
 });
 
+test('replacement sockets, guest readiness and resume heroes survive reconnects', async () => {
+  const h = createHarness();
+  const ctrl = h.makeController();
+  await ctrl.initRoom('K7QM');
+  const host = h.newSocket('host'), guest = h.newSocket('guest');
+  const send = (ws, msg) => ctrl.handleMessage(ws, JSON.stringify(msg));
+  await ctrl.handleConnect(host, { roomCode: 'K7QM' });
+  const { playerId, reconnectToken: token } = await ctrl.handleConnect(guest, { roomCode: 'K7QM' });
+  for (const ws of [host, guest]) await send(ws, { type: 'SET_READY', ready: true });
+  await send(host, { type: 'START_RUN', resumeHeroes: { p1: 'AES' } });
+  assert.equal(host.lastOfType('ERROR').code, 'ROSTER_CHANGED');
+  assert.equal(ctrl.room.status, 'lobby');
+  await send(host, { type: 'START_RUN', resumeHeroes: { p1: 'AES', p2: '3DES' } });
+  assert.deepEqual(guest.lastOfType('RUN_STARTED').players.map(p => p.heroId), ['AES', '3DES']);
+
+  // Keep the replaced socket visible until the close handshake completes.
+  guest.close = () => {};
+  const next = h.newSocket('replacement');
+  const reconnect = ws => ctrl.handleConnect(ws, { roomCode: 'K7QM', playerId, token });
+  await reconnect(next);
+  await ctrl.handleDisconnect(guest);
+  await send(host, { type: 'COMBAT_RELAY', event: 'ALLY_SUPPORT', toPlayerId: playerId });
+  assert.equal(next.lastOfType('COMBAT_EVENT').event, 'ALLY_SUPPORT');
+  assert.equal(guest.lastOfType('COMBAT_EVENT'), null);
+  await send(next, { type: 'TURN_READY', ready: true });
+  next.close(1006);
+  await ctrl.handleDisconnect(next);
+  assert.equal(ctrl.room.players[playerId].online, false);
+  assert.equal(ctrl.room.players[playerId].state.turnReady, false);
+  assert.equal(host.lastOfType('TURN_READY_UPDATE').readyMap[playerId], false);
+  const back = h.newSocket('back');
+  await reconnect(back);
+  assert.equal(host.lastOfType('TURN_READY_UPDATE').aliveOnlineCount, 2);
+  assert.equal(back.lastOfType('TURN_READY_UPDATE').readyMap[playerId], false);
+  await send(back, { type: 'PLAYER_STATE', state: { alive: false } });
+  await send(back, { type: 'TURN_READY', ready: true });
+  assert.equal(ctrl.room.players[playerId].state.turnReady, false);
+});
+
 test('unoccupied room expires on the empty room TTL', async () => {
   const h = createHarness();
   const ctrl = h.makeController();
