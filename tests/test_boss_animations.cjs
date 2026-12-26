@@ -2,7 +2,7 @@ const fs = require('fs');
 const vm = require('vm');
 const assert = require('assert');
 
-const html = fs.readFileSync(require('path').resolve(__dirname, '..', 'index.html'), 'utf8');
+const html = fs.readFileSync(require('path').resolve(__dirname, '..', 'crypto_spire.html'), 'utf8');
 const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]);
 const mainJs = scripts.reduce((a, b) => (b.length > a.length ? b : a), '');
 
@@ -223,7 +223,105 @@ vm.runInContext(mainJs, ctx);
   assert(spawned.every(el => el._removed), 'All hitEnemy-triggered boss animations must clean up');
   console.log('PASS 5: hitEnemy triggers localized colossus_stagger, ddos_critical, and twin_eclipse cleanly');
 
-  console.log('\nALL 5 BOSS ANIMATION TEST SUITES PASSED!');
+  // 6. Bug 5: Primordial Wang stays visible at 0 HP until dissolve animation plays, never disappearing then popping back
+  assert(html.includes("if (token === actionToken) bossEl.classList.add('wang-dissolved-gone');\r\n      bossEl.classList.remove('wang-dissolving');") ||
+         html.includes("if (token === actionToken) bossEl.classList.add('wang-dissolved-gone');\n      bossEl.classList.remove('wang-dissolving');"),
+         'playWangDissolveAnimation must add wang-dissolved-gone before removing wang-dissolving');
+  assert(html.includes("const pendingWangDissolve = C.kind === 'primordial_boss' && !C._wangDissolvePlayed"),
+         'playCard must skip dead delay when primordial Wang dissolve is pending');
+
+  const wangEl = makeEl('enemy-wang_test');
+  const wangIntent = makeEl(); wangIntent.className = 'enemy-intent intent-attack'; wangIntent.innerHTML = '<span>10</span>';
+  const wangHpFill = makeEl(); wangHpFill.style = { width: '50%', setProperty() {}, removeProperty() {} };
+  const wangPoison = makeEl(); wangPoison.style = { width: '10%', setProperty() {}, removeProperty() {} };
+  const wangHpTxt = makeEl(); wangHpTxt.textContent = '333/666';
+  const wangBlkSh = makeEl(); wangBlkSh.classList.add('show');
+  const wangHpWrap = makeEl();
+  wangHpWrap.querySelector = (sel) => ({
+    '.unit-hp-fill': wangHpFill, '.unit-hp-poison': wangPoison,
+    '.unit-hp-txt': wangHpTxt, '.hp-block-shield': wangBlkSh
+  }[sel] || makeEl());
+  const wangBadges = makeEl(); wangBadges.innerHTML = '<span>buff</span>';
+  wangEl.querySelector = (sel) => ({
+    '.enemy-intent': wangIntent, '.unit-hp-wrap': wangHpWrap, '.unit-badges': wangBadges
+  }[sel] || makeEl());
+  const ew = makeEl('enemies-wrap');
+  ew.dataset.uids = 'wang_test';
+  elMap.set('enemies-wrap', ew);
+  elMap.set('enemy-wang_test', wangEl);
+  elMap.set('hero-mech-bar', makeEl('hero-mech-bar'));
+  elMap.set('hero-unit', makeEl('hero-unit'));
+  elMap.set('hero-hp-wrap', makeEl('hero-hp-wrap'));
+  elMap.set('hero-hp-fill', makeEl('hero-hp-fill'));
+  elMap.set('hero-hp-poison', makeEl('hero-hp-poison'));
+  elMap.set('hero-hp-txt', makeEl('hero-hp-txt'));
+  elMap.set('hero-block-shield', makeEl('hero-block-shield'));
+  elMap.set('hero-block-val', makeEl('hero-block-val'));
+  elMap.set('battle-stage', makeEl('battle-stage'));
+  elMap.set('combat-pet', makeEl('combat-pet'));
+  elMap.set('pet-sprite', makeEl('pet-sprite'));
+  elMap.set('pet-intent', makeEl('pet-intent'));
+  elMap.set('pet-health', makeEl('pet-health'));
+  elMap.set('hand-fan', makeEl('hand-fan'));
+  elMap.set('energy-orb', makeEl('energy-orb'));
+  elMap.set('draw-cnt', makeEl('draw-cnt'));
+  elMap.set('disc-cnt', makeEl('disc-cnt'));
+  elMap.set('exh-cnt', makeEl('exh-cnt'));
+  elMap.set('btn-exhaust-pile', makeEl('btn-exhaust-pile'));
+  elMap.set('hero-badges', makeEl('hero-badges'));
+  vm.runInContext(`
+    G = { hero: { id: '3DES' }, hp: 70, maxHp: 78, relics: [], potions: [], deck: [], combat: {
+      kind: 'primordial_boss', turnNum: 1, energy: 3, block: 0, poison: 0, vuln: 0, weak: 0, frail: 0,
+      intangible: 0, artifact: 0, tdesStage: 0, tdesHealed: false, powerTdesEternal: 0,
+      hand: [], drawPile: [], discardPile: [], exhaustPile: [], aesSlots: [], aesMaxSlots: 3, aesFocus: 0,
+      enemies: [{ uid: 'wang_test', id: 'en_primordial_wang', name: '原初之王:王條悟', hp: 0, maxHp: 666,
+        block: 0, str: 0, vuln: 0, weak: 0, poison: 0, artifact: 0, intangible: 0,
+        intent: { cat: 'attack', baseDamage: 10, hits: 1, label: '10' } }],
+      _wangDissolvePlayed: false
+    } };
+    renderCombat();
+  `, ctx);
+  assert(!wangEl.classList.contains('enemy-dead'), 'Defeated Wang must stay visible before dissolve');
+  assert.strictEqual(wangIntent.innerHTML, '', 'Defeated Wang intent must be cleared');
+  assert.strictEqual(wangHpTxt.textContent, '0/666', 'Defeated Wang HP text must show 0/666');
+  assert.strictEqual(vm.runInContext(`isEnemyTargetable(G.combat.enemies[0])`, ctx), false, 'Defeated Wang must not be targetable');
+  wangEl.classList.add('wang-dissolving');
+  vm.runInContext(`G.combat._wangDissolvePlayed = true; renderCombat();`, ctx);
+  assert(wangEl.classList.contains('wang-dissolving') && !wangEl.classList.contains('enemy-dead'),
+         'renderCombat mid-dissolve must preserve wang-dissolving');
+  wangEl.classList.add('wang-dissolved-gone');
+  wangEl.classList.remove('wang-dissolving');
+  vm.runInContext(`renderCombat();`, ctx);
+  assert(wangEl.classList.contains('enemy-dead'), 'Defeated Wang must receive enemy-dead after dissolve finishes');
+  console.log('PASS 6: Primordial Wang death transitions directly to dissolve with no hide/reappear flash');
+
+  // 7. Bug 4: Card exhaust-selection modal avoids backdrop flash, duplicate SVG IDs, and stale hand
+  assert(html.includes('#card-modal.open { animation: none; }'),
+         '#card-modal.open must disable full-screen stsScreenFade backdrop flash');
+  assert(html.includes('#card-modal.open .modal-inner { animation: stsPopIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) both; }'),
+         '#card-modal.open .modal-inner must use fill-mode both');
+  const dupCheck = vm.runInContext(`(() => {
+    const a = uniquifySvgIds(getCardArtSVG('tdes_c_bash'));
+    const b = uniquifySvgIds(getCardArtSVG('tdes_c_bash'));
+    const ids = s => [...s.matchAll(/\\bid="([^"]+)"/g)].map(m => m[1]);
+    const refs = s => [...s.matchAll(/url\\(#([^)]+)\\)/g)].map(m => m[1]);
+    const aIds = ids(a), bIds = ids(b);
+    const sa0 = getDungeonSceneSVG('0'), sa1 = getDungeonSceneSVG('1');
+    return {
+      aHasIds: aIds.length > 0,
+      cardDisjoint: aIds.every(id => !bIds.includes(id)),
+      aRefsMatch: refs(a).every(r => aIds.includes(r)),
+      sceneDisjoint: ids(sa0).every(id => !ids(sa1).includes(id)),
+      sceneRefsMatch: refs(sa0).every(r => ids(sa0).includes(r))
+    };
+  })()`, ctx);
+  assert(dupCheck.aHasIds && dupCheck.cardDisjoint && dupCheck.aRefsMatch, 'Card SVG IDs must be unique per instance with matching url() refs');
+  assert(dupCheck.sceneDisjoint && dupCheck.sceneRefsMatch, 'Dungeon scene SVG IDs must be unique per backdrop with matching url() refs');
+  assert(html.includes("if (G && G.combat && currentScreenId === 'scr-combat') renderCombat();"),
+         'chooseCombatCard must sync hand DOM before opening card modal');
+  console.log('PASS 7: Exhaust-selection modal backdrop flash, SVG ID collisions, and stale hand fixes verified');
+
+  console.log('\nALL 7 BOSS ANIMATION & VISUAL FIX TEST SUITES PASSED!');
 })().catch(err => {
   console.error(err);
   process.exit(1);

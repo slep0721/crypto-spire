@@ -5504,8 +5504,10 @@ body.fast-mode #turn-banner.play {
   display: none; position: fixed; inset: 0; background: rgba(8, 7, 6, 0.86);
   z-index: 95; align-items: center; justify-content: center; padding: 24px;
 }
-.modal-bg.open { display: flex; animation: stsScreenFade 0.16s ease-out; }
-.modal-bg.open .modal-inner, .modal-bg.open .settings-box { animation: stsPopIn 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+.modal-bg.open { display: flex; animation: stsScreenFade 0.16s ease-out both; }
+.modal-bg.open .modal-inner, .modal-bg.open .settings-box { animation: stsPopIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
+#card-modal.open { animation: none; }
+#card-modal.open .modal-inner { animation: stsPopIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .modal-inner {
   width: min(920px, 94vw); max-height: 84vh; overflow-y: auto;
   background: linear-gradient(180deg, var(--sts-panel-top) 0%, var(--sts-panel-bot) 100%);
@@ -13856,27 +13858,28 @@ function getCardArtSVG(art) {
 }
 
 // ==================== 手繪暗黑尖塔地城背景 SVG ====================
-function getDungeonSceneSVG() {
+function getDungeonSceneSVG(sfx = '0') {
+  const id = name => `dg_${name}_${sfx}`;
   return `<svg class="dungeon-bg-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
     <defs>
-      <linearGradient id="dgSky" x1="0" y1="0" x2="0" y2="1">
+      <linearGradient id="${id('Sky')}" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#191518"/><stop offset="50%" stop-color="#292023"/><stop offset="100%" stop-color="#171312"/>
       </linearGradient>
-      <linearGradient id="dgWall" x1="0" y1="0" x2="0" y2="1">
+      <linearGradient id="${id('Wall')}" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#36261e"/><stop offset="55%" stop-color="#251a15"/><stop offset="100%" stop-color="#140f0c"/>
       </linearGradient>
-      <linearGradient id="dgFloor" x1="0" y1="0" x2="0" y2="1">
+      <linearGradient id="${id('Floor')}" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#343830"/><stop offset="48%" stop-color="#232620"/><stop offset="100%" stop-color="#121411"/>
       </linearGradient>
-      <radialGradient id="dgTorch" cx="50%" cy="50%" r="50%">
+      <radialGradient id="${id('Torch')}" cx="50%" cy="50%" r="50%">
         <stop offset="0%" stop-color="rgba(235,146,66,0.44)"/><stop offset="46%" stop-color="rgba(186,104,28,0.16)"/><stop offset="100%" stop-color="rgba(0,0,0,0)"/>
       </radialGradient>
-      <linearGradient id="dgMono" x1="0" y1="0" x2="1" y2="1">
+      <linearGradient id="${id('Mono')}" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stop-color="#453e38"/><stop offset="48%" stop-color="#2b2622"/><stop offset="100%" stop-color="#151210"/>
       </linearGradient>
     </defs>
     <!-- 遠景紫暮高塔裂隙 -->
-    <rect width="1600" height="630" fill="url(#dgSky)"/>
+    <rect width="1600" height="630" fill="url(#${id('Sky')})"/>
     <!-- 遠方廢墟拱柱 -->
     <g fill="#1c111e" opacity="0.88">
       <rect x="210" y="60" width="95" height="560"/><rect x="470" y="90" width="82" height="530"/>
@@ -13885,8 +13888,8 @@ function getDungeonSceneSVG() {
       <path d="M1138 175 Q1224 105 1310 175 V235 Q1224 175 1138 235 Z"/>
     </g>
     <!-- 中景殘破磚石牆面 -->
-    <path d="M0 0 H255 L270 120 L235 280 L250 615 H0 Z" fill="url(#dgWall)"/>
-    <path d="M1600 0 H1340 L1320 140 L1358 310 L1342 615 H1600 Z" fill="url(#dgWall)"/>
+    <path d="M0 0 H255 L270 120 L235 280 L250 615 H0 Z" fill="url(#${id('Wall')})"/>
+    <path d="M1600 0 H1340 L1320 140 L1358 310 L1342 615 H1600 Z" fill="url(#${id('Wall')})"/>
     <path d="M540 165 H1065 L1080 330 L1055 615 H535 L525 340 Z" fill="#2d1611"/>
     <!-- 磚塊接縫紋理 -->
     <g stroke="rgba(12,6,6,0.58)" stroke-width="3" fill="none">
@@ -13897,7 +13900,7 @@ function getDungeonSceneSVG() {
       <path d="M640 165 V250 M790 165 V250 M930 165 V250 M710 250 V340 M870 250 V340 M620 340 V430 M960 340 V430"/>
     </g>
     <!-- 中央暗紫石碑（致敬原版地城標誌） -->
-    <polygon points="800,195 876,275 884,615 718,615 724,275" fill="url(#dgMono)" stroke="#140f1a" stroke-width="5"/>
+    <polygon points="800,195 876,275 884,615 718,615 724,275" fill="url(#${id('Mono')})" stroke="#140f1a" stroke-width="5"/>
     <polygon points="800,195 876,275 860,615 800,615" fill="rgba(0,0,0,0.3)"/>
     <path d="M775 340 L800 315 L825 340 L800 365 Z" fill="none" stroke="rgba(212,173,82,0.28)" stroke-width="3"/>
     <!-- 懸掛鐵鍊 -->
@@ -13905,8 +13908,8 @@ function getDungeonSceneSVG() {
       <line x1="145" y1="0" x2="145" y2="275"/><line x1="1455" y1="0" x2="1455" y2="240"/>
     </g>
     <!-- 兩側火把與暖橘光暈 -->
-    <circle cx="388" cy="340" r="240" fill="url(#dgTorch)"/>
-    <circle cx="1220" cy="330" r="230" fill="url(#dgTorch)"/>
+    <circle cx="388" cy="340" r="240" fill="url(#${id('Torch')})"/>
+    <circle cx="1220" cy="330" r="230" fill="url(#${id('Torch')})"/>
     <g transform="translate(382,315)">
       <rect x="2" y="20" width="10" height="36" rx="2" fill="#44403c" stroke="#1c1917" stroke-width="2"/>
       <path d="M7 -4 C15 6 16 18 7 24 C-2 18 -1 6 7 -4 Z" fill="#f97316"/>
@@ -13918,7 +13921,7 @@ function getDungeonSceneSVG() {
       <path d="M7 5 C11 11 11 18 7 22 C3 18 3 11 7 5 Z" fill="#fef08a"/>
     </g>
     <!-- 透視古石板地面 -->
-    <rect x="0" y="605" width="1600" height="295" fill="url(#dgFloor)"/>
+    <rect x="0" y="605" width="1600" height="295" fill="url(#${id('Floor')})"/>
     <line x1="0" y1="607" x2="1600" y2="607" stroke="#0d100d" stroke-width="6"/>
     <g stroke="rgba(8,10,8,0.52)" stroke-width="3" fill="none">
       <path d="M0 662 H1600 M0 730 H1600 M0 812 H1600"/>
@@ -14487,10 +14490,9 @@ let voidFxPopupTimer = 0;
 let leeFxRaf = 0;
 
 function injectDungeonBackdrops() {
-  const svg = getDungeonSceneSVG();
   document.querySelectorAll('.dungeon-scene').forEach((sc, idx) => {
     if (!sc.querySelector('.dungeon-bg-svg')) {
-      sc.insertAdjacentHTML('afterbegin', svg);
+      sc.insertAdjacentHTML('afterbegin', getDungeonSceneSVG(String(idx)));
     }
     if (!sc.querySelector('.dungeon-bg-svg-hc')) {
       sc.insertAdjacentHTML('afterbegin', getHumanCitySceneSVG(String(idx)));
@@ -21142,13 +21144,19 @@ async function applyCombatPotion(p, targetEnemyIdx) {
   const token = actionToken;
   // 隊友藥水可能在另一段動畫中抵達，只能解除自己取得的鎖。
   const ownsBusy = !isBusy;
-  if (ownsBusy) isBusy = true;
+  if (ownsBusy) {
+    isBusy = true;
+    if (G.isMultiplayer) C._mpHoldSupport = true;
+  }
   try {
     await resolveCombatPotion(p, targetEnemyIdx, C, token);
   } finally {
     if (ownsBusy && token === actionToken && G?.combat === C) {
       isBusy = false;
-      if (G.isMultiplayer) mpUpdateEndTurnButton();
+      if (G.isMultiplayer) {
+        mpUpdateEndTurnButton();
+        await mpResumeAllySupport(C);
+      }
     }
   }
 }
@@ -22889,8 +22897,7 @@ function leaveShop() {
 
 function returnToShop() {
   if (!G || !G._shopData || G._shopData.nodeId !== G.currentNodeId) return;
-  if (G.isMultiplayer) mpSaveRoomCheckpoint('shop', G._shopData);
-  openShopFromData(G._shopData, true, false);
+  openShopFromData(G._shopData, false, false);
 }
 
 function leaveLoot() {
@@ -22910,18 +22917,31 @@ function leaveLoot() {
 }
 
 function returnToBattleLoot() {
-  if (G?._returnBattleLoot) openLootScreen(G._returnBattleLoot, !!G.isMultiplayer);
+  if (G?._returnBattleLoot) openLootScreen(G._returnBattleLoot, false);
 }
 
 function openMainMap(doSave = true) {
   const showIntro = G.act === 1 && G.floor === 0 && !G.map.introSeen && doSave;
   if (showIntro) G.map.introSeen = true;
   if (doSave) {
-    const shopData = G._shopData?.nodeId === G.currentNodeId ? G._shopData : null;
-    const battleLoot = G._returnBattleLoot || null;
-    saveFloorSnapshot('map', shopData || battleLoot ? { shopData, battleLoot } : null);
+    const act = G.act || 1;
+    const isFloorNode = G.floor > 0 && !!G.currentNodeId;
     if (G.isMultiplayer && typeof mpSaveRoomCheckpoint === 'function') {
-      mpSaveRoomCheckpoint('map', null);
+      const keepMpRoomCheckpoint = isFloorNode &&
+        mpSameCheckpointLocation(MP.localCheckpoint?.checkpoint, act, G.currentNodeId);
+      if (!keepMpRoomCheckpoint) mpSaveRoomCheckpoint('map', null);
+    } else {
+      const prev = G.floorSnapshot;
+      const keepSoloRoomCheckpoint = isFloorNode &&
+        prev &&
+        (prev.act || 1) === act &&
+        prev.currentNodeId === G.currentNodeId &&
+        prev.phase && prev.phase !== 'map';
+      if (!keepSoloRoomCheckpoint) {
+        const shopData = G._shopData?.nodeId === G.currentNodeId ? G._shopData : null;
+        const battleLoot = G._returnBattleLoot || null;
+        saveFloorSnapshot('map', shopData || battleLoot ? { shopData, battleLoot } : null);
+      }
     }
   }
   renderParchmentMap('main-map-canvas', 'main-parchment', true);
@@ -24546,6 +24566,11 @@ async function startCombatFromSnapshot(roomData) {
     if (G.isMultiplayer && MP.connected && !roomData._mpQuietRestore) mpBeginIntroSync(G.combat);
   }
   if (G.isMultiplayer) {
+    G.combat._mpHoldSupport = true;
+    G.combat._mpSupportQueue = (G._mpOpeningSupport || [])
+      .filter(msg => mpSupportMatches(msg.payload, G.combat))
+      .map(msg => ({ turnNum: 1, msg }));
+    delete G._mpOpeningSupport;
     MP.localTurnEnded = false;
     MP.localDowned = false;
     MP.turnReadyMap = {};
@@ -24711,6 +24736,7 @@ async function startCombatFromSnapshot(roomData) {
   document.getElementById('btn-end-turn').disabled = false;
   if (typeof triggerWangTurnDialogue === 'function') triggerWangTurnDialogue(G.combat, token);
   if (G.tutorial) renderCombat();
+  if (G.isMultiplayer) await mpResumeAllySupport(G.combat);
 }
 
 function triggerLeeShadesIfDebuffed(C) {
@@ -24755,8 +24781,22 @@ function activateCheaterMode(C) {
   }
 }
 
-async function drawCardsAnimated(n, token, handLimit = HAND_LIMIT, baseDraw = 0, { quietRestore = false } = {}) {
+async function drawCardsAnimated(n, token, handLimit = HAND_LIMIT, baseDraw = 0, options = {}) {
   const C = G.combat;
+  // 獨立觸發的抽牌也要等動畫完成，再結算同時抵達的支援。
+  if (!G.isMultiplayer || isBusy) return drawCardSequence(C, n, token, handLimit, baseDraw, options);
+  isBusy = C._mpHoldSupport = true;
+  try {
+    await drawCardSequence(C, n, token, handLimit, baseDraw, options);
+  } finally {
+    if (token === actionToken && G?.combat === C) {
+      isBusy = false;
+      await mpResumeAllySupport(C);
+    }
+  }
+}
+
+async function drawCardSequence(C, n, token, handLimit, baseDraw, { quietRestore = false }) {
   // 裂眼只放行回合基本抽牌，連鎖抽牌與遺物加抽也不能超出此數量。
   if (C.drawLocked && !(C.riftEyeActive && baseDraw > 0)) {
     if (C.riftEyeActive && n > 0) popUnitText(document.getElementById('hero-unit'), '裂眼：無法額外抽牌', '#67e8f9');
@@ -24765,7 +24805,7 @@ async function drawCardsAnimated(n, token, handLimit = HAND_LIMIT, baseDraw = 0,
   if (C.riftEyeActive) n = Math.min(n, baseDraw);
   const drawBtn = document.getElementById('btn-draw-pile');
   for (let i = 0; i < n; i++) {
-    if (token !== actionToken || !G || !G.combat) return;
+    if (token !== actionToken || G?.combat !== C || C._mpCombatEnded) return;
     if (C.hand.length >= handLimit) break;
     if (C.drawPile.length === 0) {
       if (C.discardPile.length === 0) break;
@@ -24786,7 +24826,7 @@ async function drawCardsAnimated(n, token, handLimit = HAND_LIMIT, baseDraw = 0,
       }
       renderCombat();
       await triggerCheaterCurseCard(card, C, token);
-      if (token !== actionToken || !G || !G.combat) return;
+      if (token !== actionToken || G?.combat !== C || C._mpCombatEnded) return;
     }
     if (card.type === 'status' && !C.packetBufferUsed && G.relics.includes('rel_packet_buffer')) {
       C.packetBufferUsed = true;
@@ -24816,7 +24856,7 @@ async function drawCardsAnimated(n, token, handLimit = HAND_LIMIT, baseDraw = 0,
     await animSleep(48);
     card._justDrawn = false;
   }
-  if (token === actionToken && G && G.combat) renderCombat();
+  if (token === actionToken && G?.combat === C && !C._mpCombatEnded) renderCombat();
 }
 
 function spawnDiscardFly(startX, startY) {
@@ -26156,10 +26196,10 @@ async function playWangDissolveAnimation(boss, bossEl, token = actionToken) {
     fx.remove();
     leaveFullscreenVfx();
     if (bossEl) {
+      if (token === actionToken) bossEl.classList.add('wang-dissolved-gone');
       bossEl.classList.remove('wang-dissolving');
       bossEl.style.removeProperty('--wd-dur');
       bossEl.style.removeProperty('--wd-scale');
-      if (token === actionToken) bossEl.classList.add('wang-dissolved-gone');
     }
   }
 }
@@ -26271,6 +26311,7 @@ async function triggerCombatDefeat(token = actionToken) {
           mpHandleCombatEvent({ event: 'ROUND_START', payload: next });
         }
       }
+      if (C) await mpResumeAllySupport(C);
       return;
     }
     mpSyncLocalState(true);
@@ -28127,7 +28168,7 @@ function formatCardDescDynamic(card, target, liveMode) {
       const lowest = Math.min(...damage), highest = Math.max(...damage);
       const low = formatNumSpan(lowest, card.damage);
       const preview = lowest === highest ? low : `${low}～${formatNumSpan(highest, card.damage)}`;
-      if (['des_left_cut', 'des_marked_cut', 'des_block_strike', 'des_draw_finisher',
+      if (['des_left_cut', 'des_marked_cut', 'des_block_strike', 'des_draw_finisher', 'mp_des_relay_strike',
         'tdes_ash_cut', 'tdes_ash_follow', 'scale_exhaust', 'aes_debuff_scale'].includes(card.special)) {
         text += `（目前 ${preview} 傷害）`;
       } else {
@@ -29130,8 +29171,10 @@ function triggerCipherWedge(C, { fromAllyName = null, immediateDraw = false } = 
   popUnitText(hero, `🧩 ${label} +1能 +1牌`, '#fbbf24');
   pulseAura(hero, 'aura-pulse-gold');
   if (fromAllyName) showFsToast(`🧩 ${fromAllyName} 打破敵人格擋！觸發【破陣楔】+1 能量、抽 1 牌`);
-  if (immediateDraw) void drawCipherWedgeCard(C, actionToken);
-  else C.pendingCardDraw = (C.pendingCardDraw || 0) + 1;
+  if (immediateDraw) {
+    (C._mpSupportQueue ||= []).push({ turnNum: C.turnNum, wedge: true });
+    void mpFlushAllySupport(C);
+  } else C.pendingCardDraw = (C.pendingCardDraw || 0) + 1;
   return true;
 }
 
@@ -29392,6 +29435,7 @@ function isCombatChoiceCurrent(C, token) {
 
 function chooseCombatCard(title, cards, optional = false) {
   if (!cards.length) return Promise.resolve(null);
+  if (G && G.combat && currentScreenId === 'scr-combat') renderCombat();
   return new Promise(resolve => {
     const choose = card => {
       resolveCombatCardChoice = null;
@@ -29723,6 +29767,8 @@ async function mpHandleInquisitorVerdict(payload) {
 
 // A host card may still kill the boss during delayed effects after the count advanced.
 async function finishInquisitorCard(C, token) {
+  if (G.isMultiplayer) await mpResumeAllySupport(C);
+  if (token !== actionToken || G?.combat !== C || C._mpCombatEnded) return;
   const verdict = C.inquisitorForceEndTurn;
   C.inquisitorForceEndTurn = false;
   const shared = typeof verdict === 'object';
@@ -29790,6 +29836,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
 
   const token = actionToken;
   isBusy = true;
+  if (G.isMultiplayer) C._mpHoldSupport = true;
 
   let xSpent = 0;
   let shouldEcho = false;
@@ -29833,14 +29880,19 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
     }
     if (canResolveLocalVictory(C)) {
       if (C.inquisitorForceEndTurn) await finishInquisitorCard(C, token);
-      await sleep(320);
-      if (token !== actionToken) return;
+      const pendingWangDissolve = C.kind === 'primordial_boss' && !C._wangDissolvePlayed
+        && C.enemies.some(en => en && en.id === 'en_primordial_wang' && en.hp <= 0);
+      if (!pendingWangDissolve) {
+        await sleep(320);
+        if (token !== actionToken) return;
+      }
       isBusy = false;
       winCombat();
       return;
     }
     if (C.inquisitorForceEndTurn) return finishInquisitorCard(C, token);
     isBusy = false;
+    if (G.isMultiplayer) await mpResumeAllySupport(C);
     return;
   }
 
@@ -30636,8 +30688,12 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
 
   if (canResolveLocalVictory(C)) {
     if (C.inquisitorForceEndTurn) await finishInquisitorCard(C, token);
-    await sleep(320);
-    if (token !== actionToken) return;
+    const pendingWangDissolve = C.kind === 'primordial_boss' && !C._wangDissolvePlayed
+      && C.enemies.some(en => en && en.id === 'en_primordial_wang' && en.hp <= 0);
+    if (!pendingWangDissolve) {
+      await sleep(320);
+      if (token !== actionToken) return;
+    }
     isBusy = false;
     winCombat();
     return;
@@ -30649,6 +30705,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
   else if (G.tutorial?.phase === 'guard') G.tutorial.phase = 'end';
   isBusy = false;
   renderCombat();
+  if (G.isMultiplayer) await mpResumeAllySupport(C);
 }
 
 async function triggerBurnStatusCard(card, token) {
@@ -31748,6 +31805,7 @@ async function endPlayerTurn(opts = {}) {
     mpSyncLocalState(true);
     mpRenderCombatBar();
     mpUpdateEndTurnButton();
+    await mpFlushAllySupport(C);
     return;
   }
   await beginPlayerTurn(C, token, { prevTurnPlayed, carriedEnergy, awaitHostVictory });
@@ -31758,6 +31816,7 @@ async function beginPlayerTurn(C, token, {
   awaitHostVictory = G.isMultiplayer && !MP.isHost && MP.connected && !C._mpVictoryConfirmed
 } = {}) {
   C._mpTurnInitializedFor = C.turnNum;
+  if (G.isMultiplayer) C._mpHoldSupport = true;
   if (isRevive) {
     for (const card of C.hand.splice(0)) {
       delete card._justDrawn;
@@ -32016,6 +32075,7 @@ async function beginPlayerTurn(C, token, {
   if (G.isMultiplayer) mpUpdateEndTurnButton();
   if (typeof triggerWangTurnDialogue === 'function') triggerWangTurnDialogue(G.combat, token);
   if (G.tutorial) renderCombat();
+  if (G.isMultiplayer) await mpResumeAllySupport(C);
 }
 
 // 會往牌堆塞入其他卡牌的關聯預覽對照表（懸停或檢視時同步展示被塞入卡牌資訊）
@@ -32103,6 +32163,21 @@ function fitCardText(card) {
   _cardFitCache.set(fitKey, { artH, fontSize, scroll });
 }
 
+function uniquifySvgIds(svg) {
+  if (!svg || svg.indexOf('id="') < 0) return svg;
+  const uid = (uniquifySvgIds._uid = (uniquifySvgIds._uid || 0) + 1);
+  const ids = new Set();
+  svg.replace(/\bid="([^"]+)"/g, (_, id) => { ids.add(id); return ''; });
+  let out = svg;
+  for (const id of ids) {
+    const safe = `${id}_i${uid}`;
+    out = out.split(`id="${id}"`).join(`id="${safe}"`)
+      .split(`url(#${id})`).join(`url(#${safe})`)
+      .split(`href="#${id}"`).join(`href="#${safe}"`);
+  }
+  return out;
+}
+
 function buildCardElement(c, onClickFn, staticMode = false, handIdx = -1, liveMode = false, targetEnemy = null, suppressLinked = false) {
   const playCost = getCardPlayCost(c, !staticMode || liveMode ? G?.combat : null);
   const playable = staticMode || (G && G.combat && !cardPlayBlockReason(c, G.combat) && playCost <= G.combat.energy);
@@ -32129,7 +32204,7 @@ function buildCardElement(c, onClickFn, staticMode = false, handIdx = -1, liveMo
     <div class="card-orb${playCost > c.cost ? ' cost-raised' : ''}">${isCardUnplayable(c) ? '✕' : (isXCostCard(c) ? 'X' : playCost)}</div>
     <div class="card-banner">${c.name}</div>
     <div class="card-art-frame">
-      <div class="card-art-clip">${getCardArtSVG(c.art)}</div>
+      <div class="card-art-clip">${uniquifySvgIds(getCardArtSVG(c.art))}</div>
       <span class="card-type-pill">${typeZh}</span>
     </div>
     <div class="card-body-box"><div class="card-body-text">${bodyHtml}</div></div>
@@ -32433,6 +32508,26 @@ function renderCombat() {
     const hpWrapEl = u.querySelector('.unit-hp-wrap');
     const eb = u.querySelector('.unit-badges');
     if (e.hp <= 0 && !e.coreBurstTurn) {
+      if (e.id === 'en_primordial_wang' && (u.classList.contains('wang-dissolving') || !C._wangDissolvePlayed)) {
+        if (u.classList.contains('wang-dissolving')) return;
+        u.classList.remove('enemy-dead', 'potion-targetable', 'wang-dissolved-gone');
+        u.removeAttribute('aria-hidden');
+        if (intentEl) { intentEl.className = 'enemy-intent'; intentEl.innerHTML = ''; intentEl.dataset.sig = ''; }
+        if (eb) { eb.innerHTML = ''; eb.dataset.sig = ''; }
+        if (hpWrapEl) {
+          hpWrapEl.classList.remove('has-block');
+          hpWrapEl.style.visibility = '';
+          const fill = hpWrapEl.querySelector('.unit-hp-fill');
+          const poisonBar = hpWrapEl.querySelector('.unit-hp-poison');
+          const txt = hpWrapEl.querySelector('.unit-hp-txt');
+          const blkSh = hpWrapEl.querySelector('.hp-block-shield');
+          if (fill) { fill.style.width = '0%'; fill.classList.remove('shielded'); }
+          if (poisonBar) poisonBar.style.width = '0%';
+          if (txt) txt.textContent = `0/${e.maxHp}`;
+          if (blkSh) blkSh.classList.remove('show');
+        }
+        return;
+      }
       if (!u.classList.contains('enemy-dead')) {
         u.className = 'enemy-unit enemy-dead';
         u.setAttribute('aria-hidden', 'true');
@@ -34458,7 +34553,7 @@ function runEventAction(act) {
     G.bathVisits = (G.bathVisits || 0) + 1;
     G._mpBathProtectedNotice = '溫泉過於灼熱，你因生命值過低在池邊暫歇（保留目前生命，未承受傷害）。';
     showFsToast(`♨️ 生命值過低，你在池邊歇息未入池（保留 ${G.hp} HP）`);
-    return openEventFromId('ev_royal_bath', true, G.eventSeed);
+    return openEventFromId('ev_royal_bath', false, G.eventSeed);
   }
   if (eventUnavailable(act)) return;
   if (TAINTED_POTION_REWARDS.has(act)) {
@@ -34500,7 +34595,6 @@ function runEventAction(act) {
           upgradedIds: rollOfferedUpgrades(picks), label: '挑選 1 張卡牌加入牌組', icon: '🃏' }]
       }, true);
     } else {
-      saveFloorSnapshot('map');
       showEventResult(`你領到了 ${gold} 金幣${heal ? '，並回復了 ' + heal + ' 點生命' : ''}。`);
     }
     return;
@@ -34533,7 +34627,7 @@ function runEventAction(act) {
     G.hp = Math.max(0, G.hp - 6 - visits);
     G.bathVisits = visits + 1;
     updateTopBar();
-    openEventFromId('ev_royal_bath', true, G.eventSeed);
+    openEventFromId('ev_royal_bath', false, G.eventSeed);
     return;
   }
   if (act === 'bath_drink' || act === 'post_rest') {
@@ -35481,7 +35575,7 @@ async function showPrimordialWangEnding() {
       ? wangCombat.enemies.find(en => en && en.id === 'en_primordial_wang')
       : null;
     const wangEl = wangUnit ? document.getElementById('enemy-' + wangUnit.uid) : null;
-    if (wangUnit && wangEl) {
+    if (wangUnit && wangEl && !wangEl.classList.contains('wang-dissolved-gone')) {
       wangCombat._wangDissolvePlayed = true;
       wangEl.classList.remove('enemy-dead');
       wangEl.removeAttribute('aria-hidden');
@@ -36200,7 +36294,8 @@ function mpSyncPlayerSaveToHost() {
   if (!G?.isMultiplayer) return;
   const checkpoint = MP.localCheckpoint?.checkpoint;
   if (!mpSameCheckpointLocation(checkpoint, G.act || 1, G.currentNodeId) ||
-      MP_LOCKED_PHASES.has(checkpoint.phase)) return;
+      MP_LOCKED_PHASES.has(checkpoint.phase) ||
+      (checkpoint.phase === 'rest' && currentScreenId !== 'scr-rest')) return;
   mpSaveRoomCheckpoint(checkpoint.phase, MP.lastSaveSnapshot?.roomData);
 }
 
@@ -36581,7 +36676,11 @@ function mpRestoreFromSnapshot(snap, slotAssignments = null, quietCombat = false
 function mpSaveAndQuit() {
   if (!G || !G.isMultiplayer) return;
   if (MP.isHost) {
-    if (currentScreenId === 'scr-map') mpSaveRoomCheckpoint('map');
+    const isFloorNode = G.floor > 0 && !!G.currentNodeId;
+    if (currentScreenId === 'scr-map' &&
+        (!isFloorNode || !mpSameCheckpointLocation(MP.localCheckpoint?.checkpoint, G.act || 1, G.currentNodeId))) {
+      mpSaveRoomCheckpoint('map');
+    }
     mpPersistAndUploadSnapshot(MP.lastSaveSnapshot);
   } else {
     mpSendPersonalCheckpoint(MP.localCheckpoint);
@@ -37126,6 +37225,10 @@ function mpHandleServerMessage(msg) {
           mpRestartCombatCheckpoint(chosen);
           return;
         } else if (chosen && mpRestoreFromSnapshot(chosen, chosen.slotAssignments || null, chosen.phase === 'combat')) {
+          if (msg.room?.votes && (msg.room.act || 1) === (G?.act || 1) && (msg.room.floor || 0) === (G?.floor || 0)) {
+            MP.votes = { ...msg.room.votes };
+            mpRenderMapBar();
+          }
           return;
         }
       }
@@ -37179,6 +37282,7 @@ function mpHandleServerMessage(msg) {
     case 'PLAYER_CONNECTION': {
       const target = MP.players.find(p => p.playerId === msg.playerId);
       if (target) target.online = !!msg.online;
+      if (!msg.online && MP.votes) delete MP.votes[msg.playerId];
       MP.introWaiter?.check();
       mpRefreshEventParty();
       MP.enemyPhaseWaiter?.check();
@@ -37202,7 +37306,6 @@ function mpHandleServerMessage(msg) {
           G.combat && !G.combat._mpCombatEnded && MP.lastSaveSnapshot?.phase === 'combat') {
         mpRestartCombatCheckpoint(MP.lastSaveSnapshot);
       } else if (!msg.online) {
-        mpCheckAutoResolveMapVotes();
         mpCheckChestPicks();
       }
       break;
@@ -38409,7 +38512,9 @@ function mpRenderEventVotes() {
 }
 
 function mpGetOnlineMapVoteStatus() {
-  const onlineIds = MP.players.filter(p => p && p.online !== false).map(p => p.playerId);
+  const allPlayers = MP.players.filter(Boolean);
+  const offlinePlayers = allPlayers.filter(p => p.online === false);
+  const onlineIds = allPlayers.filter(p => p.online !== false).map(p => p.playerId);
   const validVotes = {};
   for (const pid of onlineIds) {
     const nid = MP.votes?.[pid];
@@ -38419,7 +38524,9 @@ function mpGetOnlineMapVoteStatus() {
     onlineIds,
     validVotes,
     votedCount: Object.keys(validVotes).length,
-    totalCount: onlineIds.length
+    totalCount: onlineIds.length,
+    totalPlayers: allPlayers.length,
+    offlinePlayers
   };
 }
 
@@ -38463,7 +38570,7 @@ function mpGetBusyMapAllies() {
 }
 
 function mpBusySummary(allies) {
-  return allies.map(p => `${p.name}（${mpGetPlayerRoomActivity(p).label}）`).join('、');
+  return allies.map(p => `${p.name}（${p.online === false ? '離線' : (mpGetPlayerRoomActivity(p)?.label || '忙碌')}）`).join('、');
 }
 
 function mpClearForceResolve() {
@@ -38478,21 +38585,23 @@ function mpResolveMapVotes(force = false) {
     if (force) showFsToast(MP_ACT_WAIT_LABEL[G.act]);
     return false;
   }
-  const { validVotes, votedCount, totalCount } = mpGetOnlineMapVoteStatus();
+  const { validVotes, votedCount, totalCount, offlinePlayers } = mpGetOnlineMapVoteStatus();
   if (votedCount === 0) {
     if (force) showFsToast('目前尚無人投票');
     return false;
   }
-  if (!force && (totalCount === 0 || votedCount < totalCount)) return false;
+  if (!force && (offlinePlayers.length > 0 || totalCount === 0 || votedCount < totalCount)) return false;
   const busy = mpGetBusyMapAllies();
-  if (force && busy.length && Date.now() >= (MP.forceResolveArmedUntil || 0)) {
+  const blockers = [...busy, ...offlinePlayers.filter(p => p.playerId !== MP.playerId && !busy.includes(p))];
+  if (force && blockers.length && Date.now() >= (MP.forceResolveArmedUntil || 0)) {
     mpClearForceResolve();
     MP.forceResolveArmedUntil = Date.now() + 6000;
     MP.forceResolveArmedTimer = setTimeout(() => {
       mpClearForceResolve();
       mpRenderMapBar();
     }, 6000);
-    showFsToast(`⚠️ ${mpBusySummary(busy)} 尚未回到地圖！再次點擊「強制出發 ▸」將直接帶全隊前往下一層`);
+    const reasonText = offlinePlayers.length && !busy.length ? '尚未重連' : '尚未回到地圖';
+    showFsToast(`⚠️ ${mpBusySummary(blockers)} ${reasonText}！再次點擊「強制出發 ▸」將直接帶全隊前往下一層`);
     mpRenderMapBar();
     return false;
   }
@@ -38531,7 +38640,8 @@ function mpResolveMapVotes(force = false) {
 function mpCheckAutoResolveMapVotes() {
   if (!MP.isHost || !G || !G.isMultiplayer || !MP.connected) return false;
   if (currentScreenId !== 'scr-map') return false;
-  const { votedCount, totalCount } = mpGetOnlineMapVoteStatus();
+  const { votedCount, totalCount, offlinePlayers } = mpGetOnlineMapVoteStatus();
+  if (offlinePlayers.length > 0) return false;
   if (totalCount > 0 && votedCount >= totalCount) {
     return mpResolveMapVotes(false);
   }
@@ -38549,9 +38659,13 @@ function mpHandleMapNodeClick(nodeId) {
   mpSend({ type: 'MAP_VOTE', nodeId });
   mpRefreshMapVotePins();
   mpRenderMapBar();
-  const { votedCount, totalCount } = mpGetOnlineMapVoteStatus();
-  if (totalCount <= 1) {
+  const { votedCount, totalCount, totalPlayers, offlinePlayers } = mpGetOnlineMapVoteStatus();
+  if (totalPlayers <= 1) {
     if (MP.isHost) mpHostConfirmNode(nodeId);
+    return;
+  }
+  if (offlinePlayers.length > 0) {
+    showFsToast(`已投票（${votedCount}/${totalPlayers}）：等待離線隊友重連`);
     return;
   }
   if (votedCount >= totalCount && MP.isHost) {
@@ -38636,7 +38750,9 @@ function mpRenderMapBar() {
   const cbBar = document.getElementById('mp-combat-bar');
   if (cbBar && currentScreenId === 'scr-map') cbBar.hidden = true;
   const busy = mpGetBusyMapAllies();
-  if (!busy.length) mpClearForceResolve();
+  const { votedCount, totalCount, totalPlayers, offlinePlayers } = mpGetOnlineMapVoteStatus();
+  const blockers = [...busy, ...offlinePlayers.filter(p => p.playerId !== MP.playerId && !busy.includes(p))];
+  if (!blockers.length) mpClearForceResolve();
   const chips = MP.players.map(p => {
     const act = busy.includes(p) && mpGetPlayerRoomActivity(p);
     const meta = MP_HERO_META[p.heroId] || MP_HERO_META.DES;
@@ -38653,10 +38769,10 @@ function mpRenderMapBar() {
       </div>
     `;
   }).join('');
-  const { votedCount, totalCount } = mpGetOnlineMapVoteStatus();
   const pendingNeow = mpPendingNeowPlayer();
-  const canForceResolve = MP.isHost && !pendingNeow && votedCount > 0 && totalCount > 1 && votedCount < totalCount;
-  const warn = canForceResolve && busy.length > 0;
+  const hasOffline = offlinePlayers.length > 0;
+  const canForceResolve = MP.isHost && !pendingNeow && votedCount > 0 && totalPlayers > 1 && (hasOffline || votedCount < totalCount);
+  const warn = canForceResolve && blockers.length > 0;
   const armed = warn && MP.forceResolveArmedUntil > Date.now();
   bar.innerHTML = `
     <div class="mp-map-left">
@@ -38664,10 +38780,10 @@ function mpRenderMapBar() {
       <div class="mp-map-allies">${chips}</div>
     </div>
     <div class="mp-map-right">
-      ${totalCount > 1 ? `<span class="mp-map-ally" title="全員投完後多數決出發，平手隨機">🗳 ${votedCount}/${totalCount}</span>` : ''}
+      ${totalPlayers > 1 ? `<span class="mp-map-ally" title="${hasOffline ? '等待離線隊友重連後繼續投票' : '全員投完後多數決出發，平手隨機'}">🗳 ${votedCount}/${totalPlayers}</span>` : ''}
       ${pendingNeow ? `<span class="mp-map-ally mp-act-start-wait" data-act="${G.act}">${MP_ACT_WAIT_LABEL[G.act]}</span>` : ''}
       ${pendingNeow?.online === false ? '<button type="button" class="mp-mini-btn danger" onclick="mpRemoveOfflineNeowPlayer()">移除離線隊友</button>' : ''}
-      ${warn ? `<span class="mp-map-busy-warn" title="${mpEsc(mpBusySummary(busy))}">⏳ ${busy.length} 位隊友尚未回到地圖</span>` : ''}
+      ${warn ? `<span class="mp-map-busy-warn" title="${mpEsc(mpBusySummary(blockers))}">⏳ ${hasOffline && !busy.length ? `${offlinePlayers.length} 位隊友離線` : `${blockers.length} 位隊友尚未回到地圖`}</span>` : ''}
       ${canForceResolve ? `<button type="button" class="mp-mini-btn primary ${warn ? 'is-busy-warn' : ''} ${armed ? 'is-armed' : ''}" onclick="mpResolveMapVotes(true)" title="依目前票數多數決出發">${armed ? '強制出發' : '結算'} ▸</button>` : ''}
       <button type="button" class="mp-mini-btn" onclick="mpSendEmote('hi','👋')">👋</button>
       <button type="button" class="mp-mini-btn" onclick="mpSendEmote('go','🔥')">🔥</button>
@@ -38863,7 +38979,10 @@ async function mpRunHostEnemyTurnWhileDowned(forceEnemyPhase = false) {
     mpUpdateEndTurnButton();
   } finally {
     C.resolvingRound = false;
-    if (token === actionToken && G?.combat === C) isBusy = false;
+    if (token === actionToken && G?.combat === C) {
+      isBusy = false;
+      await mpFlushAllySupport(C);
+    }
   }
 }
 
@@ -39434,6 +39553,7 @@ function mpApplyGuestEnemyHit(C, e, payload, el, fromPlayerId, name) {
 function mpHandleCombatEvent(msg) {
   if (!msg || !msg.event) return;
   const payload = msg.payload || {};
+  if (msg.event === 'ALLY_SUPPORT') return mpHandleAllySupport(msg);
   if (msg.event !== 'COMBAT_INIT' && msg.event !== 'RUN_ENDED' && G?.combat &&
       ((payload.combatSeed && payload.combatSeed !== G.combat.combatSeed) ||
        (payload.mpAttempt !== undefined && payload.mpAttempt !== (G.combat.mpAttempt || 0)))) return;
@@ -39598,9 +39718,6 @@ function mpHandleCombatEvent(msg) {
     case 'ENEMY_TURN_RESULT':
       // ROUND_START carries the authoritative post-turn state.
       break;
-    case 'ALLY_SUPPORT':
-      mpHandleAllySupport(msg);
-      break;
     case 'ROUND_START': {
       if (!MP.isHost) MP.introWaiter?.finish(true);
       const C = G?.combat;
@@ -39613,6 +39730,7 @@ function mpHandleCombatEvent(msg) {
       if (MP.localDowned && !C.resolvingRound) {
         C.turnNum = payload.turnNum;
         mpApplyRemoteEnemies(payload.enemies);
+        void mpFlushAllySupport(C);
       } else if (MP.roundStartWaiter) {
         const resolve = MP.roundStartWaiter;
         MP.roundStartWaiter = null;
@@ -39884,7 +40002,7 @@ function mpSendAllySupport(targetPlayerId, kind, val) {
   const ally = MP.players.find(player => player.playerId === targetPlayerId);
   if (!ally || ally.online === false || targetPlayerId === MP.playerId || MP.localTurnEnded || isBusy) return;
   if (ally.state?.alive === false && pid !== 'pot_regen') return showFsToast('倒下的隊友需要修復藥劑');
-  const payload = { kind, potionId: pid, fromName: myName, combatSeed: G.combat.combatSeed };
+  const payload = { kind, potionId: pid, fromName: myName, combatSeed: G.combat.combatSeed, turnNum: G.combat.turnNum };
   if (!mpSend({ type: 'COMBAT_RELAY', event: 'ALLY_SUPPORT', toPlayerId: targetPlayerId, payload })) {
     return showFsToast('連線中斷，藥水仍在欄位中');
   }
@@ -39907,6 +40025,7 @@ function mpBroadcastAllyCardEffect(effects, cardName) {
     payload: {
       kind: 'batch',
       combatSeed: G.combat.combatSeed,
+      turnNum: G.combat.turnNum,
       cardName: String(cardName || '聯機支援'),
       fromName: MP.localName || '隊友',
       block: Number(effects.block) || 0,
@@ -39920,11 +40039,62 @@ function mpBroadcastAllyCardEffect(effects, cardName) {
   });
 }
 
-async function mpHandleAllySupport(msg) {
-  if (!G || !G.isMultiplayer || !G.combat) return;
+function mpSupportMatches(p, combat) {
+  return (!p.combatSeed || p.combatSeed === combat.combatSeed) &&
+    (p.mpAttempt === undefined || p.mpAttempt === (combat.mpAttempt || 0));
+}
+
+function mpHandleAllySupport(msg) {
+  if (!G?.isMultiplayer || !msg.payload) return;
   const C = G.combat;
-  const p = msg.payload || {};
-  if (C._mpCombatEnded || (p.combatSeed && p.combatSeed !== C.combatSeed)) return;
+  const p = msg.payload;
+  // 隊友可能仍在事件動畫中，COMBAT_INIT 尚未套用。開戰時再核對種子與重試次數。
+  if (!C || C._mpCombatEnded || !mpSupportMatches(p, C)) {
+    if (p.combatSeed && (p.turnNum ?? 1) === 1 &&
+        (MP.queuedCombatInit ? mpSupportMatches(p, MP.queuedCombatInit) : !C)) {
+      (G._mpOpeningSupport ||= []).push(msg);
+    }
+    return;
+  }
+  // 舊版未附回合時，以已收到的 ROUND_START 判斷是否仍在上一輪動畫。
+  const turnNum = p.turnNum ?? C.nextRound?.turnNum ?? C.turnNum;
+  (C._mpSupportQueue ||= []).push({ turnNum, msg });
+  return mpFlushAllySupport(C);
+}
+
+// 開局、回合初始化、出牌（含回聲）與藥水都必須先完成，避免兩段抽牌動畫共用手牌與計數器。
+function mpResumeAllySupport(C) {
+  C._mpHoldSupport = false;
+  return mpFlushAllySupport(C);
+}
+
+async function mpFlushAllySupport(C) {
+  if (!C._mpSupportQueue?.length || C._mpHoldSupport || C._mpApplyingSupport ||
+      C._mpCombatEnded || G?.combat !== C) return;
+  const token = actionToken;
+  const ownsBusy = !isBusy;
+  C._mpApplyingSupport = true;
+  if (ownsBusy) isBusy = true;
+  try {
+    while (token === actionToken && G?.combat === C && !C._mpCombatEnded) {
+      const i = C._mpSupportQueue.findIndex(item => item.turnNum <= C.turnNum);
+      if (i < 0) break;
+      const [item] = C._mpSupportQueue.splice(i, 1);
+      if (item.wedge) {
+        if (!MP.localDowned) await drawCipherWedgeCard(C, token);
+      } else await mpApplyAllySupport(C, item.msg);
+    }
+  } finally {
+    C._mpApplyingSupport = false;
+    if (ownsBusy && token === actionToken && G?.combat === C) {
+      isBusy = false;
+      mpUpdateEndTurnButton();
+    }
+  }
+}
+
+async function mpApplyAllySupport(C, msg) {
+  const p = msg.payload;
   const from = p.fromName || (MP.players.find(pl => pl.playerId === msg.fromPlayerId)?.name) || '隊友';
   const hEl = document.getElementById('hero-unit');
   const batch = ['batch', 'energy', 'draw'].includes(p.kind);
@@ -39941,16 +40111,13 @@ async function mpHandleAllySupport(msg) {
     showFsToast(`💚 ${from} 復活了你！`);
     if ((C._mpTurnInitializedFor || 1) < C.turnNum && !C.resolvingRound && !C.beforeEnemyPhase) {
       const token = actionToken;
-      isBusy = true;
-      try {
-        await beginPlayerTurn(C, token, { isRevive: true });
-      } finally {
-        if (token === actionToken && G?.combat === C) isBusy = false;
-      }
+      await beginPlayerTurn(C, token, { isRevive: true });
       if (token !== actionToken || G?.combat !== C || C._mpCombatEnded || MP.localDowned) return;
+      isBusy = true;
     }
   }
-  const receiverEnded = !!(MP.localTurnEnded || C.resolvingRound || C.beforeEnemyPhase);
+  // 主動結回等待時，聯機卡仍於當回合生效，由玩家自行取消結回。
+  const forcedEnd = !!(C._mpInquisitorLocked || C.resolvingRound || C.beforeEnemyPhase);
   if (batch) {
     const parts = [];
     if (healAmt) parts.push(`+${healAmt}HP`);
@@ -39958,7 +40125,7 @@ async function mpHandleAllySupport(msg) {
     if (blkAmt > 0) { C.block += blkAmt; parts.push(`+${blkAmt}盾`); }
     const enAmt = Math.max(0, p.kind === 'energy' ? Number(p.amount) || 1 : Number(p.energy) || 0);
     const drawAmt = Math.max(0, p.kind === 'draw' ? Number(p.amount) || 1 : Number(p.draw) || 0);
-    if (receiverEnded && (enAmt || drawAmt)) {
+    if (forcedEnd && (enAmt || drawAmt)) {
       C.nextTurnExtraEnergy = (C.nextTurnExtraEnergy || 0) + enAmt;
       C.nextTurnExtraDraw = (C.nextTurnExtraDraw || 0) + drawAmt;
       parts.push('⏳ 下回 ' + [enAmt && `+${enAmt}能`, drawAmt && `+${drawAmt}抽`].filter(Boolean).join(' / '));
@@ -39969,7 +40136,7 @@ async function mpHandleAllySupport(msg) {
     if (dexAmt > 0) { C.dexterity = (C.dexterity || 0) + dexAmt; parts.push(`+${dexAmt}敏`); }
     const artAmt = Math.max(0, Number(p.artifact) || 0);
     if (artAmt > 0) { C.artifact = (C.artifact || 0) + artAmt; parts.push(`+${artAmt}人工製品`); }
-    if (!receiverEnded && drawAmt > 0 && !MP.localDowned && !C.riftEyeActive && !C.drawLocked) {
+    if (!forcedEnd && drawAmt > 0 && !MP.localDowned && !C.riftEyeActive && !C.drawLocked) {
       const before = C.combatDrawnCount || 0;
       if (!await mpDrawSupportCards(C, drawAmt, actionToken)) return;
       parts.push(`抽${(C.combatDrawnCount || 0) - before}`);
@@ -39998,6 +40165,7 @@ async function mpHandleAllySupport(msg) {
     const pid = p.potionId;
     if (!MP_SUPPORT_POTIONS.has(pid)) return;
     const pot = GAME_DATA.potions[pid];
+    const receiverEnded = MP.localTurnEnded || forcedEnd;
     if (receiverEnded && (MP_DEFER_ON_TURN_END_POTIONS.has(pid) || pid === 'pot_artifact')) {
       let notice = `⏳ ${from} 投來【${pot.name}】（已結束回合，下回合自動生效）`;
       if (pid === 'pot_artifact') {
@@ -40301,18 +40469,18 @@ function mpToggleTurnReady() {
 }
 
 function mpHandleTurnReadyUpdate(msg) {
-  if (G?.combat?._mpInquisitorLocked) return;
+  const C = G?.combat;
+  if (C?._mpInquisitorLocked) return;
   MP.turnReadyMap = (msg && msg.readyMap) ? { ...msg.readyMap } : {};
   MP.turnReadySnap = {
     aliveOnlineCount: msg.aliveOnlineCount ?? mpOnlineAliveCount(),
     readyAliveCount: msg.readyAliveCount ?? 0,
     allAliveReady: !!msg.allAliveReady
   };
-  MP.localTurnEnded = !!MP.turnReadyMap[MP.playerId];
+  if (!C?.resolvingRound && !C?.beforeEnemyPhase) MP.localTurnEnded = !!MP.turnReadyMap[MP.playerId];
   mpRenderCombatBar();
   mpUpdateEndTurnButton();
-  const C = G?.combat;
-  if (msg.allAliveReady && G?.isMultiplayer && C && !C.resolvingRound && !C._mpCombatEnded) {
+  if (msg.allAliveReady && G?.isMultiplayer && C && !C.resolvingRound && !C.beforeEnemyPhase && !C._mpCombatEnded) {
     if (isBusy) {
       const snap = MP.turnReadySnap;
       setTimeout(() => {

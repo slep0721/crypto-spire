@@ -205,7 +205,7 @@ test('simultaneous turn ready, dead/offline handling, combat relay, and map vote
   await ctrl.initRoom('K7QM');
 
   const p1 = h.newSocket('p1');
-  const p2 = h.newSocket('p2');
+  let p2 = h.newSocket('p2');
   const p3 = h.newSocket('p3');
   const r1 = await ctrl.handleConnect(p1, { roomCode: 'K7QM', name: 'Host', heroId: 'DES' });
   const r2 = await ctrl.handleConnect(p2, { roomCode: 'K7QM', name: 'Ally2', heroId: 'AES' });
@@ -219,6 +219,26 @@ test('simultaneous turn ready, dead/offline handling, combat relay, and map vote
   // Map vote and host enter node.
   await ctrl.handleMessage(p2, JSON.stringify({ type: 'MAP_VOTE', nodeId: 'n_1_2' }));
   assert.equal(p1.lastOfType('MAP_VOTES_UPDATE').votes[r2.playerId], 'n_1_2');
+  await ctrl.handleMessage(p1, JSON.stringify({ type: 'MAP_VOTE', nodeId: 'n_1_1' }));
+  // Disconnecting clears the offline player's stale vote while keeping others intact.
+  await ctrl.handleDisconnect(p2);
+  const votesAfterDisc = p1.lastOfType('MAP_VOTES_UPDATE');
+  assert.equal(votesAfterDisc.playerId, r2.playerId);
+  assert.equal(votesAfterDisc.nodeId, null);
+  assert.equal(votesAfterDisc.votes[r2.playerId], undefined);
+  assert.equal(votesAfterDisc.votes[r1.playerId], 'n_1_1');
+  assert.equal(ctrl.room.votes[r2.playerId], undefined);
+  // Reconnect p2 before entering node so the rest of the test proceeds with 3 online players.
+  const p2b = h.newSocket('p2b');
+  const p2Rejoin = await ctrl.handleConnect(p2b, {
+    roomCode: 'K7QM',
+    playerId: r2.playerId,
+    token: r2.reconnectToken
+  });
+  assert.equal(p2Rejoin.ok, true);
+  assert.equal(p2b.lastOfType('WELCOME').room.votes[r1.playerId], 'n_1_1');
+  assert.equal(p2b.lastOfType('WELCOME').room.votes[r2.playerId], undefined);
+  p2 = p2b;
   await ctrl.handleMessage(p1, JSON.stringify({
     type: 'ENTER_NODE',
     nodeId: 'n_1_2',
@@ -458,13 +478,102 @@ test('event votes use sender identity and only the host can decide or sync a bal
   }
 });
 
+test('ALLY_SUPPORT reaches every other player once per play, including Echo', async () => {
+  const h = createHarness();
+  const ctrl = h.makeController();
+  await ctrl.initRoom('R8NP');
+  const party = ['A', 'B', 'C', 'D'].map(name => h.newSocket(name));
+  for (const ws of party) await ctrl.handleConnect(ws, { roomCode: 'R8NP', name: ws.name });
+  const payload = { combatSeed: 781, mpAttempt: 2, turnNum: 3, kind: 'batch', cardName: '量子糾纏', energy: 2, draw: 2 };
+  for (const sender of [party[0], party[1]]) {
+    for (let i = 0; i < 2; i++) {
+      await ctrl.handleMessage(sender, JSON.stringify({ type: 'COMBAT_RELAY', event: 'ALLY_SUPPORT', echo: false, payload }));
+    }
+    for (const ws of party) {
+      const events = ws.allOfType('COMBAT_EVENT').filter(m => m.fromPlayerId === sender.attachment.playerId);
+      assert.equal(events.length, ws === sender ? 0 : 2);
+      for (const msg of events) {
+        assert.equal(msg.event, 'ALLY_SUPPORT');
+        assert.deepEqual(msg.payload, payload);
+      }
+    }
+  }
+});
+
+for (const size of [2, 3]) {
+  test(`ALLY_SUPPORT preserves readiness until a recipient cancels in a ${size}-player run`, async () => {
+    const h = createHarness();
+    const ctrl = h.makeController();
+    await ctrl.initRoom('R8NP');
+    const party = ['A', 'B', 'C'].slice(0, size).map(name => h.newSocket(name));
+    const [caster, recipient] = party;
+    const send = (ws, msg) => ctrl.handleMessage(ws, JSON.stringify(msg));
+    const ready = (ws, value = true) => send(ws, { type: 'TURN_READY', ready: value });
+    for (const ws of party) {
+      await ctrl.handleConnect(ws, { roomCode: 'R8NP', name: ws.name });
+      await send(ws, { type: 'SET_READY', ready: true });
+    }
+    await send(caster, { type: 'START_RUN', seed: 99 });
+    for (const ws of party.slice(1)) await ready(ws);
+    assert.equal(caster.lastOfType('TURN_READY_UPDATE').readyAliveCount, size - 1);
+    const card = { type: 'COMBAT_RELAY', event: 'ALLY_SUPPORT', echo: false,
+      payload: { kind: 'batch', cardName: '量子糾纏', energy: 2, draw: 2, turnNum: 1 } };
+    for (const ws of party) ws.sent.length = 0;
+    await send(caster, card);
+    const saved = await h.storage.get('room');
+    for (const ws of party) {
+      const id = ws.attachment.playerId;
+      assert.equal(saved.players[id].state.turnReady, ws !== caster);
+      assert.equal(ws.allOfType('TURN_READY_UPDATE').length, 0);
+      assert.deepEqual(ws.allOfType('COMBAT_EVENT').map(m => m.event), ws === caster ? [] : ['ALLY_SUPPORT']);
+    }
+    await ready(recipient, false);
+    assert.equal(caster.lastOfType('TURN_READY_UPDATE').readyMap[recipient.attachment.playerId], false);
+    await ready(caster);
+    const waiting = caster.lastOfType('TURN_READY_UPDATE');
+    assert.equal(waiting.readyAliveCount, size - 1);
+    assert.equal(waiting.allAliveReady, false);
+    await ready(recipient);
+    assert.equal(caster.lastOfType('TURN_READY_UPDATE').allAliveReady, true);
+  });
+}
+
+test('targeted potions and repeated card support preserve readiness for everyone', async () => {
+  const h = createHarness();
+  const ctrl = h.makeController();
+  await ctrl.initRoom('R8NP');
+  const [host, caster, other] = ['A', 'B', 'C'].map(name => h.newSocket(name));
+  const send = (ws, msg) => ctrl.handleMessage(ws, JSON.stringify(msg));
+  for (const ws of [host, caster, other]) {
+    await ctrl.handleConnect(ws, { roomCode: 'R8NP', name: ws.name });
+    await send(ws, { type: 'SET_READY', ready: true });
+  }
+  await send(host, { type: 'START_RUN', seed: 99 });
+  for (const ws of [host, other]) await send(ws, { type: 'TURN_READY', ready: true });
+  const support = payload => send(caster, { type: 'COMBAT_RELAY', event: 'ALLY_SUPPORT',
+    toPlayerId: host.attachment.playerId, payload });
+  for (const ws of [host, caster, other]) ws.sent.length = 0;
+  await support({ kind: 'potion', potionId: 'pot_energy' });
+  await support({ kind: 'batch', block: 8 });
+  await support({ kind: 'batch', block: 8 });
+  assert.deepEqual(host.allOfType('COMBAT_EVENT').map(m => m.payload.kind), ['potion', 'batch', 'batch']);
+  assert.equal(host.allOfType('TURN_READY_UPDATE').length, 0);
+  assert.equal(other.sent.length, 0);
+  assert.equal(caster.sent.length, 0);
+  assert.deepEqual(ctrl.computeTurnReadySnapshot().readyMap, {
+    [host.attachment.playerId]: true, [caster.attachment.playerId]: false, [other.attachment.playerId]: true
+  });
+  await send(caster, { type: 'TURN_READY', ready: true });
+  assert.equal(host.lastOfType('TURN_READY_UPDATE').allAliveReady, true);
+});
+
 test('kick removes a member and host LEAVE immediately closes the whole room', async () => {
   const h = createHarness();
   const ctrl = h.makeController();
   await ctrl.initRoom('R8NP');
 
   const p1 = h.newSocket('p1');
-  const p2 = h.newSocket('p2');
+  let p2 = h.newSocket('p2');
   const p3 = h.newSocket('p3');
   const r1 = await ctrl.handleConnect(p1, { roomCode: 'R8NP', name: 'A' });
   const r2 = await ctrl.handleConnect(p2, { roomCode: 'R8NP', name: 'B' });

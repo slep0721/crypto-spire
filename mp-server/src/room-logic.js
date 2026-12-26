@@ -506,6 +506,8 @@ export class GameRoomController {
 
     player.online = false;
     if (player.state) player.state.turnReady = false;
+    const hadVote = Object.prototype.hasOwnProperty.call(this.room.votes, player.playerId);
+    if (hadVote) delete this.room.votes[player.playerId];
     if (this.room.status === 'lobby') {
       player.ready = false;
     }
@@ -527,6 +529,14 @@ export class GameRoomController {
         : null
     }, player.playerId);
     this.broadcastRoomUpdate();
+    if (hadVote) {
+      this.broadcast({
+        type: 'MAP_VOTES_UPDATE',
+        playerId: player.playerId,
+        nodeId: null,
+        votes: { ...this.room.votes }
+      });
+    }
 
     if (this.room.status === 'in_run' && otherOnline) {
       const snap = this.computeTurnReadySnapshot(this.room);
@@ -752,7 +762,7 @@ export class GameRoomController {
 
       case 'PLAYER_STATE': {
         const prevAlive = player.state?.alive !== false;
-        // Only TURN_READY and a round boundary may change readiness.
+        // A stale HUD update must not restore readiness after card support.
         const turnReady = player.state?.turnReady === true && msg.state?.alive !== false;
         player.state = sanitizePlayerState({ ...msg.state, turnReady }, player.state);
         const nextAlive = player.state?.alive !== false;
@@ -815,6 +825,7 @@ export class GameRoomController {
              'KILL_CLAIM_GRANTED', 'ENEMY_BLOCK_BROKEN', 'ROUND_START', 'COMBAT_END', 'RUN_ENDED'].includes(event) &&
             !requireHost(event === 'INQUISITOR_VERDICT' ? 'FORBIDDEN' : 'HOST_ONLY')) return;
         this.room.seq = (this.room.seq || 0) + 1;
+        const target = typeof msg.toPlayerId === 'string' && msg.toPlayerId;
         const resetTurnOnEvent = isHost && ['COMBAT_INIT', 'ROUND_START', 'COMBAT_END'].includes(event);
         if (resetTurnOnEvent) {
           for (const id of this.room.playerOrder) {
@@ -836,8 +847,8 @@ export class GameRoomController {
           seq: this.room.seq,
           ts: this.now()
         };
-        if (typeof msg.toPlayerId === 'string' && msg.toPlayerId) {
-          this.sendToPlayer(msg.toPlayerId, packet);
+        if (target) {
+          this.sendToPlayer(target, packet);
           if (msg.echo) safeSend(ws, packet);
         } else {
           this.broadcast(packet, msg.echo ? null : playerId);

@@ -143,7 +143,8 @@ function makeSandbox() {
   sandbox.window.removeEventListener = () => {};
   sandbox.window.matchMedia = () => ({ matches: false, addEventListener() {} });
   vm.createContext(sandbox);
-  const script = scriptMatch[1].replace(/const sleep = .*?;/, 'const sleep = async () => {};');
+  const script = scriptMatch[1].replace(/const sleep = .*?;/, 'const sleep = async () => {};')
+    .replace('const animSleep =', 'var animSleep ='); // allow pausing individual draw frames
   vm.runInContext(script, sandbox, { filename: 'crypto_spire.html' });
   sandbox.ensureExhaustFxCanvas = () => {};
   sandbox.getExhaustFxSprites = () => {};
@@ -532,6 +533,7 @@ function assertEventOpening(client, data) {
     sandbox.mpSendAllySupport('p1', 'potion', 0);
     assert.strictEqual(G.potions[0], null, 'Sent potion should be consumed from sender belt');
     assert.strictEqual(sent[0].payload.potionId, 'pot_regen');
+    assert.equal(sent[0].payload.turnNum, G.combat.turnNum);
 
     // Receiving pot_regen while downed revives ally!
     ref.MP.localDowned = true;
@@ -593,6 +595,340 @@ function assertEventOpening(client, data) {
     assert.strictEqual(aesRareUp.cost, 1, 'AES MP rare+ costs 1');
   }
 
+  // Exercise actual plays, WebSocket serialization and delivery on separate clients.
+  function supportPeer(host) {
+    const peer = makeSandbox();
+    const g = startCheckpointRun(peer, host);
+    peer.sandbox.spawnExhaustEmberVFX = () => {};
+    g.relics = [];
+    g.deck = Array.from({ length: 18 }, () => peer.sandbox.cloneCard('des_strike'));
+    return { ...peer, g, s: peer.sandbox, mp: peer.ref.MP };
+  }
+  function supportRoom() {
+    return { kind: 'enemy', combatSeed: 781, mpAttempt: 2, _mpCanonical: true,
+      enemies: ['a', 'b'].map(uid => ({ uid, id: 'en_caesar', name: '凱撒', hp: 200, maxHp: 200,
+        block: 0, weak: 0, vuln: 0, str: 0, artifact: 0, intent: { cat: 'defend', blk: 4 } })) };
+  }
+  function receive(peer, payload) {
+    return peer.s.mpHandleCombatEvent({ event: 'ALLY_SUPPORT', fromPlayerId: peer.mp.isHost ? 'p2' : 'p1',
+      payload: { combatSeed: 781, mpAttempt: 2, ...payload } });
+  }
+  const quantum = { kind: 'batch', cardName: '量子糾纏', energy: 2, draw: 2 };
+  {
+    const host = supportPeer(true), guest = supportPeer(false);
+    for (const up of [false, true]) for (const echo of [false, true]) {
+      const cases = [
+        ['des_mp_relay_strike', 1, {}, { block: up ? 7 : 5 }],
+        ['des_mp_key_share', 1, { block: up ? 9 : 6 }, { block: up ? 9 : 6, str: 2 }],
+        ['des_mp_feistel_link', up ? 0 : 1, { energy: 1, draw: 1 }, { energy: 1, str: 2, draw: 1 }],
+        ['tdes_mp_triple_guard', 1, { block: up ? 13 : 10 }, { block: up ? 11 : 8 }],
+        ['tdes_mp_shared_bastion', 2, { block: up ? 16 : 12 }, { block: up ? 14 : 10, artifact: 1 }],
+        ['tdes_mp_sanctuary_pulse', up ? 1 : 2, { block: 16, dex: 2, artifact: 1, draw: 1 },
+          { block: up ? 18 : 12, dex: 2, artifact: 1 }],
+        ['aes_mp_sync_channel', 1, { node: 'shift' }, { block: up ? 7 : 4, draw: 1 }],
+        ['aes_mp_matrix_boost', 1, { focus: up ? 2 : 1 }, { artifact: 1, str: 1 }],
+        ['aes_mp_quantum_link', up ? 1 : 2, { block: 15, energy: 2, node: 'key' }, { energy: 2, draw: 2 }]
+      ];
+      for (const [id, cost, self, ally] of cases) {
+        const [src, dst] = up ? [host, guest] : [guest, host];
+        const card = src.s.cloneCard(id, up);
+        const label = id + (up ? '+' : '') + (echo ? ' echo' : '');
+        src.g.hero.id = card.hero;
+        for (const peer of [src, dst]) await peer.s.startCombatFromSnapshot(supportRoom());
+        const c = src.g.combat, d = dst.g.combat;
+        const initialBlock = id === 'tdes_mp_sanctuary_pulse' && up ? 21 : 0;
+        Object.assign(c, { hand: [card], energy: 3, block: initialBlock, aesEcho: Number(echo) });
+        const strike = id === 'des_mp_relay_strike';
+        if (strike && up) c.enemies[0].vuln = 1;
+        const preview = src.s.formatCardDescDynamic(card, c.enemies[0], true);
+        const allyText = preview.split('全體隊友獲得')[1]?.split('；')[0];
+        assert.ok(allyText, label);
+        for (const [field, unit] of Object.entries({ energy: '點能量', block: '點格擋',
+          str: '點力量', dex: '點敏捷', artifact: '層人工製品' })) {
+          if (field === 'block' && id === 'tdes_mp_sanctuary_pulse') {
+            assert.ok(allyText.includes('目前格擋一半（至少 12 點）'), label);
+          } else if (ally[field]) assert.ok(allyText.includes(ally[field] + ' ' + unit), label);
+          else assert.ok(!allyText.includes(unit), label);
+        }
+        assert.equal(allyText.match(/抽 (\d+) 張牌/)?.[1] || '0', String(ally.draw || 0), label);
+        if (strike) assert.ok(preview.startsWith('造成 ' + (up ? 8 : 6) + ' 點傷害') && preview.includes('目前'));
+        assert.equal(card.cost, cost, label);
+        src.sent.length = 0;
+        await src.s.playCard(0, 0);
+        const packets = src.sent.filter(m => m.event === 'ALLY_SUPPORT');
+        const count = echo ? 2 : 1;
+        assert.equal(packets.length, count, label);
+        assert.equal(c.energy, 3 - cost + (self.energy || 0) * count, label);
+        assert.equal(c.hand.length, strike ? Number(up) + Number(echo) : (self.draw || 0) * count, label);
+        assert.equal(c.block, initialBlock + (self.block || 0) * count +
+          (echo && (self.dex || id === 'des_mp_key_share') ? 2 : 0), label);
+        assert.deepEqual([c.bonusStr, c.dexterity, c.artifact, c.aesFocus],
+          [0, (self.dex || 0) * count, (self.artifact || 0) * count, (self.focus || 0) * count], label);
+        assert.deepEqual([...c.aesSlots], self.node ? Array(count).fill(self.node) : [], label);
+        assert.equal(c.exhaustPile.length, Number(card.exhaust), label);
+        if (strike) {
+          assert.equal(c.enemies[0].hp, 200 - (up ? 24 : 8) - (echo ? (up ? 21 : 15) : 0), label);
+          assert.equal(c.enemies[0].vuln, Number(up) + (up ? 2 : 1) * count, label);
+          assert.equal(c.enemies[1].vuln, 0);
+        } else if (card.hero === 'DES') {
+          assert.equal(c.desStance, echo ? 'L' : 'R', label);
+          for (const e of c.enemies) assert.equal(e.vuln, (up && id === 'des_mp_key_share' ? 3 : 2) * count, label);
+        } else if (id === 'tdes_mp_triple_guard') {
+          for (const e of c.enemies) assert.equal(e.weak, (up ? 2 : 1) * count, label);
+        }
+        // End voluntarily with only enough energy to act after receiving support.
+        d.energy = ally.energy ? 0 : 1;
+        const before = d.energy;
+        const btn = dst.getEl('btn-end-turn');
+        dst.sent.length = dst.toasts.length = 0;
+        await dst.s.endPlayerTurn();
+        assert.ok(dst.mp.localTurnEnded && btn.classList.contains('mp-waiting'), label);
+        for (const [i, m] of packets.entries()) {
+          assert.equal(m.type, 'COMBAT_RELAY');
+          assert.ok(!m.toPlayerId && m.echo === false);
+          const expected = { block: 0, energy: 0, draw: 0, dex: 0, str: 0, artifact: 0, heal: 0, ...ally };
+          if (i && id === 'tdes_mp_sanctuary_pulse') expected.block = up ? 27 : 17;
+          assert.deepEqual(m.payload, { kind: 'batch', combatSeed: 781, mpAttempt: 2, turnNum: 1,
+            fromName: src.mp.localName, cardName: card.name, ...expected }, label);
+          await dst.s.mpHandleCombatEvent({ ...m, type: 'COMBAT_EVENT', fromPlayerId: src.mp.playerId });
+        }
+        assert.deepEqual([d.energy, d.hand.length, d.block, d.bonusStr, d.dexterity, d.artifact],
+          [before + (ally.energy || 0) * count, 5 + (ally.draw || 0) * count,
+           packets.reduce((sum, m) => sum + m.payload.block, 0), (ally.str || 0) * count,
+           (ally.dex || 0) * count, (ally.artifact || 0) * count], label);
+        assert.equal(dst.getEl('energy-orb').textContent, d.energy + '/' + d.maxEnergy, label);
+        assert.equal(dst.getEl('draw-count').textContent, d.drawPile.length, label);
+        assert.deepEqual([d.nextTurnExtraDraw, d.nextTurnExtraEnergy], [0, 0], label);
+        assert.equal(dst.mp.localTurnEnded, true, label);
+        assert.equal(dst.mp.turnReadyMap[dst.mp.playerId], true, label);
+        assert.deepEqual(dst.sent.filter(m => m.type === 'TURN_READY').map(m => m.ready), [true], label);
+        assert.ok(!dst.toasts.some(t => t.includes('已取消結回')), label);
+        assert.ok(!btn.disabled && btn.classList.contains('mp-waiting'), label);
+        const bar = dst.getEl('mp-combat-bar');
+        assert.match(bar.innerHTML, /is-me is-ready/, label);
+        const handSize = d.hand.length, energy = d.energy;
+        const index = ally.draw ? handSize - 1 : 0;
+        await dst.s.playCard(index, 0);
+        assert.deepEqual([d.hand.length, d.energy], [handSize, energy], label);
+        dst.s.mpToggleTurnReady();
+        assert.equal(dst.mp.localTurnEnded, false, label);
+        assert.equal(dst.mp.turnReadyMap[dst.mp.playerId], false, label);
+        assert.deepEqual(dst.sent.filter(m => m.type === 'TURN_READY').map(m => m.ready), [true, false], label);
+        assert.ok(!btn.disabled && !btn.classList.contains('mp-waiting'), label);
+        assert.doesNotMatch(bar.innerHTML, /is-me is-ready/, label);
+        await dst.s.playCard(index, 0);
+        assert.deepEqual([d.turnNum, d.hand.length, d.energy], [1, handSize - 1, energy - 1], label);
+      }
+    }
+  }
+
+  // The host has already spent next-turn counters when the guest sends support.
+  for (const host of [true, false]) {
+    const p = supportPeer(host);
+    const { s, g, mp } = p;
+    await s.startCombatFromSnapshot(supportRoom());
+    const c = g.combat;
+    c._mpEndTurnDone = { p2: 1 };
+    c.block = 19;
+    c.nextTurnExtraEnergy = 1;
+    if (!host) c.pendingEnemyPhaseStart = { turnNum: 1, enemies: c.enemies };
+    const banners = [];
+    s.showTurnBanner = async title => {
+      banners.push(title);
+      if (title === '敵方回合' && !host) {
+        // The next round already started on the host. Even buffs must wait until after enemy attacks.
+        s.mpHandleCombatEvent({ event: 'ROUND_START', payload: { turnNum: 2, enemies: c.enemies } });
+        await receive(p, { kind: 'batch', turnNum: 2, block: 12, dex: 2, artifact: 1 });
+        await receive(p, { kind: 'batch', block: 4, draw: 1 }); // legacy sender
+        await receive(p, { kind: 'potion', turnNum: 2, potionId: 'pot_block' });
+        assert.deepEqual([c.block, c.dexterity, c.artifact, c.nextTurnExtraDraw], [19, 0, 0, 0]);
+      }
+      if (title !== '我方回合') return;
+      assert.equal(c.turnNum, 2);
+      assert.equal(c.nextTurnExtraEnergy, 0);
+      if (host) assert.ok(p.sent.some(m => m.event === 'ROUND_START' && m.payload.turnNum === 2));
+      await receive(p, { ...quantum, turnNum: 2 });
+      await receive(p, { kind: 'batch', turnNum: 2, energy: 1, draw: 1, str: 2 });
+      await receive(p, { kind: 'potion', turnNum: 2, potionId: 'pot_energy' });
+    };
+    await s.endPlayerTurn({ mpExecuteNow: true });
+    assert.deepEqual(banners, ['敵方回合', '我方回合']);
+    assert.deepEqual([c.turnNum, c.energy, c.hand.length, c.block, c.bonusStr, c.dexterity, c.artifact],
+      [2, c.maxEnergy + 6, host ? 8 : 9, host ? 0 : 28, 2, host ? 0 : 2, host ? 0 : 1]);
+    assert.equal(c.nextTurnExtraEnergy + c.nextTurnExtraDraw, 0);
+    assert.equal(c.pendingNextTurnPotions?.length || 0, 0);
+    assert.ok(!mp.localTurnEnded && !c.resolvingRound && !vm.runInContext('isBusy', s));
+    await s.endPlayerTurn();
+    assert.ok(mp.localTurnEnded);
+    const energy = c.energy, handSize = c.hand.length;
+    await receive(p, { ...quantum, turnNum: 2, block: 7 });
+    assert.deepEqual([mp.localTurnEnded, c.turnNum, c.energy, c.hand.length],
+      [true, 2, energy + 2, Math.min(10, handSize + 2)]);
+    assert.deepEqual([c.nextTurnExtraEnergy, c.nextTurnExtraDraw, c.block], [0, 0, host ? 7 : 35]);
+  }
+
+  // Healing and legacy single effects also apply while waiting for the other player.
+  {
+    const p = supportPeer(false);
+    await p.s.startCombatFromSnapshot(supportRoom());
+    p.g.hp = p.g.maxHp - 5;
+    await p.s.endPlayerTurn();
+    await receive(p, { kind: 'batch', heal: 3 });
+    assert.equal(p.g.hp, p.g.maxHp - 2);
+    const c = p.g.combat;
+    await receive(p, { kind: 'energy', amount: 2 });
+    await receive(p, { kind: 'draw', amount: 1 });
+    assert.deepEqual([c.energy, c.hand.length, c.nextTurnExtraEnergy, c.nextTurnExtraDraw],
+      [c.maxEnergy + 2, 6, 0, 0]);
+    assert.ok(p.mp.localTurnEnded && p.mp.turnReadyMap.p2);
+    await p.s.endPlayerTurn(); // Click the waiting button to cancel.
+    await p.s.playCard(5, 0);
+    assert.deepEqual([c.energy, c.hand.length], [c.maxEnergy + 1, 5]);
+    await p.s.endPlayerTurn();
+    assert.ok(p.mp.localTurnEnded && p.getEl('btn-end-turn').classList.contains('mp-waiting'));
+    assert.deepEqual(p.sent.filter(m => m.type === 'TURN_READY').map(m => m.ready), [true, false, true]);
+  }
+
+  // A server readiness snapshot following the card must not undo a forced end.
+  for (const flag of ['_mpInquisitorLocked', 'resolvingRound', 'beforeEnemyPhase']) {
+    const p = supportPeer(false);
+    await p.s.startCombatFromSnapshot(supportRoom());
+    const c = p.g.combat;
+    await p.s.endPlayerTurn();
+    c[flag] = true;
+    p.sent.length = 0;
+    await receive(p, quantum);
+    p.s.mpHandleTurnReadyUpdate({ readyMap: { p1: false, p2: false }, allAliveReady: false });
+    assert.ok(c[flag] && p.mp.localTurnEnded, flag);
+    assert.ok(!p.sent.some(m => m.type === 'TURN_READY'), flag);
+    assert.deepEqual([c.energy, c.hand.length, c.nextTurnExtraEnergy, c.nextTurnExtraDraw],
+      [c.maxEnergy, 5, 2, 2], flag);
+  }
+
+  // The guest may be in a shared event, in the intro or mid-draw when turn one support arrives.
+  {
+    const p = supportPeer(false);
+    const { s, g, mp } = p;
+    const room = supportRoom();
+    mp.eventVote = {};
+    s.mpHandleCombatEvent({ event: 'COMBAT_INIT', payload: { ...room, nodeId: g.currentNodeId, act: g.act } });
+    assert.ok(mp.queuedCombatInit && !g.combat);
+    await receive(p, { ...quantum, turnNum: 1 });
+    await receive(p, { ...quantum, turnNum: 1, combatSeed: 812 });
+    await receive(p, { ...quantum, turnNum: 1, mpAttempt: 1 });
+    mp.eventVote = null;
+    const queued = mp.queuedCombatInit;
+    mp.queuedCombatInit = null;
+    s.showTurnBanner = async () => receive(p, { kind: 'batch', turnNum: 1, block: 5 });
+    let duringDraw = false;
+    s.animSleep = async ms => {
+      if (duringDraw || ms !== 48) return;
+      duringDraw = true;
+      await receive(p, { kind: 'batch', turnNum: 1, block: 4, draw: 1 });
+      assert.equal(g.combat.hand.length, 1);
+    };
+    await s.startCombatFromSnapshot(queued);
+    const c = g.combat;
+    assert.ok(duringDraw);
+    assert.deepEqual([c.energy, c.hand.length, c.block], [c.maxEnergy + 2, 8, 9]);
+    await receive(p, { ...quantum, combatSeed: 812 });
+    await receive(p, { ...quantum, mpAttempt: 1 });
+    assert.deepEqual([c.energy, c.hand.length], [c.maxEnergy + 2, 8]);
+    for (const flag of ['riftEyeActive', 'drawLocked']) {
+      c[flag] = true;
+      await receive(p, quantum);
+      assert.equal(c.hand.length, 8);
+      c[flag] = false;
+    }
+    c.hand.push(c.drawPile.pop());
+    await receive(p, quantum);
+    assert.deepEqual([c.hand.length, c.energy], [10, c.maxEnergy + 8]);
+    assert.equal(c.nextTurnExtraDraw + c.nextTurnExtraEnergy, 0);
+  }
+
+  // A local card draw, two ally draws and a potion must never share an animation or a draw counter.
+  {
+    const p = supportPeer(true);
+    const { s, g, toasts, ref } = p;
+    await s.startCombatFromSnapshot(supportRoom());
+    const c = g.combat;
+    c.hand = [s.cloneCard('des_mp_feistel_link')];
+    let resume, active = 0, peak = 0;
+    const draw = s.drawCardSequence;
+    s.drawCardSequence = async (...args) => {
+      peak = Math.max(peak, ++active);
+      await draw(...args);
+      active--;
+    };
+    s.animSleep = ms => ms === 48 && !resume ? new Promise(resolve => { resume = resolve; }) : Promise.resolve();
+    const playing = s.playCard(0, 0);
+    assert.ok(resume);
+    await receive(p, quantum);
+    await receive(p, quantum);
+    await receive(p, { kind: 'potion', potionId: 'pot_swift' });
+    assert.equal(c.hand.length, 1);
+    resume();
+    await playing;
+    assert.equal(peak, 1);
+    assert.equal(c.hand.length, 8);
+    assert.equal(c.energy, c.maxEnergy + 4);
+    assert.equal(toasts.filter(t => t.includes('量子糾纏') && t.includes('抽2')).length, 2);
+    assert.ok(!vm.runInContext('isBusy', s));
+    c.hand.length = 0;
+    resume = null;
+    const first = receive(p, quantum);
+    g.relics = ['rel_cipher_wedge'];
+    s.triggerCipherWedge(c, { fromAllyName: '隊友', immediateDraw: true });
+    await receive(p, quantum);
+    assert.ok(resume && vm.runInContext('isBusy', s));
+    await s.endPlayerTurn({ mpExecuteNow: true });
+    assert.equal(c.turnNum, 1);
+    resume();
+    await first;
+    assert.equal(c.hand.length, 5);
+    assert.equal(peak, 1);
+    assert.ok(!vm.runInContext('isBusy', s));
+    c.hand.length = 0;
+    c.drawPile = Array.from({ length: 10 }, () => s.cloneCard('des_strike'));
+    resume = null;
+    const independent = s.drawCardsAnimated(2, ref.getToken());
+    await receive(p, quantum);
+    assert.equal(c.hand.length, 1);
+    resume();
+    await independent;
+    assert.equal(c.hand.length, 4);
+    assert.equal(peak, 1);
+    c.hand.length = 0;
+    resume = null;
+    const stale = receive(p, quantum);
+    await receive(p, quantum);
+    const releaseOld = resume;
+    const previousToken = ref.getToken();
+    await s.startCombatFromSnapshot({ ...supportRoom(), mpAttempt: 3 });
+    assert.notEqual(ref.getToken(), previousToken);
+    releaseOld();
+    await stale;
+    assert.deepEqual([g.combat.energy, g.combat.hand.length], [g.combat.maxEnergy, 5]);
+  }
+
+  // Future-turn revival must initialize the missed hand before later support in the same turn.
+  {
+    const p = supportPeer(false);
+    const { s, g, mp } = p;
+    await s.startCombatFromSnapshot(supportRoom());
+    const c = g.combat;
+    mp.localDowned = true;
+    g.hp = 0;
+    await receive(p, { kind: 'potion', potionId: 'pot_regen', turnNum: 2 });
+    await receive(p, { ...quantum, turnNum: 2 });
+    assert.ok(mp.localDowned);
+    s.mpHandleCombatEvent({ event: 'ROUND_START', payload: { turnNum: 2, enemies: c.enemies } });
+    await new Promise(resolve => setImmediate(resolve));
+    assert.ok(!mp.localDowned && g.hp > 0);
+    assert.deepEqual([c.turnNum, c.energy, c.hand.length], [2, c.maxEnergy + 2, 7]);
+    assert.ok(!vm.runInContext('isBusy', s));
+  }
+
   // Modal potions never leave the belt. Turn-sensitive effects survive a finished hand.
   {
     const peer = makeSandbox();
@@ -614,17 +950,21 @@ function assertEventOpening(client, data) {
     assert.ok(!sent.some(m => m.event === 'ALLY_SUPPORT'));
     const support = payload => sandbox.mpHandleAllySupport({ fromPlayerId: 'p2', payload });
     const before = { hand: c.hand.length, energy: c.energy, block: c.block };
-    ref.MP.localTurnEnded = true;
+    await sandbox.endPlayerTurn();
+    await support({ kind: 'potion', potionId: 'pot_artifact' });
+    assert.ok(ref.MP.localTurnEnded && ref.MP.turnReadyMap[ref.MP.playerId]);
+    assert.deepEqual([c.artifact, c.nextTurnExtraDraw, c.hand.length], [1, 1, before.hand]);
+    c._mpInquisitorLocked = true;
     await support({ kind: 'batch', energy: 1, draw: 1, block: 6, artifact: 1, str: 2, dex: 3 });
     assert.ok(toasts.some(t => t.includes('⏳ 下回 +1能 / +1抽')));
     assert.equal(c.block, before.block + 6);
     assert.equal(c.bonusStr, 2);
     assert.equal(c.dexterity, 3);
     await support({ kind: 'energy', amount: 2 });
+    c._mpInquisitorLocked = false;
     ref.MP.localTurnEnded = false;
     c.beforeEnemyPhase = true;
     await support({ kind: 'draw', amount: 1 });
-    await support({ kind: 'potion', potionId: 'pot_artifact' });
     assert.equal(c.artifact, 2);
     c.beforeEnemyPhase = false;
     c.resolvingRound = true;
@@ -1106,8 +1446,11 @@ function assertEventOpening(client, data) {
     }
     if (phase === 'rest') host.sandbox.restHeal();
     else host.sandbox.runEventAction('tainted_take_one');
-    assert.equal(host.ref.MP.lastSaveSnapshot.phase, 'map');
-    assert.equal(host.ref.MP.lastSaveSnapshot.roomData, null);
+    assert.equal(host.ref.getScreen(), 'scr-map');
+    assert.equal(host.ref.MP.lastSaveSnapshot.phase, phase);
+    assert.equal(host.ref.MP.lastSaveSnapshot.roster[0].hp, 80);
+    if (phase === 'event') assert.deepEqual(host.ref.MP.lastSaveSnapshot.roomData, eventData);
+    else assert.equal(host.ref.MP.lastSaveSnapshot.roomData, null);
     const beforeGuestSync = host.ref.MP.lastSaveSnapshot;
     const personal = sendGuestCheckpoint(host, guest);
     if (phase === 'event') assert.deepEqual(personal.eventData, eventData);
@@ -1134,7 +1477,7 @@ function assertEventOpening(client, data) {
         assert.equal(R.potions.filter(id => id === 'pot_tainted').length, 2);
       }
       assert.equal(restored.ref.getScreen(), 'scr-map');
-      assert.equal(restored.ref.MP.localCheckpoint.checkpoint.phase, 'map');
+      assert.equal(restored.ref.MP.localCheckpoint.checkpoint.phase, phase);
     }
   }
 
@@ -1534,18 +1877,24 @@ function assertEventOpening(client, data) {
     assert.ok(!guest.sent.some(m => m.event === 'PLAYER_SAVE_SYNC'));
     assert.equal(guest.getEl('ev-result').style.display, 'block');
     host.sandbox.finishNode();
-    assert.equal(host.ref.MP.lastSaveSnapshot.phase, 'map');
-    assert.ok(host.ref.MP.lastSaveSnapshot.roster[0].relics.includes('rel_black_poodle'));
+    assert.equal(host.ref.getScreen(), 'scr-map');
+    assert.equal(host.ref.MP.lastSaveSnapshot.phase, 'event');
+    assert.ok(!host.ref.MP.lastSaveSnapshot.roster[0].relics.includes('rel_black_poodle'));
     const fresh = makeSandbox();
     fresh.setup(false);
     rejoinRun(fresh, host.ref.MP.lastSaveSnapshot);
     assert.equal(fresh.ref.getScreen(), 'scr-event');
+    assert.ok(!fresh.ref.getG().relics.includes('rel_black_poodle'));
+    assert.ok(!fresh.ref.MP.localCheckpoint.relics.includes('rel_black_poodle'));
+    // While host is still online on the map, a reconnecting guest replays host's decision via EVENT_VOTE_REQUEST/STATE.
+    host.sandbox.mpHandleRoomEvent({ ...fresh.sent.findLast(m => m.event === 'EVENT_VOTE_REQUEST'), fromPlayerId: 'p2' });
+    fresh.sandbox.mpHandleRoomEvent({ ...host.sent.findLast(m => m.event === 'EVENT_VOTE_STATE'), fromPlayerId: 'p1' });
     assert.equal(fresh.getEl('ev-result').style.display, 'block');
     assert.ok(fresh.ref.getG().relics.includes('rel_black_poodle'));
-    assert.ok(!fresh.ref.MP.localCheckpoint.relics.includes('rel_black_poodle'));
     guest.sandbox.finishNode();
-    assert.ok(sendGuestCheckpoint(host, guest).relics.includes('rel_black_poodle'));
-    assert.equal(host.ref.MP.lastSaveSnapshot.roster[1].checkpoint.phase, 'map');
+    assert.equal(guest.ref.getScreen(), 'scr-map');
+    assert.equal(guest.ref.MP.localCheckpoint.checkpoint.phase, 'event');
+    assert.ok(!guest.ref.MP.localCheckpoint.relics.includes('rel_black_poodle'));
   }
 
   // Non-battle loot remains part of the opening event until the map.
@@ -1612,7 +1961,8 @@ function assertEventOpening(client, data) {
       assert.equal(host.getEl('ev-result').style.display, 'block');
       if (action === 'guest_first') {
         guest.sandbox.finishNode();
-        assert.equal(sendGuestCheckpoint(host, guest).checkpoint.phase, 'map');
+        assert.equal(guest.ref.getScreen(), 'scr-map');
+        assert.equal(guest.ref.MP.localCheckpoint.checkpoint.phase, 'event');
         assert.equal(host.ref.MP.lastSaveSnapshot.roster[1].checkpoint.phase, 'event');
         assert.ok(!host.ref.MP.lastSaveSnapshot.roster[1].relics.includes('rel_black_poodle'));
       }
@@ -1688,9 +2038,13 @@ function assertEventOpening(client, data) {
     host.sandbox.mpResolveEventVotes(true);
     assert.equal(host.ref.MP.lastSaveSnapshot.phase, 'event');
     host.sandbox.openMainMap(true);
-    assert.equal(host.ref.MP.lastSaveSnapshot.phase, 'map');
+    assert.equal(host.ref.getScreen(), 'scr-map');
+    assert.equal(host.ref.MP.lastSaveSnapshot.phase, 'event');
     rejoinRun(guest, host.ref.MP.lastSaveSnapshot);
     assert.strictEqual(guest.ref.getG(), G);
+    assert.equal(guest.ref.getScreen(), 'scr-event');
+    host.sandbox.mpHandleRoomEvent({ ...guest.sent.findLast(m => m.event === 'EVENT_VOTE_REQUEST'), fromPlayerId: 'p2' });
+    guest.sandbox.mpHandleRoomEvent({ ...host.sent.findLast(m => m.event === 'EVENT_VOTE_STATE'), fromPlayerId: 'p1' });
     assert.equal(guest.ref.getScreen(), 'scr-loot');
     assert.equal(G.gold, 0);
     assert.equal(G.lootState.items[0].id, 'arena_flee_cards');
@@ -1727,14 +2081,15 @@ function assertEventOpening(client, data) {
     assert.equal(fresh.ref.getG().maxHp, maxHp);
     host.sandbox.runEventAction('leave');
     host.sandbox.finishNode();
-    assert.equal(host.ref.MP.lastSaveSnapshot.phase, 'map');
-    assert.equal(host.ref.MP.lastSaveSnapshot.roster[0].maxHp, maxHp + 5);
-    const map = JSON.parse(JSON.stringify(host.ref.MP.lastSaveSnapshot));
-    assert.deepEqual(map.nodeEventData, eventData);
-    delete map.roster[1].eventData;
+    assert.equal(host.ref.getScreen(), 'scr-map');
+    assert.equal(host.ref.MP.lastSaveSnapshot.phase, 'event');
+    assert.equal(host.ref.MP.lastSaveSnapshot.roster[0].maxHp, maxHp);
+    const savedBath = JSON.parse(JSON.stringify(host.ref.MP.lastSaveSnapshot));
+    assert.deepEqual(savedBath.roomData, eventData);
+    delete savedBath.roster[1].eventData;
     const late = makeSandbox();
     late.setup(false);
-    rejoinRun(late, map);
+    rejoinRun(late, savedBath);
     assert.equal(late.ref.getScreen(), 'scr-event');
     assert.equal(late.ref.getG().eventSeed, eventData.eventSeed);
     assert.equal(late.ref.getG().bathVisits, 0);
@@ -1784,6 +2139,8 @@ function assertEventOpening(client, data) {
     solo.sandbox.startMultiplayerRun({ seed: 802, players: solo.ref.MP.players });
     const S = solo.ref.getG();
     S.isMultiplayer = false;
+    const soloNode = Object.values(S.map.nodes).find(n => n.floor === 2);
+    Object.assign(S, { floor: 2, currentNodeId: soloNode.id });
     S.potions[0] = 'pot_tainted';
     solo.sandbox.enterMerchant(solo.sandbox.generateShopData());
     const opening = solo.ls.getItem(solo.ref.SAVE_KEY);
@@ -1791,7 +2148,11 @@ function assertEventOpening(client, data) {
     solo.sandbox.browseMarket();
     assert.equal(solo.ls.getItem(solo.ref.SAVE_KEY), opening);
     solo.sandbox.leaveShop();
-    assert.equal(JSON.parse(solo.ls.getItem(solo.ref.SAVE_KEY)).potions[0], null);
+    const afterLeave = JSON.parse(solo.ls.getItem(solo.ref.SAVE_KEY));
+    assert.equal(afterLeave.phase, 'shop');
+    assert.equal(afterLeave.potions[0], 'pot_tainted');
+    solo.sandbox.returnToShop();
+    assert.equal(solo.ls.getItem(solo.ref.SAVE_KEY), opening);
   }
 
   // Shared chest offers and personal loot are restored even after the host leaves loot first.
@@ -1834,7 +2195,8 @@ function assertEventOpening(client, data) {
     ally.ref.getG().lootState.items.shift();
     ally.sandbox.mpSyncPlayerSaveToHost();
     host.sandbox.leaveLoot();
-    assert.equal(host.ref.MP.lastSaveSnapshot.phase, 'map');
+    assert.equal(host.ref.getScreen(), 'scr-map');
+    assert.equal(host.ref.MP.lastSaveSnapshot.phase, 'loot');
     ally.sandbox.mpRestoreFromSnapshot(host.ref.MP.lastSaveSnapshot);
     assert.equal(ally.ref.getScreen(), 'scr-loot');
     assert.equal(ally.ref.getG().gold, gold);
@@ -2019,6 +2381,210 @@ function assertEventOpening(client, data) {
     sandbox.mpRenameInLobby();
     const hello = sent.find(m => m.type === 'HELLO');
     assert.ok(hello && hello.name === '新暱稱王', 'mpRenameInLobby must send HELLO with new name');
+  }
+
+  // 9. Regression: Unified solo/MP SL keeps room-opening checkpoint on map return until next node.
+  {
+    // 9a. Solo events (ev_tainted_potion, ev_arena_bounty, ev_royal_bath) preserve opening snapshot after finishNode.
+    for (const [evId, action, extraCheck] of [
+      ['ev_tainted_potion', 'tainted_take_two', R => assert.equal(R.potions.filter(Boolean).length, 0)],
+      ['ev_arena_bounty', 'bounty_gold', R => assert.equal(R.gold, 80)],
+      ['ev_arena_bounty', 'bounty_heal', R => { assert.equal(R.gold, 80); assert.equal(R.hp, 30); }],
+      ['ev_royal_bath', 'bath_leave_after_soak', R => { assert.equal(R.hp, 30); assert.equal(R.maxHp, 80); assert.equal(R.bathVisits, 0); }]
+    ]) {
+      const solo = makeSandbox();
+      solo.setup(false);
+      solo.sandbox.startMultiplayerRun({ seed: 910, players: solo.ref.MP.players });
+      const S = solo.ref.getG();
+      S.isMultiplayer = false;
+      const soloNode = Object.values(S.map.nodes).find(n => n.floor === 2);
+      Object.assign(S, { floor: 2, currentNodeId: soloNode.id, hp: 30, maxHp: 80, gold: 80, potions: [null, null, null], bathVisits: 0 });
+      solo.sandbox.saveFloorSnapshot('event', { eventId: evId, eventSeed: 777 });
+      solo.sandbox.openEventFromId(evId, false, 777);
+      if (action === 'bath_leave_after_soak') {
+        solo.sandbox.runEventAction('bath_soak');
+        solo.sandbox.runEventAction('bath_soak');
+        solo.sandbox.runEventAction('leave');
+      } else {
+        solo.sandbox.runEventAction(action);
+      }
+      if (evId !== 'ev_tainted_potion') solo.sandbox.finishNode();
+      assert.equal(solo.ref.getScreen(), 'scr-map');
+      const saved = JSON.parse(solo.ls.getItem(solo.ref.SAVE_KEY));
+      assert.equal(saved.phase, 'event', `solo ${evId}/${action} must keep event snapshot`);
+      assert.equal(saved.roomData.eventId, evId);
+      assert.equal(saved.roomData.eventSeed, 777);
+      extraCheck(saved);
+    }
+
+    // 9b. MP host & guest shop: buy/throw, leaveShop, returnToShop, leaveShop, mpSaveAndQuit -> restore opening shop.
+    const host = makeSandbox(), guest = makeSandbox();
+    const H = startCheckpointRun(host, true);
+    const G = startCheckpointRun(guest, false);
+    for (const c of [host, guest]) {
+      const P = c.ref.getG();
+      P.gold = 200;
+      P.potions = ['pot_tainted', null, null];
+      c.sandbox.enterMerchant(c.sandbox.generateShopData(c.sandbox.mpShopRng()));
+      const initialDeckSize = P.deck.length;
+      c.sandbox.throwAtMerchant(0);
+      c.sandbox.browseMarket();
+      P.gold -= 75;
+      P._shopData.boughtCards.push(0);
+      c.sandbox.leaveShop();
+      assert.equal(c.ref.getScreen(), 'scr-map');
+      c.sandbox.returnToShop();
+      assert.equal(c.ref.getScreen(), 'scr-shop');
+      c.sandbox.leaveShop();
+      assert.equal(c.ref.getScreen(), 'scr-map');
+      assert.equal(c.ref.MP.localCheckpoint.checkpoint.phase, 'shop');
+      assert.equal(c.ref.MP.localCheckpoint.gold, 200);
+      assert.equal(c.ref.MP.localCheckpoint.potions[0], 'pot_tainted');
+      assert.equal(c.ref.MP.localCheckpoint.deck.length, initialDeckSize);
+      assert.equal(c.ref.MP.localCheckpoint.shopData.boughtCards.length, 0);
+    }
+    sendGuestCheckpoint(host, guest);
+    host.sandbox.mpSaveAndQuit();
+    const hostSaved = JSON.parse(host.ls.getItem(host.ref.MP_SAVE_KEY));
+    assert.equal(hostSaved.phase, 'shop');
+    assert.equal(hostSaved.roster[0].gold, 200);
+    assert.equal(hostSaved.roster[1].gold, 200);
+    const hRestore = makeSandbox(), gRestore = makeSandbox();
+    hRestore.setup(true); gRestore.setup(false);
+    hRestore.sandbox.mpRestoreFromSnapshot(hostSaved);
+    gRestore.sandbox.mpRestoreFromSnapshot(hostSaved);
+    for (const r of [hRestore, gRestore]) {
+      assert.equal(r.ref.getScreen(), 'scr-merchant');
+      assert.equal(r.ref.getG().gold, 200);
+      assert.equal(r.ref.getG().potions[0], 'pot_tainted');
+      assert.equal(r.ref.getG()._shopData.boughtCards.length, 0);
+    }
+
+    // 9c. Campfire: after restHeal() returns to map, CAMPFIRE_MEND / mpSyncPlayerSaveToHost cannot overwrite 'rest' opening.
+    const rHost = makeSandbox();
+    const RH = startCheckpointRun(rHost, true);
+    RH.hp = 30;
+    rHost.sandbox.showScreen('scr-rest');
+    rHost.sandbox.mpSaveRoomCheckpoint('rest', null);
+    const restOpening = rHost.ref.MP.lastSaveSnapshot;
+    rHost.sandbox.restHeal();
+    assert.equal(rHost.ref.getScreen(), 'scr-map');
+    const afterRestHp = RH.hp;
+    assert.ok(afterRestHp > 30);
+    rHost.sandbox.mpHandleRoomEvent({
+      event: 'CAMPFIRE_MEND', fromPlayerId: 'p2',
+      payload: { healAmount: 10, fromName: '隊友', nodeId: RH.currentNodeId, act: RH.act }
+    });
+    assert.equal(RH.hp, afterRestHp + 10);
+    rHost.sandbox.mpSyncPlayerSaveToHost();
+    assert.strictEqual(rHost.ref.MP.lastSaveSnapshot, restOpening);
+    assert.equal(rHost.ref.MP.lastSaveSnapshot.roster[0].hp, 30);
+
+    // 9d. Loot: leaveLoot -> map -> returnToBattleLoot -> keeps loot opening checkpoint; next node commits post-room state.
+    const lHost = makeSandbox();
+    const LH = startCheckpointRun(lHost, true);
+    LH.gold = 50;
+    const lootObj = { title: '戰利品', battle: true, items: [{ id: 'g1', type: 'gold', amount: 25, label: '25 金幣', icon: '🪙' }] };
+    lHost.sandbox.openLootScreen(lootObj, true);
+    LH.gold = 75;
+    lHost.sandbox.leaveLoot();
+    assert.equal(lHost.ref.getScreen(), 'scr-map');
+    assert.equal(lHost.ref.MP.lastSaveSnapshot.phase, 'loot');
+    assert.equal(lHost.ref.MP.lastSaveSnapshot.roster[0].gold, 50);
+    lHost.sandbox.returnToBattleLoot();
+    assert.equal(lHost.ref.getScreen(), 'scr-loot');
+    assert.equal(lHost.ref.MP.lastSaveSnapshot.roster[0].gold, 50);
+    lHost.sandbox.leaveLoot();
+    const nextNode = Object.values(LH.map.nodes).find(n => n.floor === 3);
+    lHost.sandbox.enterMapNode(nextNode.id, { fromMpServer: true, visit: { kind: 'rest' } });
+    assert.equal(lHost.ref.MP.lastSaveSnapshot.phase, 'rest');
+    assert.equal(lHost.ref.MP.lastSaveSnapshot.currentNodeId, nextNode.id);
+    assert.equal(lHost.ref.MP.lastSaveSnapshot.roster[0].gold, 75);
+
+    // 9e. Act 1 Neow (floor 0, no nodeId) still commits 'map' checkpoint when entering map.
+    const neowHost = makeSandbox();
+    neowHost.setup(true);
+    neowHost.sandbox.startMultiplayerRun({ seed: 911, players: neowHost.ref.MP.players });
+    neowHost.sandbox.mpSaveRoomCheckpoint('neow_done');
+    neowHost.sandbox.openMainMap(true);
+    assert.equal(neowHost.ref.MP.lastSaveSnapshot.phase, 'map');
+    assert.equal(neowHost.ref.MP.localCheckpoint.checkpoint.phase, 'map');
+    neowHost.sandbox.mpSaveAndQuit();
+    assert.equal(JSON.parse(neowHost.ls.getItem(neowHost.ref.MP_SAVE_KEY)).phase, 'map');
+  }
+
+  // 10. Regression: Disconnected teammate blocks auto-entering map node; reconnect stays on map with vote pin.
+  {
+    // 10a. 2P room: guest disconnects first -> host clicks node -> sends MAP_VOTE only (no ENTER_NODE).
+    const host = makeSandbox(), guest = makeSandbox();
+    const H = startCheckpointRun(host, true);
+    const G = startCheckpointRun(guest, false);
+    host.sandbox.openMainMap(true);
+    guest.sandbox.openMainMap(true);
+    const nextNode = Object.values(H.map.nodes).find(n => n.floor === 3).id;
+    host.ref.MP.votes = { p2: nextNode };
+    host.sandbox.mpHandleServerMessage({ type: 'PLAYER_CONNECTION', playerId: 'p2', online: false });
+    assert.equal(host.ref.MP.votes.p2, undefined, 'Offline player vote must be cleared locally');
+    host.sent.length = 0;
+    host.sandbox.mpHandleMapNodeClick(nextNode);
+    assert.ok(host.sent.some(m => m.type === 'MAP_VOTE' && m.nodeId === nextNode));
+    assert.ok(!host.sent.some(m => m.type === 'ENTER_NODE'), 'Must NOT enter node while teammate is offline');
+    const barHtml = host.getEl('mp-map-bar').innerHTML;
+    assert.ok(barHtml.includes('1/2'), 'Map bar must show 1/2 vote count');
+    assert.ok(barHtml.includes('1 位隊友離線'), 'Map bar must show offline teammate warning');
+    assert.ok(barHtml.includes('結算 ▸'), 'Host keeps two-stage force resolve button');
+
+    // Guest reconnects with G = null (reloaded/reopened) -> restores opening checkpoint & sees host's vote pin.
+    const snap = host.ref.MP.lastSaveSnapshot;
+    guest.ref.setG(null);
+    guest.sandbox.mpHandleServerMessage({
+      type: 'WELCOME',
+      playerId: 'p2',
+      reconnectToken: 'tok-p2',
+      isHost: false,
+      isRejoin: true,
+      room: { ...guest.ref.MP.room, status: 'in_run', act: H.act, floor: H.floor, votes: { p1: nextNode } },
+      players: [
+        { playerId: 'p1', name: '房主', heroId: 'DES', isHost: true, online: true, state: { hp: H.hp, maxHp: H.maxHp, screen: 'scr-map' } },
+        { playerId: 'p2', name: '隊友', heroId: 'AES', isHost: false, online: true, state: { hp: G.hp, maxHp: G.maxHp, screen: 'scr-map' } }
+      ],
+      hostSnapshot: { data: snap }
+    });
+    assert.equal(guest.ref.getG().floor, H.floor, 'Reconnecting guest must NOT be pulled into the voted node');
+    assert.equal(guest.ref.MP.votes.p1, nextNode, 'Reconnecting guest must see host vote pin');
+
+    // Two-stage force resolve warns about offline teammate first, then enters on second click.
+    host.sent.length = 0;
+    assert.equal(host.sandbox.mpResolveMapVotes(true), false);
+    assert.ok(!host.sent.some(m => m.type === 'ENTER_NODE'));
+    assert.ok(host.ref.MP.forceResolveArmedUntil > Date.now());
+    assert.equal(host.sandbox.mpResolveMapVotes(true), true);
+    assert.ok(host.sent.some(m => m.type === 'ENTER_NODE' && m.nodeId === nextNode));
+
+    // 10b. Reverse order: host votes first, then guest disconnects -> still must NOT auto-enter node.
+    const rev = makeSandbox();
+    const R = startCheckpointRun(rev, true);
+    rev.sandbox.openMainMap(true);
+    const revNode = Object.values(R.map.nodes).find(n => n.floor === 3).id;
+    rev.sent.length = 0;
+    rev.sandbox.mpHandleMapNodeClick(revNode);
+    assert.ok(!rev.sent.some(m => m.type === 'ENTER_NODE'));
+    rev.sandbox.mpHandleServerMessage({ type: 'PLAYER_CONNECTION', playerId: 'p2', online: false });
+    assert.ok(!rev.sent.some(m => m.type === 'ENTER_NODE'), 'Disconnect after vote must NOT auto-enter node');
+
+    // Permanent PLAYER_LEFT removes offline slot and then auto-resolves remaining online votes.
+    rev.sandbox.mpHandleServerMessage({ type: 'PLAYER_LEFT', playerId: 'p2', reason: 'leave' });
+    assert.ok(rev.sent.some(m => m.type === 'ENTER_NODE' && m.nodeId === revNode));
+
+    // 10c. 3P room: 1 offline, 2 online vote -> MAP_VOTES_UPDATE must NOT auto-enter node.
+    const tri = makeSandbox();
+    const T = startCheckpointRun(tri, true);
+    tri.sandbox.openMainMap(true);
+    const triNode = Object.values(T.map.nodes).find(n => n.floor === 3).id;
+    tri.ref.MP.players.push({ playerId: 'p3', name: '隊友三', heroId: '3DES', isHost: false, online: false, state: { hp: 70, maxHp: 70, screen: 'scr-map' } });
+    tri.sent.length = 0;
+    tri.sandbox.mpHandleServerMessage({ type: 'MAP_VOTES_UPDATE', votes: { p1: triNode, p2: triNode } });
+    assert.ok(!tri.sent.some(m => m.type === 'ENTER_NODE'), '3P room with 1 offline must NOT auto-enter on 2/3 votes');
   }
 
   console.log('[OK] All multiplayer features (combat, checkpoints and reconnects, shared events, campfire/chest, STS2 SL, lobby settings/HELLO) passed.');
