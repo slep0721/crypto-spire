@@ -34,8 +34,8 @@ const aesCards = Object.values(GAME_DATA.cards).filter(c => c.hero === 'AES');
 const aesSoloCards = aesCards.filter(c => !c.mpOnly);
 const aesMpCards = aesCards.filter(c => c.mpOnly);
 assert.strictEqual(aesSoloCards.length, 50);
-assert.strictEqual(aesMpCards.length, 3);
-assert.strictEqual(aesCards.length, 53);
+assert.strictEqual(aesMpCards.length, 6);
+assert.strictEqual(aesCards.length, 56);
 const seenArts = new Set();
 for (const c of aesCards) {
   const svg = getCardArtSVG(c.art);
@@ -55,7 +55,7 @@ for (const c of aesCards) {
 const rbUp = Object.assign({}, GAME_DATA.cards.aes_r_starfall, { upgraded: false });
 upgradeCardObj(rbUp);
 assert.strictEqual(rbUp.exhaust, false, 'Rainbow+ should remove exhaust');
-console.log('[PASS] All 50 solo + 3 MP AES cards, 53 unique custom SVG arts, and 53 upgrades verified!');
+console.log('[PASS] All 50 solo + 6 MP AES cards, 56 unique custom SVG arts, and 56 upgrades verified!');
 
 // 4. Real-engine AES unit tests on actual extracted combat engine functions!
 const fnStart = js.indexOf('function absorbCombatHpDamage(C, damage)');

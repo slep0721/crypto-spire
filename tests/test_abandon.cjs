@@ -38,6 +38,7 @@ for (const id of [
 
 const listeners = {};
 let saveCleared = 0;
+let introStopped = false;
 let currentScreen = 'scr-map';
 let savedPayload = 'mock_save';
 
@@ -53,6 +54,7 @@ const ctx = {
   updateBgmUI: () => {},
   syncFastModeUI: () => {},
   cancelCardDrag: () => {},
+  stopLeeChamberIntro: () => { introStopped = true; },
   clearSaveData: () => { saveCleared++; savedPayload = null; },
   renderTutorialGuide: () => {},
   closeCompendiumModal: () => {},
@@ -112,6 +114,7 @@ ctx.confirmAbandonRun();
 assert.strictEqual(elements['abandon-confirm-modal'].classList.contains('open'), false, 'confirm modal closed');
 assert.strictEqual(elements['settings-modal'].classList.contains('open'), false, 'settings modal closed');
 assert.strictEqual(saveCleared, 1, 'save cleared exactly once');
+assert.ok(introStopped, 'exiting cancels the Lee intro');
 assert.strictEqual(ctx.G, null, 'run state cleared');
 assert.strictEqual(currentScreen, 'scr-home', 'returned to home screen');
 console.log('[PASS] Test 5: confirmAbandonRun ends run, clears save, and exits to home screen');

@@ -195,6 +195,7 @@ export class GameRoomController {
         isHost: p.playerId === room.hostId,
         ready: !!p.ready,
         online: !!p.online,
+        ...(p.hostTimedOut ? { hostTimedOut: true } : {}),
         state: p.state
       }));
   }
@@ -349,6 +350,7 @@ export class GameRoomController {
       }
       if (existing.state) existing.state.turnReady = false;
       existing.online = true;
+      delete existing.hostTimedOut;
       if (params.name) existing.name = sanitizeName(params.name, existing.name);
       if (this.room.status === 'lobby' && params.heroId) {
         existing.heroId = sanitizeHeroId(params.heroId);
@@ -377,6 +379,7 @@ export class GameRoomController {
         playerId,
         token,
         slot,
+        isHost: !this.room.hostId,
         name,
         heroId,
         ready: false,
@@ -465,19 +468,41 @@ export class GameRoomController {
     const player = this.room.players[playerId];
     if (!player) return;
 
-    if (this.room.hostId === playerId) return this.closeRoom('房主已離開，房間已解散。');
-    delete this.room.players[playerId];
-    delete this.room.votes[playerId];
-    this.room.playerOrder = this.room.playerOrder.filter(id => id !== playerId);
+    const successor = this.room.hostId === playerId && Object.values(this.room.players)
+      .filter(p => p.playerId !== playerId && p.online)
+      .sort((a, b) => a.slot - b.slot)[0];
+    if (this.room.hostId === playerId && !successor) {
+      return this.closeRoom(reason === 'timeout' ? '房主連線中斷，房間已解散。' : '房主已離開，房間已解散。');
+    }
+    if (successor) {
+      this.room.hostId = successor.playerId;
+      this.room.pendingHostMigrationAt = null;
+      player.isHost = false;
+      if (reason === 'timeout') player.hostTimedOut = true;
+      successor.isHost = true;
+      this.syncSocketAttachment(playerId);
+      this.syncSocketAttachment(successor.playerId);
+    }
+    // A timed-out host may still reconnect as a guest using the original token.
+    if (reason !== 'timeout') {
+      delete this.room.players[playerId];
+      delete this.room.votes[playerId];
+      this.room.playerOrder = this.room.playerOrder.filter(id => id !== playerId);
+    }
 
     await this.saveRoom();
     await this.scheduleNextAlarm();
 
-    this.broadcast({
-      type: 'PLAYER_LEFT',
-      playerId,
-      reason
-    });
+    if (successor) {
+      const hostSnapshot = await this.storage.get(STORAGE_KEY_SNAPSHOT);
+      this.broadcast({
+        type: 'HOST_CHANGED', oldHostId: playerId, newHostId: successor.playerId,
+        newHostName: successor.name, reason, room: this.serializeRoomPublic(),
+        players: this.serializePlayers(), hostSnapshot: hostSnapshot || null
+      });
+    } else {
+      this.broadcast({ type: 'PLAYER_LEFT', playerId, reason });
+    }
     this.broadcastRoomUpdate();
 
     if (this.room.status === 'in_run' && this.room.playerOrder.length > 0) {
@@ -498,7 +523,7 @@ export class GameRoomController {
     await this.ensureLoaded();
     if (!this.room) return;
     const player = this.room.players[att.playerId];
-    if (!player) return;
+    if (!player?.online) return;
 
     // Ignore stale close event if this player already rebound a newer socket.
     const currentWs = this.findSocketByPlayerId(att.playerId);
@@ -952,7 +977,7 @@ export class GameRoomController {
       }
 
       case 'LEAVE': {
-        setAttachment(ws, { ...att, replaced: true });
+        setAttachment(ws, { ...att, isHost: false, replaced: true });
         safeClose(ws, 1000, 'Left room');
         await this.removePlayer(playerId, 'left');
         break;
@@ -975,7 +1000,7 @@ export class GameRoomController {
     if (this.room.pendingHostMigrationAt && ts >= this.room.pendingHostMigrationAt) {
       const host = this.room.players[this.room.hostId];
       if (!host || !host.online) {
-        return this.closeRoom('房主連線中斷，房間已解散。');
+        return this.removePlayer(this.room.hostId, 'timeout');
       } else {
         this.room.pendingHostMigrationAt = null;
         await this.saveRoom();

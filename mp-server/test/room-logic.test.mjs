@@ -399,9 +399,20 @@ test('hibernation wake-up and reconnect token preserve room state and host snaps
   ctrl = h.makeController(); // another hibernation wake before alarm
   await ctrl.handleAlarm();
 
-  assert.equal(p2New.lastOfType('ROOM_CLOSED').type, 'ROOM_CLOSED');
-  assert.equal(p2New.closed.code, 4006);
-  assert.equal(await h.storage.get('room'), undefined);
+  const change = p2New.lastOfType('HOST_CHANGED');
+  assert.equal(change.reason, 'timeout');
+  assert.equal(change.newHostId, r2.playerId);
+  assert.equal(change.oldHostId, r1.playerId);
+  assert.equal(change.hostSnapshot.data.floor, 5);
+  assert.equal(change.room.pendingHostMigrationAt, null);
+  assert.equal(p2New.attachment.isHost, true);
+  assert.equal(p2New.lastOfType('TURN_READY_UPDATE').allAliveReady, true);
+  assert.equal((await h.storage.get('room')).hostId, r2.playerId);
+  const old = h.newSocket('old');
+  await ctrl.handleConnect(old, { roomCode: 'W4TZ', playerId: r1.playerId, token: r1.reconnectToken });
+  assert.equal(old.lastOfType('WELCOME').isHost, false);
+  await ctrl.handleMessage(old, JSON.stringify({ type: 'RESET_TURN_READY' }));
+  assert.equal(old.lastOfType('ERROR').code, 'HOST_ONLY');
 });
 
 test('replacement sockets, guest readiness and resume heroes survive reconnects', async () => {
@@ -567,7 +578,7 @@ test('targeted potions and repeated card support preserve readiness for everyone
   assert.equal(host.lastOfType('TURN_READY_UPDATE').allAliveReady, true);
 });
 
-test('kick removes a member and host LEAVE immediately closes the whole room', async () => {
+test('kick removes a member and host LEAVE transfers the room to the lowest online slot', async () => {
   const h = createHarness();
   const ctrl = h.makeController();
   await ctrl.initRoom('R8NP');
@@ -598,8 +609,17 @@ test('kick removes a member and host LEAVE immediately closes the whole room', a
   await ctrl.handleMessage(p2, JSON.stringify({ type: 'COMBAT_RELAY', event: 'ROUND_START' }));
   assert.equal(p2.lastOfType('ERROR').code, 'HOST_ONLY');
   await ctrl.handleMessage(p1, JSON.stringify({ type: 'LEAVE' }));
-  assert.match(p2.lastOfType('ROOM_CLOSED').reason, /房主/);
-  assert.equal(p2.closed.code, 4006);
+  const change = p2.lastOfType('HOST_CHANGED');
+  assert.equal(change.reason, 'left');
+  assert.equal(change.newHostName, 'B');
+  assert.equal(change.players.length, 1);
+  assert.equal(change.players[0].isHost, true);
+  assert.equal(p2.lastOfType('ROOM_UPDATE').room.hostId, r2.playerId);
+  assert.equal(p1.attachment.isHost, false);
+  assert.equal(p2.attachment.isHost, true);
+  await ctrl.handleMessage(p2, JSON.stringify({ type: 'UPDATE_SETTINGS', settings: { ascension: 3 } }));
+  assert.equal(ctrl.room.settings.ascension, 3);
+  await ctrl.handleMessage(p2, JSON.stringify({ type: 'LEAVE' }));
   assert.equal(await h.storage.get('room'), undefined);
 });
 
@@ -629,3 +649,51 @@ test('PLAYER_STATE alive change during in_run re-evaluates TURN_READY_UPDATE', a
   assert.equal(update.allAliveReady, true);
 });
 
+
+test('migration skips offline slots, prefers a reused lower slot and closes when nobody is online', async () => {
+  const h = createHarness(), c = h.makeController();
+  await c.initRoom('ABCD');
+  const join = async name => {
+    const ws = h.newSocket(name);
+    await c.handleConnect(ws, { roomCode: 'ABCD', name });
+    return ws;
+  };
+  const a = await join('A'), b = await join('B'), d = await join('D'), e = await join('E');
+  const leave = ws => c.handleMessage(ws, JSON.stringify({ type: 'LEAVE' }));
+  await leave(d);
+  const f = await join('F');
+  b.close(1006);
+  await c.handleDisconnect(b);
+  await leave(a);
+  assert.equal(e.lastOfType('HOST_CHANGED').newHostName, 'F');
+  for (const ws of [e, f]) { ws.close(1006); await c.handleDisconnect(ws); }
+  h.advance(HOST_GRACE_MS);
+  await c.handleAlarm();
+  assert.equal(await h.storage.get('room'), undefined);
+});
+
+test('PLAYER_STATE validates compact inspector data and counters and rejects oversized messages', async () => {
+  const h = createHarness(), c = h.makeController();
+  await c.initRoom('ABCD');
+  const ws = h.newSocket('A');
+  const { playerId } = await c.handleConnect(ws, { roomCode: 'ABCD' });
+  const send = state => c.handleMessage(ws, JSON.stringify({ type: 'PLAYER_STATE', state }));
+  const stats = { damageDealt: 120, blockGained: 0, downedCount: 0, kills: 1, cardsPlayed: 4, supportCount: 2 };
+  const data = { handIds: ['attack+'], handCosts: [0], relicIds: ['rel_a'], deckIds: ['a', 'b+'], drawCount: 4,
+    discardCount: 0, exhaustCount: 1, runStats: stats };
+  await send(data);
+  await send({ handIds: [1], handCosts: ['0'], relicIds: ['x+'], deckIds: Array(161).fill('a'),
+    drawCount: -1, discardCount: '20', exhaustCount: 1000, runStats: { ...stats, kills: -1 } });
+  await send({ handIds: ['a'.repeat(41)], relicIds: Array(65).fill('r'), deckIds: ['<div>'] });
+  await send({ handIds: Array(21).fill('a') });
+  for (const [key, v] of Object.entries(data)) assert.deepEqual(c.room.players[playerId].state[key], v);
+  await send({ handIds: ['attack'], handCosts: [100] });
+  assert.equal(c.room.players[playerId].state.handCosts, undefined);
+  const full = { handIds: Array(20).fill('a'.repeat(40) + '+'), handCosts: Array(20).fill(99),
+    relicIds: Array(64).fill('r'.repeat(40)), deckIds: Array(160).fill('b'.repeat(40) + '+') };
+  await send(full);
+  assert.equal(c.room.players[playerId].state.deckIds.length, 160);
+  assert.ok(Buffer.byteLength(JSON.stringify(Array(4).fill(c.serializePlayers()[0]))) < 64 * 1024);
+  await send({ deckIds: ['測'.repeat(23000)] });
+  assert.equal(ws.lastOfType('ERROR').code, 'PAYLOAD_TOO_LARGE');
+});

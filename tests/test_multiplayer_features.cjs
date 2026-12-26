@@ -489,7 +489,7 @@ function assertEventOpening(client, data) {
     assert.strictEqual(CG.combat.enemies.filter(e => e.id === 'en_hc_puppet').length, 2, 'Client must receive both spawned puppets');
   }
 
-  // 5. Potion-only throw (energy support removed) + 9 multiplayer-only co-op cards & batch ALLY_SUPPORT
+  // 5. Potion-only throw (energy support removed) + 18 multiplayer-only co-op cards & batch ALLY_SUPPORT
   {
     const { sandbox, ref, sent, getEl, setup } = makeSandbox();
     // Solo / no run must exclude all mpOnly cards
@@ -501,10 +501,13 @@ function assertEventOpening(client, data) {
     sandbox.startMultiplayerRun({ seed: 505, settings: { ascension: 0, act1Variant: 'corridor' }, players: ref.MP.players });
     const G = ref.getG();
     const mpPool = sandbox.availableCardTemplates().filter(c => c.mpOnly);
-    assert.strictEqual(mpPool.length, 9, 'Multiplayer pool must include exactly 9 mpOnly co-op cards');
+    assert.strictEqual(mpPool.length, 18, 'Multiplayer pool must include exactly 18 mpOnly co-op cards');
     for (const heroId of ['DES', '3DES', 'AES']) {
       const heroMp = mpPool.filter(c => c.hero === heroId);
-      assert.strictEqual(heroMp.length, 3, `${heroId} must have 3 mpOnly co-op cards`);
+      assert.strictEqual(heroMp.length, 6, `${heroId} must have 6 mpOnly co-op cards`);
+      for (const rarity of ['common','uncommon','rare']) {
+        assert.equal(heroMp.filter(c => c.rarity === rarity).length, 2);
+      }
       for (const c of heroMp) {
         const svg = sandbox.getCardArtSVG(c.art);
         assert.ok(svg && svg.includes('<svg'), `Co-op card ${c.id} must have custom SVG art`);
@@ -531,6 +534,7 @@ function assertEventOpening(client, data) {
     assert.strictEqual(G.combat.energy, 3, 'Blocked direct support must not spend energy');
 
     sandbox.mpSendAllySupport('p1', 'potion', 0);
+    assert.equal(G.mpStats.supportCount, 1);
     assert.strictEqual(G.potions[0], null, 'Sent potion should be consumed from sender belt');
     assert.strictEqual(sent[0].payload.potionId, 'pot_regen');
     assert.equal(sent[0].payload.turnNum, G.combat.turnNum);
@@ -612,6 +616,204 @@ function assertEventOpening(client, data) {
   function receive(peer, payload) {
     return peer.s.mpHandleCombatEvent({ event: 'ALLY_SUPPORT', fromPlayerId: peer.mp.isHost ? 'p2' : 'p1',
       payload: { combatSeed: 781, mpAttempt: 2, ...payload } });
+  }
+  {
+    const p = supportPeer(true);
+    p.s.mpCountStat('damageDealt',35);
+    p.s.mpCountStat('kills',1);
+    p.s.mpSaveRoomCheckpoint('map');
+    const saved = p.mp.lastSaveSnapshot;
+    const restored = makeSandbox();
+    restored.setup(true);
+    assert.ok(restored.sandbox.mpRestoreFromSnapshot(saved));
+    assert.equal(restored.ref.getG().mpStats.damageDealt,35);
+    restored.sandbox.showEnding(true);
+    assert.ok(restored.getEl('mp-results').innerHTML.includes('輸出 MVP'));
+    assert.equal(restored.getEl('mp-results').hidden,false);
+  }
+  // Migration must use the existing lobby, map and event state.
+  for (const mode of ['lobby','map','event']) {
+    const p = makeSandbox();
+    const { sandbox:s, ref:{MP}, getEl, sent } = p;
+    p.setup(false);
+    const room = { ...MP.room, hostId:'p2', status: mode === 'lobby' ? 'lobby' : 'in_run' };
+    if (mode !== 'lobby') {
+      const g = startCheckpointRun(p,false);
+      if (mode === 'map') {
+        s.openMainMap(false);
+        room.votes = { p2:g.map.nodes[g.currentNodeId].next[0] };
+      } else {
+        s.openEventFromId('ev_mp_oath',false,789);
+        s.mpSaveRoomCheckpoint('event',{ eventId:'ev_mp_oath',eventSeed:789 });
+        getEl('ev-opts').children[1].onclick();
+      }
+    }
+    const players = [{ ...MP.players[0], online:false, isHost:false, hostTimedOut:true },
+      { ...MP.players[1], isHost:true, ready:true }];
+    s.mpHandleServerMessage({ type:'HOST_CHANGED', room, players, oldHostId:'p1', newHostId:'p2',
+      newHostName:'乙', reason:'timeout' });
+    if (mode === 'lobby') {
+      assert.equal(getEl('mp-btn-start').disabled, false);
+      assert.equal(getEl('mp-setting-dread').disabled, false);
+      assert.ok(getEl('mp-player-grid').innerHTML.includes('mp-kick-btn'));
+    } else if (mode === 'map') {
+      assert.equal(sent.find(m => m.type === 'ENTER_NODE')?.nodeId,room.votes.p2);
+    } else assert.equal(sent.find(m => m.event === 'EVENT_DECISION')?.payload.action,'mp_oath_seal');
+  }
+  // All nine additions run through the real play pipeline, both ranks.
+  for (const up of [false, true]) {
+    const host = supportPeer(true), guest = supportPeer(false);
+    for (const [id, ally, mark] of [
+      ['des_mp_trace', null, up ? 3 : 2], ['des_mp_net', null, up ? 2 : 1],
+      ['des_mp_breach', { str: up ? 3 : 2 }, up ? 4 : 3],
+      ['tdes_mp_cover', { block: up ? 14 : 10 }], ['tdes_mp_escort', { dex: up ? 3 : 2, artifact: 1 }],
+      ['tdes_mp_lifeline', { heal: up ? 12 : 8, block: up ? 18 : 14 }],
+      ['aes_mp_cache', { energy: 1, draw: up ? 2 : 1 }], ['aes_mp_conduit', { energy: 1, artifact: 1 }],
+      ['aes_mp_resonance', { energy: up ? 2 : 1, draw: 2 }]
+    ]) {
+      const card = guest.s.cloneCard(id, up);
+      assert.notEqual(guest.s.cloneCard(id, true).desc, guest.s.cloneCard(id).desc);
+      assert.ok(!guest.s.getCardArtSVG(id).includes('undefined'));
+      guest.g.hero.id = card.hero;
+      for (const peer of [host, guest]) await peer.s.startCombatFromSnapshot(supportRoom());
+      guest.mp.players = guest.mp.players.slice(0, 2);
+      guest.mp.players.push({ playerId:'p3', online:true, slot:2, state:{ hp:1, alive:true } });
+      Object.assign(guest.g.combat, { hand:[card], energy:3 });
+      guest.sent.length = host.sent.length = 0;
+      await guest.s.playCard(0, 0);
+      const packet = guest.sent.find(m => m.event === 'ALLY_SUPPORT');
+      if (ally) {
+        assert.equal(packet.toPlayerId, id.startsWith('tdes') || id === 'aes_mp_cache' ? 'p3' : undefined, id);
+        for (const key in ally) assert.equal(packet.payload[key], ally[key], id);
+      }
+      if (id === 'aes_mp_conduit') assert.equal(guest.g.combat.aesSlots.length, up ? 2 : 1);
+      if (id === 'aes_mp_resonance') assert.equal(guest.g.combat.aesFocus, up ? 2 : 1);
+      if (mark) {
+        for (const m of guest.sent.filter(m => m.event === 'ENEMY_DELTA')) host.s.mpHandleCombatEvent({ ...m, fromPlayerId:'p2' });
+        const e = host.g.combat.enemies[0];
+        assert.equal(e.coopMark, mark, id);
+        if (id === 'des_mp_net') assert.equal(host.g.combat.enemies[1].coopMark, mark);
+        host.s.mpApplyEnemyDeltaOnHost({ uid:e.uid, attackHit:true, dHp:2 }, 'p2');
+        assert.equal(host.sent.findLast(m => m.event === 'ALLY_SUPPORT').payload.amount, 3);
+        const sync = host.sent.findLast(m => m.event === 'ENEMY_SYNC');
+        guest.s.mpHandleCombatEvent(sync);
+        assert.equal(guest.g.combat.enemies[0].coopMark, mark - 1);
+        const block = host.g.combat.block;
+        host.s.hitEnemy(e, 1, false, true);
+        assert.equal(host.g.combat.block, block + (mark > 1 ? 3 : 0));
+        assert.equal(e.coopMark, Math.max(0, mark - 2));
+      }
+    }
+    assert.equal(guest.g.mpStats.cardsPlayed, 9);
+    assert.equal(guest.g.mpStats.supportCount, 7);
+    assert.ok(guest.g.mpStats.blockGained > 0);
+  }
+  {
+    const p = supportPeer(false);
+    await p.s.startCombatFromSnapshot(supportRoom());
+    const { s, mp, g } = p;
+    g.combat.turnNum = 3;
+    const before = g.combat;
+    const players = [{ ...mp.players[1], isHost:true, state:{ hp:0, alive:false } },
+      { playerId:'p3', name:'丙', heroId:'DES', online:true, slot:2, state:{hp:40, alive:true, turnReady:true} }];
+    mp.localDowned = true;
+    g.hp = 0;
+    let advanced = 0;
+    s.mpRunHostEnemyTurnWhileDowned = () => advanced++;
+    p.sent.length = 0;
+    s.mpHandleServerMessage({ type:'HOST_CHANGED', newHostId:'p2', newHostName:'乙', oldHostId:'p1',
+      reason:'left', room:{...mp.room,hostId:'p2'}, players });
+    assert.equal(g.combat, before);
+    assert.ok(mp.isHost && s.mpHostAvailable());
+    assert.equal(mp.hostId, 'p2');
+    assert.equal(advanced, 1);
+    const sync = p.sent.find(m => m.event === 'ENEMY_SYNC');
+    assert.equal(sync.payload.combatSeed, 781);
+    assert.equal(sync.payload.turnNum, 3);
+    assert.equal(p.sent.find(m => m.type === 'HOST_SNAPSHOT').snapshot.roster.length, 2);
+    assert.equal(s.mpPartyResults().length, 3, 'Keep the departed host in the results');
+    assert.equal(p.sent.find(m => m.type === 'HOST_SNAPSHOT').snapshot.roomData.enemies[0].hp, 200);
+    assert.ok(p.toasts.some(t => t.includes('房主已轉移給')));
+  }
+  {
+    const p = supportPeer(true);
+    const { s, mp, g, getEl, ls } = p;
+    await s.startCombatFromSnapshot(supportRoom());
+    g.combat.hand = [s.cloneCard('des_mp_trace', true)];
+    s.mpSyncLocalState(true);
+    const state = p.sent.findLast(m => m.type === 'PLAYER_STATE').state;
+    assert.deepEqual(state.handIds, ['des_mp_trace+']);
+    assert.equal(state.deckIds.length, g.deck.length);
+    assert.equal(state.drawCount, g.combat.drawPile.length);
+    getEl('mp-inspector').showModal = function() { this.open = true; };
+    getEl('mp-inspector').close = function() { this.open = false; };
+    mp.localTurnEnded = true;
+    s.mpOpenInspector('p2');
+    s.mpHandleServerMessage({ type:'PLAYER_STATE_UPDATE', playerId:'p2',
+      state:{...state, hp:37, relicIds:['rel_iv'], statusSummary:[{id:'bonusStr',val:4}]} });
+    const body = getEl('mp-inspect-body').innerHTML;
+    for (const label of ['追跡切割+', '37/', '力量 4', '抽牌堆', '消耗堆', 'mp-inspect-relic']) assert.ok(body.includes(label), label);
+    assert.equal(getEl('mp-inspect-support').hidden, true);
+    s.mpCloseInspector();
+    s.mpApplyEnemyDeltaOnHost({ uid:'a', dHp:888 }, 'p2');
+    s.gainPlayerBlock(g.combat, 12);
+    s.mpEnterDownedState();
+    s.mpEnterDownedState();
+    assert.equal(g.mpStats.downedCount, 1);
+    const rows = s.mpPartyResults();
+    assert.equal(rows[1].damageDealt, 200);
+    assert.equal(rows[1].kills, 1);
+    const badges = rows.flatMap(r => r.badges);
+    assert.equal(badges.length, new Set(badges).size);
+    assert.ok(badges.includes('👑 輸出 MVP') && !badges.includes('🤝 最佳輔助'));
+    const key = vm.runInContext('STATS_KEY', s);
+    const old = { date:1, hero:'DES', deck:[], relics:[], potions:[], act:1, floor:1 };
+    ls.setItem(key, JSON.stringify({ plays:1, wins:0, bestFloor:{}, bestTimeSec:null, runs:[old] }));
+    s.showEnding(false);
+    assert.ok(getEl('mp-results').innerHTML.includes('多人冒險戰績總覽'));
+    const st = JSON.parse(ls.getItem(key));
+    assert.deepEqual(st.runs[1], old);
+    assert.equal(st.runs[0].mpParty[1].kills, 1);
+    s.openHomeStats();
+    assert.ok(getEl('stats-body').children.some(row => row.children[0]?.textContent.includes('聯機（2人）')));
+  }
+  {
+    const p = makeSandbox();
+    const s = p.sandbox;
+    p.setup(true);
+    const mp = p.ref.MP;
+    mp.room.status = 'lobby';
+    assert.equal(s.mpLobbyPrefs().ascension, 0);
+    s.mpUpdateSetting('difficulty', 7);
+    s.mpUpdateSetting('act1Variant','human_city');
+    assert.deepEqual(JSON.parse(JSON.stringify(s.mpLobbyPrefs())),
+      { ascension:5, dreadMode:true, endingMode:true, act1Variant:'human_city' });
+    let copied;
+    s.navigator.clipboard.writeText = async value => { copied = value; };
+    Object.assign(s.location,{ origin:'https://example.org', pathname:'/game/', href:'https://example.org/game/?token=bad#private' });
+    s.mpCopyInviteLink();
+    assert.equal(copied, 'https://example.org/game/?room=M7KP');
+    s.navigator.clipboard.writeText = async () => { throw new Error('denied'); };
+    const create = s.document.createElement;
+    s.document.createElement = tag => Object.assign(create(tag), { select() { copied = this.value; } });
+    s.document.execCommand = op => op === 'copy';
+    await s.mpCopyText('backup', '已複製');
+    assert.equal(copied,'backup');
+    let settings;
+    s.fetch = async (url, opts) => {
+      settings = JSON.parse(opts.body).settings;
+      return { ok:true, json:async () => ({roomCode:'M7KP'}) };
+    };
+    s.mpConnectWs = () => {};
+    await s.mpCreateRoom();
+    assert.equal(settings.endingMode,true);
+    assert.equal(settings.act1Variant,'human_city');
+    for (const code of ['A0IO','ABCDE','A-B1','ABC','1234']) assert.equal(s.mpInviteCode('?room='+code),'');
+    s.location.search = '?room=m7kp';
+    mp.initialized = false;
+    s.mpInitUI();
+    assert.equal(p.getEl('mp-code-input').value, 'M7KP');
+    assert.equal(p.ref.getScreen(), 'scr-mp-lobby');
   }
   const quantum = { kind: 'batch', cardName: '量子糾纏', energy: 2, draw: 2 };
   {
@@ -1020,6 +1222,7 @@ function assertEventOpening(client, data) {
     MP.ws.readyState = 1;
     s.mpSendCampfireMend('p2', 23);
     assert.equal(spent, 1);
+    assert.equal(G.mpStats.supportCount, 1);
     const msg = sent.find(m => m.event === 'CAMPFIRE_MEND');
     assert.equal(msg.payload.nodeId, G.currentNodeId);
     assert.equal(msg.payload.act, G.act);
@@ -1489,10 +1692,44 @@ function assertEventOpening(client, data) {
     startCheckpointRun(guest, false);
     host.sandbox.startLeeCombatFx = guest.sandbox.startLeeCombatFx = () => {};
     const room = host.sandbox.createEncounterRoomData('final_boss');
-    await host.sandbox.startCombatFromSnapshot(room);
-    await guest.sandbox.startCombatFromSnapshot({ ...room, combatSeed: H.combat.combatSeed });
+    // Guest skips first. Neither client may apply opening relics or draw until START.
+    let finishHost, finishGuest;
+    host.sandbox.playLeeChamberIntro = () => new Promise(r => { finishHost = r; });
+    guest.sandbox.playLeeChamberIntro = () => new Promise(r => { finishGuest = r; });
+    H.relics = guest.ref.getG().relics = ['rel_salt'];
+    const opening = host.sandbox.startCombatFromSnapshot({ ...room, _mpBroadcastInit: true });
+    const init = host.sent.findLast(m => m.event === 'COMBAT_INIT');
+    const joining = guest.sandbox.startCombatFromSnapshot({ ...init.payload, _mpCanonical: true });
+    finishGuest(true);
+    await new Promise(setImmediate);
+    const ready = guest.sent.findLast(m => m.event === 'COMBAT_INTRO_READY');
+    assert.equal(ready.toPlayerId, 'p1');
+    assert.match(guest.getEl('mp-intro-sync-banner').textContent, /終焉 Lee/);
+    host.sandbox.mpHandleCombatEvent({ ...ready, fromPlayerId: 'p2' });
+    assert.ok(!host.sent.some(m => m.event === 'COMBAT_INTRO_START'));
+    for (const p of [host, guest]) {
+      const c = p.ref.getG().combat;
+      assert.ok(c._mpIntroLocked && c.enemies[0].artifact === 2 && !c.hand.length);
+    }
+    finishHost(true);
+    await opening;
+    const start = host.sent.findLast(m => m.event === 'COMBAT_INTRO_START');
+    assert.equal(start.payload.combatSeed, H.combat.combatSeed);
+    guest.sandbox.mpHandleCombatEvent({ ...start, fromPlayerId: 'p1' });
+    await joining;
+    for (const p of [host, guest]) {
+      const c = p.ref.getG().combat;
+      assert.ok(!p.ref.MP.introWaiter && !c._mpIntroLocked && c.hand.length);
+      assert.equal(c.enemies[0].artifact, 1, 'Opening salt consumes exactly one Lee artifact');
+    }
     sendGuestCheckpoint(host, guest);
     const oldCombat = host.ref.MP.lastSaveSnapshot;
+    const restored = makeSandbox();
+    restored.setup(true);
+    restored.sandbox.startLeeCombatFx = () => {};
+    restored.sandbox.playLeeChamberIntro = () => assert.fail('Restored Lee combat replayed the intro');
+    assert.ok(restored.sandbox.mpRestoreFromSnapshot(oldCombat));
+    assert.ok(!restored.ref.MP.introWaiter);
     const reconnectGuest = () => host.sandbox.mpHandleServerMessage({ type: 'PLAYER_CONNECTION', playerId: 'p2', online: true });
     host.sent.length = 0;
     H.runRecorded = true;
@@ -1522,6 +1759,28 @@ function assertEventOpening(client, data) {
       assert.equal(fresh.ref.MP.localCheckpoint.checkpoint.phase, 'lee_epilogue');
       assert.ok(!fresh.sent.some(m => m.event === 'MP_RESUME_RUN'));
     }
+  }
+
+  // The 15 s intro fallback works for Lee, and quiet reconnection bypasses it.
+  {
+    const p = makeSandbox();
+    const g = startCheckpointRun(p, true);
+    p.sandbox.startLeeCombatFx = () => {};
+    let plays = 0;
+    p.sandbox.playLeeChamberIntro = async () => { plays++; return true; };
+    const room = p.sandbox.createEncounterRoomData('final_boss');
+    const opening = p.sandbox.startCombatFromSnapshot(room);
+    await new Promise(setImmediate);
+    assert.ok(p.ref.MP.introWaiter && !g.combat.hand.length);
+    p.runTimeouts(15000);
+    assert.ok(!p.ref.MP.introWaiter);
+    await opening;
+    assert.ok(g.combat.hand.length && p.sent.some(m => m.event === 'COMBAT_INTRO_START'));
+    const restore = p.sandbox.startCombatFromSnapshot({ ...room, _mpQuietRestore: true });
+    assert.equal(plays, 1);
+    assert.ok(!p.ref.MP.introWaiter);
+    await restore;
+    assert.ok(g.combat.hand.length);
   }
 
   // A short reconnect cannot rewind a guest already in the next act.
@@ -1624,7 +1883,51 @@ function assertEventOpening(client, data) {
     assert.ok(MP.waitingCombatInit && !MP.queuedCombatInit);
   }
 
-  const sharedEvents = ['ev_black_poodle', 'ev_beast_arena', 'ev_face_fear', 'ev_hc_sewer_gate', 'ev_royal_bath'];
+  const expedition = ['ev_mp_exchange', 'ev_mp_relay', 'ev_mp_mirror', 'ev_mp_oath', 'ev_mp_cache'];
+  {
+    const p = makeSandbox();
+    const g = startCheckpointRun(p,true);
+    g.unknownOdds = { enemy:0, shop:0, treasure:0 };
+    for (const route of ['corridor','human_city']) for (const coop of [false,true]) {
+      g.isMultiplayer = coop;
+      g.act1Variant = route;
+      const ids = new Set();
+      for (let i=0; i<300; i++) {
+        const vals = [0.99,i/300,0.5];
+        ids.add(p.sandbox.planMapVisit({type:'event',floor:8}, () => vals.shift()).eventId);
+      }
+      for (const id of expedition) assert.equal(ids.has(id),coop,id);
+    }
+  }
+  for (const eventId of expedition) {
+    const host = makeSandbox(), replay = makeSandbox();
+    const g = startCheckpointRun(host,true);
+    g.hp = 20;
+    g.potions = [null,null,null];
+    host.sandbox.openEventFromId(eventId,false,234);
+    host.sandbox.mpSaveRoomCheckpoint('event', { eventId, eventSeed:234 });
+    host.getEl('ev-opts').children[1].onclick();
+    assert.ok(host.sandbox.mpResolveEventVotes(true));
+    const snap = host.ref.MP.lastSaveSnapshot;
+    assert.equal(snap.eventDecisions.length, 1, eventId);
+    replay.setup(true);
+    assert.ok(replay.sandbox.mpRestoreFromSnapshot(snap));
+    const outcome = g => JSON.stringify([g.hp,g.maxHp,g.gold,g.potions,g.deck.map(c=>[c.id,c.upgraded])]);
+    assert.equal(outcome(replay.ref.getG()),outcome(g),eventId);
+    const guest = makeSandbox();
+    const other = startCheckpointRun(guest,false);
+    other.hp = 20;
+    other.potions = [null,null,null];
+    guest.sandbox.openEventFromId(eventId,true,234);
+    host.sandbox.mpSendEventState('p2');
+    const state = host.sent.findLast(m => m.event === 'EVENT_VOTE_STATE');
+    guest.sandbox.mpHandleRoomEvent({...state,fromPlayerId:'p1'});
+    const once = outcome(other);
+    guest.sandbox.mpHandleRoomEvent({...state,fromPlayerId:'p1'});
+    assert.equal(outcome(other),once);
+    assert.equal(guest.ref.MP.eventVote,null);
+  }
+  const sharedEvents = [...expedition, 'ev_black_poodle', 'ev_beast_arena', 'ev_face_fear', 'ev_hc_sewer_gate', 'ev_royal_bath'];
   for (const eventId of sharedEvents) {
     const host = makeSandbox(), guest = makeSandbox();
     for (const client of [host, guest]) {

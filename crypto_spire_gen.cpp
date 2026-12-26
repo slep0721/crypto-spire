@@ -7755,11 +7755,56 @@ html.android-low-power .wang-primordial-glitch-c {
 .dungeon-scene.theme-human-city .dungeon-pillars {
   background: radial-gradient(ellipse at 50% 44%, transparent 46%, rgba(8, 7, 13, 0.72) 100%);
 }
+/* ==================== 新版 v2 SVG 覺醒態過渡（純 GPU opacity / filter） ==================== */
+.lee-v2-bg-svg .v2-eclipse-corona-p2,
+.lee-v2-bg-svg .v2-phase2-rift {
+  opacity: 0;
+  transition: opacity 0.65s ease;
+}
+.dungeon-scene.lee-phase2 .lee-v2-bg-svg .v2-eclipse-corona-p2,
+.dungeon-scene.lee-phase2 .lee-v2-bg-svg .v2-phase2-rift {
+  opacity: 1;
+}
+.lee-v2-bg-svg .v2-glass-tint {
+  transition: opacity 0.65s ease;
+}
+.dungeon-scene.lee-phase2 .lee-v2-bg-svg .v2-glass-tint {
+  opacity: 0.92;
+}
+.lee-v2-bg-svg .v2-eclipse-breathe {
+  transform-origin: 800px 255px;
+  animation: leeV2EclipseBreathe 5.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.dungeon-scene.lee-phase2 .lee-v2-bg-svg .v2-eclipse-breathe {
+  animation-duration: 2.6s;
+}
+.lee-v2-bg-svg .v2-banner-glow {
+  opacity: 0.42; transition: opacity 0.65s ease;
+}
+.dungeon-scene.lee-phase2 .lee-v2-bg-svg .v2-banner-glow {
+  opacity: 0.85;
+}
 .dungeon-scene.theme-final-lee .dungeon-pillars {
-  background: radial-gradient(ellipse at 50% 44%, rgba(225, 29, 72, 0.05) 0%, rgba(12, 5, 10, 0.36) 58%, rgba(6, 2, 5, 0.82) 100%);
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 42%, transparent 24%, rgba(10, 3, 8, 0.34) 64%, rgba(4, 1, 4, 0.86) 100%),
+    linear-gradient(180deg, rgba(6, 2, 5, 0.38) 0%, transparent 18%, transparent 72%, rgba(5, 2, 4, 0.82) 100%);
 }
 .dungeon-scene.theme-final-lee.lee-phase2 .dungeon-pillars {
-  background: radial-gradient(ellipse at 50% 44%, rgba(244, 63, 94, 0.14) 0%, rgba(22, 4, 12, 0.44) 56%, rgba(6, 2, 5, 0.88) 100%);
+  background:
+    radial-gradient(ellipse 64% 56% at 50% 40%, rgba(244, 63, 94, 0.08) 0%, rgba(18, 3, 10, 0.42) 60%, rgba(4, 1, 4, 0.90) 100%),
+    linear-gradient(180deg, rgba(16, 2, 8, 0.42) 0%, transparent 20%, transparent 70%, rgba(6, 1, 4, 0.86) 100%);
+}
+@keyframes leeV2EclipseBreathe {
+  0%, 100% { transform: scale3d(0.985, 0.985, 1); opacity: 0.86; }
+  50%      { transform: scale3d(1.03, 1.03, 1);    opacity: 1; }
+}
+html.android-low-power .lee-v2-bg-svg .v2-eclipse-breathe { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .lee-v2-bg-svg .v2-eclipse-breathe { animation: none; }
+  .lee-v2-bg-svg .v2-eclipse-corona-p2,
+  .lee-v2-bg-svg .v2-phase2-rift,
+  .lee-v2-bg-svg .v2-banner-glow { transition: none; }
 }
 .dungeon-scene.theme-void .dungeon-pillars {
   background: radial-gradient(ellipse at 50% 42%, rgba(255, 42, 109, 0.06) 0%, rgba(10, 4, 22, 0.32) 58%, rgba(4, 2, 10, 0.84) 100%);
@@ -7771,7 +7816,7 @@ html.android-low-power .wang-primordial-glitch-c {
   border-top: none;
 }
 
-/* 終焉「CodeName:Lee」王座殿專屬動態特效（預烘烤離屏貼圖＋零配置 GPU Canvas，穩定 60–120+ FPS） */
+/* 密文王座殿：向量星盤、電路與火焰 */
 #lee-fx-layer {
   position: absolute; inset: 0; pointer-events: none; z-index: 1;
   display: none; overflow: hidden; contain: strict; transform: translateZ(0);
@@ -7780,6 +7825,450 @@ html.android-low-power .wang-primordial-glitch-c {
 #lee-fx-canvas {
   position: absolute; inset: 0; width: 100%; height: 100%;
   transform: translateZ(0);
+}
+
+.lee-chamber-intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  overflow: hidden;
+  background: #0b0509;
+  user-select: none;
+  touch-action: manipulation;
+  opacity: 1;
+  font-family: "Noto Serif TC", "PMingLiU", "MingLiU", "Songti TC", "Microsoft JhengHei", Georgia, serif;
+  container-type: size;
+}
+
+.lee-chamber-intro-overlay.is-hidden {
+  display: none;
+}
+
+.lee-chamber-intro-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform-origin: 50% 50%;
+  background: #0b0509;
+}
+
+.lee-chamber-intro-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* --- Boss 立繪容器（由 JS 依照透視攝影機投影即時同步位置與縮放） --- */
+.lee-chamber-intro-boss-wrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 240px;
+  height: 282px;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  will-change: transform, opacity, filter;
+  z-index: 12;
+  opacity: 0;
+}
+
+.lee-chamber-intro-boss-halo {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 158%;
+  height: 138%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse at 50% 48%,
+    rgba(244, 63, 94, 0.44) 0%,
+    rgba(217, 119, 6, 0.22) 38%,
+    rgba(190, 18, 60, 0.08) 62%,
+    rgba(0, 0, 0, 0) 78%);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.lee-chamber-intro-boss-ground {
+  position: absolute;
+  left: 50%;
+  bottom: -4%;
+  width: 96%;
+  height: 12%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at 50% 50%,
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.42) 56%,
+    rgba(0, 0, 0, 0) 80%);
+  pointer-events: none;
+}
+
+.lee-chamber-intro-boss-img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  user-select: none;
+  -webkit-user-drag: none;
+  z-index: 12;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 78%, rgba(0, 0, 0, 0.52) 92%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 78%, rgba(0, 0, 0, 0.52) 92%, rgba(0, 0, 0, 0) 100%);
+}
+
+.lee-chamber-intro-boss-mist {
+  position: absolute;
+  left: 50%;
+  bottom: -6%;
+  width: 128%;
+  height: 28%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at 50% 68%,
+    rgba(24, 8, 15, 0.94) 0%,
+    rgba(49, 17, 26, 0.62) 44%,
+    rgba(225, 29, 72, 0.16) 66%,
+    rgba(0, 0, 0, 0) 84%);
+  pointer-events: none;
+  z-index: 13;
+}
+
+.lee-chamber-intro-boss-fallback {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 12;
+}
+
+.lee-chamber-intro-boss-wrap.is-fallback .lee-chamber-intro-boss-img {
+  display: none;
+}
+
+.lee-chamber-intro-boss-wrap.is-fallback .lee-chamber-intro-boss-fallback {
+  display: block;
+}
+
+/* 極短暫、非劇透的覺醒剪影張力層：置於主立繪後方放大昇起，純紅金逆光輪廓不遮臉不劇透 */
+.lee-chamber-intro-boss-flash-layer {
+  position: absolute;
+  inset: -14% -16% -2% -16%;
+  pointer-events: none;
+  opacity: 0;
+  overflow: visible;
+  z-index: 8;
+  transform-origin: 50% 88%;
+}
+
+.lee-chamber-intro-boss-flash-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: brightness(0.08) contrast(3.2) sepia(1) hue-rotate(-40deg) saturate(5) drop-shadow(0 0 18px rgba(244, 63, 94, 0.98)) drop-shadow(0 0 4px rgba(253, 230, 138, 0.95));
+  mix-blend-mode: screen;
+}
+
+/* 紅金密文掃描波紋（掃過立繪本體） */
+.lee-chamber-intro-boss-scan {
+  position: absolute;
+  left: -26%;
+  right: -26%;
+  height: 18%;
+  top: 0%;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 18;
+  background: linear-gradient(180deg,
+    rgba(244, 63, 94, 0) 0%,
+    rgba(244, 63, 94, 0.24) 36%,
+    rgba(253, 230, 138, 0.92) 50%,
+    rgba(244, 63, 94, 0.28) 64%,
+    rgba(244, 63, 94, 0) 100%);
+  mix-blend-mode: screen;
+}
+
+/* --- 密文雙扇巨門層（0.0s ~ 1.15s） --- */
+.lee-chamber-intro-doors {
+  position: absolute;
+  inset: 0;
+  z-index: 26;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.lee-chamber-intro-door-glow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 0px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg,
+    rgba(244, 63, 94, 0) 0%,
+    rgba(225, 29, 72, 0.62) 28%,
+    rgba(253, 230, 138, 0.92) 50%,
+    rgba(225, 29, 72, 0.62) 72%,
+    rgba(244, 63, 94, 0) 100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lee-chamber-intro-door-panel {
+  position: absolute;
+  top: -2%;
+  bottom: -2%;
+  width: 50.6%;
+  background:
+    linear-gradient(180deg, #12080d 0%, #1d0e15 44%, #11080c 100%);
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.96);
+  will-change: transform;
+  overflow: hidden;
+}
+
+.lee-chamber-intro-door-panel.is-left {
+  left: 0;
+  border-right: 3px solid #b98b3c;
+  box-shadow: inset -18px 0 38px rgba(0, 0, 0, 0.78), 10px 0 42px rgba(0, 0, 0, 0.85);
+}
+
+.lee-chamber-intro-door-panel.is-right {
+  right: 0;
+  border-left: 3px solid #b98b3c;
+  box-shadow: inset 18px 0 38px rgba(0, 0, 0, 0.78), -10px 0 42px rgba(0, 0, 0, 0.85);
+}
+
+.lee-chamber-intro-door-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* --- 氛圍光暈、蝕月光束、密文掃描與電影黑邊 --- */
+.lee-chamber-intro-beam {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background:
+    conic-gradient(from 180deg at 50% -12%,
+      rgba(0,0,0,0) 152deg,
+      rgba(225, 29, 72, 0.16) 168deg,
+      rgba(253, 230, 138, 0.24) 180deg,
+      rgba(225, 29, 72, 0.16) 192deg,
+      rgba(0,0,0,0) 208deg);
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+
+.lee-chamber-intro-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 24;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 44%,
+    rgba(254, 240, 138, 0.82) 0%,
+    rgba(244, 63, 94, 0.42) 38%,
+    rgba(11, 5, 9, 0) 76%);
+}
+
+.lee-chamber-intro-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 28;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 48%,
+    rgba(11, 5, 9, 0) 36%,
+    rgba(11, 5, 9, 0.52) 76%,
+    rgba(4, 1, 3, 0.90) 100%);
+}
+
+.lee-chamber-intro-letterbox {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 9%;
+  max-height: 58px;
+  background: linear-gradient(180deg, #040103 0%, rgba(4, 1, 3, 0.96) 100%);
+  z-index: 32;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.lee-chamber-intro-letterbox.is-top { top: 0; }
+.lee-chamber-intro-letterbox.is-bottom {
+  bottom: 0;
+  background: linear-gradient(0deg, #040103 0%, rgba(4, 1, 3, 0.96) 100%);
+}
+
+/* --- 稱號橫幅（4.1s ~ 5.0s） --- */
+.lee-chamber-intro-title {
+  position: absolute;
+  left: 50%;
+  bottom: 3.8%;
+  transform: translateX(-50%);
+  width: min(92%, 780px);
+  z-index: 36;
+  pointer-events: none;
+  text-align: center;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.lee-chamber-intro-title-plate {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 9px 36px 10px;
+  width: min(100%, 660px);
+  background: linear-gradient(90deg,
+    rgba(11, 5, 9, 0) 0%,
+    rgba(18, 7, 13, 0.84) 18%,
+    rgba(28, 10, 18, 0.90) 50%,
+    rgba(18, 7, 13, 0.84) 82%,
+    rgba(11, 5, 9, 0) 100%);
+}
+
+.lee-chamber-intro-rule {
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg,
+    rgba(212, 168, 79, 0) 0%,
+    rgba(212, 168, 79, 0.86) 24%,
+    rgba(253, 230, 138, 1) 50%,
+    rgba(212, 168, 79, 0.86) 76%,
+    rgba(212, 168, 79, 0) 100%);
+  transform-origin: 50% 50%;
+  position: relative;
+}
+
+.lee-chamber-intro-rule::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  background: #f43f5e;
+  border: 1px solid #fde68a;
+  transform: translate(-50%, -50%) rotate(45deg);
+  box-shadow: 0 0 12px rgba(244, 63, 94, 0.85);
+}
+
+.lee-chamber-intro-eyebrow {
+  margin: 6px 0 2px;
+  font-size: clamp(11px, 2.0cqw, 14.5px);
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  color: #e6be6a;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92), 0 0 14px rgba(225, 29, 72, 0.48);
+  font-weight: 600;
+}
+
+.lee-chamber-intro-main {
+  margin: 0;
+  font-size: clamp(21px, 4.8cqw, 42px);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  background: linear-gradient(180deg, #fffdf4 0%, #fde68a 48%, #d4a84f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 14px rgba(0, 0, 0, 0.96)) drop-shadow(0 0 24px rgba(225, 29, 72, 0.56));
+  white-space: nowrap;
+}
+
+.lee-chamber-intro-code {
+  margin: 3px 0 7px;
+  font-family: "Cascadia Code", "Consolas", "Courier New", monospace;
+  font-size: clamp(9px, 1.35cqw, 11.5px);
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  color: rgba(254, 205, 211, 0.78);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+}
+
+/* 直式手機版適配（9:16） */
+@container (aspect-ratio < 0.85) {
+  .lee-chamber-intro-title {
+    bottom: 7.5%;
+    width: 96%;
+  }
+  .lee-chamber-intro-title-plate {
+    padding: 8px 18px 9px;
+  }
+  .lee-chamber-intro-eyebrow {
+    font-size: clamp(11px, 3.4cqw, 14px);
+    letter-spacing: 0.24em;
+    text-indent: 0.24em;
+  }
+  .lee-chamber-intro-main {
+    font-size: clamp(20px, 7.2cqw, 34px);
+    letter-spacing: 0.04em;
+  }
+  .lee-chamber-intro-code {
+    font-size: clamp(8.5px, 2.5cqw, 10.5px);
+    letter-spacing: 0.18em;
+    text-indent: 0.18em;
+  }
+  .lee-chamber-intro-letterbox {
+    height: 7%;
+  }
+}
+
+/* 低耗電 / 減動態降級 */
+.lee-chamber-intro-overlay.is-low-power .lee-chamber-intro-beam,
+.lee-chamber-intro-overlay.is-low-power .lee-chamber-intro-boss-scan,
+.lee-chamber-intro-overlay.is-low-power .lee-chamber-intro-boss-flash-layer {
+  display: none;
+}
+
+.lee-chamber-intro-overlay.is-low-power .lee-chamber-intro-boss-img {
+  filter: none !important;
+}
+
+html.android-low-power .lee-chamber-intro-beam,
+html.android-low-power .lee-chamber-intro-boss-scan {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lee-chamber-intro-boss-flash-layer,
+  .lee-chamber-intro-boss-scan {
+    display: none;
+  }
+}
+
+.lee-chamber-intro-skip {
+  position: absolute;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 40;
+  padding: 10px 16px;
+  border: 1px solid rgba(230,190,106,.42);
+  border-radius: 6px;
+  background: rgba(11,5,9,.74);
+  color: #f3dcb0;
+  font: 600 14px/1.4 "Microsoft JhengHei", sans-serif;
+  cursor: pointer;
+}
+.lee-chamber-intro-skip:is(:hover, :focus-visible) { border-color: #f3d284; color: #fff; }
+.lee-chamber-intro-overlay.is-fading { opacity: 0; transition: opacity 400ms ease-in; }
+.lee-chamber-intro-overlay.is-fading .lee-chamber-intro-skip { pointer-events: none; }
+/* 讓預設進場動畫立即結束，避免快速跳過時與淡入爭用 opacity。 */
+#scr-combat.lee-intro-combat-fade {
+  animation-duration: 0s;
+  opacity: 0;
+  pointer-events: none;
+}
+#scr-combat.lee-intro-combat-fade.is-revealing {
+  opacity: 1;
+  transition: opacity 520ms ease-out;
 }
 
 /* 第一章變體「人類之都」進場章節橫幅色調 */
@@ -9542,6 +10031,34 @@ html.android-low-power .void-glitch-win { backdrop-filter: none; background: rgb
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5); backdrop-filter: blur(6px);
   overflow-x: auto; scrollbar-width: none;
 }
+#scr-end .sts-panel:has(#mp-results:not([hidden])) { max-height:92dvh; overflow:auto; overscroll-behavior:contain; }
+#mp-results { margin:12px 0; color:#f5d48a; }
+#mp-results h3 { margin:0 0 8px; font-size:1.02rem; }
+.mp-score-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr)); gap:7px; margin:8px 0; }
+.mp-score-grid article { padding:9px 12px; border:1px solid #80663c; border-radius:9px; background:linear-gradient(120deg,#242a38,#17151d); text-align:left; font-size:.8rem; line-height:1.6; color:#d8e1ec; overflow-wrap:anywhere; }
+.mp-score-grid strong { color:#ffdf97; font-size:.9rem; }
+.mp-score-grid article span { display:inline-block; background:#413325; color:#ffe1a0; border:1px solid #87643f; border-radius:14px; padding:0 6px; margin:4px 3px 0 0; font-size:.74rem; }
+#mp-inspector { width:min(780px,94vw); max-width:94vw; max-height:90dvh; padding:0; margin:auto; border:1px solid #be9b5e; border-radius:15px; background:radial-gradient(ellipse at top left,#203147,#111722 64%); color:#e0e8f2; box-shadow:0 15px 60px #000b; overflow:hidden; }
+#mp-inspector[open] { display:flex; flex-direction:column; }
+#mp-inspector::backdrop { background:#050915bd; }
+#mp-inspector header { display:flex; gap:8px; align-items:center; padding:10px 16px; background:#151c29; border-bottom:1px solid #826b43; }
+#mp-inspector header strong { flex:1; min-width:0; color:#ffe2a4; overflow-wrap:anywhere; }
+#mp-inspector button { min-height:36px; min-width:38px; }
+#mp-inspect-body { overflow:auto; overscroll-behavior:contain; touch-action:pan-y; padding:12px 16px 18px; line-height:1.55; font-size:14px; }
+#mp-inspect-body h4 { color:#ebce94; margin:14px 0 6px; }
+.mp-inspect-vitals { color:#bde6ff; font-weight:700; }
+.mp-inspect-grid { display:grid; gap:7px; grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr)); align-items:start; }
+.mp-inspect-grid details,.mp-inspect-relic { border-radius:7px; background:#070f1d8c; border:1px solid #3b4a62; padding:7px 9px; }
+.mp-inspect-grid details { border-left:3px solid var(--type); }
+.mp-inspect-grid summary { cursor:pointer; color:var(--type); font-weight:bold; }
+.mp-inspect-relic b { color:#f2d79a; }
+.mp-inspect-relic svg { width:25px; height:25px; vertical-align:middle; }
+.mp-inspect-grid small { display:block; color:#c7d1df; font-size:13px; padding-top:4px; }
+@media (max-height:480px), (max-width:510px) {
+  #mp-inspector header { padding:6px 10px; font-size:14px; }
+  #mp-inspect-body { padding:9px 10px; }
+  .mp-inspect-grid { grid-template-columns:repeat(auto-fit,minmax(142px,1fr)); }
+}
 .mp-combat-bar::-webkit-scrollbar { display: none; }
 .mp-combat-bar[hidden] { display: none; }
 .mp-combat-ally {
@@ -10746,7 +11263,7 @@ void writeHTMLBody(std::ofstream& out) {
       <a id="home-update-link" class="home-update-link" href="https://github.com/slep0721/crypto-spire/releases" target="_blank" rel="noopener noreferrer">前往更新 <span class="home-update-link-arrow" aria-hidden="true">↗</span></a>
     </div>
   </aside>
-  <div class="home-version">CRYPTO SPIRE · v1.5.0</div>
+  <div class="home-version">CRYPTO SPIRE · v1.5.1</div>
 </section>
 
 <!-- 0.5 紀元故事線畫面 (仿 Slay the Spire 2 Timeline) -->
@@ -10837,7 +11354,7 @@ void writeHTMLBody(std::ofstream& out) {
           <button type="button" class="mp-rename-ok" onclick="mpRenameInLobby();document.getElementById('mp-rename-popover').hidden=true;">確認</button>
         </div>
 
-        <button type="button" class="mp-invite-pill" id="mp-btn-invite" onclick="mpCopyInviteLink()">邀請好友</button>
+        <button type="button" class="mp-invite-pill" id="mp-btn-invite" onclick="mpCopyInviteLink()">🔗 複製邀請連結</button>
       <!-- 載入 SL 存檔時才顯示的精簡認領條 -->
       <div class="mp-save-lobby-banner" id="mp-save-lobby-banner" style="display:none;"></div>
       </aside>
@@ -11295,6 +11812,7 @@ void writeHTMLBody(std::ofstream& out) {
         </div>
         <h2 id="end-title" style="font-size:2rem;"></h2>
         <p id="end-sub" style="color:#d4c6ab;margin:12px 0 20px;line-height:1.7;"></p>
+        <div id="mp-results" hidden></div>
         <div id="end-cipher" style="font-family:var(--sts-serif);background:#171411;padding:12px 14px;border-radius:6px;border:1.5px solid #9e8252;color:#ebd07f;margin-bottom:20px;word-break:break-all;box-shadow:inset 0 2px 8px rgba(0,0,0,0.75);"></div>
         <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
           <button class="action-btn primary" id="end-btn-solo-replay" onclick="exitToTitle(true);goToCharacterSelect();">再玩一局</button>
@@ -11306,6 +11824,13 @@ void writeHTMLBody(std::ofstream& out) {
   </div>
 </section>
 
+<dialog id="mp-inspector" aria-labelledby="mp-inspect-title" oncancel="mpCloseInspector()" onclick="if(event.target===this)mpCloseInspector()">
+  <header><strong id="mp-inspect-title"></strong>
+    <button type="button" class="mp-mini-btn primary" id="mp-inspect-support" onclick="mpInspectSupport()">🧪 支援</button>
+    <button type="button" class="mp-mini-btn" aria-label="關閉隊友檢視" onclick="mpCloseInspector()">✕</button>
+  </header>
+  <div id="mp-inspect-body"></div>
+</dialog>
 <div id="mp-epilogue-sync-hint" class="mp-epilogue-sync-hint" role="status" data-state="host-ended" hidden>✨ 房主已進入結算畫面，你可繼續觀看或隨時略過</div>
 <section id="scr-tower-epilogue" class="screen" aria-label="塔頂演出">
   <div class="tower-scene" id="tower-scene">
@@ -11640,6 +12165,148 @@ Y(s) = H(s)X(s)
       <div class="comp-tut-grid" id="comp-tutorial-list"></div>
     </div>
   </div>
+</div>
+<div id="lee-chamber-intro-overlay" class="lee-chamber-intro-overlay is-hidden" role="region" aria-label="終焉「CodeName:Lee」進場動畫">
+  <div id="lee-chamber-intro-stage" class="lee-chamber-intro-stage">
+    <canvas id="lee-chamber-intro-canvas" class="lee-chamber-intro-canvas"></canvas>
+
+    <!-- 蝕月頂光光束 -->
+    <div id="lee-chamber-intro-beam" class="lee-chamber-intro-beam"></div>
+
+    <!-- Boss 立繪層（隨透視投影定位於王座高台上） -->
+    <div id="lee-chamber-intro-boss-wrap" class="lee-chamber-intro-boss-wrap">
+      <div id="lee-chamber-intro-boss-halo" class="lee-chamber-intro-boss-halo"></div>
+      <div class="lee-chamber-intro-boss-ground"></div>
+      <!-- 非劇透高潮剪影閃現層（置於主立繪後方，純紅金逆光輪廓昇起） -->
+      <div id="lee-chamber-intro-boss-flash-layer" class="lee-chamber-intro-boss-flash-layer">
+        <img id="lee-chamber-intro-boss-flash-img" class="lee-chamber-intro-boss-flash-img" src="assets/boss_lee_awakened.png" alt="" aria-hidden="true" decoding="async">
+      </div>
+      <img id="lee-chamber-intro-boss-img" class="lee-chamber-intro-boss-img" src="assets/boss_lee.png" alt="終焉「CodeName:Lee」" decoding="async">
+      <div class="lee-chamber-intro-boss-mist"></div>
+      <!-- 路徑異常或破圖時的哥德密文剪影降級 SVG -->
+      <svg class="lee-chamber-intro-boss-fallback" viewBox="0 0 240 282" aria-hidden="true">
+        <defs>
+          <linearGradient id="leeFbBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2c0d18"/>
+            <stop offset="55%" stop-color="#17080f"/>
+            <stop offset="100%" stop-color="#090306"/>
+          </linearGradient>
+          <linearGradient id="leeFbRim" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fde68a"/>
+            <stop offset="50%" stop-color="#f43f5e"/>
+            <stop offset="100%" stop-color="#b98b3c"/>
+          </linearGradient>
+        </defs>
+        <g stroke="url(#leeFbRim)" stroke-width="2.2" fill="url(#leeFbBody)">
+          <!-- 王冠 / 光棘 -->
+          <path d="M90 64 L96 34 L110 52 L120 20 L130 52 L144 34 L150 64 Z"/>
+          <!-- 頭部剪影 -->
+          <path d="M96 72 Q120 52 144 72 Q146 102 120 116 Q94 102 96 72 Z"/>
+          <!-- 肩甲與披風 -->
+          <path d="M46 276 L62 150 Q78 118 104 114 L120 128 L136 114 Q162 118 178 150 L194 276 Z"/>
+          <path d="M62 152 L28 242 L58 266" fill="#1b0911"/>
+          <path d="M178 152 L212 242 L182 266" fill="#1b0911"/>
+        </g>
+        <!-- 眼部紅金鎖光 -->
+        <line x1="104" y1="84" x2="115" y2="86" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="136" y1="84" x2="125" y2="86" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- 胸口密文鎖徽 -->
+        <polygon points="120,140 134,160 120,180 106,160" fill="#2c0d18" stroke="#fde68a" stroke-width="2"/>
+        <circle cx="120" cy="158" r="4" fill="#f43f5e"/>
+      </svg>
+      <!-- 紅金密文掃描波紋 -->
+      <div id="lee-chamber-intro-boss-scan" class="lee-chamber-intro-boss-scan"></div>
+    </div>
+
+    <!-- 鎖界對齊閃光 -->
+    <div id="lee-chamber-intro-flash" class="lee-chamber-intro-flash"></div>
+
+    <!-- 門檻雙扇密文巨門 -->
+    <div id="lee-chamber-intro-doors" class="lee-chamber-intro-doors">
+      <div id="lee-chamber-intro-door-glow" class="lee-chamber-intro-door-glow"></div>
+      <div id="lee-chamber-intro-door-left" class="lee-chamber-intro-door-panel is-left">
+        <svg class="lee-chamber-intro-door-svg" viewBox="0 0 400 720" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="ldStoneL" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#090306"/>
+              <stop offset="68%" stop-color="#170a11"/>
+              <stop offset="100%" stop-color="#2a131e"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="720" fill="url(#ldStoneL)"/>
+          <!-- 哥德凹槽與鉚釘 -->
+          <rect x="28" y="42" width="332" height="636" fill="none" stroke="#3c222d" stroke-width="4"/>
+          <rect x="52" y="70" width="286" height="580" fill="rgba(8,3,6,0.45)" stroke="#b98b3c" stroke-width="1.8" opacity="0.65"/>
+          <path d="M52 246 H338 M52 474 H338" stroke="#3b202b" stroke-width="5"/>
+          <!-- 黃金密文電路紋 -->
+          <g fill="none" stroke="#d4a84f" stroke-width="2.2" opacity="0.62">
+            <path d="M338 118 H268 L228 158 V292 L262 326"/>
+            <path d="M338 602 H268 L228 562 V428 L262 394"/>
+            <circle cx="228" cy="158" r="4.5" fill="#f43f5e"/>
+            <circle cx="228" cy="562" r="4.5" fill="#f43f5e"/>
+            <path d="M126 110 V214 M126 506 V610" stroke-dasharray="10 8"/>
+          </g>
+          <!-- 門縫左半邊：三重密鑰鎖印 -->
+          <g transform="translate(400, 360)">
+            <circle r="118" fill="none" stroke="#b98b3c" stroke-width="3.2" opacity="0.72"/>
+            <circle r="86" fill="none" stroke="#e11d48" stroke-width="2.4" stroke-dasharray="18 10" opacity="0.78"/>
+            <polygon points="0,-62 -54,0 0,62" fill="#2c0d18" stroke="#fde68a" stroke-width="3"/>
+            <path d="M0 -18 A18 18 0 0 0 0 18" fill="none" stroke="#f43f5e" stroke-width="4"/>
+            <polygon points="0,14 -12,42 0,42" fill="#fde68a"/>
+          </g>
+          <text x="200" y="366" text-anchor="middle" fill="rgba(230,190,106,0.34)" font-family="Consolas, monospace" font-size="14" letter-spacing="5">3DES // LOCK</text>
+        </svg>
+      </div>
+      <div id="lee-chamber-intro-door-right" class="lee-chamber-intro-door-panel is-right">
+        <svg class="lee-chamber-intro-door-svg" viewBox="0 0 400 720" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="ldStoneR" x1="1" y1="0" x2="0" y2="0">
+              <stop offset="0%" stop-color="#090306"/>
+              <stop offset="68%" stop-color="#170a11"/>
+              <stop offset="100%" stop-color="#2a131e"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="720" fill="url(#ldStoneR)"/>
+          <rect x="40" y="42" width="332" height="636" fill="none" stroke="#3c222d" stroke-width="4"/>
+          <rect x="62" y="70" width="286" height="580" fill="rgba(8,3,6,0.45)" stroke="#b98b3c" stroke-width="1.8" opacity="0.65"/>
+          <path d="M62 246 H348 M62 474 H348" stroke="#3b202b" stroke-width="5"/>
+          <g fill="none" stroke="#d4a84f" stroke-width="2.2" opacity="0.62">
+            <path d="M62 118 H132 L172 158 V292 L138 326"/>
+            <path d="M62 602 H132 L172 562 V428 L138 394"/>
+            <circle cx="172" cy="158" r="4.5" fill="#f43f5e"/>
+            <circle cx="172" cy="562" r="4.5" fill="#f43f5e"/>
+            <path d="M274 110 V214 M274 506 V610" stroke-dasharray="10 8"/>
+          </g>
+          <!-- 門縫右半邊：三重密鑰鎖印 -->
+          <g transform="translate(0, 360)">
+            <circle r="118" fill="none" stroke="#b98b3c" stroke-width="3.2" opacity="0.72"/>
+            <circle r="86" fill="none" stroke="#e11d48" stroke-width="2.4" stroke-dasharray="18 10" opacity="0.78"/>
+            <polygon points="0,-62 54,0 0,62" fill="#2c0d18" stroke="#fde68a" stroke-width="3"/>
+            <path d="M0 -18 A18 18 0 0 1 0 18" fill="none" stroke="#f43f5e" stroke-width="4"/>
+            <polygon points="0,14 12,42 0,42" fill="#fde68a"/>
+          </g>
+          <text x="200" y="366" text-anchor="middle" fill="rgba(230,190,106,0.34)" font-family="Consolas, monospace" font-size="14" letter-spacing="5">E-D-E // 0xEE</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 暗角與電影感上下黑邊 -->
+    <div id="lee-chamber-intro-vignette" class="lee-chamber-intro-vignette"></div>
+    <div id="lee-chamber-intro-bar-top" class="lee-chamber-intro-letterbox is-top"></div>
+    <div id="lee-chamber-intro-bar-bottom" class="lee-chamber-intro-letterbox is-bottom"></div>
+
+    <!-- 稱號橫幅（4.1s ~ 5.0s） -->
+    <div id="lee-chamber-intro-title" class="lee-chamber-intro-title">
+      <div class="lee-chamber-intro-title-plate">
+        <div id="lee-chamber-intro-rule-top" class="lee-chamber-intro-rule"></div>
+        <div class="lee-chamber-intro-eyebrow">尖塔之巔 · 密文王座殿</div>
+        <h1 class="lee-chamber-intro-main">終焉「CodeName:Lee」</h1>
+        <div class="lee-chamber-intro-code">FINAL CIPHER · TRIPLE KEY SANCTUM</div>
+        <div id="lee-chamber-intro-rule-bottom" class="lee-chamber-intro-rule"></div>
+      </div>
+    </div>
+  </div>
+  <button type="button" class="lee-chamber-intro-skip" onclick="skipLeeChamberIntro()">⏭ 跳過</button>
 </div>
 )HTML";
 }
@@ -12612,6 +13279,15 @@ const NEW_CARD_ART = {
   tdes_r_blackslag: ['cascade', 'hammer', 'ember', 0],
   tdes_r_restart: ['diagram', 'key', 'clock', 1],
   tdes_r_cindershell: ['forge', 'shield', 'shell', 2],
+  des_mp_trace: ['aim', 'blade', 'eye', 0],
+  des_mp_net: ['diagram', 'fork', 'lock', 2],
+  des_mp_breach: ['shatter', 'blade', 'lock', 1],
+  tdes_mp_cover: ['duel', 'shield', 'arrow', 2],
+  tdes_mp_escort: ['seal', 'shield', 'key', 0],
+  tdes_mp_lifeline: ['crest', 'shield', 'spark', 3],
+  aes_mp_cache: ['cascade', 'gem', 'arrow', 0],
+  aes_mp_conduit: ['diagram', 'spark', 'gem', 2],
+  aes_mp_resonance: ['seal', 'gem', 'fork', 3],
   des_mp_relay_strike: ['duel', 'blade', 'shield', 0],
   des_mp_key_share: ['crest', 'key', 'shield', 2],
   des_mp_feistel_link: ['cascade', 'chain', 'fork', 1],
@@ -12678,9 +13354,9 @@ function drawNewCardArt(art) {
     cascade: () => wire('M8 66 L48 21 H90 L124 10 M21 70 L55 30 H99 L119 22')+piece(secondary,24,51,.63,-15)+piece(primary,61,40,1.08,-12,true)+piece(secondary,98,22,.77,12)
   };
   return `<svg viewBox="0 0 130 76" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs><linearGradient id="${art}-ink" x2=".93" y2="1"><stop stop-color="${shadow}"/><stop offset="1" stop-color="#070e1b"/></linearGradient>
+    <defs><linearGradient id="bg_${art}" x2=".93" y2="1"><stop stop-color="${shadow}"/><stop offset="1" stop-color="#070e1b"/></linearGradient>
     <radialGradient id="${art}-light"><stop stop-color="${accent}" stop-opacity=".49"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></radialGradient></defs>
-    <rect width="130" height="76" fill="url(#${art}-ink)"/><ellipse cx="${52+variant*10}" cy="39" rx="66" ry="41" fill="url(#${art}-light)"/>
+    <rect width="130" height="76" fill="url(#bg_${art})"/><ellipse cx="${52+variant*10}" cy="39" rx="66" ry="41" fill="url(#${art}-light)"/>
     <path d="M3 16 V4 H24 M106 4 H127 V16 M3 60 V72 H24 M106 72 H127 V60" stroke="${accent}" fill="none" opacity=".53"/>
     <g>${scenes[layout]()}</g>
   </svg>`;
@@ -14316,171 +14992,362 @@ function getVoidDimensionSceneSVG(sfx = '0') {
 
 // ==================== 手繪「終焉 CodeName:Lee」專屬戰鬥場景：尖塔之巔・密文王座殿 SVG ====================
 function getFinalLeeSceneSVG(sfx = '0') {
-  const id = name => `lee_${name}_${sfx}`;
-  return `<svg class="dungeon-bg-svg-lee" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  const id = name => `lee_v2_${name}_${sfx}`;
+  return `<svg class="dungeon-bg-svg-lee lee-v2-bg-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
     <defs>
+      <!-- 夜空基底 -->
       <linearGradient id="${id('Sky')}" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#0b0509"/>
-        <stop offset="50%" stop-color="#1d0b14"/>
-        <stop offset="88%" stop-color="#31111a"/>
-        <stop offset="100%" stop-color="#1a090e"/>
+        <stop offset="0%" stop-color="#060205"/>
+        <stop offset="42%" stop-color="#170711"/>
+        <stop offset="78%" stop-color="#2e0d18"/>
+        <stop offset="100%" stop-color="#14060b"/>
       </linearGradient>
-      <radialGradient id="${id('Eclipse')}" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="rgba(225,29,72,0.42)"/>
-        <stop offset="46%" stop-color="rgba(217,119,6,0.18)"/>
+      <!-- 緋紅蝕月日冕（Phase 1） -->
+      <radialGradient id="${id('EclipseP1')}" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="rgba(244,63,94,0.48)"/>
+        <stop offset="28%" stop-color="rgba(225,29,72,0.34)"/>
+        <stop offset="52%" stop-color="rgba(217,119,6,0.18)"/>
+        <stop offset="78%" stop-color="rgba(127,29,29,0.06)"/>
         <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
       </radialGradient>
-      <linearGradient id="${id('Pillar')}" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#2c1d24"/>
-        <stop offset="55%" stop-color="#1b1116"/>
-        <stop offset="100%" stop-color="#0e080b"/>
-      </linearGradient>
-      <linearGradient id="${id('Glass')}" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#be123c" stop-opacity="0.58"/>
-        <stop offset="55%" stop-color="#9f1239" stop-opacity="0.42"/>
-        <stop offset="100%" stop-color="#d97706" stop-opacity="0.34"/>
-      </linearGradient>
+      <!-- 覺醒蝕月日冕（Phase 2） -->
+      <radialGradient id="${id('EclipseP2')}" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="rgba(254,240,138,0.36)"/>
+        <stop offset="24%" stop-color="rgba(244,63,94,0.58)"/>
+        <stop offset="48%" stop-color="rgba(190,18,60,0.34)"/>
+        <stop offset="76%" stop-color="rgba(159,18,57,0.12)"/>
+        <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+      </radialGradient>
+      <!-- 殿牆漸層 -->
       <linearGradient id="${id('ThroneWall')}" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#24151c"/>
+        <stop offset="0%" stop-color="#201119"/>
+        <stop offset="55%" stop-color="#140a10"/>
+        <stop offset="100%" stop-color="#0b0508"/>
+      </linearGradient>
+      <!-- 彩繪玻璃漸層 -->
+      <linearGradient id="${id('Glass')}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#e11d48" stop-opacity="0.72"/>
+        <stop offset="42%" stop-color="#be123c" stop-opacity="0.52"/>
+        <stop offset="76%" stop-color="#9f1239" stop-opacity="0.46"/>
+        <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.44"/>
+      </linearGradient>
+      <linearGradient id="${id('GlassP2')}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fda4af" stop-opacity="0.76"/>
+        <stop offset="38%" stop-color="#f43f5e" stop-opacity="0.68"/>
+        <stop offset="80%" stop-color="#b91c1c" stop-opacity="0.55"/>
+        <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.52"/>
+      </linearGradient>
+      <!-- 黑曜石柱面立體光影 -->
+      <linearGradient id="${id('PillarL')}" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#090407"/>
+        <stop offset="58%" stop-color="#180e14"/>
+        <stop offset="86%" stop-color="#2d1a22"/>
+        <stop offset="96%" stop-color="#452730"/>
         <stop offset="100%" stop-color="#12090d"/>
       </linearGradient>
-      <linearGradient id="${id('Floor')}" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#281b21"/>
-        <stop offset="48%" stop-color="#181014"/>
-        <stop offset="100%" stop-color="#0a0608"/>
+      <linearGradient id="${id('PillarR')}" x1="1" y1="0" x2="0" y2="0">
+        <stop offset="0%" stop-color="#090407"/>
+        <stop offset="58%" stop-color="#180e14"/>
+        <stop offset="86%" stop-color="#2d1a22"/>
+        <stop offset="96%" stop-color="#452730"/>
+        <stop offset="100%" stop-color="#12090d"/>
       </linearGradient>
-      <radialGradient id="${id('BrazierGlow')}" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="rgba(244,63,94,0.44)"/>
-        <stop offset="42%" stop-color="rgba(245,158,11,0.20)"/>
+      <!-- 旗幟織物 -->
+      <linearGradient id="${id('Banner')}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#991b1b"/>
+        <stop offset="50%" stop-color="#6b1115"/>
+        <stop offset="100%" stop-color="#3b070c"/>
+      </linearGradient>
+      <!-- 金箔飾邊 -->
+      <linearGradient id="${id('Gold')}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fde68a"/>
+        <stop offset="48%" stop-color="#d4a84f"/>
+        <stop offset="100%" stop-color="#8c6422"/>
+      </linearGradient>
+      <!-- 黑曜石鏡面地磚 -->
+      <linearGradient id="${id('Floor')}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#25141c"/>
+        <stop offset="28%" stop-color="#160c11"/>
+        <stop offset="72%" stop-color="#0c0609"/>
+        <stop offset="100%" stop-color="#060304"/>
+      </linearGradient>
+      <!-- 地板中央暗紅長毯 -->
+      <linearGradient id="${id('Carpet')}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#450a14" stop-opacity="0.88"/>
+        <stop offset="65%" stop-color="#29050b" stop-opacity="0.92"/>
+        <stop offset="100%" stop-color="#140206" stop-opacity="0.96"/>
+      </linearGradient>
+      <!-- 暖金底襯光（配合 Canvas 動態火舌與反光） -->
+      <radialGradient id="${id('BrazierAmbient')}" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="rgba(251,146,60,0.28)"/>
+        <stop offset="42%" stop-color="rgba(225,29,72,0.16)"/>
         <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
       </radialGradient>
-      <radialGradient id="${id('FloorBrazier')}" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="rgba(245,158,11,0.22)"/>
-        <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+      <!-- 拱門內景縱深 -->
+      <radialGradient id="${id('ArchDepth')}" cx="50%" cy="38%" r="58%">
+        <stop offset="0%" stop-color="#2a0c18"/>
+        <stop offset="56%" stop-color="#11060b"/>
+        <stop offset="100%" stop-color="#060204"/>
       </radialGradient>
     </defs>
 
-    <!-- 尖塔之巔緋紅蝕月夜幕 -->
+    <!-- 1. 尖塔之巔緋紅蝕月夜幕 -->
     <rect width="1600" height="620" fill="url(#${id('Sky')})"/>
-    <circle class="lee-eclipse-halo" cx="800" cy="255" r="390" fill="url(#${id('Eclipse')})"/>
-
-    <!-- 後景哥德大殿高牆與四扇緋紅彩繪尖窗 -->
-    <rect x="220" y="95" width="1160" height="515" fill="url(#${id('ThroneWall')})" stroke="#0a0508" stroke-width="5"/>
-    <rect x="215" y="88" width="1170" height="18" fill="#36222a" stroke="#0a0508" stroke-width="4"/>
-    <g stroke="#0e070a" stroke-width="3.5">
-      <path d="M312 480 V206 Q362 142 412 206 V480 Z" fill="url(#${id('Glass')})"/>
-      <path d="M472 480 V222 Q518 164 564 222 V480 Z" fill="url(#${id('Glass')})"/>
-      <path d="M1036 480 V222 Q1082 164 1128 222 V480 Z" fill="url(#${id('Glass')})"/>
-      <path d="M1188 480 V206 Q1238 142 1288 206 V480 Z" fill="url(#${id('Glass')})"/>
-    </g>
-    <!-- 尖窗幾何鉛條格紋 -->
-    <g stroke="#14090e" stroke-width="2.5" opacity="0.82">
-      <line x1="362" y1="158" x2="362" y2="480"/><line x1="312" y1="286" x2="412" y2="286"/><line x1="312" y1="382" x2="412" y2="382"/>
-      <line x1="518" y1="176" x2="518" y2="480"/><line x1="472" y1="296" x2="564" y2="296"/><line x1="472" y1="388" x2="564" y2="388"/>
-      <line x1="1082" y1="176" x2="1082" y2="480"/><line x1="1036" y1="296" x2="1128" y2="296"/><line x1="1036" y1="388" x2="1128" y2="388"/>
-      <line x1="1238" y1="158" x2="1238" y2="480"/><line x1="1188" y1="286" x2="1288" y2="286"/><line x1="1188" y1="382" x2="1288" y2="382"/>
+    <!-- 細緻星塵 -->
+    <g fill="#fde68a" opacity="0.48">
+      <circle cx="290" cy="48" r="1.2"/><circle cx="386" cy="76" r="0.9"/><circle cx="468" cy="36" r="1.4"/>
+      <circle cx="562" cy="64" r="1.0"/><circle cx="642" cy="28" r="1.2"/><circle cx="954" cy="34" r="1.2"/>
+      <circle cx="1044" cy="68" r="0.9"/><circle cx="1142" cy="40" r="1.4"/><circle cx="1236" cy="78" r="1.0"/>
+      <circle cx="1312" cy="46" r="1.2"/>
     </g>
 
-    <!-- 中央王座殿拱門與「三重密鑰鎖界」巨型幾何星盤 -->
+    <!-- 蝕月雙層日冕（Phase 1 / Phase 2） -->
+    <g class="v2-eclipse-breathe">
+      <circle cx="800" cy="255" r="420" fill="url(#${id('EclipseP1')})"/>
+      <circle class="v2-eclipse-corona-p2" cx="800" cy="255" r="460" fill="url(#${id('EclipseP2')})"/>
+    </g>
+    <!-- 蝕月本體與銳利日冕邊環 -->
+    <circle cx="800" cy="255" r="168" fill="none" stroke="rgba(253,230,138,0.22)" stroke-width="1.5"/>
+    <circle class="v2-eclipse-corona-p2" cx="800" cy="255" r="176" fill="none" stroke="rgba(251,113,133,0.45)" stroke-width="2.2"/>
+
+    <!-- 遠景飛扶壁與尖塔鋸齒廓線 -->
+    <path d="M210 95 L268 18 L294 95 M1306 95 L1332 18 L1390 95 M542 95 L576 34 L608 95 M992 95 L1024 34 L1058 95" fill="#0d0509" stroke="#2d1520" stroke-width="1.5"/>
+
+    <!-- 2. 哥德王座大殿主牆與石砌層次 -->
+    <rect x="218" y="96" width="1164" height="512" fill="url(#${id('ThroneWall')})" stroke="#090407" stroke-width="4"/>
+    <!-- 頂部雕刻簷口 -->
+    <rect x="212" y="84" width="1176" height="16" fill="#2d1922" stroke="#090407" stroke-width="2.5"/>
+    <rect x="212" y="100" width="1176" height="5" fill="url(#${id('Gold')})" opacity="0.65"/>
+    <line x1="212" y1="108" x2="1388" y2="108" stroke="#090407" stroke-width="3"/>
+    <!-- 橫向牆體石磚接縫（極低對比，增添精緻質感） -->
+    <g stroke="rgba(255,215,180,0.035)" stroke-width="1">
+      <path d="M220 164 H1380 M220 228 H1380 M220 292 H1380 M220 356 H1380 M220 420 H1380 M220 484 H1380 M220 548 H1380"/>
+    </g>
+    <g stroke="rgba(5,2,4,0.48)" stroke-width="1.8">
+      <path d="M220 166 H1380 M220 230 H1380 M220 294 H1380 M220 358 H1380 M220 422 H1380 M220 486 H1380 M220 550 H1380"/>
+    </g>
+    <!-- 後景尖拱壁柱分隔 -->
+    <g stroke="#080306" stroke-width="2" fill="#1b0e14">
+      <rect x="266" y="108" width="24" height="500"/>
+      <rect x="430" y="108" width="22" height="500"/>
+      <rect x="582" y="108" width="22" height="500"/>
+      <rect x="996" y="108" width="22" height="500"/>
+      <rect x="1148" y="108" width="22" height="500"/>
+      <rect x="1310" y="108" width="24" height="500"/>
+    </g>
+    <!-- 壁柱受光金邊 -->
+    <g stroke="rgba(212,168,79,0.22)" stroke-width="1.2">
+      <line x1="290" y1="108" x2="290" y2="608"/><line x1="452" y1="108" x2="452" y2="608"/>
+      <line x1="1148" y1="108" x2="1148" y2="608"/><line x1="1310" y1="108" x2="1310" y2="608"/>
+    </g>
+
+    <!-- 3. 四扇精雕哥德三葉彩繪尖窗 -->
     <g>
-      <path d="M625 608 V215 Q800 62 975 215 V608 Z" fill="#13090e" stroke="#4a2b34" stroke-width="6"/>
-      <path d="M648 608 V228 Q800 94 952 228 V608 Z" fill="#0d060a" stroke="#b98b3c" stroke-width="2.5" opacity="0.82"/>
-      <!-- 三重加密鎖界星盤底層靜態外框（動態旋轉環與脈動交由輕量 Canvas 疊層流暢渲染） -->
-      <g fill="none" stroke-linecap="round">
-        <circle cx="800" cy="278" r="134" stroke="#b98b3c" stroke-width="3.2" opacity="0.52"/>
-        <circle cx="800" cy="278" r="78" stroke="#e6be6a" stroke-width="2" opacity="0.34"/>
-        <!-- 中央終焉鎖孔徽章 -->
-        <polygon points="800,236 834,278 800,320 766,278" fill="#2c0d18" stroke="#fde68a" stroke-width="3"/>
-        <circle cx="800" cy="272" r="9" fill="#f43f5e" stroke="#fef08a" stroke-width="2"/>
-        <polygon points="795,280 805,280 808,298 792,298" fill="#fde68a"/>
+      <!-- 外窗框石雕倒角 -->
+      <g fill="#0c0508" stroke="#3c222d" stroke-width="2">
+        <path d="M304 494 V206 Q362 128 420 206 V494 Z"/>
+        <path d="M466 494 V220 Q518 148 570 220 V494 Z"/>
+        <path d="M1030 494 V220 Q1082 148 1134 220 V494 Z"/>
+        <path d="M1180 494 V206 Q1238 128 1296 206 V494 Z"/>
       </g>
-      <!-- 王座高台階與黑曜石王座剪影 -->
-      <rect x="688" y="552" width="224" height="56" fill="#23141b" stroke="#0b0608" stroke-width="4"/>
-      <rect x="720" y="520" width="160" height="34" fill="#2d1a23" stroke="#0b0608" stroke-width="3.5"/>
-      <polygon points="752,520 762,404 800,378 838,404 848,520" fill="#1c0f16" stroke="#b98b3c" stroke-width="3"/>
-      <line x1="800" y1="398" x2="800" y2="514" stroke="#e11d48" stroke-width="2.4" opacity="0.62"/>
+      <!-- 彩玻本體（Phase 1） -->
+      <g stroke="#0e0609" stroke-width="2">
+        <path d="M314 486 V210 Q362 144 410 210 V486 Z" fill="url(#${id('Glass')})"/>
+        <path d="M474 486 V224 Q518 164 562 224 V486 Z" fill="url(#${id('Glass')})"/>
+        <path d="M1038 486 V224 Q1082 164 1126 224 V486 Z" fill="url(#${id('Glass')})"/>
+        <path d="M1190 486 V210 Q1238 144 1286 210 V486 Z" fill="url(#${id('Glass')})"/>
+      </g>
+      <!-- 彩玻覺醒紅光層（Phase 2） -->
+      <g class="v2-phase2-rift v2-glass-tint">
+        <path d="M314 486 V210 Q362 144 410 210 V486 Z" fill="url(#${id('GlassP2')})"/>
+        <path d="M474 486 V224 Q518 164 562 224 V486 Z" fill="url(#${id('GlassP2')})"/>
+        <path d="M1038 486 V224 Q1082 164 1126 224 V486 Z" fill="url(#${id('GlassP2')})"/>
+        <path d="M1190 486 V210 Q1238 144 1286 210 V486 Z" fill="url(#${id('GlassP2')})"/>
+      </g>
+      <!-- 尖窗三葉玫瑰窗花與細鉛條幾何 -->
+      <g stroke="#14080d" stroke-width="2.2" fill="none">
+        <!-- L1 -->
+        <line x1="362" y1="158" x2="362" y2="486"/>
+        <line x1="338" y1="232" x2="338" y2="486" stroke-width="1.4"/><line x1="386" y1="232" x2="386" y2="486" stroke-width="1.4"/>
+        <path d="M314 292 H410 M314 368 H410 M314 434 H410"/>
+        <circle cx="362" cy="204" r="18"/><circle cx="362" cy="204" r="7" stroke="#fde68a" stroke-opacity="0.48" stroke-width="1.2"/>
+        <path d="M314 292 L362 238 L410 292 M314 368 L362 322 L410 368" stroke-width="1.2" opacity="0.8"/>
+        <!-- L2 -->
+        <line x1="518" y1="176" x2="518" y2="486"/>
+        <line x1="496" y1="248" x2="496" y2="486" stroke-width="1.4"/><line x1="540" y1="248" x2="540" y2="486" stroke-width="1.4"/>
+        <path d="M474 300 H562 M474 374 H562 M474 438 H562"/>
+        <circle cx="518" cy="218" r="15"/><circle cx="518" cy="218" r="6" stroke="#fde68a" stroke-opacity="0.48" stroke-width="1.2"/>
+        <path d="M474 300 L518 250 L562 300 M474 374 L518 332 L562 374" stroke-width="1.2" opacity="0.8"/>
+        <!-- R1 -->
+        <line x1="1082" y1="176" x2="1082" y2="486"/>
+        <line x1="1060" y1="248" x2="1060" y2="486" stroke-width="1.4"/><line x1="1104" y1="248" x2="1104" y2="486" stroke-width="1.4"/>
+        <path d="M1038 300 H1126 M1038 374 H1126 M1038 438 H1126"/>
+        <circle cx="1082" cy="218" r="15"/><circle cx="1082" cy="218" r="6" stroke="#fde68a" stroke-opacity="0.48" stroke-width="1.2"/>
+        <path d="M1038 300 L1082 250 L1126 300 M1038 374 L1082 332 L1126 374" stroke-width="1.2" opacity="0.8"/>
+        <!-- R2 -->
+        <line x1="1238" y1="158" x2="1238" y2="486"/>
+        <line x1="1214" y1="232" x2="1214" y2="486" stroke-width="1.4"/><line x1="1262" y1="232" x2="1262" y2="486" stroke-width="1.4"/>
+        <path d="M1190 292 H1286 M1190 368 H1286 M1190 434 H1286"/>
+        <circle cx="1238" cy="204" r="18"/><circle cx="1238" cy="204" r="7" stroke="#fde68a" stroke-opacity="0.48" stroke-width="1.2"/>
+        <path d="M1190 292 L1238 238 L1286 292 M1190 368 L1238 322 L1286 368" stroke-width="1.2" opacity="0.8"/>
+      </g>
+      <!-- 窗台石基 -->
+      <rect x="298" y="486" width="128" height="12" fill="#2c1922" stroke="#090407" stroke-width="2"/>
+      <rect x="460" y="486" width="116" height="12" fill="#2c1922" stroke="#090407" stroke-width="2"/>
+      <rect x="1024" y="486" width="116" height="12" fill="#2c1922" stroke="#090407" stroke-width="2"/>
+      <rect x="1174" y="486" width="128" height="12" fill="#2c1922" stroke="#090407" stroke-width="2"/>
     </g>
 
-    <!-- 左右前景：刻有黃金密文迴路的巨型黑曜石王座柱 -->
+    <!-- 4. 中央王座殿尖拱門與靜態密鑰底框（動態高銳利星盤由 Canvas 2D 向量直繪） -->
+    <g>
+      <!-- 拱門外石框 -->
+      <path d="M614 608 V212 Q800 44 986 212 V608 Z" fill="#1e1017" stroke="#090407" stroke-width="4"/>
+      <path d="M626 608 V216 Q800 62 974 216 V608 Z" fill="url(#${id('ArchDepth')})" stroke="#52303c" stroke-width="3.2"/>
+      <path d="M644 608 V226 Q800 84 956 226 V608 Z" fill="none" stroke="url(#${id('Gold')})" stroke-width="1.8" opacity="0.72"/>
+      <path d="M654 608 V232 Q800 98 946 232 V608 Z" fill="none" stroke="rgba(244,63,94,0.28)" stroke-width="1.1"/>
+      <!-- 拱門頂端終焉徽章 -->
+      <polygon points="800,72 812,92 800,112 788,92" fill="#2d0c18" stroke="#fde68a" stroke-width="1.8"/>
+      <line x1="800" y1="54" x2="800" y2="124" stroke="#d4a84f" stroke-width="1.6" opacity="0.8"/>
+
+      <!-- 拱門內遠景極細裂紋（Phase 2 亮起緋紅裂輝） -->
+      <g class="v2-phase2-rift" fill="none" stroke="#fb7185" stroke-width="1.4" opacity="0.7">
+        <path d="M674 176 L706 208 L694 236 M926 176 L894 208 L906 236"/>
+        <path d="M668 386 L702 362 L714 334 M932 386 L898 362 L886 334"/>
+      </g>
+
+      <!-- 星盤靜態底層細紋（保留建築壓印感） -->
+      <circle cx="800" cy="278" r="154" fill="none" stroke="rgba(185,139,60,0.22)" stroke-width="1.4"/>
+      <circle cx="800" cy="278" r="68" fill="none" stroke="rgba(230,190,106,0.18)" stroke-width="1.2"/>
+
+      <!-- 王座三階黑曜石高台 -->
+      <rect x="668" y="576" width="264" height="32" fill="#1e1017" stroke="#090407" stroke-width="2.5"/>
+      <line x1="668" y1="578" x2="932" y2="578" stroke="#d4a84f" stroke-width="1.4" opacity="0.52"/>
+      <rect x="698" y="546" width="204" height="30" fill="#26141d" stroke="#090407" stroke-width="2.5"/>
+      <line x1="698" y1="548" x2="902" y2="548" stroke="#fde68a" stroke-width="1.2" opacity="0.45"/>
+      <rect x="726" y="518" width="148" height="28" fill="#2e1923" stroke="#090407" stroke-width="2.5"/>
+      <line x1="726" y1="520" x2="874" y2="520" stroke="#fde68a" stroke-width="1.3" opacity="0.55"/>
+
+      <!-- 黑曜石密文王座 -->
+      <g>
+        <polygon points="748,518 756,396 800,362 844,396 852,518" fill="#160a10" stroke="#b98b3c" stroke-width="2.2"/>
+        <polygon points="762,518 768,408 800,382 832,408 838,518" fill="#211019" stroke="rgba(253,230,138,0.28)" stroke-width="1.2"/>
+        <!-- 王座尖刺冠翼 -->
+        <path d="M744 412 L732 372 L756 396 M856 412 L868 372 L844 396" fill="#1b0c14" stroke="#b98b3c" stroke-width="1.8"/>
+        <polygon points="800,342 809,362 800,378 791,362" fill="#be123c" stroke="#fde68a" stroke-width="1.4"/>
+        <!-- 椅背中央猩紅脊光 -->
+        <line x1="800" y1="394" x2="800" y2="514" stroke="#f43f5e" stroke-width="2" opacity="0.72"/>
+        <rect x="764" y="486" width="72" height="14" rx="2" fill="#4c0d1b" stroke="#b98b3c" stroke-width="1.4"/>
+      </g>
+    </g>
+
+    <!-- 5. 左右前景：刻有黃金密文迴路的巨型黑曜石王座柱 -->
+    <!-- （路徑座標精準對應 startLeeCombatFx 電路流動光束） -->
     <g>
       <!-- 左柱 -->
-      <path d="M0 0 H248 L236 610 H0 Z" fill="url(#${id('Pillar')})" stroke="#090507" stroke-width="5"/>
-      <g stroke="rgba(8,4,6,0.62)" stroke-width="3" fill="none">
-        <path d="M0 120 H246 M0 245 H244 M0 370 H242 M0 495 H238"/>
-        <path d="M124 0 V120 M176 120 V245 M96 245 V370 M164 370 V495"/>
+      <path d="M0 0 H248 L238 608 H0 Z" fill="url(#${id('PillarL')})" stroke="#090407" stroke-width="4"/>
+      <line x1="244" y1="0" x2="234" y2="608" stroke="rgba(253,230,138,0.24)" stroke-width="1.4"/>
+      <!-- 石砌接縫與凹槽陰影 -->
+      <g stroke="rgba(6,2,5,0.72)" stroke-width="2.2" fill="none">
+        <path d="M0 112 H246 M0 228 H244 M0 344 H242 M0 460 H240 M0 554 H238"/>
+        <path d="M126 0 V112 M168 112 V228 M92 228 V344 M142 344 V460 M112 460 V554"/>
       </g>
-      <!-- 左柱黃金密文電路紋 -->
-      <g fill="none" stroke="#d4a84f" stroke-width="2.6" opacity="0.58">
-        <path d="M196 36 V168 L162 202 V338 L196 372 V540"/>
-        <circle cx="196" cy="36" r="5" fill="#f43f5e"/><circle cx="162" cy="270" r="5" fill="#fde68a"/>
-        <polygon points="196,536 206,550 196,564 186,550" fill="#d4a84f"/>
+      <g stroke="rgba(255,220,180,0.06)" stroke-width="1" fill="none">
+        <path d="M0 114 H246 M0 230 H244 M0 346 H242 M0 462 H240"/>
       </g>
-      <!-- 左側皇室黑紅旗幟 -->
-      <path d="M210 154 H268 V338 L239 306 L210 338 Z" fill="#7f1d1d" stroke="#d4a84f" stroke-width="3.2"/>
-      <polygon points="239,198 253,222 239,246 225,222" fill="none" stroke="#fde68a" stroke-width="2.6"/>
+      <!-- 左柱黃金密文電路底紋（主幹 + 分岔支路） -->
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M196 36 V168 L162 202 V338 L196 372 V540" stroke="#78531b" stroke-width="5.2" opacity="0.46"/>
+        <path d="M196 36 V168 L162 202 V338 L196 372 V540" stroke="#d4a84f" stroke-width="2" opacity="0.72"/>
+        <path d="M162 248 H118 L96 270 V330 M196 436 H148 L128 456" stroke="#b98b3c" stroke-width="1.6" opacity="0.45"/>
+        <!-- 節點端鈕 -->
+        <circle cx="196" cy="36" r="5" fill="#2d0c16" stroke="#f43f5e" stroke-width="1.8"/>
+        <circle cx="196" cy="168" r="3.6" fill="#2d1d0c" stroke="#fde68a" stroke-width="1.4"/>
+        <circle cx="162" cy="270" r="4.6" fill="#2d1d0c" stroke="#fde68a" stroke-width="1.6"/>
+        <circle cx="96" cy="330" r="3.2" fill="#2d1d0c" stroke="#d4a84f" stroke-width="1.3"/>
+        <polygon points="196,534 206,548 196,562 186,548" fill="#1b0e0a" stroke="#fde68a" stroke-width="1.8"/>
+      </g>
+      <!-- 左側皇室垂墜旗幟 -->
+      <g>
+        <rect x="204" y="148" width="70" height="7" rx="2" fill="url(#${id('Gold')})" stroke="#090407" stroke-width="1.5"/>
+        <path d="M210 155 H268 V346 L239 312 L210 346 Z" fill="url(#${id('Banner')})" stroke="#d4a84f" stroke-width="2.2"/>
+        <path d="M218 155 V330 L239 304 L260 330 V155" fill="none" stroke="rgba(253,230,138,0.34)" stroke-width="1.1"/>
+        <polygon class="v2-banner-glow" points="239,196 254,224 239,252 224,224" fill="rgba(244,63,94,0.22)" stroke="#fde68a" stroke-width="1.8"/>
+        <circle cx="239" cy="224" r="5" fill="#fde68a"/>
+      </g>
 
       <!-- 右柱 -->
-      <path d="M1600 0 H1352 L1364 610 H1600 Z" fill="url(#${id('Pillar')})" stroke="#090507" stroke-width="5"/>
-      <g stroke="rgba(8,4,6,0.62)" stroke-width="3" fill="none">
-        <path d="M1354 120 H1600 M1356 245 H1600 M1358 370 H1600 M1362 495 H1600"/>
-        <path d="M1476 0 V120 M1424 120 V245 M1504 245 V370 M1436 370 V495"/>
+      <path d="M1600 0 H1352 L1362 608 H1600 Z" fill="url(#${id('PillarR')})" stroke="#090407" stroke-width="4"/>
+      <line x1="1356" y1="0" x2="1366" y2="608" stroke="rgba(253,230,138,0.24)" stroke-width="1.4"/>
+      <g stroke="rgba(6,2,5,0.72)" stroke-width="2.2" fill="none">
+        <path d="M1354 112 H1600 M1356 228 H1600 M1358 344 H1600 M1360 460 H1600 M1362 554 H1600"/>
+        <path d="M1474 0 V112 M1432 112 V228 M1508 228 V344 M1458 344 V460 M1488 460 V554"/>
       </g>
-      <!-- 右柱黃金密文電路紋 -->
-      <g fill="none" stroke="#d4a84f" stroke-width="2.6" opacity="0.58">
-        <path d="M1404 36 V168 L1438 202 V338 L1404 372 V540"/>
-        <circle cx="1404" cy="36" r="5" fill="#f43f5e"/><circle cx="1438" cy="270" r="5" fill="#fde68a"/>
-        <polygon points="1404,536 1414,550 1404,564 1394,550" fill="#d4a84f"/>
+      <g stroke="rgba(255,220,180,0.06)" stroke-width="1" fill="none">
+        <path d="M1354 114 H1600 M1356 230 H1600 M1358 346 H1600 M1360 462 H1600"/>
       </g>
-      <!-- 右側皇室黑紅旗幟 -->
-      <path d="M1332 154 H1390 V338 L1361 306 L1332 338 Z" fill="#7f1d1d" stroke="#d4a84f" stroke-width="3.2"/>
-      <polygon points="1361,198 1375,222 1361,246 1347,222" fill="none" stroke="#fde68a" stroke-width="2.6"/>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1404 36 V168 L1438 202 V338 L1404 372 V540" stroke="#78531b" stroke-width="5.2" opacity="0.46"/>
+        <path d="M1404 36 V168 L1438 202 V338 L1404 372 V540" stroke="#d4a84f" stroke-width="2" opacity="0.72"/>
+        <path d="M1438 248 H1482 L1504 270 V330 M1404 436 H1452 L1472 456" stroke="#b98b3c" stroke-width="1.6" opacity="0.45"/>
+        <circle cx="1404" cy="36" r="5" fill="#2d0c16" stroke="#f43f5e" stroke-width="1.8"/>
+        <circle cx="1404" cy="168" r="3.6" fill="#2d1d0c" stroke="#fde68a" stroke-width="1.4"/>
+        <circle cx="1438" cy="270" r="4.6" fill="#2d1d0c" stroke="#fde68a" stroke-width="1.6"/>
+        <circle cx="1504" cy="330" r="3.2" fill="#2d1d0c" stroke="#d4a84f" stroke-width="1.3"/>
+        <polygon points="1404,534 1414,548 1404,562 1394,548" fill="#1b0e0a" stroke="#fde68a" stroke-width="1.8"/>
+      </g>
+      <!-- 右側皇室垂墜旗幟 -->
+      <g>
+        <rect x="1326" y="148" width="70" height="7" rx="2" fill="url(#${id('Gold')})" stroke="#090407" stroke-width="1.5"/>
+        <path d="M1332 155 H1390 V346 L1361 312 L1332 346 Z" fill="url(#${id('Banner')})" stroke="#d4a84f" stroke-width="2.2"/>
+        <path d="M1340 155 V330 L1361 304 L1382 330 V155" fill="none" stroke="rgba(253,230,138,0.34)" stroke-width="1.1"/>
+        <polygon class="v2-banner-glow" points="1361,196 1376,224 1361,252 1346,224" fill="rgba(244,63,94,0.22)" stroke="#fde68a" stroke-width="1.8"/>
+        <circle cx="1361" cy="224" r="5" fill="#fde68a"/>
+      </g>
     </g>
 
-    <!-- 兩側終焉祭壇火盆與緋金光暈（動態火舌搖曳） -->
-    <circle class="lee-brazier-halo" cx="372" cy="378" r="245" fill="url(#${id('BrazierGlow')})"/>
-    <circle class="lee-brazier-halo" cx="1228" cy="378" r="245" fill="url(#${id('BrazierGlow')})"/>
-    <g transform="translate(348,370)">
-      <g class="lee-brazier-flame">
-        <path d="M24 -28 C44 -4 44 20 24 32 C4 20 4 -4 24 -28 Z" fill="#e11d48"/>
-        <path d="M24 -12 C36 4 36 20 24 30 C12 20 12 4 24 -12 Z" fill="#f59e0b"/>
-        <path d="M24 2 C30 12 30 22 24 28 C18 22 18 12 24 2 Z" fill="#fef08a"/>
-      </g>
-      <polygon points="0,28 48,28 38,54 10,54" fill="#2d1d24" stroke="#b98b3c" stroke-width="3"/>
-      <rect x="18" y="54" width="12" height="162" fill="#22161c" stroke="#0b0608" stroke-width="2.5"/>
-      <polygon points="4,216 44,216 48,236 0,236" fill="#2d1d24" stroke="#0b0608" stroke-width="3"/>
+    <!-- 6. 兩側鍛鐵祭壇火盆柱（動態火焰舌與光暈由 Canvas 2D 高銳利即時繪製） -->
+    <circle cx="372" cy="378" r="220" fill="url(#${id('BrazierAmbient')})"/>
+    <circle cx="1228" cy="378" r="220" fill="url(#${id('BrazierAmbient')})"/>
+    <g transform="translate(344,398)">
+      <!-- 托盤 -->
+      <polygon points="0,0 56,0 44,28 12,28" fill="#23141b" stroke="#d4a84f" stroke-width="2.2"/>
+      <line x1="2" y1="5" x2="54" y2="5" stroke="#fde68a" stroke-width="1.2" opacity="0.58"/>
+      <!-- 柱身與節環 -->
+      <rect x="21" y="28" width="14" height="162" fill="#1a0f15" stroke="#090407" stroke-width="2"/>
+      <rect x="17" y="64" width="22" height="7" rx="1.5" fill="#3a222b" stroke="#b98b3c" stroke-width="1.2"/>
+      <rect x="17" y="138" width="22" height="7" rx="1.5" fill="#3a222b" stroke="#b98b3c" stroke-width="1.2"/>
+      <!-- 底座 -->
+      <polygon points="4,190 52,190 58,212 -2,212" fill="#23141b" stroke="#090407" stroke-width="2.2"/>
+      <line x1="6" y1="192" x2="50" y2="192" stroke="#b98b3c" stroke-width="1.2" opacity="0.65"/>
     </g>
-    <g transform="translate(1204,370)">
-      <g class="lee-brazier-flame b-right">
-        <path d="M24 -28 C44 -4 44 20 24 32 C4 20 4 -4 24 -28 Z" fill="#e11d48"/>
-        <path d="M24 -12 C36 4 36 20 24 30 C12 20 12 4 24 -12 Z" fill="#f59e0b"/>
-        <path d="M24 2 C30 12 30 22 24 28 C18 22 18 12 24 2 Z" fill="#fef08a"/>
-      </g>
-      <polygon points="0,28 48,28 38,54 10,54" fill="#2d1d24" stroke="#b98b3c" stroke-width="3"/>
-      <rect x="18" y="54" width="12" height="162" fill="#22161c" stroke="#0b0608" stroke-width="2.5"/>
-      <polygon points="4,216 44,216 48,236 0,236" fill="#2d1d24" stroke="#0b0608" stroke-width="3"/>
-    </g>
-
-    <!-- 黑曜石與金線鑲嵌透視王座地磚 -->
-    <rect x="0" y="605" width="1600" height="295" fill="url(#${id('Floor')})"/>
-    <ellipse cx="372" cy="642" rx="205" ry="42" fill="url(#${id('FloorBrazier')})"/>
-    <ellipse cx="1228" cy="642" rx="205" ry="42" fill="url(#${id('FloorBrazier')})"/>
-    <line x1="0" y1="607" x2="1600" y2="607" stroke="#0a0507" stroke-width="6"/>
-    <g stroke="rgba(10,5,8,0.62)" stroke-width="3" fill="none">
-      <path d="M0 660 H1600 M0 726 H1600 M0 806 H1600"/>
-      <path d="M175 607 L80 900 M400 607 L330 900 M625 607 L590 900 M800 607 L800 900 M975 607 L1010 900 M1200 607 L1270 900 M1425 607 L1520 900"/>
-    </g>
-    <!-- 地面黃金密文鑲線 -->
-    <g stroke="rgba(212,168,79,0.28)" stroke-width="2.4" fill="none">
-      <path d="M512 660 H1088 M442 726 H1158"/>
-      <path d="M625 607 L590 900 M975 607 L1010 900"/>
-      <polygon points="800,668 852,726 800,784 748,726"/>
+    <g transform="translate(1200,398)">
+      <polygon points="0,0 56,0 44,28 12,28" fill="#23141b" stroke="#d4a84f" stroke-width="2.2"/>
+      <line x1="2" y1="5" x2="54" y2="5" stroke="#fde68a" stroke-width="1.2" opacity="0.58"/>
+      <rect x="21" y="28" width="14" height="162" fill="#1a0f15" stroke="#090407" stroke-width="2"/>
+      <rect x="17" y="64" width="22" height="7" rx="1.5" fill="#3a222b" stroke="#b98b3c" stroke-width="1.2"/>
+      <rect x="17" y="138" width="22" height="7" rx="1.5" fill="#3a222b" stroke="#b98b3c" stroke-width="1.2"/>
+      <polygon points="4,190 52,190 58,212 -2,212" fill="#23141b" stroke="#090407" stroke-width="2.2"/>
+      <line x1="6" y1="192" x2="50" y2="192" stroke="#b98b3c" stroke-width="1.2" opacity="0.65"/>
     </g>
 
-    <!-- 漂浮緋金灰燼光點 -->
-    <g opacity="0.54">
-      <circle cx="332" cy="290" r="2.4" fill="#fbbf24"/><circle cx="420" cy="318" r="2" fill="#f43f5e"/>
-      <circle cx="678" cy="235" r="1.8" fill="#fde68a"/><circle cx="924" cy="242" r="1.8" fill="#fde68a"/>
-      <circle cx="1182" cy="312" r="2" fill="#f43f5e"/><circle cx="1268" cy="282" r="2.4" fill="#fbbf24"/>
+    <!-- 7. 黑曜石鏡面王座地磚、紅金長毯與終焉鎖界地面法陣 -->
+    <rect x="0" y="606" width="1600" height="294" fill="url(#${id('Floor')})"/>
+    <!-- 中央透視紅毯 -->
+    <polygon points="658,606 942,606 1090,900 510,900" fill="url(#${id('Carpet')})"/>
+    <path d="M674 606 L536 900 M926 606 L1064 900" stroke="#d4a84f" stroke-width="1.6" opacity="0.45"/>
+    <!-- 牆地交界陰影線 -->
+    <line x1="0" y1="607" x2="1600" y2="607" stroke="#080306" stroke-width="4"/>
+    <line x1="0" y1="609" x2="1600" y2="609" stroke="rgba(212,168,79,0.22)" stroke-width="1"/>
+    <!-- 透視石磚格線 -->
+    <g stroke="rgba(6,2,5,0.72)" stroke-width="2" fill="none">
+      <path d="M0 644 H1600 M0 694 H1600 M0 758 H1600 M0 834 H1600"/>
+      <path d="M188 606 L64 900 M402 606 L310 900 M614 606 L572 900 M800 606 L800 900 M986 606 L1028 900 M1198 606 L1290 900 M1412 606 L1536 900"/>
+    </g>
+    <!-- 地面黃金密文菱形法陣（呼應上方星盤） -->
+    <g fill="none" stroke-linecap="round">
+      <ellipse cx="800" cy="726" rx="196" ry="52" stroke="rgba(212,168,79,0.28)" stroke-width="1.6"/>
+      <ellipse class="v2-phase2-rift" cx="800" cy="726" rx="224" ry="60" stroke="rgba(244,63,94,0.34)" stroke-width="1.4"/>
+      <polygon points="800,676 904,726 800,776 696,726" stroke="rgba(253,230,138,0.32)" stroke-width="1.5"/>
     </g>
   </svg>`;
 }
@@ -14506,10 +15373,14 @@ function injectDungeonBackdrops() {
   });
 }
 
+function isFinalLeeCombat(combat) {
+  return combat?.kind === 'final_boss' || !!combat?.enemies?.some(e => e.id === 'en_final_boss');
+}
+
 function getActiveSceneTheme() {
   if (!G) return 'corridor';
-  if (G.act === 3 || (G.combat && G.combat.kind === 'primordial_boss')) return 'void';
-  if (G.combat && (G.combat.kind === 'final_boss' || (Array.isArray(G.combat.enemies) && G.combat.enemies.some(e => e.id === 'en_final_boss')))) return 'final-lee';
+  if (isFinalLeeCombat(G.combat)) return 'final-lee';
+  if (G.act === 3 || G.combat?.kind === 'primordial_boss') return 'void';
   if (G.act === 1 && G.act1Variant === 'human_city') return 'human-city';
   return 'corridor';
 }
@@ -14542,72 +15413,69 @@ function buildLeeFxSprites() {
     fn(c.getContext('2d'), w, h);
     return c;
   };
-  const drawTri = (g, cx, cy, r, ang) => {
-    g.beginPath();
-    for (let k = 0; k < 3; k++) {
-      const a = ang + k * (Math.PI * 2 / 3);
-      const px = cx + Math.cos(a) * r, py = cy + Math.sin(a) * r;
-      if (k === 0) g.moveTo(px, py); else g.lineTo(px, py);
-    }
-    g.closePath();
-    g.stroke();
-  };
-  const outerRing = mk(304, 304, (g, w, h) => {
-    const cx = w * 0.5, cy = h * 0.5;
-    g.strokeStyle = '#e6be6a';
-    g.lineWidth = 3.2;
-    g.lineCap = 'round';
-    g.beginPath();
-    for (let t = 0; t < 8; t++) {
-      const a = t * (Math.PI / 4);
-      g.moveTo(cx + Math.cos(a) * 126, cy + Math.sin(a) * 126);
-      g.lineTo(cx + Math.cos(a) * 142, cy + Math.sin(a) * 142);
-    }
-    g.stroke();
-  });
-  const makeMidRing = (ringCol, triCol) => mk(272, 272, (g, w, h) => {
-    const cx = w * 0.5, cy = h * 0.5;
-    g.strokeStyle = ringCol;
-    g.lineWidth = 2.8;
-    g.setLineDash([20, 12]);
-    g.beginPath(); g.arc(cx, cy, 112, 0, Math.PI * 2); g.stroke();
-    g.setLineDash([]);
-    g.strokeStyle = triCol;
-    g.lineWidth = 2.2;
-    drawTri(g, cx, cy, 122, Math.PI / 2);
-  });
-  const innerTri = mk(272, 272, (g, w, h) => {
-    g.strokeStyle = '#e6be6a';
-    g.lineWidth = 2.2;
-    drawTri(g, w * 0.5, h * 0.5, 122, -Math.PI / 2);
-  });
-  const makeGlowDot = (sz, c0, c1, c2) => mk(sz, sz, (g, w, h) => {
+  const makeRadial = (sz, stops) => mk(sz, sz, (g, w, h) => {
     const r = w * 0.5;
     const gr = g.createRadialGradient(r, r, 0, r, r, r);
-    gr.addColorStop(0, c0);
-    gr.addColorStop(0.45, c1);
-    gr.addColorStop(1, c2);
+    for (let i = 0; i < stops.length; i++) gr.addColorStop(stops[i][0], stops[i][1]);
     g.fillStyle = gr;
     g.fillRect(0, 0, w, h);
   });
-  const GLYPHS = ['3DES', 'KEY', 'LOCK', 'E-D-E', '◇', '0xEE', 'FIN'];
-  const makeGlyphs = (col) => GLYPHS.map(txt => mk(72, 26, (g) => {
-    g.font = 'bold 16px Consolas, monospace';
+
+  // 3× 超採樣高解析密文字符碼（畫布 264×84 → 繪製於 88×28 邏輯座標，縮放後依舊如刀割銳利）
+  const GLYPHS = ['3DES', 'KEY-I', 'KEY-II', 'LOCK', 'E-D-E', '0xEE', 'FIN', 'SEAL', 'CBC', 'IV::0'];
+  const makeGlyphs = (fillCol, glowCol) => GLYPHS.map(txt => mk(264, 84, (g, w, h) => {
+    g.font = '700 44px Consolas, "JetBrains Mono", "Courier New", monospace';
+    g.textAlign = 'center';
     g.textBaseline = 'middle';
-    g.fillStyle = col;
-    g.fillText(txt, 2, 14);
+    g.shadowColor = glowCol;
+    g.shadowBlur = 12;
+    g.fillStyle = fillCol;
+    g.fillText(txt, w * 0.5, h * 0.52);
+    // 疊加一層無模糊銳利芯層確保筆劃清脆
+    g.shadowBlur = 0;
+    g.fillText(txt, w * 0.5, h * 0.52);
   }));
+
   leeFxSprites = {
-    outerRing,
-    midRingP1: makeMidRing('rgba(225,29,72,0.82)', 'rgba(244,63,94,0.58)'),
-    midRingP2: makeMidRing('rgba(251,113,133,0.92)', 'rgba(253,224,71,0.68)'),
-    innerTri,
-    emberGold: makeGlowDot(24, '#fef9c3', 'rgba(251,191,36,0.85)', 'rgba(251,191,36,0)'),
-    emberRed: makeGlowDot(24, '#ffe4e6', 'rgba(244,63,94,0.88)', 'rgba(244,63,94,0)'),
-    circuitOrb: makeGlowDot(36, '#fef08a', 'rgba(251,191,36,0.62)', 'rgba(244,63,94,0)'),
-    brazierGlow: makeGlowDot(128, 'rgba(254,240,138,0.55)', 'rgba(245,158,11,0.24)', 'rgba(225,29,72,0)'),
-    glyphsP1: makeGlyphs('#e6be6a'),
-    glyphsP2: makeGlyphs('#fb7185')
+    // 256×256 暖光環境底暈（火盆周圍柔和打光）
+    brazierGlowP1: makeRadial(256, [
+      [0.0, 'rgba(254,240,138,0.52)'],
+      [0.28, 'rgba(245,158,11,0.28)'],
+      [0.62, 'rgba(225,29,72,0.12)'],
+      [1.0, 'rgba(225,29,72,0)']
+    ]),
+    brazierGlowP2: makeRadial(256, [
+      [0.0, 'rgba(254,249,195,0.58)'],
+      [0.26, 'rgba(244,63,94,0.34)'],
+      [0.62, 'rgba(190,18,60,0.14)'],
+      [1.0, 'rgba(190,18,60,0)']
+    ]),
+    // 64×64 火星柔暈襯底（上方疊加銳利向量菱形核）
+    sparkHaloGold: makeRadial(64, [
+      [0.0, 'rgba(254,249,195,0.85)'],
+      [0.35, 'rgba(251,191,36,0.42)'],
+      [1.0, 'rgba(251,191,36,0)']
+    ]),
+    sparkHaloRed: makeRadial(64, [
+      [0.0, 'rgba(255,228,230,0.85)'],
+      [0.35, 'rgba(244,63,94,0.44)'],
+      [1.0, 'rgba(244,63,94,0)']
+    ]),
+    // 96×96 電路節點星芒暈
+    nodeGlowGold: makeRadial(96, [
+      [0.0, 'rgba(255,251,235,0.95)'],
+      [0.24, 'rgba(253,224,71,0.58)'],
+      [0.58, 'rgba(245,158,11,0.18)'],
+      [1.0, 'rgba(245,158,11,0)']
+    ]),
+    nodeGlowRed: makeRadial(96, [
+      [0.0, 'rgba(255,241,242,0.95)'],
+      [0.24, 'rgba(251,113,133,0.62)'],
+      [0.58, 'rgba(225,29,72,0.20)'],
+      [1.0, 'rgba(225,29,72,0)']
+    ]),
+    glyphsP1: makeGlyphs('#f3d284', 'rgba(217,119,6,0.55)'),
+    glyphsP2: makeGlyphs('#fda4af', 'rgba(244,63,94,0.65)')
   };
   return leeFxSprites;
 }
@@ -14617,6 +15485,11 @@ function stopLeeCombatFx() {
   if (leeFxCleanup) { leeFxCleanup(); leeFxCleanup = null; }
 }
 
+function leeLowPowerMode() {
+  return document.documentElement.classList.contains('android-low-power')
+    || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 function startLeeCombatFx() {
   const layer = document.getElementById('lee-fx-layer');
   const canvas = document.getElementById('lee-fx-canvas');
@@ -14624,59 +15497,358 @@ function startLeeCombatFx() {
   if (leeFxRaf) return;
 
   const ctx = canvas.getContext('2d', { alpha: true });
+  if (!ctx) return;
+  const lowPower = leeLowPowerMode();
   const spr = buildLeeFxSprites();
-  const lowPower = document.documentElement.classList.contains('android-low-power')
-    || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const maxEmbers = lowPower ? 30 : 48;
-  const embers = Array.from({ length: maxEmbers }, (_, i) => ({
-    x: 120 + Math.random() * 1360,
-    y: Math.random() * 880,
-    vy: 30 + Math.random() * 50,
-    phase: Math.random() * Math.PI * 2,
-    amp: 8 + Math.random() * 16,
-    sz: 9 + Math.random() * 11,
-    crimson: i % 3 === 0,
-    alpha: 0.42 + Math.random() * 0.50
-  }));
-  const runeCnt = lowPower ? 6 : 9;
-  const runes = Array.from({ length: runeCnt }, () => ({
-    x: 140 + Math.random() * 1300,
-    y: Math.random() * 860,
-    vy: 15 + Math.random() * 18,
-    idx: Math.floor(Math.random() * spr.glyphsP1.length),
-    alpha: 0.18 + Math.random() * 0.18
-  }));
-  // 固定容量震波池（零陣列 GC 配置）
-  const waves = [{ active: true, r: 42, a: 0.52 }, { active: false, r: 0, a: 0 }, { active: false, r: 0, a: 0 }];
 
-  // 僅於尺寸變更時配置畫布緩衝（手機上限 540px、桌面 960px 寬由 GPU 硬體縮放，穩定 60–120+ FPS）
-  let cachedW = 0, cachedH = 0, sScale = 1, ox = 0, oy = 0, astroX = 0, astroY = 0;
+  // 左右巨柱密文電路折線（與 SVG 路徑 100% 吻合）
+  const CIRCUIT_PATHS = [
+    { pts: [[196, 36], [196, 168], [162, 202], [162, 338], [196, 372], [196, 540]], main: true },
+    { pts: [[1404, 36], [1404, 168], [1438, 202], [1438, 338], [1404, 372], [1404, 540]], main: true },
+    { pts: [[162, 248], [118, 248], [96, 270], [96, 330]], main: false },
+    { pts: [[1438, 248], [1482, 248], [1504, 270], [1504, 330]], main: false }
+  ];
+  // 預計算各折線長度與累計距離（避免每幀 sqrt）
+  const circuitMeta = CIRCUIT_PATHS.map(p => {
+    const segLen = [];
+    let total = 0;
+    for (let i = 0; i < p.pts.length - 1; i++) {
+      const dx = p.pts[i + 1][0] - p.pts[i][0];
+      const dy = p.pts[i + 1][1] - p.pts[i][1];
+      const l = Math.hypot(dx, dy);
+      segLen.push(l); total += l;
+    }
+    return { pts: p.pts, segLen, total, main: p.main };
+  });
+  const circuitNodes = [
+    [196, 36], [196, 168], [162, 270], [196, 548],
+    [1404, 36], [1404, 168], [1438, 270], [1404, 548]
+  ];
+
+  // 輔助：沿折線取指定弧長座標（寫入 out，零配置）
+  const samplePolyline = (meta, dist, out) => {
+    let d = dist;
+    const pts = meta.pts, sl = meta.segLen;
+    for (let i = 0; i < sl.length; i++) {
+      if (d <= sl[i] || i === sl.length - 1) {
+        const t = sl[i] > 0 ? Math.max(0, Math.min(1, d / sl[i])) : 0;
+        out.x = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t;
+        out.y = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t;
+        return;
+      }
+      d -= sl[i];
+    }
+  };
+  const tmpA = { x: 0, y: 0 }, tmpB = { x: 0, y: 0 };
+
+  // 固定容量粒子池（銳利火星 + 光束微塵 + 高解析密文 + 震波）
+  const MAX_SPARKS = 72;
+  const sparks = Array.from({ length: MAX_SPARKS }, (_, i) => {
+    const fromBrazier = i < 42;
+    const side = (i & 1) === 0 ? 372 : 1228;
+    return {
+      x: fromBrazier ? side + (Math.random() - 0.5) * 34 : (140 + Math.random() * 1320),
+      y: Math.random() * (fromBrazier ? 420 : 880),
+      vx: (Math.random() - 0.5) * 14,
+      vy: 42 + Math.random() * 72,
+      phase: Math.random() * Math.PI * 2,
+      sway: 10 + Math.random() * 20,
+      len: 4 + Math.random() * 6.5,
+      crimson: i % 3 === 0,
+      fromBrazier,
+      alpha: 0.48 + Math.random() * 0.48
+    };
+  });
+
+  const MAX_DUST = 32;
+  const dust = Array.from({ length: MAX_DUST }, (_, i) => ({
+    x: (i & 1) === 0 ? 290 + Math.random() * 290 : 1020 + Math.random() * 290,
+    y: 130 + Math.random() * 480,
+    vx: ((i & 1) === 0 ? 1 : -1) * (4 + Math.random() * 7),
+    vy: -6 + Math.random() * 12,
+    r: 0.9 + Math.random() * 1.4,
+    phase: Math.random() * Math.PI * 2
+  }));
+
+  const MAX_RUNES = 10;
+  const runes = Array.from({ length: MAX_RUNES }, () => ({
+    x: 160 + Math.random() * 1280,
+    y: Math.random() * 880,
+    vy: 14 + Math.random() * 18,
+    phase: Math.random() * Math.PI * 2,
+    idx: Math.floor(Math.random() * spr.glyphsP1.length),
+    scale: 0.62 + Math.random() * 0.34,
+    alpha: 0.16 + Math.random() * 0.16
+  }));
+
+  const waves = [
+    { active: true, r: 58, a: 0.52 },
+    { active: false, r: 0, a: 0 },
+    { active: false, r: 0, a: 0 },
+    { active: false, r: 0, a: 0 }
+  ];
+
+  // 輔助：繪製銳利火焰舌（3 層即時貝茲曲線，完全無糊圓點）
+  const drawBrazierFlame = (cx, cy, t, phaseOffset, p2) => {
+    const flick1 = Math.sin(t * 7.4 + phaseOffset);
+    const flick2 = Math.sin(t * 11.7 + phaseOffset * 1.7);
+    const sway = flick1 * 5.2 + flick2 * 2.4;
+    const hScale = (p2 ? 1.18 : 1.0) * (1 + flick2 * 0.08 + flick1 * 0.06);
+
+    // 外焰（緋紅 / 深橘紅）
+    ctx.fillStyle = p2 ? '#e11d48' : '#be123c';
+    ctx.globalAlpha = p2 ? 0.92 : 0.85;
+    ctx.beginPath();
+    ctx.moveTo(cx - 21, cy + 4);
+    ctx.bezierCurveTo(cx - 26, cy - 18 * hScale, cx - 10 + sway * 0.4, cy - 42 * hScale, cx + sway, cy - 64 * hScale);
+    ctx.bezierCurveTo(cx + 12 + sway * 0.5, cy - 40 * hScale, cx + 26, cy - 18 * hScale, cx + 21, cy + 4);
+    ctx.quadraticCurveTo(cx, cy + 12, cx - 21, cy + 4);
+    ctx.fill();
+
+    // 副火舌（左右竄躍細舌）
+    const lTip = cy - (34 + 8 * Math.sin(t * 9.3 + phaseOffset)) * hScale;
+    const rTip = cy - (31 + 9 * Math.cos(t * 8.6 + phaseOffset)) * hScale;
+    ctx.fillStyle = p2 ? '#fb7185' : '#ea580c';
+    ctx.globalAlpha = 0.78;
+    ctx.beginPath();
+    ctx.moveTo(cx - 18, cy + 2);
+    ctx.quadraticCurveTo(cx - 24, cy - 16, cx - 13 + sway * 0.45, lTip);
+    ctx.quadraticCurveTo(cx - 5, cy - 12, cx - 6, cy + 2);
+    ctx.moveTo(cx + 18, cy + 2);
+    ctx.quadraticCurveTo(cx + 24, cy - 16, cx + 13 + sway * 0.45, rTip);
+    ctx.quadraticCurveTo(cx + 5, cy - 12, cx + 6, cy + 2);
+    ctx.fill();
+
+    // 中焰（琥珀金）
+    ctx.fillStyle = p2 ? '#fb923c' : '#f59e0b';
+    ctx.globalAlpha = 0.94;
+    ctx.beginPath();
+    ctx.moveTo(cx - 13, cy + 3);
+    ctx.bezierCurveTo(cx - 16, cy - 14 * hScale, cx - 6 + sway * 0.45, cy - 32 * hScale, cx + sway * 0.65, cy - 46 * hScale);
+    ctx.bezierCurveTo(cx + 6 + sway * 0.45, cy - 30 * hScale, cx + 16, cy - 14 * hScale, cx + 13, cy + 3);
+    ctx.closePath();
+    ctx.fill();
+
+    // 內核白金焰
+    ctx.fillStyle = '#fef9c3';
+    ctx.globalAlpha = 0.96;
+    ctx.beginPath();
+    ctx.moveTo(cx - 6.5, cy + 2);
+    ctx.quadraticCurveTo(cx - 7, cy - 11 * hScale, cx + sway * 0.25, cy - 24 * hScale);
+    ctx.quadraticCurveTo(cx + 7, cy - 11 * hScale, cx + 6.5, cy + 2);
+    ctx.closePath();
+    ctx.fill();
+
+    // 地板暖金 / 緋紅動態反光（拉升透明度讓地磚真實承接火光）
+    const reflA = (p2 ? 0.28 : 0.22) + 0.05 * flick2;
+    const rw = 210 + 22 * flick1;
+    const grad = ctx.createRadialGradient(cx, 650, 10, cx, 650, rw);
+    grad.addColorStop(0, p2 ? `rgba(251,113,133,${reflA * 1.45})` : `rgba(251,191,36,${reflA * 1.4})`);
+    grad.addColorStop(0.5, p2 ? `rgba(225,29,72,${reflA * 0.55})` : `rgba(234,88,12,${reflA * 0.55})`);
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.save();
+    ctx.translate(cx, 650);
+    ctx.scale(1, 0.28);
+    ctx.translate(-cx, -650);
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(cx, 650, rw, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  };
+
+  // 輔助：繪製銳利三重密鑰星盤（純向量，任何 DPR 都刀鋒銳利）
+  const drawAstrolabe = (cx, cy, t, p2) => {
+    const spd = p2 ? 1.75 : 1.0;
+
+    // 1. 外環：雙細金軌 + 72 格精密密鑰刻度 + 4 向錨點菱飾
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(t * 0.11 * spd);
+
+    ctx.strokeStyle = p2 ? 'rgba(251,113,133,0.72)' : 'rgba(230,190,106,0.72)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(0, 0, 146, 0, Math.PI * 2); ctx.stroke();
+
+    ctx.strokeStyle = p2 ? 'rgba(253,224,71,0.52)' : 'rgba(212,168,79,0.44)';
+    ctx.lineWidth = 1.0;
+    ctx.beginPath(); ctx.arc(0, 0, 134, 0, Math.PI * 2); ctx.stroke();
+
+    // 72 格刻度
+    ctx.beginPath();
+    for (let i = 0; i < 72; i++) {
+      const a = (i / 72) * Math.PI * 2;
+      const ca = Math.cos(a), sa = Math.sin(a);
+      const rIn = (i % 9 === 0) ? 124 : ((i % 3 === 0) ? 131 : 136);
+      const rOut = (i % 9 === 0) ? 148 : 143;
+      ctx.moveTo(ca * rIn, sa * rIn);
+      ctx.lineTo(ca * rOut, sa * rOut);
+    }
+    ctx.strokeStyle = p2 ? '#fde047' : '#f3d284';
+    ctx.lineWidth = 1.3;
+    ctx.globalAlpha = 0.78;
+    ctx.stroke();
+
+    // 4 個方向菱形錨點
+    ctx.fillStyle = p2 ? '#f43f5e' : '#d4a84f';
+    ctx.strokeStyle = '#fef9c3';
+    ctx.lineWidth = 1.0;
+    for (let i = 0; i < 4; i++) {
+      const a = i * Math.PI * 0.5;
+      ctx.save();
+      ctx.rotate(a);
+      ctx.beginPath();
+      ctx.moveTo(155, 0); ctx.lineTo(148, 5); ctx.lineTo(141, 0); ctx.lineTo(148, -5);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+
+    // 2. 中環（逆轉）：分段護盾弧 + 鎖界六芒三角
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-t * 0.19 * spd);
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = p2 ? '#fb7185' : '#e11d48';
+    ctx.lineWidth = 2.4;
+    ctx.globalAlpha = p2 ? 0.92 : 0.76;
+    for (let i = 0; i < 3; i++) {
+      const a0 = i * (Math.PI * 2 / 3) + 0.14;
+      ctx.beginPath();
+      ctx.arc(0, 0, 118, a0, a0 + 1.48);
+      ctx.stroke();
+    }
+    // 細內虛線軌
+    ctx.setLineDash([7, 7]);
+    ctx.strokeStyle = p2 ? 'rgba(253,224,71,0.72)' : 'rgba(243,210,132,0.52)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(0, 0, 108, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // 三角鎖陣 A
+    ctx.strokeStyle = p2 ? 'rgba(253,224,71,0.78)' : 'rgba(244,63,94,0.68)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    for (let k = 0; k < 3; k++) {
+      const a = Math.PI * 0.5 + k * (Math.PI * 2 / 3);
+      if (k === 0) ctx.moveTo(Math.cos(a) * 116, Math.sin(a) * 116);
+      else ctx.lineTo(Math.cos(a) * 116, Math.sin(a) * 116);
+    }
+    ctx.closePath(); ctx.stroke();
+    ctx.restore();
+
+    // 3. 內環（正轉）：逆向三角鎖陣 B + 鎖齒點
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(t * 0.23 * spd);
+    ctx.strokeStyle = p2 ? 'rgba(254,240,138,0.82)' : 'rgba(230,190,106,0.72)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    for (let k = 0; k < 3; k++) {
+      const a = -Math.PI * 0.5 + k * (Math.PI * 2 / 3);
+      if (k === 0) ctx.moveTo(Math.cos(a) * 116, Math.sin(a) * 116);
+      else ctx.lineTo(Math.cos(a) * 116, Math.sin(a) * 116);
+    }
+    ctx.closePath(); ctx.stroke();
+
+    ctx.strokeStyle = p2 ? '#f43f5e' : '#d4a84f';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.arc(0, 0, 82, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = p2 ? '#fde047' : '#fde68a';
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      ctx.beginPath(); ctx.arc(Math.cos(a) * 82, Math.sin(a) * 82, 1.9, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+
+    // 4. Phase 2 覺醒專屬：星盤裂輝細弧（克制脈衝，不刺眼）
+    if (p2) {
+      const arcFlick = 0.4 + 0.6 * Math.abs(Math.sin(t * 5.6));
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.strokeStyle = '#fda4af';
+      ctx.lineWidth = 1.6;
+      ctx.globalAlpha = 0.45 * arcFlick;
+      for (let i = 0; i < 4; i++) {
+        const baseA = i * Math.PI * 0.5 + t * 0.5 + Math.sin(t * 3 + i) * 0.25;
+        ctx.beginPath();
+        for (let s = 0; s <= 4; s++) {
+          const r = 152 + s * 10 + ((s === 2) ? (Math.sin(t * 17 + i) * 5) : 0);
+          const a = baseA + (s % 2 === 0 ? -0.04 : 0.04);
+          if (s === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+          else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 5. 中央終焉鎖孔徽章（純向量銳利）
+    const corePulse = 0.5 + 0.5 * Math.sin(t * (p2 ? 4.4 : 2.2));
+    const cr = 40 + corePulse * 8;
+    ctx.globalAlpha = p2 ? (0.46 + corePulse * 0.46) : (0.32 + corePulse * 0.36);
+    ctx.strokeStyle = p2 ? '#fde047' : '#f43f5e';
+    ctx.lineWidth = 1.8 + corePulse * 1.2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - cr); ctx.lineTo(cx + cr * 0.78, cy);
+    ctx.lineTo(cx, cy + cr); ctx.lineTo(cx - cr * 0.78, cy);
+    ctx.closePath(); ctx.stroke();
+
+    // 靜態鎖孔銳利強化
+    ctx.globalAlpha = 0.96;
+    ctx.fillStyle = p2 ? '#4c0519' : '#2c0d18';
+    ctx.strokeStyle = p2 ? '#fef08a' : '#fde68a';
+    ctx.lineWidth = 2.0;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - 30); ctx.lineTo(cx + 24, cy);
+    ctx.lineTo(cx, cy + 30); ctx.lineTo(cx - 24, cy);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = p2 ? '#fde047' : '#f43f5e';
+    ctx.beginPath(); ctx.arc(cx, cy - 5, 6.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fef9c3';
+    ctx.beginPath();
+    ctx.moveTo(cx - 3.6, cy + 1); ctx.lineTo(cx + 3.6, cy + 1);
+    ctx.lineTo(cx + 5.8, cy + 16); ctx.lineTo(cx - 5.8, cy + 16);
+    ctx.closePath(); ctx.fill();
+  };
+
+  // 輔助：繪製十字銳利星芒（用於電路節點閃耀）
+  const drawCrossStar = (x, y, r, alpha, col) => {
+    ctx.strokeStyle = col;
+    ctx.globalAlpha = alpha;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(x - r, y); ctx.lineTo(x + r, y);
+    ctx.moveTo(x, y - r); ctx.lineTo(x, y + r);
+    ctx.stroke();
+  };
+
+  let cachedW = 0, cachedH = 0, sScale = 1, ox = 0, oy = 0;
+  let lastTs = performance.now(), lastDraw = 0, lastWave = lastTs, elapsed = 0;
+
   const syncSize = () => {
     const lw = Math.max(1, layer.clientWidth);
     const lh = Math.max(1, layer.clientHeight);
-    const maxW = lowPower ? 540 : 960;
-    const ratio = Math.min(1, maxW / lw);
-    const w = Math.max(1, Math.round(lw * ratio));
-    const h = Math.max(1, Math.round(lh * ratio));
+    const rawDpr = window.devicePixelRatio || 1;
+    // 一般模式 DPR 上限 2.0（封頂物理寬 2560px 防 4K 爆顯存）；低耗電 DPR 上限 1.0（封頂 1280px 仍遠比舊版 540px 銳利）
+    let dpr = Math.min(lowPower ? 1.0 : 2.0, Math.max(1, rawDpr));
+    const maxPhysW = lowPower ? 1280 : 2560;
+    if (lw * dpr > maxPhysW) dpr = maxPhysW / lw;
+    const w = Math.max(1, Math.round(lw * dpr));
+    const h = Math.max(1, Math.round(lh * dpr));
     if (w !== cachedW || h !== cachedH) {
       cachedW = w; cachedH = h;
       canvas.width = w; canvas.height = h;
       sScale = Math.max(w / 1600, h / 900);
       ox = (w - 1600 * sScale) * 0.5;
       oy = (h - 900 * sScale) * 0.5;
-      astroX = ox + 800 * sScale;
-      astroY = oy + 278 * sScale;
     }
   };
   syncSize();
-  const onResize = () => syncSize();
-  window.addEventListener('resize', onResize);
-  leeFxCleanup = () => window.removeEventListener('resize', onResize);
-
-  let lastTs = performance.now();
-  let lastDraw = 0;
-  let lastWave = lastTs;
-  let elapsed = 0;
+  window.addEventListener('resize', syncSize);
+  leeFxCleanup = () => window.removeEventListener('resize', syncSize);
 
   const drawFrame = (now) => {
     if (getActiveSceneTheme() !== 'final-lee' || currentScreenId !== 'scr-combat') {
@@ -14684,147 +15856,251 @@ function startLeeCombatFx() {
       return;
     }
     leeFxRaf = requestAnimationFrame(drawFrame);
-    if (document.hidden) { lastTs = now; return; }
+    // 進場時只畫第一幀，讓兩張高解析畫布不必同時逐幀重繪。
+    if (document.hidden || (lastDraw && leeChamberIntro?.playing)) { lastTs = now; return; }
     const vfxBusy = activeFullscreenVfxCount > 0;
     if (lowPower && vfxBusy) { lastTs = now; return; }
-    const minInterval = vfxBusy ? 50 : (lowPower ? 33 : 0);
-    if (minInterval > 0 && (now - lastDraw) < minInterval) return;
+    if (now - lastDraw < (vfxBusy ? 50 : lowPower ? 30 : 0)) return;
+    syncSize();
     lastDraw = now;
     const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) * 0.001));
     lastTs = now;
     elapsed += dt;
 
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, cachedW, cachedH);
-    ctx.setTransform(sScale, 0, 0, sScale, ox, oy);
-
     const p2 = leeFxPhase2;
     const spd = p2 ? 1.85 : 1.0;
 
-    // 1. 彩窗斜射光束（零字串配置）
-    const rayShift = Math.sin(elapsed * (p2 ? 1.1 : 0.65)) * 18;
-    ctx.fillStyle = p2 ? '#f43f5e' : '#e11d48';
-    ctx.globalAlpha = p2 ? 0.08 : 0.05;
-    ctx.beginPath();
-    ctx.moveTo(300 + rayShift, 90); ctx.lineTo(445 + rayShift, 90);
-    ctx.lineTo(580 + rayShift, 610); ctx.lineTo(420 + rayShift, 610);
-    ctx.moveTo(1060 - rayShift, 90); ctx.lineTo(1205 - rayShift, 90);
-    ctx.lineTo(1320 - rayShift, 610); ctx.lineTo(1165 - rayShift, 610);
-    ctx.fill();
-
-    // 2. 三重密鑰星盤（直接矩陣旋轉 + 預烘烤貼圖，零 save/restore 堆疊開銷）
-    const a1 = elapsed * 0.16 * spd;
-    let cs = Math.cos(a1) * sScale, sn = Math.sin(a1) * sScale;
-    ctx.globalAlpha = 0.82;
-    ctx.setTransform(cs, sn, -sn, cs, astroX, astroY);
-    ctx.drawImage(spr.outerRing, -152, -152);
-
-    const a2 = -elapsed * 0.24 * spd;
-    cs = Math.cos(a2) * sScale; sn = Math.sin(a2) * sScale;
-    ctx.globalAlpha = 0.92;
-    ctx.setTransform(cs, sn, -sn, cs, astroX, astroY);
-    ctx.drawImage(p2 ? spr.midRingP2 : spr.midRingP1, -136, -136);
-
-    const a3 = elapsed * 0.19 * spd;
-    cs = Math.cos(a3) * sScale; sn = Math.sin(a3) * sScale;
-    ctx.globalAlpha = 0.72;
-    ctx.setTransform(cs, sn, -sn, cs, astroX, astroY);
-    ctx.drawImage(spr.innerTri, -136, -136);
-
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, cachedW, cachedH);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
     ctx.setTransform(sScale, 0, 0, sScale, ox, oy);
 
-    // 中央鎖孔脈動光圈
-    const corePulse = 0.5 + 0.5 * Math.sin(elapsed * (p2 ? 4.2 : 2.1));
-    const cr = 40 + corePulse * 10;
-    ctx.strokeStyle = p2 ? '#fde047' : '#f43f5e';
-    ctx.globalAlpha = p2 ? (0.36 + corePulse * 0.52) : (0.28 + corePulse * 0.42);
-    ctx.lineWidth = 2.4 + corePulse * 1.8;
-    ctx.beginPath();
-    ctx.moveTo(800, 278 - cr); ctx.lineTo(800 + cr * 0.82, 278);
-    ctx.lineTo(800, 278 + cr); ctx.lineTo(800 - cr * 0.82, 278);
-    ctx.closePath();
-    ctx.stroke();
+    // 1. 彩繪尖窗斜射體積光束（4 道柔和漸層光柱）
+    const rayShift = Math.sin(elapsed * (p2 ? 1.05 : 0.58)) * 16;
+    const rayA = p2 ? 0.13 : 0.085;
+    const drawRay = (x1, x2, bx1, bx2, flip) => {
+      const rg = ctx.createLinearGradient(0, 148, 0, 668);
+      if (p2) {
+        rg.addColorStop(0, `rgba(251,113,133,${rayA * 1.45})`);
+        rg.addColorStop(0.55, `rgba(225,29,72,${rayA * 0.65})`);
+        rg.addColorStop(1, 'rgba(225,29,72,0)');
+      } else {
+        rg.addColorStop(0, `rgba(251,191,36,${rayA * 1.15})`);
+        rg.addColorStop(0.45, `rgba(225,29,72,${rayA * 0.72})`);
+        rg.addColorStop(1, 'rgba(225,29,72,0)');
+      }
+      ctx.fillStyle = rg;
+      const sh = flip ? -rayShift : rayShift;
+      ctx.beginPath();
+      ctx.moveTo(x1 + sh * 0.3, 152);
+      ctx.lineTo(x2 + sh * 0.3, 152);
+      ctx.lineTo(bx2 + sh, 668);
+      ctx.lineTo(bx1 + sh, 668);
+      ctx.closePath();
+      ctx.fill();
+    };
+    ctx.globalAlpha = 1;
+    drawRay(318, 404, 428, 560, false);
+    drawRay(478, 558, 556, 650, false);
+    drawRay(1042, 1122, 950, 1044, true);
+    drawRay(1196, 1282, 1040, 1172, true);
 
-    // 3. 左右巨柱密文電路流光點（貼圖快速繪製）
-    const cProg = (elapsed * (p2 ? 0.55 : 0.28)) % 1;
-    const cyFlow = 36 + cProg * 504;
-    const cxL = (cyFlow > 202 && cyFlow < 338) ? 162 : 196;
-    const cxR = (cyFlow > 202 && cyFlow < 338) ? 1438 : 1404;
-    ctx.globalAlpha = p2 ? 0.95 : 0.82;
-    ctx.drawImage(spr.circuitOrb, cxL - 18, cyFlow - 18);
-    ctx.drawImage(spr.circuitOrb, cxR - 18, cyFlow - 18);
+    // 逆光細塵閃點
+    const activeDust = lowPower ? 14 : MAX_DUST;
+    ctx.fillStyle = p2 ? '#fecdd3' : '#fef08a';
+    for (let i = 0; i < activeDust; i++) {
+      const d = dust[i];
+      d.x += d.vx * dt;
+      d.y += d.vy * dt;
+      d.phase += 2.2 * dt;
+      if (d.y < 120 || d.y > 630 || d.x < 250 || d.x > 1350) {
+        d.x = (i & 1) === 0 ? 290 + Math.random() * 290 : 1020 + Math.random() * 290;
+        d.y = 140 + Math.random() * 460;
+      }
+      ctx.globalAlpha = (0.14 + 0.24 * (0.5 + 0.5 * Math.sin(d.phase))) * (p2 ? 1.25 : 1.0);
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
 
-    // 4. 雙座祭壇火盆動態光暈搖曳
-    const fl1 = 0.55 + 0.30 * Math.sin(elapsed * 5.2);
-    const fl2 = 0.55 + 0.30 * Math.sin(elapsed * 5.2 + 2.1);
-    const bs1 = 96 + fl1 * 36, bs2 = 96 + fl2 * 36;
-    ctx.globalAlpha = fl1 * 0.72;
-    ctx.drawImage(spr.brazierGlow, 372 - bs1 * 0.5, 372 - bs1 * 0.5, bs1, bs1);
-    ctx.globalAlpha = fl2 * 0.72;
-    ctx.drawImage(spr.brazierGlow, 1228 - bs2 * 0.5, 372 - bs2 * 0.5, bs2, bs2);
+    // 2. 三重密鑰星盤（純向量超銳利）
+    drawAstrolabe(800, 278, elapsed, p2);
 
-    // 5. 終焉鎖界震波（零配置物件池）
-    const wavePeriod = p2 ? 2400 : 4200;
+    // 3. 左右巨柱黃金密文電路（流動脈衝光束 + 節點十字星芒閃耀）
+    const pulseColCore = p2 ? '#fff1f2' : '#fef9c3';
+    const pulseColTrail = p2 ? '#fb7185' : '#fbbf24';
+    const nodeSpr = p2 ? spr.nodeGlowRed : spr.nodeGlowGold;
+    const pulsesPerLine = p2 ? 2 : 1;
+
+    for (let ci = 0; ci < circuitMeta.length; ci++) {
+      const m = circuitMeta[ci];
+      if (!m.main && lowPower) continue;
+      const speed = m.main ? (p2 ? 0.52 : 0.28) : (p2 ? 0.64 : 0.36);
+      const tailLen = m.main ? 92 : 44;
+
+      for (let pi = 0; pi < (m.main ? pulsesPerLine : 1); pi++) {
+        const prog = (elapsed * speed + pi * 0.5 + (ci & 1) * 0.12) % 1;
+        const headD = prog * (m.total + tailLen) - tailLen * 0.2;
+        const tailD = Math.max(0, headD - tailLen);
+        const clampedHead = Math.min(m.total, headD);
+        if (clampedHead <= tailD) continue;
+
+        samplePolyline(m, tailD, tmpA);
+        samplePolyline(m, clampedHead, tmpB);
+
+        // 繪製銳利多段漸層光束
+        const bg = ctx.createLinearGradient(tmpA.x, tmpA.y, tmpB.x, tmpB.y);
+        bg.addColorStop(0, 'rgba(251,191,36,0)');
+        bg.addColorStop(0.65, pulseColTrail);
+        bg.addColorStop(1, pulseColCore);
+
+        ctx.strokeStyle = bg;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.globalAlpha = m.main ? (p2 ? 0.96 : 0.86) : 0.62;
+        ctx.lineWidth = m.main ? (p2 ? 3.8 : 3.0) : 2.0;
+
+        ctx.beginPath();
+        ctx.moveTo(tmpA.x, tmpA.y);
+        let acc = 0;
+        for (let s = 0; s < m.segLen.length; s++) {
+          acc += m.segLen[s];
+          if (acc > tailD && acc < clampedHead) {
+            ctx.lineTo(m.pts[s + 1][0], m.pts[s + 1][1]);
+          }
+        }
+        ctx.lineTo(tmpB.x, tmpB.y);
+        ctx.stroke();
+
+        // 光束前端銳利亮核
+        if (headD > 0 && headD < m.total) {
+          ctx.globalAlpha = 0.85;
+          const hs = m.main ? 28 : 18;
+          ctx.drawImage(nodeSpr, tmpB.x - hs * 0.5, tmpB.y - hs * 0.5, hs, hs);
+        }
+      }
+    }
+
+    // 節點呼吸星芒
+    for (let ni = 0; ni < circuitNodes.length; ni++) {
+      const [nx, ny] = circuitNodes[ni];
+      const pulse = Math.pow(0.5 + 0.5 * Math.sin(elapsed * (p2 ? 4.8 : 2.5) + ni * 1.1), 3);
+      if (pulse < 0.15) continue;
+      const gs = 20 + pulse * 18;
+      ctx.globalAlpha = pulse * (p2 ? 0.85 : 0.68);
+      ctx.drawImage(nodeSpr, nx - gs * 0.5, ny - gs * 0.5, gs, gs);
+      drawCrossStar(nx, ny, 7 + pulse * 8, pulse * 0.92, p2 ? '#ffe4e6' : '#fef9c3');
+    }
+
+    // 4. 雙座祭壇火盆動態光暈、銳利火焰舌與地面反光
+    const bSpr = p2 ? spr.brazierGlowP2 : spr.brazierGlowP1;
+    const gFl1 = 0.62 + 0.22 * Math.sin(elapsed * 6.4);
+    const gFl2 = 0.62 + 0.22 * Math.sin(elapsed * 6.4 + 2.3);
+    const bs1 = 156 + gFl1 * 42, bs2 = 156 + gFl2 * 42;
+    ctx.globalAlpha = gFl1 * (p2 ? 0.85 : 0.72);
+    ctx.drawImage(bSpr, 372 - bs1 * 0.5, 372 - bs1 * 0.5, bs1, bs1);
+    ctx.globalAlpha = gFl2 * (p2 ? 0.85 : 0.72);
+    ctx.drawImage(bSpr, 1228 - bs2 * 0.5, 372 - bs2 * 0.5, bs2, bs2);
+
+    drawBrazierFlame(372, 396, elapsed, 0.0, p2);
+    drawBrazierFlame(1228, 396, elapsed, 2.4, p2);
+
+    // 5. 終焉鎖界震波（純向量雙層幾何波）
+    const wavePeriod = p2 ? 2100 : 3900;
     if (now - lastWave >= wavePeriod) {
       lastWave = now;
       for (let i = 0; i < waves.length; i++) {
-        if (!waves[i].active) { waves[i].active = true; waves[i].r = 42; waves[i].a = p2 ? 0.65 : 0.45; break; }
+        if (!waves[i].active) {
+          waves[i].active = true; waves[i].r = 52; waves[i].a = p2 ? 0.62 : 0.42; break;
+        }
       }
     }
-    const waveDecay = 1 - 1.27 * dt;
-    const waveStep = dt * (p2 ? 260 : 175);
+    const waveDecay = 1 - 1.25 * dt;
+    const waveStep = dt * (p2 ? 275 : 185);
     for (let i = 0; i < waves.length; i++) {
       const wv = waves[i];
       if (!wv.active) continue;
       wv.r += waveStep;
       wv.a *= waveDecay;
-      if (wv.r > 860 || wv.a < 0.02) { wv.active = false; continue; }
-      ctx.strokeStyle = p2 ? '#f43f5e' : '#e6be6a';
+      if (wv.r > 880 || wv.a < 0.02) { wv.active = false; continue; }
+
+      ctx.strokeStyle = p2 ? '#fb7185' : '#e6be6a';
       ctx.globalAlpha = wv.a;
-      ctx.lineWidth = p2 ? 2.6 : 2.0;
+      ctx.lineWidth = p2 ? 2.2 : 1.6;
       ctx.beginPath(); ctx.arc(800, 278, wv.r, 0, Math.PI * 2); ctx.stroke();
-      const dr = wv.r * 0.78;
-      ctx.strokeStyle = '#fde047';
-      ctx.globalAlpha = wv.a * 0.62;
-      ctx.lineWidth = 1.5;
+
+      const dr = wv.r * 0.82;
+      ctx.strokeStyle = p2 ? '#fde047' : '#fef08a';
+      ctx.globalAlpha = wv.a * 0.56;
+      ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.moveTo(800, 278 - dr); ctx.lineTo(800 + dr, 278);
       ctx.lineTo(800, 278 + dr); ctx.lineTo(800 - dr, 278);
       ctx.closePath(); ctx.stroke();
     }
 
-    // 6. 升騰密文聖紋符碼（預烘烤貼圖，完全零 fillText 耗時）
+    // 6. 升騰高解析密文聖紋符碼（3× 超採樣銳利渲染）
     const gSet = p2 ? spr.glyphsP2 : spr.glyphsP1;
-    const gBoost = p2 ? 1.35 : 1.0;
-    for (let i = 0; i < runes.length; i++) {
+    const runeLimit = lowPower ? 6 : MAX_RUNES;
+    for (let i = 0; i < runeLimit; i++) {
       const rn = runes[i];
       rn.y -= rn.vy * spd * dt;
-      if (rn.y < -30) {
-        rn.y = 920;
-        rn.x = 140 + Math.random() * 1300;
+      rn.phase += 1.2 * dt;
+      if (rn.y < -40) {
+        rn.y = 930;
+        rn.x = 160 + Math.random() * 1280;
         rn.idx = Math.floor(Math.random() * gSet.length);
       }
-      ctx.globalAlpha = Math.min(0.45, rn.alpha * gBoost);
-      ctx.drawImage(gSet[rn.idx], rn.x, rn.y);
+      const edgeFade = Math.min(1, Math.min((rn.y + 20) / 140, (920 - rn.y) / 140));
+      const dw = 88 * rn.scale, dh = 28 * rn.scale;
+      const rx = rn.x + Math.sin(rn.phase) * 8;
+      ctx.globalAlpha = Math.max(0, rn.alpha * edgeFade * (p2 ? 1.28 : 1.0));
+      ctx.drawImage(gSet[rn.idx], rx - dw * 0.5, rn.y - dh * 0.5, dw, dh);
     }
 
-    // 7. 飄浮緋金餘燼火花（預烘烤柔光貼圖 GPU 批次繪製）
-    const activeEmbers = p2 ? maxEmbers : Math.floor(maxEmbers * 0.72);
-    for (let i = 0; i < activeEmbers; i++) {
-      const em = embers[i];
-      em.y -= em.vy * spd * dt;
-      em.phase += 1.9 * spd * dt;
-      if (em.y < -24) {
-        em.y = 910;
-        em.x = Math.random() < 0.55
-          ? (Math.random() < 0.5 ? 260 + Math.random() * 220 : 1120 + Math.random() * 220)
-          : (120 + Math.random() * 1360);
+    // 7. 銳利漂浮火星餘燼（柔暈襯底 + 動態拉長菱形火核）
+    const activeSparks = lowPower ? 36 : (p2 ? MAX_SPARKS : 52);
+    for (let i = 0; i < activeSparks; i++) {
+      const sp = sparks[i];
+      sp.y -= sp.vy * spd * dt;
+      sp.phase += 2.3 * spd * dt;
+      const swayX = Math.sin(sp.phase) * sp.sway * dt;
+      sp.x += (sp.vx * dt + swayX * 1.4);
+
+      if (sp.y < -20 || sp.x < 40 || sp.x > 1560) {
+        if (sp.fromBrazier) {
+          const side = (i & 1) === 0 ? 372 : 1228;
+          sp.x = side + (Math.random() - 0.5) * 32;
+          sp.y = 368 + Math.random() * 24;
+        } else {
+          sp.x = 120 + Math.random() * 1360;
+          sp.y = 910;
+        }
       }
-      const px = em.x + Math.sin(em.phase) * em.amp;
-      const sz = em.sz * (p2 ? 1.15 : 1.0);
-      const half = sz * 0.5;
-      ctx.globalAlpha = em.alpha;
-      ctx.drawImage((em.crimson || (p2 && (i & 1) === 0)) ? spr.emberRed : spr.emberGold, px - half, em.y - half, sz, sz);
+
+      const isRed = sp.crimson || (p2 && (i & 1) === 0);
+      const haloSize = sp.len * (p2 ? 3.0 : 2.5);
+      ctx.globalAlpha = sp.alpha * 0.55;
+      ctx.drawImage(isRed ? spr.sparkHaloRed : spr.sparkHaloGold, sp.x - haloSize * 0.5, sp.y - haloSize * 0.5, haloSize, haloSize);
+
+      // 銳利拉長火星核心（依擺動方向略傾）
+      const tilt = Math.sin(sp.phase) * 0.28;
+      const l = sp.len * (p2 ? 1.18 : 1.0);
+      const w = l * 0.28;
+      ctx.save();
+      ctx.translate(sp.x, sp.y);
+      ctx.rotate(tilt);
+      ctx.globalAlpha = Math.min(1, sp.alpha * 1.15);
+      ctx.fillStyle = isRed ? '#ffe4e6' : '#fef9c3';
+      ctx.beginPath();
+      ctx.moveTo(0, -l * 0.72);
+      ctx.lineTo(w, 0);
+      ctx.lineTo(0, l * 0.62);
+      ctx.lineTo(-w, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
     }
     ctx.globalAlpha = 1;
   };
@@ -15112,6 +16388,8 @@ function renderRelicIcon(relic) {
 }
 
 function getEventCGSVG(evId) {
+  const coop = GAME_DATA.events.find(e => e.id === evId && e.mpOnly);
+  if (coop) return getCardArtSVG(coop.art);
   if (evId === 'ev_tainted_potion') return getPotionSVG(GAME_DATA.potions.pot_tainted);
   if (evId === 'ev_assembly_court') {
     return `<svg viewBox="0 0 340 270" width="100%" height="100%" aria-label="眾議會法庭證物：透明鉛筆盒與小抄">
@@ -16925,8 +18203,7 @@ const RETIRED_CARD_IDS = new Set([
   'des_r_final_flip', 'des_u_flip_guard', 'tdes_r_blackslag', 'tdes_u_sacrifice'
 ]);
 
-function availableCardTemplates() {
-  const allowMp = !!(G && G.isMultiplayer);
+function availableCardTemplates(allowMp = !!G?.isMultiplayer) {
   return Object.values(GAME_DATA.cards).filter(card => !RETIRED_CARD_IDS.has(card.id) && (allowMp || !card.mpOnly));
 }
 
@@ -17046,6 +18323,15 @@ function upgradeCardObj(c) {
     aes_r_inverse:    { desc: '戰鬥勝利後，回復 10 點生命值。' },
     aes_r_key_forge:  { desc: '從抽牌堆任選 2 張牌加入手牌。消耗。' },
     aes_r_galois:     { dmg: 8 },
+    des_mp_trace: { dmg: 3, desc: '造成 10 點傷害，施加 3 層協同標記。每次攻擊消耗 1 層，攻擊者獲得 3 點格擋。' },
+    des_mp_net: { vuln: 1, desc: '所有敵人獲得 2 層易傷與 2 層協同標記（攻擊時耗 1 層得 3 格擋）。' },
+    des_mp_breach: { dmg: 5, desc: '造成 19 點傷害，施加 2 層易傷與 4 層協同標記（攻擊耗 1 層得 3 格擋）。隊友各得 3 力量。消耗。' },
+    tdes_mp_cover: { blk: 3, desc: '獲得 10 點格擋，生命最低的存活隊友獲得 14 點格擋。' },
+    tdes_mp_escort: { blk: 4, desc: '獲得 12 點格擋。生命最低的存活隊友獲得 3 點敏捷與 1 層人工製品。消耗。' },
+    tdes_mp_lifeline: { blk: 4, desc: '獲得 18 點格擋。生命最低的隊友回復 12 點生命並獲得 18 點格擋，可復活。消耗。' },
+    aes_mp_cache: { blk: 3, desc: '獲得 9 點格擋。生命最低的存活隊友抽 2 張牌並獲得 1 點能量。' },
+    aes_mp_conduit: { desc: '裝載 2 枚【鑰】節點。全體隊友獲得 1 點能量與 1 層人工製品。消耗。' },
+    aes_mp_resonance: { desc: '獲得 2 點運算力，裝載 1 枚【盾】節點。全體隊友各抽 2 張牌並獲得 2 點能量。消耗。' },
     des_mp_relay_strike:    { dmg: 2, vuln: 1, desc: '造成 8 點傷害並給予 2 層易傷，全體隊友獲得 7 點格擋；若目標原已易傷，額外造成 6 點傷害並抽 1 張牌。' },
     des_mp_key_share:       { blk: 3, vuln: 1, desc: '對所有敵人施加 3 層易傷並切換 L/R 姿態；獲得 9 點格擋，全體隊友獲得 9 點格擋與 2 點力量。消耗。' },
     des_mp_feistel_link:    { cost: -1 },
@@ -17184,6 +18470,8 @@ function showScreen(id) {
   if (prevId !== id) {
     if (document.getElementById('card-modal')?.classList.contains('open')) closeCardModal();
     if (prevId === 'scr-combat') {
+      stopLeeChamberIntro();
+      mpCloseInspector();
       mpCloseAllySupport();
       MP.introWaiter?.finish(false);
     }
@@ -17682,7 +18970,8 @@ function getDesiredBgmKeyForScreen(screenId) {
   if (screenId === 'scr-home' || screenId === 'scr-select' || screenId === 'scr-timeline') return 'title';
   if (screenId === 'scr-tower-epilogue') return 'boss_lee';
   if (screenId === 'scr-combat' && G && G.combat) {
-    if (G.combat.kind === 'boss' || G.combat.kind === 'final_boss' || G.combat.kind === 'primordial_boss' || G.combat.kind === 'rift_boss') {
+    if (isFinalLeeCombat(G.combat)) return 'boss_lee';
+    if (G.combat.kind === 'boss' || G.combat.kind === 'primordial_boss' || G.combat.kind === 'rift_boss') {
       return (G.combat.kind === 'rift_boss' || G.combat.bossBgmStarted) ? getBossBgmTrackKey(G.combat) : null;
     }
     if (G.combat.kind === 'elite') {
@@ -18686,6 +19975,7 @@ document.addEventListener('keydown', e => {
 });
 
 function exitToTitle(wipeSave) {
+  stopLeeChamberIntro();
   actionToken++;
   isBusy = false;
   cancelCardDrag();
@@ -19096,7 +20386,7 @@ function renderTutorialGuide() {
   }
 }
 
-const APP_VERSION = '1.5.0';
+const APP_VERSION = '1.5.1';
 const GITHUB_RELEASE_REPO = 'slep0721/crypto-spire';
 const GITHUB_RELEASES_API = 'https://api.github.com/repos/' + GITHUB_RELEASE_REPO + '/releases/latest';
 const GITHUB_RELEASES_URL = 'https://github.com/' + GITHUB_RELEASE_REPO + '/releases';
@@ -20136,6 +21426,88 @@ function getClimbedFloors(state = G) {
   return estimateClimbedFloors(state);
 }
 
+function mpEmptyStats() {
+  return { damageDealt: 0, blockGained: 0, supportCount: 0, cardsPlayed: 0, downedCount: 0, kills: 0 };
+}
+
+function mpCountStat(key, amount = 1) {
+  if (!G?.isMultiplayer || G.runRecorded || !(amount > 0)) return;
+  const stats = G.mpStats ||= mpEmptyStats();
+  stats[key] = Math.min(1e9, (stats[key] || 0) + Math.round(amount));
+}
+
+// Credit only actual HP loss on the authoritative enemy, including overkill,
+// safety codes and reflections. Repeated sync packets carry absolute totals.
+function mpCreditHit(id, damage, killed) {
+  if (!MP.isHost || !id || !(damage > 0)) return;
+  if (id === MP.playerId) {
+    mpCountStat('damageDealt', damage);
+    if (killed) mpCountStat('kills');
+    return;
+  }
+  const player = MP.players.find(p => p.playerId === id);
+  if (!player) return;
+  const ledger = G.mpTeamHits ||= {};
+  const prior = ledger[id] || player.state?.runStats || MP.rosterByPlayerId[id]?.runStats || mpEmptyStats();
+  ledger[id] = { damageDealt: prior.damageDealt + Math.round(damage), kills: prior.kills + Number(killed) };
+}
+
+function mpAcceptHits(hits) {
+  if (!G?.isMultiplayer || !hits || MP.isHost) return;
+  G.mpTeamHits = hits;
+  const mine = hits[MP.playerId];
+  if (!mine) return;
+  const stats = G.mpStats ||= mpEmptyStats();
+  stats.damageDealt = mine.damageDealt;
+  stats.kills = mine.kills;
+}
+
+function mpMemberResult(p) {
+  const stats = p.playerId === MP.playerId ? G.mpStats : p.state?.runStats;
+  return { name: p.name, heroId: p.heroId, ...mpEmptyStats(), ...stats, ...G.mpTeamHits?.[p.playerId] };
+}
+
+function mpArchiveMember(id) {
+  if (!G?.isMultiplayer) return;
+  const member = MP.players.find(p => p.playerId === id);
+  if (member) (G.mpFormerParty ||= []).push(mpMemberResult(member));
+  if (G.mpTeamHits) delete G.mpTeamHits[id];
+}
+
+function mpPartyResults() {
+  const rows = [...MP.players.map(mpMemberResult), ...(G.mpFormerParty || [])].map(row => ({ ...row, badges: [] }));
+  for (const [key, title] of [['damageDealt','👑 輸出 MVP'], ['blockGained','🛡️ 鐵壁護衛'],
+      ['supportCount','🤝 最佳輔助'], ['cardsPlayed','⚡ 連擊核心'], ['downedCount','🔥 浴火重生'], ['kills','⚔️ 終結者']]) {
+    const best = Math.max(0, ...rows.map(row => row[key]));
+    if (best) rows.filter(row => row[key] === best).sort((a,b) => a.badges.length - b.badges.length)[0].badges.push(title);
+  }
+  return rows;
+}
+
+function mpResultsMarkup(rows) {
+  return '<div class="mp-score-grid">' + rows.map(r => `<article><strong>${mpEsc(r.name)} · ${mpEsc(r.heroId)}</strong>
+    <div>輸出 ${mpEsc(r.damageDealt)}　格擋 ${mpEsc(r.blockGained)}　支援 ${mpEsc(r.supportCount)}</div>
+    <div>出牌 ${mpEsc(r.cardsPlayed)}　倒下 ${mpEsc(r.downedCount)}　擊殺 ${mpEsc(r.kills)}</div>
+    ${r.badges.map(b => '<span>' + mpEsc(b) + '</span>').join('')}</article>`).join('') + '</div>';
+}
+
+function mpRenderResults(refreshRecord = false) {
+  const panel = document.getElementById('mp-results');
+  if (!panel) return;
+  panel.hidden = !G?.isMultiplayer;
+  if (panel.hidden) return;
+  const rows = mpPartyResults();
+  panel.innerHTML = '<h3>🏆 多人冒險戰績總覽</h3>' + mpResultsMarkup(rows);
+  // A final peer HUD may arrive just after RUN_ENDED. Update only this run.
+  if (refreshRecord && G.mpRecordDate) {
+    try {
+      const st = JSON.parse(localStorage.getItem(STATS_KEY));
+      const run = st?.runs?.find(r => r.date === G.mpRecordDate && r.mpParty);
+      if (run) { run.mpParty = rows; localStorage.setItem(STATS_KEY, JSON.stringify(st)); }
+    } catch (e) {}
+  }
+}
+
 function recordRunStats(victory, elapsedSec, finalScore = 0, opts = {}) {
   let isNewBestScore = false;
   try {
@@ -20166,6 +21538,10 @@ function recordRunStats(victory, elapsedSec, finalScore = 0, opts = {}) {
       deck: G.deck.map(({ id, upgraded, ritualBonus }) => ({ id, upgraded, ritualBonus })),
       relics: [...G.relics], potions: G.potions.filter(Boolean)
     };
+    if (G.isMultiplayer) {
+      run.mpParty = mpPartyResults();
+      G.mpRecordDate = run.date;
+    }
     st.runs = [run, ...(st.runs || [])].slice(0, 100);
     st.bestFloor[hid] = Math.max(st.bestFloor[hid] || 0, totalFloors);
     localStorage.setItem(STATS_KEY, JSON.stringify(st));
@@ -20238,6 +21614,12 @@ function openHomeStats() {
     summary.textContent = `${resultLbl} · ${GAME_DATA.heroes[run.hero]?.name || run.hero} · ${run.ending ? '結局' : (run.dread ? '恐懼' : 'A' + run.ascension)} · ${new Date(run.date).toLocaleString()}`;
     row.appendChild(summary);
     const info = document.createElement('div');
+    if (Array.isArray(run.mpParty)) {
+      summary.textContent = `🌐 聯機（${run.mpParty.length}人） · ` + summary.textContent;
+      const party = document.createElement('div');
+      party.innerHTML = mpResultsMarkup(run.mpParty);
+      row.appendChild(party);
+    }
     const sec = Math.max(0, Number(run.elapsedSec) || 0);
     const time = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
     const names = Array.isArray(run.encounterNames) && run.encounterNames.length
@@ -20249,12 +21631,12 @@ function openHomeStats() {
     info.textContent = `${floorLbl} · ${(run.score || 0).toLocaleString()} 分 · ${time} · 生命 ${run.hp}/${run.maxHp} · ${run.gold} 金幣 · 擊敗 ${run.elites} 隻菁英、${run.bosses} 位首領 · ${run.battles} 場勝利${names.length ? ' · 最後交戰 ' + names.join('、') : ''}`;
     row.appendChild(info);
     const loot = document.createElement('div');
-    loot.textContent = '遺物 ' + (run.relics.map(id => GAME_DATA.relics[id]?.name || id).join('、') || '無')
-      + ' ｜ 藥水 ' + (run.potions.map(id => GAME_DATA.potions[id]?.name || id).join('、') || '無');
+    loot.textContent = '遺物 ' + ((run.relics || []).map(id => GAME_DATA.relics[id]?.name || id).join('、') || '無')
+      + ' ｜ 藥水 ' + ((run.potions || []).map(id => GAME_DATA.potions[id]?.name || id).join('、') || '無');
     row.appendChild(loot);
     const deck = document.createElement('ul');
     const groups = new Map();
-    for (const card of run.deck) {
+    for (const card of run.deck || []) {
       const label = (GAME_DATA.cards[card.id]?.name || card.id) + (card.upgraded ? '+' : '')
         + (card.ritualBonus ? `（永久 +${card.ritualBonus} 傷）` : '');
       groups.set(label, (groups.get(label) || 0) + 1);
@@ -21645,7 +23027,7 @@ function renderCompendium() {
 
   const seen = getSeenCardSet();
   const rarOrder = { starter: 0, common: 1, uncommon: 2, rare: 3, event: 4, curse: 5 };
-  const heroCards = availableCardTemplates()
+  const heroCards = availableCardTemplates(true)
     .filter(c => c.hero === activeCompTab)
     .sort((a, b) => (rarOrder[a.rarity] ?? 9) - (rarOrder[b.rarity] ?? 9));
 
@@ -21666,6 +23048,7 @@ function renderCompendium() {
       return;
     }
     const obj = cloneCard(base.id);
+    if (obj.mpOnly) obj.name = '🌐 ' + obj.name;
     if (showUp) {
       const box = document.createElement('div');
       box.className = 'upgrade-pair-box';
@@ -23420,6 +24803,7 @@ function planMapVisit(nd, rng) {
   if (kind === 'event') {
     const isHumanCity = !!(G && G.act === 1 && G.act1Variant === 'human_city');
     const actEvents = GAME_DATA.events.filter(e =>
+      e.mpOnly ? !!G.isMultiplayer :
       e.id === 'ev_black_poodle' || e.id === 'ev_assembly_court' || e.id === 'ev_beast_arena' || e.id === 'ev_arena_bounty' || e.id === 'ev_tainted_potion' ||
       (isHumanCity ? e.id.startsWith('ev_hc_') : !e.id.startsWith('ev_hc_'))
     );
@@ -23442,6 +24826,7 @@ function mpCombatInitMatches(room, act, nodeId) {
 }
 
 function startPartyEncounter(makeRoom) {
+  MP.pendingEncounter = null;
   if (G.isMultiplayer && !MP.isHost) {
     const queued = MP.queuedCombatInit;
     MP.queuedCombatInit = null;
@@ -23449,6 +24834,7 @@ function startPartyEncounter(makeRoom) {
       MP.waitingCombatInit = false;
       startCombatFromSnapshot(queued);
     } else {
+      MP.pendingEncounter = makeRoom;
       MP.waitingCombatInit = true;
       showFsToast('等待房主同步敵人…');
     }
@@ -24349,6 +25735,8 @@ function tickIncenseBurner() {
 }
 
 async function startCombatFromSnapshot(roomData) {
+  stopLeeChamberIntro();
+  MP.pendingEncounter = null;
   MP.introWaiter?.finish(false);
   const token = ++actionToken;
   isBusy = true;
@@ -24440,12 +25828,14 @@ async function startCombatFromSnapshot(roomData) {
   const combatSeed = (typeof roomData.combatSeed === 'number' && roomData.combatSeed !== 0)
     ? (roomData.combatSeed >>> 0)
     : (((G.floor || 1) * 2654435761 + (G.battlesWon || 0) * 1597334677 + G.deck.length * 97 + 1) >>> 0);
-  if (G.isMultiplayer && !roomData._mpRestoring) {
-    G._mpBattleVictory = null;
-    mpSaveRoomCheckpoint('combat', {
-      ...roomData, combatSeed, consumedLament: !!roomData.consumedLament,
-      enemies, _mpCanonical: true, _mpBroadcastInit: false
-    });
+  if (G.isMultiplayer) {
+    const opening = { ...roomData, combatSeed, consumedLament: !!roomData.consumedLament,
+      enemies, _mpCanonical: true, _mpBroadcastInit: false };
+    if (!MP.isHost) MP.combatOpening = deepClone(opening);
+    if (!roomData._mpRestoring) {
+      G._mpBattleVictory = null;
+      mpSaveRoomCheckpoint('combat', opening);
+    }
   }
   if (roomData.consumedLament && G.lamentCharges > 0) {
     G.lamentCharges--;
@@ -24488,11 +25878,12 @@ async function startCombatFromSnapshot(roomData) {
     + (G.relics.includes('rel_load_balancer') ? Math.min(12, Math.max(0, enemies.length - 1) * 8) : 0)
     + (G.relics.includes('rel_des_56key_prism') ? 6 : 0);
 
+  if (G.isMultiplayer) mpCountStat('blockGained', startBlock);
   G.combat = {
     kind: roomData.kind,
     arenaReward: roomData.arenaReward || null,
     bossPhase: roomData.bossPhase || (roomData.kind === 'boss' ? 1 : 0),
-    bossBgmStarted: false,
+    bossBgmStarted: isFinalLeeCombat(roomData),
     kpaBgmStarted: false,
     combatSeed, shuffleRng, combatRng,
     mpAttempt: roomData.mpAttempt || 0,
@@ -24561,9 +25952,11 @@ async function startCombatFromSnapshot(roomData) {
   if (fanInit) fanInit.innerHTML = '';
   const ewInit = document.getElementById('enemies-wrap');
   if (ewInit) ewInit.dataset.uids = '';
-  if (roomData.kind === 'primordial_boss' && enemies[0]) {
-    enemies[0]._introHidden = true;
-    if (G.isMultiplayer && MP.connected && !roomData._mpQuietRestore) mpBeginIntroSync(G.combat);
+  const wangIntro = roomData.kind === 'primordial_boss' && enemies[0];
+  const leeIntro = isFinalLeeCombat(G.combat) && !roomData._mpQuietRestore && !roomData._mpSkipIntro;
+  if (wangIntro) wangIntro._introHidden = true;
+  if ((wangIntro || leeIntro) && G.isMultiplayer && MP.connected && !roomData._mpQuietRestore) {
+    mpBeginIntroSync(G.combat);
   }
   if (G.isMultiplayer) {
     G.combat._mpHoldSupport = true;
@@ -24581,14 +25974,22 @@ async function startCombatFromSnapshot(roomData) {
     }
     mpSyncLocalState(true);
   }
+  if (leeIntro) document.getElementById('scr-combat').classList.add('lee-intro-combat-fade');
   showScreen('scr-combat');
   renderCombat();
 
-  if (roomData.kind === 'primordial_boss' && enemies[0]) {
+  if (wangIntro || leeIntro) {
+    const combat = G.combat;
     const intro = MP.introWaiter;
-    const ok = await playWangFinalBossIntro(enemies[0], token);
-    if (!ok || token !== actionToken) { intro?.finish(false); return; }
-    if (intro && (!await intro.localReady() || token !== actionToken || G?.combat !== intro.combat || intro.combat._mpCombatEnded)) return;
+    const ok = leeIntro ? await playLeeChamberIntro({ token }) : await playWangFinalBossIntro(wangIntro, token);
+    if (!ok || token !== actionToken || G?.combat !== combat || combat._mpCombatEnded) {
+      intro?.finish(false);
+      return;
+    }
+    if (intro && (!await intro.localReady() || token !== actionToken || G?.combat !== combat || combat._mpCombatEnded)) {
+      if (token === actionToken && G?.combat === combat && !combat._mpCombatEnded) isBusy = false;
+      return;
+    }
   }
 
   const wasApplyingRemote = MP.applyingRemote;
@@ -26314,6 +27715,7 @@ async function triggerCombatDefeat(token = actionToken) {
       if (C) await mpResumeAllySupport(C);
       return;
     }
+    if (!MP.localDowned) mpCountStat('downedCount');
     mpSyncLocalState(true);
     if (MP.isHost && MP.connected) {
       if (MP.room) MP.room.status = 'ended';
@@ -27229,6 +28631,2058 @@ async function playWangSkillCutin(title, sub, token = actionToken) {
     wrap.remove();
     leaveFullscreenVfx();
   }
+}
+
+// 終焉 Lee 王座殿。僅在首次進場時建立粒子池及繪圖資源。
+let leeChamberController = null;
+let leeChamberIntro = null;
+
+function createLeeChamberIntroController(overlayEl) {
+  /* =======================================================================
+     數學與緩動工具（全部為純函數，確保時間軸拖拉 100% 確定性重現）
+     ======================================================================= */
+  const DURATION_SEC = 5.0;
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const invLerp = (a, b, v) => clamp((v - a) / (b - a), 0, 1);
+  const smoothstep = (a, b, v) => {
+    const x = invLerp(a, b, v);
+    return x * x * (3 - 2 * x);
+  };
+  const easeOutCubic = t => 1 - Math.pow(1 - clamp(t), 3);
+  const easeInCubic = t => Math.pow(clamp(t), 3);
+  const easeInOutCubic = t => {
+    t = clamp(t);
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  };
+  const easeOutQuint = t => 1 - Math.pow(1 - clamp(t), 5);
+  const easeOutExpo = t => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp(t)));
+
+  // 輕量偽亂數（供確定性粒子與火花使用）
+  function hash01(i, salt = 0) {
+    const s = Math.sin(i * 127.1 + salt * 311.7) * 43758.5453123;
+    return s - Math.floor(s);
+  }
+
+  /* =======================================================================
+     場景幾何常數（世界座標：單位公尺，+Z 朝向王座，Y 向上，地面 Y = 0）
+     ======================================================================= */
+  const HALL = {
+    halfW: 4.55,          // 長廊半寬
+    wallH: 6.85,          // 高牆高度
+    ceilingPeak: 8.15,    // 哥德尖拱頂高
+    endZ: 18.8,           // 王座背牆 Z
+    daisZ: 15.65,         // 台階前緣 Z
+    bossZ: 17.55,         // Boss 站立 Z
+    bossFootY: 0.92,      // 王座三階高台頂面高度
+    pillarZs: [3.2, 6.2, 9.2, 12.2, 15.2],
+    windowZs: [4.7, 7.7, 10.7, 13.7],
+    brazierZs: [4.1, 7.1, 10.1, 13.1, 15.45],
+    // 與 lee_combat_bg_preview.html v2 統一的密文字彙
+    glyphs: ['3DES', 'KEY-I', 'KEY-II', 'LOCK', 'E-D-E', '0xEE', 'FIN', 'SEAL', 'CBC', 'IV::0']
+  };
+
+  // 預先配置確定性粒子資料（零 GC）— 對齊 v2 銳利火盆火星 + 光束微塵 + 密文字
+  const EMBER_POOL = Array.from({ length: 76 }, (_, i) => {
+    const fromBrazier = i < 42;
+    const bIdx = i % HALL.brazierZs.length;
+    const side = ((i >> 1) & 1) === 0 ? -1 : 1;
+    const bz = HALL.brazierZs[bIdx];
+    return {
+      fromBrazier,
+      side,
+      bz,
+      bxOff: (hash01(i, 21) * 2 - 1) * 0.24,
+      x: (hash01(i, 1) * 2 - 1) * 4.05,
+      yBase: hash01(i, 2) * (fromBrazier ? 2.6 : 5.4),
+      z: fromBrazier ? bz : (2.2 + hash01(i, 3) * 16.0),
+      speedY: fromBrazier ? (0.62 + hash01(i, 4) * 0.85) : (0.38 + hash01(i, 4) * 0.68),
+      swayAmp: fromBrazier ? (0.08 + hash01(i, 5) * 0.20) : (0.14 + hash01(i, 5) * 0.30),
+      swayFreq: 1.4 + hash01(i, 6) * 2.1,
+      phase: hash01(i, 7) * Math.PI * 2,
+      size: 0.78 + hash01(i, 8) * 1.15,
+      crimson: i % 3 === 0,
+      alpha: 0.48 + hash01(i, 9) * 0.48
+    };
+  });
+
+  // 體積光束內漂浮微塵（對應 v2 dust 粒子層）
+  const DUST_POOL = Array.from({ length: 34 }, (_, i) => {
+    const winXs = [-3.35, -2.25, 2.25, 3.35];
+    const wx = winXs[i % winXs.length];
+    return {
+      baseX: wx + (hash01(i, 31) - 0.5) * 1.15,
+      baseY: 1.15 + hash01(i, 32) * 3.85,
+      z: 14.8 + hash01(i, 33) * 3.6,
+      driftX: (wx < 0 ? 1 : -1) * (0.08 + hash01(i, 34) * 0.14),
+      driftY: (hash01(i, 35) - 0.5) * 0.14,
+      r: 0.9 + hash01(i, 36) * 1.4,
+      phase: hash01(i, 37) * Math.PI * 2
+    };
+  });
+
+  const RUNE_POOL = Array.from({ length: 24 }, (_, i) => ({
+    x: (hash01(i, 11) * 2 - 1) * 3.85,
+    yBase: 0.8 + hash01(i, 12) * 4.9,
+    z: 3.1 + hash01(i, 13) * 14.8,
+    speedY: 0.18 + hash01(i, 14) * 0.30,
+    phase: hash01(i, 15) * Math.PI * 2,
+    glyph: HALL.glyphs[i % HALL.glyphs.length],
+    crimson: i % 4 === 0,
+    alpha: 0.18 + hash01(i, 16) * 0.24
+  }));
+
+  // 腳步時刻表（前 3.4 秒共 6 步，營造真實沉穩走入大殿的節奏）
+  const STEP_TIMES = [0.22, 0.86, 1.48, 2.08, 2.66, 3.22];
+
+  /* =======================================================================
+     攝影機運動函數：第一人稱緩步走入王座殿 → 仰角聚焦 → 正中央穩重定格
+     ======================================================================= */
+  function sampleCamera(t, lowPower) {
+    // 主要 Z 軸推進曲線：門檻加速 → 長廊穩定推進 → 抵近後平順減速停穩於王座前定格視距
+    const pWalk1 = easeInOutCubic(invLerp(0.0, 1.1, t));
+    const pWalk2 = invLerp(1.1, 2.8, t);
+    const pWalk3 = easeOutCubic(invLerp(2.8, 4.35, t));
+
+    let z = 0.35;
+    if (t <= 1.1) {
+      z = lerp(0.35, 2.55, pWalk1);
+    } else if (t <= 2.8) {
+      z = lerp(2.55, 7.95, pWalk2);
+    } else {
+      z = lerp(7.95, 9.65, pWalk3);
+    }
+
+    // 步行呼吸起伏與腳步微震
+    let bobY = 0;
+    let swayX = 0;
+    let roll = 0;
+    let impactShake = 0;
+
+    if (!lowPower) {
+      // 連續步伐包絡（0.08s 漸入，3.45s 漸息）
+      const gaitEnv = smoothstep(0.06, 0.34, t) * (1 - smoothstep(2.95, 3.55, t));
+      const freq = Math.PI / 0.62;
+      const gaitPhase = t * freq;
+      bobY = -Math.abs(Math.sin(gaitPhase)) * 0.082 * gaitEnv;
+      swayX = Math.sin(gaitPhase * 0.5) * 0.068 * gaitEnv;
+      roll = Math.sin(gaitPhase * 0.5) * 0.0085 * gaitEnv;
+
+      // 腳跟落地的輕微頓震
+      for (let i = 0; i < STEP_TIMES.length; i++) {
+        const dt = t - STEP_TIMES[i];
+        if (dt >= 0 && dt < 0.24) {
+          const atten = Math.exp(-dt * 18);
+          bobY -= Math.sin(dt * 42) * 0.022 * atten * (1 - i * 0.11);
+        }
+      }
+
+      // 3.48s 鎖界對齊與威壓脈衝的短暫微震
+      const cd = t - 3.48;
+      if (cd >= 0 && cd < 0.42) {
+        impactShake = Math.exp(-cd * 10.5) * 0.048;
+        bobY += Math.sin(cd * 68) * impactShake;
+        swayX += Math.cos(cd * 54) * impactShake * 0.7;
+      }
+
+      // 0.05s 巨門解鎖初震
+      const dd = t - 0.06;
+      if (dd >= 0 && dd < 0.30) {
+        const dShake = Math.exp(-dd * 14) * 0.024;
+        bobY += Math.sin(dd * 64) * dShake;
+      }
+    }
+
+    // 高度與仰角：走路平視 → 抵近微仰視王座 → 穩重鎖定於正中央（完整呈現臉部與星盤）
+    const lookUp = smoothstep(2.65, 3.85, t);
+
+    const y = lerp(1.78, 1.60, lookUp) + bobY;
+    const x = swayX;
+    const pitch = lerp(0.032, 0.096, lookUp);
+
+    return { x, y, z, pitch, roll, lookUp };
+  }
+
+  const stageEl = overlayEl.querySelector('#lee-chamber-intro-stage');
+  const canvas = overlayEl.querySelector('#lee-chamber-intro-canvas');
+  const ctx = canvas.getContext('2d', { alpha: false });
+
+  const bossWrap = overlayEl.querySelector('#lee-chamber-intro-boss-wrap');
+  const bossHalo = overlayEl.querySelector('#lee-chamber-intro-boss-halo');
+  const bossImg = overlayEl.querySelector('#lee-chamber-intro-boss-img');
+  const bossFlashLayer = overlayEl.querySelector('#lee-chamber-intro-boss-flash-layer');
+  const bossFlashImg = overlayEl.querySelector('#lee-chamber-intro-boss-flash-img');
+  const bossScan = overlayEl.querySelector('#lee-chamber-intro-boss-scan');
+
+  const doorsEl = overlayEl.querySelector('#lee-chamber-intro-doors');
+  const doorGlowEl = overlayEl.querySelector('#lee-chamber-intro-door-glow');
+  const doorLeftEl = overlayEl.querySelector('#lee-chamber-intro-door-left');
+  const doorRightEl = overlayEl.querySelector('#lee-chamber-intro-door-right');
+
+  const beamEl = overlayEl.querySelector('#lee-chamber-intro-beam');
+  const flashEl = overlayEl.querySelector('#lee-chamber-intro-flash');
+  const barTopEl = overlayEl.querySelector('#lee-chamber-intro-bar-top');
+  const barBottomEl = overlayEl.querySelector('#lee-chamber-intro-bar-bottom');
+  const titleEl = overlayEl.querySelector('#lee-chamber-intro-title');
+  const ruleTopEl = overlayEl.querySelector('#lee-chamber-intro-rule-top');
+  const ruleBottomEl = overlayEl.querySelector('#lee-chamber-intro-rule-bottom');
+
+  // Boss 圖片載入失敗降級剪影
+  const bindFallback = () => bossWrap.classList.add('is-fallback');
+  bossImg.addEventListener('error', bindFallback);
+  if (bossImg.complete && bossImg.naturalWidth === 0) bindFallback();
+  bossFlashImg.addEventListener('error', () => { bossFlashLayer.style.display = 'none'; });
+
+  let cssW = 960;
+  let cssH = 540;
+  let lowPowerMode = false;
+  const syncCanvasSize = () => {
+    const rect = stageEl.getBoundingClientRect();
+    const nw = Math.max(160, Math.round(rect.width));
+    const nh = Math.max(160, Math.round(rect.height));
+    const maxDpr = lowPowerMode ? 1.0 : 2.0;
+    let dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+    const maxPhysW = lowPowerMode ? 1280 : 2560;
+    if (nw * dpr > maxPhysW) dpr = maxPhysW / nw;
+    const pw = Math.round(nw * dpr);
+    const ph = Math.round(nh * dpr);
+    cssW = nw;
+    cssH = nh;
+    if (canvas.width !== pw || canvas.height !== ph) {
+      canvas.width = pw;
+      canvas.height = ph;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+
+  // 透視投影：將世界座標 (wx, wy, wz) 投射至畫布螢幕座標
+  function makeProjector(cam) {
+    const aspect = cssW / cssH;
+    // 直式手機視窗稍微放寬水平視角，避免兩側火盆與高柱過度裁切
+    const baseFov = aspect < 0.85 ? cssH * 0.56 : Math.min(cssW * 0.78, cssH * 1.18);
+    const cx = cssW * 0.5;
+    const cy = cssH * (aspect < 0.85 ? 0.49 : 0.53);
+    return (wx, wy, wz) => {
+      const dz = wz - cam.z;
+      if (dz <= 0.14) return null;
+      const dx = wx - cam.x;
+      const dy = wy - cam.y;
+      // 簡化俯仰旋轉（小角度足夠自然且極快）
+      const yRot = dy - dz * Math.tan(cam.pitch);
+      const s = baseFov / dz;
+      return {
+        x: cx + dx * s,
+        y: cy - yRot * s,
+        s,
+        dz
+      };
+    };
+  }
+
+  // 繪製填滿四邊形工具
+  function polyFill(pts, fill, stroke, lineW) {
+    for (let i = 0; i < pts.length; i++) {
+      if (!pts[i]) return;
+    }
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+    ctx.closePath();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) {
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = lineW || 1.5;
+      ctx.stroke();
+    }
+  }
+
+  // 繪製十字銳利星芒（對齊 v2 drawCrossStar，用於電路節點閃耀）
+  function drawCrossStar(x, y, r, alpha, col) {
+    if (alpha <= 0.02 || r < 1.2) return;
+    ctx.save();
+    ctx.strokeStyle = col;
+    ctx.globalAlpha = clamp(alpha, 0, 1);
+    ctx.lineWidth = Math.max(1.0, r * 0.11);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x - r, y); ctx.lineTo(x + r, y);
+    ctx.moveTo(x, y - r); ctx.lineTo(x, y + r);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // 繪製沿折線移動的帶拖尾漸層脈衝光束（對齊 v2 CIRCUIT_PATHS 流動光效）
+  function drawCircuitPulse(pts, prog, tailFrac, main, distFade, strokeW) {
+    const segLen = [];
+    let total = 0;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const l = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
+      segLen.push(l);
+      total += l;
+    }
+    if (total < 4) return;
+    const tailLen = total * tailFrac;
+    const headD = prog * (total + tailLen) - tailLen * 0.2;
+    const tailD = Math.max(0, headD - tailLen);
+    const clampedHead = Math.min(total, headD);
+    if (clampedHead <= tailD + 0.5) return;
+
+    const sampleAt = (dist) => {
+      let d = dist;
+      for (let i = 0; i < segLen.length; i++) {
+        if (d <= segLen[i] || i === segLen.length - 1) {
+          const u = segLen[i] > 0 ? clamp(d / segLen[i], 0, 1) : 0;
+          return [
+            pts[i][0] + (pts[i + 1][0] - pts[i][0]) * u,
+            pts[i][1] + (pts[i + 1][1] - pts[i][1]) * u
+          ];
+        }
+        d -= segLen[i];
+      }
+      return pts[pts.length - 1];
+    };
+
+    const pTail = sampleAt(tailD);
+    const pHead = sampleAt(clampedHead);
+    const g = ctx.createLinearGradient(pTail[0], pTail[1], pHead[0], pHead[1]);
+    g.addColorStop(0, 'rgba(251,191,36,0)');
+    g.addColorStop(0.65, `rgba(251,191,36,${(main ? 0.88 : 0.65) * distFade})`);
+    g.addColorStop(1, `rgba(254,249,195,${(main ? 0.96 : 0.78) * distFade})`);
+
+    ctx.save();
+    ctx.strokeStyle = g;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = strokeW;
+    ctx.beginPath();
+    ctx.moveTo(pTail[0], pTail[1]);
+    let acc = 0;
+    for (let s = 0; s < segLen.length; s++) {
+      acc += segLen[s];
+      if (acc > tailD && acc < clampedHead) {
+        ctx.lineTo(pts[s + 1][0], pts[s + 1][1]);
+      }
+    }
+    ctx.lineTo(pHead[0], pHead[1]);
+    ctx.stroke();
+
+    // 光束前端亮核暈
+    if (headD > 0 && headD < total) {
+      const hr = Math.max(4, strokeW * (main ? 3.2 : 2.5));
+      const ng = ctx.createRadialGradient(pHead[0], pHead[1], 0, pHead[0], pHead[1], hr);
+      ng.addColorStop(0, `rgba(255,251,235,${0.95 * distFade})`);
+      ng.addColorStop(0.28, `rgba(253,224,71,${0.56 * distFade})`);
+      ng.addColorStop(0.62, `rgba(245,158,11,${0.18 * distFade})`);
+      ng.addColorStop(1, 'rgba(245,158,11,0)');
+      ctx.fillStyle = ng;
+      ctx.beginPath();
+      ctx.arc(pHead[0], pHead[1], hr, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // 繪製「三重密鑰鎖界」巨型幾何星盤（完整對齊 lee_combat_bg_preview.html v2）
+  // - 72 格精密密鑰刻度雙金外環 + 4 向菱形錨點
+  // - 逆轉 3 段護盾弧 + 細內虛線軌 + 三角鎖陣 A
+  // - 正轉六芒倒三角鎖陣 B + 12 鎖齒點
+  // - 中央終焉菱形鎖孔徽章 + 3.48s 鎖界雙層幾何震波
+  function drawAstrolabe(cx, cy, radius, t, lockSurge, lowPower) {
+    const kScale = radius / 146; // 直接對齊 v2 146px 外環設計比例
+    ctx.save();
+    ctx.translate(cx, cy);
+
+    // 加速對齊角度：前 2.6s 緩轉 → 2.6s~3.48s 加速並於 3.48s 鎖定對齊 → 維持優雅慢轉
+    const slowRot = t * 0.16;
+    const surgeRot = smoothstep(2.6, 3.48, t) * Math.PI * 1.15;
+    const postRot = Math.max(0, t - 3.48) * 0.11;
+    const rotOuter = lowPower ? 0.12 : (slowRot + surgeRot + postRot);
+    const rotMid = lowPower ? -0.18 : -(slowRot * 1.45 + surgeRot * 1.4 + postRot * 1.72);
+    const rotInner = lowPower ? 0.08 : (slowRot * 1.85 + surgeRot * 2.0 + postRot * 2.08);
+
+    // 靜態建築壓印細環（對應 v2 SVG r=154 / r=68 底刻紋）
+    ctx.strokeStyle = `rgba(185, 139, 60, ${0.22 + lockSurge * 0.16})`;
+    ctx.lineWidth = Math.max(1, 1.4 * kScale);
+    ctx.beginPath();
+    ctx.arc(0, 0, 154 * kScale, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.strokeStyle = `rgba(230, 190, 106, ${0.18 + lockSurge * 0.14})`;
+    ctx.lineWidth = Math.max(0.8, 1.2 * kScale);
+    ctx.beginPath();
+    ctx.arc(0, 0, 68 * kScale, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // 1. 外環（正轉）：雙細金軌 + 72 格精密密鑰刻度 + 4 向菱形錨點
+    ctx.save();
+    ctx.rotate(rotOuter);
+
+    ctx.strokeStyle = `rgba(230, 190, 106, ${0.72 + lockSurge * 0.24})`;
+    ctx.lineWidth = Math.max(1.1, 1.6 * kScale);
+    ctx.beginPath(); ctx.arc(0, 0, 146 * kScale, 0, Math.PI * 2); ctx.stroke();
+
+    ctx.strokeStyle = `rgba(212, 168, 79, ${0.44 + lockSurge * 0.22})`;
+    ctx.lineWidth = Math.max(0.8, 1.0 * kScale);
+    ctx.beginPath(); ctx.arc(0, 0, 134 * kScale, 0, Math.PI * 2); ctx.stroke();
+
+    // 72 格刻度
+    ctx.beginPath();
+    for (let i = 0; i < 72; i++) {
+      const a = (i / 72) * Math.PI * 2;
+      const ca = Math.cos(a), sa = Math.sin(a);
+      const rIn = ((i % 9 === 0) ? 124 : ((i % 3 === 0) ? 131 : 136)) * kScale;
+      const rOut = ((i % 9 === 0) ? 148 : 143) * kScale;
+      ctx.moveTo(ca * rIn, sa * rIn);
+      ctx.lineTo(ca * rOut, sa * rOut);
+    }
+    ctx.strokeStyle = lockSurge > 0.3 ? '#fef08a' : '#f3d284';
+    ctx.lineWidth = Math.max(0.8, 1.3 * kScale);
+    ctx.globalAlpha = 0.78 + lockSurge * 0.18;
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+
+    // 4 個方向菱形錨點
+    ctx.fillStyle = lockSurge > 0.45 ? '#f43f5e' : '#d4a84f';
+    ctx.strokeStyle = '#fef9c3';
+    ctx.lineWidth = Math.max(0.8, 1.0 * kScale);
+    for (let i = 0; i < 4; i++) {
+      ctx.save();
+      ctx.rotate(i * Math.PI * 0.5);
+      ctx.beginPath();
+      ctx.moveTo(155 * kScale, 0);
+      ctx.lineTo(148 * kScale, 5 * kScale);
+      ctx.lineTo(141 * kScale, 0);
+      ctx.lineTo(148 * kScale, -5 * kScale);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+
+    // 2. 中環（逆轉）：3 段護盾弧 + 細內虛線軌 + 鎖界六芒三角 A
+    ctx.save();
+    ctx.rotate(rotMid);
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = lockSurge > 0.42 ? '#fb7185' : '#e11d48';
+    ctx.lineWidth = Math.max(1.5, 2.4 * kScale);
+    ctx.globalAlpha = 0.76 + lockSurge * 0.22;
+    for (let i = 0; i < 3; i++) {
+      const a0 = i * (Math.PI * 2 / 3) + 0.14;
+      ctx.beginPath();
+      ctx.arc(0, 0, 118 * kScale, a0, a0 + 1.48);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+
+    // 細內虛線軌
+    ctx.setLineDash([Math.max(3, 7 * kScale), Math.max(3, 7 * kScale)]);
+    ctx.strokeStyle = `rgba(243, 210, 132, ${0.52 + lockSurge * 0.26})`;
+    ctx.lineWidth = Math.max(0.9, 1.2 * kScale);
+    ctx.beginPath(); ctx.arc(0, 0, 108 * kScale, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // 三角鎖陣 A（尖朝下 +π/2）
+    ctx.strokeStyle = `rgba(244, 63, 94, ${0.68 + lockSurge * 0.26})`;
+    ctx.lineWidth = Math.max(1.1, 1.6 * kScale);
+    ctx.beginPath();
+    for (let k = 0; k < 3; k++) {
+      const a = Math.PI * 0.5 + k * (Math.PI * 2 / 3);
+      const px = Math.cos(a) * 116 * kScale;
+      const py = Math.sin(a) * 116 * kScale;
+      if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.stroke();
+    ctx.restore();
+
+    // 3. 內環（正轉）：逆向三角鎖陣 B（形成六芒雙三角鎖陣）+ 12 鎖齒點
+    ctx.save();
+    ctx.rotate(rotInner);
+    ctx.strokeStyle = `rgba(230, 190, 106, ${0.72 + lockSurge * 0.24})`;
+    ctx.lineWidth = Math.max(1.1, 1.5 * kScale);
+    ctx.beginPath();
+    for (let k = 0; k < 3; k++) {
+      const a = -Math.PI * 0.5 + k * (Math.PI * 2 / 3);
+      const px = Math.cos(a) * 116 * kScale;
+      const py = Math.sin(a) * 116 * kScale;
+      if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.stroke();
+
+    ctx.strokeStyle = lockSurge > 0.45 ? '#f43f5e' : '#d4a84f';
+    ctx.lineWidth = Math.max(1.0, 1.4 * kScale);
+    ctx.beginPath(); ctx.arc(0, 0, 82 * kScale, 0, Math.PI * 2); ctx.stroke();
+
+    ctx.fillStyle = '#fde68a';
+    const dotR = Math.max(1.2, 1.9 * kScale);
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.arc(Math.cos(a) * 82 * kScale, Math.sin(a) * 82 * kScale, dotR, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // 4. 鎖界高潮細裂輝電弧（僅在 3.25s~4.15s 極克制脈衝）
+    if (!lowPower && lockSurge > 0.35) {
+      const arcFlick = 0.4 + 0.6 * Math.abs(Math.sin(t * 5.6));
+      ctx.save();
+      ctx.strokeStyle = '#fda4af';
+      ctx.lineWidth = Math.max(1.0, 1.6 * kScale);
+      ctx.globalAlpha = 0.42 * arcFlick * lockSurge;
+      for (let i = 0; i < 4; i++) {
+        const baseA = i * Math.PI * 0.5 + t * 0.5 + Math.sin(t * 3 + i) * 0.25;
+        ctx.beginPath();
+        for (let s = 0; s <= 4; s++) {
+          const rr = (152 + s * 10 + (s === 2 ? Math.sin(t * 17 + i) * 5 : 0)) * kScale;
+          const aa = baseA + (s % 2 === 0 ? -0.04 : 0.04);
+          if (s === 0) ctx.moveTo(Math.cos(aa) * rr, Math.sin(aa) * rr);
+          else ctx.lineTo(Math.cos(aa) * rr, Math.sin(aa) * rr);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 5. 中央終焉菱形鎖孔徽章（對齊 v2 純向量銳利比例）
+    const corePulse = 0.5 + 0.5 * Math.sin(t * 2.2);
+    const cr = (40 + corePulse * 8 + lockSurge * 5) * kScale;
+    ctx.globalAlpha = clamp(0.32 + corePulse * 0.36 + lockSurge * 0.28, 0, 1);
+    ctx.strokeStyle = lockSurge > 0.45 ? '#fde047' : '#f43f5e';
+    ctx.lineWidth = Math.max(1.2, (1.8 + corePulse * 1.2) * kScale);
+    ctx.beginPath();
+    ctx.moveTo(0, -cr);
+    ctx.lineTo(cr * 0.78, 0);
+    ctx.lineTo(0, cr);
+    ctx.lineTo(-cr * 0.78, 0);
+    ctx.closePath();
+    ctx.stroke();
+
+    ctx.globalAlpha = 0.96;
+    ctx.fillStyle = lockSurge > 0.55 ? '#4c0519' : '#2c0d18';
+    ctx.strokeStyle = lockSurge > 0.35 ? '#fef08a' : '#fde68a';
+    ctx.lineWidth = Math.max(1.3, 2.0 * kScale);
+    ctx.beginPath();
+    ctx.moveTo(0, -30 * kScale);
+    ctx.lineTo(24 * kScale, 0);
+    ctx.lineTo(0, 30 * kScale);
+    ctx.lineTo(-24 * kScale, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = lockSurge > 0.55 ? '#fde047' : '#f43f5e';
+    ctx.beginPath();
+    ctx.arc(0, -5 * kScale, Math.max(2, 6.2 * kScale), 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#fef9c3';
+    ctx.beginPath();
+    ctx.moveTo(-3.6 * kScale, 1 * kScale);
+    ctx.lineTo(3.6 * kScale, 1 * kScale);
+    ctx.lineTo(5.8 * kScale, 16 * kScale);
+    ctx.lineTo(-5.8 * kScale, 16 * kScale);
+    ctx.closePath();
+    ctx.fill();
+    ctx.globalAlpha = 1;
+
+    // 3.42s 鎖界對齊後擴散的雙層幾何震波（圓環 + 菱形波，對齊 v2 waves 風格）
+    const emitWave = (start, end, colC, colD, peakA) => {
+      if (t < start || t > end) return;
+      const p = invLerp(start, end, t);
+      const a = (1 - p) * peakA;
+      const wr = radius * (0.38 + easeOutCubic(p) * 1.95);
+      ctx.strokeStyle = colC;
+      ctx.globalAlpha = a;
+      ctx.lineWidth = Math.max(1.0, (1 - p) * 2.8 + 0.9);
+      ctx.beginPath();
+      ctx.arc(0, 0, wr, 0, Math.PI * 2);
+      ctx.stroke();
+
+      const dr = wr * 0.82;
+      ctx.strokeStyle = colD;
+      ctx.globalAlpha = a * 0.58;
+      ctx.lineWidth = Math.max(0.8, (1 - p) * 1.9 + 0.6);
+      ctx.beginPath();
+      ctx.moveTo(0, -dr);
+      ctx.lineTo(dr, 0);
+      ctx.lineTo(0, dr);
+      ctx.lineTo(-dr, 0);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    };
+    emitWave(3.42, 4.30, '#e6be6a', '#fef08a', 0.62);
+    emitWave(3.58, 4.54, '#fb7185', '#fde047', 0.54);
+
+    ctx.restore();
+  }
+
+  // 繪製單一座終焉祭壇火盆（完整對齊 v2 鍛鐵托盤/節環結構 + 3 層即時貝茲火焰舌 + 副火舌 + 鏡面地板反光）
+  function drawBrazier(proj, bx, bz, t, igniteTime, sideSign) {
+    const baseP = proj(bx, 0, bz);
+    const bowlP = proj(bx, 1.48, bz);
+    if (!baseP || !bowlP) return;
+
+    const s = baseP.s;
+    const lit = smoothstep(igniteTime, igniteTime + 0.34, t);
+    const phaseOffset = sideSign < 0 ? 0.0 : 2.4 + bz * 0.17;
+    const flick1 = Math.sin(t * 7.4 + phaseOffset);
+    const flick2 = Math.sin(t * 11.7 + phaseOffset * 1.7);
+
+    // 1. 黑曜石地板上的鏡面暖金／緋紅橢圓反光（對齊 v2 0.28 壓扁漸層反光）
+    if (lit > 0.02) {
+      const reflA = (0.28 + 0.06 * flick2) * lit;
+      const rw = Math.max(16, s * (1.72 + 0.18 * flick1));
+      const grad = ctx.createRadialGradient(baseP.x, baseP.y, Math.max(1, rw * 0.04), baseP.x, baseP.y, rw);
+      grad.addColorStop(0.0, `rgba(251,191,36,${reflA * 1.55})`);
+      grad.addColorStop(0.45, `rgba(234,88,12,${reflA * 0.65})`);
+      grad.addColorStop(0.75, `rgba(190,18,60,${reflA * 0.24})`);
+      grad.addColorStop(1.0, 'rgba(0,0,0,0)');
+      ctx.save();
+      ctx.translate(baseP.x, baseP.y);
+      ctx.scale(1, 0.28);
+      ctx.translate(-baseP.x, -baseP.y);
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(baseP.x, baseP.y, rw, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 2. 鍛鐵柱身、節環與底座結構（對齊 v2 28:162:22 比例）
+    const unit = s * 0.0086; // 將 v2 56px 寬火盆對應到世界寬 ~0.48m
+    const totalH = baseP.y - bowlP.y;
+    const bowlH = Math.max(3, 28 * unit);
+    const pedH = Math.max(3, 22 * unit);
+    const shaftTop = bowlP.y + bowlH;
+    const shaftBot = baseP.y - pedH;
+    const shaftH = Math.max(4, shaftBot - shaftTop);
+    const shaftW = Math.max(2, 14 * unit);
+
+    // 柱身
+    ctx.fillStyle = '#1a0f15';
+    ctx.strokeStyle = '#090407';
+    ctx.lineWidth = Math.max(0.8, 2.0 * unit);
+    ctx.fillRect(baseP.x - shaftW * 0.5, shaftTop, shaftW, shaftH);
+    ctx.strokeRect(baseP.x - shaftW * 0.5, shaftTop, shaftW, shaftH);
+
+    // 兩道鍛鐵金邊節環
+    const ringW = Math.max(3.5, 22 * unit);
+    const ringH = Math.max(1.8, 7 * unit);
+    ctx.fillStyle = '#3a222b';
+    ctx.strokeStyle = '#b98b3c';
+    ctx.lineWidth = Math.max(0.7, 1.2 * unit);
+    for (const frac of [0.22, 0.68]) {
+      const ry = shaftTop + shaftH * frac - ringH * 0.5;
+      ctx.fillRect(baseP.x - ringW * 0.5, ry, ringW, ringH);
+      ctx.strokeRect(baseP.x - ringW * 0.5, ry, ringW, ringH);
+    }
+
+    // 寬闊底座
+    const pedTopW = Math.max(4, 24 * unit);
+    const pedBotW = Math.max(5, 30 * unit);
+    ctx.fillStyle = '#23141b';
+    ctx.strokeStyle = '#090407';
+    ctx.lineWidth = Math.max(0.9, 2.2 * unit);
+    ctx.beginPath();
+    ctx.moveTo(baseP.x - pedTopW, shaftBot);
+    ctx.lineTo(baseP.x + pedTopW, shaftBot);
+    ctx.lineTo(baseP.x + pedBotW, baseP.y);
+    ctx.lineTo(baseP.x - pedBotW, baseP.y);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(185,139,60,0.65)';
+    ctx.lineWidth = Math.max(0.7, 1.2 * unit);
+    ctx.beginPath();
+    ctx.moveTo(baseP.x - pedTopW + unit, shaftBot + 1.5 * unit);
+    ctx.lineTo(baseP.x + pedTopW - unit, shaftBot + 1.5 * unit);
+    ctx.stroke();
+
+    // 托盤碗盆
+    const cupTopW = Math.max(5, 28 * unit);
+    const cupBotW = Math.max(3, 16 * unit);
+    ctx.fillStyle = '#23141b';
+    ctx.strokeStyle = '#d4a84f';
+    ctx.lineWidth = Math.max(0.9, 2.2 * unit);
+    ctx.beginPath();
+    ctx.moveTo(bowlP.x - cupTopW, bowlP.y);
+    ctx.lineTo(bowlP.x + cupTopW, bowlP.y);
+    ctx.lineTo(bowlP.x + cupBotW, shaftTop);
+    ctx.lineTo(bowlP.x - cupBotW, shaftTop);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(253,230,138,0.58)';
+    ctx.lineWidth = Math.max(0.7, 1.2 * unit);
+    ctx.beginPath();
+    ctx.moveTo(bowlP.x - cupTopW + 2 * unit, bowlP.y + 4 * unit);
+    ctx.lineTo(bowlP.x + cupTopW - 2 * unit, bowlP.y + 4 * unit);
+    ctx.stroke();
+
+    // 3. 動態光暈與 3 層即時貝茲火焰舌＋左右副火舌（對齊 v2 drawBrazierFlame，火焰根部穩固落於托盤緣內）
+    if (lit > 0.02) {
+      const fs = unit * 1.15 * lit; // 火焰幾何縮放
+      const cx = bowlP.x;
+      const cy = bowlP.y + 2.5 * unit;
+
+      // 暖光環境底暈
+      const haloR = Math.max(12, s * 1.52 * (0.68 + 0.32 * lit) * (0.94 + 0.06 * flick2));
+      const hg = ctx.createRadialGradient(cx, cy - 22 * fs, 0, cx, cy - 22 * fs, haloR);
+      hg.addColorStop(0.0, `rgba(254,240,138,${0.48 * lit})`);
+      hg.addColorStop(0.28, `rgba(245,158,11,${0.26 * lit})`);
+      hg.addColorStop(0.62, `rgba(225,29,72,${0.12 * lit})`);
+      hg.addColorStop(1.0, 'rgba(225,29,72,0)');
+      ctx.fillStyle = hg;
+      ctx.beginPath();
+      ctx.arc(cx, cy - 22 * fs, haloR, 0, Math.PI * 2);
+      ctx.fill();
+
+      const sway = (flick1 * 5.2 + flick2 * 2.4) * fs;
+      const hScale = (1 + flick2 * 0.08 + flick1 * 0.06);
+
+      // 外焰（深緋紅 #be123c 貝茲曲線）
+      ctx.fillStyle = 'rgba(190,18,60,0.88)';
+      ctx.beginPath();
+      ctx.moveTo(cx - 21 * fs, cy + 4 * fs);
+      ctx.bezierCurveTo(
+        cx - 26 * fs, cy - 18 * fs * hScale,
+        cx - 10 * fs + sway * 0.4, cy - 42 * fs * hScale,
+        cx + sway, cy - 64 * fs * hScale
+      );
+      ctx.bezierCurveTo(
+        cx + 12 * fs + sway * 0.5, cy - 40 * fs * hScale,
+        cx + 26 * fs, cy - 18 * fs * hScale,
+        cx + 21 * fs, cy + 4 * fs
+      );
+      ctx.quadraticCurveTo(cx, cy + 12 * fs, cx - 21 * fs, cy + 4 * fs);
+      ctx.fill();
+
+      // 左右副火舌（竄躍細舌 #ea580c）
+      const lTip = cy - (34 + 8 * Math.sin(t * 9.3 + phaseOffset)) * fs * hScale;
+      const rTip = cy - (31 + 9 * Math.cos(t * 8.6 + phaseOffset)) * fs * hScale;
+      ctx.fillStyle = 'rgba(234,88,12,0.80)';
+      ctx.beginPath();
+      ctx.moveTo(cx - 18 * fs, cy + 2 * fs);
+      ctx.quadraticCurveTo(cx - 24 * fs, cy - 16 * fs, cx - 13 * fs + sway * 0.45, lTip);
+      ctx.quadraticCurveTo(cx - 5 * fs, cy - 12 * fs, cx - 6 * fs, cy + 2 * fs);
+      ctx.moveTo(cx + 18 * fs, cy + 2 * fs);
+      ctx.quadraticCurveTo(cx + 24 * fs, cy - 16 * fs, cx + 13 * fs + sway * 0.45, rTip);
+      ctx.quadraticCurveTo(cx + 5 * fs, cy - 12 * fs, cx + 6 * fs, cy + 2 * fs);
+      ctx.fill();
+
+      // 中焰（琥珀金 #f59e0b）
+      ctx.fillStyle = 'rgba(245,158,11,0.94)';
+      ctx.beginPath();
+      ctx.moveTo(cx - 13 * fs, cy + 3 * fs);
+      ctx.bezierCurveTo(
+        cx - 16 * fs, cy - 14 * fs * hScale,
+        cx - 6 * fs + sway * 0.45, cy - 32 * fs * hScale,
+        cx + sway * 0.65, cy - 46 * fs * hScale
+      );
+      ctx.bezierCurveTo(
+        cx + 6 * fs + sway * 0.45, cy - 30 * fs * hScale,
+        cx + 16 * fs, cy - 14 * fs * hScale,
+        cx + 13 * fs, cy + 3 * fs
+      );
+      ctx.closePath();
+      ctx.fill();
+
+      // 內核白金焰（#fef9c3）
+      ctx.fillStyle = 'rgba(254,249,195,0.96)';
+      ctx.beginPath();
+      ctx.moveTo(cx - 6.5 * fs, cy + 2 * fs);
+      ctx.quadraticCurveTo(cx - 7 * fs, cy - 11 * fs * hScale, cx + sway * 0.25, cy - 24 * fs * hScale);
+      ctx.quadraticCurveTo(cx + 7 * fs, cy - 11 * fs * hScale, cx + 6.5 * fs, cy + 2 * fs);
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+
+  // 繪製一排哥德彩繪尖窗（左側或右側，對齊 v2 深紅→熾金漸層 + 菱形鉛條 + 玫瑰圓花）
+  function drawStainedWindow(proj, side, zCenter, lightIntensity) {
+    const wx = side * (HALL.halfW + 0.03);
+    const z1 = zCenter - 0.56;
+    const z2 = zCenter + 0.56;
+    const yBot = 1.65;
+    const yMid = 4.65;
+    const yPeak = 5.95;
+
+    // 外窗框石雕倒角
+    const fo1 = proj(wx, yBot - 0.08, z1 - 0.08);
+    const fo2 = proj(wx, yBot - 0.08, z2 + 0.08);
+    const fo3 = proj(wx, yMid + 0.05, z2 + 0.08);
+    const fo4 = proj(wx, yPeak + 0.14, zCenter);
+    const fo5 = proj(wx, yMid + 0.05, z1 - 0.08);
+    if (fo1 && fo2 && fo3 && fo4 && fo5) {
+      polyFill([fo1, fo2, fo3, fo4, fo5], '#0c0508', '#3c222d', 1.4);
+    }
+
+    const p1 = proj(wx, yBot, z1);
+    const p2 = proj(wx, yBot, z2);
+    const p3 = proj(wx, yMid, z2);
+    const p4 = proj(wx, yPeak, zCenter);
+    const p5 = proj(wx, yMid, z1);
+    if (!p1 || !p2 || !p3 || !p4 || !p5) return;
+
+    const grad = ctx.createLinearGradient(0, p4.y, 0, (p1.y + p2.y) * 0.5);
+    grad.addColorStop(0.00, `rgba(225, 29, 72, ${0.72 * lightIntensity})`);
+    grad.addColorStop(0.42, `rgba(190, 18, 60, ${0.54 * lightIntensity})`);
+    grad.addColorStop(0.76, `rgba(159, 18, 57, ${0.46 * lightIntensity})`);
+    grad.addColorStop(1.00, `rgba(245, 158, 11, ${0.44 * lightIntensity})`);
+
+    polyFill([p1, p2, p3, p4, p5], grad, '#0e0609', 1.8);
+
+    // 彩窗細鉛條格紋（雙側縱條 + 3 橫條 + 菱形／尖拱格紋）
+    const lwMain = Math.max(0.9, (p1.s + p2.s) * 0.011);
+    const lwFine = Math.max(0.6, lwMain * 0.65);
+    const pcB = proj(wx, yBot, zCenter);
+    const zL = lerp(z1, z2, 0.25);
+    const zR = lerp(z1, z2, 0.75);
+    const pLB = proj(wx, yBot, zL), pLT = proj(wx, yMid - 0.15, zL);
+    const pRB = proj(wx, yBot, zR), pRT = proj(wx, yMid - 0.15, zR);
+
+    ctx.strokeStyle = 'rgba(20, 8, 13, 0.90)';
+    ctx.lineWidth = lwMain;
+    ctx.beginPath();
+    if (pcB) { ctx.moveTo(pcB.x, pcB.y); ctx.lineTo(p4.x, p4.y); }
+    for (const yt of [2.45, 3.30, 4.15]) {
+      const a = proj(wx, yt, z1), b = proj(wx, yt, z2);
+      if (a && b) { ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); }
+    }
+    ctx.stroke();
+
+    ctx.lineWidth = lwFine;
+    ctx.beginPath();
+    if (pLB && pLT) { ctx.moveTo(pLB.x, pLB.y); ctx.lineTo(pLT.x, pLT.y); }
+    if (pRB && pRT) { ctx.moveTo(pRB.x, pRB.y); ctx.lineTo(pRT.x, pRT.y); }
+    // 菱形尖拱格紋
+    for (const [yLow, yHigh] of [[4.15, 4.78], [3.30, 3.92], [2.45, 3.05]]) {
+      const a = proj(wx, yLow, z1), m = proj(wx, yHigh, zCenter), b = proj(wx, yLow, z2);
+      if (a && m && b) { ctx.moveTo(a.x, a.y); ctx.lineTo(m.x, m.y); ctx.lineTo(b.x, b.y); }
+    }
+    ctx.stroke();
+
+    // 窗頂玫瑰圓花（金圈細飾）
+    const roseP = proj(wx, 4.92, zCenter);
+    if (roseP) {
+      const rx = Math.max(1.5, roseP.s * 0.08);
+      const ry = Math.max(2.5, roseP.s * 0.22);
+      ctx.strokeStyle = '#14080d';
+      ctx.lineWidth = lwMain;
+      ctx.beginPath(); ctx.ellipse(roseP.x, roseP.y, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = 'rgba(253,230,138,0.48)';
+      ctx.lineWidth = lwFine;
+      ctx.beginPath(); ctx.ellipse(roseP.x, roseP.y, rx * 0.45, ry * 0.45, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+
+    // 斜射入長廊地面的紅琥珀窗影光帶
+    const f1 = proj(side * 1.12, 0.01, z1 - 0.16);
+    const f2 = proj(side * 1.12, 0.01, z2 + 0.16);
+    const f3 = proj(side * HALL.halfW, 0.01, z2);
+    const f4 = proj(side * HALL.halfW, 0.01, z1);
+    if (f1 && f2 && f3 && f4) {
+      const fg = ctx.createLinearGradient((f3.x + f4.x) * 0.5, (f3.y + f4.y) * 0.5, (f1.x + f2.x) * 0.5, (f1.y + f2.y) * 0.5);
+      fg.addColorStop(0, `rgba(251, 191, 36, ${0.14 * lightIntensity})`);
+      fg.addColorStop(0.50, `rgba(225, 29, 72, ${0.08 * lightIntensity})`);
+      fg.addColorStop(1, 'rgba(0,0,0,0)');
+      polyFill([f1, f2, f3, f4], fg);
+    }
+  }
+
+  // 繪製一對刻有分岔黃金密文電路紋、流動拖尾脈衝光束、十字星芒與皇室旗幟的黑曜石巨柱（對齊 v2）
+  function drawPillar(proj, side, zCenter, t, lockSurge) {
+    const innerX = side * (HALL.halfW - 0.88);
+    const outerX = side * (HALL.halfW + 0.12);
+    const zFront = zCenter - 0.42;
+    const zBack = zCenter + 0.42;
+
+    // 柱體內側面（朝向中央走道）
+    const iFB = proj(innerX, 0, zFront);
+    const iFT = proj(innerX, HALL.wallH, zFront);
+    const iBT = proj(innerX, HALL.wallH, zBack);
+    const iBB = proj(innerX, 0, zBack);
+
+    // 柱體正面（朝向攝影機）
+    const oFB = proj(outerX, 0, zFront);
+    const oFT = proj(outerX, HALL.wallH, zFront);
+
+    if (!iFB || !iFT || !oFB || !oFT) return;
+
+    const distFade = clamp(1 - (zFront - 2) / 26, 0.28, 1);
+
+    // 正面柱身（對齊 v2 PillarL / PillarR 多層立體黑曜石光影）
+    const pGrad = ctx.createLinearGradient(oFB.x, oFB.y, iFB.x, iFB.y);
+    pGrad.addColorStop(0.00, '#090407');
+    pGrad.addColorStop(0.58, '#180e14');
+    pGrad.addColorStop(0.86, '#2d1a22');
+    pGrad.addColorStop(0.96, '#452730');
+    pGrad.addColorStop(1.00, '#12090d');
+    polyFill([oFB, iFB, iFT, oFT], pGrad, '#090407', Math.max(1, iFB.s * 0.02));
+
+    // 內緣細金受光高光線
+    ctx.strokeStyle = `rgba(253,230,138,${0.24 * distFade})`;
+    ctx.lineWidth = Math.max(0.7, iFB.s * 0.012);
+    ctx.beginPath();
+    ctx.moveTo(lerp(iFT.x, oFT.x, 0.03), iFT.y);
+    ctx.lineTo(lerp(iFB.x, oFB.x, 0.03), iFB.y);
+    ctx.stroke();
+
+    // 石砌水平接縫與淡暖高光邊
+    ctx.strokeStyle = `rgba(6,2,5,${0.72 * distFade})`;
+    ctx.lineWidth = Math.max(0.8, iFB.s * 0.015);
+    for (const f of [0.18, 0.37, 0.56, 0.75, 0.90]) {
+      const yL = lerp(oFT.y, oFB.y, f);
+      ctx.beginPath(); ctx.moveTo(oFB.x, yL); ctx.lineTo(iFB.x, yL); ctx.stroke();
+    }
+    ctx.strokeStyle = `rgba(255,220,180,${0.06 * distFade})`;
+    ctx.lineWidth = Math.max(0.6, iFB.s * 0.008);
+    for (const f of [0.18, 0.37, 0.56, 0.75]) {
+      const yL = lerp(oFT.y, oFB.y, f) + 1.5;
+      ctx.beginPath(); ctx.moveTo(oFB.x, yL); ctx.lineTo(iFB.x, yL); ctx.stroke();
+    }
+
+    // 內側柱面
+    if (iBB && iBT) {
+      polyFill([iFB, iBB, iBT, iFT], '#13090e', '#090407', Math.max(0.8, iFB.s * 0.014));
+    }
+
+    // 黃金密文電路底紋（主幹 + 分岔支路，對齊 v2 座標比例）
+    const xMain = lerp(oFB.x, iFB.x, 0.76);
+    const xJog = lerp(oFB.x, iFB.x, 0.54);
+    const xBranch1 = lerp(oFB.x, iFB.x, 0.34);
+    const xBranch2 = lerp(oFB.x, iFB.x, 0.24);
+    const yAt = f => lerp(oFT.y, oFB.y, f);
+    const mainPts = [
+      [xMain, yAt(0.06)],
+      [xMain, yAt(0.28)],
+      [xJog, yAt(0.34)],
+      [xJog, yAt(0.56)],
+      [xMain, yAt(0.62)],
+      [xMain, yAt(0.89)]
+    ];
+    const brPts = [
+      [xJog, yAt(0.41)],
+      [xBranch1, yAt(0.41)],
+      [xBranch2, yAt(0.45)],
+      [xBranch2, yAt(0.55)]
+    ];
+    const brLowPts = [
+      [xMain, yAt(0.72)],
+      [xBranch1, yAt(0.72)],
+      [xBranch2, yAt(0.76)]
+    ];
+
+    const tracePath = (pts) => {
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      ctx.stroke();
+    };
+
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    // 暗銅底暈
+    ctx.strokeStyle = `rgba(120,83,27,${0.46 * distFade})`;
+    ctx.lineWidth = Math.max(1.8, iFB.s * 0.044);
+    tracePath(mainPts);
+    // 金色主幹
+    ctx.strokeStyle = `rgba(212,168,79,${(0.72 + lockSurge * 0.20) * distFade})`;
+    ctx.lineWidth = Math.max(1.0, iFB.s * 0.020);
+    tracePath(mainPts);
+    // 分岔支路
+    ctx.strokeStyle = `rgba(185,139,60,${0.48 * distFade})`;
+    ctx.lineWidth = Math.max(0.8, iFB.s * 0.015);
+    tracePath(brPts);
+    tracePath(brLowPts);
+    ctx.restore();
+
+    // 帶拖尾漸層的流動脈衝光束（主幹 + 支路）
+    const pulseMainProg = (t * 0.32 + zCenter * 0.13 + (side < 0 ? 0 : 0.12)) % 1;
+    drawCircuitPulse(mainPts, pulseMainProg, 0.20, true, distFade, Math.max(1.4, iFB.s * 0.028));
+    if (!lowPowerMode) {
+      const pulseBrProg = (t * 0.42 + zCenter * 0.19 + (side < 0 ? 0.35 : 0.65)) % 1;
+      drawCircuitPulse(brPts, pulseBrProg, 0.32, false, distFade, Math.max(1.0, iFB.s * 0.019));
+    }
+
+    // 節點端鈕與十字星芒閃耀
+    const dotR = Math.max(1.6, iFB.s * 0.036);
+    const midNode = [xJog, yAt(0.45)];
+    const nodes = [
+      { p: mainPts[0], r: dotR * 1.15, stroke: '#f43f5e', fill: '#2d0c16', idx: 0 },
+      { p: mainPts[1], r: dotR * 0.85, stroke: '#fde68a', fill: '#2d1d0c', idx: 1 },
+      { p: midNode, r: dotR * 1.05, stroke: '#fde68a', fill: '#2d1d0c', idx: 2 },
+      { p: brPts[3], r: dotR * 0.72, stroke: '#d4a84f', fill: '#2d1d0c', idx: 3 }
+    ];
+    for (const nd of nodes) {
+      ctx.fillStyle = nd.fill;
+      ctx.strokeStyle = nd.stroke;
+      ctx.lineWidth = Math.max(0.8, iFB.s * 0.015);
+      ctx.beginPath();
+      ctx.arc(nd.p[0], nd.p[1], nd.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // 十字星芒閃耀（低耗電模式略過）
+      if (!lowPowerMode && nd.idx < 3) {
+        const sp = Math.pow(0.5 + 0.5 * Math.sin(t * 2.5 + zCenter * 0.7 + nd.idx * 1.1 + (side < 0 ? 0 : 0.6)), 3);
+        if (sp > 0.16) {
+          const sr = Math.max(4, iFB.s * (0.065 + sp * 0.075));
+          const ng = ctx.createRadialGradient(nd.p[0], nd.p[1], 0, nd.p[0], nd.p[1], sr * 1.5);
+          ng.addColorStop(0, `rgba(255,251,235,${sp * 0.82 * distFade})`);
+          ng.addColorStop(0.32, `rgba(253,224,71,${sp * 0.42 * distFade})`);
+          ng.addColorStop(1, 'rgba(245,158,11,0)');
+          ctx.fillStyle = ng;
+          ctx.beginPath(); ctx.arc(nd.p[0], nd.p[1], sr * 1.5, 0, Math.PI * 2); ctx.fill();
+          drawCrossStar(nd.p[0], nd.p[1], sr, sp * 0.92 * distFade, '#fef9c3');
+        }
+      }
+    }
+
+    // 柱腳菱形金印
+    const sealY = yAt(0.91);
+    ctx.fillStyle = '#1b0e0a';
+    ctx.strokeStyle = '#fde68a';
+    ctx.lineWidth = Math.max(0.9, iFB.s * 0.018);
+    ctx.beginPath();
+    ctx.moveTo(xMain, sealY - dotR * 1.8);
+    ctx.lineTo(xMain + dotR * 1.4, sealY);
+    ctx.lineTo(xMain, sealY + dotR * 1.8);
+    ctx.lineTo(xMain - dotR * 1.4, sealY);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // 懸掛的皇室黑紅金邊旗幟（完整對齊 v2 Banner 漸層、雙金邊、金屬橫桿與中央亮珠菱徽）
+    const bTop = proj(side * (HALL.halfW - 1.02), 5.05, zFront - 0.06);
+    const bBot = proj(side * (HALL.halfW - 1.02), 2.98, zFront - 0.06);
+    if (bTop && bBot) {
+      const bw = bTop.s * 0.36;
+      const bh = bBot.y - bTop.y;
+      const sway = Math.sin(t * 2.1 + zCenter) * bTop.s * 0.032;
+      const bx = bTop.x - side * bw * 0.28;
+
+      // 旗面金屬橫桿
+      const rodW = bw * 1.18;
+      const rodH = Math.max(2, bTop.s * 0.042);
+      const rodG = ctx.createLinearGradient(0, bTop.y - rodH, 0, bTop.y);
+      rodG.addColorStop(0, '#fde68a');
+      rodG.addColorStop(0.5, '#d4a84f');
+      rodG.addColorStop(1, '#8c6422');
+      ctx.fillStyle = rodG;
+      ctx.strokeStyle = '#090407';
+      ctx.lineWidth = Math.max(0.7, bTop.s * 0.014);
+      ctx.fillRect(bx - rodW * 0.5, bTop.y - rodH * 0.6, rodW, rodH);
+      ctx.strokeRect(bx - rodW * 0.5, bTop.y - rodH * 0.6, rodW, rodH);
+
+      // 旗幟布面漸層（#991b1b → #6b1115 → #3b070c）
+      const bg = ctx.createLinearGradient(bx - bw * 0.5, bTop.y, bx + bw * 0.5, bBot.y);
+      bg.addColorStop(0.0, '#991b1b');
+      bg.addColorStop(0.5, '#6b1115');
+      bg.addColorStop(1.0, '#3b070c');
+      ctx.fillStyle = bg;
+      ctx.strokeStyle = '#d4a84f';
+      ctx.lineWidth = Math.max(0.9, bTop.s * 0.020);
+      ctx.beginPath();
+      ctx.moveTo(bx - bw * 0.5, bTop.y);
+      ctx.lineTo(bx + bw * 0.5, bTop.y);
+      ctx.lineTo(bx + bw * 0.5 + sway, bBot.y);
+      ctx.lineTo(bx + sway * 0.72, bBot.y - bh * 0.175);
+      ctx.lineTo(bx - bw * 0.5 + sway, bBot.y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // 旗面內金線框
+      const inset = bw * 0.14;
+      ctx.strokeStyle = 'rgba(253,230,138,0.34)';
+      ctx.lineWidth = Math.max(0.6, bTop.s * 0.011);
+      ctx.beginPath();
+      ctx.moveTo(bx - bw * 0.5 + inset, bTop.y);
+      ctx.lineTo(bx - bw * 0.5 + inset + sway * 0.92, bBot.y - bh * 0.085);
+      ctx.lineTo(bx + sway * 0.72, bBot.y - bh * 0.22);
+      ctx.lineTo(bx + bw * 0.5 - inset + sway * 0.92, bBot.y - bh * 0.085);
+      ctx.lineTo(bx + bw * 0.5 - inset, bTop.y);
+      ctx.stroke();
+
+      // 中央皇室緋紅金邊菱徽 + 金珠核心
+      const dy = lerp(bTop.y, bBot.y, 0.36);
+      const dxS = bx + sway * 0.36;
+      const dr = bw * 0.26;
+      ctx.fillStyle = `rgba(244,63,94,${0.26 + lockSurge * 0.22})`;
+      ctx.strokeStyle = '#fde68a';
+      ctx.lineWidth = Math.max(0.8, bTop.s * 0.016);
+      ctx.beginPath();
+      ctx.moveTo(dxS, dy - dr * 1.45);
+      ctx.lineTo(dxS + dr, dy);
+      ctx.lineTo(dxS, dy + dr * 1.45);
+      ctx.lineTo(dxS - dr, dy);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#fde68a';
+      ctx.beginPath();
+      ctx.arc(dxS, dy, Math.max(1.2, bw * 0.09), 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // 繪製上方哥德尖拱橫樑
+  function drawCeilingArch(proj, zPos) {
+    const steps = 10;
+    const pts = [];
+    for (let i = 0; i <= steps; i++) {
+      const u = i / steps;
+      const wx = lerp(-HALL.halfW, HALL.halfW, u);
+      // 哥德尖拱曲線
+      const norm = Math.abs(wx) / HALL.halfW;
+      const wy = HALL.ceilingPeak - Math.pow(norm, 1.38) * (HALL.ceilingPeak - (HALL.wallH - 0.85));
+      const p = proj(wx, wy, zPos);
+      if (!p) return;
+      pts.push(p);
+    }
+    ctx.strokeStyle = '#2d1a23';
+    ctx.lineWidth = Math.max(2, pts[5].s * 0.22);
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(212, 168, 79, 0.26)';
+    ctx.lineWidth = Math.max(0.8, pts[5].s * 0.025);
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+    ctx.stroke();
+
+    // 拱頂中央密文拱心石
+    const ks = pts[5];
+    const kr = Math.max(2, ks.s * 0.14);
+    ctx.fillStyle = '#311520';
+    ctx.strokeStyle = 'rgba(230, 190, 106, 0.52)';
+    ctx.lineWidth = Math.max(0.8, ks.s * 0.018);
+    ctx.beginPath();
+    ctx.moveTo(ks.x, ks.y - kr);
+    ctx.lineTo(ks.x + kr * 0.72, ks.y);
+    ctx.lineTo(ks.x, ks.y + kr);
+    ctx.lineTo(ks.x - kr * 0.72, ks.y);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  // 主場景繪製（每一幀純由 t 決定）
+  function renderAt(rawT) {
+    const t = clamp(rawT, 0, DURATION_SEC);
+
+    syncCanvasSize();
+    const cam = sampleCamera(t, lowPowerMode);
+    const proj = makeProjector(cam);
+
+    // 威壓與鎖界對齊強度（2.65s ~ 3.48s 升至高潮，3.80s ~ 4.95s 平順回落至 v2 Phase 1 實戰恆溫色調）
+    const lockSurge = smoothstep(2.65, 3.48, t) * (1 - 0.58 * smoothstep(3.80, 4.95, t));
+
+    // 1. 尖塔之巔緋紅蝕月夜幕（對齊 v2 Sky: #060205 → #170711 → #2e0d18 → #14060b）
+    const sky = ctx.createLinearGradient(0, 0, 0, cssH * 0.74);
+    sky.addColorStop(0.00, '#060205');
+    sky.addColorStop(0.42, '#170711');
+    sky.addColorStop(0.78, '#2e0d18');
+    sky.addColorStop(1.00, '#14060b');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, cssW, cssH);
+
+    // 細緻星塵（對齊 v2）
+    ctx.fillStyle = 'rgba(253,230,138,0.48)';
+    const starSeeds = [
+      [0.18, 0.055, 1.2], [0.24, 0.088, 0.9], [0.29, 0.042, 1.4],
+      [0.35, 0.072, 1.0], [0.40, 0.032, 1.2], [0.60, 0.038, 1.2],
+      [0.65, 0.076, 0.9], [0.71, 0.046, 1.4], [0.77, 0.086, 1.0],
+      [0.82, 0.052, 1.2]
+    ];
+    for (const [sx, sy, sr] of starSeeds) {
+      ctx.beginPath();
+      ctx.arc(cssW * sx, cssH * sy, sr, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 微微應用鏡頭左右微傾
+    ctx.save();
+    if (!lowPowerMode && Math.abs(cam.roll) > 0.0002) {
+      ctx.translate(cssW * 0.5, cssH * 0.5);
+      ctx.rotate(cam.roll);
+      ctx.translate(-cssW * 0.5, -cssH * 0.5);
+    }
+
+    // 2. 遠端雙層緋紅蝕月日冕光暈（對齊 v2 EclipseP1 + EclipseP2 高潮疊加 + 銳利日冕邊環）
+    const eclipseP = proj(0, 4.18, HALL.endZ + 0.5);
+    if (eclipseP) {
+      const breathe = lowPowerMode ? 1 : (0.985 + 0.045 * (0.5 + 0.5 * Math.sin(t * 1.2)));
+      const er1 = Math.max(90, eclipseP.s * 5.75 * breathe);
+      const eg1 = ctx.createRadialGradient(eclipseP.x, eclipseP.y, er1 * 0.04, eclipseP.x, eclipseP.y, er1);
+      eg1.addColorStop(0.00, 'rgba(244,63,94,0.48)');
+      eg1.addColorStop(0.28, 'rgba(225,29,72,0.34)');
+      eg1.addColorStop(0.52, 'rgba(217,119,6,0.18)');
+      eg1.addColorStop(0.78, 'rgba(127,29,29,0.06)');
+      eg1.addColorStop(1.00, 'rgba(0,0,0,0)');
+      ctx.fillStyle = eg1;
+      ctx.beginPath();
+      ctx.arc(eclipseP.x, eclipseP.y, er1, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 第二層覺醒緋紅金日冕（隨鎖界威壓自然浮現）
+      if (lockSurge > 0.05) {
+        const er2 = er1 * 1.10;
+        const eg2 = ctx.createRadialGradient(eclipseP.x, eclipseP.y, er2 * 0.04, eclipseP.x, eclipseP.y, er2);
+        eg2.addColorStop(0.00, `rgba(254,240,138,${0.32 * lockSurge})`);
+        eg2.addColorStop(0.24, `rgba(244,63,94,${0.50 * lockSurge})`);
+        eg2.addColorStop(0.48, `rgba(190,18,60,${0.28 * lockSurge})`);
+        eg2.addColorStop(0.76, `rgba(159,18,57,${0.10 * lockSurge})`);
+        eg2.addColorStop(1.00, 'rgba(0,0,0,0)');
+        ctx.fillStyle = eg2;
+        ctx.beginPath();
+        ctx.arc(eclipseP.x, eclipseP.y, er2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 蝕月銳利細日冕邊環
+      ctx.strokeStyle = 'rgba(253,230,138,0.22)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.arc(eclipseP.x, eclipseP.y, eclipseP.s * 2.38, 0, Math.PI * 2);
+      ctx.stroke();
+      if (lockSurge > 0.15) {
+        ctx.strokeStyle = `rgba(251,113,133,${0.42 * lockSurge})`;
+        ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        ctx.arc(eclipseP.x, eclipseP.y, eclipseP.s * 2.50, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+
+    // 3. 左右側牆
+    const zNear = Math.max(0.45, cam.z + 0.18);
+    for (const side of [-1, 1]) {
+      const wx = side * HALL.halfW;
+      const wGrad = ctx.createLinearGradient(0, 0, 0, cssH * 0.8);
+      wGrad.addColorStop(0.0, '#140a10');
+      wGrad.addColorStop(0.55, '#201119');
+      wGrad.addColorStop(1.0, '#0b0508');
+      polyFill([
+        proj(wx, 0, zNear),
+        proj(wx, 0, HALL.endZ),
+        proj(wx, HALL.wallH, HALL.endZ),
+        proj(wx, HALL.wallH, zNear)
+      ], wGrad);
+    }
+
+    // 4. 黑曜石鏡面地磚（對齊 v2 Floor: #25141c → #160c11 → #0c0609 → #060304）
+    const flL1 = proj(-HALL.halfW, 0, zNear);
+    const flR1 = proj(HALL.halfW, 0, zNear);
+    const flR2 = proj(HALL.halfW, 0, HALL.endZ);
+    const flL2 = proj(-HALL.halfW, 0, HALL.endZ);
+    if (flL1 && flR1 && flR2 && flL2) {
+      const floorGrad = ctx.createLinearGradient(0, flL2.y, 0, cssH);
+      floorGrad.addColorStop(0.00, '#25141c');
+      floorGrad.addColorStop(0.28, '#160c11');
+      floorGrad.addColorStop(0.72, '#0c0609');
+      floorGrad.addColorStop(1.00, '#060304');
+      polyFill([flL1, flR1, flR2, flL2], floorGrad);
+    }
+
+    // 中央緋紅皇室長毯引道（對齊 v2 Carpet: #450a14 → #29050b → #140206 + 雙金邊）
+    const cpL1 = proj(-1.42, 0.005, zNear);
+    const cpR1 = proj(1.42, 0.005, zNear);
+    const cpR2 = proj(1.18, 0.005, HALL.endZ);
+    const cpL2 = proj(-1.18, 0.005, HALL.endZ);
+    if (cpL1 && cpR1 && cpR2 && cpL2) {
+      const cpGrad = ctx.createLinearGradient(0, cpL2.y, 0, cssH);
+      cpGrad.addColorStop(0.00, 'rgba(69,10,20,0.88)');
+      cpGrad.addColorStop(0.65, 'rgba(41,5,11,0.92)');
+      cpGrad.addColorStop(1.00, 'rgba(20,2,6,0.96)');
+      polyFill([cpL1, cpR1, cpR2, cpL2], cpGrad);
+
+      // 雙金邊鑲線（外金邊 + 內細金線）
+      for (const [edgeOff, col, lw] of [
+        [1.42, `rgba(212,168,79,${0.48 + lockSurge * 0.24})`, 1.8],
+        [1.26, `rgba(253,230,138,${0.26 + lockSurge * 0.16})`, 1.0]
+      ]) {
+        const endOff = edgeOff * 0.83;
+        for (const side of [-1, 1]) {
+          const a = proj(side * edgeOff, 0.006, zNear);
+          const b = proj(side * endOff, 0.006, HALL.endZ);
+          if (a && b) {
+            ctx.strokeStyle = col;
+            ctx.lineWidth = lw;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+      }
+    }
+
+    // 地板縱橫黑曜石石磚接縫
+    ctx.strokeStyle = 'rgba(6, 2, 5, 0.72)';
+    ctx.lineWidth = 1.6;
+    for (let gz = 2; gz <= 18; gz += 1.5) {
+      if (gz <= zNear + 0.05) continue;
+      const a = proj(-HALL.halfW, 0, gz);
+      const b = proj(HALL.halfW, 0, gz);
+      if (a && b) {
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+    }
+    for (const gx of [-3.3, -1.9, 0, 1.9, 3.3]) {
+      const a = proj(gx, 0, zNear);
+      const b = proj(gx, 0, HALL.endZ);
+      if (a && b) {
+        ctx.strokeStyle = gx === 0 ? 'rgba(6, 2, 5, 0.42)' : 'rgba(6, 2, 5, 0.68)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+    }
+
+    // 地面黃金密文菱形引道徽章 + 王座前核心雙環菱形地面法陣（對齊 v2 地面法陣）
+    for (let gz = 4.0; gz <= 12.6; gz += 2.85) {
+      if (gz <= zNear + 0.25) continue;
+      const dN = proj(0, 0.01, gz - 0.76);
+      const dE = proj(0.76, 0.01, gz);
+      const dS = proj(0, 0.01, gz + 0.76);
+      const dW = proj(-0.76, 0.01, gz);
+      const gp = 0.24 + 0.18 * Math.sin(t * 2.8 - gz * 0.6) + lockSurge * 0.18;
+      polyFill([dN, dE, dS, dW], `rgba(127,29,29,${0.14 + gp * 0.18})`, `rgba(212,168,79,${gp})`, 1.3);
+    }
+
+    // 王座台階前核心金色菱形地面法陣（對應 v2 ellipse rx=196 ry=52 + diamond）
+    const sigZ = 14.35;
+    if (sigZ > zNear + 0.3) {
+      const drawFloorEllipse = (rxW, rzW, col, lw) => {
+        ctx.strokeStyle = col;
+        ctx.lineWidth = lw;
+        ctx.beginPath();
+        let started = false;
+        for (let i = 0; i <= 32; i++) {
+          const a = (i / 32) * Math.PI * 2;
+          const p = proj(Math.cos(a) * rxW, 0.012, sigZ + Math.sin(a) * rzW);
+          if (!p) continue;
+          if (!started) { ctx.moveTo(p.x, p.y); started = true; }
+          else ctx.lineTo(p.x, p.y);
+        }
+        ctx.closePath();
+        ctx.stroke();
+      };
+      drawFloorEllipse(1.62, 0.92, `rgba(212,168,79,${0.32 + lockSurge * 0.24})`, 1.6);
+      if (lockSurge > 0.15) {
+        drawFloorEllipse(1.88, 1.06, `rgba(244,63,94,${0.34 * lockSurge})`, 1.4);
+      }
+      const sN = proj(0, 0.012, sigZ - 0.88);
+      const sE = proj(1.18, 0.012, sigZ);
+      const sS = proj(0, 0.012, sigZ + 0.88);
+      const sW = proj(-1.18, 0.012, sigZ);
+      polyFill([sN, sE, sS, sW], `rgba(127,29,29,${0.12 + lockSurge * 0.12})`, `rgba(253,230,138,${0.34 + lockSurge * 0.26})`, 1.5);
+    }
+
+    // 5. 王座背牆與遠景飛扶壁尖塔廓線（對齊 v2 ThroneWall + 簷口 + 石砌橫縫 + 壁柱）
+    const bwL = proj(-HALL.halfW, 0, HALL.endZ);
+    const bwR = proj(HALL.halfW, 0, HALL.endZ);
+    const bwRT = proj(HALL.halfW, HALL.wallH + 0.8, HALL.endZ);
+    const bwLT = proj(-HALL.halfW, HALL.wallH + 0.8, HALL.endZ);
+    if (bwL && bwR && bwRT && bwLT) {
+      // 遠景尖塔廓線
+      for (const [tx1, tx2, tx3] of [[-4.1, -3.65, -3.4], [3.4, 3.65, 4.1], [-2.15, -1.85, -1.6], [1.6, 1.85, 2.15]]) {
+        polyFill([
+          proj(tx1, HALL.wallH + 0.7, HALL.endZ + 0.08),
+          proj(tx2, HALL.wallH + 1.85, HALL.endZ + 0.08),
+          proj(tx3, HALL.wallH + 0.7, HALL.endZ + 0.08)
+        ], '#0d0509', '#2d1520', 1.2);
+      }
+
+      const wGrad = ctx.createLinearGradient(0, bwLT.y, 0, bwL.y);
+      wGrad.addColorStop(0.00, '#201119');
+      wGrad.addColorStop(0.55, '#140a10');
+      wGrad.addColorStop(1.00, '#0b0508');
+      polyFill([bwL, bwR, bwRT, bwLT], wGrad, '#090407', 2);
+
+      // 牆地交界陰影線 + 細金線（對齊 v2）
+      ctx.strokeStyle = '#080306'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(bwL.x, bwL.y); ctx.lineTo(bwR.x, bwR.y); ctx.stroke();
+      ctx.strokeStyle = 'rgba(212,168,79,0.22)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(bwL.x, bwL.y + 2); ctx.lineTo(bwR.x, bwR.y + 2); ctx.stroke();
+
+      // 頂部雕刻簷口與金箔飾條
+      const corB = proj(-HALL.halfW, HALL.wallH + 0.56, HALL.endZ - 0.01);
+      const corRB = proj(HALL.halfW, HALL.wallH + 0.56, HALL.endZ - 0.01);
+      if (corB && corRB) {
+        polyFill([bwLT, bwRT, corRB, corB], '#2d1922', '#090407', 1.6);
+        const goldG = ctx.createLinearGradient(0, corB.y, 0, corB.y + 5);
+        goldG.addColorStop(0, '#fde68a');
+        goldG.addColorStop(0.5, '#d4a84f');
+        goldG.addColorStop(1, '#8c6422');
+        ctx.fillStyle = goldG;
+        ctx.globalAlpha = 0.65;
+        ctx.fillRect(corB.x, corB.y, corRB.x - corB.x, Math.max(2, bwL.s * 0.08));
+        ctx.globalAlpha = 1;
+      }
+
+      // 極低對比橫向石磚接縫
+      for (const hy of [1.2, 2.2, 3.2, 4.2, 5.2, 6.2]) {
+        const a = proj(-HALL.halfW, hy, HALL.endZ - 0.005);
+        const b = proj(HALL.halfW, hy, HALL.endZ - 0.005);
+        if (a && b) {
+          ctx.strokeStyle = 'rgba(255,215,180,0.035)'; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          ctx.strokeStyle = 'rgba(5,2,4,0.48)'; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y + 1.5); ctx.lineTo(b.x, b.y + 1.5); ctx.stroke();
+        }
+      }
+
+      // 後景尖拱壁柱分隔（含微金受光邊）
+      for (const pxx of [-4.05, -2.82, -1.78, 1.78, 2.82, 4.05]) {
+        const pw = 0.09;
+        const pBL = proj(pxx - pw, 0, HALL.endZ - 0.015);
+        const pBR = proj(pxx + pw, 0, HALL.endZ - 0.015);
+        const pTR = proj(pxx + pw, HALL.wallH + 0.56, HALL.endZ - 0.015);
+        const pTL = proj(pxx - pw, HALL.wallH + 0.56, HALL.endZ - 0.015);
+        polyFill([pBL, pBR, pTR, pTL], '#1b0e14', '#080306', 1.2);
+        if (pBR && pTR && Math.abs(pxx) > 2.0) {
+          ctx.strokeStyle = 'rgba(212,168,79,0.22)';
+          ctx.lineWidth = 1.0;
+          const eX = pxx < 0 ? pBR.x : pBL.x;
+          ctx.beginPath(); ctx.moveTo(eX, pBR.y); ctx.lineTo(eX, pTR.y); ctx.stroke();
+        }
+      }
+    }
+
+    // 王座背牆四扇哥德三葉彩繪尖窗（完整對齊 v2 菱形＋尖拱細緻鉛條與深紅→熾金漸層）
+    const backWinDefs = [
+      { wx: -3.44, hw: 0.40, yTop: 4.52, yPeak: 5.55 },
+      { wx: -2.30, hw: 0.36, yTop: 4.35, yPeak: 5.26 },
+      { wx: 2.30, hw: 0.36, yTop: 4.35, yPeak: 5.26 },
+      { wx: 3.44, hw: 0.40, yTop: 4.52, yPeak: 5.55 }
+    ];
+    for (const wd of backWinDefs) {
+      const wx = wd.wx, hw = wd.hw, zW = HALL.endZ - 0.02;
+      // 外窗框石雕倒角
+      const o1 = proj(wx - hw - 0.07, 1.18, zW);
+      const o2 = proj(wx + hw + 0.07, 1.18, zW);
+      const o3 = proj(wx + hw + 0.07, wd.yTop + 0.04, zW);
+      const o4 = proj(wx, wd.yPeak + 0.16, zW);
+      const o5 = proj(wx - hw - 0.07, wd.yTop + 0.04, zW);
+      if (o1 && o2 && o3 && o4 && o5) {
+        ctx.fillStyle = '#0c0508';
+        ctx.strokeStyle = '#3c222d';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(o1.x, o1.y); ctx.lineTo(o2.x, o2.y); ctx.lineTo(o3.x, o3.y);
+        ctx.quadraticCurveTo(o3.x, o4.y, o4.x, o4.y);
+        ctx.quadraticCurveTo(o5.x, o4.y, o5.x, o5.y);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+
+      const p1 = proj(wx - hw, 1.26, zW);
+      const p2 = proj(wx + hw, 1.26, zW);
+      const p3 = proj(wx + hw, wd.yTop, zW);
+      const p4 = proj(wx, wd.yPeak, zW);
+      const p5 = proj(wx - hw, wd.yTop, zW);
+      if (p1 && p2 && p3 && p4 && p5) {
+        const gg = ctx.createLinearGradient(0, p4.y, 0, p1.y);
+        gg.addColorStop(0.00, `rgba(225, 29, 72, ${0.72 + lockSurge * 0.20})`);
+        gg.addColorStop(0.42, `rgba(190, 18, 60, ${0.52 + lockSurge * 0.16})`);
+        gg.addColorStop(0.76, `rgba(159, 18, 57, ${0.46 + lockSurge * 0.10})`);
+        gg.addColorStop(1.00, `rgba(245, 158, 11, ${0.44 + lockSurge * 0.10})`);
+
+        ctx.fillStyle = gg;
+        ctx.strokeStyle = '#0e0609';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.lineTo(p3.x, p3.y);
+        ctx.quadraticCurveTo(p3.x, p4.y, p4.x, p4.y);
+        ctx.quadraticCurveTo(p5.x, p4.y, p5.x, p5.y);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+
+        // 鉛條玫瑰花窗 + 菱形／尖拱格紋
+        const lwM = Math.max(0.9, p1.s * 0.022);
+        const lwF = Math.max(0.6, lwM * 0.62);
+        const pcB = proj(wx, 1.26, zW);
+        const pLB = proj(wx - hw * 0.5, 1.26, zW), pLT = proj(wx - hw * 0.5, wd.yTop - 0.12, zW);
+        const pRB = proj(wx + hw * 0.5, 1.26, zW), pRT = proj(wx + hw * 0.5, wd.yTop - 0.12, zW);
+
+        ctx.strokeStyle = '#14080d';
+        ctx.lineWidth = lwM;
+        ctx.beginPath();
+        if (pcB) { ctx.moveTo(pcB.x, pcB.y); ctx.lineTo(p4.x, p4.y); }
+        for (const yt of [2.05, 2.95, 3.82]) {
+          const a = proj(wx - hw, yt, zW), b = proj(wx + hw, yt, zW);
+          if (a && b) { ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); }
+        }
+        ctx.stroke();
+
+        ctx.lineWidth = lwF;
+        ctx.beginPath();
+        if (pLB && pLT) { ctx.moveTo(pLB.x, pLB.y); ctx.lineTo(pLT.x, pLT.y); }
+        if (pRB && pRT) { ctx.moveTo(pRB.x, pRB.y); ctx.lineTo(pRT.x, pRT.y); }
+        for (const [yL, yH] of [[3.82, 4.44], [2.95, 3.56]]) {
+          const a = proj(wx - hw, yL, zW), m = proj(wx, yH, zW), b = proj(wx + hw, yL, zW);
+          if (a && m && b) { ctx.moveTo(a.x, a.y); ctx.lineTo(m.x, m.y); ctx.lineTo(b.x, b.y); }
+        }
+        ctx.stroke();
+
+        // 窗頂玫瑰圓花（金內環）
+        const roseP = proj(wx, wd.yTop + 0.34, zW);
+        if (roseP) {
+          const rr = Math.max(2.2, roseP.s * (hw > 0.38 ? 0.15 : 0.13));
+          ctx.strokeStyle = '#14080d'; ctx.lineWidth = lwM;
+          ctx.beginPath(); ctx.arc(roseP.x, roseP.y, rr, 0, Math.PI * 2); ctx.stroke();
+          ctx.strokeStyle = 'rgba(253,230,138,0.48)'; ctx.lineWidth = lwF;
+          ctx.beginPath(); ctx.arc(roseP.x, roseP.y, rr * 0.42, 0, Math.PI * 2); ctx.stroke();
+        }
+
+        // 窗台石基
+        const s1 = proj(wx - hw - 0.10, 1.12, zW - 0.01);
+        const s2 = proj(wx + hw + 0.10, 1.12, zW - 0.01);
+        const s3 = proj(wx + hw + 0.10, 1.26, zW - 0.01);
+        const s4 = proj(wx - hw - 0.10, 1.26, zW - 0.01);
+        polyFill([s1, s2, s3, s4], '#2c1922', '#090407', 1.2);
+      }
+    }
+
+    // 6. 中央巨型王座拱門（對齊 v2 外石框 + 內景縱深漸層 + 金邊內拱 + 頂端終焉徽章）
+    const archL = proj(-1.72, 0.45, HALL.endZ - 0.05);
+    const archR = proj(1.72, 0.45, HALL.endZ - 0.05);
+    const archML = proj(-1.72, 4.25, HALL.endZ - 0.05);
+    const archMR = proj(1.72, 4.25, HALL.endZ - 0.05);
+    const archPeak = proj(0, 6.25, HALL.endZ - 0.05);
+    if (archL && archR && archML && archMR && archPeak) {
+      // 外石框
+      const aoL = proj(-1.86, 0.45, HALL.endZ - 0.04);
+      const aoR = proj(1.86, 0.45, HALL.endZ - 0.04);
+      const aoML = proj(-1.86, 4.28, HALL.endZ - 0.04);
+      const aoMR = proj(1.86, 4.28, HALL.endZ - 0.04);
+      const aoPeak = proj(0, 6.48, HALL.endZ - 0.04);
+      if (aoL && aoR && aoML && aoMR && aoPeak) {
+        ctx.fillStyle = '#1e1017';
+        ctx.strokeStyle = '#090407';
+        ctx.lineWidth = Math.max(1.8, aoL.s * 0.08);
+        ctx.beginPath();
+        ctx.moveTo(aoL.x, aoL.y); ctx.lineTo(aoML.x, aoML.y);
+        ctx.quadraticCurveTo(aoML.x, aoPeak.y, aoPeak.x, aoPeak.y);
+        ctx.quadraticCurveTo(aoMR.x, aoPeak.y, aoMR.x, aoMR.y);
+        ctx.lineTo(aoR.x, aoR.y); ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+
+      // 拱門內景縱深漸層（#2a0c18 → #11060b → #060204）
+      const aMid = (archL.x + archR.x) * 0.5;
+      const aH = archL.y - archPeak.y;
+      const aDepth = ctx.createRadialGradient(aMid, archPeak.y + aH * 0.38, aH * 0.04, aMid, archPeak.y + aH * 0.45, aH * 0.72);
+      aDepth.addColorStop(0.00, '#2a0c18');
+      aDepth.addColorStop(0.56, '#11060b');
+      aDepth.addColorStop(1.00, '#060204');
+      ctx.fillStyle = aDepth;
+      ctx.strokeStyle = '#52303c';
+      ctx.lineWidth = Math.max(1.8, archL.s * 0.055);
+      ctx.beginPath();
+      ctx.moveTo(archL.x, archL.y);
+      ctx.lineTo(archML.x, archML.y);
+      ctx.quadraticCurveTo(archML.x, archPeak.y, archPeak.x, archPeak.y);
+      ctx.quadraticCurveTo(archMR.x, archPeak.y, archMR.x, archMR.y);
+      ctx.lineTo(archR.x, archR.y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // 金邊內拱 + 極細緋紅內襯
+      const aiL = proj(-1.54, 0.45, HALL.endZ - 0.06);
+      const aiR = proj(1.54, 0.45, HALL.endZ - 0.06);
+      const aiML = proj(-1.54, 4.18, HALL.endZ - 0.06);
+      const aiMR = proj(1.54, 4.18, HALL.endZ - 0.06);
+      const aiPeak = proj(0, 6.02, HALL.endZ - 0.06);
+      if (aiL && aiR && aiML && aiMR && aiPeak) {
+        ctx.strokeStyle = `rgba(212,168,79,${0.72 + lockSurge * 0.24})`;
+        ctx.lineWidth = Math.max(1.0, aiL.s * 0.032);
+        ctx.beginPath();
+        ctx.moveTo(aiL.x, aiL.y); ctx.lineTo(aiML.x, aiML.y);
+        ctx.quadraticCurveTo(aiML.x, aiPeak.y, aiPeak.x, aiPeak.y);
+        ctx.quadraticCurveTo(aiMR.x, aiPeak.y, aiMR.x, aiMR.y);
+        ctx.lineTo(aiR.x, aiR.y); ctx.stroke();
+
+        ctx.strokeStyle = `rgba(244,63,94,${0.28 + lockSurge * 0.26})`;
+        ctx.lineWidth = Math.max(0.7, aiL.s * 0.018);
+        const arL = proj(-1.44, 0.45, HALL.endZ - 0.06);
+        const arR = proj(1.44, 0.45, HALL.endZ - 0.06);
+        const arML = proj(-1.44, 4.12, HALL.endZ - 0.06);
+        const arMR = proj(1.44, 4.12, HALL.endZ - 0.06);
+        const arPeak = proj(0, 5.88, HALL.endZ - 0.06);
+        if (arL && arR && arML && arMR && arPeak) {
+          ctx.beginPath();
+          ctx.moveTo(arL.x, arL.y); ctx.lineTo(arML.x, arML.y);
+          ctx.quadraticCurveTo(arML.x, arPeak.y, arPeak.x, arPeak.y);
+          ctx.quadraticCurveTo(arMR.x, arPeak.y, arMR.x, arMR.y);
+          ctx.lineTo(arR.x, arR.y); ctx.stroke();
+        }
+      }
+
+      // 拱門頂端終焉菱形徽章（對齊 v2）
+      const emP = proj(0, 6.08, HALL.endZ - 0.07);
+      if (emP) {
+        const er = Math.max(3, emP.s * 0.14);
+        ctx.strokeStyle = 'rgba(212,168,79,0.80)';
+        ctx.lineWidth = Math.max(0.9, emP.s * 0.022);
+        ctx.beginPath(); ctx.moveTo(emP.x, emP.y - er * 2.2); ctx.lineTo(emP.x, emP.y + er * 2.0); ctx.stroke();
+        ctx.fillStyle = '#2d0c18';
+        ctx.strokeStyle = '#fde68a';
+        ctx.lineWidth = Math.max(1.0, emP.s * 0.024);
+        ctx.beginPath();
+        ctx.moveTo(emP.x, emP.y - er * 1.4);
+        ctx.lineTo(emP.x + er * 0.85, emP.y);
+        ctx.lineTo(emP.x, emP.y + er * 1.4);
+        ctx.lineTo(emP.x - er * 0.85, emP.y);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+    }
+
+    const astroP = proj(0, 3.68, HALL.endZ - 0.08);
+    if (astroP) {
+      const astroR = astroP.s * (2.05 + lockSurge * 0.14);
+      drawAstrolabe(astroP.x, astroP.y, astroR, t, lockSurge, lowPowerMode);
+    }
+
+    // 6b. 四扇背牆彩繪尖窗斜射進大殿的體積光束（對齊 v2 漸層與微幅擺動）
+    const rayShift = Math.sin(t * 0.58) * 0.16;
+    const rayBaseA = 0.085 + 0.055 * lockSurge;
+    const drawVolRay = (xTopL, xTopR, xBotL, xBotR, flip) => {
+      const sh = flip ? -rayShift : rayShift;
+      const r1 = proj(xTopL + sh * 0.3, 5.15, HALL.endZ - 0.05);
+      const r2 = proj(xTopR + sh * 0.3, 5.15, HALL.endZ - 0.05);
+      const r3 = proj(xBotR + sh, 0.05, 13.8);
+      const r4 = proj(xBotL + sh, 0.05, 13.8);
+      if (!r1 || !r2 || !r3 || !r4) return;
+      const rg = ctx.createLinearGradient(0, r1.y, 0, Math.max(r3.y, r4.y));
+      rg.addColorStop(0.00, `rgba(251,191,36,${rayBaseA * 1.18})`);
+      rg.addColorStop(0.45, `rgba(225,29,72,${rayBaseA * 0.72})`);
+      rg.addColorStop(1.00, 'rgba(225,29,72,0)');
+      polyFill([r1, r2, r3, r4], rg);
+    };
+    drawVolRay(-3.84, -3.04, -2.52, -1.26, false);
+    drawVolRay(-2.66, -1.94, -1.68, -0.78, false);
+    drawVolRay(1.94, 2.66, 0.78, 1.68, true);
+    drawVolRay(3.04, 3.84, 1.26, 2.52, true);
+
+    // 7. 黑曜石王座三階高台（對齊 v2 階緣金線與色階 #1e1017 / #26141d / #2e1923）
+    const steps = [
+      { hw: 2.85, h: 0.30, zF: 15.65, zB: 18.8, col: '#1e1017', lip: 'rgba(212,168,79,0.52)' },
+      { hw: 2.25, h: 0.61, zF: 16.32, zB: 18.8, col: '#26141d', lip: 'rgba(253,230,138,0.45)' },
+      { hw: 1.68, h: 0.92, zF: 16.95, zB: 18.8, col: '#2e1923', lip: 'rgba(253,230,138,0.55)' }
+    ];
+    for (const st of steps) {
+      const y0 = st.h - 0.31;
+      polyFill([
+        proj(-st.hw, y0, st.zF),
+        proj(st.hw, y0, st.zF),
+        proj(st.hw, st.h, st.zF),
+        proj(-st.hw, st.h, st.zF)
+      ], st.col, '#090407', 1.4);
+      polyFill([
+        proj(-st.hw, st.h, st.zF),
+        proj(st.hw, st.h, st.zF),
+        proj(st.hw, st.h, st.zB),
+        proj(-st.hw, st.h, st.zB)
+      ], '#1c1016', st.lip, 1.2);
+    }
+
+    // 黑曜石密文王座（對齊 v2 尖刺冠翼、內背框、冠頂寶石、猩紅脊光與座墊）
+    const thB1 = proj(-0.68, 0.92, 18.18);
+    const thB2 = proj(0.68, 0.92, 18.18);
+    const thM2 = proj(0.56, 2.75, 18.18);
+    const thPeak = proj(0, 3.26, 18.18);
+    const thM1 = proj(-0.56, 2.75, 18.18);
+    polyFill([thB1, thB2, thM2, thPeak, thM1], '#160a10', '#b98b3c', 1.9);
+
+    // 內背面板
+    polyFill([
+      proj(-0.50, 0.92, 18.17),
+      proj(0.50, 0.92, 18.17),
+      proj(0.41, 2.58, 18.17),
+      proj(0, 2.98, 18.17),
+      proj(-0.41, 2.58, 18.17)
+    ], '#211019', 'rgba(253,230,138,0.28)', 1.1);
+
+    // 尖刺冠翼
+    polyFill([proj(-0.72, 2.50, 18.17), proj(-0.92, 3.12, 18.17), proj(-0.56, 2.75, 18.17)], '#1b0c14', '#b98b3c', 1.5);
+    polyFill([proj(0.72, 2.50, 18.17), proj(0.92, 3.12, 18.17), proj(0.56, 2.75, 18.17)], '#1b0c14', '#b98b3c', 1.5);
+
+    // 王座頂端寶石
+    polyFill([
+      proj(0, 3.58, 18.16),
+      proj(0.13, 3.26, 18.16),
+      proj(0, 3.00, 18.16),
+      proj(-0.13, 3.26, 18.16)
+    ], '#be123c', '#fde68a', 1.3);
+
+    // 椅背中央猩紅脊光與座墊
+    const tv1 = proj(0, 1.02, 18.15);
+    const tv2 = proj(0, 2.92, 18.15);
+    if (tv1 && tv2) {
+      ctx.strokeStyle = `rgba(244, 63, 94, ${0.72 + lockSurge * 0.24})`;
+      ctx.lineWidth = Math.max(1.2, tv1.s * 0.042);
+      ctx.beginPath(); ctx.moveTo(tv1.x, tv1.y); ctx.lineTo(tv2.x, tv2.y); ctx.stroke();
+    }
+    polyFill([
+      proj(-0.46, 0.98, 18.14),
+      proj(0.46, 0.98, 18.14),
+      proj(0.46, 1.18, 18.14),
+      proj(-0.46, 1.18, 18.14)
+    ], '#4c0d1b', '#b98b3c', 1.2);
+
+    // 8. 兩側彩繪尖窗（由遠至近）
+    const winLight = 0.78 + 0.22 * smoothstep(0.0, 1.4, t) + lockSurge * 0.16;
+    for (let i = HALL.windowZs.length - 1; i >= 0; i--) {
+      const wz = HALL.windowZs[i];
+      if (wz < cam.z + 0.25) continue;
+      drawStainedWindow(proj, -1, wz, winLight);
+      drawStainedWindow(proj, 1, wz, winLight);
+    }
+
+    // 9. 哥德尖拱天井（由遠至近）
+    for (let i = HALL.pillarZs.length - 1; i >= 0; i--) {
+      const az = HALL.pillarZs[i];
+      if (az < cam.z + 0.65) continue;
+      drawCeilingArch(proj, az);
+    }
+
+    // 10. 黑曜石巨柱＋皇室旗幟＋祭壇火盆（由遠至近正確遮擋）
+    for (let i = HALL.pillarZs.length - 1; i >= 0; i--) {
+      const pz = HALL.pillarZs[i];
+      if (pz > cam.z + 0.45) {
+        drawPillar(proj, -1, pz, t, lockSurge);
+        drawPillar(proj, 1, pz, t, lockSurge);
+      }
+      const bz = HALL.brazierZs[i];
+      if (bz !== undefined && bz > cam.z + 0.45) {
+        const igniteBase = 0.28 + i * 0.42;
+        const igniteTime = Math.min(igniteBase, 2.35 + (i % 2) * 0.12);
+        drawBrazier(proj, -3.22, bz, t, igniteTime, -1);
+        drawBrazier(proj, 3.22, bz, t, igniteTime, 1);
+      }
+    }
+
+    // 10b. 體積光束內逆光微塵閃點（對齊 v2 dust）
+    if (!lowPowerMode) {
+      ctx.fillStyle = '#fef08a';
+      for (let i = 0; i < DUST_POOL.length; i++) {
+        const d = DUST_POOL[i];
+        if (d.z <= cam.z + 0.5) continue;
+        const dx = d.baseX + Math.sin(t * 0.55 + d.phase) * 0.22 + d.driftX * (t % 3.0);
+        const dy = d.baseY + Math.cos(t * 0.48 + d.phase) * 0.16 + d.driftY * (t % 3.0);
+        const p = proj(dx, dy, d.z);
+        if (!p) continue;
+        const a = (0.14 + 0.24 * (0.5 + 0.5 * Math.sin(t * 2.2 + d.phase))) * smoothstep(0.1, 1.3, t);
+        ctx.globalAlpha = a;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, Math.max(0.8, d.r * clamp(p.s * 0.0085, 0.7, 1.5)), 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // 11. 銳利菱形火核火星餘燼（對齊 v2：柔暈襯底 + 動態傾斜拉長菱形火核）
+    const emberLimit = lowPowerMode ? 28 : EMBER_POOL.length;
+    for (let i = 0; i < emberLimit; i++) {
+      const e = EMBER_POOL[i];
+      const ez = e.z;
+      if (ez <= cam.z + 0.4) continue;
+      let ex, ey;
+      if (e.fromBrazier) {
+        const bIdx = i % HALL.brazierZs.length;
+        const igniteTime = Math.min(0.28 + bIdx * 0.42, 2.35 + (bIdx % 2) * 0.12);
+        if (t < igniteTime + 0.1) continue;
+        const age = (e.yBase + (t - igniteTime) * e.speedY) % 2.85;
+        ey = 1.62 + age;
+        ex = e.side * 3.22 + e.bxOff + Math.sin(t * e.swayFreq + e.phase) * e.swayAmp;
+      } else {
+        ey = (e.yBase + t * e.speedY) % 5.6;
+        ex = e.x + Math.sin(t * e.swayFreq + e.phase) * e.swayAmp;
+      }
+      const p = proj(ex, ey, ez);
+      if (!p) continue;
+      const l = clamp(p.s * 0.055 * e.size, 2.2, 11.5);
+      if (p.x < -30 || p.x > cssW + 30 || p.y < -30 || p.y > cssH + 30) continue;
+      const distA = clamp(1 - (ez - cam.z) / 19.5, 0.16, 1);
+      const a = e.alpha * distA * (0.55 + 0.45 * smoothstep(0.1, 1.2, t));
+      const isRed = e.crimson;
+
+      // 柔暈襯底
+      const haloR = l * 1.45;
+      const hg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, haloR);
+      hg.addColorStop(0.0, isRed ? `rgba(255,228,230,${a * 0.52})` : `rgba(254,249,195,${a * 0.52})`);
+      hg.addColorStop(0.35, isRed ? `rgba(244,63,94,${a * 0.28})` : `rgba(251,191,36,${a * 0.26})`);
+      hg.addColorStop(1.0, 'rgba(0,0,0,0)');
+      ctx.fillStyle = hg;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, haloR, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 銳利拉長菱形火核（依擺動略傾）
+      const tilt = Math.sin(t * e.swayFreq + e.phase) * 0.28;
+      const w = l * 0.28;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(tilt);
+      ctx.globalAlpha = Math.min(1, a * 1.15);
+      ctx.fillStyle = isRed ? '#ffe4e6' : '#fef9c3';
+      ctx.beginPath();
+      ctx.moveTo(0, -l * 0.72);
+      ctx.lineTo(w, 0);
+      ctx.lineTo(0, l * 0.62);
+      ctx.lineTo(-w, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 12. 升騰高解析密文聖紋符碼（對齊 v2 詞彙與銳利雙層發光質感）
+    const runeLimit = lowPowerMode ? 8 : RUNE_POOL.length;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (let i = 0; i < runeLimit; i++) {
+      const rn = RUNE_POOL[i];
+      if (rn.z <= cam.z + 1.0) continue;
+      const ry = 0.8 + ((rn.yBase - 0.8 + t * rn.speedY) % 5.1);
+      const rx = rn.x + Math.sin(t * 1.2 + rn.phase) * 0.14;
+      const p = proj(rx, ry, rn.z);
+      if (!p) continue;
+      const fs = Math.round(clamp(p.s * 0.19, 9, 22));
+      if (fs < 9 || p.x < -60 || p.x > cssW + 60) continue;
+      const edgeFade = Math.min(1, Math.min((ry - 0.8) / 0.65, (5.9 - ry) / 0.65));
+      const a = rn.alpha * edgeFade * clamp(1 - (rn.z - cam.z) / 17.5, 0.12, 1) * (0.48 + 0.52 * lockSurge);
+      if (a <= 0.02) continue;
+
+      ctx.save();
+      ctx.font = `700 ${fs}px Consolas, "JetBrains Mono", "Courier New", monospace`;
+      ctx.globalAlpha = a;
+      if (!lowPowerMode) {
+        ctx.shadowColor = rn.crimson ? 'rgba(244,63,94,0.65)' : 'rgba(217,119,6,0.55)';
+        ctx.shadowBlur = 7;
+      }
+      ctx.fillStyle = rn.crimson ? '#fda4af' : '#f3d284';
+      ctx.fillText(rn.glyph, p.x, p.y);
+      if (!lowPowerMode) {
+        ctx.shadowBlur = 0;
+        ctx.fillText(rn.glyph, p.x, p.y);
+      }
+      ctx.restore();
+    }
+
+    // 恢復 roll transform
+    ctx.restore();
+
+    // 12. 同步 DOM 疊層：Boss 立繪精確貼合王座台階
+    syncBossLayer(proj, t, lockSurge);
+    syncDoorsAndOverlays(t, lockSurge, cam);
+  }
+
+  function syncBossLayer(proj, t, lockSurge) {
+    const footP = proj(0, HALL.bossFootY, HALL.bossZ);
+    const headP = proj(0, HALL.bossFootY + 2.86, HALL.bossZ);
+    if (!footP || !headP) {
+      bossWrap.style.opacity = '0';
+      return;
+    }
+
+    const hPx = clamp(footP.y - headP.y, 40, cssH * 0.92);
+    // boss_lee.png 原始比例 400x470 (0.851)
+    const wPx = hPx * (400 / 470);
+    const hover = lowPowerMode ? 0 : Math.sin(t * 2.15) * 3.2;
+
+    bossWrap.style.width = `${wPx.toFixed(1)}px`;
+    bossWrap.style.height = `${hPx.toFixed(1)}px`;
+    bossWrap.style.left = `${footP.x.toFixed(1)}px`;
+    bossWrap.style.top = `${(footP.y - hPx + hover).toFixed(1)}px`;
+    bossWrap.style.transform = `translate(-50%, 0)`;
+
+    // 逆光剪影漸入 → 抵近後清楚顯現威壓輪廓，控制高光避免白衣刺眼
+    const presence = smoothstep(0.18, 0.95, t);
+    const reveal = smoothstep(2.65, 3.55, t);
+    bossWrap.style.opacity = presence.toFixed(3);
+
+    const brightness = lowPowerMode ? lerp(0.58, 0.92, reveal) : lerp(0.24, 0.90, reveal);
+    const contrast = lowPowerMode ? 1.0 : lerp(1.36, 1.12, reveal);
+    const saturate = lowPowerMode ? 1.0 : lerp(0.72, 0.92, reveal);
+    const dropGlow = reveal > 0.12
+      ? ` drop-shadow(0 0 ${Math.round(8 + lockSurge * 20)}px rgba(225, 29, 72, ${(0.38 + lockSurge * 0.36).toFixed(2)}))`
+      : '';
+    bossImg.style.filter = `brightness(${brightness.toFixed(3)}) contrast(${contrast.toFixed(3)}) saturate(${saturate.toFixed(3)})${dropGlow}`;
+
+    // 背後緋紅光暈
+    bossHalo.style.opacity = (0.20 + lockSurge * 0.72).toFixed(3);
+
+    // 紅金密文掃描波紋（3.05s ~ 3.85s 由下往上掠過全身）
+    if (!lowPowerMode && t >= 3.05 && t <= 3.85) {
+      const sp = invLerp(3.05, 3.85, t);
+      bossScan.style.opacity = (Math.sin(sp * Math.PI) * 0.88).toFixed(3);
+      bossScan.style.top = `${lerp(88, -10, easeOutCubic(sp)).toFixed(1)}%`;
+    } else {
+      bossScan.style.opacity = '0';
+    }
+
+    // 極短暫（~0.24s）非劇透覺醒剪影閃現：在主立繪後方放大昇起紅金幻影輪廓
+    if (!lowPowerMode && t >= 3.44 && t <= 3.74) {
+      const fp = invLerp(3.44, 3.74, t);
+      const pulse = Math.pow(Math.sin(fp * Math.PI), 0.72);
+      bossFlashLayer.style.opacity = (pulse * 0.78).toFixed(3);
+      bossFlashLayer.style.transform = `translateY(${(-pulse * 12).toFixed(1)}px) scale(${(1.06 + pulse * 0.12).toFixed(3)})`;
+    } else {
+      bossFlashLayer.style.opacity = '0';
+    }
+  }
+
+  function syncDoorsAndOverlays(t, lockSurge, cam) {
+    // 0.0s ~ 1.15s 密文巨門解鎖推開
+    if (t >= 1.25) {
+      doorsEl.style.display = 'none';
+    } else {
+      doorsEl.style.display = 'block';
+      const openP = easeInOutCubic(invLerp(0.10, 1.15, t));
+      // 0.0s~0.14s 微幅震顫裂隙
+      const crack = smoothstep(0.0, 0.14, t) * 1.4;
+      const shiftPct = openP * 104 + crack;
+      const jitter = (!lowPowerMode && t > 0.03 && t < 0.18)
+        ? Math.sin(t * 140) * 1.6 * (1 - invLerp(0.03, 0.18, t))
+        : 0;
+
+      doorLeftEl.style.transform = `translate3d(${(-shiftPct).toFixed(2)}%, ${jitter.toFixed(2)}px, 0)`;
+      doorRightEl.style.transform = `translate3d(${shiftPct.toFixed(2)}%, ${(-jitter).toFixed(2)}px, 0)`;
+
+      // 門縫溢出光帶
+      const glowW = lerp(18, Math.max(cssW * 0.42, 260), easeOutCubic(openP));
+      const glowA = Math.sin(clamp(t / 1.15) * Math.PI) * 0.92;
+      doorGlowEl.style.width = `${glowW.toFixed(0)}px`;
+      doorGlowEl.style.opacity = glowA.toFixed(3);
+    }
+
+    // 蝕月頂光光束（2.2s 後緩緩灑落）
+    const beamA = smoothstep(2.1, 3.5, t) * (0.62 + lockSurge * 0.32);
+    beamEl.style.opacity = beamA.toFixed(3);
+
+    // 3.48s 鎖界對齊閃光（柔和脈衝避免洗白主體）
+    if (!lowPowerMode && t >= 3.42 && t <= 3.92) {
+      const fl = invLerp(3.42, 3.92, t);
+      const a = fl < 0.16 ? invLerp(0, 0.16, fl) : (1 - invLerp(0.16, 1, fl));
+      flashEl.style.opacity = (a * 0.36).toFixed(3);
+    } else {
+      flashEl.style.opacity = '0';
+    }
+
+    // 電影感黑邊：最後 0.35s 俐落收合至戰鬥畫面視野
+    const barClose = easeInOutCubic(invLerp(4.65, 5.0, t));
+    barTopEl.style.transform = `translate3d(0, ${(-barClose * 100).toFixed(1)}%, 0)`;
+    barBottomEl.style.transform = `translate3d(0, ${(barClose * 100).toFixed(1)}%, 0)`;
+    barTopEl.style.opacity = (1 - barClose * 0.95).toFixed(3);
+    barBottomEl.style.opacity = (1 - barClose * 0.95).toFixed(3);
+
+    // 稱號橫幅（4.10s ~ 5.0s）
+    const titleIn = easeOutExpo(invLerp(4.08, 4.48, t));
+    const ruleSpread = easeOutCubic(invLerp(4.05, 4.46, t));
+
+    if (t < 4.04) {
+      titleEl.style.opacity = '0';
+    } else {
+      titleEl.style.opacity = titleIn.toFixed(3);
+      const ty = lerp(18, 0, titleIn);
+      titleEl.style.transform = `translateX(-50%) translateY(${ty.toFixed(1)}px) scale(${lerp(0.95, 1.0, titleIn).toFixed(3)})`;
+      ruleTopEl.style.transform = `scaleX(${ruleSpread.toFixed(3)})`;
+      ruleBottomEl.style.transform = `scaleX(${ruleSpread.toFixed(3)})`;
+    }
+  }
+
+  return {
+    duration: DURATION_SEC,
+    renderAt,
+    setLowPower(enabled) {
+      lowPowerMode = enabled;
+      overlayEl.classList.toggle('is-low-power', enabled);
+    },
+    release() { canvas.width = canvas.height = 1; }
+  };
+}
+
+function stopLeeChamberIntro() {
+  leeChamberIntro?.finish(false);
+}
+
+function skipLeeChamberIntro() {
+  leeChamberIntro?.reveal();
+}
+
+function playLeeChamberIntro({ token = actionToken, lowPower = leeLowPowerMode() } = {}) {
+  stopLeeChamberIntro();
+  const combat = G?.combat;
+  const screen = document.getElementById('scr-combat');
+  const overlay = document.getElementById('lee-chamber-intro-overlay');
+  const valid = () => token === actionToken && G?.combat === combat && !combat?._mpCombatEnded
+    && currentScreenId === 'scr-combat';
+  return new Promise(resolve => {
+    let raf = 0, timer = 0, lastFrame = 0;
+    const run = leeChamberIntro = {
+      playing: true,
+      finish(ok) {
+        if (leeChamberIntro !== run) return;
+        leeChamberIntro = null;
+        cancelAnimationFrame(raf);
+        clearTimeout(timer);
+        overlay.classList.add('is-hidden');
+        overlay.classList.remove('is-fading', 'is-low-power');
+        screen.classList.remove('lee-intro-combat-fade', 'is-revealing');
+        leeChamberController?.release();
+        if (!ok) {
+          if (MP.introWaiter?.combat === combat) MP.introWaiter.finish(false);
+          if (G?.combat === combat && !combat?._mpCombatEnded) isBusy = false;
+        }
+        resolve(ok);
+      },
+      reveal() {
+        if (leeChamberIntro !== run || !run.playing) return;
+        if (!valid()) return run.finish(false);
+        run.playing = false;
+        clearTimeout(timer);
+        overlay.classList.add('is-fading');
+        screen.classList.add('is-revealing');
+        timer = setTimeout(() => run.finish(valid()), 540);
+      }
+    };
+
+    const start = performance.now();
+    const tick = now => {
+      if (leeChamberIntro !== run) return;
+      if (!valid()) return run.finish(false);
+      raf = requestAnimationFrame(tick);
+      if (!run.playing || (lowPower && now - lastFrame < 30)) return;
+      lastFrame = now;
+      try {
+        const t = (now - start) / 1000;
+        leeChamberController.renderAt(t);
+        if (t >= leeChamberController.duration) run.reveal();
+      } catch (err) {
+        console.warn('王座殿動畫無法繪製', err);
+        run.reveal();
+      }
+    };
+    try {
+      overlay.classList.remove('is-hidden');
+      leeChamberController ??= createLeeChamberIntroController(overlay);
+      leeChamberController.setLowPower(lowPower);
+      leeChamberController.renderAt(0);
+      raf = requestAnimationFrame(tick);
+      // 背景分頁可能暫停 RAF，仍須讓隊友收到就緒訊息。
+      timer = setTimeout(run.reveal, leeChamberController.duration * 1000);
+    } catch (err) {
+      console.warn('略過王座殿動畫', err);
+      run.finish(valid());
+    }
+  });
 }
 
 async function playWangFinalBossIntro(boss, token) {
@@ -28880,6 +32334,7 @@ function showEnemyHoverInfo(e, unitEl) {
   if (e.intangible > 0) cards.push({ title: '無實體', icon: eTipIco('intangible'), body: `當前回合受到的所有傷害均降為 <span class="hl-b">1</span>（剩餘 <span class="hl-b">${e.intangible}</span> 回合，回合結束減少 1 層）。` });
   if (e.artifact > 0) cards.push({ title: '人工製品', icon: eTipIco('artifact'), body: `可抵禦接下來 <span class="hl-b">${e.artifact}</span> 次負面狀態。` });
   if (e.vuln > 0) cards.push({ title: '易傷', icon: eTipIco('vuln'), body: `受到的攻擊傷害增加 <span class="hl-b">50%</span>（剩餘 <span class="hl-b">${e.vuln}</span> 回合）。` });
+  if (e.coopMark > 0) cards.push({ title: '協同標記', icon: '🎯', body: `剩餘 ${e.coopMark} 層。每次攻擊消耗 1 層，攻擊者獲得 3 點格擋。` });
   if (e.poison > 0) cards.push({ title: '侵蝕', icon: eTipIco('poison'), body: `行動前受到 <span class="hl-b">${e.poison}</span> 點穿透傷害，隨後減少 1 層。` });
   if (e.weak > 0) cards.push({ title: '虛弱', icon: eTipIco('weak'), body: `造成的攻擊傷害減少 <span class="hl-b">25%</span>（剩餘 <span class="hl-b">${e.weak}</span> 回合）。` });
   if (e.invincibleCap > 0) cards.push({ title: '終焉鎖界', icon: eTipIco('invincible'), body: `每回合最多承受 <span class="hl-b">${e.invincibleCap}</span> 點生命傷害（本回合尚可承受 <span class="hl-y">${Math.max(0, e.invincibleLeft)}</span> 點）。` });
@@ -29188,7 +32643,7 @@ function mpHostBlockBroken(C, e, breakerId, breakerName) {
 function hitEnemy(e, dmg, ignoreBlock = false, isAttack = false, includesWeakBonus = false, vfxStyle = 'slash', killClaim = null) {
   if (!e || e.hp <= 0 || e.escaped) return;
   const mpSnap = (G && G.isMultiplayer && MP.connected && !MP.applyingRemote)
-    ? { hp: e.hp, block: e.block, safety: e.safetyCode || 0, inv: e.invincibleLeft || 0, str: e.str || 0, killClaim }
+    ? { hp: e.hp, block: e.block, safety: e.safetyCode || 0, inv: e.invincibleLeft || 0, str: e.str || 0, attackHit: isAttack && dmg > 0, killClaim }
     : null;
   const el = document.getElementById('enemy-' + e.uid);
   if (isAttack && G && G.combat && G.combat.powerDesPivotBlock > 0) {
@@ -29284,7 +32739,7 @@ function hitEnemy(e, dmg, ignoreBlock = false, isAttack = false, includesWeakBon
           if (other !== e && other.hp > 0 && !other._eclipseAwakened &&
               (other.id === 'en_hc_boss_twin_sun' || other.id === 'en_hc_boss_twin_moon')) {
             other._eclipseAwakened = true;
-            other.weak = other.vuln = other.poison = 0;
+            other.weak = other.vuln = other.coopMark = other.poison = 0;
             other.str += 2;
             const shield = scaleEnemyBlock(other, 14);
             other.block += shield;
@@ -29299,7 +32754,7 @@ function hitEnemy(e, dmg, ignoreBlock = false, isAttack = false, includesWeakBon
     }
     if (e.hp === 0 && e.behavior === 'boss_ddos' && (!G.isMultiplayer || MP.isHost || !MP.connected)) {
       const C = G.combat;
-      e.block = e.weak = e.vuln = e.poison = 0;
+      e.block = e.weak = e.vuln = e.coopMark = e.poison = 0;
       e.coreProtocol ??= G.ascension >= 4 ? 18 : 10;
       // 若在敵方行動中降至零血，從下個敵方回合才開始計算。
       e.coreBurstTurn = C.turnNum + 1 + Number(C.enemyTurnVuln !== null);
@@ -29426,6 +32881,7 @@ function damageRandomEnemy(C, damage, isAttack = false) {
 function gainPlayerBlock(C, amount) {
   if (amount <= 0) return;
   C.block += amount;
+  if (G?.isMultiplayer) mpCountStat('blockGained', amount);
   if (C.powerBlockDamage > 0) damageRandomEnemy(C, C.powerBlockDamage);
 }
 
@@ -29852,6 +33308,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
     }
     C.hand.splice(handIdx, 1);
     C.playedThisTurn++;
+    if (G.isMultiplayer) mpCountStat('cardsPlayed');
     shouldEcho = (C.aesEcho > 0 && C.aesEchoUsedThisTurn < C.aesEcho && card.type !== 'status' && card.type !== 'curse');
     if (shouldEcho) C.aesEchoUsedThisTurn++;
     gainPlayerBlock(C, C.powerTdesEternal);
@@ -30473,6 +33930,36 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
       popUnitText(document.getElementById('hero-unit'), `💚 勝後回復 +${healAmt}`, '#4ade80');
       break;
     }
+    case 'des_mp_trace':
+    case 'des_mp_breach':
+      if (target) applyEnemyDebuff(target, 'coopMark', (card.special === 'des_mp_trace' ? 2 : 3) + Number(!!card.upgraded));
+      if (card.special === 'des_mp_breach') mpBroadcastAllyCardEffect({ str: card.upgraded ? 3 : 2 }, card.name);
+      break;
+    case 'des_mp_net':
+      C.enemies.filter(isEnemyTargetable).forEach(e => applyEnemyDebuff(e, 'coopMark', card.upgraded ? 2 : 1));
+      break;
+    case 'tdes_mp_cover':
+      mpSupportLowest({ block: card.upgraded ? 14 : 10 }, card.name);
+      break;
+    case 'tdes_mp_escort':
+      mpSupportLowest({ dex: card.upgraded ? 3 : 2, artifact: 1 }, card.name);
+      break;
+    case 'tdes_mp_lifeline':
+      mpSupportLowest({ heal: card.upgraded ? 12 : 8, block: card.upgraded ? 18 : 14 }, card.name);
+      break;
+    case 'aes_mp_cache':
+      mpSupportLowest({ draw: card.upgraded ? 2 : 1, energy: 1 }, card.name);
+      break;
+    case 'aes_mp_conduit':
+      aesActions.push({ op: 'channel', node: 'key' });
+      if (card.upgraded) aesActions.push({ op: 'channel', node: 'key' });
+      mpBroadcastAllyCardEffect({ energy: 1, artifact: 1 }, card.name);
+      break;
+    case 'aes_mp_resonance':
+      C.aesFocus += card.upgraded ? 2 : 1;
+      aesActions.push({ op: 'channel', node: 'shift' });
+      mpBroadcastAllyCardEffect({ draw: 2, energy: card.upgraded ? 2 : 1 }, card.name);
+      break;
     case 'mp_des_relay_strike':
       if (mpTargetWasVuln) extraDrawAfter += 1;
       if (typeof mpBroadcastAllyCardEffect === 'function') mpBroadcastAllyCardEffect({ block: card.upgraded ? 7 : 5 }, card.name);
@@ -31374,7 +34861,7 @@ async function resolveEnemyActions(C, token, _mpEnemyActions = [], _mpPoisonTick
         if (!ok) return;
         const awOk = await playLeeAwakenAnimation(eEl, hEl, { hasDebuff: !MP.localDowned && !!(it.frail || it.vuln), cleanse: !!it.cleanse }, token);
         if (!awOk) return;
-        if (it.cleanse) e.weak = e.vuln = e.poison = 0;
+        if (it.cleanse) e.weak = e.vuln = e.coopMark = e.poison = 0;
         if (it.artifact) e.artifact += it.artifact;
       }
       if (!MP.localDowned && (it.frail || it.vuln)) {
@@ -31433,7 +34920,7 @@ async function resolveEnemyActions(C, token, _mpEnemyActions = [], _mpPoisonTick
           }
         });
       }
-      if (it.cleanse && it.skillName !== '終焉覺醒') e.weak = e.vuln = e.poison = 0;
+      if (it.cleanse && it.skillName !== '終焉覺醒') e.weak = e.vuln = e.coopMark = e.poison = 0;
       let hasteHealed = 0;
       if (it.healToHalf) {
         hasteHealed = Math.max(0, Math.min(e.maxHp, it.healToHalf) - e.hp);
@@ -31782,11 +35269,13 @@ async function endPlayerTurn(opts = {}) {
   const actions = [], poisonTicks = [];
   if (!await resolveEnemyActions(C, token, actions, poisonTicks)) return;
   if (G.isMultiplayer && MP.isHost && await mpFinishHostEnemyPhase(C, token)) return;
-  if (guest) {
+  if (guest && !MP.isHost) {
     const next = await mpWaitForHostRoundStart(token);
     if (token !== actionToken || G?.combat !== C || C._mpCombatEnded || next.ended) return;
     C.resolvingRound = false;
-    mpApplyRemoteEnemies(C.pendingEnemySync || next.enemies);
+    if (next.promoted) {
+      if (await mpFinishHostEnemyPhase(C, token)) return;
+    } else mpApplyRemoteEnemies(C.pendingEnemySync || next.enemies);
     C.pendingEnemySync = null;
     if (C._mpCombatEnded) return;
   }
@@ -32600,7 +36089,7 @@ function renderCombat() {
     const inqScaleCount = e.behavior === 'hc_boss_inquisitor' ? (e.inquisitorCount || 0) : -1;
     const poodleCount = e.behavior === 'black_poodle' && G.isMultiplayer && MP.connected
       ? (e._poodlePugnaciousTurnCount || 0) : null;
-    const ebSig = `${bruteRemaining}|${e.coreProtocol ?? ''}|${burstCountdown}|${backAtk ? 1 : 0}|${e.intangible}|${e.artifact}|${e.vuln}|${e.weak}|${e.poison}|${e.str}|${e.bruteForce || 0}|${e.invincibleCap > 0 ? e.invincibleLeft : -1}|${e.safetyCode || 0}|${e.hasImprint ? (e.imprint || 0) : -1}|${e.stolenGold || 0}|${e._pendulumBroken ? 1 : 0}|${e._eclipseAwakened ? 1 : 0}|${e.clockCharge ?? -1}|${inqScaleCount}|${inqLimit}|${e._inquisitorBrokenThisTurn ? 1 : 0}|${e._inquisitorHasteUsed ? 1 : 0}|${poodleCount}`;
+    const ebSig = `${bruteRemaining}|${e.coreProtocol ?? ''}|${burstCountdown}|${backAtk ? 1 : 0}|${e.intangible}|${e.artifact}|${e.vuln}|${e.weak}|${e.poison}|${e.coopMark || 0}|${e.str}|${e.bruteForce || 0}|${e.invincibleCap > 0 ? e.invincibleLeft : -1}|${e.safetyCode || 0}|${e.hasImprint ? (e.imprint || 0) : -1}|${e.stolenGold || 0}|${e._pendulumBroken ? 1 : 0}|${e._eclipseAwakened ? 1 : 0}|${e.clockCharge ?? -1}|${inqScaleCount}|${inqLimit}|${e._inquisitorBrokenThisTurn ? 1 : 0}|${e._inquisitorHasteUsed ? 1 : 0}|${poodleCount}`;
     if (eb && eb.dataset.sig !== ebSig) {
       eb.dataset.sig = ebSig;
       eb.innerHTML = '';
@@ -32619,6 +36108,7 @@ function renderCombat() {
       if (e.artifact > 0) ebFrag.appendChild(createStatusBadge('mb-mech', 'artifact', `${e.artifact}`, '人工製品', '⚙️', `此敵人可抵禦接下來 <span class="hl-b">${e.artifact}</span> 次負面狀態。`));
       if (e.vuln > 0) ebFrag.appendChild(createStatusBadge('mb-vuln', 'vuln', `${e.vuln}`, '易傷', '💥', `此敵人受到的攻擊傷害增加 <span class="hl-b">50%</span>（剩餘 <span class="hl-b">${e.vuln}</span> 回合）。`));
       if (e.weak > 0) ebFrag.appendChild(createStatusBadge('mb-weak', 'weak', `${e.weak}`, '虛弱', '🌀', `此敵人造成的攻擊傷害減少 <span class="hl-b">25%</span>（剩餘 <span class="hl-b">${e.weak}</span> 回合）。`));
+      if (e.coopMark > 0) ebFrag.appendChild(createStatusBadge('mb-vuln', 'vuln', `連${e.coopMark}`, '協同標記', '🎯', '每次攻擊消耗 1 層，攻擊者獲得 3 點格擋。'));
       if (e.poison > 0) ebFrag.appendChild(createStatusBadge('mb-poison', 'poison', `${e.poison}`, '侵蝕', '🧪', `行動前受到 ${e.poison} 點穿透傷害，隨後減少 1 層。`));
       if (bruteRemaining !== null) ebFrag.appendChild(createStatusBadge('mb-mech', 'crack', String(bruteRemaining), '暴力破解', '🔓',
         `還需承受 ${bruteRemaining} 點生命傷害才會眩暈。啟動後每次重擊增加力量。`));
@@ -32906,6 +36396,7 @@ function winCombat() {
           MP.queuedCombatInit = null;
           startCombatFromSnapshot(queued);
         } else {
+          MP.pendingEncounter = () => createEncounterRoomData('boss', 2);
           MP.waitingCombatInit = true;
           showFsToast('🔥 進階 Lv.5 雙重 Boss！等待房主同步第二位首領…');
         }
@@ -34190,6 +37681,7 @@ const EVENT_ACTION_RELIC_PREVIEW = {
   court_innocent:  'rel_classmate_pencilcase'
 };
 const EVENT_CURSE_BY_ACTION = {
+  mp_cache_gold: 'cur_latency',
   get_bloodkey: 'cur_packet_echo',
   get_mirror: 'cur_latency',
   neutral_heal: 'cur_integrity_break',
@@ -34387,6 +37879,7 @@ function arenaBounty(action) {
 }
 
 const MP_SHARED_VOTE_EVENTS = new Set([
+  ...GAME_DATA.events.filter(e => e.mpOnly).map(e => e.id),
   'ev_black_poodle', 'ev_beast_arena', 'ev_face_fear', 'ev_hc_sewer_gate', 'ev_royal_bath'
 ]);
 
@@ -34395,7 +37888,7 @@ function mpIsSharedVoteEvent(eventId) {
 }
 
 function openEventFromId(evId, doSave = false, eventSeed = null) {
-  const ev = GAME_DATA.events.find(e => e.id === evId) || GAME_DATA.events[0];
+  const ev = GAME_DATA.events.find(e => e.id === evId && (!e.mpOnly || G.isMultiplayer)) || GAME_DATA.events[0];
   G.taintedPotionEventPending = ev.id === 'ev_tainted_potion';
   const shared = mpIsSharedVoteEvent(ev.id);
   if (G.isMultiplayer && !shared) mpResetEventVote();
@@ -34548,7 +38041,73 @@ function showEventResult(msg, previewCards = []) {
   res.appendChild(nextBtn);
 }
 
+// Shared choices replay from the event-entry checkpoint, using only the
+// personal deck and the recorded event seed (no global reward RNG).
+function mpResolveExpeditionEvent(action) {
+  const rng = createSeededRng(G.eventSeed || 1);
+  const pick = list => list[Math.floor(rng() * list.length)];
+  const gold = amount => {
+    const n = applyAscGoldGain(amount);
+    G.gold += n;
+    showEventResult(`你分到了 ${n} 金幣。`);
+  };
+  const heal = amount => {
+    const before = G.hp;
+    G.hp = Math.min(G.maxHp, G.hp + amount);
+    showEventResult(`回復了 ${G.hp - before} 點生命。`);
+  };
+  switch (action) {
+    case 'mp_exchange_link': {
+      const pool = availableCardTemplates().filter(c => c.mpOnly && c.hero === G.hero.id && c.rarity !== 'common');
+      const card = addCardToDeck(cloneCard(pick(pool).id));
+      return showEventResult(`印章合而為一，獲得【${card.name}】。`, [card]);
+    }
+    case 'mp_exchange_gold': return gold(48);
+    case 'mp_relay_forge': {
+      const pool = G.deck.filter(c => !c.upgraded && !['status', 'curse'].includes(c.type));
+      if (!pool.length || G.hp <= 6) return showEventResult('你未能接通鍛爐，保留了生命。');
+      G.hp -= 6;
+      const upgraded = shuffle(pool, rng).slice(0, 2);
+      upgraded.forEach(c => upgradeCardObj(c));
+      return showEventResult(`失去 6 點生命，升級了 ${upgraded.length} 張牌。`, upgraded);
+    }
+    case 'mp_relay_rest': return heal(10);
+    case 'mp_mirror_copy': {
+      const pool = G.deck.filter(c => c.rarity !== 'starter' && ['attack', 'skill'].includes(c.type));
+      if (!pool.length) return gold(35);
+      const original = pick(pool);
+      const card = addCardToDeck(cloneCard(original.id, true));
+      return showEventResult(`鏡中映出了【${card.name}】。`, [card]);
+    }
+    case 'mp_mirror_clean': {
+      const index = G.deck.findIndex(c => c.type === 'curse' && !c.eternal);
+      if (index < 0) return heal(8);
+      return showEventResult(`鏡面吞下了【${G.deck.splice(index, 1)[0].name}】。`);
+    }
+    case 'mp_oath_share': {
+      if (G.hp * 2 <= G.maxHp) return heal(22);
+      const cost = Math.min(5, G.hp - 1);
+      G.hp -= cost;
+      return showEventResult(`你為隊伍分擔了 ${cost} 點傷害。`);
+    }
+    case 'mp_oath_seal':
+      G.maxHp += 3;
+      G.hp += 3;
+      return showEventResult('誓言刻入石碑，最大生命與目前生命各增加 3 點。');
+    case 'mp_cache_gold': {
+      const n = applyAscGoldGain(125);
+      G.gold += n;
+      const curse = addCardToDeck(cloneCard('cur_latency'));
+      return showEventResult(`獲得 ${n} 金幣與【${curse.name}】。`, [curse]);
+    }
+    case 'mp_cache_potion':
+      if (!addPotionToBelt('pot_regen')) return heal(12);
+      return showEventResult('你將一罐修復藥劑繫上腰帶。');
+  }
+}
+
 function runEventAction(act) {
+  if (G.isMultiplayer && act.startsWith('mp_')) return mpResolveExpeditionEvent(act);
   if (act === 'bath_soak' && G.isMultiplayer && G.hp <= 6 + (G.bathVisits || 0)) {
     G.bathVisits = (G.bathVisits || 0) + 1;
     G._mpBathProtectedNotice = '溫泉過於灼熱，你因生命值過低在池邊暫歇（保留目前生命，未承受傷害）。';
@@ -35875,6 +39434,7 @@ const MP_EMOTES = [
 
 const MP = {
   serverUrl: MP_DEFAULT_SERVER_URL,
+  get hostId() { return this.room?.hostId || ''; },
   ws: null,
   connected: false,
   connecting: false,
@@ -35916,6 +39476,10 @@ const MP = {
   forceResolveArmedUntil: 0,
   forceResolveArmedTimer: null,
   supportTargetId: '',
+  inspectId: '',
+  inspectSignature: '',
+  combatOpening: null,
+  pendingEncounter: null,
   chestOffer: null,
   chestPicks: {},
   chestResult: null,
@@ -36062,6 +39626,7 @@ function mpBuildPersonalSaveState() {
     heroId: G.hero?.id || MP.localHeroId || 'DES',
     isHost: !!MP.isHost,
     hp: G.hp,
+    runStats: { ...mpEmptyStats(), ...G.mpStats },
     maxHp: G.maxHp,
     gold: G.gold,
     deck: (G.deck || []).map(mpCompactCard).filter(Boolean),
@@ -36167,9 +39732,10 @@ function mpBuildSaveSnapshot(phase = 'map', roomData = null) {
     chestPicks: phase === 'chest' ? { ...MP.chestPicks } : {},
     chestResult: MP.chestResult?.nodeId === G.currentNodeId ? deepClone(MP.chestResult) : null,
     battleVictory: G._mpBattleVictory || null,
-    eventDecisions: phase === 'map' ? deepClone(G._mpEventDecisions || []) : [],
+    eventDecisions: (phase === 'map' || (phase === 'event' && roomData?.eventId?.startsWith('ev_mp_'))) ? deepClone(G._mpEventDecisions || []) : [],
     slotAssignments: { ...(MP.saveSlotAssignments || {}) },
-    roster: deepClone(roster)
+    roster: deepClone(roster),
+    ...(G.mpFormerParty?.length ? { formerParty: deepClone(G.mpFormerParty) } : {})
   };
   return snap;
 }
@@ -36432,7 +39998,8 @@ function mpRestoreBattleVictory(victory) {
 }
 
 function mpFinishSharedEventFromSnapshot(snap) {
-  if (!G.sharedEvent || !['loot', 'map'].includes(snap?.phase)) return;
+  if (!G.sharedEvent || (!['loot', 'map'].includes(snap?.phase) &&
+      !(snap?.phase === 'event' && G.sharedEvent.startsWith('ev_mp_')))) return;
   if (!snap.battleVictory && snap.eventDecisions?.length) {
     for (const decision of snap.eventDecisions) mpApplyEventDecision(decision, true);
     return;
@@ -36541,6 +40108,8 @@ function mpRestoreFromSnapshot(snap, slotAssignments = null, quietCombat = false
     runRng,
     hero: baseHero,
     wangPotionSlots,
+    mpStats: { ...mpEmptyStats(), ...entry.runStats },
+    mpFormerParty: deepClone(snap.formerParty || []),
     hp: Math.max(1, Number(entry.hp ?? baseHero.maxHp)),
     maxHp: Math.max(1, Number(entry.maxHp ?? baseHero.maxHp)),
     gold: Math.max(0, Number(entry.gold ?? baseHero.gold)),
@@ -36567,7 +40136,7 @@ function mpRestoreFromSnapshot(snap, slotAssignments = null, quietCombat = false
     wingBootsCharges: entry.wingBootsCharges || 0,
     wangWepDebt: !!entry.wangWepDebt,
     bathVisits: entry.bathVisits || 0,
-    _mpEventDecisions: MP.isHost ? deepClone(snap.eventDecisions || []) : [],
+    _mpEventDecisions: MP.isHost && phase !== 'event' ? deepClone(snap.eventDecisions || []) : [],
     map: restoreRunMap(restoreSnap),
     currentNodeId: snap.currentNodeId || null,
     usedEvents: deepClone(snap.usedEvents || []),
@@ -36623,6 +40192,8 @@ function mpRestoreFromSnapshot(snap, slotAssignments = null, quietCombat = false
     rd._mpBroadcastInit = false;
     rd._mpRestoring = MP.isHost || mpCheckpointApplies(MP.localCheckpoint?.checkpoint, snap);
     rd._mpQuietRestore = quietCombat;
+    // 重新開局仍需套用開場遺物，但不重播王座殿或等候隊友。
+    rd._mpSkipIntro = true;
     if (!MP.isHost && rd._mpRestoring) mpSendPersonalCheckpoint(MP.localCheckpoint);
     startCombatFromSnapshot(rd);
   } else if (phase === 'wang' || phase === 'act2_intro') {
@@ -36769,6 +40340,25 @@ function mpClearTimers() {
   if (MP.snapshotUploadTimer) { clearTimeout(MP.snapshotUploadTimer); MP.snapshotUploadTimer = null; }
 }
 
+function mpLobbyPrefs(raw) {
+  if (raw === undefined) {
+    try { raw = JSON.parse(localStorage.getItem('cs_mp_prefs_v1')); } catch (e) {}
+  }
+  const ascension = Number.isInteger(raw?.ascension) ? Math.min(5, Math.max(0, raw.ascension)) : 0;
+  const dreadMode = ascension === 5 && raw?.dreadMode === true;
+  return { ascension, dreadMode, endingMode: dreadMode && raw?.endingMode === true,
+    act1Variant: ['corridor', 'human_city'].includes(raw?.act1Variant) ? raw.act1Variant : 'random' };
+}
+
+function mpRememberPrefs(settings) {
+  try { localStorage.setItem('cs_mp_prefs_v1', JSON.stringify(mpLobbyPrefs(settings))); } catch (e) {}
+}
+
+function mpInviteCode(search) {
+  const code = new URLSearchParams(search).get('room') || '';
+  return /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{4}$/i.test(code) ? code.toUpperCase() : '';
+}
+
 function mpInitUI() {
   if (MP.initialized) return;
   MP.initialized = true;
@@ -36780,9 +40370,9 @@ function mpInitUI() {
   const roomNameInput = document.getElementById('mp-room-name-input');
   if (roomNameInput && MP.localName) roomNameInput.value = MP.localName;
   try {
-    const roomParam = mpNormalizeCode(new URLSearchParams(window.location.search).get('room') || '');
+    const roomParam = mpInviteCode(window.location.search);
     const codeInput = document.getElementById('mp-code-input');
-    if (roomParam && codeInput) codeInput.value = roomParam;
+    if (roomParam && codeInput) { codeInput.value = roomParam; openMultiplayerLobby(); }
   } catch (e) {}
   if (typeof document !== 'undefined' && document.addEventListener) {
     document.addEventListener('visibilitychange', () => {
@@ -36881,7 +40471,7 @@ async function mpCreateRoom(initialSettings = null) {
   mpSetStatus('正在建立房間...', 'info');
   mpRenderLobby();
   try {
-    const bodySettings = initialSettings || { ascension: 0, dreadMode: false, endingMode: false, act1Variant: 'random' };
+    const bodySettings = initialSettings || mpLobbyPrefs();
     const res = await fetch(`${MP.serverUrl}/api/rooms`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -36891,6 +40481,7 @@ async function mpCreateRoom(initialSettings = null) {
     if (!res.ok || !data.roomCode) {
       throw new Error(data.error || `HTTP ${res.status}`);
     }
+    if (!initialSettings) mpRememberPrefs(bodySettings);
     MP.roomCode = data.roomCode;
     MP.playerId = '';
     MP.reconnectToken = '';
@@ -37057,6 +40648,9 @@ function mpConnectWs({ roomCode, name, heroId, pid = '', token = '' }) {
 function mpSend(obj) {
   if (!MP.ws || MP.ws.readyState !== 1) return false;
   try {
+    if (MP.isHost && obj.type === 'COMBAT_RELAY' && ['ENEMY_SYNC', 'COMBAT_END', 'RUN_ENDED'].includes(obj.event) && G?.mpTeamHits) {
+      obj = { ...obj, payload: { ...obj.payload, teamHits: G.mpTeamHits } };
+    }
     if (obj.type === 'COMBAT_RELAY' && obj.event !== 'RUN_ENDED' && G?.combat) {
       obj = { ...obj, payload: { combatSeed: G.combat.combatSeed, mpAttempt: G.combat.mpAttempt || 0, ...obj.payload } };
     }
@@ -37068,6 +40662,10 @@ function mpSend(obj) {
 }
 
 function mpClearRunEffects() {
+  stopLeeChamberIntro();
+  mpCloseInspector();
+  MP.combatOpening = null;
+  MP.pendingEncounter = null;
   MP.introWaiter?.finish(false);
   MP.queuedNodeEntered = null;
   MP.nextActCheckpoints.clear();
@@ -37155,6 +40753,51 @@ function mpRoomClosed(reason) {
   showFsToast(reason);
 }
 
+function mpTakeOverRoom(snapshot) {
+  if (!G?.isMultiplayer || MP.room.status !== 'in_run') return;
+  const C = currentScreenId === 'scr-combat' && G.combat && !G.combat._mpCombatEnded ? G.combat : null;
+  const prior = snapshot?.seed === G.mpSeed ? snapshot : null;
+  // The former guest now credits their own hits locally.
+  if (G.mpTeamHits) delete G.mpTeamHits[MP.playerId];
+  MP.lastSaveSnapshot = prior;
+  for (const entry of prior?.roster || []) MP.rosterByPlayerId[entry.playerId] = entry;
+  MP.saveSlotAssignments = {};
+  if (MP.waitingCombatInit && MP.pendingEncounter) {
+    MP.waitingCombatInit = false;
+    startPartyEncounter(MP.pendingEncounter);
+    return;
+  }
+  // Keep the room-entry checkpoint intact. Live enemies and hands must never be
+  // combined with the starting HP and draw piles on a checkpoint restart.
+  const phase = MP.localCheckpoint?.checkpoint?.phase || (C ? 'combat' : prior?.phase || 'map');
+  let data = prior?.phase === phase ? prior.roomData : null;
+  if (phase === 'event') data = MP.localCheckpoint?.eventData || data;
+  if (phase === 'loot') data = MP.localCheckpoint?.lootState || data;
+  if (phase === 'combat' && C && (data?.combatSeed !== C.combatSeed || (data?.mpAttempt || 0) !== (C.mpAttempt || 0))) {
+    data = MP.combatOpening?.combatSeed === C.combatSeed ? MP.combatOpening :
+      { kind: C.kind, enemies: mpSerializeEnemies(C.enemies), combatSeed: C.combatSeed,
+        mpAttempt: C.mpAttempt || 0, _mpCanonical: true };
+  }
+  if (C) mpFlushEnemySync();
+  mpPersistAndUploadSnapshot(mpBuildSaveSnapshot(phase, data));
+  mpCheckAutoResolveMapVotes();
+  mpCheckChestPicks();
+  if (!C) return;
+  mpCheckPartyWipeOnHost();
+  if (C._mpCombatEnded) return;
+  if (MP.roundStartWaiter) {
+    const finish = MP.roundStartWaiter;
+    MP.roundStartWaiter = null;
+    finish({ promoted: true });
+  }
+  MP.enemyPhaseWaiter?.check();
+  const alive = MP.players.filter(p => p.online !== false && p.state?.alive !== false);
+  const readyMap = Object.fromEntries(alive.map(p => [p.playerId, !!p.state?.turnReady]));
+  const readyAliveCount = alive.filter(p => readyMap[p.playerId]).length;
+  mpHandleTurnReadyUpdate({ readyMap, aliveOnlineCount: alive.length, readyAliveCount,
+    allAliveReady: alive.length > 0 && readyAliveCount === alive.length });
+}
+
 function mpHandleServerMessage(msg) {
   if (!msg || typeof msg !== 'object') return;
   switch (msg.type) {
@@ -37237,6 +40880,28 @@ function mpHandleServerMessage(msg) {
       break;
     }
 
+    case 'HOST_CHANGED': {
+      if (msg.reason === 'left') mpArchiveMember(msg.oldHostId);
+      MP.room = { ...msg.room, hostId: msg.newHostId };
+      MP.players = msg.players;
+      MP.isHost = MP.playerId === msg.newHostId;
+      MP.votes = { ...MP.room.votes };
+      MP.saveRoster = null;
+      MP.pendingResumeEmit = null;
+      mpSaveSession();
+      if (MP.isHost) mpTakeOverRoom(msg.hostSnapshot?.data);
+      else if (G?.isMultiplayer && MP.localCheckpoint) mpSendPersonalCheckpoint(MP.localCheckpoint);
+      mpRefreshEventParty();
+      mpRenderLobby();
+      mpRenderMapBar();
+      mpRenderCombatBar();
+      mpUpdateEndTurnButton();
+      MP.introWaiter?.check();
+      if (currentScreenId === 'scr-end') mpSyncEndingButtons();
+      showFsToast('👑 房主已轉移給 ' + msg.newHostName + (MP.isHost ? '（你）' : ''));
+      break;
+    }
+
     case 'ROOM_UPDATE': {
       const prevStatus = MP.room?.status;
       MP.room = msg.room || MP.room;
@@ -37268,6 +40933,7 @@ function mpHandleServerMessage(msg) {
       break;
 
     case 'PLAYER_LEFT':
+      mpArchiveMember(msg.playerId);
       MP.players = MP.players.filter(p => p.playerId !== msg.playerId);
       MP.introWaiter?.check();
       MP.enemyPhaseWaiter?.check();
@@ -37361,6 +41027,7 @@ function mpHandleServerMessage(msg) {
       const target = MP.players.find(p => p.playerId === msg.playerId);
       if (target && msg.state) {
         target.state = msg.state;
+        if (currentScreenId === 'scr-end' && G?.isMultiplayer) mpRenderResults(true);
         MP.enemyPhaseWaiter?.check();
         mpRenderMapBar();
         mpRenderCombatBar();
@@ -37400,6 +41067,7 @@ function mpHandleServerMessage(msg) {
 }
 
 function mpResetEndingUI() {
+  document.getElementById('mp-results').hidden = true;
   document.getElementById('scr-end').classList.remove('mp-wang-ending-done');
   document.getElementById('mp-wang-crash-banner').hidden = true;
   document.getElementById('mp-epilogue-sync-hint').hidden = true;
@@ -37479,6 +41147,7 @@ function mpOnLocalRunEnded(victory, opts = {}) {
 }
 
 function mpSyncEndingButtons() {
+  mpRenderResults();
   const soloBtn = document.getElementById('end-btn-solo-replay');
   const mpBtn = document.getElementById('end-btn-mp-lobby');
   const inMp = !!(G && G.isMultiplayer && MP.connected);
@@ -37540,6 +41209,7 @@ function mpUpdateSetting(key, value) {
     }
   }
   MP.room.settings = next;
+  mpRememberPrefs(next);
   mpSend({ type: 'UPDATE_SETTINGS', settings: next });
   mpRenderLobby();
 }
@@ -37743,9 +41413,10 @@ async function mpCopyText(text, okMsg) {
     ta.style.position = 'fixed';
     ta.style.opacity = '0';
     document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    ta.remove();
+    try {
+      ta.select();
+      if (!document.execCommand('copy')) throw new Error();
+    } finally { ta.remove(); }
     showFsToast(okMsg);
   } catch (e) {
     showFsToast(`請手動複製：${text}`);
@@ -37762,7 +41433,7 @@ function mpCopyInviteLink() {
   let url = `https://slep0721.github.io/crypto-spire/?room=${MP.roomCode}`;
   try {
     if (/^https?:$/i.test(window.location.protocol)) {
-      const u = new URL(window.location.href);
+      const u = new URL(window.location.origin + window.location.pathname);
       u.searchParams.set('room', MP.roomCode);
       url = u.toString();
     }
@@ -38159,6 +41830,11 @@ function mpRunEventDecision(ballot, decision, replay = false) {
   if (decision.eventId === 'ev_royal_bath' && decision.action === 'bath_soak') ballot.nextVotes = new Map();
   ballot.votes = { ...decision.votes };
   (G._mpEventDecisions ||= []).push(decision);
+  if (MP.isHost && !replay && decision.eventId.startsWith('ev_mp_') &&
+      MP.lastSaveSnapshot?.roomData?.eventId === decision.eventId) {
+    mpPersistAndUploadSnapshot({ ...MP.lastSaveSnapshot, savedAt: Date.now(),
+      eventDecisions: deepClone(G._mpEventDecisions) });
+  }
   mpRenderEventVotes();
   const complete = () => {
     if (MP.eventVote !== ballot) return;
@@ -38513,7 +42189,7 @@ function mpRenderEventVotes() {
 
 function mpGetOnlineMapVoteStatus() {
   const allPlayers = MP.players.filter(Boolean);
-  const offlinePlayers = allPlayers.filter(p => p.online === false);
+  const offlinePlayers = allPlayers.filter(p => p.online === false && !p.hostTimedOut);
   const onlineIds = allPlayers.filter(p => p.online !== false).map(p => p.playerId);
   const validVotes = {};
   for (const pid of onlineIds) {
@@ -38535,6 +42211,7 @@ function mpPendingNeowPlayer() {
   if (!MP.isHost || !G || G.floor || G.currentNodeId) return null;
   return MP.players.find(p => {
     const cp = MP.rosterByPlayerId[p.playerId]?.checkpoint;
+    if (p.hostTimedOut) return false;
     if (G.act === 1) return MP_NEOW_PHASES.has(cp?.phase);
     return (cp?.act || 1) < G.act || (cp?.act === G.act && !cp.nodeId && MP_ACT_START_PHASES[G.act]?.has(cp.phase));
   });
@@ -38793,6 +42470,21 @@ function mpRenderMapBar() {
   mpRefreshMapVotePins();
 }
 
+const MP_STATUS_LABELS = { bonusStr:'力量', dexterity:'敏捷', artifact:'人工製品', weak:'虛弱',
+  vuln:'易傷', frail:'脆弱', aesFocus:'運算力', poodle:'黑貴賓生命' };
+
+function mpInspectorState(C) {
+  const encode = c => c.id + (c.upgraded ? '+' : '');
+  const hand = (C?.hand || []).slice(0, 20);
+  const statusSummary = Object.keys(MP_STATUS_LABELS).filter(id => C?.[id]).map(id => ({ id, val: C[id] }));
+  if (C?.pet) statusSummary.push({ id: 'poodle', val: C.pet.hp });
+  return { statusSummary, relicIds: (G.relics || []).slice(0, 64),
+    handIds: hand.map(encode), handCosts: hand.map(c => getCardPlayCost(c, C)),
+    deckIds: (G.deck || []).slice(0, 160).map(encode),
+    drawCount: C?.drawPile?.length || 0, discardCount: C?.discardPile?.length || 0,
+    exhaustCount: C?.exhaustPile?.length || 0, runStats: { ...mpEmptyStats(), ...G.mpStats } };
+}
+
 function mpSyncLocalState(immediate = false) {
   if (!G || !G.isMultiplayer || !MP.connected) return;
   const payload = {
@@ -38802,11 +42494,11 @@ function mpSyncLocalState(immediate = false) {
     maxHp: G.maxHp,
     block: G.combat?.block || 0,
     energy: G.combat?.energy ?? G.hero?.energy ?? 3,
-    maxEnergy: G.hero?.energy ?? 3,
+    maxEnergy: G.combat?.maxEnergy ?? G.hero?.energy ?? 3,
     gold: G.gold,
     deckSize: G.deck?.length || 0,
     alive: G.hp > 0 && !MP.localDowned,
-    statusSummary: G.combat?.pet ? [{ id: 'poodle', val: G.combat.pet.hp }] : []
+    ...mpInspectorState(G.combat)
   };
   const sig = JSON.stringify(payload);
   if (sig === MP.lastSyncedStateSig && !immediate) return;
@@ -38830,7 +42522,7 @@ function mpSyncLocalState(immediate = false) {
 }
 
 function mpHostAvailable() {
-  return MP.connected && (MP.isHost || !MP.players.some(p => p.playerId === MP.room?.hostId && p.online === false));
+  return MP.connected && (MP.isHost || !MP.hostId || MP.players.some(p => p.playerId === MP.hostId && p.online !== false));
 }
 
 function mpOnlinePlayerCount() {
@@ -38849,6 +42541,7 @@ function mpEnterDownedState() {
   if (!G || !G.isMultiplayer || MP.localDowned) return;
   MP.localDowned = true;
   MP.localTurnEnded = false;
+  mpCountStat('downedCount');
   if (typeof mpCloseAllySupport === 'function') mpCloseAllySupport();
   showFsToast(MP.isHost
     ? '💀 你已倒下，仍將維持敵方回合運作；等待隊友贏下戰鬥後復活！'
@@ -39063,7 +42756,7 @@ function mpSerializeEnemy(e) {
     block: e.block || 0,
     vuln: e.vuln || 0,
     weak: e.weak || 0,
-    poison: e.poison || 0,
+    poison: e.poison || 0, coopMark: e.coopMark || 0,
     str: e.str || 0,
     artifact: e.artifact || 0,
     intangible: e.intangible || 0,
@@ -39136,7 +42829,7 @@ function mpApplyRemoteEnemies(list) {
           block: remote.block,
           vuln: remote.vuln,
           weak: remote.weak,
-          poison: remote.poison,
+          poison: remote.poison, coopMark: remote.coopMark || 0,
           str: remote.str,
           artifact: remote.artifact,
           intangible: remote.intangible,
@@ -39230,7 +42923,8 @@ function mpBeginIntroSync(C) {
       }
       if (localReady && banner) {
         banner.dataset.role = MP.isHost ? 'host' : 'guest';
-        banner.textContent = '⏳ 原初之王降臨同步中…（' + (MP.isHost ? '等待隊友完成過場' : '等待房主開戰') + '） 已就緒 ' + n + '/' + total;
+        const bossName = isFinalLeeCombat(C) ? '終焉 Lee 進場' : '原初之王降臨';
+        banner.textContent = '⏳ ' + bossName + '同步中…（' + (MP.isHost ? '等待隊友完成過場' : '等待房主開戰') + '） 已就緒 ' + n + '/' + total;
         banner.hidden = false;
       }
     },
@@ -39317,6 +43011,17 @@ function mpScheduleEnemySync(immediate = false) {
   }
 }
 
+function mpConsumeMark(e, attacker) {
+  if (!MP.isHost || !(e.coopMark > 0) || !attacker) return;
+  e.coopMark--;
+  if (attacker === MP.playerId) {
+    G.combat.block += 3;
+    mpCountStat('blockGained', 3);
+    popUnitText(document.getElementById('hero-unit'), '🎯 協同標記 +3盾', '#7dd3fc');
+  } else mpSend({ type: 'COMBAT_RELAY', event: 'ALLY_SUPPORT', toPlayerId: attacker,
+    payload: { kind: 'block', amount: 3, fromName: '協同標記', turnNum: G.combat.turnNum } });
+}
+
 function mpNotifyEnemyHit(e, before) {
   if (!e || !before || !G || !G.isMultiplayer || !MP.connected || MP.applyingRemote) return;
   const dHp = before.hp - e.hp;
@@ -39325,8 +43030,10 @@ function mpNotifyEnemyHit(e, before) {
   const dInv = before.inv - (e.invincibleLeft || 0);
   const dStr = e.behavior === 'black_poodle' ? undefined : (e.str || 0) - before.str;
   const armorGain = before.armorGain || 0;
-  if (!dHp && !dBlock && !dSafety && !dInv && !dStr && !armorGain && !before.poodleHit && !before.killClaim) return;
+  if (!dHp && !dBlock && !dSafety && !dInv && !dStr && !armorGain && !before.poodleHit && !before.attackHit && !before.killClaim) return;
   if (MP.isHost) {
+    mpCreditHit(MP.playerId, dHp, e.hp === 0);
+    if (before.attackHit) mpConsumeMark(e, MP.playerId);
     mpScheduleEnemySync(e.hp <= 0 || allEnemiesDefeated(G.combat?.enemies || []));
   } else if (MP.room?.hostId) {
     mpSend({
@@ -39334,7 +43041,7 @@ function mpNotifyEnemyHit(e, before) {
       event: 'ENEMY_DELTA',
       toPlayerId: MP.room.hostId,
       payload: { combatSeed: G.combat.combatSeed, uid: e.uid, dHp, dBlock, dSafety, dInv, dStr, armorGain,
-        rawHp: before.rawHp || 0, hitSafety: !!before.hitSafety, poodleHit: before.poodleHit,
+        attackHit: before.attackHit || undefined, rawHp: before.rawHp || 0, hitSafety: !!before.hitSafety, poodleHit: before.poodleHit,
         killClaim: before.killClaim || undefined }
     });
   }
@@ -39377,7 +43084,7 @@ function mpTriggerHostSpecialDeathAndStagger(C, e, hpBefore, el) {
         if (other !== e && other.hp > 0 && !other._eclipseAwakened &&
             (other.id === 'en_hc_boss_twin_sun' || other.id === 'en_hc_boss_twin_moon')) {
           other._eclipseAwakened = true;
-          other.weak = other.vuln = other.poison = 0;
+          other.weak = other.vuln = other.coopMark = other.poison = 0;
           other.str += 2;
           const shield = scaleEnemyBlock(other, 14);
           other.block += shield;
@@ -39388,7 +43095,7 @@ function mpTriggerHostSpecialDeathAndStagger(C, e, hpBefore, el) {
       });
     }
     if (e.behavior === 'boss_ddos' && !e.coreBurstTurn) {
-      e.block = e.weak = e.vuln = e.poison = 0;
+      e.block = e.weak = e.vuln = e.coopMark = e.poison = 0;
       e.coreProtocol ??= G.ascension >= 4 ? 18 : 10;
       e.coreBurstTurn = C.turnNum + 1 + Number(C.enemyTurnVuln !== null);
       e.intent = {
@@ -39465,6 +43172,7 @@ function mpApplyEnemyDeltaOnHost(payload, fromPlayerId) {
     return;
   }
   if (e.hp <= 0 || e.escaped) return;
+  const hpBeforeHit = e.hp;
   const reflectHits = payload.reflectHits;
   if (reflectHits !== undefined && (payload.combatSeed !== C.combatSeed || !Array.isArray(reflectHits) ||
       !reflectHits.length || reflectHits.length > 64)) return;
@@ -39483,10 +43191,12 @@ function mpApplyEnemyDeltaOnHost(payload, fromPlayerId) {
       if (total) popUnitText(el, `${name} 反傷 -${total}`, '#fb923c');
     } else {
       mpApplyGuestEnemyHit(C, e, payload, el, fromPlayerId, name);
+      if (payload.attackHit === true) mpConsumeMark(e, fromPlayerId);
     }
   } finally {
     MP.applyingRemote = false;
   }
+  mpCreditHit(fromPlayerId, hpBeforeHit - e.hp, e.hp === 0);
   renderCombat();
   mpFlushEnemySync();
   if (!C.finalAttack && allEnemiesDefeated(C.enemies) && !C._mpCombatEnded) {
@@ -39538,7 +43248,7 @@ function mpApplyGuestEnemyHit(C, e, payload, el, fromPlayerId, name) {
     if (e.hp === 0) mpGrantKillClaim(C, e, payload.killClaim, fromPlayerId);
     popUnitText(el, `${name} -${dealt}`, '#fb923c');
   }
-  if (['vuln', 'weak', 'poison'].includes(payload.debuffKind) && payload.debuffAmt > 0 && isEnemyTargetable(e)) {
+  if (['vuln', 'weak', 'poison', 'coopMark'].includes(payload.debuffKind) && Number.isInteger(payload.debuffAmt) && payload.debuffAmt > 0 && isEnemyTargetable(e)) {
     if (e.artifact > 0) e.artifact--;
     else {
       e[payload.debuffKind] = (e[payload.debuffKind] || 0) + payload.debuffAmt;
@@ -39557,6 +43267,7 @@ function mpHandleCombatEvent(msg) {
   if (msg.event !== 'COMBAT_INIT' && msg.event !== 'RUN_ENDED' && G?.combat &&
       ((payload.combatSeed && payload.combatSeed !== G.combat.combatSeed) ||
        (payload.mpAttempt !== undefined && payload.mpAttempt !== (G.combat.mpAttempt || 0)))) return;
+  if (['ENEMY_SYNC', 'COMBAT_END', 'RUN_ENDED'].includes(msg.event)) mpAcceptHits(payload.teamHits);
   switch (msg.event) {
     case 'PLAYER_ACTION': {
       const actor = document.getElementById('party-' + msg.fromPlayerId);
@@ -40006,6 +43717,7 @@ function mpSendAllySupport(targetPlayerId, kind, val) {
   if (!mpSend({ type: 'COMBAT_RELAY', event: 'ALLY_SUPPORT', toPlayerId: targetPlayerId, payload })) {
     return showFsToast('連線中斷，藥水仍在欄位中');
   }
+  mpCountStat('supportCount');
   G.potions[slotIdx] = null;
   updateTopBar();
   showFsToast(`已將「${pot.name}」投給 ${ally.name}`);
@@ -40015,13 +43727,20 @@ function mpSendAllySupport(targetPlayerId, kind, val) {
   mpSyncLocalState(true);
 }
 
-function mpBroadcastAllyCardEffect(effects, cardName) {
+function mpSupportLowest(effects, cardName) {
+  const target = MP.players.filter(p => p.online !== false && p.playerId !== MP.playerId &&
+    (effects.heal || (p.state?.alive !== false && p.state?.hp !== 0)))
+    .sort((a, b) => (a.state?.hp ?? Infinity) - (b.state?.hp ?? Infinity) || a.slot - b.slot)[0];
+  if (target) mpBroadcastAllyCardEffect(effects, cardName, target.playerId);
+}
+
+function mpBroadcastAllyCardEffect(effects, cardName, toPlayerId) {
   if (!G || !G.isMultiplayer || !G.combat || !MP.connected) return;
   if (!effects || typeof effects !== 'object') return;
-  mpSend({
+  const sent = mpSend({
     type: 'COMBAT_RELAY',
     event: 'ALLY_SUPPORT',
-    echo: false,
+    toPlayerId, echo: false,
     payload: {
       kind: 'batch',
       combatSeed: G.combat.combatSeed,
@@ -40037,6 +43756,8 @@ function mpBroadcastAllyCardEffect(effects, cardName) {
       artifact: Number(effects.artifact) || 0
     }
   });
+  if (sent && MP.players.some(p => p.online !== false && p.playerId !== MP.playerId &&
+      (effects.heal || p.state?.alive !== false))) mpCountStat('supportCount');
 }
 
 function mpSupportMatches(p, combat) {
@@ -40122,7 +43843,7 @@ async function mpApplyAllySupport(C, msg) {
     const parts = [];
     if (healAmt) parts.push(`+${healAmt}HP`);
     const blkAmt = Math.max(0, Number(p.block) || 0);
-    if (blkAmt > 0) { C.block += blkAmt; parts.push(`+${blkAmt}盾`); }
+    if (blkAmt > 0) { C.block += blkAmt; mpCountStat('blockGained', blkAmt); parts.push(`+${blkAmt}盾`); }
     const enAmt = Math.max(0, p.kind === 'energy' ? Number(p.amount) || 1 : Number(p.energy) || 0);
     const drawAmt = Math.max(0, p.kind === 'draw' ? Number(p.amount) || 1 : Number(p.draw) || 0);
     if (forcedEnd && (enAmt || drawAmt)) {
@@ -40151,6 +43872,7 @@ async function mpApplyAllySupport(C, msg) {
   } else if (p.kind === 'block') {
     const amt = Math.max(0, Number(p.amount) || 0);
     C.block += amt;
+    mpCountStat('blockGained', amt);
     if (hEl) {
       if (typeof pulseAura === 'function') pulseAura(hEl, 'aura-pulse-blue');
       popUnitText(hEl, `🛡️ ${from} +${amt}盾`, '#38bdf8');
@@ -40244,6 +43966,7 @@ function mpSendCampfireMend(targetPlayerId, healAmount) {
     payload: { healAmount: amount, fromName: MP.localName || '隊友', nodeId: G.currentNodeId || '', act: G.act || 1 }
   });
   if (!sent) return showFsToast('療傷未送出，請確認連線後再試');
+  mpCountStat('supportCount');
   showFsToast(`🔥 已在營火旁為 ${ally.name} 包紮療傷！`);
   finishNode();
 }
@@ -40558,8 +44281,9 @@ async function mpBeginEnemyPhase(C, token) {
   } else {
     mpSendEndTurnDone(C);
     const ok = await mpWaitForEnemyPhase(C, token, () =>
-      C.pendingEnemyPhaseStart?.turnNum === C.turnNum || C.nextRound?.turnNum > C.turnNum);
+      MP.isHost || C.pendingEnemyPhaseStart?.turnNum === C.turnNum || C.nextRound?.turnNum > C.turnNum);
     if (!ok || token !== actionToken || G?.combat !== C || C._mpCombatEnded) return false;
+    if (MP.isHost) return mpBeginEnemyPhase(C, token);
     const phase = C.pendingEnemyPhaseStart;
     C.pendingEnemyPhaseStart = null;
     C._mpPhaseAppliedTurn = C.turnNum;
@@ -40729,6 +44453,73 @@ function syncMpCombatBarLayout() {
   }
 }
 
+function mpCloseInspector() {
+  MP.inspectId = '';
+  MP.inspectSignature = '';
+  const dialog = document.getElementById('mp-inspector');
+  if (dialog?.open) dialog.close();
+}
+
+function mpInspectSupport() {
+  const id = MP.inspectId;
+  mpCloseInspector();
+  mpOpenAllySupport(id);
+}
+
+function mpOpenInspector(id) {
+  if (id === MP.playerId || !G?.combat || !MP.players.some(p => p.playerId === id)) return;
+  mpCloseAllySupport();
+  MP.inspectId = id;
+  const dialog = document.getElementById('mp-inspector');
+  mpRenderInspector(true);
+  if (!dialog.open) dialog.showModal();
+}
+
+function mpRenderInspector(reset = false) {
+  if (!MP.inspectId) return;
+  const ally = MP.players.find(p => p.playerId === MP.inspectId);
+  if (!ally || !G?.combat || G.combat._mpCombatEnded) return mpCloseInspector();
+  const s = ally.state || {};
+  const body = document.getElementById('mp-inspect-body');
+  document.getElementById('mp-inspect-support').hidden = ally.online === false || MP.localDowned || MP.localTurnEnded || !mpHostAvailable();
+  const signature = JSON.stringify(ally);
+  if (!reset && signature === MP.inspectSignature) return;
+  MP.inspectSignature = signature;
+  const top = reset ? 0 : body.scrollTop;
+  const opened = new Set(reset ? [] : Array.from(body.querySelectorAll('details[open]'), d => d.dataset.key));
+  document.getElementById('mp-inspect-title').textContent =
+    `🔍 ${ally.name} · ${ally.heroId}${ally.online === false ? '（離線）' : s.alive === false ? '（倒下）' : ''}`;
+  const statuses = (s.statusSummary || []).map(x => mpEsc(MP_STATUS_LABELS[x.id] || x.id) + ' ' + mpEsc(x.val));
+  const cardOf = token => {
+    const id = token.replace(/\+$/, '');
+    return Object.hasOwn(GAME_DATA.cards, id) ? restoreDeckCard({ id, upgraded: token.endsWith('+') }) : null;
+  };
+  const hand = (s.handIds || []).map((token,i) => {
+    const c = cardOf(token);
+    if (!c) return mpEsc(token);
+    const [type, color] = ({attack:['攻擊','#ffa096'],skill:['技能','#87d5ff'],power:['能力','#dab6ff'],
+      curse:['詛咒','#d8a3bd'],status:['狀態','#b9bcc1']})[c.type] || ['其他','#ccc'];
+    const cost = isCardUnplayable(c) ? '✕' : isXCostCard(c) ? 'X' : (s.handCosts?.[i] ?? c.cost);
+    const key = i + '-' + token;
+    return `<details style="--type:${color}" data-key="${mpEsc(key)}" ${opened.has(key) ? 'open' : ''}>
+      <summary title="${mpEsc(c.desc)}">⚡${cost} ${mpEsc(c.name)} · ${type}</summary><small>${mpEsc(c.desc)}</small></details>`;
+  }).join('');
+  const relics = (s.relicIds || []).map(id => {
+    const r = Object.hasOwn(GAME_DATA.relics, id) && GAME_DATA.relics[id];
+    return r ? `<div class="mp-inspect-relic"><b>${renderRelicIcon(r)} ${mpEsc(r.name)}</b><small>${mpEsc(r.desc)}</small></div>` : mpEsc(id);
+  }).join('');
+  const counts = new Map();
+  for (const token of s.deckIds || []) counts.set(token, (counts.get(token) || 0) + 1);
+  const deck = Array.from(counts, ([id,n]) => mpEsc(cardOf(id)?.name || id) + ' ×' + n).join('、');
+  body.innerHTML = `<div class="mp-inspect-vitals">♥ ${s.hp ?? '—'}/${s.maxHp ?? '—'}　🛡 格擋 ${s.block || 0}　⚡ 能量 ${s.energy ?? '—'}/${s.maxEnergy ?? '—'}</div>
+    ${statuses.join(' · ') || '無額外狀態'}
+    <h4>目前手牌 · ${s.handIds?.length ?? '—'}　點擊展開說明</h4><div class="mp-inspect-grid">${hand || (s.handIds ? '空手' : '尚未同步')}</div>
+    <h4>遺物 · ${s.relicIds?.length ?? '—'}</h4><div class="mp-inspect-grid">${relics || (s.relicIds ? '無' : '尚未同步')}</div>
+    <h4>牌組 · ${s.deckSize ?? '—'} 張</h4>抽牌堆 ${s.drawCount ?? '—'}　棄牌堆 ${s.discardCount ?? '—'}　消耗堆 ${s.exhaustCount ?? '—'}
+    <div>${deck || '尚未同步'}${s.deckSize > s.deckIds?.length ? '（僅列出前 160 張）' : ''}</div>`;
+  body.scrollTop = top;
+}
+
 function mpRenderCombatBar() {
   const bar = document.getElementById('mp-combat-bar');
   if (!bar) return;
@@ -40749,17 +44540,18 @@ function mpRenderCombatBar() {
     const downed = hp <= 0 || p.state?.alive === false;
     const online = MP.connected && p.online !== false;
     const ready = online && !downed && !!MP.turnReadyMap[p.playerId];
-    const canSupport = !isMe && p.online !== false && !MP.localDowned && mpHostAvailable();
-    const clickAttr = canSupport ? ` onclick="mpOpenAllySupport('${mpEsc(p.playerId)}')"` : '';
-    const titleAttr = canSupport ? ` title="點擊支援 ${mpEsc(p.name)}"` : '';
-    return `<div ${isMe ? '' : 'data-ally-id="' + mpEsc(p.playerId) + '"'} class="mp-combat-ally ${isMe ? 'is-me' : ''} ${ready ? 'is-ready' : ''} ${downed ? 'is-downed' : ''} ${online ? '' : 'is-offline'} ${canSupport ? 'is-clickable' : ''}"${clickAttr}${titleAttr}>
+    const clickAttr = isMe ? '' : ` onclick="mpOpenInspector(this.dataset.allyId)"`;
+    const titleAttr = isMe ? '' : ` title="檢視 ${mpEsc(p.name)} 的手牌、遺物與牌組"`;
+    return `<button type="button" ${isMe ? 'disabled' : 'data-ally-id="' + mpEsc(p.playerId) + '"'} class="mp-combat-ally ${isMe ? 'is-me' : ''} ${ready ? 'is-ready' : ''} ${downed ? 'is-downed' : ''} ${online ? '' : 'is-offline'} ${!isMe ? 'is-clickable' : ''}"${clickAttr}${titleAttr}>
       <span style="color:${meta.color};">${meta.icon}</span>
       <span>${p.isHost ? '👑' : ''}${mpEsc(p.name)}</span>
       <span class="mp-map-ally-hp">♥${hp}/${maxHp}</span>
       ${blk > 0 ? `<span class="mp-combat-blk">🛡${blk}</span>` : ''}
       <span class="mp-combat-check">${ready ? '✅' : (downed ? '💀' : '')}</span>
-    </div>`;
+      ${isMe ? '' : '🔍'}
+    </button>`;
   }).join('');
+  mpRenderInspector();
   syncMpCombatBarLayout();
   if (G.hero?.id === 'AES' && typeof layoutAesOrbRing === 'function') {
     requestAnimationFrame(layoutAesOrbRing);
@@ -40794,7 +44586,8 @@ int main() {
         << "<meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n"
         << "<meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\">\n"
         << "<meta name=\"theme-color\" content=\"#0a0d14\">\n"
-        << "<title>Crypto Spire · 密碼學尖塔 v1.5.0-beta</title>\n"
+        << "<title>Crypto Spire · 密碼學尖塔 v1.5.1</title>\n"
+        << "<link rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a151b'/%3E%3Cpath d='M16 56 L22 22 L32 8 L42 22 L48 56 Z' fill='%23332924' stroke='%230d0a0a' stroke-width='3' stroke-linejoin='round'/%3E%3Cpolygon points='32,17 51,36 32,55 13,36' fill='%23d8a84e' stroke='%230d0a0a' stroke-width='3' stroke-linejoin='round'/%3E%3Cpolygon points='32,22 46,36 18,36' fill='%23c92a2a'/%3E%3Cpolygon points='32,50 46,36 18,36' fill='%236d28d9'/%3E%3Crect x='21.5' y='29' width='3.2' height='14' rx='1' fill='%2338bdf8' stroke='%230d0a0a' stroke-width='1.5'/%3E%3Crect x='39.3' y='29' width='3.2' height='14' rx='1' fill='%2338bdf8' stroke='%230d0a0a' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='33' r='4.8' fill='%23fde047' stroke='%230d0a0a' stroke-width='2'/%3E%3Cpath d='M29.2 35.5 L34.8 35.5 L35.8 44 L28.2 44 Z' fill='%23f59e0b' stroke='%230d0a0a' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E\">\n"
         << "<style>\n";
     writeCSS(out);
     out << "</style>\n"

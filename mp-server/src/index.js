@@ -92,7 +92,8 @@ export class GameRoom extends DurableObject {
   }
 
   async alarm() {
-    await this.controller.handleAlarm();
+    // Serialize the host election with reconnects and other membership changes.
+    await this.ctx.blockConcurrencyWhile(() => this.controller.handleAlarm());
   }
 }
 

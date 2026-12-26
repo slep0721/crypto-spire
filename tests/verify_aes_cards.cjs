@@ -26,7 +26,7 @@ assert.strictEqual(aesHero.mapFloors, 16);
 assert.strictEqual(aesHero.starterDeck.length, 10);
 console.log('[PASS] AES hero config:', aesHero.name, aesHero.maxHp, 'HP,', aesHero.mapFloors, 'floors,', aesHero.starterDeck.length, 'starter cards');
 
-// Check all 50 solo + 3 mpOnly AES cards, arts, and upgrades
+// Check all 50 solo + 6 mpOnly AES cards, arts, and upgrades
 const aesCards = Object.values(GAME_DATA.cards).filter(c => c.hero === 'AES');
 const byRar = { starter: 0, common: 0, uncommon: 0, rare: 0 };
 const byRarMp = { common: 0, uncommon: 0, rare: 0 };
@@ -73,11 +73,11 @@ for (const c of aesCards) {
   }
 }
 
-assert.strictEqual(aesCards.length, 53);
+assert.strictEqual(aesCards.length, 56);
 assert.deepStrictEqual(byRar, { starter: 4, common: 18, uncommon: 18, rare: 10 });
-assert.deepStrictEqual(byRarMp, { common: 1, uncommon: 1, rare: 1 });
+assert.deepStrictEqual(byRarMp, { common: 2, uncommon: 2, rare: 2 });
 if (err > 0) process.exit(1);
-console.log('[PASS] All 50 solo AES cards (4/18/18/10) + 3 mpOnly (1/1/1) have unique valid SVG card arts and meaningful upgrades!');
+console.log('[PASS] All 50 solo AES cards (4/18/18/10) + 6 mpOnly (2/2/2) have unique valid SVG card arts and meaningful upgrades!');
 
 // Print upgrade preview table for quick human sanity review
 console.log('\n--- AES Upgrade Sanity Table (sample check) ---');

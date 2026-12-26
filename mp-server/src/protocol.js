@@ -111,6 +111,35 @@ export function defaultPlayerState(heroId = 'DES') {
   };
 }
 
+// Keep four complete HUDs small enough for a ROOM_UPDATE, even with long IDs.
+const HUD_LIMITS = { relicIds: 64, handIds: 20, deckIds: 160 };
+const RUN_COUNTERS = ['damageDealt', 'blockGained', 'supportCount', 'cardsPlayed', 'downedCount', 'kills'];
+function inspectorState(raw, prev) {
+  const out = {};
+  for (const [key, limit] of Object.entries(HUD_LIMITS)) {
+    const ids = raw?.[key];
+    const pattern = key === 'relicIds' ? /^[a-z0-9_-]{1,40}$/i : /^[a-z0-9_-]{1,40}\+?$/i;
+    if (Array.isArray(ids) && ids.length <= limit && ids.every(id => typeof id === 'string' && pattern.test(id))) {
+      out[key] = ids.slice();
+    } else if (prev[key]) out[key] = prev[key];
+  }
+  // Cost overrides are positional and must not survive a changed hand.
+  if (Array.isArray(raw?.handCosts) && raw.handCosts.length === out.handIds?.length &&
+      raw.handCosts.every(n => Number.isInteger(n) && n >= -1 && n <= 99)) {
+    out.handCosts = raw.handCosts.slice();
+  } else if (out.handIds === prev.handIds && prev.handCosts) out.handCosts = prev.handCosts;
+  for (const key of ['drawCount', 'discardCount', 'exhaustCount']) {
+    const n = raw?.[key];
+    if (Number.isInteger(n) && n >= 0 && n <= 999) out[key] = n;
+    else if (prev[key] !== undefined) out[key] = prev[key];
+  }
+  const stats = raw?.runStats;
+  if (stats && !Array.isArray(stats) && RUN_COUNTERS.every(k => Number.isInteger(stats[k]) && stats[k] >= 0 && stats[k] <= 1e9)) {
+    out.runStats = Object.fromEntries(RUN_COUNTERS.map(k => [k, stats[k]]));
+  } else if (prev.runStats) out.runStats = prev.runStats;
+  return out;
+}
+
 export function sanitizePlayerState(raw, prev = {}) {
   const num = (v, fb, min = -99999, max = 999999) => {
     const n = Number(v);
@@ -120,6 +149,7 @@ export function sanitizePlayerState(raw, prev = {}) {
   const location = (value, previous, pattern) =>
     typeof value === 'string' && pattern.test(value) ? value : (previous ?? '');
   const next = {
+    ...inspectorState(raw, prev),
     screen: location(raw?.screen, prev.screen, /^[a-z0-9_-]{0,32}$/i),
     nodeId: location(raw?.nodeId, prev.nodeId, /^[a-z0-9_-]{0,40}$/i),
     hp: num(raw?.hp, prev.hp ?? 0, 0, 999999),

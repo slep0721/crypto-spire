@@ -8,8 +8,8 @@ const end = html.indexOf('  syncFastModeUI();', html.indexOf('function initHomeS
 assert(start > 0 && end > start);
 const code = html.slice(start, end) + '}';
 const base = 'https://github.com/slep0721/crypto-spire/releases';
-const release = { tag_name: 'v1.5.1', body: '## 更新\n---\n**Full Changelog**: link\n- **修正**[連線](url)。其他',
-  html_url: base + '/tag/v1.5.1', draft: false, prerelease: false };
+const release = { tag_name: 'v1.5.2', body: '## 更新\n---\n**Full Changelog**: link\n- **修正**[連線](url)。其他',
+  html_url: base + '/tag/v1.5.2', draft: false, prerelease: false };
 let now = 100000000;
 const storage = () => {
   const items = new Map();
@@ -51,7 +51,7 @@ async function run() {
   ordered.forEach((a, i) => ordered.forEach((b, j) => assert.equal(compareSemver(a, b), Math.sign(i - j))));
   assert.equal(compareSemver('v1.5.0+build.1', '1.5.0'), 0);
   assert(isNewerRelease(release));
-  for (const r of [null, {}, {tag_name:'v1.5.0'}, {tag_name:'1.4.0'}, {tag_name:'2.0.0-beta'},
+  for (const r of [null, {}, {tag_name:'v1.5.1'}, {tag_name:'1.4.0'}, {tag_name:'2.0.0-beta'},
     {...release, draft:true}, {...release, prerelease:true}]) assert.equal(isNewerRelease(r), false);
   assert.equal(extractReleaseSummary(release), '修正連線。');
   assert.equal(extractReleaseSummary({name:'新章節'}), '新章節');
@@ -67,7 +67,7 @@ async function run() {
     return { ok:true, json:async () => data };
   };
   const check = fetchImpl => c.checkAppUpdate({force:true, fetchImpl});
-  await check(reply({tag_name:'1.5.0'}));
+  await check(reply({tag_name:'1.5.1'}));
   c.visible(false);
   const pending = check(reply(release));
   c.visible(false);
@@ -75,11 +75,11 @@ async function run() {
   assert.equal(request.url, 'https://api.github.com/repos/slep0721/crypto-spire/releases/latest');
   assert.equal(JSON.stringify(request.options.headers), '{"Accept":"application/vnd.github+json"}');
   c.visible(true);
-  assert.equal(c.els.version.textContent, 'v1.5.1');
+  assert.equal(c.els.version.textContent, 'v1.5.2');
   assert.equal(c.els.summary.textContent, '修正連線。');
   assert.equal(c.els.link.href, release.html_url);
   setup().visible(true);
-  await c.checkAppUpdate({currentVersion:'1.5.1', fetchImpl:reply(null)});
+  await c.checkAppUpdate({currentVersion:'1.5.2', fetchImpl:reply(null)});
   c.visible(false);
   await c.checkAppUpdate({fetchImpl:reply(null)});
   assert.equal(calls, 2);
@@ -90,7 +90,7 @@ async function run() {
   c.visible(false);
   now += 1800000;
   c.currentScreenId = 'scr-map';
-  await c.checkAppUpdate({fetchImpl:reply({...release, tag_name:'v1.5.2', html_url:'javascript:x', body:'<img onerror=x>安全'})});
+  await c.checkAppUpdate({fetchImpl:reply({...release, tag_name:'v1.5.3', html_url:'javascript:x', body:'<img onerror=x>安全'})});
   c.visible(false);
   c.currentScreenId = 'scr-home';
   await c.checkAppUpdate();

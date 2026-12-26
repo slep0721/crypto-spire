@@ -101,6 +101,7 @@ module.exports = async function verifyCoop(cdp) {
   await pump();await pump();
   check.equal(await client(1,'G.combat.hand.length'),old+1);
   check.equal(await client(1,'G.combat.bonusStr'),2);
+  await until('!isBusy && !G.combat._mpApplyingSupport');
   await client(1, "G.potions[0]='pot_tainted';executePotionEffect(0,0)");
   await until('G.combat.enemies[0].poison===6');
   await client(0,`G.potions[0]='pot_block';updateTopBar();document.querySelector('.party-ally').click();document.querySelector('#mp-ally-support-pop .primary').click()`);
@@ -185,6 +186,11 @@ module.exports = async function verifyCoop(cdp) {
   check.deepEqual(await client(0,'[G.usedEvents,G.eventSeed]'),await client(1,'[G.usedEvents,G.eventSeed]'));
   for (let i = 0; i < 2; i++) check.deepEqual(await client(i,'faults'),[]);
   await client(0,'mpLeaveRoom()');
+  await pump();
+  await pump();
+  check.equal(await client(1,'MP.isHost && MP.hostId === MP.playerId && MP.connected'),true);
+  check.deepEqual(await client(1,'faults'),[]);
+  await client(1,'mpLeaveRoom()');
   await until('!G && !MP.connected && currentScreenId==="scr-home"');
   console.log('[PASS] 2P room, votes, combat, pets, support, status injection, host down, event and exit');
 

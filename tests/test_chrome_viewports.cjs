@@ -93,6 +93,77 @@ const VIEWPORTS = [
   { name: 'Mobile-Short-640x340',   w: 640,  h: 340,  mobile: true  }
 ];
 
+// Exercise the real SVG, both Canvas renderers, CSS transitions and cancellation.
+async function checkLeeChamber() {
+  const check = (ok, msg) => { if (!ok) throw new Error('Lee: ' + msg); };
+  const frame = () => new Promise(requestAnimationFrame);
+  const overlay = document.getElementById('lee-chamber-intro-overlay');
+  const screen = document.getElementById('scr-combat');
+  const canvas = document.getElementById('lee-fx-canvas');
+  const clean = () => !leeChamberIntro && getComputedStyle(overlay).display === 'none'
+    && !screen.classList.contains('lee-intro-combat-fade') && !screen.classList.contains('is-revealing');
+  const errors = [];
+  const capture = e => errors.push(e.message);
+  window.addEventListener('error', capture);
+  previewHeroId = 'DES';
+  embarkGame();
+  G.act = 2;
+  const room = createEncounterRoomData('final_boss');
+  const sprites = buildLeeFxSprites();
+  check(sprites.glyphsP1[0].width === 264 && sprites.glyphsP2[0].height === 84 &&
+    sprites.brazierGlowP1.width === 256 && sprites.nodeGlowRed.width === 96 &&
+    sprites.sparkHaloGold.width === 64, 'sprite buffers');
+  const run = startCombatFromSnapshot(room);
+  const scene = screen.querySelector('.theme-final-lee');
+  check(scene?.querySelector('.dungeon-bg-svg-lee.lee-v2-bg-svg .v2-eclipse-breathe'), 'v2 scene');
+  check(leeChamberIntro?.playing && getComputedStyle(screen).opacity === '0' &&
+    getComputedStyle(overlay).position === 'fixed' && isBusy, 'covered before first paint');
+  const started = performance.now();
+  while (leeChamberIntro?.playing && performance.now() - started < 7000) await frame();
+  check(performance.now() - started > 4700 && overlay.classList.contains('is-fading') &&
+    screen.classList.contains('is-revealing') && !G.combat.hand.length, '5s intro before opening');
+  check(+document.getElementById('lee-chamber-intro-title').style.opacity > 0.9, 'title frame');
+  check(bgmCurrentKey === 'boss_lee' && !bgmAudioPool.boss_lee.paused, 'Lee BGM playing');
+  await run;
+  check(clean() && !isBusy && G.combat.hand.length && getComputedStyle(screen).opacity === '1', 'opening cleanup');
+  check(canvas.width === Math.min(2560, canvas.parentElement.clientWidth * 2), 'DPR cap');
+  G.combat.enemies[0].art = 'boss_final_awakened';
+  syncDungeonBackdrops();
+  await frame();
+  await frame();
+  check(leeFxPhase2 && scene.classList.contains('lee-phase2'), 'phase two');
+  showScreen('scr-map');
+  check(!leeFxRaf, 'background RAF stopped');
+  window.__CRYPTO_SPIRE_APK__ = true;
+  const skipped = startCombatFromSnapshot({ ...room, kind: 'boss' });
+  await frame();
+  check(overlay.classList.contains('is-low-power') && canvas.width === Math.min(1280, canvas.parentElement.clientWidth), 'low power');
+  const skip = overlay.querySelector('.lee-chamber-intro-skip');
+  const rect = skip.getBoundingClientRect();
+  check(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2) === skip, 'skip reachable');
+  skip.click();
+  await new Promise(r => setTimeout(r, 180));
+  for (const el of [overlay, screen]) {
+    const opacity = +getComputedStyle(el).opacity;
+    check(opacity > 0 && opacity < 1, el.id + ' mid-fade opacity ' + opacity);
+  }
+  await skipped;
+  check(clean() && !isBusy && G.combat.hand.length, 'skip cleanup');
+  delete window.__CRYPTO_SPIRE_APK__;
+  document.documentElement.classList.remove('is-native-apk');
+  const quiet = startCombatFromSnapshot({ ...room, _mpQuietRestore: true });
+  check(clean() && !MP.introWaiter, 'quiet restore');
+  await quiet;
+  for (const cancel of [() => actionToken++, () => showScreen('scr-map'), () => exitToTitle(false)]) {
+    const aborted = startCombatFromSnapshot(room);
+    cancel();
+    await aborted;
+    check(clean() && !isBusy, 'cancel cleanup');
+  }
+  window.removeEventListener('error', capture);
+  check(!errors.length, errors.join(', '));
+}
+
 async function waitForDevTools(port, timeoutMs = 15000) {
   const start = Date.now();
   while (Date.now() - start < timeoutMs) {
@@ -147,6 +218,36 @@ async function waitForDevTools(port, timeoutMs = 15000) {
       await require('./helpers/coop_browser.cjs')(cdp);
       return;
     }
+    await cdp.send('Emulation.setDeviceMetricsOverride', {
+      width: 1366, height: 768, deviceScaleFactor: 2, mobile: false
+    });
+    await cdp.eval(`(${checkLeeChamber.toString()})()`);
+    await cdp.send('Emulation.setDeviceMetricsOverride', {
+      width: 360, height: 740, deviceScaleFactor: 3, mobile: true
+    });
+    await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    await cdp.eval(`(async () => {
+      previewHeroId = 'DES';
+      embarkGame();
+      G.act = 2;
+      const pending = startCombatFromSnapshot(createEncounterRoomData('final_boss'));
+      const overlay = document.getElementById('lee-chamber-intro-overlay');
+      const skip = overlay.querySelector('.lee-chamber-intro-skip');
+      const rect = skip.getBoundingClientRect();
+      const moon = document.querySelector('#scr-combat .v2-eclipse-breathe');
+      if (!overlay.classList.contains('is-low-power') || getComputedStyle(moon).animationName !== 'none' ||
+          document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2) !== skip) {
+        throw new Error('Lee reduced motion or portrait skip failed');
+      }
+      skip.click();
+      exitToTitle(false);
+      await pending;
+      if (isBusy || leeChamberIntro || leeFxRaf || !overlay.classList.contains('is-hidden')) {
+        throw new Error('Lee fade persisted after exit');
+      }
+    })()`);
+    await cdp.send('Emulation.setEmulatedMedia', { features: [] });
+    console.log('[PASS] Lee v2 scene, intro, crossfade, skip, restore, reduced motion and cancellation');
     for (const vp of VIEWPORTS) {
       await cdp.send('Emulation.setDeviceMetricsOverride', {
         width: vp.w, height: vp.h, deviceScaleFactor: 2, mobile: vp.mobile
@@ -384,6 +485,19 @@ async function waitForDevTools(port, timeoutMs = 15000) {
               renderCombat();
               mpRenderCombatBar();
               await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+              if (mode === 'solo' && maxS === 4) {
+                Object.assign(MP.players[1].state, {handIds:['des_mp_trace+'], deckIds:['des_mp_trace+'], relicIds:G.relics});
+                document.querySelector('#mp-combat-bar [data-ally-id="p2"]').click();
+                const inspect = document.getElementById('mp-inspector');
+                const body = document.getElementById('mp-inspect-body');
+                const rect = inspect.getBoundingClientRect();
+                if (!inspect.open || rect.left < 0 || rect.right > innerWidth || rect.top < 0 || rect.bottom > innerHeight ||
+                    body.scrollWidth > body.clientWidth + 1 || !body.innerText.includes('追跡切割+')) issues.push('ally-inspector-clipped');
+                body.querySelector('summary').click();
+                mpHandleServerMessage({ type:'PLAYER_STATE_UPDATE', playerId:'p2', state:{...MP.players[1].state, hp:47} });
+                if (!body.innerText.includes('47/75') || !body.querySelector('details[open]')) issues.push('inspector-stale');
+                mpCloseInspector();
+              }
               layoutAesOrbRing();
               const topR = document.getElementById('sts-topbar').getBoundingClientRect();
               const relR = document.getElementById('sts-relic-bar').getBoundingClientRect();

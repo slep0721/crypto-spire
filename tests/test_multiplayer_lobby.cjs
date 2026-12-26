@@ -9,13 +9,13 @@ const ROOT = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(ROOT, 'crypto_spire.html'), 'utf8');
 
 // 1. Check UI naming, home menu placement & live server URL
-assert.ok(html.includes('<title>Crypto Spire · 密碼學尖塔 v1.5.0</title>'));
-assert.ok(html.includes('<div class="home-version">CRYPTO SPIRE · v1.5.0</div>'));
+assert.ok(html.includes('<title>Crypto Spire · 密碼學尖塔 v1.5.1</title>'));
+assert.ok(html.includes('<div class="home-version">CRYPTO SPIRE · v1.5.1</div>'));
 assert.ok(html.includes('>🌐 聯機模式</button>'));
 assert.ok(html.includes('<div class="mp-entry-title">聯機模式</div>'));
 assert.ok(!html.includes('聯機模式(beta)'));
 const lobby = html.match(/<section id="scr-mp-lobby"[^]*?<\/section>/)[0];
-assert.ok(lobby.includes('id="mp-btn-invite" onclick="mpCopyInviteLink()">邀請好友'));
+assert.ok(lobby.includes('id="mp-btn-invite" onclick="mpCopyInviteLink()">🔗 複製邀請連結'));
 assert.ok(lobby.includes('id="mp-room-code-badge" onclick="mpCopyRoomCode()"'));
 assert.ok(!/mp-emote|mpSendEmote|mp-room-strip|mp-room-controls/.test(lobby));
 for (const id of ['mp-hero-info-card', 'mp-asc-capsule', 'mp-stone-row', 'mp-rename-popover']) {
