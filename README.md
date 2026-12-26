@@ -4,9 +4,9 @@
 
 ## 🎬 官方宣傳影片（v1.5.1 · 聯機深化 ＆ 終焉王座重製｜1080p 60 FPS）
 
-[![Crypto Spire 官方宣傳影片 (1080p 60fps · v1.5.1 聯機深化與終焉王座重製)](media/trailer-v1.5.1-poster.jpg)](https://slep0721.github.io/crypto-spire/trailer.html)
+[![Crypto Spire 官方宣傳影片 (1080p 60fps · v1.5.1 聯機深化與終焉王座重製)](media/trailer-v1.5.1-poster.jpg)](https://slep0721.github.io/crypto-spire/trailer.html?v=1.5.1)
 
-> ▶ **[線上觀看宣傳片（1 分 02 秒）](https://slep0721.github.io/crypto-spire/trailer.html)** ｜ 📥 **[下載 v1.5.1 宣傳片 MP4](https://slep0721.github.io/crypto-spire/media/CryptoSpire-v1.5.1-Trailer-1080p.mp4?v=1.5.1-8327ec7a)**
+> ▶ **[線上觀看宣傳片（1 分 02 秒）](https://slep0721.github.io/crypto-spire/trailer.html?v=1.5.1)** ｜ 📥 **[下載 v1.5.1 宣傳片 MP4](https://slep0721.github.io/crypto-spire/media/CryptoSpire-v1.5.1-Trailer-1080p.mp4?v=1.5.1-8327ec7a)**
 
 ---
 
