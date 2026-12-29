@@ -4,9 +4,9 @@
 
 ## 🎬 官方宣傳影片（v1.6.0 · 公鑰啟封，檔案重生｜1080p 60 FPS）
 
-[![Crypto Spire 官方宣傳影片 (1080p 60fps · v1.6.0 公鑰啟封，檔案重生)](media/trailer-v1.6.0-poster.jpg)](https://slep0721.github.io/crypto-spire/trailer.html?v=1.6.0)
+[![Crypto Spire 官方宣傳影片 (1080p 60fps · v1.6.0 公鑰啟封，檔案重生)](media/trailer-v1.6.0-poster.jpg)](https://slep0721.github.io/crypto-spire/trailer.html?v=1.6.0-078d1868)
 
-> ▶ **[線上觀看宣傳片（1 分 27 秒）](https://slep0721.github.io/crypto-spire/trailer.html?v=1.6.0)** ｜ 📥 **[下載 v1.6.0 宣傳片 MP4](https://slep0721.github.io/crypto-spire/media/CryptoSpire-v1.6.0-Trailer-1080p.mp4?v=1.6.0-f1788f58)**
+> ▶ **[線上觀看宣傳片（1 分 30 秒）](https://slep0721.github.io/crypto-spire/trailer.html?v=1.6.0-078d1868)** ｜ 📥 **[下載 v1.6.0 宣傳片 MP4](https://slep0721.github.io/crypto-spire/media/CryptoSpire-v1.6.0-Trailer-1080p.mp4?v=1.6.0-078d1868)**
 
 ---
 
