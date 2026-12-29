@@ -60,6 +60,12 @@ module.exports = async function verifyCoop(cdp) {
     throw Error('Timeout: '+condition);
   }
   await until('MP.players.length===2');
+  const archive = process.argv.includes('--archive');
+  if (archive) {
+    await client(1, "document.querySelector('.mp-room-hero-btn[data-hero=RSA]').click()");
+    await client(0, "mpUpdateSetting('act1Variant','archive')");
+    await until("MP.room.settings.act1Variant==='archive' && MP.players.some(p=>p.heroId==='RSA')");
+  }
   await client(1,'mpToggleReady()');
   await client(0,'mpToggleReady()');
   await until('MP.players.length===2 && MP.players.every(p=>p.ready)');
@@ -83,6 +89,10 @@ module.exports = async function verifyCoop(cdp) {
   }
   for (let i = 0; i < 2; i++) await client(i, `mpHandleMapNodeClick('${node}')`);
   await until('currentScreenId==="scr-combat" && !isBusy && G.combat.hand.length>0');
+  if (archive) {
+    await until("G.act1Variant==='archive' && G.combat.enemies.every(e=>e.id.startsWith('en_ar_'))");
+    check.equal(await client(1,'G.hero.id'),'RSA');
+  }
   const openingState = i => client(i, `[G.hp, G.potions[0], G.combat.combatSeed,
     G.combat.hand.map(card=>card.id), G.combat.drawPile.map(card=>card.id), G.combat.enemies.map(e=>e.hp)]`);
   const opening = await Promise.all([0, 1].map(openingState));
@@ -108,12 +118,21 @@ module.exports = async function verifyCoop(cdp) {
   await pump();await pump();
   check.equal(await client(1,'G.combat.block >= 12'),true);
   check.equal(await client(0,'G.potions[0]'),null);
+  if (archive) {
+    await client(1, "G.combat.energy=3;G.combat.hand.push(cloneCard('rsa_mp_wings'));playCard(G.combat.hand.length-1,0)");
+    await until("!isBusy");
+    check.equal(await client(1,'G.combat.rsaMail.length'),1);
+  }
   await client(0,'endPlayerTurn()');
   await client(1,'endPlayerTurn()');
   await until('G.combat?.turnNum===2 && !isBusy');
   for(let i=0;i<2;i++){
     check.equal(await client(i,"[...G.combat.hand,...G.combat.drawPile,...G.combat.discardPile].some(c=>c.id==='st_wep')"),true);
     check.deepEqual(await client(i,'faults'),[]);
+  }
+  if (archive) {
+    await until("MP.isHost ? G.combat.energy===4 : G.combat.rsaMail.length===0");
+    console.log('[PASS] Archive roster and delayed RSA support from guest to host');
   }
   // Fatal end-turn curse: even a downed host must finish the enemy phase.
   await client(0, `G.hp=1;G.combat.block=0;G.combat.pet.hp=0;

@@ -63,7 +63,7 @@ assert(!html.includes('終幕夾擊菁英戰：'), 'Act 3 elite spoiler label mu
 assert(html.includes('次元裂縫'), 'Act 3 rift node label must be 次元裂縫');
 
 const room = vm.runInContext(`
-  G = { act: 3, ascension: 0, floor: 3, act3BossPair: null, lamentCharges: 0, map: buildFinalEndingMap(), relics: [], deck: [] };
+  G = { act: 3, ascension: 0, floor: 3, lamentCharges: 0, map: buildFinalEndingMap(), relics: [], deck: [] };
   createEncounterRoomData('rift_boss');
 `, ctx);
 assert.strictEqual(room.enemies.length, 1, 'Act 3 rift_boss must spawn 1 gatekeeper');
@@ -72,4 +72,44 @@ assert.strictEqual(room.enemies[0].hp, 240);
 assert.strictEqual(room.enemies[0].artifact, 1);
 assert.strictEqual(room.enemies[0].riftPhase, 'mouth');
 
-console.log('ALL ACT 3 5-FLOOR ROUTE TESTS PASSED:', room.enemies.map(e => `${e.name}(${e.hp}HP)`).join(' + '));
+(async () => {
+  // Verify Act 3 Ending mode: rift_boss receives 2 safetyCode stacks and Eye phase deals 12 dmg + debuffs + st_daze(discard) + cur_wither(hand)
+  const eyeIntent = await vm.runInContext(`(async () => {
+    G = {
+      hero: GAME_DATA.heroes.DES, hp: 70, maxHp: 70, act: 3, ascension: 5, dreadMode: true, endingMode: true,
+      floor: 3, lamentCharges: 0, map: buildFinalEndingMap(), relics: [], deck: GAME_DATA.heroes.DES.starterDeck.map(cloneCard),
+      potions: [null, null], battlesWon: 0
+    };
+    ensureExhaustFxCanvas = () => {};
+    getExhaustFxSprites = () => {};
+    showTurnBanner = async () => {};
+    drawCardsAnimated = async () => {};
+    renderCombat = () => {};
+    showScreen = () => {};
+    const r = createEncounterRoomData('rift_boss');
+    await startCombatFromSnapshot(r);
+    const gk = G.combat.enemies[0];
+    gk.riftPhase = 'eye';
+    rollEnemyIntent(gk);
+    return { safetyCode: gk.safetyCode, intent: gk.intent };
+  })()`, ctx);
+  assert.strictEqual(eyeIntent.safetyCode, 2, 'Ending mode rift_boss must start with 2 safetyCode stacks');
+  assert.strictEqual(eyeIntent.intent.cat, 'attack', 'Rift Gatekeeper eye phase must be an attack intent');
+  assert.strictEqual(eyeIntent.intent.baseDamage, 12, 'Rift Gatekeeper eye phase must deal 12 base damage');
+  assert.strictEqual(eyeIntent.intent.hits, 1);
+  assert.strictEqual(eyeIntent.intent.weak, 1);
+  assert.strictEqual(eyeIntent.intent.frail, 1);
+  assert.strictEqual(
+    JSON.stringify(eyeIntent.intent.statusList),
+    JSON.stringify([
+      { id: 'st_daze', dest: 'discard' },
+      { id: 'cur_wither', dest: 'hand' }
+    ])
+  );
+  assert.strictEqual(eyeIntent.intent.riftPhaseAction, 'eye');
+
+  assert(!html.includes('act3BossPair'), 'Unused Act 3 dual-boss act3BossPair code must be removed');
+  assert(!html.includes("kind === 'elite' && G.act === 3"), 'Unused Act 3 dual-boss encounter branch must be removed');
+
+  console.log('ALL ACT 3 5-FLOOR ROUTE TESTS PASSED:', room.enemies.map(e => `${e.name}(${e.hp}HP)`).join(' + '));
+})().catch(err => { console.error(err); process.exit(1); });

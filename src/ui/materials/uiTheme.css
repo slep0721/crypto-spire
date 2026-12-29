@@ -1,0 +1,1911 @@
+/* ==========================================================================
+   Crypto Spire Optimized Edition (密碼學尖塔全面優化版)
+   Slay the Spire 1 / 2 Matte Deep Wine-Charcoal Iron × Aged Parchment × Ink Theme
+   Palette:
+     - Wine-charcoal iron: #261a1e / #1a1215
+     - Aged parchment:     #d8ccb4 / #9c8f79
+     - Matte bronze:       #9b8256
+     - Thick ink outline:  #120b0d
+   Zero neon glows, zero bright orange-gold, zero plastic sheen.
+   ========================================================================== */
+
+:root {
+  --cs-opt-iron-dark: #1a1215;
+  --cs-opt-iron-mid: #261a1e;
+  --cs-opt-iron-light: #38262c;
+  --cs-opt-bronze: #9b8256;
+  --cs-opt-bronze-soft: #b8a074;
+  --cs-opt-bronze-deep: #5a4830;
+  --cs-opt-parchment: #d8ccb4;
+  --cs-opt-parchment-mid: #b8aa90;
+  --cs-opt-parchment-dark: #9c8f79;
+  --cs-opt-crimson: #8f3b38;
+  --cs-opt-crimson-deep: #4e1f1e;
+  --cs-opt-slate-blue: #4f6d7a;
+  --cs-opt-moss: #4f6d52;
+  --cs-opt-ink: #120b0d;
+  --cs-opt-paper-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+  --cs-opt-iron-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.68' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='96' height='96' filter='url(%23m)' opacity='0.16'/%3E%3C/svg%3E");
+}
+
+/* ==================== WebGL2 / Canvas2D Stage Host ==================== */
+
+#cs-opt-stage-host {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#cs-opt-stage-host canvas {
+  display: block;
+  pointer-events: none !important;
+}
+#cs-opt-stage-host canvas:not(.cs-opt-actors) {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Keep interactive layers strictly above #cs-opt-stage-host without breaking legacy drag/tooltip */
+body.cs-opt-stage-active #scr-combat .dungeon-scene {
+  background: #140b0e;
+}
+
+/* Hide legacy SVG backgrounds & hero/pet sprites visually ONLY — preserve original v1.6.0 enemy models! */
+body.cs-opt-stage-active #scr-combat .dungeon-scene > .dungeon-bg-svg,
+body.cs-opt-stage-active #scr-combat .dungeon-scene > .dungeon-bg-svg-hc,
+body.cs-opt-stage-active #scr-combat .dungeon-scene > .dungeon-bg-svg-lee,
+body.cs-opt-stage-active #scr-combat .dungeon-scene > .dungeon-bg-svg-void,
+body.cs-opt-stage-active #scr-combat .dungeon-scene > .archive-scene,
+body.cs-opt-stage-active #scr-combat .dungeon-scene > .dungeon-pillars,
+body.cs-opt-stage-active #scr-combat .dungeon-scene > .dungeon-floor {
+  display: none !important;
+}
+
+/* The sprite boxes still determine the hit areas and the renderer's anchors. */
+body.cs-opt-stage-active #scr-combat #hero-sprite svg,
+body.cs-opt-stage-active #scr-combat #pet-sprite svg,
+body.cs-opt-stage-active #scr-combat #battle-stage .party-sprite > svg {
+  visibility: hidden !important;
+  animation: none !important;
+  pointer-events: none !important;
+}
+
+body.cs-opt-stage-active #scr-combat #void-fx-layer,
+body.cs-opt-stage-active #scr-combat #lee-fx-layer {
+  z-index: 2;
+  pointer-events: none !important;
+}
+
+body.cs-opt-stage-active #scr-combat #battle-stage {
+  z-index: 10;
+}
+
+body.cs-opt-stage-active #scr-combat #hand-fan {
+  z-index: 30;
+}
+
+body.cs-opt-stage-active #scr-combat #energy-orb,
+body.cs-opt-stage-active #scr-combat .pile-btn,
+body.cs-opt-stage-active #scr-combat #btn-end-turn {
+  z-index: 35;
+}
+
+/* ==================== StS2 Clean Upright Bold Damage Pop ==================== */
+
+.dmg-pop {
+  top: 34% !important;
+  font-family: "Trebuchet MS", "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif !important;
+  font-weight: 900 !important;
+  font-style: normal !important;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-shadow:
+    -2px -2px 0 #0c080a,
+     2px -2px 0 #0c080a,
+    -2px  2px 0 #0c080a,
+     2px  2px 0 #0c080a,
+     0   -2px 0 #0c080a,
+     0    2px 0 #0c080a,
+    -2px  0   0 #0c080a,
+     2px  0   0 #0c080a,
+     0    4px 5px rgba(8, 4, 6, 0.9) !important;
+}
+
+/* ==================== Zero-Emoji Vector Icon Badge ==================== */
+
+.cs-opt-icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex: 0 0 auto;
+  overflow: visible;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.72));
+}
+
+.mini-badge .cs-opt-icon {
+  width: 15px;
+  height: 15px;
+}
+
+.sts-tip-ico .cs-opt-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.relic-icon .cs-opt-icon,
+.relic-enc-ico .cs-opt-icon {
+  width: 100%;
+  height: 100%;
+}
+
+/* ==================== Global Topbar (Matte Wine-Charcoal Iron) ==================== */
+
+#sts-topbar {
+  background:
+    var(--cs-opt-iron-noise),
+    linear-gradient(180deg, #2d1c21 0%, #221519 55%, #160e11 100%) !important;
+  background-blend-mode: overlay, normal;
+  border-bottom: 2px solid var(--cs-opt-bronze-deep) !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.58), inset 0 -1px 0 rgba(18, 11, 13, 0.92);
+  color: var(--cs-opt-parchment);
+}
+
+#sts-topbar .tb-stat {
+  color: var(--cs-opt-parchment);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+#sts-topbar .tb-hp {
+  color: #cf8a84;
+}
+
+#sts-topbar .tb-gold {
+  color: #c9b280;
+}
+
+#sts-topbar .tb-icon-btn {
+  background: rgba(26, 16, 20, 0.52);
+  border: 1px solid rgba(155, 130, 86, 0.28);
+  color: var(--cs-opt-parchment);
+  border-radius: 5px;
+}
+
+#sts-topbar .tb-icon-btn:hover {
+  background: rgba(56, 38, 44, 0.84);
+  border-color: var(--cs-opt-bronze);
+  color: var(--cs-opt-parchment);
+  transform: translateY(-1px);
+}
+
+#sts-topbar .tb-deck-count {
+  background: var(--cs-opt-iron-dark);
+  border: 1px solid var(--cs-opt-bronze);
+  color: var(--cs-opt-parchment);
+}
+
+#sts-topbar .tb-potions {
+  background: rgba(20, 12, 15, 0.58);
+  border: 1px solid rgba(155, 130, 86, 0.28);
+  border-radius: 6px;
+}
+
+#sts-relic-bar .relic-icon {
+  background: radial-gradient(circle at 35% 30%, #2d1e23 0%, #170f12 100%);
+  border: 1.5px solid rgba(155, 130, 86, 0.45);
+  border-radius: 6px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.65);
+}
+
+#sts-relic-bar .relic-icon:hover {
+  border-color: var(--cs-opt-bronze-soft);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.78);
+}
+
+/* ==================== Buttons, Menus & End Turn (De-AI'd Matte Iron) ==================== */
+
+.action-btn,
+.mp-mini-btn {
+  background:
+    var(--cs-opt-iron-noise),
+    linear-gradient(180deg, #332227 0%, #22161a 58%, #180f12 100%);
+  background-blend-mode: overlay, normal;
+  border: 1.5px solid var(--cs-opt-bronze);
+  color: var(--cs-opt-parchment);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(216, 204, 180, 0.14);
+}
+
+.action-btn:hover:not(:disabled),
+.mp-mini-btn:hover:not(:disabled) {
+  border-color: var(--cs-opt-bronze-soft);
+  background:
+    var(--cs-opt-iron-noise),
+    linear-gradient(180deg, #402a30 0%, #2b1b20 60%, #1f1417 100%);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(216, 204, 180, 0.2);
+}
+
+#btn-end-turn .end-turn-txt {
+  color: var(--cs-opt-parchment);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+#btn-end-turn:hover:not(:disabled) .end-turn-rim {
+  stroke: var(--cs-opt-bronze-soft);
+}
+
+/* ==================== Modern Dark-Cryptography Shaped Card Styles ==================== */
+
+.sts-card.cs-opt-card {
+  position: relative;
+  overflow: visible;
+  background: linear-gradient(160deg, #1b2232 0%, #101522 58%, #090c14 100%);
+  border: 2px solid #06080f;
+  box-shadow:
+    0 8px 18px rgba(2, 4, 12, 0.78),
+    0 2px 5px rgba(2, 4, 12, 0.68),
+    inset 0 0 0 1px rgba(148, 163, 184, 0.24);
+  transition:
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.18s ease;
+}
+
+.sts-card.cs-opt-card::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: inherit;
+  border: 1px solid rgba(226, 232, 240, 0.1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sts-card.cs-opt-card .card-body-box {
+  background: linear-gradient(180deg, rgba(13, 17, 28, 0.92) 0%, rgba(7, 10, 18, 0.96) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: #edf2f7;
+}
+
+.hand-fan:not(.is-dragging) .sts-card.cs-opt-card:hover:not(.unplayable) {
+  border-color: #fde68a;
+  box-shadow:
+    0 18px 30px rgba(2, 4, 12, 0.88),
+    0 6px 12px rgba(2, 4, 12, 0.72),
+    inset 0 0 0 1px rgba(253, 230, 138, 0.45);
+}
+
+/* 1. Attack — sharp crimson-obsidian blade bevel */
+.sts-card.cs-opt-card.cs-opt-type-attack {
+  border-color: #06080f;
+  background: linear-gradient(160deg, #3e1318 0%, #220a0e 55%, #120508 100%);
+  clip-path: polygon(6% 0%, 94% 0%, 100% 5%, 100% 95%, 94% 100%, 6% 100%, 0% 95%, 0% 5%);
+}
+.sts-card.cs-opt-card.cs-opt-type-attack .card-banner {
+  background: linear-gradient(180deg, #521a20 0%, #2a0d12 100%);
+  border-bottom: 1.5px solid #e5ab3e;
+}
+.sts-card.cs-opt-card.cs-opt-type-attack .card-art-frame {
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 50% 100%, 0 88%);
+  border-color: rgba(229, 171, 62, 0.58);
+}
+
+/* 2. Skill — deep ocean-slate chamfered hex shield */
+.sts-card.cs-opt-card.cs-opt-type-skill {
+  border-color: #06080f;
+  background: linear-gradient(160deg, #0c263b 0%, #081828 58%, #050e18 100%);
+  border-radius: 8px 8px 12px 12px;
+}
+.sts-card.cs-opt-card.cs-opt-type-skill .card-banner {
+  background: linear-gradient(180deg, #123654 0%, #0a1f33 100%);
+  border-bottom: 1.5px solid #38bdf8;
+}
+.sts-card.cs-opt-card.cs-opt-type-skill .card-art-frame {
+  border-radius: 5px 5px 10px 10px;
+  border-color: rgba(56, 189, 248, 0.52);
+}
+
+/* 3. Power — royal obsidian-gold octagonal crown */
+.sts-card.cs-opt-card.cs-opt-type-power {
+  border-color: #06080f;
+  background: linear-gradient(160deg, #2d152a 0%, #1a0d1e 54%, #0d0611 100%);
+  border-radius: 12px 12px 8px 8px;
+  box-shadow:
+    0 10px 20px rgba(2, 4, 12, 0.82),
+    inset 0 0 0 1.5px rgba(242, 210, 130, 0.48),
+    inset 0 1px 0 rgba(255, 251, 235, 0.16);
+}
+.sts-card.cs-opt-card.cs-opt-type-power .card-banner {
+  background: linear-gradient(180deg, #42223d 0%, #241122 100%);
+  border-bottom: 1.5px solid #f2d282;
+}
+.sts-card.cs-opt-card.cs-opt-type-power .card-art-frame {
+  border-radius: 10px;
+  border-color: rgba(242, 210, 130, 0.58);
+}
+
+/* 4. Status — charcoal signal-fault alert frame */
+.sts-card.cs-opt-card.cs-opt-type-status {
+  border-color: #06080f;
+  background: linear-gradient(160deg, #2b1015 0%, #17080c 58%, #0b0406 100%);
+  clip-path: polygon(0% 0%, 96% 0%, 100% 4%, 100% 96%, 96% 100%, 4% 100%, 0% 96%, 0% 4%);
+}
+.sts-card.cs-opt-card.cs-opt-type-status .card-banner {
+  background: linear-gradient(180deg, #42171e 0%, #230b10 100%);
+  border-bottom: 1.5px solid #f87171;
+}
+
+/* 5. Curse — dark obsidian amethyst-crimson fracture frame */
+.sts-card.cs-opt-card.cs-opt-type-curse {
+  border-color: #06080f;
+  background: linear-gradient(160deg, #2a0d23 0%, #170714 58%, #0b030a 100%);
+  box-shadow:
+    0 10px 22px rgba(2, 4, 12, 0.86),
+    inset 0 0 0 1px rgba(232, 121, 249, 0.42);
+}
+.sts-card.cs-opt-card.cs-opt-type-curse .card-banner {
+  background: linear-gradient(180deg, #401336 0%, #21091c 100%);
+  border-bottom: 1.5px solid #f472b6;
+}
+
+/* Card back subtle aged parchment & wrought iron */
+.card-back,
+.pile-btn {
+  background-color: var(--cs-opt-iron-mid);
+  border-color: var(--cs-opt-bronze-deep);
+  color: var(--cs-opt-parchment);
+}
+
+/* Crisp metallic sheen on hover for rare / upgraded / enchanted cards */
+.cs-opt-foil-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.cs-opt-foil-sheen::after {
+  content: '';
+  position: absolute;
+  top: -40%;
+  left: -130%;
+  width: 58%;
+  height: 180%;
+  transform: rotate(24deg);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 251, 235, 0) 0%,
+    rgba(253, 230, 138, 0.08) 38%,
+    rgba(255, 251, 235, 0.24) 50%,
+    rgba(253, 230, 138, 0.08) 62%,
+    rgba(255, 251, 235, 0) 100%
+  );
+  opacity: 0;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.sts-card.cs-opt-card.r-rare:hover .cs-opt-foil-sheen::after,
+.sts-card.cs-opt-card.upgraded:hover .cs-opt-foil-sheen::after,
+.sts-card.cs-opt-card.is-upgraded:hover .cs-opt-foil-sheen::after,
+.sts-card.cs-opt-card.u-upg:hover .cs-opt-foil-sheen::after,
+.sts-card.cs-opt-card[data-upgraded="1"]:hover .cs-opt-foil-sheen::after,
+.sts-card.cs-opt-card.cs-opt-enchanted:hover .cs-opt-foil-sheen::after,
+.sts-card.cs-opt-card:has(.cs-opt-enchant-seal):hover .cs-opt-foil-sheen::after {
+  opacity: 0.85;
+  transform: translateX(340%) rotate(24deg);
+}
+
+/* Modern Hexagonal Energy-Sigil Enchantment Badge */
+.cs-opt-enchant-seal {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  z-index: 6;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: #f8fafc;
+  font-size: 0.65rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.2px;
+  pointer-events: auto;
+  text-shadow: 0 1px 2px #05070e;
+  filter: drop-shadow(0 2px 5px rgba(2, 4, 12, 0.85));
+}
+
+.cs-opt-enchant-seal .cs-opt-icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* ==================== Rewards, Campfire, Shop, Event, Compendium, Modals ==================== */
+
+/* Rewards scroll */
+.loot-backdrop {
+  background: radial-gradient(ellipse at center, rgba(28, 17, 21, 0.84) 0%, rgba(14, 8, 10, 0.95) 100%);
+}
+
+.loot-ribbon {
+  background: linear-gradient(180deg, #3f272d 0%, #26171c 100%);
+  border: 2px solid var(--cs-opt-bronze);
+  color: var(--cs-opt-parchment);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.68);
+}
+
+.loot-ribbon::before,
+.loot-ribbon::after {
+  background: #1d1216;
+  border-color: var(--cs-opt-bronze-deep);
+}
+
+.loot-box {
+  background:
+    var(--cs-opt-paper-noise),
+    linear-gradient(180deg, #2e1e23 0%, #1d1317 100%);
+  background-blend-mode: soft-light, normal;
+  border: 2px solid var(--cs-opt-bronze-deep);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.78), inset 0 0 0 1px var(--cs-opt-ink);
+}
+
+.loot-item-btn {
+  background: linear-gradient(180deg, #352329 0%, #23171b 100%);
+  border: 1.5px solid rgba(155, 130, 86, 0.45);
+  color: var(--cs-opt-parchment);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.52);
+}
+
+.loot-item-btn:hover {
+  background: linear-gradient(180deg, #422b32 0%, #2c1d22 100%);
+  border-color: var(--cs-opt-bronze-soft);
+  transform: translate3d(2px, 0, 0);
+}
+
+.loot-item-desc {
+  color: var(--cs-opt-parchment-mid);
+}
+
+.loot-skip-arrow {
+  background: linear-gradient(180deg, #38252b 0%, #21161a 100%);
+  border: 1.5px solid var(--cs-opt-bronze);
+  color: var(--cs-opt-parchment);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+}
+
+.loot-skip-arrow.proceed {
+  background: linear-gradient(180deg, #4b3d29 0%, #2c2419 100%);
+  border-color: var(--cs-opt-bronze-soft);
+}
+
+.loot-skip-arrow:hover {
+  border-color: var(--cs-opt-parchment);
+  transform: translateY(-1px);
+}
+
+/* Campfire / Rest room */
+#scr-rest .room-center {
+  background:
+    var(--cs-opt-iron-noise),
+    radial-gradient(ellipse at 50% 62%, rgba(79, 52, 34, 0.4) 0%, rgba(23, 27, 30, 0.94) 68%);
+  background-blend-mode: overlay, normal;
+  color: var(--cs-opt-parchment);
+}
+
+/* Shop */
+#scr-shop .shop-carpet {
+  background:
+    var(--cs-opt-paper-noise),
+    linear-gradient(180deg, #382826 0%, #241918 100%);
+  background-blend-mode: soft-light, normal;
+  border: 2px solid var(--cs-opt-bronze-deep);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.78), inset 0 0 0 1px var(--cs-opt-ink);
+}
+
+.shop-goods-btn {
+  background: rgba(23, 27, 30, 0.68);
+  border: 1.5px solid rgba(155, 130, 86, 0.36);
+  color: var(--cs-opt-parchment);
+}
+
+.shop-goods-btn:hover:not(:disabled):not(.cant-buy) {
+  background: rgba(54, 62, 68, 0.75);
+  border-color: var(--cs-opt-bronze-soft);
+}
+
+.shop-price-btn {
+  background: linear-gradient(180deg, #3b3324 0%, #241e16 100%);
+  border: 1.5px solid var(--cs-opt-bronze);
+  color: var(--cs-opt-parchment);
+}
+
+.shop-price-btn:hover:not(:disabled):not(.cant-afford) {
+  background: linear-gradient(180deg, #52452f 0%, #31291c 100%);
+  border-color: var(--cs-opt-bronze-soft);
+}
+
+.shop-price-btn.cant-afford {
+  color: #b87b76;
+  border-color: rgba(143, 59, 56, 0.62);
+}
+
+.shop-remove-placard {
+  background:
+    var(--cs-opt-iron-noise),
+    linear-gradient(180deg, #2d2624 0%, #1a1615 100%);
+  border: 2px solid var(--cs-opt-bronze-deep);
+  color: var(--cs-opt-parchment);
+}
+
+.shop-inspect-wallet,
+.shop-inspect-goods-card {
+  background: linear-gradient(180deg, #282e33 0%, #1a1f22 100%);
+  border: 1.5px solid var(--cs-opt-bronze-deep);
+  color: var(--cs-opt-parchment);
+}
+
+.shop-leave-ribbon {
+  background: linear-gradient(180deg, #353e42 0%, #1e2428 100%);
+  border: 1.5px solid var(--cs-opt-bronze);
+  color: var(--cs-opt-parchment);
+}
+
+/* Event book panel */
+.event-book-panel {
+  background:
+    var(--cs-opt-paper-noise),
+    linear-gradient(165deg, #2e1e23 0%, #1e1317 65%, #160e11 100%) !important;
+  background-blend-mode: soft-light, normal;
+  border: 2px solid var(--cs-opt-bronze-deep) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.82), inset 0 0 0 1px var(--cs-opt-ink) !important;
+  color: var(--cs-opt-parchment);
+}
+
+.event-header-bar {
+  border-bottom: 1.5px solid rgba(155, 130, 86, 0.42);
+}
+
+.event-header-bar h2 {
+  color: var(--cs-opt-parchment);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+.sts-choice-bar {
+  background: linear-gradient(95deg, #2f1f24 0%, #22161a 76%, #2c201d 100%) !important;
+  border: 1.5px solid #5c3f44 !important;
+  border-left: 4px solid var(--cs-opt-bronze) !important;
+  color: var(--cs-opt-parchment) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.48);
+}
+
+.sts-choice-bar:hover:not(:disabled):not(.is-unavailable) {
+  background: linear-gradient(95deg, #3c272e 0%, #2c1c21 76%, #382822 100%) !important;
+  border-color: var(--cs-opt-bronze) !important;
+  border-left-color: var(--cs-opt-bronze-soft) !important;
+}
+
+/* Encyclopedia / Compendium */
+#compendium-modal .modal-inner,
+.modal-inner,
+.settings-box {
+  background:
+    var(--cs-opt-iron-noise),
+    linear-gradient(170deg, #2c1d22 0%, #1e1317 62%, #150d10 100%) !important;
+  background-blend-mode: overlay, normal;
+  border: 2px solid var(--cs-opt-bronze-deep) !important;
+  color: var(--cs-opt-parchment);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.86), inset 0 0 0 1px var(--cs-opt-ink);
+}
+
+.comp-tab {
+  background: #22161a;
+  border: 1px solid rgba(155, 130, 86, 0.35);
+  color: var(--cs-opt-parchment-mid);
+}
+
+.comp-tab:hover {
+  border-color: var(--cs-opt-bronze);
+  color: var(--cs-opt-parchment);
+}
+
+.comp-tab.active {
+  background: linear-gradient(180deg, #4a2a30 0%, #2e191e 100%);
+  border-color: var(--cs-opt-bronze-soft);
+  color: var(--cs-opt-parchment);
+}
+
+.comp-mode-btn {
+  background: #22161a;
+  border: 1px solid rgba(155, 130, 86, 0.35);
+  color: var(--cs-opt-parchment-mid);
+}
+
+.comp-mode-btn.active {
+  background: linear-gradient(180deg, #635133 0%, #3d321f 100%);
+  border-color: var(--cs-opt-bronze-soft);
+  color: var(--cs-opt-parchment);
+}
+
+.comp-tut-card,
+.relic-enc-item {
+  background: rgba(26, 16, 20, 0.78);
+  border: 1px solid rgba(155, 130, 86, 0.28);
+  color: var(--cs-opt-parchment);
+}
+
+.comp-tut-desc {
+  color: var(--cs-opt-parchment-mid);
+}
+
+/* ==================== Combat Tutorial (#combat-tutorial) ==================== */
+
+#combat-tutorial.combat-tutorial {
+  z-index: 58;
+  max-width: min(520px, calc(100vw - 32px));
+  background:
+    var(--cs-opt-paper-noise),
+    linear-gradient(180deg, rgba(44, 29, 34, 0.96) 0%, rgba(25, 16, 19, 0.97) 100%);
+  background-blend-mode: soft-light, normal;
+  border: 2px solid var(--cs-opt-bronze);
+  border-radius: 8px;
+  color: var(--cs-opt-parchment);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.78),
+    inset 0 0 0 1px var(--cs-opt-ink);
+  pointer-events: auto;
+}
+
+#combat-tutorial.combat-tutorial h2 {
+  color: #dfd1b3;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+#combat-tutorial.combat-tutorial p {
+  color: var(--cs-opt-parchment);
+}
+
+#combat-tutorial .combat-tutorial-controls button {
+  background: linear-gradient(180deg, #39262c 0%, #23161b 100%);
+  border: 1.5px solid var(--cs-opt-bronze);
+  border-radius: 5px;
+  color: var(--cs-opt-parchment);
+  font-weight: 700;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+}
+
+#combat-tutorial .combat-tutorial-controls button:hover:not(:disabled) {
+  background: linear-gradient(180deg, #493038 0%, #2d1c22 100%);
+  border-color: var(--cs-opt-bronze-soft);
+}
+
+#combat-tutorial .combat-tutorial-controls button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tutorial-highlight {
+  outline: 2px solid var(--cs-opt-bronze-soft) !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px rgba(20, 16, 16, 0.55);
+}
+
+@media (max-width: 720px) {
+  #combat-tutorial.combat-tutorial {
+    max-width: calc(100vw - 118px);
+    left: max(8px, env(safe-area-inset-left, 0px));
+    transform: none;
+  }
+}
+
+/* ==================== Parchment Hand-Drawn Map Helpers ==================== */
+
+.cs-opt-map-enhanced .parchment-wrap {
+  background:
+    var(--cs-opt-paper-noise),
+    radial-gradient(ellipse at 50% 45%, #d8ccb4 0%, #bfb095 62%, #9c8f79 100%) !important;
+  background-blend-mode: multiply, normal;
+  border: 3px solid var(--cs-opt-ink) !important;
+  box-shadow:
+    inset 0 0 48px rgba(48, 36, 22, 0.42),
+    inset 0 0 0 2px rgba(155, 130, 86, 0.5),
+    0 14px 36px rgba(0, 0, 0, 0.85) !important;
+}
+
+.cs-opt-map-canvas {
+  position: relative;
+  color: var(--cs-opt-ink);
+}
+
+.cs-opt-map-canvas .map-node {
+  background: radial-gradient(circle at 38% 34%, #e2d7c2 0%, #c6b79c 100%) !important;
+  border: 2px solid var(--cs-opt-ink) !important;
+  box-shadow: 0 2px 5px rgba(20, 16, 16, 0.42) !important;
+}
+
+.cs-opt-map-canvas .map-node.mn-elite {
+  border-width: 2.5px !important;
+  border-color: var(--cs-opt-crimson-deep) !important;
+}
+
+.cs-opt-map-canvas .map-node.mn-boss {
+  border-width: 3px !important;
+  border-color: var(--cs-opt-ink) !important;
+  background: radial-gradient(circle at 40% 35%, #d8ccb4 0%, #9c8f79 100%) !important;
+}
+
+.cs-opt-map-canvas .map-node.reachable {
+  box-shadow:
+    0 0 0 2px var(--cs-opt-bronze),
+    0 3px 9px rgba(20, 16, 16, 0.55) !important;
+}
+
+.cs-opt-map-canvas .map-node.visited {
+  opacity: 0.65;
+  filter: sepia(0.35);
+}
+
+.cs-opt-map-node-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 78%;
+  height: 78%;
+  pointer-events: none;
+}
+
+.cs-opt-map-node-icon .cs-opt-icon {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 1px 0 rgba(216, 204, 180, 0.35));
+}
+
+/* ==================== Low-Key Teammate Support / Vote Wax Seal ==================== */
+
+.cs-opt-wax-pin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 38% 32%, #8f3b38 0%, #5c2422 72%, #3a1615 100%);
+  border: 1.5px solid var(--cs-opt-ink);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(216, 204, 180, 0.18);
+  color: var(--cs-opt-parchment);
+  font-size: 0.62rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.2px;
+  pointer-events: none;
+}
+
+.cs-opt-wax-pin.is-ready {
+  background: radial-gradient(circle at 38% 32%, #5c755e 0%, #374a39 75%, #202c21 100%);
+}
+
+.cs-opt-wax-pin.is-slate {
+  background: radial-gradient(circle at 38% 32%, #5a7785 0%, #354952 75%, #1d292e 100%);
+}
+
+/* ==================== Collapsible Wrought-Iron HUD Capsule ==================== */
+
+#cs-opt-hud {
+  position: fixed;
+  top: calc(52px + env(safe-area-inset-top, 0px));
+  right: max(10px, env(safe-area-inset-right, 0px));
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  font-family: 'Noto Serif TC', 'PMingLiU', 'Georgia', serif;
+  color: var(--cs-opt-parchment);
+  pointer-events: none;
+}
+
+#cs-opt-hud > * {
+  pointer-events: auto;
+}
+
+.cs-opt-hud-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1.5px solid var(--cs-opt-bronze-deep);
+  background:
+    var(--cs-opt-iron-noise),
+    linear-gradient(180deg, rgba(46, 30, 35, 0.93) 0%, rgba(25, 16, 19, 0.96) 100%);
+  background-blend-mode: overlay, normal;
+  color: var(--cs-opt-parchment-mid);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(216, 204, 180, 0.12);
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.cs-opt-hud-toggle:hover {
+  border-color: var(--cs-opt-bronze);
+  color: var(--cs-opt-parchment);
+}
+
+.cs-opt-hud-toggle .cs-opt-hud-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #6f9473;
+  border: 1px solid var(--cs-opt-ink);
+}
+
+.cs-opt-hud-toggle.is-fallback .cs-opt-hud-dot {
+  background: #a89060;
+}
+
+.cs-opt-hud-panel {
+  width: min(296px, calc(100vw - 24px));
+  max-height: min(74vh, 490px);
+  overflow-y: auto;
+  padding: 10px 11px 11px;
+  border-radius: 8px;
+  border: 1.5px solid var(--cs-opt-bronze-deep);
+  background:
+    var(--cs-opt-iron-noise),
+    linear-gradient(170deg, rgba(42, 27, 32, 0.97) 0%, rgba(23, 14, 18, 0.98) 100%);
+  background-blend-mode: overlay, normal;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.82),
+    inset 0 0 0 1px var(--cs-opt-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.cs-opt-hud-panel[hidden] {
+  display: none !important;
+}
+
+.cs-opt-hud-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(155, 130, 86, 0.28);
+}
+
+.cs-opt-hud-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.77rem;
+  font-weight: 800;
+  color: var(--cs-opt-parchment);
+  letter-spacing: 0.5px;
+}
+
+.cs-opt-hud-close {
+  border: 1px solid rgba(155, 130, 86, 0.36);
+  background: rgba(20, 23, 26, 0.85);
+  color: var(--cs-opt-parchment-mid);
+  border-radius: 4px;
+  width: 22px;
+  height: 22px;
+  line-height: 1;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.cs-opt-hud-close:hover {
+  border-color: var(--cs-opt-bronze);
+  color: var(--cs-opt-parchment);
+}
+
+.cs-opt-hud-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.cs-opt-stat-cell {
+  padding: 4px 6px;
+  border-radius: 4px;
+  background: rgba(20, 12, 15, 0.72);
+  border: 1px solid rgba(155, 130, 86, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.cs-opt-stat-label {
+  font-size: 0.62rem;
+  color: var(--cs-opt-parchment-dark);
+  letter-spacing: 0.2px;
+}
+
+.cs-opt-stat-val {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--cs-opt-parchment);
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-opt-hud-section-label {
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: var(--cs-opt-parchment-mid);
+  letter-spacing: 0.5px;
+  margin-bottom: 3px;
+}
+
+.cs-opt-quality-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.cs-opt-btn {
+  padding: 5px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(155, 130, 86, 0.36);
+  background: linear-gradient(180deg, #332227 0%, #211519 100%);
+  color: var(--cs-opt-parchment);
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.cs-opt-btn:hover {
+  border-color: var(--cs-opt-bronze);
+  background: linear-gradient(180deg, #402a31 0%, #2a1b20 100%);
+}
+
+.cs-opt-btn.is-active {
+  border-color: var(--cs-opt-bronze-soft);
+  background: linear-gradient(180deg, #54462e 0%, #332a1c 100%);
+  color: #eae0cc;
+}
+
+.cs-opt-btn-import {
+  width: 100%;
+  border-color: #4f6d52;
+  background: linear-gradient(180deg, #2b3f2e 0%, #1b281d 100%);
+  color: #cddbc9;
+}
+
+.cs-opt-btn-import:hover {
+  border-color: #7c9c7d;
+  color: var(--cs-opt-parchment);
+}
+
+.cs-opt-import-msg {
+  margin-top: 3px;
+  font-size: 0.63rem;
+  color: #a6bfa7;
+  text-align: center;
+}
+
+.cs-opt-bench-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.cs-opt-btn-bench {
+  text-align: left;
+  padding: 5px 7px;
+  border-color: rgba(155, 130, 86, 0.32);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.66rem;
+}
+
+.cs-opt-btn-bench:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.cs-opt-btn-bench .cs-opt-icon {
+  width: 13px;
+  height: 13px;
+}
+
+/* Mobile landscape & narrow portrait refinements */
+@media (max-height: 500px) and (orientation: landscape) {
+  #cs-opt-hud {
+    top: calc(40px + env(safe-area-inset-top, 0px));
+    right: max(8px, env(safe-area-inset-right, 0px));
+  }
+  .cs-opt-hud-toggle {
+    padding: 3px 8px;
+    font-size: 0.66rem;
+  }
+  .cs-opt-hud-panel {
+    width: 272px;
+    max-height: calc(100vh - 88px);
+    padding: 8px 9px;
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  #cs-opt-hud {
+    top: calc(48px + env(safe-area-inset-top, 0px));
+    right: max(6px, env(safe-area-inset-right, 0px));
+  }
+  .cs-opt-hud-toggle {
+    padding: 3px 8px;
+    font-size: 0.67rem;
+  }
+}
+
+/* ==================== Phase 2 Card Enchantment Rule Line ==================== */
+
+.card-ench-line {
+  --_ec: var(--ench-c, var(--enchant-color, #38bdf8));
+  display: block;
+  margin-top: 3px;
+  padding: 2px 4px;
+  border-radius: 3px;
+  border-left: 2px solid var(--_ec);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(10, 18, 32, 0.86);
+  background: color-mix(in srgb, var(--_ec) 15%, rgba(7, 10, 19, 0.9));
+  color: #f1f5f9;
+  font-size: 0.86em;
+  line-height: 1.18;
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(2, 4, 10, 0.92);
+}
+
+.card-ench-line strong,
+.card-ench-line b,
+.card-ench-line .ench-name {
+  color: var(--_ec);
+  font-weight: 800;
+}
+
+/* ==================== Campfire Enchantment Action Button ==================== */
+
+.action-btn.cs-opt-rest-enchant-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background:
+    var(--cs-opt-iron-noise),
+    linear-gradient(180deg, #163652 0%, #0d2236 58%, #071320 100%);
+  background-blend-mode: overlay, normal;
+  border: 1.5px solid #38bdf8;
+  color: #eef6ff;
+  text-shadow: 0 1px 2px rgba(2, 6, 14, 0.9);
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(245, 185, 66, 0.32),
+    inset 0 1px 0 rgba(253, 230, 138, 0.35);
+  transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease;
+}
+
+.action-btn.cs-opt-rest-enchant-btn:hover:not(:disabled) {
+  border-color: #fde68a;
+  background:
+    var(--cs-opt-iron-noise),
+    linear-gradient(180deg, #1d466a 0%, #112c46 58%, #0a1a2c 100%);
+  box-shadow:
+    0 4px 14px rgba(2, 10, 24, 0.78),
+    0 0 12px rgba(56, 189, 248, 0.34),
+    inset 0 1px 0 rgba(254, 243, 199, 0.45);
+  transform: translateY(-1px);
+}
+
+.action-btn.cs-opt-rest-enchant-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  filter: grayscale(0.35);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.48);
+}
+
+.cs-opt-rest-enchant-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+
+.cs-opt-rest-enchant-ico .cs-opt-icon {
+  width: 100%;
+  height: 100%;
+}
+
+/* ==================== Phase 2 Dark-Cryptography Enchantment Altar Modal ==================== */
+
+#cs-opt-enchant-modal.cs-opt-enchant-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 96;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(12px, env(safe-area-inset-top, 0px))
+           max(14px, env(safe-area-inset-right, 0px))
+           max(12px, env(safe-area-inset-bottom, 0px))
+           max(14px, env(safe-area-inset-left, 0px));
+  background: radial-gradient(ellipse at 50% 42%, rgba(12, 22, 38, 0.84) 0%, rgba(4, 6, 12, 0.92) 100%);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #edf2f7;
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+}
+
+.cs-opt-enchant-shell {
+  width: min(1040px, 96vw);
+  max-height: min(88dvh, 720px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1.5px solid rgba(56, 189, 248, 0.42);
+  background:
+    linear-gradient(165deg, rgba(16, 23, 38, 0.97) 0%, rgba(9, 13, 24, 0.98) 58%, rgba(6, 9, 17, 0.99) 100%);
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.88),
+    0 0 0 1px rgba(245, 185, 66, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  outline: none;
+}
+
+.cs-opt-enchant-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  background: linear-gradient(90deg, rgba(14, 34, 54, 0.65) 0%, rgba(12, 18, 30, 0.35) 100%);
+  flex: 0 0 auto;
+}
+
+.cs-opt-enchant-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cs-opt-enchant-emblem {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  clip-path: polygon(50% 0%, 94% 25%, 94% 75%, 50% 100%, 6% 75%, 6% 25%);
+  background: radial-gradient(circle at 38% 30%, rgba(56, 189, 248, 0.42) 0%, rgba(9, 16, 30, 0.96) 80%);
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.4));
+}
+
+.cs-opt-enchant-title-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cs-opt-enchant-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #f8fafc;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+.cs-opt-enchant-mode-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 185, 66, 0.42);
+  background: rgba(245, 185, 66, 0.12);
+  color: #fde68a;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cs-opt-enchant-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.34);
+  background: rgba(15, 23, 42, 0.75);
+  color: #cbd5e1;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+}
+
+.cs-opt-enchant-close:hover {
+  border-color: #fde68a;
+  background: rgba(30, 41, 59, 0.95);
+  color: #ffffff;
+}
+
+/* Main 2-Pane Body */
+.cs-opt-enchant-body {
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+  gap: 14px;
+  padding: 12px 16px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.cs-opt-enchant-choices-pane,
+.cs-opt-enchant-cards-pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(7, 11, 20, 0.62);
+  overflow: hidden;
+}
+
+.cs-opt-enchant-pane-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(15, 23, 42, 0.56);
+  flex: 0 0 auto;
+}
+
+.cs-opt-enchant-step-tag {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  color: #7dd3fc;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.cs-opt-enchant-pane-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #e2e8f0;
+  letter-spacing: 0.03em;
+}
+
+.cs-opt-enchant-count-pill {
+  margin-left: auto;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+/* Step 1 Choice List */
+.cs-opt-enchant-choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  overflow-y: auto;
+  min-height: 0;
+  scrollbar-width: thin;
+}
+
+.cs-opt-enchant-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 11px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(148, 163, 184, 0.24);
+  background: linear-gradient(155deg, rgba(18, 26, 44, 0.9) 0%, rgba(10, 15, 27, 0.95) 100%);
+  color: #edf2f7;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+
+.cs-opt-enchant-choice:hover {
+  border-color: var(--ench-c, #38bdf8);
+  background: linear-gradient(155deg, rgba(24, 35, 58, 0.94) 0%, rgba(12, 19, 34, 0.97) 100%);
+}
+
+.cs-opt-enchant-choice.is-selected {
+  border-color: var(--ench-c, #38bdf8);
+  background:
+    linear-gradient(155deg, color-mix(in srgb, var(--ench-c, #38bdf8) 18%, rgba(18, 26, 44, 0.95)) 0%, rgba(10, 16, 28, 0.98) 100%);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ench-c, #38bdf8) 45%, transparent),
+    0 6px 16px rgba(0, 0, 0, 0.55);
+}
+
+.cs-opt-enchant-choice.is-empty {
+  opacity: 0.62;
+}
+
+/* Reusable Hexagonal Enchantment Sigil Badge */
+.cs-opt-enchant-hex {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #f8fafc;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.72));
+  z-index: 0;
+}
+
+.cs-opt-enchant-hex::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  clip-path: polygon(50% 0%, 94% 25%, 94% 75%, 50% 100%, 6% 75%, 6% 25%);
+  background: linear-gradient(145deg, #f8fafc 0%, var(--enchant-color, #38bdf8) 56%, #0f172a 100%);
+}
+
+.cs-opt-enchant-hex::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  clip-path: polygon(50% 0%, 94% 25%, 94% 75%, 50% 100%, 6% 75%, 6% 25%);
+  background: radial-gradient(circle at 38% 30%, var(--enchant-color, #0284c7) 0%, #0b1120 82%);
+}
+
+.cs-opt-enchant-hex.is-sm {
+  width: 26px;
+  height: 26px;
+}
+
+.cs-opt-enchant-choice-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.cs-opt-enchant-choice-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.cs-opt-enchant-choice-name {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.cs-opt-enchant-choice.is-selected .cs-opt-enchant-choice-name {
+  color: var(--ench-c, #7dd3fc);
+}
+
+.cs-opt-enchant-rarity {
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background: rgba(100, 116, 139, 0.22);
+  color: #cbd5e1;
+  flex: 0 0 auto;
+}
+
+.cs-opt-enchant-rarity[data-rarity="uncommon"] {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(2, 132, 199, 0.24);
+  color: #7dd3fc;
+}
+
+.cs-opt-enchant-rarity[data-rarity="rare"] {
+  border-color: rgba(251, 191, 36, 0.65);
+  background: rgba(217, 119, 6, 0.24);
+  color: #fde68a;
+}
+
+.cs-opt-enchant-choice-desc {
+  font-size: 0.76rem;
+  line-height: 1.38;
+  color: #cbd5e1;
+}
+
+.cs-opt-enchant-choice-meta {
+  font-size: 0.69rem;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.cs-opt-enchant-choice-meta strong {
+  color: #e2e8f0;
+}
+
+/* Step 2 Card Picker Grid */
+.cs-opt-enchant-card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-start;
+  gap: 16px 14px;
+  padding: 14px 12px 18px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  scrollbar-width: thin;
+}
+
+.cs-opt-enchant-card-slot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease;
+}
+
+.cs-opt-enchant-card-slot:hover {
+  border-color: rgba(148, 163, 184, 0.42);
+  background: rgba(30, 41, 59, 0.34);
+}
+
+.cs-opt-enchant-card-slot:focus-visible {
+  outline: 2px solid #fde68a;
+  outline-offset: 2px;
+}
+
+.cs-opt-enchant-card-slot.is-selected {
+  border-color: var(--ench-c, #38bdf8);
+  background: color-mix(in srgb, var(--ench-c, #38bdf8) 14%, rgba(15, 23, 42, 0.56));
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ench-c, #38bdf8) 55%, transparent),
+    0 0 18px color-mix(in srgb, var(--ench-c, #38bdf8) 32%, transparent);
+}
+
+.cs-opt-enchant-card-slot .sts-card {
+  pointer-events: none;
+}
+
+.cs-opt-enchant-slot-seal {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px 2px 5px;
+  border-radius: 999px;
+  border: 1.5px solid var(--enchant-color, #38bdf8);
+  background: rgba(7, 11, 22, 0.96);
+  color: #f8fafc;
+  font-size: 0.65rem;
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+}
+
+.cs-opt-enchant-card-fallback {
+  width: 136px;
+  min-height: 168px;
+  padding: 9px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(148, 163, 184, 0.36);
+  background: linear-gradient(160deg, #1b2436 0%, #0d1322 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #edf2f7;
+}
+
+.cs-opt-fb-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cs-opt-fb-cost {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #0c4a6e;
+  border: 1px solid #38bdf8;
+  display: grid;
+  place-items: center;
+  font-size: 0.74rem;
+  font-weight: 800;
+  flex: 0 0 auto;
+}
+
+.cs-opt-fb-name {
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.cs-opt-fb-type {
+  font-size: 0.66rem;
+  color: #94a3b8;
+}
+
+.cs-opt-fb-desc {
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: #cbd5e1;
+}
+
+.cs-opt-enchant-empty {
+  width: 100%;
+  padding: 22px 14px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.cs-opt-enchant-empty p {
+  margin: 0 0 4px;
+  color: #e2e8f0;
+  font-weight: 700;
+}
+
+/* Footer: Before -> After Preview Strip + Confirm Actions */
+.cs-opt-enchant-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(8, 12, 22, 0.92);
+  flex: 0 0 auto;
+}
+
+.cs-opt-enchant-preview {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.cs-opt-enchant-preview-hint {
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.cs-opt-enchant-ba {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cs-opt-enchant-ba-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(15, 23, 42, 0.74);
+  min-width: 0;
+}
+
+.cs-opt-enchant-ba-chip.is-before {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  flex: 0 0 auto;
+}
+
+.cs-opt-enchant-ba-chip.is-after {
+  flex: 1 1 auto;
+  border-color: color-mix(in srgb, var(--ench-c, #38bdf8) 65%, transparent);
+  background: color-mix(in srgb, var(--ench-c, #38bdf8) 12%, rgba(12, 19, 34, 0.92));
+}
+
+.cs-opt-enchant-ba-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #94a3b8;
+  letter-spacing: 0.04em;
+}
+
+.cs-opt-enchant-ba-card {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #f8fafc;
+  white-space: nowrap;
+}
+
+.cs-opt-enchant-ba-sub {
+  font-size: 0.66rem;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.cs-opt-enchant-ba-arrow {
+  font-size: 1rem;
+  font-weight: 900;
+  color: var(--ench-c, #38bdf8);
+  flex: 0 0 auto;
+}
+
+.cs-opt-enchant-ba-after-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.cs-opt-enchant-ba-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cs-opt-enchant-ba-tag {
+  padding: 0 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ench-c, #38bdf8) 22%, rgba(8, 12, 22, 0.9));
+  border: 1px solid var(--ench-c, #38bdf8);
+  color: #f8fafc;
+  font-size: 0.66rem;
+  font-weight: 800;
+}
+
+.cs-opt-enchant-ba-effect {
+  font-size: 0.72rem;
+  color: #e2e8f0;
+  line-height: 1.28;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.cs-opt-enchant-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.cs-opt-enchant-btn-cancel,
+.cs-opt-enchant-btn-confirm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease, transform 0.12s ease;
+}
+
+.cs-opt-enchant-btn-cancel {
+  border: 1px solid rgba(148, 163, 184, 0.36);
+  background: rgba(15, 23, 42, 0.85);
+  color: #cbd5e1;
+}
+
+.cs-opt-enchant-btn-cancel:hover {
+  border-color: #94a3b8;
+  color: #ffffff;
+}
+
+.cs-opt-enchant-btn-confirm {
+  border: 1.5px solid #fde68a;
+  background: linear-gradient(180deg, #0ea5e9 0%, #0369a1 58%, #0c4a6e 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(2, 6, 14, 0.9);
+  box-shadow:
+    0 4px 14px rgba(2, 132, 199, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.cs-opt-enchant-btn-confirm:hover:not(:disabled) {
+  border-color: #ffffff;
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 58%, #075985 100%);
+  box-shadow:
+    0 5px 18px rgba(56, 189, 248, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  transform: translateY(-1px);
+}
+
+.cs-opt-enchant-btn-confirm:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  filter: grayscale(0.45);
+  box-shadow: none;
+}
+
+.cs-opt-enchant-cost-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(6, 10, 18, 0.65);
+  border: 1px solid rgba(253, 230, 138, 0.55);
+  color: #fde68a;
+  font-size: 0.74rem;
+}
+
+/* Mobile Landscape 844x390 & Short Viewports */
+@media (max-height: 500px) and (orientation: landscape) {
+  #cs-opt-enchant-modal.cs-opt-enchant-backdrop {
+    padding: 6px max(10px, env(safe-area-inset-right, 0px)) 6px max(10px, env(safe-area-inset-left, 0px));
+  }
+  .cs-opt-enchant-shell {
+    width: min(824px, 98vw);
+    max-height: calc(100dvh - 12px);
+    border-radius: 8px;
+  }
+  .cs-opt-enchant-header {
+    padding: 6px 12px;
+  }
+  .cs-opt-enchant-emblem {
+    width: 26px;
+    height: 26px;
+  }
+  .cs-opt-enchant-title {
+    font-size: 0.9rem;
+  }
+  .cs-opt-enchant-mode-pill {
+    font-size: 0.64rem;
+    padding: 1px 7px;
+  }
+  .cs-opt-enchant-close {
+    width: 26px;
+    height: 26px;
+    font-size: 1.05rem;
+  }
+  .cs-opt-enchant-body {
+    grid-template-columns: 236px minmax(0, 1fr);
+    gap: 8px;
+    padding: 6px 10px;
+  }
+  .cs-opt-enchant-pane-head {
+    padding: 5px 8px;
+  }
+  .cs-opt-enchant-pane-title {
+    font-size: 0.74rem;
+  }
+  .cs-opt-enchant-choice-list {
+    gap: 5px;
+    padding: 6px;
+  }
+  .cs-opt-enchant-choice {
+    padding: 6px 8px;
+    gap: 7px;
+  }
+  .cs-opt-enchant-hex {
+    width: 28px;
+    height: 28px;
+  }
+  .cs-opt-enchant-choice-name {
+    font-size: 0.76rem;
+  }
+  .cs-opt-enchant-choice-desc {
+    font-size: 0.67rem;
+    line-height: 1.25;
+  }
+  .cs-opt-enchant-choice-meta {
+    font-size: 0.62rem;
+    margin-top: 1px;
+  }
+  .cs-opt-enchant-card-grid {
+    gap: 10px;
+    padding: 8px 8px 12px;
+  }
+  .cs-opt-enchant-card-slot {
+    padding: 4px;
+  }
+  .cs-opt-enchant-card-slot .sts-card {
+    width: 112px;
+    height: 154px;
+  }
+  .cs-opt-enchant-footer {
+    padding: 6px 10px;
+    gap: 8px;
+  }
+  .cs-opt-enchant-ba-chip {
+    padding: 3px 7px;
+  }
+  .cs-opt-enchant-ba-card {
+    font-size: 0.72rem;
+  }
+  .cs-opt-enchant-ba-effect {
+    font-size: 0.66rem;
+    -webkit-line-clamp: 1;
+  }
+  .cs-opt-enchant-btn-cancel,
+  .cs-opt-enchant-btn-confirm {
+    padding: 6px 12px;
+    font-size: 0.76rem;
+  }
+}
+
+/* Narrow Portrait Viewports */
+@media (max-width: 720px) and (orientation: portrait) {
+  .cs-opt-enchant-shell {
+    max-height: 92dvh;
+  }
+  .cs-opt-enchant-body {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 8px;
+    padding: 8px 10px;
+  }
+  .cs-opt-enchant-choice-list {
+    max-height: 170px;
+    padding: 6px;
+    gap: 6px;
+  }
+  .cs-opt-enchant-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 8px 10px;
+  }
+  .cs-opt-enchant-ba {
+    flex-wrap: wrap;
+  }
+  .cs-opt-enchant-actions {
+    justify-content: flex-end;
+  }
+  .cs-opt-enchant-card-slot .sts-card {
+    width: 118px;
+    height: 162px;
+  }
+}

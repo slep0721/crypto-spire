@@ -1251,7 +1251,7 @@ assert.ok(deltaMsg.payload.dHp > 0, 'ENEMY_DELTA must report positive HP delta')
   for (const [id, turn, field, normal, hard] of [
     ['hc_sentinel', 0, 'blk', 10, 13], ['hc_council_judge', 0, 'allAllyBlock', 6, 6],
     ['hc_boss_automaton', 1, 'blk', 15, 20], ['hc_boss_twin_sun', 1, 'blk', 10, 13],
-    ['hc_boss_twin_moon', 0, 'allAllyBlock', 8, 11], ['lee_left', 0, 'allyBlock', 6, 6]
+    ['hc_boss_twin_moon', 0, 'allAllyBlock', 8, 11], ['lee_left', 0, 'allAllyBlock', 12, 12]
   ]) {
     const h = encounter(true, 'en_' + id), g = encounter(false, 'en_' + id);
     h.client.mpApplyPartyEnemyScaling(h.e, 2, 1, 1.5);

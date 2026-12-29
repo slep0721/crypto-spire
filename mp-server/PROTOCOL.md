@@ -8,7 +8,7 @@ Architecture: **Dumb Relay + Host-Authoritative Co-op PvE (2–4 players)**
 Connect via WebSocket:
 
 ```text
-wss://<worker-host>/ws/<ROOM_CODE>?name=<nickname>&hero=<DES|3DES|AES>&pid=<optional>&token=<optional>
+wss://<worker-host>/ws/<ROOM_CODE>?name=<nickname>&hero=<DES|3DES|AES|RSA>&pid=<optional>&token=<optional>
 ```
 
 - `ROOM_CODE`: 4 uppercase characters from `ABCDEFGHJKLMNPQRSTUVWXYZ23456789`.
@@ -33,7 +33,7 @@ wss://<worker-host>/ws/<ROOM_CODE>?name=<nickname>&hero=<DES|3DES|AES>&pid=<opti
 | `type` | Permission | Fields | Purpose |
 | :--- | :--- | :--- | :--- |
 | `HELLO` | Any | `name?`, `heroId?` | Update nickname (or hero in lobby) |
-| `SELECT_HERO` | Any (lobby) | `heroId` (`DES`/`3DES`/`AES`) | Choose character (duplicates allowed) |
+| `SELECT_HERO` | Any (lobby) | `heroId` (`DES`/`3DES`/`AES`/`RSA`) | Choose character (duplicates allowed) |
 | `SET_READY` | Any (lobby) | `ready: boolean` | Toggle lobby ready flag |
 | `UPDATE_SETTINGS` | Host (lobby) | `settings: { ascension, dreadMode, endingMode, act1Variant }` | Update run settings |
 | `START_RUN` | Host (lobby) | `seed?`, `resumeHeroes?: Record<playerId, heroId>` | Start a run with a shared seed. On resume, assign each player's saved hero before broadcasting the roster. A mismatched roster returns `ROSTER_CHANGED` and leaves the room in the lobby. |
@@ -49,6 +49,8 @@ wss://<worker-host>/ws/<ROOM_CODE>?name=<nickname>&hero=<DES|3DES|AES>&pid=<opti
 | `RESTART_LOBBY` | Host | — | Reset room to lobby for rematch |
 | `KICK` | Host | `targetPlayerId` | Remove a player |
 | `LEAVE` | Any | — | Remove the member immediately. If the host leaves, elect the online member with the lowest slot or close the room if none remains. |
+
+The host can set `act1Variant` to `random`, `corridor`, `human_city` or `archive`. The chosen route and mirror boss roles are included in the host checkpoint.
 
 ### Compact HUD fields
 

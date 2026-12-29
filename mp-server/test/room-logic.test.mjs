@@ -7,8 +7,15 @@ import {
   isValidRoomCode,
   generateRoomCode,
   normalizeRoomCode,
+  sanitizeHeroId, sanitizeSettings, defaultPlayerState,
   sanitizeName
 } from '../src/protocol.js';
+
+test('RSA and Archive survive room validation', () => {
+  assert.equal(sanitizeHeroId('RSA'), 'RSA');
+  assert.equal(defaultPlayerState('RSA').hp, 78);
+  assert.equal(sanitizeSettings({act1Variant:'archive'}).act1Variant, 'archive');
+});
 
 class MockStorage {
   constructor() {

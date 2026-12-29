@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bgRsa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#13091a"/>
+      <stop offset="52%" stop-color="#29152c"/>
+      <stop offset="100%" stop-color="#0d0712"/>
+    </linearGradient>
+    <radialGradient id="rsaHalo" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#f5c66c" stop-opacity="0.42"/>
+      <stop offset="50%" stop-color="#9e3252" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0d0712" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldWing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff6d4"/>
+      <stop offset="55%" stop-color="#e8be70"/>
+      <stop offset="100%" stop-color="#9e6d2c"/>
+    </linearGradient>
+    <linearGradient id="wineCloak" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6b2847"/>
+      <stop offset="55%" stop-color="#3c1831"/>
+      <stop offset="100%" stop-color="#1c0d20"/>
+    </linearGradient>
+    <radialGradient id="waxSeal" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="50%" stop-color="#be123c"/>
+      <stop offset="100%" stop-color="#4c0519"/>
+    </radialGradient>
+    <linearGradient id="keyMetal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="45%" stop-color="#f0c675"/>
+      <stop offset="100%" stop-color="#926020"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 失落檔案館深紫金幕背景 -->
+  <rect width="1280" height="720" fill="url(#bgRsa)"/>
+  <circle cx="640" cy="316" r="420" fill="url(#rsaHalo)"/>
+
+  <!-- 檔案館高聳書架與金箔拱柱 -->
+  <g fill="#190e22" stroke="#5b3b4e" stroke-width="2.5">
+    <rect x="64" y="34" width="110" height="590"/>
+    <rect x="1106" y="34" width="110" height="590"/>
+    <path d="M174 624 V140 Q640 -40 1106 140 V624" fill="none" stroke="#c89a4e" stroke-width="3" opacity="0.42"/>
+  </g>
+  <g stroke="#784f39" stroke-width="2" opacity="0.55">
+    <line x1="80" y1="110" x2="158" y2="110"/><line x1="80" y1="185" x2="158" y2="185"/>
+    <line x1="80" y1="260" x2="158" y2="260"/><line x1="80" y1="335" x2="158" y2="335"/>
+    <line x1="80" y1="410" x2="158" y2="410"/><line x1="80" y1="485" x2="158" y2="485"/>
+    <line x1="1122" y1="110" x2="1200" y2="110"/><line x1="1122" y1="185" x2="1200" y2="185"/>
+    <line x1="1122" y1="260" x2="1200" y2="260"/><line x1="1122" y1="335" x2="1200" y2="335"/>
+    <line x1="1122" y1="410" x2="1200" y2="410"/><line x1="1122" y1="485" x2="1200" y2="485"/>
+  </g>
+
+  <!-- 地面黑曜石與雙質數封印地板 -->
+  <polygon points="0,560 1280,560 1280,720 0,720" fill="#120919"/>
+  <g transform="translate(640, 610)">
+    <ellipse rx="460" ry="74" fill="#211129" fill-opacity="0.72" stroke="#d9aa5b" stroke-width="2.6"/>
+    <ellipse rx="360" ry="52" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="14 8" opacity="0.65"/>
+    <ellipse rx="240" ry="32" fill="none" stroke="#fde68a" stroke-width="1.5" opacity="0.5"/>
+  </g>
+
+  <!-- 雙質數星環軌道 (p × q = N) -->
+  <g transform="translate(640, 310)" fill="none">
+    <circle r="245" stroke="#f0c675" stroke-width="2.4" stroke-dasharray="16 9" opacity="0.58"/>
+    <circle r="205" stroke="#fb7185" stroke-width="1.8" stroke-dasharray="6 10" opacity="0.48"/>
+    <circle r="158" stroke="#fef3c7" stroke-width="1.5" opacity="0.38"/>
+    <!-- 公鑰環與私鑰環交錯 -->
+    <circle cx="-168" cy="-42" r="76" stroke="#fde68a" stroke-width="2.6" opacity="0.62"/>
+    <circle cx="168" cy="-42" r="76" stroke="#f43f5e" stroke-width="2.6" opacity="0.62"/>
+    <text x="-168" y="-32" text-anchor="middle" font-family="Georgia, serif" font-size="38" font-weight="700" fill="#fef08a" opacity="0.82">p</text>
+    <text x="168" y="-32" text-anchor="middle" font-family="Georgia, serif" font-size="38" font-weight="700" fill="#fda4af" opacity="0.82">q</text>
+    <text x="0" y="-172" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#fde68a" letter-spacing="4" opacity="0.76">N = p × q · MODULAR SEAL</text>
+  </g>
+
+  <!-- 飛舞的密文金鑰片段與封蠟信箋 -->
+  <g stroke="#d9a653" stroke-width="2">
+    <g transform="translate(290, 210) rotate(-18)">
+      <rect x="-46" y="-30" width="92" height="60" rx="4" fill="#fef3c7" opacity="0.9"/>
+      <path d="M-46 -30 L0 6 L46 -30" fill="none" stroke="#926020" stroke-width="2.4"/>
+      <circle cx="0" cy="6" r="11" fill="url(#waxSeal)" stroke="#fde68a" stroke-width="1.6"/>
+    </g>
+    <g transform="translate(990, 224) rotate(16)">
+      <rect x="-44" y="-28" width="88" height="56" rx="4" fill="#fde68a" opacity="0.88"/>
+      <path d="M-44 -28 L0 5 L44 -28" fill="none" stroke="#926020" stroke-width="2.4"/>
+      <circle cx="0" cy="5" r="10" fill="url(#waxSeal)" stroke="#fef08a" stroke-width="1.6"/>
+    </g>
+    <g transform="translate(245, 455) rotate(12)">
+      <polygon points="0,-24 18,0 0,24 -18,0" fill="#f0c675" stroke="#fff7d6" stroke-width="2"/>
+      <polygon points="0,-13 10,0 0,13 -10,0" fill="#9f1239"/>
+    </g>
+    <g transform="translate(1035, 445) rotate(-14)">
+      <polygon points="0,-24 18,0 0,24 -18,0" fill="#f0c675" stroke="#fff7d6" stroke-width="2"/>
+      <polygon points="0,-13 10,0 0,13 -10,0" fill="#9f1239"/>
+    </g>
+  </g>
+
+  <!-- 中央主體：RSA 密鑰使（展開金羽雙翼、酒紫戰袍、白金公鑰權杖） -->
+  <g transform="translate(640, 392)">
+    <!-- 展開的金羽雙翼 -->
+    <g stroke="#b88845" stroke-width="3" stroke-linejoin="round">
+      <path d="M-24 22 L-225 -172 L-204 -86 L-156 -56 L-194 -62 L-168 -14 L-126 6 L-152 12 L-72 64 Z" fill="url(#goldWing)"/>
+      <path d="M24 22 L225 -172 L204 -86 L156 -56 L194 -62 L168 -14 L126 6 L152 12 L72 64 Z" fill="url(#goldWing)"/>
+      <path d="M-38 2 L-172 -118 L-128 -44 L-84 10 L-116 -4 L-66 42 Z" fill="#c7954f" opacity="0.72"/>
+      <path d="M38 2 L172 -118 L128 -44 L84 10 L116 -4 L66 42 Z" fill="#c7954f" opacity="0.72"/>
+    </g>
+
+    <!-- 披風與衣袍 -->
+    <path d="M-84 -32 Q-148 34 -168 188 L-26 178 Z" fill="url(#wineCloak)" stroke="#d9a653" stroke-width="2.6"/>
+    <path d="M84 -32 Q148 34 168 188 L26 178 Z" fill="url(#wineCloak)" stroke="#d9a653" stroke-width="2.6"/>
+    <path d="M-74 -26 L0 16 L74 -26 L56 76 L108 198 L0 214 L-108 198 L-56 76 Z" fill="#fbebc9" stroke="#9e6d2c" stroke-width="3.2"/>
+    <path d="M-64 -24 L0 26 L64 -24 L0 164 Z" fill="#5c2740" stroke="#e4b363" stroke-width="3.4"/>
+    <!-- 胸口緋紅封蠟稜晶 -->
+    <polygon points="0,8 26,38 0,70 -26,38" fill="url(#waxSeal)" stroke="#fde68a" stroke-width="3.2"/>
+
+    <!-- 頭部與金羽假面 -->
+    <path d="M-66 -46 L-76 -108 L-44 -162 L0 -190 L44 -162 L76 -108 L66 -46 L0 4 Z" fill="#fff3cd" stroke="#ba8139" stroke-width="3.2"/>
+    <path d="M0 -186 L46 -156 L72 -96 L8 -132 L-72 -106 Z" fill="#e8be75" opacity="0.82"/>
+    <path d="M-62 -86 L0 -124 L62 -86 L50 -44 L0 -6 L-50 -44 Z" fill="#21182f" stroke="#c89452" stroke-width="4"/>
+    <!-- 雙目星芒 -->
+    <path d="M-46 -80 L-10 -68 L-18 -58 L-42 -66 Z M46 -80 L10 -68 L18 -58 L42 -66 Z" fill="#fff2a0"/>
+    <!-- 額間紅寶石 -->
+    <polygon points="0,-168 16,-134 0,-106 -16,-134" fill="#be123c" stroke="#fef08a" stroke-width="2.4"/>
+
+    <!-- 右手巨型白金公鑰權杖 -->
+    <g transform="translate(122, 40) rotate(36)">
+      <circle cx="0" cy="-64" r="34" fill="none" stroke="url(#keyMetal)" stroke-width="11"/>
+      <circle cx="0" cy="-64" r="14" fill="url(#waxSeal)" stroke="#fef08a" stroke-width="2"/>
+      <rect x="-7" y="-30" width="14" height="170" rx="4" fill="url(#keyMetal)" stroke="#6c4514" stroke-width="2.2"/>
+      <rect x="7" y="76" width="32" height="13" rx="2" fill="url(#keyMetal)" stroke="#6c4514" stroke-width="2"/>
+      <rect x="7" y="106" width="24" height="12" rx="2" fill="url(#keyMetal)" stroke="#6c4514" stroke-width="2"/>
+    </g>
+
+    <!-- 左手緋紅密文斬殺線封印 -->
+    <g transform="translate(-128, 36)">
+      <circle r="38" fill="rgba(190, 18, 60, 0.25)" stroke="#fb7185" stroke-width="2.6" stroke-dasharray="7 5"/>
+      <polygon points="0,-24 20,0 0,24 -20,0" fill="url(#waxSeal)" stroke="#fde68a" stroke-width="2.4"/>
+      <line x1="-52" y1="0" x2="52" y2="0" stroke="#fef08a" stroke-width="2" opacity="0.8"/>
+    </g>
+  </g>
+
+  <!-- 飄浮金粉與緋紅星屑 -->
+  <g fill="#fef08a" opacity="0.72">
+    <circle cx="380" cy="140" r="3.5"/><circle cx="910" cy="150" r="4"/>
+    <circle cx="460" cy="540" r="3"/><circle cx="840" cy="520" r="3.5"/>
+    <circle cx="520" cy="95" r="2.8"/><circle cx="770" cy="108" r="2.5"/>
+  </g>
+  <g fill="#fb7185" opacity="0.65">
+    <circle cx="340" cy="340" r="3"/><circle cx="940" cy="360" r="3.2"/>
+    <circle cx="490" cy="240" r="2.4"/><circle cx="790" cy="240" r="2.4"/>
+  </g>
+</svg>

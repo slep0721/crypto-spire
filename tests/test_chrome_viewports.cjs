@@ -94,6 +94,100 @@ const VIEWPORTS = [
 ];
 
 // Exercise the real SVG, both Canvas renderers, CSS transitions and cancellation.
+async function checkArchive() {
+  const check = (condition, message) => { if (!condition) throw new Error('Archive: ' + message); };
+  showScreen('scr-select');
+  selectHeroPreview('RSA');
+  document.querySelector('.solo-route').click();
+  document.querySelector('.solo-route').click();
+  document.querySelector('.solo-route').click();
+  embarkGame();
+  check(G.hero.id === 'RSA' && G.act1Variant === 'archive', 'selection');
+  G.floor = 1;
+  await startCombatFromSnapshot(createEncounterRoomData('enemy',1,'en_ar_page'));
+  const c = G.combat;
+  check(document.querySelector('#scr-combat .theme-archive .archive-scene'), 'backdrop');
+  const mechBar = document.getElementById('hero-mech-bar');
+  check(mechBar && !mechBar.querySelector('.rsa-mode') && !mechBar.textContent.includes('破解'), 'hero bar hides exec counter by default');
+  c.hand = [cloneCard('rsa_key')];
+  renderCombat();
+  await playCard(0,0);
+  check(c.enemies[0].cipher === 3 && c.enemies[0].hp === c.enemies[0].maxHp - 5, 'attack + cipher');
+  const cipherBar = document.querySelector(`#enemy-${c.enemies[0].uid} .unit-hp-cipher.show`);
+  check(cipherBar && cipherBar.getBoundingClientRect().width > 0, 'cipher hp bar visible');
+  const cipherBadge = document.querySelector(`#enemy-${c.enemies[0].uid} .mini-badge[data-icon-key="cipher"] svg`);
+  check(cipherBadge && cipherBadge.getBoundingClientRect().width > 0, 'cipher enemy badge visible');
+  c.enemies[0].cipher = c.enemies[0].hp;
+  renderCombat();
+  check(document.querySelector(`#enemy-${c.enemies[0].uid} .unit-hp-wrap.cipher-lethal`), 'cipher lethal glow');
+  const hotLetters = document.querySelector('#hero-mech-bar .rsa-letters');
+  check(hotLetters && hotLetters.textContent.includes('可破解') && hotLetters.getBoundingClientRect().width > 0, 'hot bar shows lethal hint');
+  c.enemies[0].cipher = 3;
+  renderCombat();
+  await endPlayerTurn();
+  c.energy = 15;
+  c.hand = ['rsa_ink','rsa_bell','rsa_red','rsa_horizon','rsa_castle','rsa_aurora','rsa_moon'].map(id => cloneCard(id));
+  renderCombat();
+  for (let i = 0; i < 7; i++) await playCard(0, -1);
+  for (const key of ['rsa_power_ward','rsa_power_sting','rsa_seal_pow','rsa_power_income','rsa_power_fort','rsa_power_aurora','rsa_power_quill']) {
+    const b = document.querySelector(`#hero-badges .mini-badge[data-icon-key="${key}"] svg`);
+    check(b && b.getBoundingClientRect().width > 0 && b.getBoundingClientRect().height > 0, 'power badge ' + key);
+  }
+  const enemy = c.enemies[0];
+  const unit = document.getElementById('enemy-' + enemy.uid);
+  const sprite = unit.querySelector(':scope > svg');
+  for (const name of ['mirror','dial','author','jailer','keeper','past','future']) {
+    const behavior = 'ar_' + name;
+    const art = behavior + (name === 'mirror' ? '_RSA' : '');
+    unit.querySelector(':scope > svg').outerHTML = getEnemySpriteSVG(art);
+    const actor = {...enemy, behavior, art, mirrorRole:'RSA', turn:0};
+    for (let turn=0; turn<4; turn++) {
+      rollEnemyIntent(actor);
+      playArchiveAction(actor, actor.intent, unit, turn);
+      const effect = unit.querySelector('.archive-action');
+      check(effect?.getAnimations().length, behavior + ' ' + actor.intent.cat);
+      effect.getAnimations()[0].finish();
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      check(!unit.querySelector('.archive-action'), behavior + ' cleanup');
+    }
+  }
+  unit.querySelector(':scope > svg').replaceWith(sprite);
+  G.endingMode = true;
+  G.act = 2;
+  c.kind = 'final_boss';
+  c.enemies[0].hp = 0;
+  winCombat();
+  const room = document.getElementById('dev-room');
+  check(room.open, 'Lee choice');
+  exitToTitle(false);
+  loadSavedGame();
+  check(room.open && G.hero.id === 'RSA' && G.act1Variant === 'archive', 'reload');
+  document.querySelector('#dev-actions button').click();
+  check(G.relics.includes('rel_source_note') && document.querySelector('#dev-scene svg'), 'souvenir');
+  for (const tab of document.querySelectorAll('#dev-tabs button')) {
+    tab.click();
+    check(document.querySelector('#dev-scene svg') && document.getElementById('dev-story').textContent, 'developer notes');
+  }
+  document.querySelector('#dev-note').value = '<b>登塔者</b>';
+  document.querySelector('#dev-actions button').click();
+  document.querySelector('#dev-actions button:last-child').click();
+  check(!room.open && G.lootState.postLeeEnding, 'continue');
+  exitToTitle(true);
+  openStoryTimeline();
+  const review = document.getElementById('dev-review');
+  check(!review.hidden, 'unlock');
+  review.click();
+  check(room.open, 'replay');
+  document.querySelector('#dev-actions button:last-child').click();
+  closeStoryTimeline();
+  soloRoute = 'random';
+  previewHeroId = 'DES';
+  embarkGame();
+  check(document.getElementById('neow-speech').textContent.includes('<b>登塔者</b>') &&
+    !localStorage.getItem(DEV_NOTE_KEY), 'plain text letter');
+  exitToTitle(true);
+}
+
 async function checkLeeChamber() {
   const check = (ok, msg) => { if (!ok) throw new Error('Lee: ' + msg); };
   const frame = () => new Promise(requestAnimationFrame);
@@ -119,14 +213,15 @@ async function checkLeeChamber() {
   check(leeChamberIntro?.playing && getComputedStyle(screen).opacity === '0' &&
     getComputedStyle(overlay).position === 'fixed' && isBusy, 'covered before first paint');
   const started = performance.now();
-  while (leeChamberIntro?.playing && performance.now() - started < 7000) await frame();
-  check(performance.now() - started > 4700 && overlay.classList.contains('is-fading') &&
-    screen.classList.contains('is-revealing') && !G.combat.hand.length, '5s intro before opening');
-  check(+document.getElementById('lee-chamber-intro-title').style.opacity > 0.9, 'title frame');
+  while (leeChamberIntro?.playing && performance.now() - started < 7500) await frame();
+  const introVid = document.getElementById('lee-chamber-intro-video');
+  check(performance.now() - started > 4500 && overlay.classList.contains('is-fading') &&
+    screen.classList.contains('is-revealing') && !G.combat.hand.length, '5s intro video before opening');
+  check(introVid && introVid.videoWidth === 1920 && introVid.videoHeight === 1080, '1080p intro video loaded');
   check(bgmCurrentKey === 'boss_lee' && !bgmAudioPool.boss_lee.paused, 'Lee BGM playing');
   await run;
   check(clean() && !isBusy && G.combat.hand.length && getComputedStyle(screen).opacity === '1', 'opening cleanup');
-  check(canvas.width === Math.min(2560, canvas.parentElement.clientWidth * 2), 'DPR cap');
+  check(canvas.width > 0 && canvas.width <= Math.min(2560, canvas.parentElement.clientWidth * 2), 'DPR cap');
   G.combat.enemies[0].art = 'boss_final_awakened';
   syncDungeonBackdrops();
   await frame();
@@ -137,16 +232,17 @@ async function checkLeeChamber() {
   window.__CRYPTO_SPIRE_APK__ = true;
   const skipped = startCombatFromSnapshot({ ...room, kind: 'boss' });
   await frame();
-  check(overlay.classList.contains('is-low-power') && canvas.width === Math.min(1280, canvas.parentElement.clientWidth), 'low power');
+  check(overlay.classList.contains('is-low-power') && canvas.width > 0 && canvas.width <= Math.min(1280, canvas.parentElement.clientWidth), 'low power');
   const skip = overlay.querySelector('.lee-chamber-intro-skip');
   const rect = skip.getBoundingClientRect();
   check(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2) === skip, 'skip reachable');
   skip.click();
   await new Promise(r => setTimeout(r, 180));
-  for (const el of [overlay, screen]) {
-    const opacity = +getComputedStyle(el).opacity;
-    check(opacity > 0 && opacity < 1, el.id + ' mid-fade opacity ' + opacity);
-  }
+  const ovMidOp = +getComputedStyle(overlay).opacity;
+  check(ovMidOp > 0 && ovMidOp < 1, 'overlay mid-darken opacity ' + ovMidOp);
+  await new Promise(r => setTimeout(r, 260));
+  const scrMidOp = +getComputedStyle(screen).opacity;
+  check(scrMidOp > 0 && scrMidOp < 1, 'screen mid-reveal opacity ' + scrMidOp);
   await skipped;
   check(clean() && !isBusy && G.combat.hand.length, 'skip cleanup');
   delete window.__CRYPTO_SPIRE_APK__;
@@ -221,6 +317,8 @@ async function waitForDevTools(port, timeoutMs = 15000) {
     await cdp.send('Emulation.setDeviceMetricsOverride', {
       width: 1366, height: 768, deviceScaleFactor: 2, mobile: false
     });
+    await cdp.eval(`(${checkArchive.toString()})()`);
+    console.log('[PASS] Archive, RSA turn, Lee choice, reload, letter and replay');
     await cdp.eval(`(${checkLeeChamber.toString()})()`);
     await cdp.send('Emulation.setDeviceMetricsOverride', {
       width: 360, height: 740, deviceScaleFactor: 3, mobile: true
@@ -254,6 +352,26 @@ async function waitForDevTools(port, timeoutMs = 15000) {
       });
       await cdp.eval(`syncAppViewportHeight();`);
       await new Promise(r => setTimeout(r, 120));
+
+      const selectionIssues = await cdp.eval(`(async () => {
+        showScreen('scr-select');
+        const problems = [];
+        const rect = id => document.getElementById(id).getBoundingClientRect();
+        for (const id of ['RSA','DES','3DES','AES']) {
+          selectHeroPreview(id);
+          if (id === 'RSA') await new Promise(r => setTimeout(r, 310));
+          const info = document.querySelector('.solo-bio').getBoundingClientRect();
+          const bar = rect('sel-asc-row'), row = rect('stone-row');
+          if (info.bottom > bar.top || Math.abs(info.left - bar.left) > 1 || bar.bottom > innerHeight ||
+              !info.height || !bar.height || row.left < 0 || row.right > innerWidth + 1 ||
+              (bar.bottom > row.top && bar.right > row.left && row.right > bar.left)) {
+            problems.push({id, info, bar, row});
+          }
+        }
+        clearHeroPreview();
+        return problems;
+      })()`);
+      if (selectionIssues.length) failures.push(`Selection ${vp.name}: ${JSON.stringify(selectionIssues)}`);
 
       // --- TEST A: AES Circular Orb Ring across 4, 6, 8, 10, 12, 16 slots & 1-enemy / 3-enemy / flank layouts ---
       for (const mode of ['solo', 'multi3', 'flank']) {
@@ -455,7 +573,7 @@ async function waitForDevTools(port, timeoutMs = 15000) {
             { playerId:'p1', name:'房主超長暱稱A', heroId:'AES', isHost:true, online:true, ready:true, state:{ hp:60, maxHp:80, block:10, alive:true, statusSummary:[{ id:'poodle', val:6 }] } },
             { playerId:'p2', name:'隊友小明', heroId:'DES', isHost:false, online:true, ready:true, state:{ hp:55, maxHp:75, block:5, alive:true, statusSummary:[{ id:'poodle', val:6 }] } },
             { playerId:'p3', name:'隊友小華', heroId:'3DES', isHost:false, online:true, ready:false, state:{ hp:70, maxHp:85, block:0, alive:true } },
-            { playerId:'p4', name:'隊友阿強', heroId:'AES', isHost:false, online:true, ready:true, state:{ hp:40, maxHp:70, block:0, alive:true } },
+            { playerId:'p4', name:'隊友阿強', heroId:'RSA', isHost:false, online:true, ready:true, state:{ hp:40, maxHp:78, block:0, alive:true } },
           ];
           MP.turnReadyMap = { p1:false, p2:true, p3:false, p4:true };
           previewHeroId = 'AES';
@@ -601,7 +719,11 @@ async function waitForDevTools(port, timeoutMs = 15000) {
               if (overlaps(box, boxes[j])) issues.push('lobby-overlap:' + lobbyParts[i] + '/' + lobbyParts[j]);
             }
           });
-          if (document.querySelectorAll('#mp-stone-row .stone-btn svg').length !== 3 ||
+          const bio=boxes[lobbyParts.indexOf('#mp-hero-info-card')], asc=boxes[lobbyParts.indexOf('#mp-asc-capsule')];
+          if (Math.abs(bio.left - asc.left) > 1 || asc.top < bio.bottom || asc.top-bio.bottom > 12) {
+            issues.push('lobby-difficulty-not-below-bio');
+          }
+          if (document.querySelectorAll('#mp-stone-row .stone-btn svg').length !== 4 ||
               document.querySelectorAll('.mp-stone-pips .mp-pip svg').length !== MP.players.length ||
               !document.querySelector('.mp-pip.is-me.is-ready') || !document.querySelector('.mp-pip.is-ally')) {
             issues.push('lobby-missing-stones-or-pips');

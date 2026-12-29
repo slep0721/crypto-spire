@@ -9,8 +9,8 @@ const ROOT = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(ROOT, 'crypto_spire.html'), 'utf8');
 
 // 1. Check UI naming, home menu placement & live server URL
-assert.ok(html.includes('<title>Crypto Spire · 密碼學尖塔 v1.5.1</title>'));
-assert.ok(html.includes('<div class="home-version">CRYPTO SPIRE · v1.5.1</div>'));
+assert.ok(html.includes('<title>Crypto Spire · 密碼學尖塔 v1.6.0</title>'));
+assert.ok(html.includes('<div class="home-version" aria-label="Crypto Spire · 密碼學尖塔 v1.6.0">CRYPTO SPIRE · v1.6.0</div>'));
 assert.ok(html.includes('>🌐 聯機模式</button>'));
 assert.ok(html.includes('<div class="mp-entry-title">聯機模式</div>'));
 assert.ok(!html.includes('聯機模式(beta)'));
@@ -344,13 +344,15 @@ ctx.MP.isHost = true;
 sandbox.exitToTitle(true);
 assert.strictEqual(storage.getItem(ctx.SAVE_KEY), '{"sentinel":"keep-solo"}', 'exitToTitle(true) after MP must not wipe single-player save');
 
-// Encyclopedia tutorial tab renders all 3 hero practice cards
+// Encyclopedia tutorial tab renders all 4 hero practice cards
 sandbox.switchCompMode('tutorial');
 assert.strictEqual(getEl('comp-tutorial-pane').style.display, 'block', 'Tutorial pane should display in tutorial mode');
 const tutHtml = getEl('comp-tutorial-list').innerHTML;
 assert.ok(tutHtml.includes("launchTutorialFromCompendium('DES')"), 'Should include DES tutorial launcher');
 assert.ok(tutHtml.includes("launchTutorialFromCompendium('3DES')"), 'Should include 3DES tutorial launcher');
 assert.ok(tutHtml.includes("launchTutorialFromCompendium('AES')"), 'Should include AES tutorial launcher');
+
+assert.ok(tutHtml.includes("launchTutorialFromCompendium('RSA')"), 'Should include RSA tutorial launcher');
 
 // First-time tutorial detection respects existing progress and marks seen once triggered
 const tutCtx = vm.runInContext('({ TUTORIAL_DONE_KEY, STATS_KEY, SEEN_KEY, SAVE_KEY })', sandbox);

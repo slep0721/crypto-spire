@@ -5,8 +5,8 @@ export const MAX_PLAYERS = 4;
 export const MAX_NAME_LEN = 16;
 export const ROOM_CODE_LEN = 4;
 export const ROOM_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-export const VALID_HERO_IDS = new Set(['DES', '3DES', 'AES']);
-export const VALID_ACT1_VARIANTS = new Set(['random', 'corridor', 'human_city']);
+export const VALID_HERO_IDS = new Set(['DES', '3DES', 'AES', 'RSA']);
+export const VALID_ACT1_VARIANTS = new Set(['random', 'corridor', 'human_city', 'archive']);
 
 export const MAX_MESSAGE_BYTES = 64 * 1024;
 export const MAX_SNAPSHOT_BYTES = 128 * 1024;
@@ -93,7 +93,7 @@ export function sanitizeSettings(raw, current = {}) {
 }
 
 export function defaultPlayerState(heroId = 'DES') {
-  const hpByHero = { DES: 80, '3DES': 78, AES: 76 };
+  const hpByHero = { DES: 80, '3DES': 78, AES: 76, RSA: 78 };
   const maxHp = hpByHero[heroId] || 80;
   return {
     screen: '',

@@ -134,12 +134,12 @@ vm.runInContext(mainJs, ctx);
 
 async function runTests() {
   // =========================================================================
-  // 1. Storyline Timeline Data (10 Epochs), DAG Parents, SVG CGs & Overlays
+  // 1. Storyline Timeline Data (11 Epochs), DAG Parents, SVG CGs & Overlays
   // =========================================================================
   const timeline = vm.runInContext('STORY_TIMELINE', ctx);
   const cardsData = vm.runInContext('GAME_DATA.cards', ctx);
   const relicsData = vm.runInContext('GAME_DATA.relics', ctx);
-  assert.strictEqual(timeline.length, 10, 'Expected 10 Storyline epochs');
+  assert.strictEqual(timeline.length, 11, 'Expected 11 Storyline epochs');
   const seenIds = new Set();
   for (const ep of timeline) {
     assert.ok(ep.id && !seenIds.has(ep.id), `Duplicate or missing epoch id: ${ep.id}`);
@@ -177,11 +177,12 @@ async function runTests() {
   assert.ok(timeline[0].title.includes('國立臺灣海洋大學'), 'Epoch 0 title should reference 國立臺灣海洋大學');
   assert.strictEqual(timeline[0].overlay.src, 'assets/neow_ntou.png', 'Epoch 0 should use official neow_ntou.png');
   assert.strictEqual(timeline[1].id, 'ep_02_corridor', 'Epoch 1 should be Cipher Corridor origin');
-  assert.strictEqual(timeline[5].id, 'ep_05_human_city_origin', 'Epoch 5 should be Human City history');
-  assert.ok(timeline[7].overlay.src.startsWith('assets/boss_lee_awakened.png'), 'Epoch VII should use official CodeName:Lee in-game portrait');
-  assert.deepStrictEqual(Array.from(timeline[7].parents), ['ep_04_aes', 'ep_05_human_city'], 'CodeName:Lee should converge Cipher Corridor & Human City branches');
-  assert.strictEqual(timeline[9].overlay.src, 'assets/wang_tiaowu_form2.png', 'Epoch ∞ should use official Primordial Wang in-game portrait');
-  console.log('[OK] 1. All 10 SVG Storyline CGs, branching DAG topology, rewards & NTOU/Lee/Wang overlays verified');
+  assert.strictEqual(timeline[5].id, 'ep_04_rsa', 'Epoch 5 should be RSA storyline');
+  assert.strictEqual(timeline[6].id, 'ep_05_human_city_origin', 'Epoch 6 should be Human City history');
+  assert.ok(timeline[8].overlay.src.startsWith('assets/boss_lee_awakened.png'), 'Epoch VII should use official CodeName:Lee in-game portrait');
+  assert.deepStrictEqual(Array.from(timeline[8].parents), ['ep_04_rsa', 'ep_05_human_city'], 'CodeName:Lee should converge Cipher Corridor (RSA) & Human City branches');
+  assert.strictEqual(timeline[10].overlay.src, 'assets/wang_tiaowu_form2.png', 'Epoch ∞ should use official Primordial Wang in-game portrait');
+  console.log('[OK] 1. All 11 SVG Storyline CGs, branching DAG topology, rewards & NTOU/Lee/Wang overlays verified');
 
   // =========================================================================
   // 2. Storyline Unlock Progression, Retroactive Evaluation & UI Reader
@@ -198,8 +199,8 @@ async function runTests() {
 
   // Open timeline screen and read epoch 0 -> marks viewed and hides badge
   ctx.openStoryTimeline();
-  assert.strictEqual(ctx.document.getElementById('tl-progress-pill').textContent, '已解鎖 1 / 10');
-  assert.strictEqual(ctx.document.getElementById('tl-track').children.length, 10, 'Track should render all 10 epoch nodes');
+  assert.strictEqual(ctx.document.getElementById('tl-progress-pill').textContent, '已解鎖 1 / 11');
+  assert.strictEqual(ctx.document.getElementById('tl-track').children.length, 11, 'Track should render all 11 epoch nodes');
   ctx.openTimelineEpoch(0);
   assert.ok(ctx.document.getElementById('timeline-reader-modal').classList.contains('open'));
   assert.strictEqual(ctx.document.getElementById('tl-reader-title').textContent, '國立臺灣海洋大學的密鑰之誓');
@@ -218,33 +219,38 @@ async function runTests() {
   const migrated = ctx.getTimelineState();
   assert.ok(migrated.unlocked.includes('ep_01_ntou') && migrated.viewed.includes('ep_01_ntou'), 'Legacy ep_01_whale should normalize to ep_01_ntou');
 
-  // Retroactively unlock all remaining 9 epochs via existing localStorage keys
+  // Retroactively unlock all remaining 10 epochs via existing localStorage keys
   storage.set('crypto_spire_stats_v1', JSON.stringify({
     plays: 3, wins: 1,
-    bestFloor: { DES: 16, '3DES': 10, AES: 9 },
+    bestFloor: { DES: 16, '3DES': 10, AES: 9, RSA: 9 },
     runs: [
       { hero: 'DES', act: 2, floor: 4, totalFloors: 20, elites: 3, bosses: 2, encounter: ['en_final_boss'] }
     ]
   }));
-  storage.set('crypto_spire_ascension_v1', JSON.stringify({ DES: 2, '3DES': 0, AES: 0 }));
-  storage.set('crypto_spire_dread_v1', JSON.stringify({ DES: true, '3DES': false, AES: false }));
-  storage.set('crypto_spire_ending_v1', JSON.stringify({ DES: true, '3DES': false, AES: false }));
+  storage.set('crypto_spire_ascension_v1', JSON.stringify({ DES: 2, '3DES': 0, AES: 0, RSA: 0 }));
+  storage.set('crypto_spire_dread_v1', JSON.stringify({ DES: true, '3DES': false, AES: false, RSA: false }));
+  storage.set('crypto_spire_ending_v1', JSON.stringify({ DES: true, '3DES': false, AES: false, RSA: false }));
 
   evalRes = ctx.evaluateStoryTimelineUnlocks();
-  assert.strictEqual(evalRes.unlockedSet.size, 10, 'All 10 epochs should unlock retroactively with complete stats/modes');
-  assert.strictEqual(evalRes.unreadCount, 9, '9 newly unlocked epochs should be marked unread');
+  assert.strictEqual(evalRes.unlockedSet.size, 11, 'All 11 epochs should unlock retroactively with complete stats/modes');
+  assert.strictEqual(evalRes.unreadCount, 10, '10 newly unlocked epochs should be marked unread');
   ctx.refreshHomeTimelineBadge();
-  assert.strictEqual(badge.textContent, 'NEW 9', 'Badge should display NEW 9');
+  assert.strictEqual(badge.textContent, 'NEW 10', 'Badge should display NEW 10');
+
+  // RSA storyline reader check
+  ctx.openTimelineEpoch(5);
+  assert.strictEqual(ctx.document.getElementById('tl-reader-title').textContent, '雙質數的金色封蠟');
+  assert.ok(ctx.document.getElementById('tl-reward-slot').innerHTML.includes('雙質數封印'), 'RSA epoch reader should show unlocked card 雙質數封印');
 
   // Composite Lightbox & navigation check (Lee & Wang)
-  ctx.openTimelineEpoch(7);
+  ctx.openTimelineEpoch(8);
   assert.ok(ctx.document.getElementById('tl-cg-frame').innerHTML.includes('assets/boss_lee_awakened.png'), 'Epoch VII CG frame should include official CodeName:Lee portrait');
   assert.ok(ctx.document.getElementById('tl-reward-slot').innerHTML.includes('銀藍墨鏡'), 'Epoch VII reader should show unlocked relic 銀藍墨鏡');
-  ctx.openTimelineEpoch(9);
+  ctx.openTimelineEpoch(10);
   assert.strictEqual(ctx.document.getElementById('tl-reader-title').textContent, '你才是挑戰者：原初之境');
   assert.ok(ctx.document.getElementById('tl-cg-frame').innerHTML.includes('assets/wang_tiaowu_form2.png'), 'Epoch ∞ CG frame should include official Primordial Wang portrait');
   assert.ok(ctx.document.getElementById('tl-reward-slot').innerHTML.includes('安全碼護盾'), 'Epoch ∞ reader should show unlocked card 安全碼護盾');
-  ctx.openTimelineLightbox(9);
+  ctx.openTimelineLightbox(10);
   assert.ok(ctx.document.getElementById('timeline-lightbox-modal').classList.contains('open'));
   assert.ok(ctx.document.getElementById('tl-lightbox-stage').innerHTML.includes('assets/wang_tiaowu_form2.png'), 'Lightbox stage should composite official Wang portrait over SVG backdrop');
   ctx.closeTimelineLightbox();
@@ -261,7 +267,8 @@ async function runTests() {
   const classRelics = {
     DES: ['rel_des_sbox', 'rel_des_feistel_wheel', 'rel_des_56key_prism'],
     '3DES': ['rel_tdes_triple_lock', 'rel_tdes_ember_kiln', 'rel_tdes_bastion_seal'],
-    AES: ['rel_aes_sbox_capacitor', 'rel_aes_round_clock', 'rel_aes_galois_core']
+    AES: ['rel_aes_sbox_capacitor', 'rel_aes_round_clock', 'rel_aes_galois_core'],
+    RSA: ['rel_rsa_wax', 'rel_rsa_quill', 'rel_rsa_clock']
   };
   for (const [heroId, ids] of Object.entries(classRelics)) {
     for (const rid of ids) {
@@ -277,7 +284,7 @@ async function runTests() {
   }
 
   // Stress-test rollRelicExact, rollRelicByRarity, generateShopData, and openRiftGatekeeperLoot per hero
-  for (const heroId of ['DES', '3DES', 'AES']) {
+  for (const heroId of ['DES', '3DES', 'AES', 'RSA']) {
     vm.runInContext(`
       G = {
         hero: GAME_DATA.heroes[${JSON.stringify(heroId)}],
@@ -313,13 +320,13 @@ async function runTests() {
       assert.ok(seenOwn.has(ownId), `Hero ${heroId} never rolled its own exclusive relic ${ownId} across 250 trials`);
     }
   }
-  console.log('[OK] 3. All 9 class-exclusive relics strictly isolated per hero & obtainable by their own hero');
+  console.log('[OK] 3. All 12 class-exclusive relics strictly isolated per hero & obtainable by their own hero');
 
   // Verify Relic Encyclopedia displays hero badges
   ctx.renderRelicEncyclopedia();
   const encList = ctx.document.getElementById('comp-relics-list');
   const encHtml = encList.children.map(s => s.children.map(g => g.children.map(i => i.innerHTML).join('')).join('')).join('');
-  assert.ok(encHtml.includes('DES 專屬') && encHtml.includes('3DES 專屬') && encHtml.includes('AES 專屬'), 'Relic encyclopedia should display class-exclusive tags');
+  assert.ok(encHtml.includes('DES 專屬') && encHtml.includes('3DES 專屬') && encHtml.includes('AES 專屬') && encHtml.includes('RSA 專屬'), 'Relic encyclopedia should display class-exclusive tags');
 
   // =========================================================================
   // 4. DES Exclusive Relic Combat Mechanics
@@ -514,7 +521,7 @@ async function runTests() {
     };
   `, ctx);
   const lockedTlRelics = ['rel_tl_corridor_charm', 'rel_tl_feistel_gear', 'rel_tl_galois_astrolabe', 'rel_tl_lee_shades', 'rel_tl_rift_prism'];
-  const lockedTlCards = ['uni_u_triple_verify', 'uni_u_plaintext_pact', 'uni_r_dawn_bell', 'uni_r_safety_code'];
+  const lockedTlCards = ['uni_u_triple_verify', 'uni_u_prime_seal', 'uni_u_plaintext_pact', 'uni_r_dawn_bell', 'uni_r_safety_code'];
   for (let i = 0; i < 200; i++) {
     const r = ctx.rollRelicByRarity({ common: 34, uncommon: 33, rare: 33 });
     assert.ok(!lockedTlRelics.includes(r.id), `Locked timeline relic ${r.id} leaked into rollRelicByRarity`);
@@ -680,7 +687,10 @@ async function runTests() {
   assert.strictEqual(vm.runInContext('G.combat.block', ctx), blkBeforeSafe + 8, 'uni_r_safety_code should grant +8 block');
   assert.strictEqual(vm.runInContext('G.combat.aesBuffer', ctx), 1, 'uni_r_safety_code should grant +1 aesBuffer');
 
-  // Verify upgrade stats for all 5 storyline cards
+  // Verify upgrade stats for all 6 storyline cards
+  const upPrime = ctx.cloneCard('uni_u_prime_seal', true);
+  assert.strictEqual(upPrime.block, 10, 'Upgraded uni_u_prime_seal should grant 10 block');
+  assert.strictEqual(upPrime.weak, 2, 'Upgraded uni_u_prime_seal should apply 2 weak');
   const upPact = ctx.cloneCard('uni_u_plaintext_pact', true);
   assert.strictEqual(upPact.draw, 3, 'Upgraded uni_u_plaintext_pact should draw 3');
   const upSafe = ctx.cloneCard('uni_r_safety_code', true);

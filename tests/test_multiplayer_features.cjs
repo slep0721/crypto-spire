@@ -489,7 +489,7 @@ function assertEventOpening(client, data) {
     assert.strictEqual(CG.combat.enemies.filter(e => e.id === 'en_hc_puppet').length, 2, 'Client must receive both spawned puppets');
   }
 
-  // 5. Potion-only throw (energy support removed) + 18 multiplayer-only co-op cards & batch ALLY_SUPPORT
+  // 5. Potion-only throw (energy support removed) + 24 multiplayer-only co-op cards & batch ALLY_SUPPORT
   {
     const { sandbox, ref, sent, getEl, setup } = makeSandbox();
     // Solo / no run must exclude all mpOnly cards
@@ -501,8 +501,8 @@ function assertEventOpening(client, data) {
     sandbox.startMultiplayerRun({ seed: 505, settings: { ascension: 0, act1Variant: 'corridor' }, players: ref.MP.players });
     const G = ref.getG();
     const mpPool = sandbox.availableCardTemplates().filter(c => c.mpOnly);
-    assert.strictEqual(mpPool.length, 18, 'Multiplayer pool must include exactly 18 mpOnly co-op cards');
-    for (const heroId of ['DES', '3DES', 'AES']) {
+    assert.strictEqual(mpPool.length, 24, 'Multiplayer pool must include exactly 24 mpOnly co-op cards');
+    for (const heroId of ['DES', '3DES', 'AES', 'RSA']) {
       const heroMp = mpPool.filter(c => c.hero === heroId);
       assert.strictEqual(heroMp.length, 6, `${heroId} must have 6 mpOnly co-op cards`);
       for (const rarity of ['common','uncommon','rare']) {
