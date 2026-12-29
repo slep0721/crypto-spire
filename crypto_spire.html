@@ -15905,13 +15905,13 @@ Y(s) = H(s)X(s)
 <script>
 const GAME_DATA = {
   heroes: {
-    "RSA":{"id":"RSA","name":"RSA 密鑰使","title":"16 層 · 公鑰封鎖 × 私鑰處決","color":"#b88940","accent":"#ffdc94","bgGrad":"radial-gradient(ellipse at 75% 42%, #806437 0%, #37223b 43%, #120f20 80%)","maxHp":78,"gold":99,"energy":3,"totalRounds":16,"mapFloors":16,"roundsPerFloor":1,"descLine1":"用公鑰在敵人身上疊加【密文】，不吃人工製品也不隨回合衰減。","descLine2":"密文 ≥ 生命時進入【可破解】，敵人行動後直接處決；私鑰牌可搶先收割！","relicId":"rel_postmark","starterDeck":["rsa_key","rsa_key","rsa_key","rsa_key","rsa_guard","rsa_guard","rsa_guard","rsa_guard","rsa_order","rsa_rush"]},
+    "RSA":{"id":"RSA","name":"RSA 密鑰使","title":"16 層 · 公鑰封鎖 × 私鑰處決","color":"#b88940","accent":"#ffdc94","bgGrad":"radial-gradient(ellipse at 75% 42%, #806437 0%, #37223b 43%, #120f20 80%)","maxHp":78,"gold":99,"energy":3,"totalRounds":16,"mapFloors":16,"roundsPerFloor":1,"descLine1":"用公鑰在敵人身上疊加獨立的【密文】體系，不吃人工製品也不隨回合衰減。","descLine2":"密文 ≥ 生命時進入【可破解】：敵人傷害 -25% 並於行動末處決；私鑰牌可搶先收割！","relicId":"rel_postmark","starterDeck":["rsa_key","rsa_key","rsa_key","rsa_key","rsa_guard","rsa_guard","rsa_guard","rsa_guard","rsa_order","rsa_rush"]},
     "DES":{"id":"DES","name":"DES 衛士","title":"16 層 · 56-bit 金鑰","color":"#c27828","accent":"#e8c76e","bgGrad":"radial-gradient(circle at 72% 45%, #5e2418 0%, #26100d 50%, #0d0a09 100%)","maxHp":80,"gold":99,"energy":3,"totalRounds":16,"mapFloors":16,"roundsPerFloor":1,"descLine1":"用攻擊與技能切換 2 種姿態。","descLine2":"攻擊切到 R 態，技能切到 L 態。部分卡牌會因姿態而變強。","relicId":"rel_ip","starterDeck":["des_strike","des_strike","des_strike","des_strike","des_defend","des_defend","des_defend","des_defend","des_ebox","des_swap"]},
     "3DES":{"id":"3DES","name":"3DES 堡壘","title":"64 Rounds (16 層) · 168-bit 金鑰","color":"#7c4d9c","accent":"#bfa0d9","bgGrad":"radial-gradient(circle at 72% 45%, #3d214d 0%, #1c1124 50%, #0c090e 100%)","maxHp":78,"gold":99,"energy":3,"totalRounds":64,"mapFloors":16,"roundsPerFloor":4,"descLine1":"擅長格擋，並利用消耗牌觸發效果。","descLine2":"每打出 1 張牌就前進 1 步。走完 1 圈獲得 4 點格擋，戰勝後回復 5 點生命。","relicId":"rel_ede","starterDeck":["tdes_enc","tdes_enc","tdes_enc","tdes_enc","tdes_dec","tdes_dec","tdes_dec","tdes_dec","tdes_ede","tdes_k2"]},
     "AES":{"id":"AES","name":"AES-256 矩陣師","title":"16 層 · 4 格狀態矩陣","color":"#2c6b7c","accent":"#82bacc","bgGrad":"radial-gradient(circle at 72% 45%, #1d424f 0%, #10232b 50%, #090d0f 100%)","maxHp":76,"gold":99,"energy":3,"totalRounds":14,"mapFloors":16,"roundsPerFloor":1,"descLine1":"在 4 格矩陣槽裝載【刃／盾／蝕／鑰】節點，回合末自動運算。","descLine2":"滿格或主動激發最左側節點可引爆強效；提升「運算力」放大所有節點！","relicId":"rel_fips","starterDeck":["aes_sub","aes_sub","aes_sub","aes_sub","aes_shift","aes_shift","aes_shift","aes_shift","aes_mix","aes_ark"]}
   },
   cards: {
-    "rsa_key":{"id":"rsa_key","name":"公鑰投射","hero":"RSA","type":"attack","rarity":"starter","art":"rsa_key","cost":1,"damage":5,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"cipher":3,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"rsa","rsaEffect":""},
+    "rsa_key":{"id":"rsa_key","name":"公鑰投射","hero":"RSA","type":"attack","rarity":"starter","art":"rsa_key","cost":1,"damage":5,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"cipher":4,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"rsa","rsaEffect":""},
     "rsa_guard":{"id":"rsa_guard","name":"私鑰守護","hero":"RSA","type":"skill","rarity":"starter","art":"rsa_guard","cost":1,"damage":0,"hits":0,"block":6,"draw":0,"energyGain":0,"vuln":0,"weak":0,"cipher":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"rsa","rsaEffect":""},
     "rsa_order":{"id":"rsa_order","name":"公鑰封鎖","hero":"RSA","type":"skill","rarity":"starter","art":"rsa_order","cost":1,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":1,"cipher":8,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"rsa","rsaEffect":""},
     "rsa_rush":{"id":"rsa_rush","name":"私鑰處決","hero":"RSA","type":"attack","rarity":"starter","art":"rsa_rush","cost":0,"damage":4,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"cipher":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"rsa","rsaEffect":"execRush"},
@@ -15943,7 +15943,7 @@ const GAME_DATA = {
     "rsa_cache":{"id":"rsa_cache","name":"模冪加倍","hero":"RSA","type":"skill","rarity":"uncommon","art":"rsa_cache","cost":1,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"cipher":0,"aoe":false,"exhaust":true,"ethereal":false,"eternal":false,"special":"rsa","rsaEffect":"doubleCipher"},
     "rsa_salute":{"id":"rsa_salute","name":"全域封鎖","hero":"RSA","type":"skill","rarity":"uncommon","art":"rsa_salute","cost":2,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":2,"cipher":12,"aoe":true,"exhaust":false,"ethereal":false,"eternal":false,"special":"rsa","rsaEffect":""},
     "rsa_edge":{"id":"rsa_edge","name":"斷鑰之刃","hero":"RSA","type":"attack","rarity":"uncommon","art":"rsa_edge","cost":1,"damage":0,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"cipher":0,"powerVal":50,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"rsa","rsaEffect":"edgeDmg"},
-    "rsa_knot":{"id":"rsa_knot","name":"密鑰防壁","hero":"RSA","type":"skill","rarity":"uncommon","art":"rsa_knot","cost":1,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"cipher":0,"powerVal":25,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"rsa","rsaEffect":"knotBlk"},
+    "rsa_knot":{"id":"rsa_knot","name":"密鑰防壁","hero":"RSA","type":"skill","rarity":"uncommon","art":"rsa_knot","cost":1,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"cipher":0,"powerVal":50,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"rsa","rsaEffect":"knotBlk"},
     "rsa_gale":{"id":"rsa_gale","name":"密鑰風暴","hero":"RSA","type":"skill","rarity":"uncommon","art":"rsa_gale","cost":1,"damage":0,"hits":0,"block":0,"draw":2,"energyGain":0,"vuln":0,"weak":0,"cipher":0,"shardsDraw":2,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"rsa","rsaEffect":""},
     "rsa_envoy":{"id":"rsa_envoy","name":"雙重驗證","hero":"RSA","type":"attack","rarity":"uncommon","art":"rsa_envoy","cost":2,"damage":9,"hits":1,"block":9,"draw":0,"energyGain":0,"vuln":0,"weak":0,"cipher":8,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"rsa","rsaEffect":""},
     "rsa_oath":{"id":"rsa_oath","name":"死守防線","hero":"RSA","type":"skill","rarity":"uncommon","art":"rsa_oath","cost":2,"damage":0,"hits":0,"block":16,"draw":0,"energyGain":0,"vuln":0,"weak":0,"cipher":0,"powerVal":4,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"rsa","rsaEffect":"oathEnd"},
@@ -15954,7 +15954,7 @@ const GAME_DATA = {
     "rsa_echo":{"id":"rsa_echo","name":"私鑰回收","hero":"RSA","type":"skill","rarity":"uncommon","art":"rsa_echo","cost":1,"damage":0,"hits":0,"block":6,"draw":0,"energyGain":0,"vuln":0,"weak":0,"cipher":0,"powerVal":2,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"rsa","rsaEffect":"recoverShards"},
     "rsa_signature":{"id":"rsa_signature","name":"最終解密","hero":"RSA","type":"skill","rarity":"rare","art":"rsa_signature","cost":2,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"cipher":0,"aoe":true,"exhaust":true,"ethereal":false,"eternal":false,"special":"rsa","rsaEffect":"execAllOrDouble"},
     "rsa_horizon":{"id":"rsa_horizon","name":"公鑰矩陣","hero":"RSA","type":"power","rarity":"rare","art":"rsa_horizon","cost":1,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"cipher":0,"powerVal":6,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"rsa","rsaEffect":"horizon"},
-    "rsa_castle":{"id":"rsa_castle","name":"白金密庫","hero":"RSA","type":"power","rarity":"rare","art":"rsa_castle","cost":2,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"cipher":0,"powerVal":4,"blockRetain":15,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"rsa","rsaEffect":"castle"},
+    "rsa_castle":{"id":"rsa_castle","name":"白金密庫","hero":"RSA","type":"power","rarity":"rare","art":"rsa_castle","cost":2,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"cipher":0,"powerVal":4,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"rsa","rsaEffect":"castle"},
     "rsa_star":{"id":"rsa_star","name":"星夜絕殺","hero":"RSA","type":"attack","rarity":"rare","art":"rsa_star","cost":2,"damage":14,"hits":1,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"cipher":14,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"rsa","rsaEffect":"execStar"},
     "rsa_tower":{"id":"rsa_tower","name":"絕對封存","hero":"RSA","type":"skill","rarity":"rare","art":"rsa_tower","cost":2,"damage":0,"hits":0,"block":18,"draw":0,"energyGain":0,"vuln":0,"weak":0,"cipher":10,"artifact":1,"aoe":true,"exhaust":true,"ethereal":false,"eternal":false,"special":"rsa","rsaEffect":""},
     "rsa_aurora":{"id":"rsa_aurora","name":"歐拉引擎","hero":"RSA","type":"power","rarity":"rare","art":"rsa_aurora","cost":1,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"cipher":0,"powerVal":1,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"rsa","rsaEffect":"aurora"},
@@ -16199,7 +16199,7 @@ const GAME_DATA = {
     "cur_dead_payload":{"id":"cur_dead_payload","name":"無效載荷","hero":"CURSE","type":"curse","rarity":"curse","art":"curse_payload","cost":0,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"unplayable","desc":"無法打出。"}
   },
   relics: {
-    "rel_postmark":{"id":"rel_postmark","name":"白金公鑰","rarity":"starter","icon":"🔑","desc":"每回合首次施加【密文】時獲得 3 點格擋；每當敵人因【密文】被處決，抽 1 張牌。","price":0},
+    "rel_postmark":{"id":"rel_postmark","name":"白金公鑰","rarity":"starter","icon":"🔑","desc":"每回合首次施加【密文】時獲得 4 點格擋；每當敵人因【密文】被處決，抽 1 張牌。","price":0},
     "rel_rsa_wax":{"id":"rel_rsa_wax","hero":"RSA","name":"緋紅封蠟印","rarity":"common","icon":"🔴","desc":"【RSA 專屬】每場戰鬥開始時，對所有敵人施加 6 層【密文】。","price":120},
     "rel_rsa_quill":{"id":"rel_rsa_quill","hero":"RSA","name":"夜鷹解碼筆","rarity":"uncommon","icon":"🪶","desc":"【RSA 專屬】每打出 2 張【金鑰片段】，獲得 1 點能量並對隨機敵人施加 4 層【密文】。","price":170},
     "rel_rsa_clock":{"id":"rel_rsa_clock","hero":"RSA","name":"逆行密鑰鐘","rarity":"rare","icon":"🕰️","desc":"【RSA 專屬】每當敵人因【密文】被處決時，將其 50%【密文】轉移給隨機存活敵人。","price":240},
@@ -16492,16 +16492,16 @@ function rsaDescription(c) {
     nextCipher: '本回合下 1 張密文牌施加層數 +' + (c.powerVal || 6),
     ink: '每次對敵人施加【密文】時，獲得 ' + (c.powerVal || 3) + ' 格擋',
     bell: '每次打出【金鑰片段】時，對隨機敵人施加 ' + (c.powerVal || 5) + ' 密文',
-    flood: '目標每有 ' + (c.powerVal || 10) + ' 層密文，額外多攻擊 1 次（上限 +5）',
+    flood: '目標每有 ' + (c.powerVal || 10) + ' 層密文，額外多攻擊 1 次',
     doubleCipher: '使目標的【密文】翻倍',
     edgeDmg: '對目標造成等同其 ' + (c.powerVal || 50) + '% 密文的傷害',
-    knotBlk: '獲得等同目標 50% 密文的格擋（上限 ' + (c.powerVal || 25) + '）',
+    knotBlk: '獲得等同目標 ' + (c.powerVal || 50) + '% 密文的格擋',
     oathEnd: '回合結束時，全體敵人密文 +' + (c.powerVal || 4),
     red: '每當敵人因【密文】被處決時，將其 ' + (c.powerVal || 50) + '% 密文轉移給所有存活敵人',
     copyCipher: '複製目標 ' + (c.powerVal || 50) + '% 密文給另一名隨機敵人',
     recoverShards: '從消耗堆將最多 ' + (c.powerVal || 2) + ' 張【金鑰片段】放回手牌',
     horizon: '回合開始時，對全體施加 ' + (c.powerVal || 6) + ' 密文',
-    castle: '每次打出【金鑰片段】獲得 ' + (c.powerVal || 4) + ' 格擋，回合末最多保留 ' + (c.blockRetain || 15) + ' 格擋',
+    castle: '每次打出【金鑰片段】獲得 ' + (c.powerVal || 4) + ' 格擋，回合末保留所有格擋',
     aurora: '每次打出【金鑰片段】，本回合下 1 張非片段牌費用 -' + (c.powerVal || 1) + (up ? '；打出時立即獲得 1 張片段' : ''),
     edictDmg: '目標每有 1 層密文，傷害 +1',
     moon: '回合開始將 1 張【金鑰片段】加入手牌，本場你施加的密文 +' + (c.powerVal || 2),
@@ -16555,7 +16555,7 @@ function upgradeRsaCard(c) {
     case 'rsa_cache': c.cost = Math.max(0, c.cost - 1); break;
     case 'rsa_salute': c.cipher += 5; break;
     case 'rsa_edge': c.powerVal = 75; break;
-    case 'rsa_knot': c.powerVal = 35; c.cipher = 4; break;
+    case 'rsa_knot': c.powerVal = 75; c.cipher = 4; break;
     case 'rsa_gale': c.cost = Math.max(0, c.cost - 1); break;
     case 'rsa_envoy': c.damage += 3; c.block += 3; c.cipher += 3; break;
     case 'rsa_oath': c.block += 6; c.powerVal = 6; break;
@@ -16566,7 +16566,7 @@ function upgradeRsaCard(c) {
     case 'rsa_echo': c.block += 3; c.powerVal = 3; break;
     case 'rsa_signature': c.cost = Math.max(0, c.cost - 1); break;
     case 'rsa_horizon': c.cost = Math.max(0, c.cost - 1); c.innate = true; break;
-    case 'rsa_castle': c.powerVal = 6; c.blockRetain = 22; break;
+    case 'rsa_castle': c.powerVal = 6; c.cost = Math.max(0, c.cost - 1); break;
     case 'rsa_star': c.damage += 4; c.cipher += 4; break;
     case 'rsa_tower': c.block += 6; c.artifact = 2; c.cipher += 4; break;
     case 'rsa_aurora': c.cost = Math.max(0, c.cost - 1); break;
@@ -16605,8 +16605,8 @@ function applyEnemyCipher(C, e, amt, opts = {}) {
   if (!opts.noTriggers) {
     if (!C.rsaCipherThisTurn && G.relics.includes('rel_postmark')) {
       C.rsaCipherThisTurn = true;
-      gainPlayerBlock(C, 3);
-      if (!opts.silent) popUnitText(document.getElementById('hero-unit'), '🔑 白金公鑰 +3盾', '#fde68a');
+      gainPlayerBlock(C, 4);
+      if (!opts.silent) popUnitText(document.getElementById('hero-unit'), '🔑 白金公鑰 +4盾', '#fde68a');
     }
     if (C.rsaPowers?.ink > 0) gainPlayerBlock(C, C.rsaPowers.ink);
   }
@@ -16655,7 +16655,7 @@ function executeCipherEnemy(C, e, opts = {}) {
       applyEnemyCipher(C, pick, share, { raw: true, noTriggers: true });
     }
     if ((C.rsaPowers?.red || 0) > 0) {
-      const ratio = Math.min(1, C.rsaPowers.red / 100);
+      const ratio = C.rsaPowers.red / 100;
       const share = Math.max(1, Math.ceil(cipherBefore * ratio));
       for (const other of survivors) applyEnemyCipher(C, other, share, { raw: true, noTriggers: true });
     }
@@ -16711,11 +16711,11 @@ function resolveRsaCard(C, card, target) {
   if (card.type === 'power') {
     if (fx === 'ink') C.rsaPowers.ink = (C.rsaPowers.ink || 0) + (card.powerVal || 3);
     else if (fx === 'bell') C.rsaPowers.bell = (C.rsaPowers.bell || 0) + (card.powerVal || 5);
-    else if (fx === 'red') C.rsaPowers.red = Math.min(100, (C.rsaPowers.red || 0) + (card.powerVal || 50));
+    else if (fx === 'red') C.rsaPowers.red = (C.rsaPowers.red || 0) + (card.powerVal || 50);
     else if (fx === 'horizon') C.rsaPowers.horizon = (C.rsaPowers.horizon || 0) + (card.powerVal || 6);
     else if (fx === 'castle') {
       C.rsaPowers.castle = (C.rsaPowers.castle || 0) + (card.powerVal || 4);
-      C.rsaRetain = (C.rsaRetain || 0) + (card.blockRetain || 15);
+      C.rsaRetain = Infinity;
     } else if (fx === 'aurora') {
       C.rsaPowers.aurora = (C.rsaPowers.aurora || 0) + (card.powerVal || 1);
       if (card.upgraded) addRsaShards(C, 1, 'hand', false);
@@ -16794,7 +16794,7 @@ function resolveRsaCard(C, card, target) {
       applyEnemyCipher(C, pick, share, { raw: true });
     }
   } else if (fx === 'knotBlk' && target) {
-    const rawBlk = Math.min(card.powerVal || 25, Math.floor((target.cipher || 0) * 0.5));
+    const rawBlk = Math.floor((target.cipher || 0) * ((card.powerVal || 50) / 100));
     if (rawBlk > 0) {
       let b = rawBlk + (C.dexterity || 0);
       if (C.frail > 0) b = Math.floor(b * 0.75);
@@ -16896,15 +16896,15 @@ async function rsaResolveEnemyTurnExecutions(C, token) {
 
 function rsaMechInfo(C) {
   const lines = [
-    '公鑰牌在敵人身上疊加【密文】（不吃人工製品、不衰減）。',
-    '密文 ≥ 生命時進入【可破解】，敵人行動結束直接處決；私鑰牌可搶先斬殺。'
+    '公鑰牌在敵人身上疊加獨立的【密文】體系（不吃人工製品、不衰減）。',
+    '密文 ≥ 生命時進入【可破解】：敵人攻擊傷害 -25% 並於行動結束直接處決；私鑰牌可搶先斬殺。'
   ];
   const p = C.rsaPowers || {};
   if (p.ink) lines.push(`密文護層 · 每次施加密文 +${p.ink} 格擋`);
   if (p.bell) lines.push(`碎片共鳴 · 每打出金鑰片段對隨機敵人 +${p.bell} 密文`);
   if (p.red) lines.push(`連鎖崩解 · 密文處決時轉移 ${p.red}% 密文給全體存活敵人`);
   if (p.horizon) lines.push(`公鑰矩陣 · 回合開始全體 +${p.horizon} 密文`);
-  if (p.castle || C.rsaRetain) lines.push(`白金密庫 · 每打出片段 +${p.castle || 0} 格擋，最多保留 ${C.rsaRetain || 0} 格擋`);
+  if (p.castle || C.rsaRetain) lines.push(`白金密庫 · 每打出片段 +${p.castle || 0} 格擋，回合末保留所有格擋`);
   if (p.aurora) lines.push(`歐拉引擎 · 每打出片段使下張非片段牌費 -${p.aurora}`);
   if (p.moonShard || p.moonCipher) lines.push(`月下密鑰廠 · 回合開始 +${p.moonShard || 0} 片段，密文施加 +${p.moonCipher || 0}`);
   if (C.rsaNextCipherBonus) lines.push(`黎明金鑰 · 本回合下張密文牌 +${C.rsaNextCipherBonus} 密文`);
@@ -25892,13 +25892,32 @@ function getActiveDreadDominion() {
     };
   }
   if (ACT1_ARCHIVE_BOSSES.includes(G.act1Boss2Id)) {
-    const model = ['en_hc_boss_inquisitor','en_hc_boss_automaton','en_boss_mitm'][ACT1_ARCHIVE_BOSSES.indexOf(G.act1Boss2Id)];
-    const rule = actOneDominion(model);
-    return {...rule, name: getEnemyTmpl(G.act1Boss2Id).name + '的支配'};
+    return actOneDominion(G.act1Boss2Id);
   }
   return actOneDominion(G.act1Boss2Id);
 }
 function actOneDominion(bossId) {
+  if (bossId === 'en_ar_mirror') {
+    return {
+      id: 'dread_ar_mirror',
+      name: '昨日的自己的支配',
+      desc: '第一幕非首領戰：敵人開場獲得 4 點格擋，第 3 回合往抽牌堆塞入 1 張「竄改封包」並施加 1 層虛弱。'
+    };
+  }
+  if (bossId === 'en_ar_dial') {
+    return {
+      id: 'dread_ar_dial',
+      name: '逆行大鐘的支配',
+      desc: '第一幕非首領戰：敵人開場獲得 +1 力量，偶數回合往抽牌堆塞入「WEP 雜訊」。'
+    };
+  }
+  if (bossId === 'en_ar_author') {
+    return {
+      id: 'dread_ar_author',
+      name: '末頁的撰者的支配',
+      desc: '第一幕非首領戰：敵人開場獲得 1 層人工製品，第 3 回合玩家獲得 2 層脆弱與 1 層虛弱，並往棄牌堆塞入「干擾雜波」。'
+    };
+  }
   if (bossId === 'en_boss') {
     return {
       id: 'dread_colossus',
@@ -25992,7 +26011,7 @@ const COMBAT_TUTORIAL_ROLES = {
   },
   RSA: {
     attack:'rsa_key', guard:'rsa_guard', extra:['rsa_order','rsa_rush'],
-    mechanic:'公鑰投射與公鑰封鎖可疊加【密文】。當密文 ≥ 敵人生命時血條亮金進入【可破解】，回合末直接處決；私鑰處決可搶先斬殺並回能！'
+    mechanic:'公鑰投射與公鑰封鎖可疊加獨立的【密文】體系。當密文 ≥ 敵人生命時血條亮金進入【可破解】，敵人攻擊傷害 -25% 並於回合末直接處決；私鑰處決可搶先斬殺並回能！'
   },
   AES: {
     attack: 'aes_sub', guard: 'aes_shift', extra: ['aes_mix', 'aes_ark'],
@@ -31756,9 +31775,11 @@ async function startCombatFromSnapshot(roomData) {
     }
     if (act1Dread) {
       if (act1Dread.id === 'dread_colossus') e.str += 2;
-      else if (act1Dread.id === 'dread_mitm' || act1Dread.id === 'dread_twins') e.artifact += 1;
+      else if (act1Dread.id === 'dread_mitm' || act1Dread.id === 'dread_twins' || act1Dread.id === 'dread_ar_author') e.artifact += 1;
       else if (act1Dread.id === 'dread_inquisitor') e.block += 10;
+      else if (act1Dread.id === 'dread_ar_mirror') e.block += 4;
       else if (act1Dread.id === 'dread_automaton') { e.str += 1; e.block += 6; }
+      else if (act1Dread.id === 'dread_ar_dial') e.str += 1;
     }
     if (!mpCanonical && G.isMultiplayer && (roomData._mpPartyCount || 1) >= 2) {
       mpApplyPartyEnemyScaling(e, roomData._mpPartyCount, roomData._mpPartyScale, roomData._mpBlockScale);
@@ -31975,9 +31996,11 @@ async function startCombatFromSnapshot(roomData) {
   if (act1Dread) {
     const hEl = document.getElementById('hero-unit');
     if (act1Dread.id === 'dread_colossus') popUnitText(hEl, '👁️ 支配：敵全體力量 +2', '#f0abfc');
-    else if (act1Dread.id === 'dread_mitm' || act1Dread.id === 'dread_twins') popUnitText(hEl, '👁️ 支配：敵全體人工製品 +1', '#f0abfc');
+    else if (act1Dread.id === 'dread_mitm' || act1Dread.id === 'dread_twins' || act1Dread.id === 'dread_ar_author') popUnitText(hEl, '👁️ 支配：敵全體人工製品 +1', '#f0abfc');
     else if (act1Dread.id === 'dread_inquisitor') popUnitText(hEl, '👁️ 支配：敵全體格擋 +10', '#f0abfc');
+    else if (act1Dread.id === 'dread_ar_mirror') popUnitText(hEl, '👁️ 支配：敵全體格擋 +4', '#f0abfc');
     else if (act1Dread.id === 'dread_automaton') popUnitText(hEl, '👁️ 支配：敵全體 +1力 +6盾', '#f0abfc');
+    else if (act1Dread.id === 'dread_ar_dial') popUnitText(hEl, '👁️ 支配：敵全體力量 +1', '#f0abfc');
     else popUnitText(hEl, `👁️ ${act1Dread.name}生效中`, '#f0abfc');
   } else if (act2Dread) {
     const dreadMsg = roomData.kind === 'elite' ? '敵人強化，雙手同步夾擊！' : '敵人生命、攻擊、格擋強化！';
@@ -38632,7 +38655,7 @@ function applyHpBarCipherPreview(hpWrapEl, cipherEl, hp, maxHp, cipherStacks) {
     hpWrapEl.classList.toggle('cipher-lethal', lethal);
     if (hasCipher) {
       const cipherTip = lethal
-        ? `密文 ${stacks} 層（已達破解線 ${clampedHp}！敵人行動後直接處決，或用私鑰搶先處決）`
+        ? `密文 ${stacks} 層（已達破解線 ${clampedHp}！敵人攻擊傷害 -25%，行動後直接處決，或用私鑰搶先處決）`
         : `密文 ${stacks} 層（尚差 ${clampedHp - stacks} 點達破解線）`;
       hpWrapEl.title = hpWrapEl.title ? `${hpWrapEl.title}｜${cipherTip}` : cipherTip;
     }
@@ -39017,8 +39040,9 @@ function getEnemyAttackHits(enemy, combat) {
   const dmg = baseDamage + enemy.str;
   const vulnerable = combat.enemyTurnVuln ?? combat.vuln;
   const cheatMult = combat.cheaterMode ? 1.25 : 1;
+  const cipherLockMult = isEnemyCipherLethal(enemy) ? 0.75 : 1;
   const opening = effectiveAttackDamage(
-    (isBackAttack(enemy, combat) ? dmg * 1.5 : dmg) * cheatMult, enemy.weak, vulnerable, combat.intangible, playerVulnerabilityMultiplier()
+    (isBackAttack(enemy, combat) ? dmg * 1.5 : dmg) * cheatMult * cipherLockMult, enemy.weak, vulnerable, combat.intangible, playerVulnerabilityMultiplier()
   );
   const followup = G.relics.includes('rel_surge_limiter') && opening > 1
     ? Math.max(1, opening - 2)
@@ -39131,7 +39155,8 @@ function formatCardDescDynamic(card, target, liveMode) {
       const fin = target ? calcDmg(raw, target) : 0;
       text += `（目前 ${formatNumSpan(fin, 0)} 傷害）`;
     } else if (card.rsaEffect === 'knotBlk') {
-      const raw = target ? Math.min(card.powerVal || 25, Math.floor((target.cipher || 0) * 0.5)) : 0;
+      const addCipher = card.cipher > 0 ? Math.max(0, Math.floor(card.cipher + (C.rsaPowers?.moonCipher || 0) + (C.rsaNextCipherBonus || 0))) : 0;
+      const raw = target ? Math.floor(((target.cipher || 0) + addCipher) * ((card.powerVal || 50) / 100)) : 0;
       const fin = raw > 0 ? Math.max(0, C.frail > 0 ? Math.floor((raw + (C.dexterity || 0)) * 0.75) : raw + (C.dexterity || 0)) : 0;
       text += `（目前 ${formatNumSpan(fin, 0)} 格擋）`;
     } else if (card.special === 'dmg_eq_blk') {
@@ -39733,7 +39758,7 @@ function showHeroHoverInfo(heroEl, allowDuringDrag = false) {
   if (C.rsaPowers?.bell > 0) cards.push({ title: '碎片共鳴', icon: tipIco('rsa_power_sting'), body: `每次打出【金鑰片段】時，對隨機敵人施加 <span class="hl-b">${C.rsaPowers.bell}</span> 層密文。` });
   if (C.rsaPowers?.red > 0) cards.push({ title: '連鎖崩解', icon: tipIco('rsa_seal_pow'), body: `敵人因【密文】被處決時，將其 <span class="hl-b">${C.rsaPowers.red}%</span> 密文轉移給所有存活敵人。` });
   if (C.rsaPowers?.horizon > 0) cards.push({ title: '公鑰矩陣', icon: tipIco('rsa_power_income'), body: `回合開始時，對所有敵人施加 <span class="hl-b">${C.rsaPowers.horizon}</span> 層密文。` });
-  if (C.rsaPowers?.castle > 0 || C.rsaRetain > 0) cards.push({ title: '白金密庫', icon: tipIco('rsa_power_fort'), body: `每次打出【金鑰片段】獲得 <span class="hl-b">${C.rsaPowers?.castle || 0}</span> 點格擋，回合結束最多保留 <span class="hl-b">${C.rsaRetain || 0}</span> 點格擋。` });
+  if (C.rsaPowers?.castle > 0 || C.rsaRetain > 0) cards.push({ title: '白金密庫', icon: tipIco('rsa_power_fort'), body: `每次打出【金鑰片段】獲得 <span class="hl-b">${C.rsaPowers?.castle || 0}</span> 點格擋，回合結束保留所有格擋。` });
   if (C.rsaPowers?.aurora > 0) cards.push({ title: '歐拉引擎', icon: tipIco('rsa_power_aurora'), body: `每次打出【金鑰片段】，本回合下 1 張非片段牌費用 <span class="hl-b">-${C.rsaPowers.aurora}</span>${C.rsaAuroraDiscount > 0 ? `（目前已累積 <span class="hl-y">-${C.rsaAuroraDiscount}</span> 費）` : ''}。` });
   if (C.rsaPowers?.moonShard > 0 || C.rsaPowers?.moonCipher > 0) cards.push({ title: '月下密鑰廠', icon: tipIco('rsa_power_quill'), body: `每回合開始將 <span class="hl-b">${C.rsaPowers?.moonShard || 0}</span> 張【金鑰片段】加入手牌，且施加的所有密文 <span class="hl-b">+${C.rsaPowers?.moonCipher || 0}</span>。` });
   if (C.rsaNextCipherBonus > 0) cards.push({ title: '黎明金鑰', icon: tipIco('cipher'), body: `本回合打出的下 1 張密文牌額外施加 <span class="hl-b">+${C.rsaNextCipherBonus}</span> 層密文。` });
@@ -39924,8 +39949,8 @@ function showEnemyHoverInfo(e, unitEl) {
       title: lethal ? `密文 · 可破解 (${e.cipher}/${e.hp})` : `密文 (${e.cipher}/${e.hp})`,
       icon: eTipIco('cipher'),
       body: lethal
-        ? `已達破解線！敵人行動結束時將直接<span class="hl-y">完全破解處決</span>（無視格擋），亦可用私鑰牌立即處決。`
-        : `目前累積 <span class="hl-b">${e.cipher}</span> 層（尚差 <span class="hl-y">${e.hp - e.cipher}</span> 層達破解線）。不隨回合衰減、不受人工製品阻擋。`
+        ? `已達破解線！敵人攻擊傷害 <span class="hl-b">-25%</span>（獨立於虛弱），行動結束時將直接<span class="hl-y">完全破解處決</span>（無視格擋與安全碼），亦可用私鑰牌立即處決。`
+        : `目前累積 <span class="hl-b">${e.cipher}</span> 層（尚差 <span class="hl-y">${e.hp - e.cipher}</span> 層達破解線）。獨立體系，不隨回合衰減、不受人工製品阻擋。`
     });
   }
   if (e.weak > 0) cards.push({ title: '虛弱', icon: eTipIco('weak'), body: `造成的攻擊傷害減少 <span class="hl-b">25%</span>（剩餘 <span class="hl-b">${e.weak}</span> 回合）。` });
@@ -40991,7 +41016,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
     attackHits = xSpent + (card.upgraded ? 1 : 0);
   } else if (card.rsaEffect === 'flood') {
     const step = card.powerVal || (card.upgraded ? 8 : 10);
-    attackHits = card.hits + (target ? Math.min(5, Math.floor((target.cipher || 0) / step)) : 0);
+    attackHits = card.hits + (target ? Math.floor((target.cipher || 0) / step) : 0);
   } else if (card.special === 'aes_barrage') {
     attackHits = 1 + (C.aesSlots ? C.aesSlots.length : 0);
   } else if (card.special === 'tdes_corrupt_strike') {
@@ -41058,6 +41083,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
         }
         for (let h = 0; h < attackHits; h++) {
           if (token !== actionToken) return;
+          if (targets.every(t => t.hp <= 0 && !t.coreBurstTurn)) break;
           heroEl.classList.remove('lunge'); void heroEl.offsetWidth; heroEl.classList.add('lunge');
           targets.forEach(t => {
             if (t.hp > 0) {
@@ -41071,7 +41097,7 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
             } else if (t.coreBurstTurn && h === 0) popUnitText(document.getElementById('enemy-' + t.uid), '核心無敵', '#93c5fd');
           });
           renderCombat();
-          if (h + 1 < attackHits) await animSleep(115);
+          if (h + 1 < attackHits && targets.some(t => t.hp > 0)) await animSleep(attackHits >= 10 ? 38 : 115);
         }
       }
     }
@@ -43220,9 +43246,31 @@ async function beginPlayerTurn(C, token, {
       if (token !== actionToken) return;
       await injectStatusCard('st_corrupt', 'draw', null, token);
       if (token !== actionToken) return;
-    } else if (dom && dom.id === 'dread_automaton' && C.turnNum % 2 === 0) {
+    } else if (dom && dom.id === 'dread_ar_mirror' && C.turnNum === 3) {
+      const applied = applyPlayerDebuff(C, 'weak', 1);
+      showHeroEffectAnim(dom.name, applied ? '虛弱 +1 · 塞入 竄改封包' : '人工製品抵禦 · 塞入 竄改封包', 'debuff');
+      renderCombat();
+      await injectStatusCard('st_corrupt', 'draw', null, token);
+      if (token !== actionToken) return;
+    } else if (dom && (dom.id === 'dread_automaton' || dom.id === 'dread_ar_dial') && C.turnNum % 2 === 0) {
       showHeroEffectAnim(dom.name, '塞入 WEP 雜訊 至抽牌堆', 'debuff');
       await injectStatusCard('st_wep', 'draw', null, token);
+      if (token !== actionToken) return;
+    } else if (dom && dom.id === 'dread_ar_author' && C.turnNum === 3) {
+      const pParts = [];
+      let blkCnt = 0;
+      if (applyPlayerDebuff(C, 'frail', 2)) pParts.push('脆弱 +2'); else blkCnt++;
+      if (applyPlayerDebuff(C, 'weak', 1)) pParts.push('虛弱 +1'); else blkCnt++;
+      const statusLabel = '塞入 干擾雜波';
+      if (blkCnt > 0 && pParts.length === 0) {
+        showHeroEffectAnim(dom.name, `人工製品抵禦${blkCnt > 1 ? ` ×${blkCnt}` : ''} · ${statusLabel}`, 'debuff');
+      } else {
+        if (blkCnt > 0) pParts.unshift(`抵禦×${blkCnt}`);
+        pParts.push(statusLabel);
+        showHeroEffectAnim(dom.name, pParts.join(' · '), 'debuff');
+      }
+      renderCombat();
+      await injectStatusCard('st_daze', 'discard', null, token);
       if (token !== actionToken) return;
     } else if (dom && dom.id === 'dread_twins' && C.turnNum === 3) {
       const applied = applyPlayerDebuff(C, 'vuln', 2);
@@ -43644,7 +43692,7 @@ function renderCombat() {
     if (C.rsaPowers?.bell > 0) hbFrag.appendChild(createStatusBadge('mb-cipher', 'rsa_power_sting', `+${C.rsaPowers.bell}`, '碎片共鳴', '🔔', `每次打出【金鑰片段】對隨機敵人施加 <span class="hl-b">${C.rsaPowers.bell}</span> 層密文。`));
     if (C.rsaPowers?.red > 0) hbFrag.appendChild(createStatusBadge('mb-cipher', 'rsa_seal_pow', `${C.rsaPowers.red}%`, '連鎖崩解', '💥', `敵人因【密文】被處決時，將其 <span class="hl-b">${C.rsaPowers.red}%</span> 密文轉移給所有存活敵人。`));
     if (C.rsaPowers?.horizon > 0) hbFrag.appendChild(createStatusBadge('mb-cipher', 'rsa_power_income', `+${C.rsaPowers.horizon}`, '公鑰矩陣', '🌐', `每回合開始時，對所有敵人施加 <span class="hl-b">${C.rsaPowers.horizon}</span> 層密文。`));
-    if (C.rsaPowers?.castle > 0 || C.rsaRetain > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'rsa_power_fort', `${C.rsaRetain || C.rsaPowers.castle}`, '白金密庫', '🏛️', `每次打出【金鑰片段】獲得 <span class="hl-b">${C.rsaPowers?.castle || 0}</span> 點格擋，回合結束最多保留 <span class="hl-b">${C.rsaRetain || 0}</span> 點格擋。`));
+    if (C.rsaPowers?.castle > 0 || C.rsaRetain > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'rsa_power_fort', `+${C.rsaPowers?.castle || 0}`, '白金密庫', '🏛️', `每次打出【金鑰片段】獲得 <span class="hl-b">${C.rsaPowers?.castle || 0}</span> 點格擋，回合結束保留所有格擋。`));
     if (C.rsaPowers?.aurora > 0) hbFrag.appendChild(createStatusBadge(C.rsaAuroraDiscount > 0 ? 'mb-cipher is-lethal' : 'mb-mech', 'rsa_power_aurora', C.rsaAuroraDiscount > 0 ? `-${C.rsaAuroraDiscount}` : `-${C.rsaPowers.aurora}`, '歐拉引擎', '⚙️', `每次打出【金鑰片段】，下 1 張非片段牌費用 <span class="hl-b">-${C.rsaPowers.aurora}</span>${C.rsaAuroraDiscount > 0 ? `（目前累積 -${C.rsaAuroraDiscount}）` : ''}。`));
     if (C.rsaPowers?.moonShard > 0 || C.rsaPowers?.moonCipher > 0) hbFrag.appendChild(createStatusBadge('mb-blk', 'rsa_power_quill', `+${C.rsaPowers.moonCipher || 0}`, '月下密鑰廠', '🌙', `回合開始將 ${C.rsaPowers.moonShard || 0} 張【金鑰片段】加入手牌，本場密文施加 <span class="hl-b">+${C.rsaPowers.moonCipher || 0}</span>。`));
     if (C.rsaNextCipherBonus > 0) hbFrag.appendChild(createStatusBadge('mb-cipher is-lethal', 'cipher', `+${C.rsaNextCipherBonus}`, '黎明金鑰', '🌅', `本回合下 1 張密文牌施加層數 <span class="hl-b">+${C.rsaNextCipherBonus}</span>。`));
@@ -43957,7 +44005,7 @@ function renderCombat() {
       if ((e.cipher || 0) > 0) {
         const lethal = e.cipher >= e.hp;
         ebFrag.appendChild(createStatusBadge(lethal ? 'mb-cipher is-lethal' : 'mb-cipher', 'cipher', `${e.cipher}`, lethal ? '密文 · 可破解' : '密文', '🔐',
-          lethal ? `密文已達破解線（${e.cipher}/${e.hp}）！敵人行動結束時直接處決，或可用私鑰牌立即處決。` : `密文 ${e.cipher} 層（尚差 ${e.hp - e.cipher} 層達破解線；不吃人工製品也不隨回合衰減）。`));
+          lethal ? `密文已達破解線（${e.cipher}/${e.hp}）！敵人攻擊傷害 -25%（獨立於虛弱），行動結束時直接處決，或可用私鑰牌立即處決。` : `密文 ${e.cipher} 層（尚差 ${e.hp - e.cipher} 層達破解線；不吃人工製品也不隨回合衰減）。`));
       }
       if (bruteRemaining !== null) ebFrag.appendChild(createStatusBadge('mb-mech', 'crack', String(bruteRemaining), '暴力破解', '🔓',
         `還需承受 ${bruteRemaining} 點生命傷害才會眩暈。啟動後每次重擊增加力量。`));
@@ -50902,7 +50950,7 @@ function mpApplyRemoteEnemies(list) {
           applyEnemyCipher(C, pick, share, { raw: true, noTriggers: true });
         }
         if ((C.rsaPowers?.red || 0) > 0) {
-          const ratio = Math.min(1, C.rsaPowers.red / 100);
+          const ratio = C.rsaPowers.red / 100;
           const share = Math.max(1, Math.ceil(cipherBefore * ratio));
           for (const other of survivors) applyEnemyCipher(C, other, share, { raw: true, noTriggers: true });
         }
@@ -62428,7 +62476,8 @@ function formatCardDescClean(card, target = null, liveMode = false, deps = {}) {
       const fin = enemy ? calcDmg(modifyRaw(raw, card, combat, enemy, deps.hooks), enemy, card) : 0;
       text += `（目前 ${formatNumSpan(fin, 0)} 傷害）`;
     } else if (rsaEffect === 'knotBlk') {
-      const raw = Math.min(card.powerVal || 25, Math.floor((enemy?.cipher || 0) * 0.5));
+      const addCipher = card.cipher > 0 ? Math.max(0, Math.floor(card.cipher + (combat.rsaPowers?.moonCipher || 0) + (combat.rsaNextCipherBonus || 0))) : 0;
+      const raw = enemy ? Math.floor(((enemy.cipher || 0) + addCipher) * ((card.powerVal || 50) / 100)) : 0;
       const blk = raw + (combat.dexterity || 0);
       const fin = raw > 0 ? Math.max(0, combat.frail > 0 ? Math.floor(blk * 0.75) : blk) : 0;
       text += `（目前 ${formatNumSpan(fin, 0)} 格擋）`;
@@ -62461,7 +62510,7 @@ function formatCardDescClean(card, target = null, liveMode = false, deps = {}) {
           text += `（目前 ${xCount} 次）`;
         } else if (rsaEffect === 'flood') {
           const step = card.powerVal || (upgraded ? 8 : 10);
-          const extra = Math.min(5, Math.floor((enemy?.cipher || 0) / step));
+          const extra = Math.floor((enemy?.cipher || 0) / step);
           text += `（目前 ${card.hits + extra} 次）`;
         } else if (special === 'aes_barrage') {
           text += `（目前 ${1 + (combat.aesSlots?.length ?? 0)} 次）`;

@@ -82,7 +82,8 @@ export function formatCardDescClean(card, target = null, liveMode = false, deps 
       const fin = enemy ? calcDmg(modifyRaw(raw, card, combat, enemy, deps.hooks), enemy, card) : 0;
       text += `（目前 ${formatNumSpan(fin, 0)} 傷害）`;
     } else if (rsaEffect === 'knotBlk') {
-      const raw = Math.min(card.powerVal || 25, Math.floor((enemy?.cipher || 0) * 0.5));
+      const addCipher = card.cipher > 0 ? Math.max(0, Math.floor(card.cipher + (combat.rsaPowers?.moonCipher || 0) + (combat.rsaNextCipherBonus || 0))) : 0;
+      const raw = enemy ? Math.floor(((enemy.cipher || 0) + addCipher) * ((card.powerVal || 50) / 100)) : 0;
       const blk = raw + (combat.dexterity || 0);
       const fin = raw > 0 ? Math.max(0, combat.frail > 0 ? Math.floor(blk * 0.75) : blk) : 0;
       text += `（目前 ${formatNumSpan(fin, 0)} 格擋）`;
@@ -115,7 +116,7 @@ export function formatCardDescClean(card, target = null, liveMode = false, deps 
           text += `（目前 ${xCount} 次）`;
         } else if (rsaEffect === 'flood') {
           const step = card.powerVal || (upgraded ? 8 : 10);
-          const extra = Math.min(5, Math.floor((enemy?.cipher || 0) / step));
+          const extra = Math.floor((enemy?.cipher || 0) / step);
           text += `（目前 ${card.hits + extra} 次）`;
         } else if (special === 'aes_barrage') {
           text += `（目前 ${1 + (combat.aesSlots?.length ?? 0)} 次）`;

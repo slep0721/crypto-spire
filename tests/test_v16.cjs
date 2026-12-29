@@ -96,17 +96,17 @@ async function run() {
     return G.combat;
   }
   const c=await start('RSA',1,'en_ar_wax',true), target=c.enemies[0];
-  // 1) Cipher bypasses Artifact, triggers starter relic (+3 block first cipher/turn)
+  // 1) Cipher bypasses Artifact, triggers starter relic (+4 block first cipher/turn)
   target.artifact = 2;
   c.hand=['rsa_key','rsa_order','rsa_guard','rsa_rush'].map(id=>cloneCard(id));
-  await playCard(0,0); // rsa_key: 5 dmg + 3 cipher, +3 block (rel_postmark)
+  await playCard(0,0); // rsa_key: 5 dmg + 4 cipher, +4 block (rel_postmark)
   assert.equal(target.artifact, 2); // Cipher did NOT consume Artifact
-  assert.deepEqual([c.energy,c.block,target.hp,target.cipher],[2,3,9995,3]);
+  assert.deepEqual([c.energy,c.block,target.hp,target.cipher],[2,4,9995,4]);
   await playCard(0,0); // rsa_order: 8 cipher + 1 weak (weak consumes 1 artifact, cipher still applies!)
   assert.equal(target.artifact, 1);
-  assert.equal(target.cipher, 11);
-  // 2) Early Private-Key execution via rsa_rush: 4 dmg brings HP from 15 -> 11, cipher=11 >= 11 => immediate execute +1 energy!
-  target.hp = 15;
+  assert.equal(target.cipher, 12);
+  // 2) Early Private-Key execution via rsa_rush: 4 dmg brings HP from 16 -> 12, cipher=12 >= 12 => immediate execute +1 energy!
+  target.hp = 16;
   c.energy = 1;
   await playCard(1,0); // rsa_rush (0 cost)
   assert.equal(target.hp, 0);
@@ -130,19 +130,19 @@ async function run() {
   assert.equal(c2.rsaPowers.aurora, 1);
   assert.ok(c2.hand.some(x => x.id === 'rsa_shard'));
   await playCard(0,-1); // rsa_bell (1 cost): +5 cipher on shard play
-  await playCard(0,-1); // rsa_castle+ (2 cost): +6 block on shard play, retain 22
-  assert.deepEqual([c2.rsaPowers.bell, c2.rsaPowers.castle, c2.rsaRetain], [5, 6, 22]);
+  await playCard(0,-1); // rsa_castle+ (1 cost): +6 block on shard play, retain all block
+  assert.deepEqual([c2.rsaPowers.bell, c2.rsaPowers.castle, c2.rsaRetain], [5, 6, Infinity]);
   const shardIdx = c2.hand.findIndex(x => x.id === 'rsa_shard');
   await playCard(shardIdx, -1); // plays shard: +5 cipher, +6 block, -1 cost to next non-shard!
   assert.equal(c2.rsaAuroraDiscount, 1);
   assert.equal(t2.cipher, 5);
-  assert.equal(c2.block, 9); // +6 castle+ and +3 rel_postmark (first cipher applied this turn via bell)
+  assert.equal(c2.block, 10); // +6 castle+ and +4 rel_postmark (first cipher applied this turn via bell)
   const meteor = c2.hand.find(x => x.id === 'rsa_meteor');
   assert.equal(getCardPlayCost(meteor, c2), 2); // 3 -> 2 discounted by Euler Engine!
-  // Test retain block cap (22 from rsa_castle+)
-  c2.block = 30;
+  // Test unlimited retain block from rsa_castle+
+  c2.block = 80;
   await endPlayerTurn();
-  assert.ok(c2.block >= 22);
+  assert.ok(c2.block >= 70);
 
   // 5) rsa_flood scaling hits with target cipher, rsa_edict scaling dmg, rsa_cache double, rsa_red chain spread
   const c3 = await start('RSA',4,'en_ar_wax',true), t3 = c3.enemies[0];

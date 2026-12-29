@@ -168,8 +168,9 @@ renderHand = () => {};
       decreeDesc: decree.desc,
       towerDesc: tower.desc,
       castleRetain: !!castle.retain,
-      castleBlockRetain: castle.blockRetain,
-      castleUpBlockRetain: castleUp.blockRetain,
+      castleDesc: castle.desc,
+      castleUpCost: castleUp.cost,
+      castleUpPowerVal: castleUp.powerVal,
       castleFormatted: formatCardDescDynamic(castle, null, false),
       horizonUpFormatted: formatCardDescDynamic(horizonUp, null, false),
       moonUpFormatted: formatCardDescDynamic(moonUp, null, false)
@@ -183,8 +184,9 @@ renderHand = () => {};
   assert.ok(rsaAudit.decreeDesc.includes('給予 2 層虛弱與 2 層易傷'), 'rsa_decree must specify enemy debuffs: ' + rsaAudit.decreeDesc);
   assert.ok(rsaAudit.towerDesc.includes('獲得 1 層人工製品'), 'rsa_tower must say gain artifact: ' + rsaAudit.towerDesc);
   assert.strictEqual(rsaAudit.castleRetain, false, 'rsa_castle must not have hand-retain property');
-  assert.strictEqual(rsaAudit.castleBlockRetain, 15, 'rsa_castle must have blockRetain 15');
-  assert.strictEqual(rsaAudit.castleUpBlockRetain, 22, 'rsa_castle+ must have blockRetain 22');
+  assert.ok(rsaAudit.castleDesc.includes('保留所有格擋'), 'rsa_castle must retain all block without cap: ' + rsaAudit.castleDesc);
+  assert.strictEqual(rsaAudit.castleUpCost, 1, 'rsa_castle+ must reduce cost to 1');
+  assert.strictEqual(rsaAudit.castleUpPowerVal, 6, 'rsa_castle+ must grant 6 block per shard');
   assert.ok(!rsaAudit.castleFormatted.includes('保留（留至下回合）'), 'rsa_castle must not display hand-retain keyword');
   assert.strictEqual((rsaAudit.horizonUpFormatted.match(/固有/g) || []).length, 1, 'rsa_horizon+ must not duplicate 固有');
   assert.strictEqual((rsaAudit.moonUpFormatted.match(/固有/g) || []).length, 1, 'rsa_moon+ must not duplicate 固有');

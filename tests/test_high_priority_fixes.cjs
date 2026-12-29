@@ -327,6 +327,117 @@ async function run() {
   })()`, env);
   assert.deepEqual({ ...mirrorCopyRes.ench }, { id: 'ench_boomerang', level: 1 });
 
+  // 9) Archive Dread Dominions have dedicated balanced IDs and effects (no +10/+6 opening block snowball)
+  const arDread = vm.runInContext(`(() => {
+    const check = bossId => {
+      G = { hero: GAME_DATA.heroes.RSA, relics: ['rel_postmark'], hp: 78, maxHp: 78, gold: 99,
+        deck: GAME_DATA.heroes.RSA.starterDeck.map(id => cloneCard(id)), potions: [null, null, null],
+        act: 1, floor: 1, map: { totalFloors: 16 }, act1Variant: 'archive',
+        ascension: 5, dreadMode: true, endingMode: true, normalFightCount: 0, usedEvents: [],
+        act1BossId: 'en_ar_mirror', act1Boss2Id: bossId };
+      return getActiveDreadDominion();
+    };
+    return {
+      mirror: check('en_ar_mirror'),
+      dial: check('en_ar_dial'),
+      author: check('en_ar_author')
+    };
+  })()`, env);
+  assert.equal(arDread.mirror.id, 'dread_ar_mirror');
+  assert.equal(arDread.dial.id, 'dread_ar_dial');
+  assert.equal(arDread.author.id, 'dread_ar_author');
+  assert.ok(arDread.mirror.desc.includes('4 點格擋'));
+  assert.ok(!arDread.dial.desc.includes('格擋'));
+
+  // 10) RSA cards have all caps removed (rsa_flood, rsa_knot, rsa_red, rsa_castle)
+  vm.runInContext(`
+    G = {
+      hero: GAME_DATA.heroes.RSA, relics: [], hp: 78, maxHp: 78, gold: 99,
+      deck: [], potions: [null, null, null],
+      combat: {
+        combatSeed: 88, turnNum: 1, energy: 10, maxEnergy: 3, block: 0,
+        bonusStr: 0, nextAtkBonus: 0, weak: 0, vuln: 0, frail: 0, dexterity: 0,
+        powerTdesEternal: 0, powerBlockDamage: 0,
+        atkCounter: 0, turnAtkCount: 0, turnSkillCount: 0, playedThisTurn: 0,
+        firstAtkDone: false, firstSkillDone: false, drawLocked: false, pendingCardDraw: 0,
+        combatRng: createSeededRng(11), shuffleRng: createSeededRng(12),
+        rsaExecCount: 0, rsaCipherThisTurn: false, rsaShardCount: 0, rsaNextCipherBonus: 0,
+        rsaAuroraDiscount: 0, rsaOathEndCipher: 0, rsaRetain: 0, rsaInstantDraw: 0,
+        rsaPowers: { ink: 0, bell: 0, red: 0, horizon: 0, castle: 0, aurora: 0, moonShard: 0, moonCipher: 0 },
+        hand: [cloneCard('rsa_flood'), cloneCard('rsa_knot'), cloneCard('rsa_knot', true), cloneCard('rsa_red'), cloneCard('rsa_red', true), cloneCard('rsa_castle')],
+        drawPile: [cloneCard('rsa_key'), cloneCard('rsa_guard'), cloneCard('rsa_key'), cloneCard('rsa_guard'), cloneCard('rsa_key')],
+        discardPile: [], exhaustPile: [],
+        enemies: [
+          { uid: 'u1', id: 'en_sniff', name: 'A', hp: 200, maxHp: 200, block: 0, cipher: 80, vuln: 0, weak: 0, poison: 0, str: 0, artifact: 0, intangible: 0, escaped: false },
+          { uid: 'u2', id: 'en_sniff', name: 'B', hp: 200, maxHp: 200, block: 0, cipher: 0, vuln: 0, weak: 0, poison: 0, str: 0, artifact: 0, intangible: 0, escaped: false }
+        ]
+      }
+    };
+    isBusy = false;
+    currentScreenId = 'scr-combat';
+  `, env);
+  const rsaPreviewUncapped = vm.runInContext(`({
+    floodHtml: formatCardDescDynamic(G.combat.hand[0], G.combat.enemies[0], true),
+    knotHtml: formatCardDescDynamic(G.combat.hand[1], G.combat.enemies[0], true),
+    knotUpHtml: formatCardDescDynamic(G.combat.hand[2], G.combat.enemies[0], true),
+    floodDesc: G.combat.hand[0].desc,
+    knotDesc: G.combat.hand[1].desc,
+    castleDesc: G.combat.hand[5].desc
+  })`, env);
+  assert.ok(rsaPreviewUncapped.floodHtml.includes('11 次'), `rsa_flood preview at 80 cipher must show 11 hits, got: ${rsaPreviewUncapped.floodHtml}`);
+  assert.ok(rsaPreviewUncapped.knotHtml.includes('40'), `rsa_knot preview at 80 cipher (50%) must show 40 block, got: ${rsaPreviewUncapped.knotHtml}`);
+  assert.ok(rsaPreviewUncapped.knotUpHtml.includes('63'), `rsa_knot+ preview at 80+4 cipher (75%) must show 63 block, got: ${rsaPreviewUncapped.knotUpHtml}`);
+  assert.ok(!rsaPreviewUncapped.floodDesc.includes('上限'), 'rsa_flood desc must not mention cap');
+  assert.ok(!rsaPreviewUncapped.knotDesc.includes('上限'), 'rsa_knot desc must not mention cap');
+  assert.ok(!rsaPreviewUncapped.castleDesc.includes('上限'), 'rsa_castle desc must not mention cap');
+
+  await vm.runInContext(`playCard(0, 0)`, env); // rsa_flood: 3 + 8 = 11 hits * 4 = 44 dmg -> hp 200 -> 156
+  await vm.runInContext(`playCard(0, 0)`, env); // rsa_knot: 50% of 80 = +40 block (no 25 cap)
+  await vm.runInContext(`playCard(0, 0)`, env); // rsa_knot+: +4 cipher -> 84, 75% of 84 = +63 block (no 35 cap), block 103
+  await vm.runInContext(`playCard(0, -1)`, env); // rsa_red: +50%
+  await vm.runInContext(`playCard(0, -1)`, env); // rsa_red+: +75% -> total 125% (no 100% cap)
+  await vm.runInContext(`playCard(0, -1)`, env); // rsa_castle: rsaRetain = Infinity
+  const rsaUncappedExec = vm.runInContext(`(() => {
+    const res = {
+      hpAfterFlood: G.combat.enemies[0].hp,
+      blkAfterKnots: G.combat.block,
+      cipherAfterKnotUp: G.combat.enemies[0].cipher,
+      redTotal: G.combat.rsaPowers.red,
+      retainVal: G.combat.rsaRetain
+    };
+    // Trigger execution on enemy 0 (hp 50, cipher 84 -> lethal), check 125% spread = ceil(84*1.25)=105
+    G.combat.enemies[0].hp = 50;
+    executeCipherEnemy(G.combat, G.combat.enemies[0]);
+    res.survivorCipher = G.combat.enemies[1].cipher;
+    return res;
+  })()`, env);
+  assert.equal(rsaUncappedExec.hpAfterFlood, 156, 'rsa_flood must hit 11 times (44 dmg) without +5 cap');
+  assert.equal(rsaUncappedExec.blkAfterKnots, 103, 'rsa_knot (40) + rsa_knot+ (63) must grant 103 block without cap');
+  assert.equal(rsaUncappedExec.cipherAfterKnotUp, 84, 'rsa_knot+ must apply +4 cipher');
+  assert.equal(rsaUncappedExec.redTotal, 125, 'rsa_red stacks past 100%');
+  assert.equal(rsaUncappedExec.retainVal, Infinity, 'rsa_castle must set unlimited block retain');
+  assert.equal(rsaUncappedExec.survivorCipher, 105, 'rsa_red 125% must transfer ceil(84*1.25)=105 cipher to survivor');
+
+  // 11) Independent Cipher / Crackable system: Option A (-25% enemy attack dmg when cipher >= hp, stacks with Weak) + starter tuning
+  const cipherLockRes = vm.runInContext(`(() => {
+    const key = cloneCard('rsa_key');
+    const keyUp = cloneCard('rsa_key', true);
+    const enemy = { uid: 'cl1', id: 'en_sniff', hp: 20, maxHp: 20, str: 0, weak: 0, cipher: 19, artifact: 2, escaped: false, intent: { cat: 'attack', baseDamage: 16, hits: 1 } };
+    const combat = { vuln: 0, intangible: 0, cheaterMode: false, enemies: [enemy] };
+    G = { hero: GAME_DATA.heroes.RSA, relics: ['rel_postmark'], hp: 78, maxHp: 78, deck: [], potions: [null, null, null], combat };
+    const beforeLock = getEnemyAttackHits(enemy, combat)[0];
+    enemy.cipher = 20; // reaches Crackable (cipher >= hp)
+    const afterLock = getEnemyAttackHits(enemy, combat)[0];
+    enemy.weak = 1; // stacks multiplicatively with Weak (independent of Weak)
+    const afterLockAndWeak = getEnemyAttackHits(enemy, combat)[0];
+    return { keyCipher: key.cipher, keyUpCipher: keyUp.cipher, beforeLock, afterLock, afterLockAndWeak };
+  })()`, env);
+  assert.equal(cipherLockRes.keyCipher, 4, 'rsa_key must apply 4 cipher');
+  assert.equal(cipherLockRes.keyUpCipher, 6, 'rsa_key+ must apply 6 cipher');
+  assert.equal(cipherLockRes.beforeLock, 16, 'non-crackable enemy deals full 16 damage');
+  assert.equal(cipherLockRes.afterLock, 12, 'crackable enemy (cipher >= hp) deals -25% damage (16 -> 12)');
+  assert.equal(cipherLockRes.afterLockAndWeak, 9, 'crackable -25% stacks independently with Weak (16 * 0.75 * 0.75 = 9)');
+
   console.log('[PASS] test_high_priority_fixes.cjs');
 }
 
