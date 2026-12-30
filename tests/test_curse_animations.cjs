@@ -252,12 +252,12 @@ function setupCombat(handIds, drawIds = [], opts = {}) {
   assert.strictEqual(vm.runInContext('G.combat.discardPile.length', ctx), 0, 'Test 5: retained curse NOT discarded');
   console.log('PASS Test 5: Retained curse returns to hand cleanly without discarding');
 
-  // Test 6: cur_cheater drawn via drawCardsAnimated -> animates BEFORE cheaterMode -> true (ethereal, NO maxHp change, enemy 1.25x, player 1x)
+  // Test 6: cur_cheater drawn via drawCardsAnimated -> animates BEFORE cheaterMode -> true (non-ethereal, eternal, single-turn enemy 1.25x, player 1x)
   setupCombat([], ['des_strike', 'cur_cheater'], { hp: 70, maxHp: 80 });
   const cheaterCardDef = vm.runInContext(`GAME_DATA.cards.cur_cheater`, ctx);
-  assert.strictEqual(cheaterCardDef.ethereal, true, 'Test 6: cur_cheater must have ethereal = true');
+  assert.strictEqual(cheaterCardDef.ethereal, false, 'Test 6: cur_cheater must have ethereal = false');
   assert.strictEqual(cheaterCardDef.eternal, true, 'Test 6: cur_cheater must keep eternal = true');
-  assert(!cheaterCardDef.desc.includes('41') && cheaterCardDef.desc.includes('1.25 倍') && cheaterCardDef.desc.includes('虛無'), 'Test 6: cur_cheater desc updated');
+  assert(!cheaterCardDef.desc.includes('41') && cheaterCardDef.desc.includes('本回合') && cheaterCardDef.desc.includes('1.25 倍') && !cheaterCardDef.desc.includes('虛無') && cheaterCardDef.desc.includes('永恆'), 'Test 6: cur_cheater desc updated');
   const dmgBefore = vm.runInContext(`calcDmg(10, G.combat.enemies[0])`, ctx);
   vm.runInContext(`drawCardsAnimated(2, actionToken);`, ctx);
   await runClockUntilIdle();
@@ -285,8 +285,24 @@ function setupCombat(handIds, drawIds = [], opts = {}) {
   assert.strictEqual(poisonDmg6, 10, 'Test 6: enemy poison damage must NOT be doubled in cheaterMode');
   assert.strictEqual(vm.runInContext('G.combat.hand.length', ctx), 2, 'Test 6: both cards drawn into hand');
   assert.strictEqual(vm.runInContext('G.combat.discardPile.length', ctx), 0, 'Test 6: cur_cheater stays in hand');
+  assert.strictEqual(vm.runInContext(`isCardEthereal(G.combat.hand.find(c => c.id === 'cur_cheater'))`, ctx), false, 'Test 6: cur_cheater must not be ethereal at end of turn');
   assert(bodyChildren.every(c => c._removed), 'Test 6: wrapper removed');
-  // Test 6b: court_innocent permanently sets maxHp = 41 and clamps hp = min(hp, 41)
+  // Test 6a: cheaterMode clears after enemy turn ends (only applies to the turn drawn)
+  vm.runInContext(`
+    G.combat.enemies = [];
+    resolveEnemyActions(G.combat, actionToken, [], []);
+  `, ctx);
+  await runClockUntilIdle();
+  assert.strictEqual(vm.runInContext('G.combat.cheaterMode', ctx), false, 'Test 6a: cheaterMode must reset to false after enemy turn finishes');
+  const enemyHitsNextTurn = vm.runInContext(`(() => {
+    const en = { uid: 9, id: 'en_t', hp: 50, maxHp: 50, str: 0, weak: 0, vuln: 0, intent: { cat: 'attack', baseDamage: 10, hits: 1 } };
+    return getEnemyAttackHits(en, G.combat);
+  })()`, ctx);
+  assert.strictEqual(enemyHitsNextTurn[0], 10, 'Test 6a: enemy attack damage returns to 1x after cheaterMode expires');
+  // Test 6b: court_innocent option discloses cur_cheater, permanently sets maxHp = 41 and clamps hp = min(hp, 41)
+  const courtEv = vm.runInContext(`GAME_DATA.events.find(e => e.id === 'ev_assembly_court')`, ctx);
+  const innocentOpt = courtEv && courtEv.opts.find(o => o.a === 'court_innocent');
+  assert(innocentOpt && innocentOpt.s.includes('作弊者'), 'Test 6b: ev_assembly_court innocent option must disclose cur_cheater');
   vm.runInContext(`
     showEventResult = (msg) => { __lastEventMsg = msg; };
     playCardUpgradeAnim = null;
@@ -300,8 +316,8 @@ function setupCombat(handIds, drawIds = [], opts = {}) {
   assert(vm.runInContext(`G.relics.includes('rel_classmate_pencilcase')`, ctx), 'Test 6b: pencilcase relic granted');
   assert(vm.runInContext(`G.deck[0].upgraded`, ctx), 'Test 6b: existing deck card upgraded');
   assert(vm.runInContext(`G.deck.some(c => c.id === 'cur_cheater')`, ctx), 'Test 6b: cur_cheater added to deck');
-  assert(ctx.__lastEventMsg.includes('最大生命值變為 41'), 'Test 6b: result message mentions maxHp 41');
-  console.log('PASS Test 6: cur_cheater animates on draw (enemy 1.25x only, ethereal, no maxHp change) & court_innocent sets maxHp=41');
+  assert(ctx.__lastEventMsg.includes('最大生命值變為 41') && ctx.__lastEventMsg.includes('作弊者'), 'Test 6b: result message mentions maxHp 41 and cur_cheater');
+  console.log('PASS Test 6: cur_cheater animates on draw (single-turn enemy 1.25x, non-ethereal, eternal, resets after enemy turn) & court_innocent discloses cur_cheater and sets maxHp=41');
 
   // Test 7: Lethal curse stops subsequent curses in hand
   setupCombat(['cur_residual_load', 'cur_latency', 'des_strike'], [], { hp: 2 });

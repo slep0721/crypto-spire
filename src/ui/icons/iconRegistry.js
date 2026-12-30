@@ -317,6 +317,194 @@ const ICON_BUILDERS = {
       <path d="M15.4 13.8 C17 11.6 18.6 9.8 19.6 7 C20.6 8 20.6 9.6 19.8 11.4 L16.2 15.4 Z" fill="#090511" stroke="#ffffff" stroke-width="1.1"/>
     </g>`,
 
+  /* ==================== Dedicated RSA Status Icons (9) ==================== */
+  'status.rsa_power_ward': (id) => `
+    <defs>
+      <linearGradient id="${id('a')}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#6ee7b7"/>
+        <stop offset="52%" stop-color="#059669"/>
+        <stop offset="100%" stop-color="#064e3b"/>
+      </linearGradient>
+    </defs>
+    <path d="M16 2.8 L26.6 7.2 V16.2 C26.6 22.6 22 27 16 29.2 C10 27 5.4 22.6 5.4 16.2 V7.2 Z" fill="url(#${id('a')})" stroke="${INK}" stroke-width="2.1" stroke-linejoin="round"/>
+    <path d="M16 6.8 L22.6 9.8 V15.8 C22.6 20 19.6 23.2 16 24.8 C12.4 23.2 9.4 20 9.4 15.8 V9.8 Z" fill="#1e1b4b" stroke="#fde047" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="16" cy="14.2" r="2.4" fill="#fef08a" stroke="${INK}" stroke-width="0.9"/>
+    <path d="M16 16.4 V20.4" stroke="#fef08a" stroke-width="2.3" stroke-linecap="round"/>`,
+
+  'status.rsa_power_sting': (id) => `
+    <defs>
+      <linearGradient id="${id('a')}" x1="0" y1="0" x2="0.8" y2="1">
+        <stop offset="0%" stop-color="#fef9c3"/>
+        <stop offset="48%" stop-color="#f59e0b"/>
+        <stop offset="100%" stop-color="#b45309"/>
+      </linearGradient>
+    </defs>
+    <path d="M6.2 10.4 A11 11 0 0 0 6.2 21.6 M25.8 10.4 A11 11 0 0 1 25.8 21.6" fill="none" stroke="${PLUM}" stroke-width="2.3" stroke-linecap="round"/>
+    <path d="M3.2 8.2 A14.8 14.8 0 0 0 3.2 23.8 M28.8 8.2 A14.8 14.8 0 0 1 28.8 23.8" fill="none" stroke="${CRIMSON}" stroke-width="1.8" stroke-linecap="round"/>
+    <polygon points="16,3.4 22.2,12.8 19.2,26.8 12.8,26.8 9.8,12.8" fill="url(#${id('a')})" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="16,6.4 20.2,12.8 16,17.2 11.8,12.8" fill="#fef9c3" stroke="${INK}" stroke-width="0.9" stroke-linejoin="round"/>`,
+
+  'status.rsa_seal_pow': (id) => `
+    <defs>
+      <radialGradient id="${id('a')}" cx="38%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#fb7185"/>
+        <stop offset="55%" stop-color="${CRIMSON}"/>
+        <stop offset="100%" stop-color="#7f1d1d"/>
+      </radialGradient>
+    </defs>
+    <circle cx="13.2" cy="16" r="7.8" fill="url(#${id('a')})" stroke="${INK}" stroke-width="2"/>
+    <circle cx="13.2" cy="16" r="5" fill="none" stroke="#fde047" stroke-width="1.2" opacity="0.88"/>
+    <path d="M11 12.2 L15.4 16 L11.8 19.8" fill="none" stroke="#fef08a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M20.2 12.6 L25.6 8.2 M20.2 19.4 L25.6 23.8 M21 16 H27.2" stroke="#f43f5e" stroke-width="2.1" stroke-linecap="round"/>
+    <circle cx="26.4" cy="7.6" r="3" fill="${PLUM}" stroke="${INK}" stroke-width="1.5"/>
+    <circle cx="26.4" cy="24.4" r="3" fill="${PLUM}" stroke="${INK}" stroke-width="1.5"/>
+    <circle cx="27.4" cy="16" r="2.3" fill="#fde047" stroke="${INK}" stroke-width="1.3"/>`,
+
+  'status.rsa_power_income': (id) => `
+    <defs>
+      <linearGradient id="${id('a')}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#4c1d95"/>
+        <stop offset="100%" stop-color="#1e0a3c"/>
+      </linearGradient>
+    </defs>
+    <rect x="4.2" y="4.2" width="23.6" height="23.6" rx="4" fill="url(#${id('a')})" stroke="${INK}" stroke-width="2.1"/>
+    <rect x="6" y="6" width="20" height="20" rx="2.6" fill="none" stroke="${BRONZE}" stroke-width="1.4"/>
+    <path d="M10.2 10.2 H21.8 M10.2 21.8 H21.8 M10.2 10.2 V21.8 M21.8 10.2 V21.8 M10.2 10.2 L21.8 21.8 M21.8 10.2 L10.2 21.8" stroke="${PLUM}" stroke-width="1.6"/>
+    <circle cx="10.2" cy="10.2" r="2.4" fill="#fde047" stroke="${INK}" stroke-width="1.2"/>
+    <circle cx="21.8" cy="10.2" r="2.4" fill="#fde047" stroke="${INK}" stroke-width="1.2"/>
+    <circle cx="10.2" cy="21.8" r="2.4" fill="#fde047" stroke="${INK}" stroke-width="1.2"/>
+    <circle cx="21.8" cy="21.8" r="2.4" fill="#fde047" stroke="${INK}" stroke-width="1.2"/>
+    <circle cx="16" cy="16" r="3" fill="#e879f9" stroke="#fffbeb" stroke-width="1.4"/>`,
+
+  'status.rsa_power_fort': (id) => `
+    <defs>
+      <linearGradient id="${id('a')}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f8fafc"/>
+        <stop offset="100%" stop-color="#94a3b8"/>
+      </linearGradient>
+    </defs>
+    <polygon points="16,3 28.2,10.2 3.8,10.2" fill="url(#${id('a')})" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="16,5.6 24.4,10.2 7.6,10.2" fill="none" stroke="${BRONZE}" stroke-width="1.2"/>
+    <rect x="6" y="10.2" width="4" height="13.8" fill="url(#${id('a')})" stroke="${INK}" stroke-width="1.6"/>
+    <rect x="22" y="10.2" width="4" height="13.8" fill="url(#${id('a')})" stroke="${INK}" stroke-width="1.6"/>
+    <rect x="3.8" y="24" width="24.4" height="4.2" rx="1.2" fill="#cbd5e1" stroke="${INK}" stroke-width="1.9"/>
+    <path d="M16 12 L20.8 14.2 V19.2 C20.8 22.4 18.6 24.8 16 26 C13.4 24.8 11.2 22.4 11.2 19.2 V14.2 Z" fill="${CRIMSON_DEEP}" stroke="#fde047" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="16,15.2 18.4,18.6 16,22 13.6,18.6" fill="#fef08a"/>`,
+
+  'status.rsa_power_aurora': (id) => `
+    <defs>
+      <radialGradient id="${id('a')}" cx="42%" cy="34%" r="68%">
+        <stop offset="0%" stop-color="#581c87"/>
+        <stop offset="100%" stop-color="#1e0a3c"/>
+      </radialGradient>
+    </defs>
+    <circle cx="16" cy="16" r="11.6" fill="url(#${id('a')})" stroke="${INK}" stroke-width="2.1"/>
+    <circle cx="16" cy="16" r="9.6" fill="none" stroke="${BRONZE}" stroke-width="1.8"/>
+    <ellipse cx="16" cy="16" rx="8.4" ry="4.8" fill="none" stroke="#e879f9" stroke-width="2.1" transform="rotate(-24 16 16)"/>
+    <path d="M16 4 V28" stroke="#fef08a" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="16" cy="16" r="3" fill="#fde047" stroke="${INK}" stroke-width="1.4"/>`,
+
+  'status.rsa_power_quill': (id) => `
+    <defs>
+      <linearGradient id="${id('a')}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#4338ca"/>
+        <stop offset="100%" stop-color="#1e1b4b"/>
+      </linearGradient>
+    </defs>
+    <g transform="translate(-0.6,-1.2) rotate(-26 9.6 9)">
+      <path d="M13.2 4.2 A6 6 0 1 0 13.2 13.8 A4.8 4.8 0 0 1 13.2 4.2 Z" fill="#fef08a" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>
+    </g>
+    <path d="M25.4 3.2 L26.2 5.6 L28.6 6.4 L26.2 7.2 L25.4 9.6 L24.6 7.2 L22.2 6.4 L24.6 5.6 Z" fill="#bae6fd"/>
+    <path d="M12.4 26.2 L14.4 15.2 H25.6 L27.6 26.2 Z" fill="url(#${id('a')})" stroke="${INK}" stroke-width="1.9" stroke-linejoin="round"/>
+    <rect x="10.2" y="25.2" width="19.6" height="3.6" rx="1.2" fill="#6366f1" stroke="${INK}" stroke-width="1.7"/>
+    <polygon points="20,10.6 23.4,16.2 20,21.8 16.6,16.2" fill="#fbbf24" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>`,
+
+  'status.rsa_dawn_cipher': (id) => `
+    <defs>
+      <linearGradient id="${id('a')}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="55%" stop-color="#f97316"/>
+        <stop offset="100%" stop-color="#b45309"/>
+      </linearGradient>
+    </defs>
+    <path d="M3.4 24.8 H28.6" stroke="${PLUM}" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M7.2 24.4 A8.8 8.8 0 0 1 24.8 24.4 Z" fill="url(#${id('a')})" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M16 2.8 V6.2 M6.8 7.2 L9.4 9.8 M25.2 7.2 L22.6 9.8 M3.6 15.4 H6.8 M25.2 15.4 H28.4" stroke="#fde047" stroke-width="2.1" stroke-linecap="round"/>
+    <circle cx="16" cy="12.6" r="4.2" fill="#581c87" stroke="#fef08a" stroke-width="2"/>
+    <path d="M16 16.8 V28.2 M16 21.8 H20.6 M16 25.4 H19.6" stroke="#fef08a" stroke-width="2.4" stroke-linecap="round"/>`,
+
+  'status.rsa_oath_cipher': (id) => `
+    <defs>
+      <linearGradient id="${id('a')}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#6b21a8"/>
+        <stop offset="100%" stop-color="#2e1065"/>
+      </linearGradient>
+    </defs>
+    <path d="M6 7 H10.4 V10.8 H13.8 V7 H18.2 V10.8 H21.6 V7 H26 V18.4 C26 23.6 21.6 27.2 16 29.2 C10.4 27.2 6 23.6 6 18.4 Z" fill="url(#${id('a')})" stroke="${INK}" stroke-width="2.1" stroke-linejoin="round"/>
+    <circle cx="16" cy="18.4" r="5.4" fill="#1e1b4b" stroke="#fde047" stroke-width="1.8"/>
+    <path d="M16 14.8 V18.6 L19 20.2" fill="none" stroke="#fef08a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>`,
+
+  /* ==================== Dedicated Co-op / General / Class / Enemy Status Icons (53) ==================== */
+  'status.coop_mark': () => `
+    <circle cx="16" cy="16" r="10.2" fill="#0f172a" stroke="${SLATE_BLUE}" stroke-width="2.2"/>
+    <circle cx="16" cy="16" r="4.8" fill="${CRIMSON}" stroke="#fef08a" stroke-width="1.6"/>
+    <path d="M16 2.6 V8.2 M16 23.8 V29.4 M2.6 16 H8.2 M23.8 16 H29.4" stroke="#bae6fd" stroke-width="2.3" stroke-linecap="round"/>
+    <circle cx="16" cy="16" r="1.7" fill="#fffbeb"/>`,
+
+  'status.next_atk': () => `<g transform="scale(1.333333)"><path d="M12 2.5 L15.2 9.5 L21.5 11 L15.8 14.8 L17.5 21.2 L12 17.4 L6.5 21.2 L8.2 14.8 L2.5 11 L8.8 9.5 Z" fill="#dc2626" stroke="#fde047" stroke-width="1.4" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.4" fill="#fef9c3"/></g>`,
+  'status.dup_card': () => `<g transform="scale(1.333333)"><rect x="3.8" y="6.2" width="9.2" height="12.6" rx="1.6" fill="#0e7490" stroke="#a5f3fc" stroke-width="1.3"/><rect x="11" y="4.6" width="9.2" height="12.6" rx="1.6" fill="#7c3aed" stroke="#f5d0fe" stroke-width="1.4"/><path d="M12.2 19.6 L13.4 17 L14.6 19.6 L17.2 20.8 L14.6 22 L13.4 24 L12.2 22 L9.6 20.8 Z" fill="#fde047" transform="scale(0.68) translate(10.5,-10)"/></g>`,
+  'status.cheater_mode': () => `<g transform="scale(1.333333)"><rect x="4" y="3" width="16" height="18" rx="2.2" fill="#4c0519" stroke="#fb7185" stroke-width="1.6"/><path d="M7.5 8 H16.5 M7.5 11.5 H14.5" stroke="#fef08a" stroke-width="1.5" stroke-linecap="round"/><text x="12" y="18.1" text-anchor="middle" font-size="5.2" font-weight="900" fill="#fda4af">1.25×</text></g>`,
+  'status.back_exposed': () => `<g transform="scale(1.333333)"><circle cx="12" cy="12" r="4.2" fill="#4c0519" stroke="#fda4af" stroke-width="1.5"/><path d="M2.5 12 H7.5 M5 9.5 L7.8 12 L5 14.5 M21.5 12 H16.5 M19 9.5 L16.2 12 L19 14.5" fill="none" stroke="#fb7185" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+  'status.back_attack': () => `<g transform="scale(1.333333)"><path d="M3.5 7.5 L10 12 L3.5 16.5 M20.5 7.5 L14 12 L20.5 16.5" fill="none" stroke="#fb7185" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.6" fill="#fecdd3" stroke="#e11d48" stroke-width="1.3"/></g>`,
+  'status.forced_sort': () => `<g transform="scale(1.333333)"><rect x="4.5" y="3" width="15" height="18" rx="2.2" fill="#4c1d95" stroke="#f0abfc" stroke-width="1.6"/><path d="M12 7.5 V16.5 M9.8 9.6 L12 7.5" fill="none" stroke="#fde047" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 18.5 L19.5 5.5" stroke="#fb7185" stroke-width="1.6" stroke-dasharray="2.4 2" opacity="0.85"/></g>`,
+  'status.draw_locked': () => `<g transform="scale(1.333333)"><rect x="5" y="2.5" width="14" height="19" rx="2" fill="#334155" stroke="#e2e8f0" stroke-width="1.6"/><path d="m7 7 10 10m0-10L7 17" stroke="#ff555e" stroke-width="3.2" stroke-linecap="round"/></g>`,
+  'status.dread_dominion': () => `<g transform="scale(1.333333)"><path d="M2.2 12 C5.2 6.5 8.6 4.8 12 4.8 C15.4 4.8 18.8 6.5 21.8 12 C18.8 17.5 15.4 19.2 12 19.2 C8.6 19.2 5.2 17.5 2.2 12 Z" fill="#3b0764" stroke="#f0abfc" stroke-width="1.7"/><circle cx="12" cy="12" r="4.1" fill="#be123c" stroke="#fda4af" stroke-width="1.2"/><path d="M12 8.8 V15.2" stroke="#09030f" stroke-width="2" stroke-linecap="round"/></g>`,
+  'status.ending_dominion': () => `<g transform="scale(1.333333)"><path d="M3.2 17.2 L5.5 6.8 L9.5 11.2 L12 4.2 L14.5 11.2 L18.5 6.8 L20.8 17.2 Z" fill="#180529" stroke="#38e8ff" stroke-width="1.5" stroke-linejoin="round"/><path d="M4.2 19.6 H19.8" stroke="#ff2a6d" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="13.2" r="2.1" fill="#ff2a6d" stroke="#fde047" stroke-width="1"/></g>`,
+  'status.ending_dominion_code': () => `<g transform="scale(1.333333)"><polygon points="12,2.2 20.6,6.8 20.6,17.2 12,21.8 3.4,17.2 3.4,6.8" fill="#1b072e" stroke="#e879f9" stroke-width="1.6"/><path d="M9.6 10.2 A2.4 2.4 0 1 1 13.8 11.8 C13 12.6 12 13 12 14.3" fill="none" stroke="#38e8ff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.3" fill="#ff2a6d"/></g>`,
+  'status.power_retain': () => `<g transform="scale(1.333333)"><path d="M12 2.4 L19.4 5.4 V12.5 C19.4 16.8 16 20.2 12 21.8 C8 20.2 4.6 16.8 4.6 12.5 V5.4 Z" fill="#92400e" stroke="#fde047" stroke-width="1.5" stroke-linejoin="round"/><path d="M3.2 10.6 H7.6 M16.4 10.6 H20.8 M12 6.4 V17.2" stroke="#cbd5e1" stroke-width="1.9" stroke-linecap="round"/><polygon points="12,8.4 15.2,11.6 12,14.8 8.8,11.6" fill="#fbbf24" stroke="#fffbeb" stroke-width="1.1"/></g>`,
+  'status.power_des_parity': () => `<g transform="scale(1.333333)"><circle cx="12" cy="12" r="8.6" fill="#064e3b" stroke="#6ee7b7" stroke-width="1.7"/><path d="M12 3.6 V20.4 M3.6 12 H20.4" stroke="#34d399" stroke-width="1.3" opacity="0.7"/><polygon points="12,6.4 17.2,12 12,17.6 6.8,12" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.3"/></g>`,
+  'status.power_blade': () => `<g transform="scale(1.333333)"><path d="M5 19 L18.5 5.5 M19 19 L5.5 5.5" stroke="#fbbf24" stroke-width="2.3" stroke-linecap="round"/><path d="M4.5 15 L9 19.5 M19.5 15 L15 19.5" stroke="#fef08a" stroke-width="2" stroke-linecap="round"/></g>`,
+  'status.power_blk': () => `<g transform="scale(1.333333)"><circle cx="9.2" cy="13.5" r="5.6" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.6"/><circle cx="9.2" cy="13.5" r="2.2" fill="#dbeafe"/><path d="M11.5 11.2 L20.2 3.2 M16.5 4.2 L20.2 7.8 M13 13 L16.2 16.2" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/></g>`,
+  'status.power_flow': () => `<g transform="scale(1.333333)"><path d="M5 9.5 A7.5 7.5 0 0 1 18.5 7.5" fill="none" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round"/><path d="M15.5 4.8 L19.2 7.8 L15.5 10.2" fill="none" stroke="#fef08a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 14.5 A7.5 7.5 0 0 1 5.5 16.5" fill="none" stroke="#38bdf8" stroke-width="2.1" stroke-linecap="round"/><path d="M8.5 19.2 L4.8 16.2 L8.5 13.8" fill="none" stroke="#bae6fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+  'status.power_mirror': () => `<g transform="scale(1.333333)"><circle cx="9.2" cy="12" r="5.2" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.4"/><circle cx="14.8" cy="12" r="5.2" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.4" opacity="0.9"/></g>`,
+  'status.overload': () => `<g transform="scale(1.333333)"><rect x="4" y="5.5" width="4.5" height="13" rx="1.4" fill="#0284c7" stroke="#bae6fd" stroke-width="1.3"/><rect x="15.5" y="5.5" width="4.5" height="13" rx="1.4" fill="#0284c7" stroke="#bae6fd" stroke-width="1.3"/><path d="M8.5 9.5 L12 7 L11 12 L15.5 9.5 M8.5 14.5 L12.5 12 L11.5 17 L15.5 14.5" fill="none" stroke="#fde047" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+  'status.power_creative_ai': () => `<g transform="scale(1.333333)"><rect x="6" y="6" width="12" height="12" rx="3" fill="#0f766e" stroke="#5eead4" stroke-width="1.6"/><circle cx="9.5" cy="11" r="1.4" fill="#fef08a"/><circle cx="14.5" cy="11" r="1.4" fill="#fef08a"/><path d="M9.2 14.6 H14.8 M12 2.4 V5.8 M12 18.2 V21.6 M2.4 12 H5.8 M18.2 12 H21.6" stroke="#99f6e4" stroke-width="1.7" stroke-linecap="round"/></g>`,
+  'status.power_exhaust_draw': () => `<g transform="scale(1.333333)"><path d="M3.2 6.5 C6 5.2 9.5 5.6 12 7.5 C14.5 5.6 18 5.2 20.8 6.5 V18.8 C18 17.6 14.5 18 12 19.8 C9.5 18 6 17.6 3.2 18.8 Z" fill="#1e3a8a" stroke="#93c5fd" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 7.5 V19.6 M12 2.5 L13.4 4.8 L12 5.8 L10.6 4.8 Z" stroke="#fde047" stroke-width="1.4" fill="#fde047"/></g>`,
+  'status.power_exhaust_block': () => `<g transform="scale(1.333333)"><path d="M12 2.8 L19.6 6 V12.6 C19.6 16.8 16.2 20.2 12 21.8 C7.8 20.2 4.4 16.8 4.4 12.6 V6 Z" fill="#7c2d12" stroke="#fdba74" stroke-width="1.6"/><path d="M12 17.5 C9.2 16 8.5 13 10.6 10.6 C11 12 12.2 11.4 12.4 9 C14.8 11 15.4 15.2 12 17.5 Z" fill="#fb923c" stroke="#fef08a" stroke-width="1"/></g>`,
+  'status.barricade': () => `<g transform="scale(1.333333)"><path d="M4 20.5 V7.5 H7.2 V10.5 H10.2 V7.5 H13.8 V10.5 H16.8 V7.5 H20 V20.5 Z" fill="#475569" stroke="#f8fafc" stroke-width="1.5" stroke-linejoin="round"/><rect x="9.6" y="14" width="4.8" height="6.5" rx="2.4" fill="#1e293b" stroke="#fbbf24" stroke-width="1.2"/></g>`,
+  'status.power_block_damage': () => `<g transform="scale(1.333333)"><path d="M12 3.2 L19 6.5 V13 C19 16.8 15.8 19.8 12 21.2 C8.2 19.8 5 16.8 5 13 V6.5 Z" fill="#991b1b" stroke="#fca5a5" stroke-width="1.5"/><path d="M12 1.6 L13.2 4.6 H10.8 Z M21.4 9.5 L18.4 10.8 V8.2 Z M2.6 9.5 L5.6 10.8 V8.2 Z M9 11.5 L15 11.5 L12 16.8 Z" fill="#fde047"/></g>`,
+  'status.exploit_weakness': () => `<g transform="scale(1.333333)"><path d="M12 2 14 8 20 10 14 13 12 21 9 14 3 12 9 9Z" fill="#b184f4" stroke="#f1d0fe" stroke-width="1.5"/><path d="m18 3 1 3 3 1-3 1-1 3-1-3-3-1 3-1Z" fill="#ffe2a2"/></g>`,
+  'status.power_eternal': () => `<g transform="scale(1.333333)"><circle cx="12" cy="12" r="8.8" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="3.2 1.8"/><polygon points="12,3.4 18.6,8.2 18.6,15.8 12,20.6 5.4,15.8 5.4,8.2" fill="#6b21a8" stroke="#f5d0fe" stroke-width="1.5" stroke-linejoin="round"/><polygon points="12,7.2 15.4,12 12,16.8 8.6,12" fill="#e879f9" stroke="#fef08a" stroke-width="1.1"/></g>`,
+  'status.power_void': () => `<g transform="scale(1.333333)"><path d="M12 2.5 L14.6 9.4 L21.5 12 L14.6 14.6 L12 21.5 L9.4 14.6 L2.5 12 L9.4 9.4 Z" fill="#c084fc" stroke="#fae8ff" stroke-width="1.3"/></g>`,
+  'status.power_ash_str': () => `<g transform="scale(1.333333)"><path d="M12 2.8 C15.2 6.8 18.2 10 18.2 14.2 A6.2 6.2 0 0 1 5.8 14.2 C5.8 10.6 8.2 8.2 9.4 6.5 C9.8 8.4 11 8.8 12 2.8 Z" fill="#b91c1c" stroke="#fdba74" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 10.2 L15 14 H13.2 V18 H10.8 V14 H9 Z" fill="#fde047"/></g>`,
+  'status.power_quarantine': () => `<g transform="scale(1.333333)"><path d="M6.5 17.5 V11.5 A5.5 5.5 0 0 1 17.5 11.5 V17.5 Z" fill="#dc2626" stroke="#fecaca" stroke-width="1.5"/><rect x="4.5" y="17.5" width="15" height="3.2" rx="1.2" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.1"/><path d="M12 2.4 V4.8 M4.4 5.8 L6.2 7.4 M19.6 5.8 L17.8 7.4" stroke="#fde047" stroke-width="1.9" stroke-linecap="round"/></g>`,
+  'status.power_counter': () => `<g transform="scale(1.333333)"><circle cx="12" cy="12" r="5.2" fill="#1e293b" stroke="#fbbf24" stroke-width="1.6"/><path d="M12 2 L13.8 6.8 H10.2 Z M12 22 L13.8 17.2 H10.2 Z M2 12 L6.8 13.8 V10.2 Z M22 12 L17.2 13.8 V10.2 Z" fill="#f97316" stroke="#fef08a" stroke-width="0.9"/><circle cx="12" cy="12" r="2" fill="#fde047"/></g>`,
+  'status.power_draw': () => `<g transform="scale(1.333333)"><path d="M5.2 19.6 C4.4 15.8 6.4 13.4 8.2 11.8 C8.4 13.4 9.4 13.2 10.2 10.6 C12.4 12.6 13.2 15.2 11.8 19.6 Z" fill="#ea580c" stroke="#fed7aa" stroke-width="1.2" stroke-linejoin="round"/><rect x="10.2" y="4.2" width="9.6" height="13.2" rx="1.7" fill="#4c1d95" stroke="#fde68a" stroke-width="1.4"/><path d="M15 13.6 V7.6 M12.8 9.8 L15 7.4 L17.2 9.8" fill="none" stroke="#fef08a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+  'status.power_tdes_gate': () => `<g transform="scale(1.333333)"><path d="M4.5 20.5 V10 A7.5 7.5 0 0 1 19.5 10 V20.5 Z" fill="#312e81" stroke="#c4b5fd" stroke-width="1.6"/><path d="M9.5 20.5 V11.5 M14.5 20.5 V11.5 M4.5 11.5 H19.5" stroke="#a78bfa" stroke-width="1.4"/><circle cx="7.2" cy="8.2" r="1.2" fill="#fde047"/><circle cx="12" cy="6.4" r="1.3" fill="#fde047"/><circle cx="16.8" cy="8.2" r="1.2" fill="#fde047"/></g>`,
+  'status.power_mana': () => `<g transform="scale(1.333333)"><path d="M12 2.8 C12 2.8 18.8 10.6 18.8 14.8 A6.8 6.8 0 0 1 5.2 14.8 C5.2 10.6 12 2.8 12 2.8 Z" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.5"/><circle cx="10.2" cy="14.5" r="1.8" fill="#bae6fd"/></g>`,
+  'status.aes_bias': () => `<g transform="scale(1.333333)"><circle cx="12" cy="12" r="8.2" fill="#4c0519" stroke="#fb7185" stroke-width="1.7"/><path d="M12 6.5 V15.5 M8.5 12.2 L12 16 L15.5 12.2" fill="none" stroke="#fda4af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+  'status.aes_loop': () => `<g transform="scale(1.333333)"><path d="M5 12 C5 8 10 8 12 12 C14 16 19 16 19 12 C19 8 14 8 12 12 C10 16 5 16 5 12 Z" fill="none" stroke="#38bdf8" stroke-width="2.1"/></g>`,
+  'status.aes_storm': () => `<g transform="scale(1.333333)"><polygon points="13.5,2.8 6.5,12.5 11.8,12.5 10.2,21.2 17.8,10.5 12.5,10.5" fill="#fde047" stroke="#38bdf8" stroke-width="1.2" stroke-linejoin="round"/></g>`,
+  'status.aes_echo': () => `<g transform="scale(1.333333)"><polygon points="8,6 13,12 8,18 3,12" fill="#0369a1" stroke="#7dd3fc" stroke-width="1.3" opacity="0.65"/><polygon points="15,5 20.5,12 15,19 9.5,12" fill="#0284c7" stroke="#fde047" stroke-width="1.6"/></g>`,
+  'status.aes_repair': () => `<g transform="scale(1.333333)"><circle cx="12" cy="12" r="8.4" fill="#14532d" stroke="#4ade80" stroke-width="1.6"/><path d="M10.2 7 H13.8 V10.2 H17 V13.8 H13.8 V17 H10.2 V13.8 H7 V10.2 H10.2 Z" fill="#86efac"/></g>`,
+  'status.aes_static': () => `<g transform="scale(1.333333)"><path d="M4 15 L9 8 L12 13 L16 6 L20 14" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="6" r="1.8" fill="#fde047"/></g>`,
+  'status.power_arch': () => `<g transform="scale(1.333333)"><rect x="4" y="4" width="6.8" height="6.8" rx="1.4" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.2"/><rect x="13.2" y="4" width="6.8" height="6.8" rx="1.4" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.2"/><rect x="4" y="13.2" width="6.8" height="6.8" rx="1.4" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.2"/><rect x="13.2" y="13.2" width="6.8" height="6.8" rx="1.4" fill="#7dd3fc" stroke="#e0f2fe" stroke-width="1.2"/></g>`,
+  'status.aes_retain_hand': () => `<g transform="scale(1.333333)"><rect x="5" y="4.5" width="14" height="15" rx="2.2" fill="#1e3a5f" stroke="#bae6fd" stroke-width="1.6"/><path d="M8.5 12 H15.5 M12 8.5 V15.5" stroke="#fde047" stroke-width="1.8" stroke-linecap="round"/></g>`,
+  'status.safety_code': () => `<g transform="scale(1.333333)"><path d="M12 2.4 L20 5.6 V12.2 C20 16.9 16.3 20.3 12 21.8 C7.7 20.3 4 16.9 4 12.2 V5.6 Z" fill="#0f172a" stroke="#38e8ff" stroke-width="1.7"/><rect x="8.4" y="11" width="7.2" height="5.6" rx="1.2" fill="#ff2a6d" stroke="#fde047" stroke-width="1.2"/><path d="M9.8 11 V9.1 A2.2 2.2 0 0 1 14.2 9.1 V11" fill="none" stroke="#fde047" stroke-width="1.5" stroke-linecap="round"/></g>`,
+  'status.invincible': () => `<g transform="scale(1.333333)"><polygon points="12,2.2 20.5,6.8 20.5,16.8 12,21.8 3.5,16.8 3.5,6.8" fill="#7c2d12" stroke="#f0d788" stroke-width="1.6"/><path d="M12 6.2 L16.2 8.8 V14.2 L12 17 L7.8 14.2 V8.8 Z" fill="#d97706" stroke="#fef3c7" stroke-width="1.2"/></g>`,
+  'status.imprint': () => `<g transform="scale(1.333333)"><circle cx="12" cy="12" r="8.2" fill="#4c0519" stroke="#fb7185" stroke-width="1.7"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fde047" stroke-width="1.6"/><circle cx="12" cy="12" r="1.7" fill="#fef08a"/><path d="M12 1.8 V5.6 M12 18.4 V22.2 M1.8 12 H5.6 M18.4 12 H22.2" stroke="#fda4af" stroke-width="1.7" stroke-linecap="round"/></g>`,
+  'status.crack': () => `<g transform="scale(1.333333)"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="#dc2626" stroke="#fecaca" stroke-width="1.5"/><path d="M8.5 11 V7.5 A3.5 3.5 0 0 1 15.5 6.5" fill="none" stroke="#fca5a5" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15.8" r="1.7" fill="#fef08a"/></g>`,
+  'status.core_protocol': () => `<g transform="scale(1.333333)"><circle cx="12" cy="12" r="9" fill="#183249" stroke="#7dd3fc" stroke-width="1.8"/><path d="m13 5-5 8h5l-2 6 6-8h-5z" fill="#fde68a"/></g>`,
+  'status.pugnacious': () => `<g transform="scale(1.333333)"><path d="M6.2 16.8c0-3.7 2.7-5.6 5.8-5.6s5.8 1.9 5.8 5.6c0 3.6-3.7 3.8-5.8 2-2.1 1.8-5.8 1.6-5.8-2Z" fill="#d97706" stroke="#fef08a" stroke-width="1.3" stroke-linejoin="round"/><g fill="#f59e0b" stroke="#fef08a" stroke-width="1.1"><circle cx="4.8" cy="10.3" r="2.1"/><circle cx="9.4" cy="6.3" r="2.2"/><circle cx="14.6" cy="6.3" r="2.2"/><circle cx="19.2" cy="10.3" r="2.1"/></g></g>`,
+  'status.hc_armor': () => `<g transform="scale(1.333333)"><path d="M12 2.4 L19.8 5.6 V12.4 C19.8 17 16.2 20.4 12 22 C7.8 20.4 4.2 17 4.2 12.4 V5.6 Z" fill="#475569" stroke="#fde68a" stroke-width="1.7"/><path d="M12 5 V19 M6.5 10.2 H17.5" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round"/></g>`,
+  'status.stolen': () => `<g transform="scale(1.333333)"><circle cx="12" cy="13.5" r="7" fill="#b45309" stroke="#fde047" stroke-width="1.6"/><path d="M8.5 6.8 L10.4 4 H13.6 L15.5 6.8 Z" fill="#d97706" stroke="#fef08a" stroke-width="1.2"/><text x="12" y="16.8" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fef08a">$</text></g>`,
+  'status.council': () => `<g transform="scale(1.333333)"><path d="M3.5 17.5 L5.5 7.5 L9.5 12 L12 5.5 L14.5 12 L18.5 7.5 L20.5 17.5 Z" fill="#d97706" stroke="#fef08a" stroke-width="1.5" stroke-linejoin="round"/><rect x="4.5" y="17.5" width="15" height="2.8" rx="1" fill="#fde047"/></g>`,
+  'status.pendulum': () => `<g transform="scale(1.333333)"><path d="M4.5 3.6 H19.5" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/><path d="M12 3.8 L15.4 15.2" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round"/><circle cx="15.8" cy="17.2" r="3.4" fill="#ca8a04" stroke="#fef08a" stroke-width="1.4"/><path d="M5.6 15.4 A7.4 7.4 0 0 0 11.2 19.8" fill="none" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="2 1.6" stroke-linecap="round"/></g>`,
+  'status.puppet_split': () => `<g transform="scale(1.333333)"><path d="M4.5 5.5 H19.5 M12 3 V8.5" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/><path d="M6.5 6 L8 18.5 M17.5 6 L16 18.5 M12 8.5 L12 16" stroke="#c084fc" stroke-width="1.4" stroke-dasharray="2 1.5"/><circle cx="8" cy="19" r="2.3" fill="#e879f9"/><circle cx="16" cy="19" r="2.3" fill="#e879f9"/></g>`,
+  'status.inquisitor': () => `<g transform="scale(1.333333)"><path d="M12 3.5 V19.5 M7.5 19.5 H16.5 M4.5 7.5 H19.5" stroke="#fde047" stroke-width="1.8" stroke-linecap="round"/><path d="M4.5 7.5 L2.5 13.5 H6.5 Z M19.5 7.5 L17.5 13.5 H21.5 Z" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.1" stroke-linejoin="round"/></g>`,
+  'status.clock_charge': () => `<g transform="scale(1.333333)"><circle cx="12" cy="12" r="8.4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/><path d="M12 6.2 V12 L16.2 14.4" fill="none" stroke="#fde047" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.4" fill="#7dd3fc"/></g>`,
+  'status.eclipse': () => `<g transform="scale(1.333333)"><circle cx="10.2" cy="12" r="6.8" fill="#f59e0b" stroke="#fef08a" stroke-width="1.4"/><path d="M14.2 5.4 A6.8 6.8 0 1 1 14.2 18.6 A5.2 5.2 0 1 0 14.2 5.4 Z" fill="#a78bfa" stroke="#ede9fe" stroke-width="1.2"/></g>`,
+
   'status.generic': (id) => `
     <defs>
       <linearGradient id="${id('a')}" x1="0" y1="0" x2="1" y2="1">
@@ -1159,78 +1347,94 @@ const LEGACY_STATUS_MAP = Object.freeze({
   str: 'status.str',
   strength: 'status.str',
   bonus_str: 'status.str',
-  next_atk: 'status.str',
-  power_blade: 'status.str',
-  power_ash_str: 'status.str',
-  pugnacious: 'status.str',
+  next_atk: 'status.next_atk',
+  power_blade: 'status.power_blade',
+  power_ash_str: 'status.power_ash_str',
+  pugnacious: 'status.pugnacious',
   dex: 'status.dex',
   dexterity: 'status.dex',
   poison: 'status.poison',
   erosion: 'status.poison',
   block: 'status.block',
-  hc_armor: 'status.block',
-  barricade: 'status.block',
-  power_blk: 'status.block',
-  power_des_pivot_block: 'status.block',
-  power_exhaust_block: 'status.block',
-  power_quarantine: 'status.block',
+  hc_armor: 'status.hc_armor',
+  barricade: 'status.barricade',
+  power_blk: 'status.power_blk',
+  power_des_pivot_block: 'status.power_blk',
+  power_exhaust_block: 'status.power_exhaust_block',
+  power_quarantine: 'status.power_quarantine',
   artifact: 'status.artifact',
-  safety_code: 'status.artifact',
+  safety_code: 'status.safety_code',
   intangible: 'status.intangible',
   ghost: 'status.intangible',
   cipher: 'status.cipher',
-  crack: 'status.cipher',
-  brute_force: 'status.cipher',
+  crack: 'status.crack',
+  brute_force: 'status.crack',
   thorns: 'status.thorns',
   player_thorns: 'status.thorns',
-  power_counter: 'status.thorns',
-  power_block_damage: 'status.thorns',
+  power_counter: 'status.power_counter',
+  power_block_damage: 'status.power_block_damage',
   regen: 'status.regen',
   player_regen: 'status.regen',
-  aes_repair: 'status.regen',
+  aes_repair: 'status.aes_repair',
   plated: 'status.plated',
   plated_armor: 'status.plated',
   metallicize: 'status.metallicize',
   ritual: 'status.ritual',
   player_ritual: 'status.ritual',
-  eclipse: 'status.ritual',
+  eclipse: 'status.eclipse',
   focus: 'status.focus',
   aes_focus: 'status.focus',
-  aes_loop: 'status.focus',
-  aes_storm: 'status.focus',
-  aes_echo: 'status.focus',
-  aes_static: 'status.focus',
-  aes_bias: 'status.weak',
-  aes_retain_hand: 'status.focus',
-  power_arch: 'status.focus',
-  power_creative_ai: 'status.focus',
-  power_mirror: 'status.focus',
-  power_flow: 'status.focus',
-  overload: 'status.focus',
-  exploit_weakness: 'status.vuln',
-  power_eternal: 'status.plated',
-  power_void: 'status.intangible',
-  power_draw: 'topbar.deck',
-  power_exhaust_draw: 'topbar.deck',
-  power_mana: 'ui.energy',
+  aes_loop: 'status.aes_loop',
+  aes_storm: 'status.aes_storm',
+  aes_echo: 'status.aes_echo',
+  aes_static: 'status.aes_static',
+  aes_bias: 'status.aes_bias',
+  aes_retain_hand: 'status.aes_retain_hand',
+  power_arch: 'status.power_arch',
+  power_creative_ai: 'status.power_creative_ai',
+  power_mirror: 'status.power_mirror',
+  power_flow: 'status.power_flow',
+  overload: 'status.overload',
+  exploit_weakness: 'status.exploit_weakness',
+  power_eternal: 'status.power_eternal',
+  power_void: 'status.power_void',
+  power_draw: 'status.power_draw',
+  power_exhaust_draw: 'status.power_exhaust_draw',
+  power_mana: 'status.power_mana',
+  power_retain: 'status.power_retain',
+  power_des_parity: 'status.power_des_parity',
+  power_tdes_gate: 'status.power_tdes_gate',
+  rsa_power_ward: 'status.rsa_power_ward',
+  rsa_power_sting: 'status.rsa_power_sting',
+  rsa_seal_pow: 'status.rsa_seal_pow',
+  rsa_power_income: 'status.rsa_power_income',
+  rsa_power_fort: 'status.rsa_power_fort',
+  rsa_power_aurora: 'status.rsa_power_aurora',
+  rsa_power_quill: 'status.rsa_power_quill',
+  rsa_dawn_cipher: 'status.rsa_dawn_cipher',
+  rsa_oath_cipher: 'status.rsa_oath_cipher',
+  coop_mark: 'status.coop_mark',
   buffer: 'status.buffer',
   aes_buffer: 'status.buffer',
-  invincible: 'status.buffer',
-  dup_card: 'ui.enchant',
-  forced_sort: 'status.weak',
+  invincible: 'status.invincible',
+  dup_card: 'status.dup_card',
+  forced_sort: 'status.forced_sort',
   archive_seal: 'status.archive_seal',
-  draw_locked: 'status.weak',
-  cheater_mode: 'status.vuln',
-  back_exposed: 'status.vuln',
-  dread_dominion: 'map.boss',
-  inquisitor: 'status.cipher',
-  clock_charge: 'status.artifact',
-  core_protocol: 'status.artifact',
-  council: 'status.ritual',
-  pendulum: 'status.ritual',
-  puppet_split: 'status.intangible',
-  imprint: 'status.vuln',
-  stolen: 'topbar.gold',
+  draw_locked: 'status.draw_locked',
+  cheater_mode: 'status.cheater_mode',
+  back_exposed: 'status.back_exposed',
+  back_attack: 'status.back_attack',
+  dread_dominion: 'status.dread_dominion',
+  ending_dominion: 'status.ending_dominion',
+  ending_dominion_code: 'status.ending_dominion_code',
+  inquisitor: 'status.inquisitor',
+  clock_charge: 'status.clock_charge',
+  core_protocol: 'status.core_protocol',
+  council: 'status.council',
+  pendulum: 'status.pendulum',
+  puppet_split: 'status.puppet_split',
+  imprint: 'status.imprint',
+  stolen: 'status.stolen',
   rift_mouth: 'status.rift_mouth',
   rift_eye: 'status.rift_eye',
   rift_hand: 'status.rift_hand',

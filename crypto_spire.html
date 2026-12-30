@@ -16389,7 +16389,7 @@ const GAME_DATA = {
     "cur_integrity_break":{"id":"cur_integrity_break","name":"校驗崩解","hero":"CURSE","type":"curse","rarity":"curse","art":"curse_integrity","cost":0,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"curse_frail","desc":"無法打出。此卡回合結束時若還在手牌中，獲得 1 層脆弱，使下回合從卡牌獲得的格擋降低 25%。"},
     "cur_residual_load":{"id":"cur_residual_load","name":"殘留負載","hero":"CURSE","type":"curse","rarity":"curse","art":"curse_residual","cost":0,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"curse_hand_hp","desc":"無法打出。此卡回合結束時若還在手牌中，每張手牌使你失去 1 點生命。"},
     "cur_weakling_proof":{"id":"cur_weakling_proof","name":"弱者的證明","hero":"CURSE","type":"curse","rarity":"curse","art":"cur_weakling_proof","cost":0,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":true,"retain":true,"special":"unplayable","desc":"無法打出。保留。永恆。"},
-    "cur_cheater":{"id":"cur_cheater","name":"作弊者","hero":"CURSE","type":"curse","rarity":"curse","art":"cur_cheater","cost":0,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":true,"eternal":true,"special":"curse_cheater","desc":"無法打出。抽到此牌時，進入「作弊」型態：本場戰鬥受到敵方傷害變為 1.25 倍。虛無。永恆。"},
+    "cur_cheater":{"id":"cur_cheater","name":"作弊者","hero":"CURSE","type":"curse","rarity":"curse","art":"cur_cheater","cost":0,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":true,"special":"curse_cheater","desc":"無法打出。抽到此牌時，進入「作弊」型態：本回合受到敵方傷害變為 1.25 倍。永恆。"},
     "cur_dead_payload":{"id":"cur_dead_payload","name":"無效載荷","hero":"CURSE","type":"curse","rarity":"curse","art":"curse_payload","cost":0,"damage":0,"hits":0,"block":0,"draw":0,"energyGain":0,"vuln":0,"weak":0,"aoe":false,"exhaust":false,"ethereal":false,"eternal":false,"special":"unplayable","desc":"無法打出。"}
   },
   relics: {
@@ -16587,7 +16587,7 @@ const GAME_DATA = {
   events: [
     {"id":"ev_tainted_potion","title":"污濁藥水","story":"石階旁的木箱裡有三罐滲出紫霧的藥水。每罐瓶底都刻著一行小字：「提燈商人懸賞百金回收」。","opts":[{"t":"拿 1 罐","s":"獲得 1 罐污濁藥水","a":"tainted_take_one"},{"t":"拿 2 罐","s":"獲得 2 罐污濁藥水","a":"tainted_take_two"},{"t":"拿 3 罐","s":"獲得 3 罐污濁藥水","a":"tainted_take_three"},{"t":"離開","s":"","a":"leave"}]},
     {"id":"ev_black_poodle","title":"黑貴賓","story":"在你的路上，出現了一隻可愛的黑貴賓。牠坐在石階上搖尾巴。要帶牠走嗎？","opts":[{"t":"帶牠走","s":"獲得事件遺物【黑貴賓】","a":"poodle_adopt"},{"t":"與牠戰鬥，讓牠臣服","s":"進入菁英戰。勝利可獲得【黑貴賓】和菁英戰獎勵","a":"poodle_fight"},{"t":"","s":"","a":""}]},
-    {"id":"ev_assembly_court","title":"眾議會法庭","story":"你誤入了一場庭審的會場，裡面眾人議論紛紛討論這件事的對錯，被告被控訴在考試時在透明鉛筆盒內放入小抄，你認為他有罪嗎？","opts":[{"t":"有罪","s":"回復 10 點生命值","a":"court_guilty"},{"t":"無罪","s":"最大生命值變為 41，獲得事件遺物【同學的鉛筆盒】","a":"court_innocent"},{"t":"","s":"","a":""}]},
+    {"id":"ev_assembly_court","title":"眾議會法庭","story":"你誤入了一場庭審的會場，裡面眾人議論紛紛討論這件事的對錯，被告被控訴在考試時在透明鉛筆盒內放入小抄，你認為他有罪嗎？","opts":[{"t":"有罪","s":"回復 10 點生命值","a":"court_guilty"},{"t":"無罪","s":"最大生命值變為 41，獲得事件遺物【同學的鉛筆盒】與詛咒「作弊者」","a":"court_innocent"},{"t":"","s":"","a":""}]},
     {"id":"ev_beast_arena","title":"異獸競技場","story":"你暈了過去，醒來時已經處於人聲鼎沸的競技場中，眾人吆喝聲不斷，是生是死，你該如何選擇？","opts":[{"t":"死命逃跑","s":"失去所有金幣，獲得 1 次卡牌獎勵","a":"arena_flee"},{"t":"小戰一場","s":"與兩隻強怪同時進行對戰，戰後獲得普通強怪的兩倍金幣","a":"arena_hard"},{"t":"死戰到底","s":"與兩隻菁英怪同時進行對戰，戰後獲得普通菁英戰的三倍金幣、1 次卡牌獎勵和 1 次金卡獎勵","a":"arena_elite"}]},
     {"id":"ev_arena_bounty","title":"競技場賞金處","story":"競技場的鐘聲響起。你把路上撿到的選手名冊送回櫃檯，出納員鬆了口氣，從保險箱取出三袋謝禮。「多虧了你，比賽能如期開場了！挑一袋吧。」","opts":[{"t":"沉甸甸的錢袋","s":"獲得 {gold} 金幣","a":"bounty_coins"},{"t":"醫護隊的行囊","s":"獲得 {gold} 金幣，回復 {heal} 點生命","a":"bounty_aid"},{"t":"教練的錦囊","s":"獲得 {gold} 金幣，可從 3 張本職業卡牌中選 1 張","a":"bounty_cards"}]},
     {"id":"ev_mp_exchange","mpOnly":true,"title":"密鑰交換壇","story":"每個人手上都有半枚印章。拼在一起時，祭壇浮出兩道銘文：「把信任交給同伴，或把它換成路費。」","art":"tdes_mp_escort","opts":[{"t":"合鑄密鑰","s":"每人獲得 1 張本職業的隨機非普通聯機卡","a":"mp_exchange_link"},{"t":"拆分金印","s":"每人獲得 48 金幣","a":"mp_exchange_gold"}]},
@@ -16692,7 +16692,7 @@ function rsaDescription(c) {
     knotBlk: '獲得等同目標 ' + (c.powerVal || 50) + '% 密文的格擋',
     oathEnd: '回合結束時，全體敵人密文 +' + (c.powerVal || 4),
     red: '每當敵人因【密文】被處決時，將其 ' + (c.powerVal || 50) + '% 密文轉移給所有存活敵人',
-    copyCipher: '複製目標 ' + (c.powerVal || 50) + '% 密文給另一名隨機敵人',
+    copyCipher: '複製目標 ' + (c.powerVal || 50) + '% 密文給另一名隨機敵人（僅單敵時施加於目標）',
     recoverShards: '從消耗堆將最多 ' + (c.powerVal || 2) + ' 張【金鑰片段】放回手牌',
     horizon: '回合開始時，對全體施加 ' + (c.powerVal || 6) + ' 密文',
     castle: '每次打出【金鑰片段】獲得 ' + (c.powerVal || 4) + ' 格擋，回合末保留所有格擋',
@@ -16885,18 +16885,21 @@ function addRsaShards(C, count, dest = 'draw', upgraded = false) {
   for (let i = 0; i < count; i++) {
     const shard = cloneCard('rsa_shard', upgraded);
     if (dest === 'hand') {
-      if (C.hand.length < HAND_LIMIT) { C.hand.push(shard); addedHand++; }
+      if (C.hand.length < HAND_LIMIT) { shard._justDrawn = true; C.hand.push(shard); addedHand++; }
       else C.discardPile.push(shard);
     } else {
       const pos = Math.floor(C.shuffleRng() * (C.drawPile.length + 1));
       C.drawPile.splice(pos, 0, shard);
     }
   }
+  if (addedHand > 0) {
+    setTimeout(() => { if (G && G.combat) G.combat.hand.forEach(c => { c._justDrawn = false; }); }, 260);
+  }
   popUnitText(document.getElementById('hero-unit'), `✦ +${count} 金鑰片段`, '#fef08a');
   return addedHand;
 }
 
-function resolveRsaCard(C, card, target) {
+function resolveRsaCard(C, card, target, opts = null) {
   const fx = card.rsaEffect;
   C.rsaInstantDraw = 0;
   if (card.artifact > 0) C.artifact += card.artifact;
@@ -16982,10 +16985,12 @@ function resolveRsaCard(C, card, target) {
     }
   } else if (fx === 'copyCipher' && target && (target.cipher || 0) > 0) {
     const others = C.enemies.filter(e => e !== target && isEnemyTargetable(e) && e.hp > 0);
+    const share = Math.max(1, Math.ceil(target.cipher * ((card.powerVal || 50) / 100)));
     if (others.length) {
-      const share = Math.max(1, Math.ceil(target.cipher * ((card.powerVal || 50) / 100)));
       const pick = others[Math.floor(C.combatRng() * others.length)];
       applyEnemyCipher(C, pick, share, { raw: true });
+    } else if (isEnemyTargetable(target) && target.hp > 0) {
+      applyEnemyCipher(C, target, share, { raw: true });
     }
   } else if (fx === 'knotBlk' && target) {
     const rawBlk = Math.floor((target.cipher || 0) * ((card.powerVal || 50) / 100));
@@ -17037,9 +17042,9 @@ function resolveRsaCard(C, card, target) {
     }
   }
 
-  // 生成金鑰片段
+  // 生成金鑰片段（洗入抽牌堆在 playCard 流程中交由塞入牌堆動畫結算）
   if (card.shardsHand > 0) addRsaShards(C, card.shardsHand, 'hand', !!card.shardsHandUp);
-  if (card.shardsDraw > 0) addRsaShards(C, card.shardsDraw, 'draw', false);
+  if (card.shardsDraw > 0 && !opts?.deferDrawShards) addRsaShards(C, card.shardsDraw, 'draw', false);
 
   // 多人聯機隊友即時支援
   if (G.isMultiplayer && (card.teamBlock || card.teamDraw || card.teamEnergy)) {
@@ -25415,7 +25420,10 @@ function openSettingsModal() {
           ? '儲存並退出後，下次讀檔將回到剛進入此問號房時的事件與初始選項。'
           : '已自動保存於目前樓層，可安心隨時退出並於下次繼續。';
   const backupBtn = document.getElementById('btn-set-backup');
-  if (backupBtn) backupBtn.style.display = inCombat ? 'none' : 'block';
+  if (backupBtn) {
+    backupBtn.hidden = inRun;
+    backupBtn.style.display = inRun ? 'none' : 'block';
+  }
   const saveBtn = document.getElementById('btn-set-save');
   const abBtn = document.getElementById('btn-set-abandon');
   if (saveBtn) {
@@ -25775,6 +25783,7 @@ function resetBackupOverwriteArm() {
 }
 
 function openBackupModal() {
+  if (G) return;
   resetBackupOverwriteArm();
   refreshBackupExport();
   const impTa = document.getElementById('backup-import-text');
@@ -32376,7 +32385,7 @@ function activateCheaterMode(C) {
   const heroEl = document.getElementById('hero-unit');
   if (!C.cheaterMode) {
     C.cheaterMode = true;
-    showHeroEffectAnim('作弊型態', '受到敵方傷害 1.25 倍', 'debuff');
+    showHeroEffectAnim('作弊型態', '本回合受到敵方傷害 1.25 倍', 'debuff');
     if (heroEl) pulseAura(heroEl, 'aura-pulse-purple');
   } else {
     if (heroEl) popUnitText(heroEl, '📝 作弊型態維持中', '#fda4af');
@@ -38464,12 +38473,16 @@ async function injectStatusCard(cardId, dest, sourceEl, token) {
   const C = G && G.combat;
   if (!C) return;
   const cardObj = cloneCard(cardId);
-  const destMeta = {
-    draw:    { label: '📜 塞入抽牌堆', cls: 'idp-draw',    btnId: 'btn-draw-pile' },
-    drawTop: { label: '📜 塞入抽牌堆頂端', cls: 'idp-draw', btnId: 'btn-draw-pile' },
-    discard: { label: '🗑️ 塞入棄牌堆', cls: 'idp-discard', btnId: 'btn-discard-pile' },
-    hand:    { label: '✋ 塞入手牌',   cls: 'idp-hand',    btnId: null }
-  }[dest] || { label: '🗑️ 塞入棄牌堆', cls: 'idp-discard', btnId: 'btn-discard-pile' };
+  const handOverflow = dest === 'hand' && C.hand.length >= HAND_LIMIT;
+  const effectiveDest = handOverflow ? 'discard' : dest;
+  const destMeta = handOverflow
+    ? { label: '🗑️ 手牌已滿・塞入棄牌堆', cls: 'idp-discard', btnId: 'btn-discard-pile' }
+    : ({
+      draw:    { label: '📜 塞入抽牌堆', cls: 'idp-draw',    btnId: 'btn-draw-pile' },
+      drawTop: { label: '📜 塞入抽牌堆頂端', cls: 'idp-draw', btnId: 'btn-draw-pile' },
+      discard: { label: '🗑️ 塞入棄牌堆', cls: 'idp-discard', btnId: 'btn-discard-pile' },
+      hand:    { label: '✋ 塞入手牌',   cls: 'idp-hand',    btnId: null }
+    }[effectiveDest] || { label: '🗑️ 塞入棄牌堆', cls: 'idp-discard', btnId: 'btn-discard-pile' });
 
   const srcRect = sourceEl ? sourceEl.getBoundingClientRect() : null;
   const startX = srcRect ? (srcRect.left + srcRect.width / 2) : (window.innerWidth * 0.68);
@@ -38484,6 +38497,7 @@ async function injectStatusCard(cardId, dest, sourceEl, token) {
   wrap.innerHTML = `<div class="inject-dest-pill ${destMeta.cls}">${destMeta.label}</div>`;
   wrap.appendChild(buildCardElement(cardObj, null, true));
   document.body.appendChild(wrap);
+  void wrap.offsetWidth;
 
   // 階段 1：從來源彈出到畫面中央清楚展示卡牌與目的地
   requestAnimationFrame(() => {
@@ -38511,23 +38525,141 @@ async function injectStatusCard(cardId, dest, sourceEl, token) {
   wrap.remove();
   if (token !== actionToken || !G || !G.combat) return;
 
-  if (dest === 'drawTop') {
+  if (effectiveDest === 'drawTop') {
     C.drawPile.push(cardObj);
-  } else if (dest === 'draw') {
+  } else if (effectiveDest === 'draw') {
     let upper = C.drawPile.length;
     if (C.turnNum === 1 && (C.combatDrawnCount || 0) === 0) {
       while (upper > 0 && C.drawPile[upper - 1]?.innate) upper--;
     }
     const idx = Math.floor((C.shuffleRng ? C.shuffleRng() : Math.random()) * (upper + 1));
     C.drawPile.splice(idx, 0, cardObj);
-  } else if (dest === 'hand' && C.hand.length < HAND_LIMIT) {
+  } else if (effectiveDest === 'hand' && C.hand.length < HAND_LIMIT) {
+    cardObj._justDrawn = true;
     C.hand.push(cardObj);
+    setTimeout(() => { if (G && G.combat) G.combat.hand.forEach(c => { c._justDrawn = false; }); }, 260);
   } else {
     C.discardPile.push(cardObj);
   }
 
   if (targetBtn) {
     targetBtn.classList.remove('pulse'); void targetBtn.offsetWidth; targetBtn.classList.add('pulse');
+  }
+  renderCombat();
+}
+
+async function injectCardsToPile(cardId, count, dest, sourceEl, token, upgraded = false) {
+  const C = G && G.combat;
+  const total = Math.max(0, Math.floor(count || 0));
+  if (!C || total <= 0) return;
+
+  const handOverflow = dest === 'hand' && C.hand.length >= HAND_LIMIT;
+  const effectiveDest = handOverflow ? 'discard' : dest;
+  const destMeta = handOverflow
+    ? { label: `🗑️ 手牌已滿・塞入棄牌堆${total > 1 ? ' ×' + total : ''}`, cls: 'idp-discard', btnId: 'btn-discard-pile' }
+    : ({
+      draw:    { label: `📜 洗入抽牌堆${total > 1 ? ' ×' + total : ''}`, cls: 'idp-draw', btnId: 'btn-draw-pile' },
+      drawTop: { label: `📜 塞入抽牌堆頂端${total > 1 ? ' ×' + total : ''}`, cls: 'idp-draw', btnId: 'btn-draw-pile' },
+      discard: { label: `🗑️ 塞入棄牌堆${total > 1 ? ' ×' + total : ''}`, cls: 'idp-discard', btnId: 'btn-discard-pile' },
+      hand:    { label: `✋ 加入手牌${total > 1 ? ' ×' + total : ''}`, cls: 'idp-hand', btnId: null }
+    }[effectiveDest] || { label: `📜 洗入抽牌堆${total > 1 ? ' ×' + total : ''}`, cls: 'idp-draw', btnId: 'btn-draw-pile' });
+
+  const srcRect = sourceEl ? sourceEl.getBoundingClientRect() : null;
+  const startX = srcRect ? (srcRect.left + srcRect.width / 2) : (window.innerWidth * 0.5);
+  const startY = srcRect ? (srcRect.top + srcRect.height * 0.42) : (window.innerHeight * 0.48);
+  const midX = window.innerWidth * 0.5;
+  const midY = window.innerHeight * 0.40;
+  const spread = total > 1
+    ? Math.min(72, Math.max(28, (window.innerWidth - 160) / (total - 1)))
+    : 0;
+  const pillIdx = Math.floor((total - 1) / 2);
+
+  const cards = [];
+  const wraps = [];
+  const cleanup = () => { for (const w of wraps) w.remove(); };
+
+  for (let i = 0; i < total; i++) {
+    const cardObj = cloneCard(cardId, upgraded);
+    cards.push(cardObj);
+    const wrap = document.createElement('div');
+    wrap.className = 'inject-card-wrap';
+    wrap.style.left = startX + 'px';
+    wrap.style.top = startY + 'px';
+    wrap.style.zIndex = String(89 + (i === pillIdx ? total : i));
+    if (i === pillIdx) {
+      wrap.innerHTML = `<div class="inject-dest-pill ${destMeta.cls}">${destMeta.label}</div>`;
+    }
+    wrap.appendChild(buildCardElement(cardObj, null, true));
+    document.body.appendChild(wrap);
+    wraps.push(wrap);
+  }
+  if (wraps.length) void wraps[0].offsetWidth;
+
+  // 階段 1：從來源彈出並扇形展開展示於畫面中央
+  requestAnimationFrame(() => {
+    for (let i = 0; i < wraps.length; i++) {
+      const offsetX = (i - (total - 1) / 2) * spread;
+      wraps[i].style.left = (midX + offsetX) + 'px';
+      wraps[i].style.top = midY + 'px';
+      wraps[i].classList.add('show');
+    }
+  });
+  await animSleep(460);
+  if (token !== actionToken || !G || !G.combat) { cleanup(); return; }
+
+  // 階段 2：依序縮小並飛入目標牌堆
+  let endX = window.innerWidth / 2, endY = window.innerHeight - 95;
+  const targetBtn = destMeta.btnId ? document.getElementById(destMeta.btnId) : null;
+  if (targetBtn) {
+    const r = targetBtn.getBoundingClientRect();
+    endX = r.left + r.width / 2;
+    endY = r.top + r.height / 2;
+  }
+  for (let i = 0; i < wraps.length; i++) {
+    wraps[i].classList.remove('show');
+    wraps[i].classList.add('flying');
+    wraps[i].style.left = endX + 'px';
+    wraps[i].style.top = endY + 'px';
+    if (i < wraps.length - 1) {
+      await animSleep(65);
+      if (token !== actionToken || !G || !G.combat) { cleanup(); return; }
+    }
+  }
+  await animSleep(240);
+  cleanup();
+  if (token !== actionToken || !G || !G.combat) return;
+
+  let addedHand = 0;
+  let overflowedDiscard = false;
+  for (const cardObj of cards) {
+    if (effectiveDest === 'drawTop') {
+      C.drawPile.push(cardObj);
+    } else if (effectiveDest === 'draw') {
+      let upper = C.drawPile.length;
+      if (C.turnNum === 1 && (C.combatDrawnCount || 0) === 0) {
+        while (upper > 0 && C.drawPile[upper - 1]?.innate) upper--;
+      }
+      const idx = Math.floor((C.shuffleRng ? C.shuffleRng() : Math.random()) * (upper + 1));
+      C.drawPile.splice(idx, 0, cardObj);
+    } else if (effectiveDest === 'hand' && C.hand.length < HAND_LIMIT) {
+      cardObj._justDrawn = true;
+      C.hand.push(cardObj);
+      addedHand++;
+    } else {
+      C.discardPile.push(cardObj);
+      overflowedDiscard = true;
+    }
+  }
+  if (addedHand > 0) {
+    setTimeout(() => { if (G && G.combat) G.combat.hand.forEach(c => { c._justDrawn = false; }); }, 260);
+  }
+
+  if (cardId === 'rsa_shard') {
+    popUnitText(document.getElementById('hero-unit'), `✦ +${total} 金鑰片段`, '#fef08a');
+  }
+  const pulseBtn = targetBtn || (overflowedDiscard ? document.getElementById('btn-discard-pile') : null);
+  if (pulseBtn) {
+    pulseBtn.classList.remove('pulse'); void pulseBtn.offsetWidth; pulseBtn.classList.add('pulse');
   }
   renderCombat();
 }
@@ -40066,7 +40198,7 @@ function showHeroHoverInfo(heroEl, allowDuringDrag = false) {
   if (C.bonusStr) cards.push({ title: '力量', icon: tipIco('str'), body: strengthDescription(C.bonusStr) });
   if (C.nextAtkBonus > 0) cards.push({ title: '蓄力增傷', icon: tipIco('next_atk'), body: `下一張攻擊牌傷害額外 <span class="hl-b">+${C.nextAtkBonus}</span>。` });
   if (C.intangible > 0) cards.push({ title: '無實體', icon: tipIco('intangible'), body: `當前回合受到的所有傷害均降為 <span class="hl-b">1</span>（剩餘 <span class="hl-b">${C.intangible}</span> 回合，回合結束減少 1 層）。` });
-  if (C.cheaterMode) cards.push({ title: '作弊型態 (1.25×)', icon: tipIco('cheater_mode'), body: '本場戰鬥受到的敵方傷害變為 <span class="hl-r">1.25 倍</span>。' });
+  if (C.cheaterMode) cards.push({ title: '作弊型態 (1.25×)', icon: tipIco('cheater_mode'), body: '本回合受到的敵方傷害變為 <span class="hl-r">1.25 倍</span>。' });
   if (C.artifact > 0) cards.push({ title: '人工製品', icon: tipIco('artifact'), body: `可抵禦接下來 <span class="hl-b">${C.artifact}</span> 次負面狀態（虛弱／易傷／脆弱／侵蝕）。` });
   if (C.dexterity > 0) cards.push({ title: '敏捷', icon: tipIco('dexterity'), body: `卡牌的格擋增加 <span class="hl-b">${C.dexterity}</span> 點。` });
   if (C.playerRegen > 0) cards.push({ title: '再生', icon: tipIco('player_regen'), body: `回合結束時回復 <span class="hl-b">${C.playerRegen}</span> 點生命，隨後層數減少 1。` });
@@ -40119,8 +40251,8 @@ function showHeroHoverInfo(heroEl, allowDuringDrag = false) {
   if (C.rsaPowers?.castle > 0 || C.rsaRetain > 0) cards.push({ title: '白金密庫', icon: tipIco('rsa_power_fort'), body: `每次打出【金鑰片段】獲得 <span class="hl-b">${C.rsaPowers?.castle || 0}</span> 點格擋，回合結束保留所有格擋。` });
   if (C.rsaPowers?.aurora > 0) cards.push({ title: '歐拉引擎', icon: tipIco('rsa_power_aurora'), body: `每次打出【金鑰片段】，本回合下 1 張非片段牌費用 <span class="hl-b">-${C.rsaPowers.aurora}</span>${C.rsaAuroraDiscount > 0 ? `（目前已累積 <span class="hl-y">-${C.rsaAuroraDiscount}</span> 費）` : ''}。` });
   if (C.rsaPowers?.moonShard > 0 || C.rsaPowers?.moonCipher > 0) cards.push({ title: '月下密鑰廠', icon: tipIco('rsa_power_quill'), body: `每回合開始將 <span class="hl-b">${C.rsaPowers?.moonShard || 0}</span> 張【金鑰片段】加入手牌，且施加的所有密文 <span class="hl-b">+${C.rsaPowers?.moonCipher || 0}</span>。` });
-  if (C.rsaNextCipherBonus > 0) cards.push({ title: '黎明金鑰', icon: tipIco('cipher'), body: `本回合打出的下 1 張密文牌額外施加 <span class="hl-b">+${C.rsaNextCipherBonus}</span> 層密文。` });
-  if (C.rsaOathEndCipher > 0) cards.push({ title: '死守防線', icon: tipIco('cipher'), body: `本回合結束時，對所有敵人施加 <span class="hl-b">${C.rsaOathEndCipher}</span> 層密文。` });
+  if (C.rsaNextCipherBonus > 0) cards.push({ title: '黎明金鑰', icon: tipIco('rsa_dawn_cipher'), body: `本回合打出的下 1 張密文牌額外施加 <span class="hl-b">+${C.rsaNextCipherBonus}</span> 層密文。` });
+  if (C.rsaOathEndCipher > 0) cards.push({ title: '死守防線', icon: tipIco('rsa_oath_cipher'), body: `本回合結束時，對所有敵人施加 <span class="hl-b">${C.rsaOathEndCipher}</span> 層密文。` });
   if (C.aesFocus) cards.push({ title: '運算力', icon: tipIco('aes_focus'), body: `所有【刃／盾／蝕】節點的被動與激發數值${C.aesFocus > 0 ? '提高' : '降低'} <span class="hl-b">${Math.abs(C.aesFocus)}</span> 點（不受虛弱／脆弱影響）。` });
   if (C.aesBiasLoss > 0) cards.push({ title: '偏置衰退', icon: tipIco('aes_bias'), body: `每回合開始時失去 <span class="hl-r">${C.aesBiasLoss}</span> 點運算力。` });
   if (C.aesBuffer > 0) cards.push({ title: '絕對緩衝', icon: tipIco('aes_buffer'), body: `阻擋接下來 <span class="hl-b">${C.aesBuffer}</span> 次生命值傷害（直接降為 0）。` });
@@ -40299,7 +40431,7 @@ function showEnemyHoverInfo(e, unitEl) {
   if (e.intangible > 0) cards.push({ title: '無實體', icon: eTipIco('intangible'), body: `當前回合受到的所有傷害均降為 <span class="hl-b">1</span>（剩餘 <span class="hl-b">${e.intangible}</span> 回合，回合結束減少 1 層）。` });
   if (e.artifact > 0) cards.push({ title: '人工製品', icon: eTipIco('artifact'), body: `可抵禦接下來 <span class="hl-b">${e.artifact}</span> 次負面狀態。` });
   if (e.vuln > 0) cards.push({ title: '易傷', icon: eTipIco('vuln'), body: `受到的攻擊傷害增加 <span class="hl-b">50%</span>（剩餘 <span class="hl-b">${e.vuln}</span> 回合）。` });
-  if (e.coopMark > 0) cards.push({ title: '協同標記', icon: '🎯', body: `剩餘 ${e.coopMark} 層。每次攻擊消耗 1 層，攻擊者獲得 3 點格擋。` });
+  if (e.coopMark > 0) cards.push({ title: '協同標記', icon: eTipIco('coop_mark'), body: `剩餘 ${e.coopMark} 層。每次攻擊消耗 1 層，攻擊者獲得 3 點格擋。` });
   if (e.poison > 0) cards.push({ title: '侵蝕', icon: eTipIco('poison'), body: `行動前受到 <span class="hl-b">${e.poison}</span> 點穿透傷害，隨後減少 1 層。` });
   if ((e.cipher || 0) > 0) {
     const lethal = e.cipher >= e.hp;
@@ -40359,7 +40491,7 @@ function getStatusIconSVG(key) {
     forced_sort: `<rect x="4.5" y="3" width="15" height="18" rx="2.2" fill="#4c1d95" stroke="#f0abfc" stroke-width="1.6"/><path d="M12 7.5 V16.5 M9.8 9.6 L12 7.5" fill="none" stroke="#fde047" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 18.5 L19.5 5.5" stroke="#fb7185" stroke-width="1.6" stroke-dasharray="2.4 2" opacity="0.85"/>`,
     archive_seal: `<path d="M4.6 2.1 H14.7 L19 6.4 V21.3 H4.6 Z" fill="#ebd6ac" stroke="#12151e" stroke-width="1.6" stroke-linejoin="round"/><path d="M14.7 2.1 V6.4 H19" fill="#c9ab72" stroke="#12151e" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 6.9 H12.6 M7.3 9.6 H10.8" stroke="#7c6343" stroke-width="1.3" stroke-linecap="round"/><path d="M4.6 17.1 L19 8.6 V12.2 L4.6 20.4 Z" fill="#a855f7" stroke="#12151e" stroke-width="1.2" stroke-linejoin="round"/><circle cx="11.8" cy="13.5" r="5.1" fill="#e11d48" stroke="#12151e" stroke-width="1.5"/><circle cx="11.8" cy="13.5" r="3.5" fill="none" stroke="#fde68a" stroke-width="0.9" opacity="0.78"/><path d="M9.3 13.5 H14.3" stroke="#fffbeb" stroke-width="2.1" stroke-linecap="round"/>`,
     power_blk: `<circle cx="9.2" cy="13.5" r="5.6" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.6"/><circle cx="9.2" cy="13.5" r="2.2" fill="#dbeafe"/><path d="M11.5 11.2 L20.2 3.2 M16.5 4.2 L20.2 7.8 M13 13 L16.2 16.2" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>`,
-    power_retain: `<path d="M12 2.5 L19.5 5.5 V12.5 C19.5 16.8 16 20.2 12 21.8 C8 20.2 4.5 16.8 4.5 12.5 V5.5 Z" fill="#a16207" stroke="#fde047" stroke-width="1.5"/><rect x="8.8" y="11" width="6.4" height="5.2" rx="1" fill="#fef08a"/><path d="M10 11 V9.2 A2 2 0 0 1 14 9.2 V11" fill="none" stroke="#fef08a" stroke-width="1.5"/>`,
+    power_retain: `<path d="M12 2.4 L19.4 5.4 V12.5 C19.4 16.8 16 20.2 12 21.8 C8 20.2 4.6 16.8 4.6 12.5 V5.4 Z" fill="#92400e" stroke="#fde047" stroke-width="1.5" stroke-linejoin="round"/><path d="M3.2 10.6 H7.6 M16.4 10.6 H20.8 M12 6.4 V17.2" stroke="#cbd5e1" stroke-width="1.9" stroke-linecap="round"/><polygon points="12,8.4 15.2,11.6 12,14.8 8.8,11.6" fill="#fbbf24" stroke="#fffbeb" stroke-width="1.1"/>`,
     power_aes: `<polygon points="12,2.5 21.5,12 12,21.5 2.5,12" fill="#0284c7" stroke="#bae6fd" stroke-width="1.6"/><polygon points="12,6.8 17.2,12 12,17.2 6.8,12" fill="#7dd3fc"/>`,
     aes_focus: `<circle cx="12" cy="12" r="8.2" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.7"/><polygon points="12,5.5 16.5,12 12,18.5 7.5,12" fill="#fde047" stroke="#fef9c3" stroke-width="1.2"/>`,
     aes_bias: `<circle cx="12" cy="12" r="8.2" fill="#4c0519" stroke="#fb7185" stroke-width="1.7"/><path d="M12 6.5 V15.5 M8.5 12.2 L12 16 L15.5 12.2" fill="none" stroke="#fda4af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
@@ -40378,37 +40510,40 @@ function getStatusIconSVG(key) {
     power_exhaust_block: `<path d="M12 2.8 L19.6 6 V12.6 C19.6 16.8 16.2 20.2 12 21.8 C7.8 20.2 4.4 16.8 4.4 12.6 V6 Z" fill="#7c2d12" stroke="#fdba74" stroke-width="1.6"/><path d="M12 17.5 C9.2 16 8.5 13 10.6 10.6 C11 12 12.2 11.4 12.4 9 C14.8 11 15.4 15.2 12 17.5 Z" fill="#fb923c" stroke="#fef08a" stroke-width="1"/>`,
     barricade: `<path d="M4 20.5 V7.5 H7.2 V10.5 H10.2 V7.5 H13.8 V10.5 H16.8 V7.5 H20 V20.5 Z" fill="#475569" stroke="#f8fafc" stroke-width="1.5" stroke-linejoin="round"/><rect x="9.6" y="14" width="4.8" height="6.5" rx="2.4" fill="#1e293b" stroke="#fbbf24" stroke-width="1.2"/>`,
     power_block_damage: `<path d="M12 3.2 L19 6.5 V13 C19 16.8 15.8 19.8 12 21.2 C8.2 19.8 5 16.8 5 13 V6.5 Z" fill="#991b1b" stroke="#fca5a5" stroke-width="1.5"/><path d="M12 1.6 L13.2 4.6 H10.8 Z M21.4 9.5 L18.4 10.8 V8.2 Z M2.6 9.5 L5.6 10.8 V8.2 Z M9 11.5 L15 11.5 L12 16.8 Z" fill="#fde047"/>`,
-    power_eternal: `<path d="M12 20.5 C12 20.5 4 15.2 4 9.2 A4.5 4.5 0 0 1 12 6.6 A4.5 4.5 0 0 1 20 9.2 C20 15.2 12 20.5 12 20.5 Z" fill="#9333ea" stroke="#f5d0fe" stroke-width="1.5"/>`,
+    power_eternal: `<circle cx="12" cy="12" r="8.8" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="3.2 1.8"/><polygon points="12,3.4 18.6,8.2 18.6,15.8 12,20.6 5.4,15.8 5.4,8.2" fill="#6b21a8" stroke="#f5d0fe" stroke-width="1.5" stroke-linejoin="round"/><polygon points="12,7.2 15.4,12 12,16.8 8.6,12" fill="#e879f9" stroke="#fef08a" stroke-width="1.1"/>`,
     power_void: `<path d="M12 2.5 L14.6 9.4 L21.5 12 L14.6 14.6 L12 21.5 L9.4 14.6 L2.5 12 L9.4 9.4 Z" fill="#c084fc" stroke="#fae8ff" stroke-width="1.3"/>`,
     power_ash_str: `<path d="M12 2.8 C15.2 6.8 18.2 10 18.2 14.2 A6.2 6.2 0 0 1 5.8 14.2 C5.8 10.6 8.2 8.2 9.4 6.5 C9.8 8.4 11 8.8 12 2.8 Z" fill="#b91c1c" stroke="#fdba74" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 10.2 L15 14 H13.2 V18 H10.8 V14 H9 Z" fill="#fde047"/>`,
     power_quarantine: `<path d="M6.5 17.5 V11.5 A5.5 5.5 0 0 1 17.5 11.5 V17.5 Z" fill="#dc2626" stroke="#fecaca" stroke-width="1.5"/><rect x="4.5" y="17.5" width="15" height="3.2" rx="1.2" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.1"/><path d="M12 2.4 V4.8 M4.4 5.8 L6.2 7.4 M19.6 5.8 L17.8 7.4" stroke="#fde047" stroke-width="1.9" stroke-linecap="round"/>`,
     power_counter: `<circle cx="12" cy="12" r="5.2" fill="#1e293b" stroke="#fbbf24" stroke-width="1.6"/><path d="M12 2 L13.8 6.8 H10.2 Z M12 22 L13.8 17.2 H10.2 Z M2 12 L6.8 13.8 V10.2 Z M22 12 L17.2 13.8 V10.2 Z" fill="#f97316" stroke="#fef08a" stroke-width="0.9"/><circle cx="12" cy="12" r="2" fill="#fde047"/>`,
-    power_draw: `<rect x="4.5" y="6" width="9.5" height="13" rx="1.6" fill="#7e22ce" stroke="#e9d5ff" stroke-width="1.3" transform="rotate(-10 9 12)"/><rect x="10" y="5" width="9.5" height="13" rx="1.6" fill="#a855f7" stroke="#fae8ff" stroke-width="1.4" transform="rotate(8 14 12)"/>`,
+    power_draw: `<path d="M5.2 19.6 C4.4 15.8 6.4 13.4 8.2 11.8 C8.4 13.4 9.4 13.2 10.2 10.6 C12.4 12.6 13.2 15.2 11.8 19.6 Z" fill="#ea580c" stroke="#fed7aa" stroke-width="1.2" stroke-linejoin="round"/><rect x="10.2" y="4.2" width="9.6" height="13.2" rx="1.7" fill="#4c1d95" stroke="#fde68a" stroke-width="1.4"/><path d="M15 13.6 V7.6 M12.8 9.8 L15 7.4 L17.2 9.8" fill="none" stroke="#fef08a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>`,
     power_mana: `<path d="M12 2.8 C12 2.8 18.8 10.6 18.8 14.8 A6.8 6.8 0 0 1 5.2 14.8 C5.2 10.6 12 2.8 12 2.8 Z" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.5"/><circle cx="10.2" cy="14.5" r="1.8" fill="#bae6fd"/>`,
     power_arch: `<rect x="4" y="4" width="6.8" height="6.8" rx="1.4" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.2"/><rect x="13.2" y="4" width="6.8" height="6.8" rx="1.4" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.2"/><rect x="4" y="13.2" width="6.8" height="6.8" rx="1.4" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.2"/><rect x="13.2" y="13.2" width="6.8" height="6.8" rx="1.4" fill="#7dd3fc" stroke="#e0f2fe" stroke-width="1.2"/>`,
     power_des_parity: `<circle cx="12" cy="12" r="8.6" fill="#064e3b" stroke="#6ee7b7" stroke-width="1.7"/><path d="M12 3.6 V20.4 M3.6 12 H20.4" stroke="#34d399" stroke-width="1.3" opacity="0.7"/><polygon points="12,6.4 17.2,12 12,17.6 6.8,12" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.3"/>`,
     power_tdes_gate: `<path d="M4.5 20.5 V10 A7.5 7.5 0 0 1 19.5 10 V20.5 Z" fill="#312e81" stroke="#c4b5fd" stroke-width="1.6"/><path d="M9.5 20.5 V11.5 M14.5 20.5 V11.5 M4.5 11.5 H19.5" stroke="#a78bfa" stroke-width="1.4"/><circle cx="7.2" cy="8.2" r="1.2" fill="#fde047"/><circle cx="12" cy="6.4" r="1.3" fill="#fde047"/><circle cx="16.8" cy="8.2" r="1.2" fill="#fde047"/>`,
     power_aes_inverse: `<polygon points="12,21.6 3.6,16.8 3.6,7.2 12,2.4 20.4,7.2 20.4,16.8" fill="#172554" stroke="#60a5fa" stroke-width="1.6"/><polygon points="12,16.8 7.5,9.2 16.5,9.2" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.2"/>`,
-    rsa_seal_pow: `<circle cx="12" cy="12" r="8.6" fill="#991b1b" stroke="#fcd34d" stroke-width="1.7"/><circle cx="12" cy="12" r="5.2" fill="#dc2626" stroke="#fde68a" stroke-width="1.2"/><polygon points="12,8.4 13.3,11.1 16.2,11.4 14,13.3 14.6,16.2 12,14.7 9.4,16.2 10,13.3 7.8,11.4 10.7,11.1" fill="#fef08a"/>`,
+    rsa_seal_pow: `<circle cx="10.4" cy="12" r="5.6" fill="#991b1b" stroke="#fcd34d" stroke-width="1.5"/><path d="M8.8 9.2 L12 12 L9.4 14.8" fill="none" stroke="#fef08a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.4 9.4 L19 6.2 M15.4 14.6 L19 17.8 M16 12 H20.2" stroke="#f43f5e" stroke-width="1.6" stroke-linecap="round"/><circle cx="19.8" cy="5.8" r="2.1" fill="#c084fc" stroke="#fef08a" stroke-width="1.1"/><circle cx="19.8" cy="18.2" r="2.1" fill="#c084fc" stroke="#fef08a" stroke-width="1.1"/><circle cx="20.6" cy="12" r="1.7" fill="#fde047"/>`,
     cipher: `<rect x="4.5" y="10" width="15" height="11" rx="2.4" fill="#581c87" stroke="#fde047" stroke-width="1.6"/><path d="M7.5 10 V7 A4.5 4.5 0 0 1 16.5 7 V10" fill="none" stroke="#e9d5ff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="14.6" r="1.7" fill="#fef08a"/><path d="M12 16.2 V18.5" stroke="#fef08a" stroke-width="1.7" stroke-linecap="round"/>`,
-    rsa_power_aurora: `<circle cx="12" cy="12" r="8.2" fill="#311042" stroke="#fbbf24" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#c084fc" stroke-width="1.7"/><path d="M12 3.2 V20.8 M5.5 12 H18.5" stroke="#fef08a" stroke-width="1.5" stroke-linecap="round"/>`,
-    rsa_power_ward: `<path d="M3.8 11.4 L6.4 8.2 H12.2 L14.8 11.4 V19.4 A1.6 1.6 0 0 1 13.2 21 H5.4 A1.6 1.6 0 0 1 3.8 19.4 Z" fill="#065f46" stroke="#6ee7b7" stroke-width="1.5" stroke-linejoin="round"/><rect x="6.5" y="5.6" width="5.6" height="2.6" rx="0.8" fill="#047857" stroke="#fde047" stroke-width="1.2"/><path d="M6.4 14.2 H12.2" stroke="#a7f3d0" stroke-width="1.4" stroke-linecap="round"/><path d="M11.6 11.2 L16.2 3.2 L20.6 2.8 L19.2 7.2 L13.8 12.2 Z" fill="#fde047" stroke="#92400e" stroke-width="1" stroke-linejoin="round"/><path d="M12.6 11.2 L17.6 5.6" stroke="#92400e" stroke-width="1.1" stroke-linecap="round"/><path d="M18.4 12.4 C18.4 12.4 21.4 15.8 21.4 17.8 A3 3 0 0 1 15.4 17.8 C15.4 15.8 18.4 12.4 18.4 12.4 Z" fill="#34d399" stroke="#ecfdf5" stroke-width="1.1"/>`,
-    rsa_power_sting: `<path d="M5 7.4 A8.8 8.8 0 0 0 5 15.6 M19 7.4 A8.8 8.8 0 0 1 19 15.6" fill="none" stroke="#fb7185" stroke-width="1.8" stroke-linecap="round"/><path d="M2.6 5.8 A11.8 11.8 0 0 0 2.6 17.2 M21.4 5.8 A11.8 11.8 0 0 1 21.4 17.2" fill="none" stroke="#fb923c" stroke-width="1.3" stroke-linecap="round" opacity="0.9"/><path d="M12 2.4 V4.8" stroke="#fde047" stroke-width="1.9" stroke-linecap="round"/><path d="M12 4.8 C8.5 4.8 6.8 7.6 6.8 11.6 L5.2 16.4 H18.8 L17.2 11.6 C17.2 7.6 15.5 4.8 12 4.8 Z" fill="#d97706" stroke="#fef08a" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.8 12.4 C8.8 9.2 9.8 7.2 11.4 6.8" fill="none" stroke="#fef9c3" stroke-width="1.2" stroke-linecap="round" opacity="0.85"/><rect x="4.4" y="16" width="15.2" height="2" rx="1" fill="#fde047"/><circle cx="12" cy="19.8" r="2.1" fill="#f43f5e" stroke="#fef08a" stroke-width="1.2"/>`,
-    rsa_power_income: `<path d="M12 2.4 V5 M6.2 4.6 L7.8 6.4 M17.8 4.6 L16.2 6.4" stroke="#fde047" stroke-width="1.7" stroke-linecap="round"/><path d="M5.5 16.6 A6.5 6.5 0 0 1 18.5 16.6 Z" fill="#ea580c" stroke="#fde047" stroke-width="1.1"/><path d="M7.2 11.2 L2 8.8 L4.4 12.6 L2.4 14.4 L7.6 14 Z M16.8 11.2 L22 8.8 L19.6 12.6 L21.6 14.4 L16.4 14 Z" fill="#fef3c7" stroke="#f59e0b" stroke-width="1" stroke-linejoin="round"/><path d="M2.2 18.6 H21.8" stroke="#fde047" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="14" r="5.6" fill="#451a03" stroke="#fde047" stroke-width="1.8"/><path d="M12 8.6 V19.4 M6.6 14 H17.4 M8.2 10.2 L15.8 17.8 M15.8 10.2 L8.2 17.8" stroke="#fbbf24" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="14" r="1.9" fill="#fef08a"/>`,
+    rsa_power_aurora: `<circle cx="12" cy="12" r="8.4" fill="#2e1065" stroke="#fbbf24" stroke-width="1.6"/><ellipse cx="12" cy="12" rx="6.4" ry="3.8" fill="none" stroke="#c084fc" stroke-width="1.6" transform="rotate(-24 12 12)"/><path d="M12 3.2 V20.8" stroke="#fef08a" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="2.2" fill="#fde047" stroke="#3b0764" stroke-width="1"/>`,
+    rsa_power_ward: `<path d="M12 2.4 L19.6 5.6 V12.4 C19.6 17 16.2 20.4 12 22 C7.8 20.4 4.4 17 4.4 12.4 V5.6 Z" fill="#065f46" stroke="#6ee7b7" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 5.2 L16.8 7.4 V12 C16.8 15.2 14.6 17.6 12 18.8 C9.4 17.6 7.2 15.2 7.2 12 V7.4 Z" fill="#1e1b4b" stroke="#fde047" stroke-width="1.1"/><circle cx="12" cy="10.8" r="1.8" fill="#fef08a"/><path d="M12 12.4 V15.4" stroke="#fef08a" stroke-width="1.7" stroke-linecap="round"/>`,
+    rsa_power_sting: `<path d="M4.6 7.8 A8.2 8.2 0 0 0 4.6 16.2 M19.4 7.8 A8.2 8.2 0 0 1 19.4 16.2" fill="none" stroke="#c084fc" stroke-width="1.7" stroke-linecap="round"/><path d="M2.4 6.2 A11 11 0 0 0 2.4 17.8 M21.6 6.2 A11 11 0 0 1 21.6 17.8" fill="none" stroke="#fb7185" stroke-width="1.3" stroke-linecap="round"/><polygon points="12,3 16.4,9.8 14.2,19.8 9.8,19.8 7.6,9.8" fill="#f59e0b" stroke="#fffbeb" stroke-width="1.4" stroke-linejoin="round"/><polygon points="12,5 15,9.8 12,13 9,9.8" fill="#fef08a"/>`,
+    rsa_power_income: `<rect x="3.4" y="3.4" width="17.2" height="17.2" rx="3" fill="#2e1065" stroke="#fbbf24" stroke-width="1.5"/><path d="M7.6 7.6 H16.4 M7.6 16.4 H16.4 M7.6 7.6 V16.4 M16.4 7.6 V16.4 M7.6 7.6 L16.4 16.4 M16.4 7.6 L7.6 16.4" stroke="#c084fc" stroke-width="1.2"/><circle cx="7.6" cy="7.6" r="1.8" fill="#fde047"/><circle cx="16.4" cy="7.6" r="1.8" fill="#fde047"/><circle cx="7.6" cy="16.4" r="1.8" fill="#fde047"/><circle cx="16.4" cy="16.4" r="1.8" fill="#fde047"/><circle cx="12" cy="12" r="2.2" fill="#e879f9" stroke="#fffbeb" stroke-width="1.1"/>`,
     rsa_power_fort: `<polygon points="12,2.4 21,7.8 3,7.8" fill="#cbd5e1" stroke="#fde047" stroke-width="1.4" stroke-linejoin="round"/><rect x="4" y="7.8" width="16" height="2" rx="0.6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="0.9"/><rect x="4.6" y="9.8" width="2.8" height="8.4" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/><rect x="16.6" y="9.8" width="2.8" height="8.4" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/><rect x="3" y="18.2" width="18" height="3" rx="1" fill="#94a3b8" stroke="#f8fafc" stroke-width="1.2"/><path d="M12 9.4 L15.4 10.9 V14.5 C15.4 16.9 13.9 18.6 12 19.5 C10.1 18.6 8.6 16.9 8.6 14.5 V10.9 Z" fill="#991b1b" stroke="#fde047" stroke-width="1.3" stroke-linejoin="round"/><polygon points="12,11.6 13.8,14.1 12,16.6 10.2,14.1" fill="#fef08a"/>`,
-    rsa_power_quill: `<g transform="translate(-0.4,-1) rotate(-26 7.2 6.8)"><path d="M9.9 3.2 A4.5 4.5 0 1 0 9.9 10.4 A3.6 3.6 0 0 1 9.9 3.2 Z" fill="#fef08a" stroke="#f59e0b" stroke-width="1" stroke-linejoin="round"/></g><path d="M19.2 2.4 L19.8 4.2 L21.6 4.8 L19.8 5.4 L19.2 7.2 L18.6 5.4 L16.8 4.8 L18.6 4.2 Z" fill="#e0f2fe"/><path d="M10.4 12.2 A4.8 4.8 0 0 1 20 12.2 V19.6 H10.4 Z" fill="#312e81" stroke="#fde047" stroke-width="1.5" stroke-linejoin="round"/><rect x="8.6" y="19.2" width="13.2" height="2.4" rx="1" fill="#4f46e5" stroke="#c7d2fe" stroke-width="1.1"/><polygon points="12.6,13.6 17.8,13.6 17.1,10.2 13.3,10.2" fill="#e0e7ff" stroke="#fde047" stroke-width="0.9" stroke-linejoin="round"/><rect x="11.6" y="13.2" width="7.2" height="2" rx="0.9" fill="#fef08a"/>`,
+    rsa_power_quill: `<g transform="translate(-0.4,-1) rotate(-26 7.2 6.8)"><path d="M9.9 3.2 A4.5 4.5 0 1 0 9.9 10.4 A3.6 3.6 0 0 1 9.9 3.2 Z" fill="#fef08a" stroke="#f59e0b" stroke-width="1" stroke-linejoin="round"/></g><path d="M19.2 2.4 L19.8 4.2 L21.6 4.8 L19.8 5.4 L19.2 7.2 L18.6 5.4 L16.8 4.8 L18.6 4.2 Z" fill="#e0f2fe"/><path d="M9.4 19.8 L10.8 11.4 H19.2 L20.6 19.8 Z" fill="#312e81" stroke="#fde047" stroke-width="1.4" stroke-linejoin="round"/><rect x="7.8" y="19.2" width="14.4" height="2.4" rx="1" fill="#4f46e5" stroke="#c7d2fe" stroke-width="1.1"/><polygon points="15,8.2 17.4,12.2 15,16.4 12.6,12.2" fill="#fbbf24" stroke="#fffbeb" stroke-width="1"/>`,
+    rsa_dawn_cipher: `<path d="M2.6 18.6 H21.4" stroke="#c084fc" stroke-width="1.8" stroke-linecap="round"/><path d="M5.4 18.4 A6.6 6.6 0 0 1 18.6 18.4 Z" fill="#ea580c" stroke="#fde047" stroke-width="1.3"/><path d="M12 2.2 V4.8 M5.2 5.4 L7.2 7.4 M18.8 5.4 L16.8 7.4 M2.8 11.6 H5.2 M18.8 11.6 H21.2" stroke="#fde047" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="9.4" r="3" fill="#581c87" stroke="#fef08a" stroke-width="1.6"/><path d="M12 12.4 V21.2 M12 16.4 H15.4 M12 19.2 H14.6" stroke="#fef08a" stroke-width="1.8" stroke-linecap="round"/>`,
+    rsa_oath_cipher: `<path d="M4.6 5.4 H7.8 V8.2 H10.4 V5.4 H13.6 V8.2 H16.2 V5.4 H19.4 V13.8 C19.4 17.6 16.2 20.4 12 21.8 C7.8 20.4 4.6 17.6 4.6 13.8 Z" fill="#3b0764" stroke="#c084fc" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="13.8" r="4" fill="#1e1b4b" stroke="#fde047" stroke-width="1.4"/><path d="M12 11.2 V14 L14.2 15.2" fill="none" stroke="#fef08a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+    coop_mark: `<circle cx="12" cy="12" r="7.4" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/><circle cx="12" cy="12" r="3.4" fill="#e11d48" stroke="#fef08a" stroke-width="1.3"/><path d="M12 2 V6.2 M12 17.8 V22 M2 12 H6.2 M17.8 12 H22" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="1.2" fill="#fffbeb"/>`,
     player_regen: `<path d="M12 20.5 C12 20.5 4 15 4 9.2 A4.4 4.4 0 0 1 12 6.6 A4.4 4.4 0 0 1 20 9.2 C20 15 12 20.5 12 20.5 Z" fill="#059669" stroke="#a7f3d0" stroke-width="1.6"/><path d="M12 8.8 V15.4 M8.7 12.1 H15.3" stroke="#ecfdf5" stroke-width="2" stroke-linecap="round"/>`,
     plated_armor: `<path d="M12 2.5 L20 5.8 V12.4 C20 17 16.3 20.4 12 22 C7.7 20.4 4 17 4 12.4 V5.8 Z" fill="#0284c7" stroke="#bae6fd" stroke-width="1.6"/><path d="M7.2 9.2 H16.8 M7.8 13 H16.2 M9.4 16.6 H14.6" stroke="#e0f2fe" stroke-width="1.6" stroke-linecap="round"/>`,
     metallicize: `<polygon points="12,2.4 20.2,7.1 20.2,16.9 12,21.6 3.8,16.9 3.8,7.1" fill="#334155" stroke="#cbd5e1" stroke-width="1.6"/><polygon points="12,6.4 16.4,9 16.4,15 12,17.6 7.6,15 7.6,9" fill="#64748b" stroke="#f1f5f9" stroke-width="1.2"/>`,
     player_thorns: `<circle cx="12" cy="12" r="4.8" fill="#92400e" stroke="#fde68a" stroke-width="1.4"/><path d="M12 1.8 L14 7.2 H10 Z M12 22.2 L14 16.8 H10 Z M1.8 12 L7.2 14 V10 Z M22.2 12 L16.8 14 V10 Z M4.6 4.6 L9 7.8 L7.8 9 Z M19.4 4.6 L15 7.8 L16.2 9 Z M4.6 19.4 L9 16.2 L7.8 15 Z M19.4 19.4 L15 16.2 L16.2 15 Z" fill="#f59e0b"/>`,
-    dup_card: `<rect x="4" y="5.5" width="10" height="14" rx="1.8" fill="#5b21b6" stroke="#ddd6fe" stroke-width="1.4" transform="rotate(-8 9 12.5)"/><rect x="10" y="4.5" width="10" height="14" rx="1.8" fill="#8b5cf6" stroke="#f5f3ff" stroke-width="1.4" transform="rotate(8 15 11.5)"/>`,
+    dup_card: `<rect x="3.8" y="6.2" width="9.2" height="12.6" rx="1.6" fill="#0e7490" stroke="#a5f3fc" stroke-width="1.3"/><rect x="11" y="4.6" width="9.2" height="12.6" rx="1.6" fill="#7c3aed" stroke="#f5d0fe" stroke-width="1.4"/><path d="M12.2 19.6 L13.4 17 L14.6 19.6 L17.2 20.8 L14.6 22 L13.4 24 L12.2 22 L9.6 20.8 Z" fill="#fde047" transform="scale(0.68) translate(10.5,-10)"/>`,
     player_ritual: `<path d="M12 3 C14.4 6.2 16.2 8.4 16.2 11.2 A4.2 4.2 0 0 1 7.8 11.2 C7.8 8.4 9.6 6.2 12 3 Z" fill="#c084fc" stroke="#fae8ff" stroke-width="1.3"/><rect x="8.8" y="13.5" width="6.4" height="7.5" rx="1" fill="#4c1d95" stroke="#e9d5ff" stroke-width="1.3"/><path d="M6.5 21 H17.5" stroke="#f472b6" stroke-width="1.8" stroke-linecap="round"/>`,
     invincible: `<polygon points="12,2.2 20.5,6.8 20.5,16.8 12,21.8 3.5,16.8 3.5,6.8" fill="#7c2d12" stroke="#f0d788" stroke-width="1.6"/><path d="M12 6.2 L16.2 8.8 V14.2 L12 17 L7.8 14.2 V8.8 Z" fill="#d97706" stroke="#fef3c7" stroke-width="1.2"/>`,
     imprint: `<circle cx="12" cy="12" r="8.2" fill="#4c0519" stroke="#fb7185" stroke-width="1.7"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fde047" stroke-width="1.6"/><circle cx="12" cy="12" r="1.7" fill="#fef08a"/><path d="M12 1.8 V5.6 M12 18.4 V22.2 M1.8 12 H5.6 M18.4 12 H22.2" stroke="#fda4af" stroke-width="1.7" stroke-linecap="round"/>`,
     hc_armor: `<path d="M12 2.4 L19.8 5.6 V12.4 C19.8 17 16.2 20.4 12 22 C7.8 20.4 4.2 17 4.2 12.4 V5.6 Z" fill="#475569" stroke="#fde68a" stroke-width="1.7"/><path d="M12 5 V19 M6.5 10.2 H17.5" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round"/>`,
     stolen: `<circle cx="12" cy="13.5" r="7" fill="#b45309" stroke="#fde047" stroke-width="1.6"/><path d="M8.5 6.8 L10.4 4 H13.6 L15.5 6.8 Z" fill="#d97706" stroke="#fef08a" stroke-width="1.2"/><text x="12" y="16.8" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fef08a">$</text>`,
     council: `<path d="M3.5 17.5 L5.5 7.5 L9.5 12 L12 5.5 L14.5 12 L18.5 7.5 L20.5 17.5 Z" fill="#d97706" stroke="#fef08a" stroke-width="1.5" stroke-linejoin="round"/><rect x="4.5" y="17.5" width="15" height="2.8" rx="1" fill="#fde047"/>`,
-    pendulum: `<path d="M12 3.5 C8.2 3.5 6.2 6.8 6.2 11.4 L4.5 16.5 H19.5 L17.8 11.4 C17.8 6.8 15.8 3.5 12 3.5 Z" fill="#ca8a04" stroke="#fef08a" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="19" r="2.2" fill="#fde047"/>`,
+    pendulum: `<path d="M4.5 3.6 H19.5" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/><path d="M12 3.8 L15.4 15.2" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round"/><circle cx="15.8" cy="17.2" r="3.4" fill="#ca8a04" stroke="#fef08a" stroke-width="1.4"/><path d="M5.6 15.4 A7.4 7.4 0 0 0 11.2 19.8" fill="none" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="2 1.6" stroke-linecap="round"/>`,
     puppet_split: `<path d="M4.5 5.5 H19.5 M12 3 V8.5" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/><path d="M6.5 6 L8 18.5 M17.5 6 L16 18.5 M12 8.5 L12 16" stroke="#c084fc" stroke-width="1.4" stroke-dasharray="2 1.5"/><circle cx="8" cy="19" r="2.3" fill="#e879f9"/><circle cx="16" cy="19" r="2.3" fill="#e879f9"/>`,
     inquisitor: `<path d="M12 3.5 V19.5 M7.5 19.5 H16.5 M4.5 7.5 H19.5" stroke="#fde047" stroke-width="1.8" stroke-linecap="round"/><path d="M4.5 7.5 L2.5 13.5 H6.5 Z M19.5 7.5 L17.5 13.5 H21.5 Z" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.1" stroke-linejoin="round"/>`,
     clock_charge: `<circle cx="12" cy="12" r="8.4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/><path d="M12 6.2 V12 L16.2 14.4" fill="none" stroke="#fde047" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.4" fill="#7dd3fc"/>`,
@@ -41531,12 +41666,16 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
     for (let s = 0; s < C.aesStorm; s++) aesActions.push({ op: 'channel', node: 'sub' });
   }
   let pendingInject = null;
+  let pendingPileInjects = [];
   let extraDrawAfter = 0;
   let cardDrawHandled = false;
   let stanceHandled = false;
   switch (card.special) {
     case 'rsa': {
-      extraDrawAfter += resolveRsaCard(C, card, target);
+      extraDrawAfter += resolveRsaCard(C, card, target, { deferDrawShards: true });
+      if (card.shardsDraw > 0) {
+        pendingPileInjects.push({ cardId: 'rsa_shard', count: card.shardsDraw, dest: 'draw', upgraded: false });
+      }
       break;
     }
     case 'des_r': setDesStance('R'); stanceHandled = true; break;
@@ -42144,6 +42283,13 @@ async function playCard(handIdx, targetIdx, dropX, dropY, echoCtx = null) {
   if (pendingInject) {
     await injectStatusCard(pendingInject.cardId, pendingInject.dest, document.getElementById('hero-unit'), token);
     if (token !== actionToken) return;
+  }
+
+  if (pendingPileInjects.length > 0 && !allEnemiesDefeated(C.enemies)) {
+    for (const inj of pendingPileInjects) {
+      await injectCardsToPile(inj.cardId, inj.count, inj.dest, document.getElementById('hero-unit'), token, !!inj.upgraded);
+      if (token !== actionToken) return;
+    }
   }
 
   for (const act of aesActions) {
@@ -43215,6 +43361,7 @@ async function resolveEnemyActions(C, token, _mpEnemyActions = [], _mpPoisonTick
   if (C.enemyTurnVuln > 0 && C.vuln > 0) C.vuln--;
   C.enemyTurnVuln = null;
   if (C.intangible > 0) C.intangible--;
+  C.cheaterMode = false;
   C.enemies.forEach(e => {
     if (e.invincibleCap > 0) e.invincibleLeft = e.invincibleCap;
     e._armorTriggeredThisTurn = false;
@@ -43459,6 +43606,7 @@ async function beginPlayerTurn(C, token, {
   }
   if (G.isMultiplayer) C._mpInquisitorLocked = false;
   C.playedThisTurn = 0;
+  C.cheaterMode = false;
   C.drawLocked = false;
   // 在回合開始的遺物、抽牌和手牌渲染之前套用新型態。
   applyRiftPhaseRuleToPlayer(C);
@@ -43989,7 +44137,7 @@ function renderCombat() {
     const hbFrag = document.createDocumentFragment();
     if (C.cheaterMode) {
       hbFrag.appendChild(createStatusBadge('mb-vuln', 'cheater_mode', '1.25×', '作弊型態', '📝',
-        '本場戰鬥受到的敵方傷害變為 <span class="hl-r">1.25 倍</span>。'));
+        '本回合受到的敵方傷害變為 <span class="hl-r">1.25 倍</span>。'));
     }
     if (flankSurvivors.length === 2) {
       hbFrag.appendChild(createStatusBadge('mb-vuln', 'back_exposed', C.facingFlank === 'left' ? '←' : '→', '背對', '🔄',
@@ -44072,8 +44220,8 @@ function renderCombat() {
     if (C.rsaPowers?.castle > 0 || C.rsaRetain > 0) hbFrag.appendChild(createStatusBadge('mb-mech', 'rsa_power_fort', `+${C.rsaPowers?.castle || 0}`, '白金密庫', '🏛️', `每次打出【金鑰片段】獲得 <span class="hl-b">${C.rsaPowers?.castle || 0}</span> 點格擋，回合結束保留所有格擋。`));
     if (C.rsaPowers?.aurora > 0) hbFrag.appendChild(createStatusBadge(C.rsaAuroraDiscount > 0 ? 'mb-cipher is-lethal' : 'mb-mech', 'rsa_power_aurora', C.rsaAuroraDiscount > 0 ? `-${C.rsaAuroraDiscount}` : `-${C.rsaPowers.aurora}`, '歐拉引擎', '⚙️', `每次打出【金鑰片段】，下 1 張非片段牌費用 <span class="hl-b">-${C.rsaPowers.aurora}</span>${C.rsaAuroraDiscount > 0 ? `（目前累積 -${C.rsaAuroraDiscount}）` : ''}。`));
     if (C.rsaPowers?.moonShard > 0 || C.rsaPowers?.moonCipher > 0) hbFrag.appendChild(createStatusBadge('mb-blk', 'rsa_power_quill', `+${C.rsaPowers.moonCipher || 0}`, '月下密鑰廠', '🌙', `回合開始將 ${C.rsaPowers.moonShard || 0} 張【金鑰片段】加入手牌，本場密文施加 <span class="hl-b">+${C.rsaPowers.moonCipher || 0}</span>。`));
-    if (C.rsaNextCipherBonus > 0) hbFrag.appendChild(createStatusBadge('mb-cipher is-lethal', 'cipher', `+${C.rsaNextCipherBonus}`, '黎明金鑰', '🌅', `本回合下 1 張密文牌施加層數 <span class="hl-b">+${C.rsaNextCipherBonus}</span>。`));
-    if (C.rsaOathEndCipher > 0) hbFrag.appendChild(createStatusBadge('mb-cipher', 'cipher', `末+${C.rsaOathEndCipher}`, '死守防線', '🛡️', `本回合結束時，對所有敵人施加 <span class="hl-b">${C.rsaOathEndCipher}</span> 層密文。`));
+    if (C.rsaNextCipherBonus > 0) hbFrag.appendChild(createStatusBadge('mb-cipher is-lethal', 'rsa_dawn_cipher', `+${C.rsaNextCipherBonus}`, '黎明金鑰', '🌅', `本回合下 1 張密文牌施加層數 <span class="hl-b">+${C.rsaNextCipherBonus}</span>。`));
+    if (C.rsaOathEndCipher > 0) hbFrag.appendChild(createStatusBadge('mb-cipher', 'rsa_oath_cipher', `末+${C.rsaOathEndCipher}`, '死守防線', '🛡️', `本回合結束時，對所有敵人施加 <span class="hl-b">${C.rsaOathEndCipher}</span> 層密文。`));
     hb.appendChild(hbFrag);
   }
 
@@ -44377,7 +44525,7 @@ function renderCombat() {
       if (e.artifact > 0) ebFrag.appendChild(createStatusBadge('mb-mech', 'artifact', `${e.artifact}`, '人工製品', '⚙️', `此敵人可抵禦接下來 <span class="hl-b">${e.artifact}</span> 次負面狀態。`));
       if (e.vuln > 0) ebFrag.appendChild(createStatusBadge('mb-vuln', 'vuln', `${e.vuln}`, '易傷', '💥', `此敵人受到的攻擊傷害增加 <span class="hl-b">50%</span>（剩餘 <span class="hl-b">${e.vuln}</span> 回合）。`));
       if (e.weak > 0) ebFrag.appendChild(createStatusBadge('mb-weak', 'weak', `${e.weak}`, '虛弱', '🌀', `此敵人造成的攻擊傷害減少 <span class="hl-b">25%</span>（剩餘 <span class="hl-b">${e.weak}</span> 回合）。`));
-      if (e.coopMark > 0) ebFrag.appendChild(createStatusBadge('mb-vuln', 'vuln', `連${e.coopMark}`, '協同標記', '🎯', '每次攻擊消耗 1 層，攻擊者獲得 3 點格擋。'));
+      if (e.coopMark > 0) ebFrag.appendChild(createStatusBadge('mb-vuln', 'coop_mark', `連${e.coopMark}`, '協同標記', '🎯', '每次攻擊消耗 1 層，攻擊者獲得 3 點格擋。'));
       if (e.poison > 0) ebFrag.appendChild(createStatusBadge('mb-poison', 'poison', `${e.poison}`, '侵蝕', '🧪', `行動前受到 ${e.poison} 點穿透傷害，隨後減少 1 層。`));
       if ((e.cipher || 0) > 0) {
         const lethal = e.cipher >= e.hp;
@@ -46625,7 +46773,7 @@ function runEventAction(act) {
     });
     grantRelic('rel_classmate_pencilcase', { skipPickupEffects: true });
     updateTopBar();
-    msg = `你力排眾議宣告被告無罪！最大生命值變為 41，獲得事件遺物【同學的鉛筆盒】，目前牌組中全部 ${upgradedCount} 張可升級卡牌已強化！`;
+    msg = `你力排眾議宣告被告無罪！最大生命值變為 41，獲得事件遺物【同學的鉛筆盒】與詛咒「作弊者」，目前牌組中全部 ${upgradedCount} 張可升級卡牌已強化！`;
   }
   if (act === 'remove_card') {
     openRemoveCardModal(() => {
@@ -53688,6 +53836,194 @@ const ICON_BUILDERS = {
       <path d="M15.4 13.8 C17 11.6 18.6 9.8 19.6 7 C20.6 8 20.6 9.6 19.8 11.4 L16.2 15.4 Z" fill="#090511" stroke="#ffffff" stroke-width="1.1"/>
     </g>`,
 
+  /* ==================== Dedicated RSA Status Icons (9) ==================== */
+  'status.rsa_power_ward': (id) => `
+    <defs>
+      <linearGradient id="${id('a')}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#6ee7b7"/>
+        <stop offset="52%" stop-color="#059669"/>
+        <stop offset="100%" stop-color="#064e3b"/>
+      </linearGradient>
+    </defs>
+    <path d="M16 2.8 L26.6 7.2 V16.2 C26.6 22.6 22 27 16 29.2 C10 27 5.4 22.6 5.4 16.2 V7.2 Z" fill="url(#${id('a')})" stroke="${INK}" stroke-width="2.1" stroke-linejoin="round"/>
+    <path d="M16 6.8 L22.6 9.8 V15.8 C22.6 20 19.6 23.2 16 24.8 C12.4 23.2 9.4 20 9.4 15.8 V9.8 Z" fill="#1e1b4b" stroke="#fde047" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="16" cy="14.2" r="2.4" fill="#fef08a" stroke="${INK}" stroke-width="0.9"/>
+    <path d="M16 16.4 V20.4" stroke="#fef08a" stroke-width="2.3" stroke-linecap="round"/>`,
+
+  'status.rsa_power_sting': (id) => `
+    <defs>
+      <linearGradient id="${id('a')}" x1="0" y1="0" x2="0.8" y2="1">
+        <stop offset="0%" stop-color="#fef9c3"/>
+        <stop offset="48%" stop-color="#f59e0b"/>
+        <stop offset="100%" stop-color="#b45309"/>
+      </linearGradient>
+    </defs>
+    <path d="M6.2 10.4 A11 11 0 0 0 6.2 21.6 M25.8 10.4 A11 11 0 0 1 25.8 21.6" fill="none" stroke="${PLUM}" stroke-width="2.3" stroke-linecap="round"/>
+    <path d="M3.2 8.2 A14.8 14.8 0 0 0 3.2 23.8 M28.8 8.2 A14.8 14.8 0 0 1 28.8 23.8" fill="none" stroke="${CRIMSON}" stroke-width="1.8" stroke-linecap="round"/>
+    <polygon points="16,3.4 22.2,12.8 19.2,26.8 12.8,26.8 9.8,12.8" fill="url(#${id('a')})" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="16,6.4 20.2,12.8 16,17.2 11.8,12.8" fill="#fef9c3" stroke="${INK}" stroke-width="0.9" stroke-linejoin="round"/>`,
+
+  'status.rsa_seal_pow': (id) => `
+    <defs>
+      <radialGradient id="${id('a')}" cx="38%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#fb7185"/>
+        <stop offset="55%" stop-color="${CRIMSON}"/>
+        <stop offset="100%" stop-color="#7f1d1d"/>
+      </radialGradient>
+    </defs>
+    <circle cx="13.2" cy="16" r="7.8" fill="url(#${id('a')})" stroke="${INK}" stroke-width="2"/>
+    <circle cx="13.2" cy="16" r="5" fill="none" stroke="#fde047" stroke-width="1.2" opacity="0.88"/>
+    <path d="M11 12.2 L15.4 16 L11.8 19.8" fill="none" stroke="#fef08a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M20.2 12.6 L25.6 8.2 M20.2 19.4 L25.6 23.8 M21 16 H27.2" stroke="#f43f5e" stroke-width="2.1" stroke-linecap="round"/>
+    <circle cx="26.4" cy="7.6" r="3" fill="${PLUM}" stroke="${INK}" stroke-width="1.5"/>
+    <circle cx="26.4" cy="24.4" r="3" fill="${PLUM}" stroke="${INK}" stroke-width="1.5"/>
+    <circle cx="27.4" cy="16" r="2.3" fill="#fde047" stroke="${INK}" stroke-width="1.3"/>`,
+
+  'status.rsa_power_income': (id) => `
+    <defs>
+      <linearGradient id="${id('a')}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#4c1d95"/>
+        <stop offset="100%" stop-color="#1e0a3c"/>
+      </linearGradient>
+    </defs>
+    <rect x="4.2" y="4.2" width="23.6" height="23.6" rx="4" fill="url(#${id('a')})" stroke="${INK}" stroke-width="2.1"/>
+    <rect x="6" y="6" width="20" height="20" rx="2.6" fill="none" stroke="${BRONZE}" stroke-width="1.4"/>
+    <path d="M10.2 10.2 H21.8 M10.2 21.8 H21.8 M10.2 10.2 V21.8 M21.8 10.2 V21.8 M10.2 10.2 L21.8 21.8 M21.8 10.2 L10.2 21.8" stroke="${PLUM}" stroke-width="1.6"/>
+    <circle cx="10.2" cy="10.2" r="2.4" fill="#fde047" stroke="${INK}" stroke-width="1.2"/>
+    <circle cx="21.8" cy="10.2" r="2.4" fill="#fde047" stroke="${INK}" stroke-width="1.2"/>
+    <circle cx="10.2" cy="21.8" r="2.4" fill="#fde047" stroke="${INK}" stroke-width="1.2"/>
+    <circle cx="21.8" cy="21.8" r="2.4" fill="#fde047" stroke="${INK}" stroke-width="1.2"/>
+    <circle cx="16" cy="16" r="3" fill="#e879f9" stroke="#fffbeb" stroke-width="1.4"/>`,
+
+  'status.rsa_power_fort': (id) => `
+    <defs>
+      <linearGradient id="${id('a')}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f8fafc"/>
+        <stop offset="100%" stop-color="#94a3b8"/>
+      </linearGradient>
+    </defs>
+    <polygon points="16,3 28.2,10.2 3.8,10.2" fill="url(#${id('a')})" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="16,5.6 24.4,10.2 7.6,10.2" fill="none" stroke="${BRONZE}" stroke-width="1.2"/>
+    <rect x="6" y="10.2" width="4" height="13.8" fill="url(#${id('a')})" stroke="${INK}" stroke-width="1.6"/>
+    <rect x="22" y="10.2" width="4" height="13.8" fill="url(#${id('a')})" stroke="${INK}" stroke-width="1.6"/>
+    <rect x="3.8" y="24" width="24.4" height="4.2" rx="1.2" fill="#cbd5e1" stroke="${INK}" stroke-width="1.9"/>
+    <path d="M16 12 L20.8 14.2 V19.2 C20.8 22.4 18.6 24.8 16 26 C13.4 24.8 11.2 22.4 11.2 19.2 V14.2 Z" fill="${CRIMSON_DEEP}" stroke="#fde047" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="16,15.2 18.4,18.6 16,22 13.6,18.6" fill="#fef08a"/>`,
+
+  'status.rsa_power_aurora': (id) => `
+    <defs>
+      <radialGradient id="${id('a')}" cx="42%" cy="34%" r="68%">
+        <stop offset="0%" stop-color="#581c87"/>
+        <stop offset="100%" stop-color="#1e0a3c"/>
+      </radialGradient>
+    </defs>
+    <circle cx="16" cy="16" r="11.6" fill="url(#${id('a')})" stroke="${INK}" stroke-width="2.1"/>
+    <circle cx="16" cy="16" r="9.6" fill="none" stroke="${BRONZE}" stroke-width="1.8"/>
+    <ellipse cx="16" cy="16" rx="8.4" ry="4.8" fill="none" stroke="#e879f9" stroke-width="2.1" transform="rotate(-24 16 16)"/>
+    <path d="M16 4 V28" stroke="#fef08a" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="16" cy="16" r="3" fill="#fde047" stroke="${INK}" stroke-width="1.4"/>`,
+
+  'status.rsa_power_quill': (id) => `
+    <defs>
+      <linearGradient id="${id('a')}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#4338ca"/>
+        <stop offset="100%" stop-color="#1e1b4b"/>
+      </linearGradient>
+    </defs>
+    <g transform="translate(-0.6,-1.2) rotate(-26 9.6 9)">
+      <path d="M13.2 4.2 A6 6 0 1 0 13.2 13.8 A4.8 4.8 0 0 1 13.2 4.2 Z" fill="#fef08a" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>
+    </g>
+    <path d="M25.4 3.2 L26.2 5.6 L28.6 6.4 L26.2 7.2 L25.4 9.6 L24.6 7.2 L22.2 6.4 L24.6 5.6 Z" fill="#bae6fd"/>
+    <path d="M12.4 26.2 L14.4 15.2 H25.6 L27.6 26.2 Z" fill="url(#${id('a')})" stroke="${INK}" stroke-width="1.9" stroke-linejoin="round"/>
+    <rect x="10.2" y="25.2" width="19.6" height="3.6" rx="1.2" fill="#6366f1" stroke="${INK}" stroke-width="1.7"/>
+    <polygon points="20,10.6 23.4,16.2 20,21.8 16.6,16.2" fill="#fbbf24" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>`,
+
+  'status.rsa_dawn_cipher': (id) => `
+    <defs>
+      <linearGradient id="${id('a')}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="55%" stop-color="#f97316"/>
+        <stop offset="100%" stop-color="#b45309"/>
+      </linearGradient>
+    </defs>
+    <path d="M3.4 24.8 H28.6" stroke="${PLUM}" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M7.2 24.4 A8.8 8.8 0 0 1 24.8 24.4 Z" fill="url(#${id('a')})" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M16 2.8 V6.2 M6.8 7.2 L9.4 9.8 M25.2 7.2 L22.6 9.8 M3.6 15.4 H6.8 M25.2 15.4 H28.4" stroke="#fde047" stroke-width="2.1" stroke-linecap="round"/>
+    <circle cx="16" cy="12.6" r="4.2" fill="#581c87" stroke="#fef08a" stroke-width="2"/>
+    <path d="M16 16.8 V28.2 M16 21.8 H20.6 M16 25.4 H19.6" stroke="#fef08a" stroke-width="2.4" stroke-linecap="round"/>`,
+
+  'status.rsa_oath_cipher': (id) => `
+    <defs>
+      <linearGradient id="${id('a')}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#6b21a8"/>
+        <stop offset="100%" stop-color="#2e1065"/>
+      </linearGradient>
+    </defs>
+    <path d="M6 7 H10.4 V10.8 H13.8 V7 H18.2 V10.8 H21.6 V7 H26 V18.4 C26 23.6 21.6 27.2 16 29.2 C10.4 27.2 6 23.6 6 18.4 Z" fill="url(#${id('a')})" stroke="${INK}" stroke-width="2.1" stroke-linejoin="round"/>
+    <circle cx="16" cy="18.4" r="5.4" fill="#1e1b4b" stroke="#fde047" stroke-width="1.8"/>
+    <path d="M16 14.8 V18.6 L19 20.2" fill="none" stroke="#fef08a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>`,
+
+  /* ==================== Dedicated Co-op / General / Class / Enemy Status Icons (53) ==================== */
+  'status.coop_mark': () => `
+    <circle cx="16" cy="16" r="10.2" fill="#0f172a" stroke="${SLATE_BLUE}" stroke-width="2.2"/>
+    <circle cx="16" cy="16" r="4.8" fill="${CRIMSON}" stroke="#fef08a" stroke-width="1.6"/>
+    <path d="M16 2.6 V8.2 M16 23.8 V29.4 M2.6 16 H8.2 M23.8 16 H29.4" stroke="#bae6fd" stroke-width="2.3" stroke-linecap="round"/>
+    <circle cx="16" cy="16" r="1.7" fill="#fffbeb"/>`,
+
+  'status.next_atk': () => `<g transform="scale(1.333333)"><path d="M12 2.5 L15.2 9.5 L21.5 11 L15.8 14.8 L17.5 21.2 L12 17.4 L6.5 21.2 L8.2 14.8 L2.5 11 L8.8 9.5 Z" fill="#dc2626" stroke="#fde047" stroke-width="1.4" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.4" fill="#fef9c3"/></g>`,
+  'status.dup_card': () => `<g transform="scale(1.333333)"><rect x="3.8" y="6.2" width="9.2" height="12.6" rx="1.6" fill="#0e7490" stroke="#a5f3fc" stroke-width="1.3"/><rect x="11" y="4.6" width="9.2" height="12.6" rx="1.6" fill="#7c3aed" stroke="#f5d0fe" stroke-width="1.4"/><path d="M12.2 19.6 L13.4 17 L14.6 19.6 L17.2 20.8 L14.6 22 L13.4 24 L12.2 22 L9.6 20.8 Z" fill="#fde047" transform="scale(0.68) translate(10.5,-10)"/></g>`,
+  'status.cheater_mode': () => `<g transform="scale(1.333333)"><rect x="4" y="3" width="16" height="18" rx="2.2" fill="#4c0519" stroke="#fb7185" stroke-width="1.6"/><path d="M7.5 8 H16.5 M7.5 11.5 H14.5" stroke="#fef08a" stroke-width="1.5" stroke-linecap="round"/><text x="12" y="18.1" text-anchor="middle" font-size="5.2" font-weight="900" fill="#fda4af">1.25×</text></g>`,
+  'status.back_exposed': () => `<g transform="scale(1.333333)"><circle cx="12" cy="12" r="4.2" fill="#4c0519" stroke="#fda4af" stroke-width="1.5"/><path d="M2.5 12 H7.5 M5 9.5 L7.8 12 L5 14.5 M21.5 12 H16.5 M19 9.5 L16.2 12 L19 14.5" fill="none" stroke="#fb7185" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+  'status.back_attack': () => `<g transform="scale(1.333333)"><path d="M3.5 7.5 L10 12 L3.5 16.5 M20.5 7.5 L14 12 L20.5 16.5" fill="none" stroke="#fb7185" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.6" fill="#fecdd3" stroke="#e11d48" stroke-width="1.3"/></g>`,
+  'status.forced_sort': () => `<g transform="scale(1.333333)"><rect x="4.5" y="3" width="15" height="18" rx="2.2" fill="#4c1d95" stroke="#f0abfc" stroke-width="1.6"/><path d="M12 7.5 V16.5 M9.8 9.6 L12 7.5" fill="none" stroke="#fde047" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 18.5 L19.5 5.5" stroke="#fb7185" stroke-width="1.6" stroke-dasharray="2.4 2" opacity="0.85"/></g>`,
+  'status.draw_locked': () => `<g transform="scale(1.333333)"><rect x="5" y="2.5" width="14" height="19" rx="2" fill="#334155" stroke="#e2e8f0" stroke-width="1.6"/><path d="m7 7 10 10m0-10L7 17" stroke="#ff555e" stroke-width="3.2" stroke-linecap="round"/></g>`,
+  'status.dread_dominion': () => `<g transform="scale(1.333333)"><path d="M2.2 12 C5.2 6.5 8.6 4.8 12 4.8 C15.4 4.8 18.8 6.5 21.8 12 C18.8 17.5 15.4 19.2 12 19.2 C8.6 19.2 5.2 17.5 2.2 12 Z" fill="#3b0764" stroke="#f0abfc" stroke-width="1.7"/><circle cx="12" cy="12" r="4.1" fill="#be123c" stroke="#fda4af" stroke-width="1.2"/><path d="M12 8.8 V15.2" stroke="#09030f" stroke-width="2" stroke-linecap="round"/></g>`,
+  'status.ending_dominion': () => `<g transform="scale(1.333333)"><path d="M3.2 17.2 L5.5 6.8 L9.5 11.2 L12 4.2 L14.5 11.2 L18.5 6.8 L20.8 17.2 Z" fill="#180529" stroke="#38e8ff" stroke-width="1.5" stroke-linejoin="round"/><path d="M4.2 19.6 H19.8" stroke="#ff2a6d" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="13.2" r="2.1" fill="#ff2a6d" stroke="#fde047" stroke-width="1"/></g>`,
+  'status.ending_dominion_code': () => `<g transform="scale(1.333333)"><polygon points="12,2.2 20.6,6.8 20.6,17.2 12,21.8 3.4,17.2 3.4,6.8" fill="#1b072e" stroke="#e879f9" stroke-width="1.6"/><path d="M9.6 10.2 A2.4 2.4 0 1 1 13.8 11.8 C13 12.6 12 13 12 14.3" fill="none" stroke="#38e8ff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.3" fill="#ff2a6d"/></g>`,
+  'status.power_retain': () => `<g transform="scale(1.333333)"><path d="M12 2.4 L19.4 5.4 V12.5 C19.4 16.8 16 20.2 12 21.8 C8 20.2 4.6 16.8 4.6 12.5 V5.4 Z" fill="#92400e" stroke="#fde047" stroke-width="1.5" stroke-linejoin="round"/><path d="M3.2 10.6 H7.6 M16.4 10.6 H20.8 M12 6.4 V17.2" stroke="#cbd5e1" stroke-width="1.9" stroke-linecap="round"/><polygon points="12,8.4 15.2,11.6 12,14.8 8.8,11.6" fill="#fbbf24" stroke="#fffbeb" stroke-width="1.1"/></g>`,
+  'status.power_des_parity': () => `<g transform="scale(1.333333)"><circle cx="12" cy="12" r="8.6" fill="#064e3b" stroke="#6ee7b7" stroke-width="1.7"/><path d="M12 3.6 V20.4 M3.6 12 H20.4" stroke="#34d399" stroke-width="1.3" opacity="0.7"/><polygon points="12,6.4 17.2,12 12,17.6 6.8,12" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.3"/></g>`,
+  'status.power_blade': () => `<g transform="scale(1.333333)"><path d="M5 19 L18.5 5.5 M19 19 L5.5 5.5" stroke="#fbbf24" stroke-width="2.3" stroke-linecap="round"/><path d="M4.5 15 L9 19.5 M19.5 15 L15 19.5" stroke="#fef08a" stroke-width="2" stroke-linecap="round"/></g>`,
+  'status.power_blk': () => `<g transform="scale(1.333333)"><circle cx="9.2" cy="13.5" r="5.6" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.6"/><circle cx="9.2" cy="13.5" r="2.2" fill="#dbeafe"/><path d="M11.5 11.2 L20.2 3.2 M16.5 4.2 L20.2 7.8 M13 13 L16.2 16.2" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/></g>`,
+  'status.power_flow': () => `<g transform="scale(1.333333)"><path d="M5 9.5 A7.5 7.5 0 0 1 18.5 7.5" fill="none" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round"/><path d="M15.5 4.8 L19.2 7.8 L15.5 10.2" fill="none" stroke="#fef08a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 14.5 A7.5 7.5 0 0 1 5.5 16.5" fill="none" stroke="#38bdf8" stroke-width="2.1" stroke-linecap="round"/><path d="M8.5 19.2 L4.8 16.2 L8.5 13.8" fill="none" stroke="#bae6fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+  'status.power_mirror': () => `<g transform="scale(1.333333)"><circle cx="9.2" cy="12" r="5.2" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.4"/><circle cx="14.8" cy="12" r="5.2" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.4" opacity="0.9"/></g>`,
+  'status.overload': () => `<g transform="scale(1.333333)"><rect x="4" y="5.5" width="4.5" height="13" rx="1.4" fill="#0284c7" stroke="#bae6fd" stroke-width="1.3"/><rect x="15.5" y="5.5" width="4.5" height="13" rx="1.4" fill="#0284c7" stroke="#bae6fd" stroke-width="1.3"/><path d="M8.5 9.5 L12 7 L11 12 L15.5 9.5 M8.5 14.5 L12.5 12 L11.5 17 L15.5 14.5" fill="none" stroke="#fde047" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+  'status.power_creative_ai': () => `<g transform="scale(1.333333)"><rect x="6" y="6" width="12" height="12" rx="3" fill="#0f766e" stroke="#5eead4" stroke-width="1.6"/><circle cx="9.5" cy="11" r="1.4" fill="#fef08a"/><circle cx="14.5" cy="11" r="1.4" fill="#fef08a"/><path d="M9.2 14.6 H14.8 M12 2.4 V5.8 M12 18.2 V21.6 M2.4 12 H5.8 M18.2 12 H21.6" stroke="#99f6e4" stroke-width="1.7" stroke-linecap="round"/></g>`,
+  'status.power_exhaust_draw': () => `<g transform="scale(1.333333)"><path d="M3.2 6.5 C6 5.2 9.5 5.6 12 7.5 C14.5 5.6 18 5.2 20.8 6.5 V18.8 C18 17.6 14.5 18 12 19.8 C9.5 18 6 17.6 3.2 18.8 Z" fill="#1e3a8a" stroke="#93c5fd" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 7.5 V19.6 M12 2.5 L13.4 4.8 L12 5.8 L10.6 4.8 Z" stroke="#fde047" stroke-width="1.4" fill="#fde047"/></g>`,
+  'status.power_exhaust_block': () => `<g transform="scale(1.333333)"><path d="M12 2.8 L19.6 6 V12.6 C19.6 16.8 16.2 20.2 12 21.8 C7.8 20.2 4.4 16.8 4.4 12.6 V6 Z" fill="#7c2d12" stroke="#fdba74" stroke-width="1.6"/><path d="M12 17.5 C9.2 16 8.5 13 10.6 10.6 C11 12 12.2 11.4 12.4 9 C14.8 11 15.4 15.2 12 17.5 Z" fill="#fb923c" stroke="#fef08a" stroke-width="1"/></g>`,
+  'status.barricade': () => `<g transform="scale(1.333333)"><path d="M4 20.5 V7.5 H7.2 V10.5 H10.2 V7.5 H13.8 V10.5 H16.8 V7.5 H20 V20.5 Z" fill="#475569" stroke="#f8fafc" stroke-width="1.5" stroke-linejoin="round"/><rect x="9.6" y="14" width="4.8" height="6.5" rx="2.4" fill="#1e293b" stroke="#fbbf24" stroke-width="1.2"/></g>`,
+  'status.power_block_damage': () => `<g transform="scale(1.333333)"><path d="M12 3.2 L19 6.5 V13 C19 16.8 15.8 19.8 12 21.2 C8.2 19.8 5 16.8 5 13 V6.5 Z" fill="#991b1b" stroke="#fca5a5" stroke-width="1.5"/><path d="M12 1.6 L13.2 4.6 H10.8 Z M21.4 9.5 L18.4 10.8 V8.2 Z M2.6 9.5 L5.6 10.8 V8.2 Z M9 11.5 L15 11.5 L12 16.8 Z" fill="#fde047"/></g>`,
+  'status.exploit_weakness': () => `<g transform="scale(1.333333)"><path d="M12 2 14 8 20 10 14 13 12 21 9 14 3 12 9 9Z" fill="#b184f4" stroke="#f1d0fe" stroke-width="1.5"/><path d="m18 3 1 3 3 1-3 1-1 3-1-3-3-1 3-1Z" fill="#ffe2a2"/></g>`,
+  'status.power_eternal': () => `<g transform="scale(1.333333)"><circle cx="12" cy="12" r="8.8" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="3.2 1.8"/><polygon points="12,3.4 18.6,8.2 18.6,15.8 12,20.6 5.4,15.8 5.4,8.2" fill="#6b21a8" stroke="#f5d0fe" stroke-width="1.5" stroke-linejoin="round"/><polygon points="12,7.2 15.4,12 12,16.8 8.6,12" fill="#e879f9" stroke="#fef08a" stroke-width="1.1"/></g>`,
+  'status.power_void': () => `<g transform="scale(1.333333)"><path d="M12 2.5 L14.6 9.4 L21.5 12 L14.6 14.6 L12 21.5 L9.4 14.6 L2.5 12 L9.4 9.4 Z" fill="#c084fc" stroke="#fae8ff" stroke-width="1.3"/></g>`,
+  'status.power_ash_str': () => `<g transform="scale(1.333333)"><path d="M12 2.8 C15.2 6.8 18.2 10 18.2 14.2 A6.2 6.2 0 0 1 5.8 14.2 C5.8 10.6 8.2 8.2 9.4 6.5 C9.8 8.4 11 8.8 12 2.8 Z" fill="#b91c1c" stroke="#fdba74" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 10.2 L15 14 H13.2 V18 H10.8 V14 H9 Z" fill="#fde047"/></g>`,
+  'status.power_quarantine': () => `<g transform="scale(1.333333)"><path d="M6.5 17.5 V11.5 A5.5 5.5 0 0 1 17.5 11.5 V17.5 Z" fill="#dc2626" stroke="#fecaca" stroke-width="1.5"/><rect x="4.5" y="17.5" width="15" height="3.2" rx="1.2" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.1"/><path d="M12 2.4 V4.8 M4.4 5.8 L6.2 7.4 M19.6 5.8 L17.8 7.4" stroke="#fde047" stroke-width="1.9" stroke-linecap="round"/></g>`,
+  'status.power_counter': () => `<g transform="scale(1.333333)"><circle cx="12" cy="12" r="5.2" fill="#1e293b" stroke="#fbbf24" stroke-width="1.6"/><path d="M12 2 L13.8 6.8 H10.2 Z M12 22 L13.8 17.2 H10.2 Z M2 12 L6.8 13.8 V10.2 Z M22 12 L17.2 13.8 V10.2 Z" fill="#f97316" stroke="#fef08a" stroke-width="0.9"/><circle cx="12" cy="12" r="2" fill="#fde047"/></g>`,
+  'status.power_draw': () => `<g transform="scale(1.333333)"><path d="M5.2 19.6 C4.4 15.8 6.4 13.4 8.2 11.8 C8.4 13.4 9.4 13.2 10.2 10.6 C12.4 12.6 13.2 15.2 11.8 19.6 Z" fill="#ea580c" stroke="#fed7aa" stroke-width="1.2" stroke-linejoin="round"/><rect x="10.2" y="4.2" width="9.6" height="13.2" rx="1.7" fill="#4c1d95" stroke="#fde68a" stroke-width="1.4"/><path d="M15 13.6 V7.6 M12.8 9.8 L15 7.4 L17.2 9.8" fill="none" stroke="#fef08a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+  'status.power_tdes_gate': () => `<g transform="scale(1.333333)"><path d="M4.5 20.5 V10 A7.5 7.5 0 0 1 19.5 10 V20.5 Z" fill="#312e81" stroke="#c4b5fd" stroke-width="1.6"/><path d="M9.5 20.5 V11.5 M14.5 20.5 V11.5 M4.5 11.5 H19.5" stroke="#a78bfa" stroke-width="1.4"/><circle cx="7.2" cy="8.2" r="1.2" fill="#fde047"/><circle cx="12" cy="6.4" r="1.3" fill="#fde047"/><circle cx="16.8" cy="8.2" r="1.2" fill="#fde047"/></g>`,
+  'status.power_mana': () => `<g transform="scale(1.333333)"><path d="M12 2.8 C12 2.8 18.8 10.6 18.8 14.8 A6.8 6.8 0 0 1 5.2 14.8 C5.2 10.6 12 2.8 12 2.8 Z" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.5"/><circle cx="10.2" cy="14.5" r="1.8" fill="#bae6fd"/></g>`,
+  'status.aes_bias': () => `<g transform="scale(1.333333)"><circle cx="12" cy="12" r="8.2" fill="#4c0519" stroke="#fb7185" stroke-width="1.7"/><path d="M12 6.5 V15.5 M8.5 12.2 L12 16 L15.5 12.2" fill="none" stroke="#fda4af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+  'status.aes_loop': () => `<g transform="scale(1.333333)"><path d="M5 12 C5 8 10 8 12 12 C14 16 19 16 19 12 C19 8 14 8 12 12 C10 16 5 16 5 12 Z" fill="none" stroke="#38bdf8" stroke-width="2.1"/></g>`,
+  'status.aes_storm': () => `<g transform="scale(1.333333)"><polygon points="13.5,2.8 6.5,12.5 11.8,12.5 10.2,21.2 17.8,10.5 12.5,10.5" fill="#fde047" stroke="#38bdf8" stroke-width="1.2" stroke-linejoin="round"/></g>`,
+  'status.aes_echo': () => `<g transform="scale(1.333333)"><polygon points="8,6 13,12 8,18 3,12" fill="#0369a1" stroke="#7dd3fc" stroke-width="1.3" opacity="0.65"/><polygon points="15,5 20.5,12 15,19 9.5,12" fill="#0284c7" stroke="#fde047" stroke-width="1.6"/></g>`,
+  'status.aes_repair': () => `<g transform="scale(1.333333)"><circle cx="12" cy="12" r="8.4" fill="#14532d" stroke="#4ade80" stroke-width="1.6"/><path d="M10.2 7 H13.8 V10.2 H17 V13.8 H13.8 V17 H10.2 V13.8 H7 V10.2 H10.2 Z" fill="#86efac"/></g>`,
+  'status.aes_static': () => `<g transform="scale(1.333333)"><path d="M4 15 L9 8 L12 13 L16 6 L20 14" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="6" r="1.8" fill="#fde047"/></g>`,
+  'status.power_arch': () => `<g transform="scale(1.333333)"><rect x="4" y="4" width="6.8" height="6.8" rx="1.4" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.2"/><rect x="13.2" y="4" width="6.8" height="6.8" rx="1.4" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.2"/><rect x="4" y="13.2" width="6.8" height="6.8" rx="1.4" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.2"/><rect x="13.2" y="13.2" width="6.8" height="6.8" rx="1.4" fill="#7dd3fc" stroke="#e0f2fe" stroke-width="1.2"/></g>`,
+  'status.aes_retain_hand': () => `<g transform="scale(1.333333)"><rect x="5" y="4.5" width="14" height="15" rx="2.2" fill="#1e3a5f" stroke="#bae6fd" stroke-width="1.6"/><path d="M8.5 12 H15.5 M12 8.5 V15.5" stroke="#fde047" stroke-width="1.8" stroke-linecap="round"/></g>`,
+  'status.safety_code': () => `<g transform="scale(1.333333)"><path d="M12 2.4 L20 5.6 V12.2 C20 16.9 16.3 20.3 12 21.8 C7.7 20.3 4 16.9 4 12.2 V5.6 Z" fill="#0f172a" stroke="#38e8ff" stroke-width="1.7"/><rect x="8.4" y="11" width="7.2" height="5.6" rx="1.2" fill="#ff2a6d" stroke="#fde047" stroke-width="1.2"/><path d="M9.8 11 V9.1 A2.2 2.2 0 0 1 14.2 9.1 V11" fill="none" stroke="#fde047" stroke-width="1.5" stroke-linecap="round"/></g>`,
+  'status.invincible': () => `<g transform="scale(1.333333)"><polygon points="12,2.2 20.5,6.8 20.5,16.8 12,21.8 3.5,16.8 3.5,6.8" fill="#7c2d12" stroke="#f0d788" stroke-width="1.6"/><path d="M12 6.2 L16.2 8.8 V14.2 L12 17 L7.8 14.2 V8.8 Z" fill="#d97706" stroke="#fef3c7" stroke-width="1.2"/></g>`,
+  'status.imprint': () => `<g transform="scale(1.333333)"><circle cx="12" cy="12" r="8.2" fill="#4c0519" stroke="#fb7185" stroke-width="1.7"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fde047" stroke-width="1.6"/><circle cx="12" cy="12" r="1.7" fill="#fef08a"/><path d="M12 1.8 V5.6 M12 18.4 V22.2 M1.8 12 H5.6 M18.4 12 H22.2" stroke="#fda4af" stroke-width="1.7" stroke-linecap="round"/></g>`,
+  'status.crack': () => `<g transform="scale(1.333333)"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="#dc2626" stroke="#fecaca" stroke-width="1.5"/><path d="M8.5 11 V7.5 A3.5 3.5 0 0 1 15.5 6.5" fill="none" stroke="#fca5a5" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15.8" r="1.7" fill="#fef08a"/></g>`,
+  'status.core_protocol': () => `<g transform="scale(1.333333)"><circle cx="12" cy="12" r="9" fill="#183249" stroke="#7dd3fc" stroke-width="1.8"/><path d="m13 5-5 8h5l-2 6 6-8h-5z" fill="#fde68a"/></g>`,
+  'status.pugnacious': () => `<g transform="scale(1.333333)"><path d="M6.2 16.8c0-3.7 2.7-5.6 5.8-5.6s5.8 1.9 5.8 5.6c0 3.6-3.7 3.8-5.8 2-2.1 1.8-5.8 1.6-5.8-2Z" fill="#d97706" stroke="#fef08a" stroke-width="1.3" stroke-linejoin="round"/><g fill="#f59e0b" stroke="#fef08a" stroke-width="1.1"><circle cx="4.8" cy="10.3" r="2.1"/><circle cx="9.4" cy="6.3" r="2.2"/><circle cx="14.6" cy="6.3" r="2.2"/><circle cx="19.2" cy="10.3" r="2.1"/></g></g>`,
+  'status.hc_armor': () => `<g transform="scale(1.333333)"><path d="M12 2.4 L19.8 5.6 V12.4 C19.8 17 16.2 20.4 12 22 C7.8 20.4 4.2 17 4.2 12.4 V5.6 Z" fill="#475569" stroke="#fde68a" stroke-width="1.7"/><path d="M12 5 V19 M6.5 10.2 H17.5" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round"/></g>`,
+  'status.stolen': () => `<g transform="scale(1.333333)"><circle cx="12" cy="13.5" r="7" fill="#b45309" stroke="#fde047" stroke-width="1.6"/><path d="M8.5 6.8 L10.4 4 H13.6 L15.5 6.8 Z" fill="#d97706" stroke="#fef08a" stroke-width="1.2"/><text x="12" y="16.8" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fef08a">$</text></g>`,
+  'status.council': () => `<g transform="scale(1.333333)"><path d="M3.5 17.5 L5.5 7.5 L9.5 12 L12 5.5 L14.5 12 L18.5 7.5 L20.5 17.5 Z" fill="#d97706" stroke="#fef08a" stroke-width="1.5" stroke-linejoin="round"/><rect x="4.5" y="17.5" width="15" height="2.8" rx="1" fill="#fde047"/></g>`,
+  'status.pendulum': () => `<g transform="scale(1.333333)"><path d="M4.5 3.6 H19.5" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/><path d="M12 3.8 L15.4 15.2" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round"/><circle cx="15.8" cy="17.2" r="3.4" fill="#ca8a04" stroke="#fef08a" stroke-width="1.4"/><path d="M5.6 15.4 A7.4 7.4 0 0 0 11.2 19.8" fill="none" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="2 1.6" stroke-linecap="round"/></g>`,
+  'status.puppet_split': () => `<g transform="scale(1.333333)"><path d="M4.5 5.5 H19.5 M12 3 V8.5" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/><path d="M6.5 6 L8 18.5 M17.5 6 L16 18.5 M12 8.5 L12 16" stroke="#c084fc" stroke-width="1.4" stroke-dasharray="2 1.5"/><circle cx="8" cy="19" r="2.3" fill="#e879f9"/><circle cx="16" cy="19" r="2.3" fill="#e879f9"/></g>`,
+  'status.inquisitor': () => `<g transform="scale(1.333333)"><path d="M12 3.5 V19.5 M7.5 19.5 H16.5 M4.5 7.5 H19.5" stroke="#fde047" stroke-width="1.8" stroke-linecap="round"/><path d="M4.5 7.5 L2.5 13.5 H6.5 Z M19.5 7.5 L17.5 13.5 H21.5 Z" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.1" stroke-linejoin="round"/></g>`,
+  'status.clock_charge': () => `<g transform="scale(1.333333)"><circle cx="12" cy="12" r="8.4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/><path d="M12 6.2 V12 L16.2 14.4" fill="none" stroke="#fde047" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.4" fill="#7dd3fc"/></g>`,
+  'status.eclipse': () => `<g transform="scale(1.333333)"><circle cx="10.2" cy="12" r="6.8" fill="#f59e0b" stroke="#fef08a" stroke-width="1.4"/><path d="M14.2 5.4 A6.8 6.8 0 1 1 14.2 18.6 A5.2 5.2 0 1 0 14.2 5.4 Z" fill="#a78bfa" stroke="#ede9fe" stroke-width="1.2"/></g>`,
+
   'status.generic': (id) => `
     <defs>
       <linearGradient id="${id('a')}" x1="0" y1="0" x2="1" y2="1">
@@ -54530,78 +54866,94 @@ const LEGACY_STATUS_MAP = Object.freeze({
   str: 'status.str',
   strength: 'status.str',
   bonus_str: 'status.str',
-  next_atk: 'status.str',
-  power_blade: 'status.str',
-  power_ash_str: 'status.str',
-  pugnacious: 'status.str',
+  next_atk: 'status.next_atk',
+  power_blade: 'status.power_blade',
+  power_ash_str: 'status.power_ash_str',
+  pugnacious: 'status.pugnacious',
   dex: 'status.dex',
   dexterity: 'status.dex',
   poison: 'status.poison',
   erosion: 'status.poison',
   block: 'status.block',
-  hc_armor: 'status.block',
-  barricade: 'status.block',
-  power_blk: 'status.block',
-  power_des_pivot_block: 'status.block',
-  power_exhaust_block: 'status.block',
-  power_quarantine: 'status.block',
+  hc_armor: 'status.hc_armor',
+  barricade: 'status.barricade',
+  power_blk: 'status.power_blk',
+  power_des_pivot_block: 'status.power_blk',
+  power_exhaust_block: 'status.power_exhaust_block',
+  power_quarantine: 'status.power_quarantine',
   artifact: 'status.artifact',
-  safety_code: 'status.artifact',
+  safety_code: 'status.safety_code',
   intangible: 'status.intangible',
   ghost: 'status.intangible',
   cipher: 'status.cipher',
-  crack: 'status.cipher',
-  brute_force: 'status.cipher',
+  crack: 'status.crack',
+  brute_force: 'status.crack',
   thorns: 'status.thorns',
   player_thorns: 'status.thorns',
-  power_counter: 'status.thorns',
-  power_block_damage: 'status.thorns',
+  power_counter: 'status.power_counter',
+  power_block_damage: 'status.power_block_damage',
   regen: 'status.regen',
   player_regen: 'status.regen',
-  aes_repair: 'status.regen',
+  aes_repair: 'status.aes_repair',
   plated: 'status.plated',
   plated_armor: 'status.plated',
   metallicize: 'status.metallicize',
   ritual: 'status.ritual',
   player_ritual: 'status.ritual',
-  eclipse: 'status.ritual',
+  eclipse: 'status.eclipse',
   focus: 'status.focus',
   aes_focus: 'status.focus',
-  aes_loop: 'status.focus',
-  aes_storm: 'status.focus',
-  aes_echo: 'status.focus',
-  aes_static: 'status.focus',
-  aes_bias: 'status.weak',
-  aes_retain_hand: 'status.focus',
-  power_arch: 'status.focus',
-  power_creative_ai: 'status.focus',
-  power_mirror: 'status.focus',
-  power_flow: 'status.focus',
-  overload: 'status.focus',
-  exploit_weakness: 'status.vuln',
-  power_eternal: 'status.plated',
-  power_void: 'status.intangible',
-  power_draw: 'topbar.deck',
-  power_exhaust_draw: 'topbar.deck',
-  power_mana: 'ui.energy',
+  aes_loop: 'status.aes_loop',
+  aes_storm: 'status.aes_storm',
+  aes_echo: 'status.aes_echo',
+  aes_static: 'status.aes_static',
+  aes_bias: 'status.aes_bias',
+  aes_retain_hand: 'status.aes_retain_hand',
+  power_arch: 'status.power_arch',
+  power_creative_ai: 'status.power_creative_ai',
+  power_mirror: 'status.power_mirror',
+  power_flow: 'status.power_flow',
+  overload: 'status.overload',
+  exploit_weakness: 'status.exploit_weakness',
+  power_eternal: 'status.power_eternal',
+  power_void: 'status.power_void',
+  power_draw: 'status.power_draw',
+  power_exhaust_draw: 'status.power_exhaust_draw',
+  power_mana: 'status.power_mana',
+  power_retain: 'status.power_retain',
+  power_des_parity: 'status.power_des_parity',
+  power_tdes_gate: 'status.power_tdes_gate',
+  rsa_power_ward: 'status.rsa_power_ward',
+  rsa_power_sting: 'status.rsa_power_sting',
+  rsa_seal_pow: 'status.rsa_seal_pow',
+  rsa_power_income: 'status.rsa_power_income',
+  rsa_power_fort: 'status.rsa_power_fort',
+  rsa_power_aurora: 'status.rsa_power_aurora',
+  rsa_power_quill: 'status.rsa_power_quill',
+  rsa_dawn_cipher: 'status.rsa_dawn_cipher',
+  rsa_oath_cipher: 'status.rsa_oath_cipher',
+  coop_mark: 'status.coop_mark',
   buffer: 'status.buffer',
   aes_buffer: 'status.buffer',
-  invincible: 'status.buffer',
-  dup_card: 'ui.enchant',
-  forced_sort: 'status.weak',
+  invincible: 'status.invincible',
+  dup_card: 'status.dup_card',
+  forced_sort: 'status.forced_sort',
   archive_seal: 'status.archive_seal',
-  draw_locked: 'status.weak',
-  cheater_mode: 'status.vuln',
-  back_exposed: 'status.vuln',
-  dread_dominion: 'map.boss',
-  inquisitor: 'status.cipher',
-  clock_charge: 'status.artifact',
-  core_protocol: 'status.artifact',
-  council: 'status.ritual',
-  pendulum: 'status.ritual',
-  puppet_split: 'status.intangible',
-  imprint: 'status.vuln',
-  stolen: 'topbar.gold',
+  draw_locked: 'status.draw_locked',
+  cheater_mode: 'status.cheater_mode',
+  back_exposed: 'status.back_exposed',
+  back_attack: 'status.back_attack',
+  dread_dominion: 'status.dread_dominion',
+  ending_dominion: 'status.ending_dominion',
+  ending_dominion_code: 'status.ending_dominion_code',
+  inquisitor: 'status.inquisitor',
+  clock_charge: 'status.clock_charge',
+  core_protocol: 'status.core_protocol',
+  council: 'status.council',
+  pendulum: 'status.pendulum',
+  puppet_split: 'status.puppet_split',
+  imprint: 'status.imprint',
+  stolen: 'status.stolen',
   rift_mouth: 'status.rift_mouth',
   rift_eye: 'status.rift_eye',
   rift_hand: 'status.rift_hand',

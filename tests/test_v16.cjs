@@ -200,6 +200,75 @@ async function run() {
   await endPlayerTurn();
   assert.equal(cSeal.archiveSealTurn, 0, 'archiveSealTurn clears after affected turn ends');
   assert.equal(cSeal.hand.length, 5, 'normal draw restored after archiveSeal expires');
+
+  // 9) All status effect icons across the entire game must be 100% unique (zero generic/reused icons)
+  const usedStatusKeys = new Set();
+  for (const m of __htmlSource.matchAll(/createStatusBadge\([^,]+,\s*'([^']+)'/g)) usedStatusKeys.add(m[1]);
+  for (const m of __htmlSource.matchAll(/\b(?:e?tipIco)\('([^']+)'\)/g)) usedStatusKeys.add(m[1]);
+  assert.ok(usedStatusKeys.size >= 80, `expected >= 80 distinct status keys, got ${usedStatusKeys.size}`);
+  const seenLegacySvgs = new Map();
+  const seenOptIds = new Map();
+  const seenOptSvgs = new Map();
+  const fallbackLegacySvg = getStatusIconSVG('__nonexistent_key__');
+  const normalizeSvg = (s) => s.replace(/csoi_\d+_/g, 'csoi_X_');
+  for (const key of usedStatusKeys) {
+    const legacySvg = getStatusIconSVG(key);
+    assert.ok(legacySvg && (key === 'artifact' || legacySvg !== fallbackLegacySvg), `missing legacy status SVG for ${key}`);
+    assert.ok(!seenLegacySvgs.has(legacySvg), `duplicate legacy status SVG: ${key} vs ${seenLegacySvgs.get(legacySvg)}`);
+    seenLegacySvgs.set(legacySvg, key);
+
+    const optId = __optIcons.mapStatusKey(key);
+    assert.notEqual(optId, 'status.generic', `status key ${key} fell back to status.generic`);
+    assert.ok(optId.startsWith('status.'), `status key ${key} must map to a dedicated status.* icon, got ${optId}`);
+    assert.ok(!seenOptIds.has(optId), `duplicate opt status icon mapping: ${key} and ${seenOptIds.get(optId)} -> ${optId}`);
+    seenOptIds.set(optId, key);
+
+    const optSvg = normalizeSvg(__optIcons.render(optId, { size: 20 }));
+    assert.ok(!seenOptSvgs.has(optSvg), `duplicate rendered opt status SVG: ${key} vs ${seenOptSvgs.get(optSvg)}`);
+    seenOptSvgs.set(optSvg, key);
+  }
+  for (const rsaKey of ['cipher', 'rsa_power_ward', 'rsa_power_sting', 'rsa_seal_pow', 'rsa_power_income', 'rsa_power_fort', 'rsa_power_aurora', 'rsa_power_quill', 'rsa_dawn_cipher', 'rsa_oath_cipher']) {
+    assert.ok(usedStatusKeys.has(rsaKey), `RSA status key ${rsaKey} must be registered and used`);
+  }
+
+  // 10) RSA cards that shuffle shards into drawPile use pile-insert animation & insert exact shard count
+  const cInj = await start('RSA', 23, 'en_ar_wax', true);
+  cInj.enemies[0].hp = 500;
+  for (const [cardId, upgraded, expectedShards] of [['rsa_answer', false, 2], ['rsa_gale', false, 2], ['rsa_copy', true, 4]]) {
+    cInj.drawPile = [];
+    cInj.discardPile = [];
+    cInj.hand = [cloneCard(cardId, upgraded)];
+    cInj.energy = 3;
+    const wrapsSeen = [];
+    const origAppend = document.body.appendChild;
+    document.body.appendChild = (el) => {
+      if (el?.className?.includes('inject-card-wrap')) wrapsSeen.push(el);
+      return origAppend(el);
+    };
+    await playCard(0, -1);
+    document.body.appendChild = origAppend;
+    assert.equal(wrapsSeen.length, expectedShards, `${cardId} should animate ${expectedShards} shard inserts`);
+    const totalShards = [...cInj.drawPile, ...cInj.hand].filter(x => x.id === 'rsa_shard').length;
+    assert.equal(totalShards, expectedShards, `${cardId} should insert ${expectedShards} rsa_shard cards`);
+  }
+
+  // 11) 密文轉嫁 (rsa_address): copies cipher to another enemy when multi-target, or onto the target itself when solo
+  const cCopy = await start('RSA', 29, 'en_ar_wax', true);
+  const solo = cCopy.enemies[0];
+  solo.hp = 500;
+  solo.cipher = 10;
+  cCopy.hand = [cloneCard('rsa_address', false), cloneCard('rsa_address', true)];
+  cCopy.energy = 3;
+  await playCard(0, 0); // 50% of 10 = +5 onto solo -> 15
+  assert.equal(solo.cipher, 15, 'rsa_address solo should apply 50% copied cipher onto target');
+  await playCard(0, 0); // 100% of 15 = +15 onto solo -> 30
+  assert.equal(solo.cipher, 30, 'rsa_address+ solo should apply 100% copied cipher onto target');
+  const partner = { ...solo, uid: 'partner_copy', hp: 500, maxHp: 500, cipher: 0 };
+  cCopy.enemies.push(partner);
+  cCopy.hand = [cloneCard('rsa_address', false)];
+  await playCard(0, 0); // 50% of 30 = +15 onto partner, solo stays 30
+  assert.equal(solo.cipher, 30, 'rsa_address multi should keep source enemy cipher unchanged');
+  assert.equal(partner.cipher, 15, 'rsa_address multi should copy 50% cipher onto another enemy');
   const samples = {};
   for (const a of [0,4]) for (const route of Object.keys(ACT1_POOLS)) {
     const totals=[];
@@ -269,4 +338,12 @@ async function run() {
   }
 }
 const timeout=setTimeout(()=>{console.error('Turn failed to settle');process.exitCode=1;},30000);
-vm.runInContext('('+run.toString()+')()',env).then(()=>console.log('[PASS] v1.6')).catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>clearTimeout(timeout));
+import('../src/ui/icons/iconRegistry.js')
+  .then(({ createIconProvider }) => {
+    env.__htmlSource = html;
+    env.__optIcons = createIconProvider();
+    return vm.runInContext('('+run.toString()+')()', env);
+  })
+  .then(()=>console.log('[PASS] v1.6'))
+  .catch(e=>{console.error(e);process.exitCode=1;})
+  .finally(()=>clearTimeout(timeout));

@@ -29,8 +29,8 @@ function makeEl(id) {
   };
 }
 for (const id of [
-  'btn-set-resume', 'settings-hint', 'btn-set-save', 'btn-set-abandon',
-  'settings-modal', 'abandon-confirm-modal', 'abandon-confirm-meta',
+  'btn-set-resume', 'settings-hint', 'btn-set-backup', 'btn-set-save', 'btn-set-abandon',
+  'settings-modal', 'backup-modal', 'abandon-confirm-modal', 'abandon-confirm-meta',
   'sts-topbar', 'sts-relic-bar', 'map-overlay'
 ]) {
   elements[id] = makeEl(id);
@@ -78,6 +78,10 @@ vm.runInNewContext(slice, ctx);
 ctx.openSettingsModal();
 assert.strictEqual(elements['settings-modal'].classList.contains('open'), true, 'settings modal should open');
 assert.strictEqual(elements['btn-set-abandon'].style.display, 'block', 'abandon button visible in run');
+assert.strictEqual(elements['btn-set-backup'].style.display, 'none', 'backup button hidden during run');
+assert.strictEqual(elements['btn-set-backup'].hidden, true, 'backup button hidden attr set during run');
+ctx.openBackupModal();
+assert.strictEqual(elements['backup-modal'].classList.contains('open'), false, 'backup modal blocked during run');
 
 // Test 2: Clicking abandonRun() opens confirmation modal WITHOUT wiping save or exiting!
 ctx.abandonRun();
@@ -118,3 +122,10 @@ assert.ok(introStopped, 'exiting cancels the Lee intro');
 assert.strictEqual(ctx.G, null, 'run state cleared');
 assert.strictEqual(currentScreen, 'scr-home', 'returned to home screen');
 console.log('[PASS] Test 5: confirmAbandonRun ends run, clears save, and exits to home screen');
+
+// Test 6: On home screen (!G), settings modal restores backup button
+ctx.currentScreenId = 'scr-home';
+ctx.openSettingsModal();
+assert.strictEqual(elements['btn-set-backup'].style.display, 'block', 'backup button visible on home screen');
+assert.strictEqual(elements['btn-set-backup'].hidden, false, 'backup button hidden attr cleared on home screen');
+console.log('[PASS] Test 6: backup button shown only on home screen');

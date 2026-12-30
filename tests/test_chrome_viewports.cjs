@@ -125,14 +125,37 @@ async function checkArchive() {
   c.enemies[0].cipher = 3;
   renderCombat();
   await endPlayerTurn();
-  c.energy = 15;
-  c.hand = ['rsa_ink','rsa_bell','rsa_red','rsa_horizon','rsa_castle','rsa_aurora','rsa_moon'].map(id => cloneCard(id));
+  c.energy = 20;
+  c.hand = ['rsa_ink','rsa_bell','rsa_red','rsa_horizon','rsa_castle','rsa_aurora','rsa_moon','rsa_dawn','rsa_oath'].map(id => cloneCard(id));
   renderCombat();
-  for (let i = 0; i < 7; i++) await playCard(0, -1);
-  for (const key of ['rsa_power_ward','rsa_power_sting','rsa_seal_pow','rsa_power_income','rsa_power_fort','rsa_power_aurora','rsa_power_quill']) {
+  for (let i = 0; i < 9; i++) await playCard(0, -1);
+  const rsaBadgeSvgs = new Set();
+  for (const key of ['rsa_power_ward','rsa_power_sting','rsa_seal_pow','rsa_power_income','rsa_power_fort','rsa_power_aurora','rsa_power_quill','rsa_dawn_cipher','rsa_oath_cipher']) {
     const b = document.querySelector(`#hero-badges .mini-badge[data-icon-key="${key}"] svg`);
     check(b && b.getBoundingClientRect().width > 0 && b.getBoundingClientRect().height > 0, 'power badge ' + key);
+    check(b && !b.innerHTML.includes('polygon points="16,3 27,16 16,29 5,16"'), key + ' uses dedicated icon instead of status.generic');
+    if (b) rsaBadgeSvgs.add(b.innerHTML.replace(/csoi_\d+_/g, 'csoi_X_'));
   }
+  check(rsaBadgeSvgs.size === 9, 'all 9 RSA hero status badges render distinct SVGs');
+  c.hand = [cloneCard('rsa_answer')];
+  c.energy = 3;
+  const drawBefore = c.drawPile.length;
+  const answerPromise = playCard(0, -1);
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  const injWraps = document.querySelectorAll('.inject-card-wrap');
+  check(injWraps.length === 2 && !!document.querySelector('.inject-card-wrap .idp-draw'), 'rsa_answer triggers pile-insert animation');
+  await answerPromise;
+  check(c.drawPile.length === drawBefore + 2 && document.querySelectorAll('.inject-card-wrap').length === 0, 'rsa_answer completes pile insert and cleans up');
+  // Verify hand-full injectStatusCard overflows visually to discard pile
+  c.hand = Array.from({ length: HAND_LIMIT }, () => cloneCard('rsa_guard'));
+  renderCombat();
+  const discBefore = c.discardPile.length;
+  const fullHandInj = injectStatusCard('st_wep', 'hand', document.getElementById('hero-unit'), actionToken);
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  const fullPill = document.querySelector('.inject-card-wrap .inject-dest-pill');
+  check(fullPill && fullPill.classList.contains('idp-discard') && fullPill.textContent.includes('棄牌堆'), 'full-hand inject switches pill to discard pile');
+  await fullHandInj;
+  check(c.discardPile.length === discBefore + 1 && c.hand.length === HAND_LIMIT && document.querySelectorAll('.inject-card-wrap').length === 0, 'full-hand inject lands in discard pile and cleans up');
   c.archiveSealTurn = 1;
   renderCombat();
   const sealBadgeEl = document.querySelector('#hero-badges .mini-badge[data-icon-key="archive_seal"]');
