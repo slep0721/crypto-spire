@@ -112,7 +112,7 @@ async function checkArchive() {
   c.hand = [cloneCard('rsa_key')];
   renderCombat();
   await playCard(0,0);
-  check(c.enemies[0].cipher === 3 && c.enemies[0].hp === c.enemies[0].maxHp - 5, 'attack + cipher');
+  check(c.enemies[0].cipher === GAME_DATA.cards.rsa_key.cipher && c.enemies[0].hp === c.enemies[0].maxHp - GAME_DATA.cards.rsa_key.damage, 'attack + cipher');
   const cipherBar = document.querySelector(`#enemy-${c.enemies[0].uid} .unit-hp-cipher.show`);
   check(cipherBar && cipherBar.getBoundingClientRect().width > 0, 'cipher hp bar visible');
   const cipherBadge = document.querySelector(`#enemy-${c.enemies[0].uid} .mini-badge[data-icon-key="cipher"] svg`);
@@ -133,6 +133,18 @@ async function checkArchive() {
     const b = document.querySelector(`#hero-badges .mini-badge[data-icon-key="${key}"] svg`);
     check(b && b.getBoundingClientRect().width > 0 && b.getBoundingClientRect().height > 0, 'power badge ' + key);
   }
+  c.archiveSealTurn = 1;
+  renderCombat();
+  const sealBadgeEl = document.querySelector('#hero-badges .mini-badge[data-icon-key="archive_seal"]');
+  const sealSvg = sealBadgeEl?.querySelector('svg');
+  check(sealBadgeEl && sealBadgeEl.classList.contains('mb-archive-seal') && sealBadgeEl.textContent.includes('-1') && sealSvg && sealSvg.getBoundingClientRect().width > 0 && sealSvg.getBoundingClientRect().height > 0, 'archive_seal hero badge visible');
+  check(!sealSvg.innerHTML.includes('polygon points="16,3 27,16 16,29 5,16"'), 'archive_seal uses dedicated icon instead of status.generic');
+  showHeroHoverInfo(document.getElementById('hero-unit'), false);
+  check(document.getElementById('sts-info-popup').textContent.includes('封頁'), 'archive_seal hero hover info');
+  hideInfoPopup();
+  c.archiveSealTurn = 0;
+  renderCombat();
+  check(!document.querySelector('#hero-badges .mini-badge[data-icon-key="archive_seal"]'), 'archive_seal hero badge cleared');
   const enemy = c.enemies[0];
   const unit = document.getElementById('enemy-' + enemy.uid);
   const sprite = unit.querySelector(':scope > svg');
@@ -152,10 +164,26 @@ async function checkArchive() {
     }
   }
   unit.querySelector(':scope > svg').replaceWith(sprite);
+
+  // Act 3 void dimension must restore the original SVG backdrop & Rift Gatekeeper bespoke debuff icons.
   G.endingMode = true;
+  G.act = 3;
+  G.floor = 3;
+  await startCombatFromSnapshot(createEncounterRoomData('rift_boss', 3));
+  const voidSvg = document.querySelector('#scr-combat .dungeon-scene.theme-void > .dungeon-bg-svg-void');
+  check(voidSvg && getComputedStyle(voidSvg).display === 'block' && voidSvg.getBoundingClientRect().width > 0, 'Act 3 void SVG backdrop visible');
+  check(document.getElementById('cs-opt-stage-host')?.hidden === true && !document.body.classList.contains('cs-opt-stage-active'), 'Act 3 hides canvas stage');
+  const heroSvgVoid = document.querySelector('#hero-sprite svg');
+  check(heroSvgVoid && getComputedStyle(heroSvgVoid).visibility === 'visible', 'Act 3 hero SVG visible');
+  check(CSOpt.icons.mapStatusKey('rift_mouth') === 'status.rift_mouth'
+    && CSOpt.icons.mapStatusKey('rift_eye') === 'status.rift_eye'
+    && CSOpt.icons.mapStatusKey('rift_hand') === 'status.rift_hand', 'rift status icons map to bespoke keys');
+  const riftMouthSvg = document.querySelector('#hero-badges .mini-badge[data-icon-key="rift_mouth"] svg');
+  check(riftMouthSvg && riftMouthSvg.getBoundingClientRect().width >= 17 && riftMouthSvg.innerHTML.includes('#ff2a6d'), 'rift_mouth bespoke icon rendered');
+
   G.act = 2;
-  c.kind = 'final_boss';
-  c.enemies[0].hp = 0;
+  G.combat.kind = 'final_boss';
+  G.combat.enemies[0].hp = 0;
   winCombat();
   const room = document.getElementById('dev-room');
   check(room.open, 'Lee choice');

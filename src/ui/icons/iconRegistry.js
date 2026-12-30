@@ -261,6 +261,62 @@ const ICON_BUILDERS = {
     <path d="M16 6.4 L24.2 10.2 V17.8 C24.2 21.8 20.6 24.4 16 25.8 C11.4 24.4 7.8 21.8 7.8 17.8 V10.2 Z" fill="url(#${id('a')})" stroke="${BRONZE}" stroke-width="1.5" stroke-linejoin="round"/>
     <path d="M16 10.4 L20.2 16 L16 21.6 L11.8 16 Z" fill="${PARCH}" stroke="${INK}" stroke-width="1.2"/>`,
 
+  'status.archive_seal': (id) => `
+    <defs>
+      <linearGradient id="${id('a')}" x1="0" y1="0" x2="0.8" y2="1">
+        <stop offset="0%" stop-color="#fff8e6"/>
+        <stop offset="56%" stop-color="#e8d4aa"/>
+        <stop offset="100%" stop-color="#bfa06a"/>
+      </linearGradient>
+      <linearGradient id="${id('b')}" x1="0" y1="0" x2="1" y2="0.4">
+        <stop offset="0%" stop-color="#e9d5ff"/>
+        <stop offset="48%" stop-color="${PLUM}"/>
+        <stop offset="100%" stop-color="${PLUM_DEEP}"/>
+      </linearGradient>
+      <radialGradient id="${id('c')}" cx="38%" cy="32%" r="66%">
+        <stop offset="0%" stop-color="#ff8596"/>
+        <stop offset="52%" stop-color="${CRIMSON}"/>
+        <stop offset="100%" stop-color="${CRIMSON_DEEP}"/>
+      </radialGradient>
+    </defs>
+    <path d="M6.2 2.8 H19.6 L25.4 8.6 V28.4 H6.2 Z" fill="url(#${id('a')})" stroke="${INK}" stroke-width="2.1" stroke-linejoin="round"/>
+    <path d="M19.6 2.8 V8.6 H25.4" fill="#d4b882" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M9.8 9.2 H16.8 M9.8 12.8 H14.4" stroke="#7c6343" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M6.2 22.8 L25.4 11.4 V16.2 L6.2 27.2 Z" fill="url(#${id('b')})" stroke="${INK}" stroke-width="1.7" stroke-linejoin="round"/>
+    <circle cx="15.8" cy="18" r="6.8" fill="url(#${id('c')})" stroke="${INK}" stroke-width="2"/>
+    <circle cx="15.8" cy="18" r="4.7" fill="none" stroke="#fde68a" stroke-width="1.1" opacity="0.78"/>
+    <path d="M12.5 18 H19.1" stroke="#fffbeb" stroke-width="2.7" stroke-linecap="round"/>`,
+
+  'status.rift_mouth': () => `
+    <g transform="scale(1.333333)">
+      <path d="M12 1.5 L13.6 5.4 L21.2 12 L13.6 18.6 L12 22.5 L10.4 18.6 L2.8 12 L10.4 5.4 Z" fill="#090511" stroke="#ff2a6d" stroke-width="1.5" transform="translate(0.6,0)"/>
+      <path d="M12 1.5 L13.6 5.4 L21.2 12 L13.6 18.6 L12 22.5 L10.4 18.6 L2.8 12 L10.4 5.4 Z" fill="none" stroke="#67e8f9" stroke-width="1.3" transform="translate(-0.6,0)"/>
+      <path d="M5.2 11.4 L8.4 8.2 L12 7 L15.6 8.2 L18.8 11.4 L16 10.6 L14.5 12.6 L12.8 9.6 L12 12.8 L11.2 9.6 L9.5 12.6 L8 10.6 Z" fill="#090511" stroke="#ffffff" stroke-width="0.9"/>
+      <path d="M5.2 12.6 L8.4 15.8 L12 17 L15.6 15.8 L18.8 12.6 L16 13.4 L14.5 11.4 L12.8 14.4 L12 11.2 L11.2 14.4 L9.5 11.4 L8 13.4 Z" fill="#090511" stroke="#ffffff" stroke-width="0.9"/>
+    </g>`,
+
+  'status.rift_eye': () => `
+    <g transform="scale(1.333333)">
+      <path d="M12 1.5 L13.2 6.8 L22.2 12 L13.2 17.2 L12 22.5 L10.8 17.2 L1.8 12 L10.8 6.8 Z" fill="#090511" stroke="#ff2a6d" stroke-width="1.5" transform="translate(0.7,0)"/>
+      <path d="M12 1.5 L13.2 6.8 L22.2 12 L13.2 17.2 L12 22.5 L10.8 17.2 L1.8 12 L10.8 6.8 Z" fill="none" stroke="#67e8f9" stroke-width="1.3" transform="translate(-0.7,0)"/>
+      <polygon points="12,6.4 16.2,12 12,17.6 7.8,12" fill="#67e8f9" stroke="#ffffff" stroke-width="1"/>
+      <polygon points="12,7.2 13.6,10.2 11,12 13.3,13.8 12,16.8 10.6,13.8 12.9,12 10.7,10.2" fill="#090511"/>
+    </g>`,
+
+  'status.rift_hand': () => `
+    <g transform="scale(1.333333)">
+      <g transform="translate(0.6,0)" fill="none" stroke="#ff2a6d" stroke-width="1.4" stroke-linejoin="round">
+        <path d="M9.6 18.8 L10.4 22.2 L12 20.8 L13.6 22.2 L14.4 18.8 L15.8 14.2 L14 11.6 L10 11.6 L8.2 14.2 Z"/>
+        <path d="M8.6 15.8 L4.2 12.8 L3.2 10.2 M9.2 12 L6.4 6.2 L4.8 4.4 M11.6 11.6 L11.4 3.4 L10.2 2 M13.8 12 L16.2 4.8 L15.8 3.2 M15.4 13.8 L19.4 9.2 L19.8 7"/>
+      </g>
+      <path d="M9.6 18.8 L10.4 22.2 L12 20.8 L13.6 22.2 L14.4 18.8 L15.8 14.2 L14 11.6 L10 11.6 L8.2 14.2 Z" fill="#090511" stroke="#67e8f9" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M8.6 15.8 C6.4 15.2 4.4 13.6 3.6 10.6 C3.2 9.4 2.8 8.8 2.4 8.4 C4.2 8.8 5.4 10 6.2 11.8 L8.6 13.6 Z" fill="#090511" stroke="#ffffff" stroke-width="1.1"/>
+      <path d="M9.2 12.2 C7.8 9.2 6.8 6.8 5.4 4.2 C7.2 4.6 8.4 6 9.2 8 L10.6 11.6 Z" fill="#090511" stroke="#ffffff" stroke-width="1.1"/>
+      <path d="M11.2 11.6 C10.8 8.2 10.8 5.2 10.2 2.2 C12 2.8 12.8 4.4 13 6.8 L13 11.6 Z" fill="#090511" stroke="#ffffff" stroke-width="1.1"/>
+      <path d="M13.6 12 C14.6 9 15.4 6.6 15.8 3.6 C17.2 4.4 17.6 6 17 8.4 L15.2 12.4 Z" fill="#090511" stroke="#ffffff" stroke-width="1.1"/>
+      <path d="M15.4 13.8 C17 11.6 18.6 9.8 19.6 7 C20.6 8 20.6 9.6 19.8 11.4 L16.2 15.4 Z" fill="#090511" stroke="#ffffff" stroke-width="1.1"/>
+    </g>`,
+
   'status.generic': (id) => `
     <defs>
       <linearGradient id="${id('a')}" x1="0" y1="0" x2="1" y2="1">
@@ -1162,6 +1218,7 @@ const LEGACY_STATUS_MAP = Object.freeze({
   invincible: 'status.buffer',
   dup_card: 'ui.enchant',
   forced_sort: 'status.weak',
+  archive_seal: 'status.archive_seal',
   draw_locked: 'status.weak',
   cheater_mode: 'status.vuln',
   back_exposed: 'status.vuln',
@@ -1174,9 +1231,9 @@ const LEGACY_STATUS_MAP = Object.freeze({
   puppet_split: 'status.intangible',
   imprint: 'status.vuln',
   stolen: 'topbar.gold',
-  rift_mouth: 'status.vuln',
-  rift_eye: 'status.weak',
-  rift_hand: 'status.frail',
+  rift_mouth: 'status.rift_mouth',
+  rift_eye: 'status.rift_eye',
+  rift_hand: 'status.rift_hand',
   // Intent mappings
   attack: 'intent.attack',
   defend: 'intent.defend',

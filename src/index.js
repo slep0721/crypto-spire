@@ -126,7 +126,8 @@ function bootstrap() {
   /** @param {import('./bridge/contracts.js').LayoutState} [measured] */
   function syncStage(measured) {
     const screen = legacyScreen();
-    const active = mounted && screen === 'scr-combat' && !!legacyRun()?.combat;
+    const theme = typeof getActiveSceneTheme === 'function' ? getActiveSceneTheme() : 'corridor';
+    const active = mounted && screen === 'scr-combat' && !!legacyRun()?.combat && theme !== 'void';
     host.hidden = !active;
     document.body.classList.toggle('cs-opt-stage-active', active);
     if (!mounted) return;
@@ -134,7 +135,7 @@ function bootstrap() {
       // LayoutBridge already publishes the measured state. A combat commit
       // consumes it and resizes the backing store once.
       if (active && !measured) layout.measure();
-      bridge.syncFromLegacy(screen);
+      bridge.syncFromLegacy(screen, { stageActive: active });
     } catch (error) { fallback(error); }
   }
 

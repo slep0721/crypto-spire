@@ -364,8 +364,11 @@ renderHand = () => {};
   assert.strictEqual(leeCycle.normal.turns[1].right.hits, 3, 'Right T2 Skewer 3 hits');
   assert.strictEqual(leeCycle.normal.turns[2].left.blk, 18, 'Left T3 Smash self block=18');
   assert.strictEqual(leeCycle.normal.turns[2].right.allAllyStr, 2, 'Right T3 Piercer allAllyStr=2');
-  assert.deepEqual(leeCycle.dread.turns[0].right.statusList, ['st_corrupt', 'st_corrupt'], 'Dread Right T1 injects 2 st_corrupt');
-  assert.strictEqual(leeCycle.dread.turns[0].right.statusDest, 'drawTop', 'Dread Right T1 injects to drawTop');
+  assert.deepEqual(leeCycle.dread.turns[0].right.statusList, [
+    { id: 'st_corrupt', dest: 'draw' },
+    { id: 'st_corrupt', dest: 'discard' }
+  ], 'Dread Right T1 injects 1 st_corrupt to draw and 1 to discard');
+  assert.strictEqual(leeCycle.dread.turns[0].right.statusDest, 'discard', 'Dread Right T1 fallback dest=discard');
   assert.strictEqual(leeCycle.dread.turns[1].left.frail, 1, 'Dread Left T2 also applies frail');
 
   // 5. Boss animations for Archive bosses (ar_mirror, ar_dial, ar_author)
@@ -404,6 +407,66 @@ renderHand = () => {};
   assert.strictEqual(enemyAnimCheck.total, 52, 'Expected 52 non-boss enemies');
   assert.deepEqual(enemyAnimCheck.missing, [], 'All 52 non-boss enemies must have animations');
   assert.strictEqual(enemyAnimCheck.mingenExcluded, true, '名恩獵手 must be excluded from new enemy animations');
+
+  // 7. Bespoke Lee Left & Right Hand 6-move animations (including cross-arena duo links)
+  const leeFxCheckPromise = vm.runInContext(`(async () => {
+    const heroEl = document.getElementById('hero-unit');
+    const leftEl = document.getElementById('enemy-lee_l_test');
+    const rightEl = document.getElementById('enemy-lee_r_test');
+    leftEl.getBoundingClientRect = () => ({ left: 80, top: 200, width: 140, height: 150 });
+    heroEl.getBoundingClientRect = () => ({ left: 560, top: 210, width: 130, height: 150 });
+    rightEl.getBoundingClientRect = () => ({ left: 1020, top: 200, width: 140, height: 150 });
+    const leftEn = { uid: 'lee_l_test', behavior: 'lee_left', art: 'lee_left', flank: 'left', hp: 82 };
+    const rightEn = { uid: 'lee_r_test', behavior: 'lee_right', art: 'lee_right', flank: 'right', hp: 90 };
+    G.combat = { enemies: [leftEn, rightEn] };
+    const lastBodyHtml = () => document.body.children[document.body.children.length - 1]?.innerHTML || '';
+
+    const fxQuake = beginEnemyActionAnimation(leftEn, { cat: 'attack', hits: 1, skillName: '左手・震擊', weak: 1, frail: 1 }, heroEl, leftEl);
+    const quakeHtml = lastBodyHtml();
+    await fxQuake.finish(true);
+
+    const fxCrush = beginEnemyActionAnimation(leftEn, { cat: 'attack', hits: 1, nuke: true, skillName: '左手・重壓', blk: 18 }, heroEl, leftEl);
+    const crushHtml = lastBodyHtml();
+    const crushBody = fxCrush.bodyAnim;
+    await fxCrush.finish(true);
+
+    const fxScorch = beginEnemyActionAnimation(rightEn, { cat: 'attack', hits: 2, skillName: '右手・灼刺' }, heroEl, rightEl);
+    const scorchHtml = lastBodyHtml();
+    await fxScorch.finish(true);
+
+    const fxFlurry = beginEnemyActionAnimation(rightEn, { cat: 'attack', hits: 3, nuke: true, skillName: '右手・連穿' }, heroEl, rightEl);
+    const flurryHtml = lastBodyHtml();
+    await fxFlurry.finish(true);
+
+    let fortifyHtml = '';
+    const p1 = playEnemySkillEffect(leftEn, { cat: 'defend', allAllyBlock: 12, skillName: '左手・固守' }, leftEl, actionToken, leftEl);
+    fortifyHtml = lastBodyHtml();
+    await p1;
+
+    let arrayHtml = '';
+    const p2 = playEnemySkillEffect(rightEn, { cat: 'buff', allAllyStr: 2, skillName: '右手・貫心陣' }, rightEl, actionToken, rightEl);
+    arrayHtml = lastBodyHtml();
+    await p2;
+
+    return {
+      quakeHasClass: quakeHtml.includes('efx-lee-quake'),
+      crushHasClass: crushHtml.includes('efx-lee-crush') && crushHtml.includes('efx-lee-self-gleam'),
+      crushBody,
+      scorchHasClass: scorchHtml.includes('efx-lee-scorch') && scorchHtml.includes('CORRUPT'),
+      flurryHasClass: flurryHtml.includes('efx-lee-flurry') && flurryHtml.includes('efx-lee-starburst'),
+      fortifyHasLink: fortifyHtml.includes('efx-lee-link') && fortifyHtml.includes('efx-lee-partner-fx'),
+      arrayHasLink: arrayHtml.includes('efx-lee-link') && arrayHtml.includes('efx-lee-partner-fx')
+    };
+  })()`, ctx);
+  await runClockUntilIdle();
+  const leeFxCheck = await leeFxCheckPromise;
+  assert.strictEqual(leeFxCheck.quakeHasClass, true, 'Left T2 Quake must render efx-lee-quake');
+  assert.strictEqual(leeFxCheck.crushHasClass, true, 'Left T3 Crush must render efx-lee-crush + self-gleam');
+  assert.strictEqual(leeFxCheck.crushBody, 'ea-act-slam', 'Left T3 Crush must use ea-act-slam body anim');
+  assert.strictEqual(leeFxCheck.scorchHasClass, true, 'Right T1 Scorch must render efx-lee-scorch + CORRUPT glyphs');
+  assert.strictEqual(leeFxCheck.flurryHasClass, true, 'Right T2 Flurry must render efx-lee-flurry + efx-lee-starburst');
+  assert.strictEqual(leeFxCheck.fortifyHasLink, true, 'Left T1 Fortify must render cross-arena duo shield link');
+  assert.strictEqual(leeFxCheck.arrayHasLink, true, 'Right T3 Array must render cross-arena duo power link');
 
   console.log('ALL CONTENT & ANIMATION CHECKS PASSED!');
 })().catch(err => {

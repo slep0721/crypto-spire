@@ -111,5 +111,30 @@ assert.strictEqual(room.enemies[0].riftPhase, 'mouth');
   assert(!html.includes('act3BossPair'), 'Unused Act 3 dual-boss act3BossPair code must be removed');
   assert(!html.includes("kind === 'elite' && G.act === 3"), 'Unused Act 3 dual-boss encounter branch must be removed');
 
+  // Verify Act 3 rift_boss post-battle rewards: no 30% HP heal, exactly 1 potion in loot
+  const riftRewards = vm.runInContext(`(() => {
+    let capturedLoot = null;
+    G = {
+      hero: GAME_DATA.heroes.DES, hp: 40, maxHp: 80, act: 3, ascension: 0, dreadMode: false, endingMode: true,
+      floor: 3, lamentCharges: 0, map: buildFinalEndingMap(), relics: [], deck: GAME_DATA.heroes.DES.starterDeck.map(cloneCard),
+      potions: [null, null], potionChance: 100, battlesWon: 0, bossesDefeated: 0, gold: 100,
+      combat: { kind: 'rift_boss', enemies: [{ id: 'en_rift_gatekeeper', hp: 0 }], aesRepair: 0 }
+    };
+    const origOpenLoot = openLootScreen;
+    openLootScreen = (payload) => { capturedLoot = payload; };
+    updateTopBar = () => {};
+    showFsToast = () => {};
+    winCombat();
+    openLootScreen = origOpenLoot;
+    return {
+      hpAfterWin: G.hp,
+      potionCount: (capturedLoot?.items || []).filter(i => i.type === 'potion').length,
+      relicCount: (capturedLoot?.items || []).filter(i => i.type === 'relic').length
+    };
+  })()`, ctx);
+  assert.strictEqual(riftRewards.hpAfterWin, 40, 'Act 3 rift_boss win must NOT heal 30% HP');
+  assert.strictEqual(riftRewards.potionCount, 1, 'Act 3 rift_boss loot must award exactly 1 potion');
+  assert.strictEqual(riftRewards.relicCount, 3, 'Act 3 rift_boss loot must still award 3 relics');
+
   console.log('ALL ACT 3 5-FLOOR ROUTE TESTS PASSED:', room.enemies.map(e => `${e.name}(${e.hp}HP)`).join(' + '));
 })().catch(err => { console.error(err); process.exit(1); });

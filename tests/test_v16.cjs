@@ -188,6 +188,18 @@ async function run() {
     assert.equal(cSmoke.playedThisTurn,playedBefore+1,card.id);
     assert.ok(Number.isFinite(cSmoke.energy+cSmoke.block+tSmoke.hp+(tSmoke.cipher||0)),card.id);
   }
+
+  // 8) Forgotten Archive "封頁" (draw -1) status icon & lifecycle
+  const cSeal = await start('DES', 19, 'en_ar_eye', true);
+  assert.equal(cSeal.enemies[0].intent.archiveSeal, true, 'ar_eye turn 1 should intend archiveSeal');
+  assert.notEqual(getStatusIconSVG('archive_seal'), getStatusIconSVG('artifact'), 'archive_seal must have dedicated SVG');
+  await endPlayerTurn();
+  assert.equal(cSeal.archiveSeal, 0, 'archiveSeal consumed on draw');
+  assert.equal(cSeal.archiveSealTurn, 1, 'archiveSealTurn stays visible during affected player turn');
+  assert.equal(cSeal.hand.length, 4, 'archiveSeal reduces next turn draw by 1');
+  await endPlayerTurn();
+  assert.equal(cSeal.archiveSealTurn, 0, 'archiveSealTurn clears after affected turn ends');
+  assert.equal(cSeal.hand.length, 5, 'normal draw restored after archiveSeal expires');
   const samples = {};
   for (const a of [0,4]) for (const route of Object.keys(ACT1_POOLS)) {
     const totals=[];

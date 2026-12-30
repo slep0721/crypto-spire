@@ -1853,6 +1853,7 @@ body.fast-mode .lee-skill-cutin { --cutin-dur: 0.78s; }
   border-top: 2.5px solid #e8c76e; border-bottom: 2.5px solid #e8c76e;
   box-shadow: 0 0 42px rgba(204, 36, 68, 0.55);
   display: flex; align-items: center; justify-content: center; gap: clamp(14px, 3vw, 38px);
+  will-change: transform;
   animation: leeBandSlide var(--cutin-dur, 1.38s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 .lee-skill-cutin.tone-awaken .lee-cutin-band {
@@ -1861,6 +1862,7 @@ body.fast-mode .lee-skill-cutin { --cutin-dur: 0.78s; }
 }
 .lee-cutin-portrait {
   height: clamp(110px, 30vh, 230px); width: auto; flex-shrink: 0;
+  will-change: transform, opacity;
   animation: leePortraitRush var(--cutin-dur, 1.38s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 .lee-cutin-copy { text-align: left; max-width: min(560px, 64vw); }
@@ -3166,13 +3168,37 @@ html.android-low-power :is(
 /* Act 2 & Event Elites (3 arts) */
 .enemy-unit[data-art="lee_left"] > svg {
   transform-origin: center center;
-  animation: eaIdleLeeLeft 2.8s ease-in-out infinite;
-  filter: drop-shadow(0 0 10px rgba(167, 139, 250, 0.42));
+  animation: eaIdleLeeLeft 2.7s ease-in-out infinite;
+  filter: drop-shadow(0 0 12px rgba(167, 139, 250, 0.56));
+}
+.enemy-unit[data-art="lee_left"] > svg .lee-l-orbit {
+  transform-origin: 74px 76px;
+  animation: leeLeftOrbit 11s linear infinite;
+}
+.enemy-unit[data-art="lee_left"] > svg .lee-l-shards {
+  transform-origin: 74px 76px;
+  animation: leeLeftShards 2.7s ease-in-out infinite;
+}
+.enemy-unit[data-art="lee_left"] > svg .lee-l-core {
+  transform-origin: 74px 80px;
+  animation: leeLeftCorePulse 2.1s ease-in-out infinite;
 }
 .enemy-unit[data-art="lee_right"] > svg {
   transform-origin: center center;
-  animation: eaIdleLeeRight 2.1s ease-in-out infinite;
-  filter: drop-shadow(0 0 10px rgba(251, 113, 133, 0.42));
+  animation: eaIdleLeeRight 1.95s ease-in-out infinite;
+  filter: drop-shadow(0 0 12px rgba(251, 113, 133, 0.58));
+}
+.enemy-unit[data-art="lee_right"] > svg .lee-r-aura {
+  transform-origin: 82px 84px;
+  animation: leeRightAura 1.55s ease-in-out infinite;
+}
+.enemy-unit[data-art="lee_right"] > svg .lee-r-core {
+  transform-origin: 82px 88px;
+  animation: leeRightCorePulse 1.3s ease-in-out infinite;
+}
+.enemy-unit[data-art="lee_right"] > svg .lee-r-sparks {
+  transform-origin: 82px 84px;
+  animation: leeRightSparks 1.95s ease-in-out infinite;
 }
 .enemy-unit[data-art="black_poodle"] > svg {
   animation: eaIdlePoodle 1.55s ease-in-out infinite;
@@ -3328,14 +3354,41 @@ html.android-low-power :is(
   50%      { transform: translate3d(0, -6px, 0) rotate(1.5deg) scale3d(1.025, 1.025, 1); }
 }
 @keyframes eaIdleLeeLeft {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(-1.5deg) scale3d(1, 1, 1); }
-  50%      { transform: translate3d(2px, -6px, 0) rotate(1.5deg) scale3d(1.03, 1.03, 1); }
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-1.8deg) scale3d(1, 1, 1); }
+  50%      { transform: translate3d(3px, -8px, 0) rotate(1.8deg) scale3d(1.035, 1.035, 1); }
+}
+@keyframes leeLeftOrbit {
+  0%   { transform: rotate(0deg); opacity: 0.52; }
+  50%  { transform: rotate(180deg); opacity: 0.88; }
+  100% { transform: rotate(360deg); opacity: 0.52; }
+}
+@keyframes leeLeftShards {
+  0%, 100% { transform: translate3d(0, 0, 0) scale3d(1, 1, 1); opacity: 0.72; }
+  50%      { transform: translate3d(0, -4px, 0) scale3d(1.06, 1.06, 1); opacity: 1; }
+}
+@keyframes leeLeftCorePulse {
+  0%, 100% { transform: scale3d(0.95, 0.95, 1); opacity: 0.78; }
+  50%      { transform: scale3d(1.09, 1.09, 1); opacity: 1; }
 }
 @keyframes eaIdleLeeRight {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(1deg); }
-  30%      { transform: translate3d(-2px, -5px, 0) rotate(-2.5deg) scale3d(1.025, 1.025, 1); }
-  60%      { transform: translate3d(1px, -3px, 0) rotate(2deg); }
-  74%      { transform: translate3d(-3px, -4px, 0) rotate(-3deg); }
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(1.2deg) scale3d(1, 1, 1); }
+  26%      { transform: translate3d(-4px, -6px, 0) rotate(-3deg) scale3d(1.035, 1.02, 1); }
+  54%      { transform: translate3d(2px, -3px, 0) rotate(2.2deg) scale3d(1.01, 1.03, 1); }
+  74%      { transform: translate3d(-5px, -5px, 0) rotate(-3.4deg) scale3d(1.04, 0.99, 1); }
+}
+@keyframes leeRightAura {
+  0%, 100% { transform: scale3d(0.96, 0.96, 1); opacity: 0.42; }
+  45%      { transform: scale3d(1.08, 1.08, 1); opacity: 0.92; }
+}
+@keyframes leeRightCorePulse {
+  0%, 100% { transform: scale3d(0.92, 0.96, 1); opacity: 0.82; }
+  40%      { transform: scale3d(1.14, 1.1, 1); opacity: 1; }
+  70%      { transform: scale3d(0.98, 1.02, 1); opacity: 0.9; }
+}
+@keyframes leeRightSparks {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.6; }
+  40%      { transform: translate3d(-5px, -3px, 0); opacity: 1; }
+  75%      { transform: translate3d(-2px, 2px, 0); opacity: 0.85; }
 }
 @keyframes eaIdlePoodle {
   0%, 100% { transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
@@ -3954,6 +4007,67 @@ html.android-low-power :is(
   height: 148px;
   animation: efxSkillRise var(--fx-d, 400ms) var(--fx-delay, 0ms) ease-out both;
 }
+/* Bespoke Lee Left/Right Hand VFX classes */
+.efx-lee-quake {
+  width: 184px;
+  height: 184px;
+  animation: efxLeeQuakeWave var(--fx-d, 410ms) var(--fx-delay, 0ms) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.efx-lee-crush {
+  width: 196px;
+  height: 196px;
+  animation: efxLeeCrushSlam var(--fx-d, 440ms) var(--fx-delay, 0ms) cubic-bezier(0.14, 0.96, 0.28, 1) both;
+}
+.efx-lee-scorch {
+  width: 210px;
+  height: 108px;
+  animation: efxLeeScorchSlash var(--fx-d, 340ms) var(--fx-delay, 0ms) cubic-bezier(0.12, 1, 0.26, 1) both;
+}
+.efx-lee-flurry {
+  width: 230px;
+  height: 82px;
+  animation: efxLeeFlurryPierce var(--fx-d, 285ms) var(--fx-delay, 0ms) cubic-bezier(0.1, 1, 0.22, 1) both;
+}
+.efx-lee-starburst {
+  width: 204px;
+  height: 204px;
+  animation: efxLeeStarburst var(--fx-d, 380ms) var(--fx-delay, 0ms) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.efx-lee-link {
+  position: absolute;
+  left: var(--sx, 0px);
+  top: var(--sy, 0px);
+  width: var(--len, 320px);
+  height: var(--bw, 10px);
+  margin-top: calc(var(--bw, 10px) * -0.5);
+  border-radius: 999px;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--c1, #a78bfa), #fff 48%, var(--c2, #fb7185));
+  box-shadow: 0 0 18px var(--c1, #a78bfa), 0 0 32px var(--c2, #fb7185);
+  animation: efxLeeLinkPulse var(--fx-d, 540ms) var(--fx-delay, 0ms) cubic-bezier(0.18, 1, 0.32, 1) both;
+}
+.efx-lee-partner-fx {
+  position: absolute;
+  left: var(--px, 50%);
+  top: var(--py, 50%);
+  width: 0;
+  height: 0;
+}
+.efx-lee-partner-fx > svg,
+.efx-lee-partner-fx > i {
+  position: absolute;
+  display: block;
+  overflow: visible;
+  transform-origin: center center;
+}
+.efx-lee-self-gleam {
+  position: absolute;
+  left: var(--ox, 50%);
+  top: var(--oy, 50%);
+  width: 158px;
+  height: 158px;
+  animation: efxSkillDome var(--fx-d, 440ms) var(--fx-delay, 0ms) ease-out both;
+}
 .efx-skill-wave {
   width: 176px;
   height: 176px;
@@ -4325,6 +4439,39 @@ html.android-low-power :is(
   0%   { opacity: 0; transform: translate3d(-50%, -32%, 0) scale3d(0.75, 0.75, 1); }
   36%  { opacity: 1; transform: translate3d(-50%, -56%, 0) scale3d(1.08, 1.08, 1); }
   100% { opacity: 0; transform: translate3d(-50%, -82%, 0) scale3d(1.14, 1.14, 1); }
+}
+@keyframes efxLeeQuakeWave {
+  0%   { opacity: 0; transform: translate3d(-50%, -50%, 0) translate3d(52px, 0, 0) scale3d(0.45, 0.65, 1); }
+  26%  { opacity: 1; transform: translate3d(-50%, -50%, 0) translate3d(0, 0, 0) scale3d(1.12, 1.12, 1); }
+  62%  { opacity: 0.9; transform: translate3d(-50%, -50%, 0) translate3d(-8px, 0, 0) scale3d(1.28, 1.28, 1); }
+  100% { opacity: 0; transform: translate3d(-50%, -50%, 0) translate3d(-18px, 0, 0) scale3d(1.48, 1.48, 1); }
+}
+@keyframes efxLeeCrushSlam {
+  0%   { opacity: 0; transform: translate3d(-50%, -74%, 0) translate3d(32px, 0, 0) scale3d(0.72, 0.72, 1); }
+  24%  { opacity: 1; transform: translate3d(-50%, -48%, 0) translate3d(0, 0, 0) scale3d(1.22, 1.16, 1); }
+  52%  { opacity: 0.95; transform: translate3d(-50%, -50%, 0) translate3d(-6px, 4px, 0) scale3d(1.14, 1.12, 1); }
+  100% { opacity: 0; transform: translate3d(-50%, -48%, 0) translate3d(-16px, 8px, 0) scale3d(1.36, 1.32, 1); }
+}
+@keyframes efxLeeScorchSlash {
+  0%   { opacity: 0; transform: translate3d(-50%, -50%, 0) rotate(var(--ang, -18deg)) translate3d(96px, 0, 0) scale3d(0.42, 0.75, 1); }
+  26%  { opacity: 1; transform: translate3d(-50%, -50%, 0) rotate(var(--ang, -18deg)) translate3d(-8px, 0, 0) scale3d(1.18, 1.12, 1); }
+  100% { opacity: 0; transform: translate3d(-50%, -50%, 0) rotate(var(--ang, -18deg)) translate3d(-44px, 0, 0) scale3d(1.06, 0.44, 1); }
+}
+@keyframes efxLeeFlurryPierce {
+  0%   { opacity: 0; transform: translate3d(-50%, -50%, 0) rotate(var(--ang, 0deg)) translate3d(118px, 0, 0) scale3d(0.48, 0.65, 1); }
+  24%  { opacity: 1; transform: translate3d(-50%, -50%, 0) rotate(var(--ang, 0deg)) translate3d(-14px, 0, 0) scale3d(1.24, 1.05, 1); }
+  100% { opacity: 0; transform: translate3d(-50%, -50%, 0) rotate(var(--ang, 0deg)) translate3d(-60px, 0, 0) scale3d(1.12, 0.32, 1); }
+}
+@keyframes efxLeeStarburst {
+  0%   { opacity: 0; transform: translate3d(-50%, -50%, 0) rotate(-18deg) scale3d(0.32, 0.32, 1); }
+  28%  { opacity: 1; transform: translate3d(-50%, -50%, 0) rotate(4deg) scale3d(1.18, 1.18, 1); }
+  100% { opacity: 0; transform: translate3d(-50%, -50%, 0) rotate(22deg) scale3d(1.48, 1.48, 1); }
+}
+@keyframes efxLeeLinkPulse {
+  0%   { opacity: 0; transform: rotate(var(--ang, 0deg)) scaleX(0.06) scaleY(0.5); }
+  28%  { opacity: 1; transform: rotate(var(--ang, 0deg)) scaleX(1) scaleY(1.35); }
+  66%  { opacity: 0.92; transform: rotate(var(--ang, 0deg)) scaleX(1) scaleY(0.85); }
+  100% { opacity: 0; transform: rotate(var(--ang, 0deg)) scaleX(1) scaleY(0.18); }
 }
 @keyframes efxSkillVeil {
   0%   { opacity: 0; transform: translate3d(-50%, -50%, 0) rotate(-18deg) scale3d(0.55, 0.55, 1); }
@@ -5513,6 +5660,8 @@ html.android-low-power .enemy-unit.cipher-executing > .mingen-combat-art {
   .mini-badge[data-icon-key="pugnacious"]:has(.sb-num:not(:empty)) { min-width: 38px; }
 }
 .mb-weak { border-color: rgba(168, 108, 204, 0.8); background: rgba(36, 20, 48, 0.88); }
+.mb-archive-seal { border-color: rgba(196, 132, 252, 0.88); background: rgba(44, 18, 52, 0.92); box-shadow: 0 0 7px rgba(192, 132, 252, 0.36), 0 2px 6px rgba(0,0,0,0.82); }
+.mb-archive-seal .sb-num { color: #fda4af; }
 .mb-frail { border-color: rgba(94, 178, 194, 0.8); background: rgba(16, 40, 46, 0.88); }
 .mb-crack { border-color: rgba(209, 76, 76, 0.85); background: rgba(54, 16, 18, 0.9); }
 .mb-crack .sb-num { font-size: 0.62rem; right: -7px; color: #f5bfb8; }
@@ -7758,7 +7907,7 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art::before {
   100% { opacity: 0; }
 }
 .wang-impact { position: absolute; left: var(--strike-x); top: var(--strike-y); width: 0; height: 0; }
-.wang-impact i, .wang-impact svg, .wang-impact span { position: absolute; display: block; pointer-events: none; overflow: visible; }
+.wang-impact i, .wang-impact svg, .wang-impact span { position: absolute; display: block; pointer-events: none; overflow: visible; will-change: transform, opacity; }
 .wang-fist-lock {
   left: 0; top: 0; width: var(--wang-lock-s, clamp(104px, 30vmin, 300px)); height: var(--wang-lock-s, clamp(104px, 30vmin, 300px));
   filter: drop-shadow(-3px 0 0 #00f0ff) drop-shadow(3px 0 0 #ff2a6d);
@@ -7996,13 +8145,14 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art::before {
 
 /* ===== 原初之王：王條悟「讓氣氛更加熱鬧一點吧!」專屬動畫 ===== */
 .enemy-unit.wang-hype-groove {
+  will-change: transform;
   animation: wangHypeGroove calc(960ms * var(--wh-scale, 1)) ease-in-out both;
 }
 @keyframes wangHypeGroove {
-  0%,100% { transform: scale(1) rotate(0deg); filter: brightness(1); }
-  22% { transform: scale(1.08) translate3d(0,-7px,0) rotate(-3deg); filter: brightness(1.4) drop-shadow(0 0 12px #00f0ff); }
-  50% { transform: scale(1.11) translate3d(0,-9px,0) rotate(3deg); filter: brightness(1.55) drop-shadow(0 0 14px #ff2a6d); }
-  76% { transform: scale(1.06) translate3d(0,-4px,0) rotate(-2deg); filter: brightness(1.32) drop-shadow(0 0 12px #00f0ff); }
+  0%,100% { transform: scale3d(1,1,1) rotate(0deg); }
+  22% { transform: scale3d(1.08,1.08,1) translate3d(0,-7px,0) rotate(-3deg); }
+  50% { transform: scale3d(1.11,1.11,1) translate3d(0,-9px,0) rotate(3deg); }
+  76% { transform: scale3d(1.06,1.06,1) translate3d(0,-4px,0) rotate(-2deg); }
 }
 .wang-hype-fx {
   position: fixed; inset: 0; z-index: 120; pointer-events: none; overflow: hidden;
@@ -8019,9 +8169,10 @@ html.android-low-power .enemy-unit.lee-awakened > .lee-combat-art::before {
   background: linear-gradient(180deg, var(--sc, rgba(0,240,255,0.48)), rgba(255,255,255,0.05) 62%, transparent 94%);
   clip-path: polygon(36% 0, 64% 0, 100% 100%, 0 100%);
   mix-blend-mode: screen;
+  will-change: transform, opacity;
   animation: wangSpotSweep var(--wh-dur, 1300ms) ease-in-out both;
 }
-html.android-low-power .wang-hype-spot { mix-blend-mode: normal; opacity: 0.72; }
+:is(html.android-low-power, body.fast-mode) .wang-hype-spot { mix-blend-mode: normal; opacity: 0.72; }
 @keyframes wangSpotSweep {
   0%   { opacity: 0; transform: rotate(var(--a0, -28deg)); }
   14%  { opacity: .88; }
@@ -8079,16 +8230,17 @@ html.android-low-power .wang-hype-spot { mix-blend-mode: normal; opacity: 0.72; 
 
 /* ===== 原初之王：王條悟「一切都結束了（+99 力量）」雜訊坍縮動畫 ===== */
 .enemy-unit.wang-allend-collapse {
+  will-change: transform;
   animation: wangAllEndBody var(--wa-dur, 1520ms) cubic-bezier(.2,.84,.28,1) both;
 }
 @keyframes wangAllEndBody {
-  0%   { transform: scale(1) translate3d(0,0,0); filter: brightness(1); }
-  18%  { transform: scale(.96) translate3d(-4px,1px,0); filter: brightness(1.35) drop-shadow(-6px 0 0 #00f0ff) drop-shadow(6px 0 0 #ff2a6d); }
-  38%  { transform: scale(.88) translate3d(5px,-2px,0) skewX(-5deg); filter: brightness(1.65) contrast(1.4) drop-shadow(-9px 0 0 #00f0ff) drop-shadow(9px 0 0 #ff2a6d); }
-  54%  { transform: scale(.82) translate3d(-3px,1px,0) skewX(6deg); filter: brightness(2.2) contrast(1.8) drop-shadow(0 0 26px #ffffff); }
-  66%  { transform: scale(1.16) translate3d(0,-6px,0); filter: brightness(1.9) drop-shadow(-6px 0 22px #00f0ff) drop-shadow(6px 0 26px #ff2a6d); }
-  84%  { transform: scale(1.06) translate3d(0,-2px,0); filter: brightness(1.32) drop-shadow(0 0 18px #ff2a6d); }
-  100% { transform: scale(1) translate3d(0,0,0); filter: brightness(1); }
+  0%   { transform: scale3d(1,1,1) translate3d(0,0,0); }
+  18%  { transform: scale3d(.96,.96,1) translate3d(-4px,1px,0); }
+  38%  { transform: scale3d(.88,.88,1) translate3d(5px,-2px,0) skewX(-5deg); }
+  54%  { transform: scale3d(.82,.82,1) translate3d(-3px,1px,0) skewX(6deg); }
+  66%  { transform: scale3d(1.16,1.16,1) translate3d(0,-6px,0); }
+  84%  { transform: scale3d(1.06,1.06,1) translate3d(0,-2px,0); }
+  100% { transform: scale3d(1,1,1) translate3d(0,0,0); }
 }
 .wang-allend-fx {
   position: fixed; inset: 0; z-index: 148; pointer-events: none; overflow: hidden;
@@ -8126,7 +8278,7 @@ html.android-low-power .wang-allend-noise { mix-blend-mode: normal; }
 .wang-allend-anchor, .wang-allend-hero { position: absolute; left: var(--bx); top: var(--by); width: 0; height: 0; }
 .wang-allend-hero { left: var(--hx); top: var(--hy); }
 .wang-allend-anchor i, .wang-allend-anchor svg, .wang-allend-anchor span, .wang-allend-hero i {
-  position: absolute; display: block; pointer-events: none; overflow: visible;
+  position: absolute; display: block; pointer-events: none; overflow: visible; will-change: transform, opacity;
 }
 .wang-allend-pull-ring {
   left: 0; top: 0; width: var(--wa-ring, clamp(104px, 28vmin, 268px)); aspect-ratio: 1;
@@ -8193,24 +8345,26 @@ html.android-low-power .wang-allend-noise { mix-blend-mode: normal; }
 
 /* ===== 原初之王：王條悟「你才是挑戰者+」專屬動畫 ===== */
 .enemy-unit.wang-chp-cast {
+  will-change: transform;
   animation: wangChpCast var(--wcp-dur, 4350ms) cubic-bezier(.2,.84,.28,1) both;
 }
 @keyframes wangChpCast {
-  0%   { transform: scale(1) translate3d(0,0,0); filter: brightness(1); }
-  14%  { transform: scale(1.07) translate3d(-3px,-6px,0); filter: brightness(1.38) drop-shadow(-6px 0 12px #00f0ff) drop-shadow(6px 0 12px #ff2a6d); }
-  36%  { transform: scale(1.13) translate3d(-6px,-12px,0); filter: brightness(1.75) drop-shadow(-10px 0 22px #00f0ff) drop-shadow(10px 0 24px #ff2a6d); }
-  49%  { transform: scale(1.18) translate3d(-8px,-14px,0); filter: brightness(2.05) drop-shadow(0 0 28px #a855f7) drop-shadow(-6px 0 18px #00f0ff) drop-shadow(6px 0 18px #ff2a6d); }
-  62%  { transform: scale(1.10) translate3d(5px,-7px,0); filter: brightness(1.68) drop-shadow(0 0 24px #c084fc); }
-  84%  { transform: scale(1.04) translate3d(0,-3px,0); filter: brightness(1.22) drop-shadow(0 0 12px #a855f7); }
-  100% { transform: scale(1) translate3d(0,0,0); filter: brightness(1); }
+  0%   { transform: scale3d(1,1,1) translate3d(0,0,0); }
+  14%  { transform: scale3d(1.07,1.07,1) translate3d(-3px,-6px,0); }
+  36%  { transform: scale3d(1.13,1.13,1) translate3d(-6px,-12px,0); }
+  49%  { transform: scale3d(1.18,1.18,1) translate3d(-8px,-14px,0); }
+  62%  { transform: scale3d(1.10,1.10,1) translate3d(5px,-7px,0); }
+  84%  { transform: scale3d(1.04,1.04,1) translate3d(0,-3px,0); }
+  100% { transform: scale3d(1,1,1) translate3d(0,0,0); }
 }
 .hero-unit.wang-chp-locked {
+  will-change: transform;
   animation: wangChpHeroHit calc(360ms * var(--wcp-scale, 1)) ease-out both;
 }
 @keyframes wangChpHeroHit {
-  0%,100% { transform: translate3d(0,0,0); filter: none; }
-  22% { transform: translate3d(-12px,3px,0) skewX(-6deg); filter: brightness(1.55) drop-shadow(-5px 0 0 #00f0ff) drop-shadow(5px 0 0 #a855f7); }
-  58% { transform: translate3d(9px,-2px,0) skewX(4deg); filter: brightness(1.28) drop-shadow(4px 0 0 #ff2a6d); }
+  0%,100% { transform: translate3d(0,0,0); }
+  22% { transform: translate3d(-12px,3px,0) skewX(-6deg); }
+  58% { transform: translate3d(9px,-2px,0) skewX(4deg); }
 }
 .wang-chp-fx {
   position: fixed; inset: 0; width: 100%; height: var(--app-h, 100dvh); z-index: 148; pointer-events: none; overflow: hidden;
@@ -8294,7 +8448,8 @@ html.android-low-power .wang-chp-noise { mix-blend-mode: normal; }
 }
 .wang-chp-sovereign {
   left: 0; top: 0; width: var(--wcp-boss-s, clamp(112px, 32vmin, 310px)); height: var(--wcp-boss-s, clamp(112px, 32vmin, 310px));
-  filter: drop-shadow(-3px 0 12px #00f0ff) drop-shadow(3px 0 14px #a855f7);
+  filter: drop-shadow(0 0 10px rgba(168,85,247,0.72));
+  will-change: transform, opacity;
   animation: wangChpSovereign var(--wcp-dur, 4350ms) ease-out both;
 }
 @keyframes wangChpSovereign {
@@ -8316,15 +8471,16 @@ html.android-low-power .wang-chp-noise { mix-blend-mode: normal; }
   border-radius: 50%;
   display: grid; place-items: center;
   opacity: 0;
+  will-change: transform, opacity;
 }
 .wang-chp-orb-blue {
   background: radial-gradient(circle at 50% 50%, #ffffff 0%, #bae6fd 24%, #00f0ff 52%, rgba(2,132,199,0.75) 74%, transparent 100%);
-  box-shadow: 0 0 26px #00f0ff, 0 0 58px rgba(0,240,255,0.85), inset 0 0 18px #ffffff;
+  box-shadow: 0 0 24px rgba(0,240,255,0.85), inset 0 0 14px #ffffff;
   animation: wangChpOrbBlue calc(1460ms * var(--wcp-scale, 1)) calc(220ms * var(--wcp-scale, 1)) cubic-bezier(.34,.12,.42,1) both;
 }
 .wang-chp-orb-red {
   background: radial-gradient(circle at 50% 50%, #ffffff 0%, #fecdd3 24%, #ff2a6d 52%, rgba(190,18,60,0.8) 74%, transparent 100%);
-  box-shadow: 0 0 26px #ff2a6d, 0 0 58px rgba(255,42,109,0.88), inset 0 0 18px #ffffff;
+  box-shadow: 0 0 24px rgba(255,42,109,0.88), inset 0 0 14px #ffffff;
   animation: wangChpOrbRed calc(1460ms * var(--wcp-scale, 1)) calc(260ms * var(--wcp-scale, 1)) cubic-bezier(.34,.12,.42,1) both;
 }
 @keyframes wangChpOrbSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
@@ -8361,8 +8517,9 @@ html.android-low-power .wang-chp-noise { mix-blend-mode: normal; }
   left: 0; top: 0; width: var(--wcp-core-s, clamp(94px, 22vmin, 178px)); height: var(--wcp-core-s, clamp(94px, 22vmin, 178px));
   border-radius: 50%;
   background: radial-gradient(circle at 50% 50%, #ffffff 0%, #f5d0fe 24%, #c084fc 46%, #7e22ce 68%, rgba(59,7,100,0.4) 86%, transparent 100%);
-  box-shadow: 0 0 36px #ffffff, 0 0 72px #a855f7, -10px 0 32px rgba(0,240,255,0.72), 10px 0 32px rgba(255,42,109,0.75);
+  box-shadow: 0 0 32px rgba(168,85,247,0.9), 0 0 14px rgba(255,255,255,0.85);
   opacity: 0;
+  will-change: transform, opacity;
   animation: wangChpPurpleLaunch calc(1360ms * var(--wcp-scale, 1)) calc(1580ms * var(--wcp-scale, 1)) cubic-bezier(.22,.82,.26,1) both;
 }
 .wang-chp-purple-core::before, .wang-chp-purple-core::after {
@@ -8412,13 +8569,14 @@ html.android-low-power .wang-chp-noise { mix-blend-mode: normal; }
   transform-origin: 0 50%;
   border-radius: 999px;
   background: linear-gradient(90deg, rgba(255,255,255,0.92), var(--bc1, #a855f7) 18%, #ffffff 50%, var(--bc2, #c084fc) 82%, transparent);
-  box-shadow: 0 0 22px var(--bc1, #a855f7), 0 0 42px var(--bc2, #7e22ce);
+  box-shadow: 0 0 18px var(--bc1, #a855f7);
   opacity: 0;
+  will-change: transform, opacity;
   animation: wangChpBeam calc(960ms * var(--wcp-scale, 1)) var(--delay, 2140ms) cubic-bezier(.14,.9,.24,1) both;
 }
 .wang-chp-beam.is-core {
   background: linear-gradient(180deg, rgba(0,240,255,0.75) 0%, #c084fc 16%, #ffffff 50%, #a855f7 84%, rgba(255,42,109,0.78) 100%);
-  box-shadow: 0 0 32px #ffffff, 0 0 64px #a855f7, 0 0 96px rgba(147,51,234,0.88);
+  box-shadow: 0 0 28px rgba(168,85,247,0.92), 0 0 14px rgba(255,255,255,0.85);
 }
 @keyframes wangChpBeam {
   0%   { opacity: 0; transform: rotate(var(--ang, 180deg)) scaleX(.04) scaleY(2.2); }
@@ -8432,8 +8590,9 @@ html.android-low-power .wang-chp-noise { mix-blend-mode: normal; }
   left: 0; top: 0; width: var(--wcp-blast-s, clamp(130px, 34vmin, 310px)); height: var(--wcp-blast-s, clamp(130px, 34vmin, 310px));
   border-radius: 50%;
   background: radial-gradient(circle at 50% 50%, #ffffff 0%, #e9d5ff 22%, #9333ea 48%, rgba(59,7,100,0.72) 72%, transparent 100%);
-  box-shadow: 0 0 42px #a855f7, -10px 0 34px rgba(0,240,255,0.65), 10px 0 34px rgba(255,42,109,0.68);
+  box-shadow: 0 0 28px rgba(168,85,247,0.88);
   opacity: 0;
+  will-change: transform, opacity;
   animation: wangChpVoidBlast calc(1120ms * var(--wcp-scale, 1)) calc(2480ms * var(--wcp-scale, 1)) cubic-bezier(.16,.84,.28,1) both;
 }
 @keyframes wangChpVoidBlast {
@@ -8444,7 +8603,8 @@ html.android-low-power .wang-chp-noise { mix-blend-mode: normal; }
 }
 .wang-chp-reticle {
   left: 0; top: 0; width: var(--wcp-ret-s, clamp(106px, 30vmin, 290px)); height: var(--wcp-ret-s, clamp(106px, 30vmin, 290px));
-  filter: drop-shadow(-3px 0 10px #00f0ff) drop-shadow(3px 0 12px #a855f7);
+  filter: drop-shadow(0 0 9px rgba(168,85,247,0.72));
+  will-change: transform, opacity;
   animation: wangChpReticle calc(1880ms * var(--wcp-scale, 1)) calc(2380ms * var(--wcp-scale, 1)) cubic-bezier(.16,.84,.28,1) both;
 }
 @keyframes wangChpReticle {
@@ -8539,21 +8699,21 @@ html.android-low-power .wang-chp-noise { mix-blend-mode: normal; }
   pointer-events: none;
 }
 @keyframes wangRingShatter {
-  0%   { opacity: 1; transform: translate3d(-50%, -50%, 0) scale(1) rotate(0deg); filter: brightness(1); }
-  26%  { opacity: 1; transform: translate3d(-50%, -50%, 0) scale(1.22) rotate(55deg); filter: brightness(2.2) drop-shadow(0 0 18px #ffffff); }
-  100% { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(1.75) rotate(170deg); filter: blur(4px); }
+  0%   { opacity: 1; transform: translate3d(-50%, -50%, 0) scale3d(1,1,1) rotate(0deg); }
+  26%  { opacity: 1; transform: translate3d(-50%, -50%, 0) scale3d(1.22,1.22,1) rotate(55deg); }
+  100% { opacity: 0; transform: translate3d(-50%, -50%, 0) scale3d(1.75,1.75,1) rotate(170deg); }
 }
 @keyframes wangGlowVanish {
-  0%   { opacity: .95; transform: scale(1.1); }
-  30%  { opacity: 1; transform: scale(1.4); }
-  100% { opacity: 0; transform: scale(.08); }
+  0%   { opacity: .95; transform: scale3d(1.1,1.1,1); }
+  30%  { opacity: 1; transform: scale3d(1.4,1.4,1); }
+  100% { opacity: 0; transform: scale3d(.08,.08,1); }
 }
 @keyframes wangPortraitDissolve {
-  0%   { opacity: 1; transform: translate3d(0,0,0) scale(1); filter: brightness(1); }
-  12%  { opacity: .96; transform: translate3d(-8px,2px,0) skewX(-7deg) scale(1.03); filter: brightness(1.8) contrast(1.5) drop-shadow(-8px 0 0 #00f0ff) drop-shadow(8px 0 0 #ff2a6d); }
-  24%  { opacity: .82; transform: translate3d(7px,-3px,0) skewX(6deg) scale(1.01); filter: brightness(2.05) contrast(1.7) drop-shadow(7px 0 0 #00f0ff) drop-shadow(-7px 0 0 #ff2a6d); }
-  38%  { opacity: .34; transform: translate3d(-4px,-8px,0) scale(.98); filter: brightness(2.4) saturate(1.4) blur(.8px); }
-  52%, 100% { opacity: 0; transform: translate3d(0,-16px,0) scale(.9); filter: brightness(3) blur(2px); }
+  0%   { opacity: 1; transform: translate3d(0,0,0) scale3d(1,1,1); }
+  12%  { opacity: .96; transform: translate3d(-8px,2px,0) skewX(-7deg) scale3d(1.03,1.03,1); }
+  24%  { opacity: .82; transform: translate3d(7px,-3px,0) skewX(6deg) scale3d(1.01,1.01,1); }
+  38%  { opacity: .34; transform: translate3d(-4px,-8px,0) scale3d(.98,.98,1); }
+  52%, 100% { opacity: 0; transform: translate3d(0,-16px,0) scale3d(.9,.9,1); }
 }
 @keyframes wangPortraitSplitR {
   0%, 100% { opacity: 0; transform: translate3d(0,0,0); }
@@ -8590,7 +8750,7 @@ html.android-low-power .wang-chp-noise { mix-blend-mode: normal; }
 }
 html.android-low-power .wang-dis-noise { mix-blend-mode: normal; }
 .wang-dis-anchor { position: absolute; left: var(--bx); top: var(--by); width: 0; height: 0; }
-.wang-dis-anchor i, .wang-dis-anchor span, .wang-dis-anchor .wang-dis-strip { position: absolute; display: block; pointer-events: none; }
+.wang-dis-anchor i, .wang-dis-anchor span, .wang-dis-anchor .wang-dis-strip { position: absolute; display: block; pointer-events: none; will-change: transform, opacity; }
 .wang-dis-strip {
   left: 0; top: 0;
   width: var(--pw, 150px); height: var(--ph, 200px);
@@ -8816,6 +8976,7 @@ html.android-low-power :is(
   .lee-slash-svg, .lee-seal-svg, .lee-ground-cracks,
   .wang-fist-lock, .wang-fist-svg, .wang-cracks-svg, .wang-rock-bolt, .wang-final-halo, .wang-final-collapse,
   .lee-awaken-crown, .lee-awaken-shield, .wang-hype-eq, .wang-allend-singularity,
+  .wang-chp-sovereign, .wang-chp-reticle,
   .hero-death-cracks, .bfx-slash, .bfx-packet-bolt,
   .bfx-rift-jaw, .bfx-rift-eye-beam, .bfx-rift-claw, .bfx-rift-rake, .bfx-rift-shard-burst, .bfx-rift-shard-ring
 ) {
@@ -8825,11 +8986,33 @@ html.android-low-power .wang-dis-strip { filter: none !important; }
 html.android-low-power :is(.lee-finisher-rift, .wang-rock-slash, .wang-rock-slash.is-final, .wang-dis-rift-close, .wang-dis-crt-line) {
   box-shadow: 0 0 10px rgba(255,42,109,0.68);
 }
-html.android-low-power :is(.wang-ring-cyan, .wang-ring-crimson, .wang-allend-pull-ring, .wang-allend-blast-c, .wang-allend-blast-r, .lee-slash-ring, .lee-judgment-wave, .lee-judgment-wave-2, .lee-awaken-wave, .lee-awaken-wave-2, .wang-hype-wave) {
+html.android-low-power :is(.wang-ring-cyan, .wang-ring-crimson, .wang-allend-pull-ring, .wang-allend-blast-c, .wang-allend-blast-r, .lee-slash-ring, .lee-judgment-wave, .lee-judgment-wave-2, .lee-awaken-wave, .lee-awaken-wave-2, .wang-hype-wave, .wang-chp-wave-boss, .wang-chp-ring) {
   box-shadow: 0 0 10px currentColor;
 }
-html.android-low-power body.vfx-active :is(.wang-primordial-ring-outer, .wang-primordial-ring-inner, .wang-primordial-glow, .wang-primordial-glitch-r, .wang-primordial-glitch-c) {
+/* 全螢幕演出期間暫停底層高耗能待機動效，確保極速模式與行動裝置 60fps 流暢 */
+body.vfx-active :is(.dungeon-bg-svg-void, .void-scanline-layer, .wang-primordial-ring-outer, .wang-primordial-ring-inner, .wang-primordial-glow, .wang-primordial-glitch-r, .wang-primordial-glitch-c) {
   animation-play-state: paused !important;
+}
+:is(body.fast-mode, html.android-low-power) :is(
+  .wang-fist-lock, .wang-fist-svg, .wang-cracks-svg, .wang-rock-bolt, .wang-final-halo, .wang-final-collapse,
+  .wang-hype-eq, .wang-allend-singularity, .wang-chp-sovereign, .wang-chp-reticle, .wang-dis-strip
+) {
+  filter: none !important;
+}
+:is(body.fast-mode, html.android-low-power) :is(.wang-rock-slash, .wang-rock-slash.is-final, .wang-dis-rift-close, .wang-dis-crt-line, .wang-dis-slice, .wang-allend-tear) {
+  box-shadow: 0 0 10px rgba(255,42,109,0.68);
+}
+:is(body.fast-mode, html.android-low-power) :is(.wang-ring-cyan, .wang-ring-crimson, .wang-eq-ring, .wang-hype-wave, .wang-hype-debuff, .wang-allend-pull-ring, .wang-allend-blast-c, .wang-allend-blast-r, .wang-allend-hero-ring, .wang-chp-wave-boss, .wang-chp-ring, .wang-dis-ring-c, .wang-dis-ring-r) {
+  box-shadow: 0 0 10px currentColor;
+}
+:is(body.fast-mode, html.android-low-power) :is(.wang-chp-orb::before, .wang-chp-purple-core::before, .wang-chp-purple-core::after) {
+  display: none !important;
+}
+:is(body.fast-mode, html.android-low-power) :is(.wang-chp-orb-blue, .wang-chp-orb-red, .wang-chp-purple-core, .wang-chp-void-blast, .wang-chp-beam, .wang-chp-beam.is-core, .wang-chp-stamp, .wang-chp-chant, .wang-chp-shard, .wang-chp-tear, .wang-chp-purple-label) {
+  box-shadow: 0 0 12px rgba(168,85,247,0.68);
+}
+:is(body.fast-mode, html.android-low-power) :is(.wang-chp-banner, .wang-chp-chant, .wang-chp-purple-label, .wang-chp-stamp, .wang-chp-orb-kanji) {
+  text-shadow: 0 1px 4px #000;
 }
 html.android-low-power .wang-primordial-glitch-r,
 html.android-low-power .wang-primordial-glitch-c {
@@ -13045,6 +13228,17 @@ body.cs-opt-stage-active #scr-combat #btn-end-turn {
 .mini-badge .cs-opt-icon {
   width: 15px;
   height: 15px;
+}
+
+.mini-badge:is(.mb-rift-mouth, .mb-rift-eye, .mb-rift-hand) .cs-opt-icon {
+  width: 22px;
+  height: 22px;
+}
+@media (max-width: 480px) {
+  .mini-badge:is(.mb-rift-mouth, .mb-rift-eye, .mb-rift-hand) .cs-opt-icon {
+    width: 17px;
+    height: 17px;
+  }
 }
 
 .sts-tip-ico .cs-opt-icon {
@@ -17917,23 +18111,60 @@ function getEnemySpriteSVG(art, includeLeePortrait = true) {
   }
   if (art === 'lee_left') {
     return `<svg width="142" height="151" viewBox="0 0 148 156" aria-hidden="true">
-      <ellipse cx="74" cy="142" rx="53" ry="9" fill="#08030f" opacity=".8"/>
+      <defs>
+        <radialGradient id="leeLCore" cx="50%" cy="46%" r="55%">
+          <stop offset="0%" stop-color="#f5f3ff"/>
+          <stop offset="48%" stop-color="#c4b5fd"/>
+          <stop offset="100%" stop-color="#4c1d95" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="74" cy="142" rx="53" ry="9" fill="#08030f" opacity=".82"/>
+      <g class="lee-l-orbit" fill="none" stroke="#c4b5fd">
+        <circle cx="74" cy="76" r="56" stroke-width="1.8" stroke-dasharray="10 8" opacity=".68"/>
+        <circle cx="74" cy="76" r="46" stroke-width="1.2" stroke-dasharray="4 7" opacity=".48"/>
+      </g>
+      <g class="lee-l-shards">
+        <polygon points="8,58 20,44 22,68 11,76" fill="#4c1d95" stroke="#d8b4fe" stroke-width="1.8"/>
+        <polygon points="128,48 140,60 136,78 126,70" fill="#4c1d95" stroke="#d8b4fe" stroke-width="1.8"/>
+        <path d="M19 69 H8 M24 91 H12 M123 72 H139" stroke="#e9d5ff" stroke-width="2" stroke-linecap="round" opacity=".72"/>
+      </g>
       <path d="M20 56 L32 27 L59 17 L78 39 L93 18 L119 31 L130 65 L115 121 L78 139 L38 115 Z"
         fill="#241339" stroke="#a78bfa" stroke-width="3"/>
       <path d="M34 60 L74 40 L117 61 L99 110 L75 126 L48 110 Z" fill="#3b2567" stroke="#d8b4fe" stroke-width="3"/>
       <path d="M51 69 L74 54 L99 70 L84 107 L66 107 Z" fill="#110c25" stroke="#a78bfa" stroke-width="2"/>
-      <path d="M55 76 H68 L74 70 L81 76 H94 M74 93 V121" fill="none" stroke="#c4b5fd" stroke-width="3"/>
-      <path d="M19 69 H10 M26 91 H14 M123 72 H138" stroke="#c4b5fd" stroke-width="2" opacity=".55"/>
+      <g class="lee-l-core">
+        <circle cx="74" cy="80" r="19" fill="url(#leeLCore)" opacity=".62"/>
+        <polygon points="74,64 87,77 74,94 61,77" fill="#a78bfa" fill-opacity=".42" stroke="#f5f3ff" stroke-width="2"/>
+        <path d="M55 76 H68 L74 70 L81 76 H94 M74 93 V121" fill="none" stroke="#e9d5ff" stroke-width="3" stroke-linecap="round"/>
+      </g>
     </svg>`;
   }
   if (art === 'lee_right') {
     return `<svg width="146" height="157" viewBox="0 0 150 160" aria-hidden="true">
-      <ellipse cx="76" cy="147" rx="54" ry="9" fill="#08030f" opacity=".8"/>
+      <defs>
+        <radialGradient id="leeRCore" cx="50%" cy="50%" r="55%">
+          <stop offset="0%" stop-color="#fff1f2"/>
+          <stop offset="45%" stop-color="#fb7185"/>
+          <stop offset="100%" stop-color="#881337" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="76" cy="147" rx="54" ry="9" fill="#08030f" opacity=".82"/>
+      <g class="lee-r-aura" fill="none" stroke="#f43f5e">
+        <polygon points="81,2 104,40 132,12 128,58 148,46 130,114 91,146 44,120 12,40 54,56 34,8" stroke-width="1.6" stroke-dasharray="10 6" opacity=".62"/>
+      </g>
       <path d="M18 42 L56 60 L38 12 L75 37 L81 7 L100 43 L122 15 L123 60 L140 48 L125 112 L91 140 L49 118 Z"
         fill="#41132a" stroke="#fb7185" stroke-width="3" stroke-linejoin="round"/>
       <path d="M45 73 L84 51 L115 70 L101 116 L81 131 L58 111 Z" fill="#240d28" stroke="#fda4af" stroke-width="3"/>
-      <path d="M63 81 L86 68 L100 81 L84 112 L72 99 Z" fill="#f43f5e" opacity=".85"/>
-      <path d="M58 72 L72 82 M93 85 L110 71 M18 73 L41 89 M119 35 L133 25" stroke="#fecdd3" stroke-width="2.7" stroke-linecap="round"/>
+      <g class="lee-r-core">
+        <circle cx="82" cy="88" r="22" fill="url(#leeRCore)" opacity=".68"/>
+        <path d="M63 81 L86 68 L100 81 L84 112 L72 99 Z" fill="#f43f5e" stroke="#ffe4e6" stroke-width="1.6" opacity=".94"/>
+        <polygon points="82,74 88,88 82,102 76,88" fill="#fff1f2" opacity=".9"/>
+      </g>
+      <g class="lee-r-sparks" stroke-linecap="round">
+        <path d="M58 72 L72 82 M93 85 L110 71 M18 73 L41 89 M119 35 L133 25" stroke="#fecdd3" stroke-width="2.7"/>
+        <polygon points="10,56 26,64 14,72" fill="#fb7185" opacity=".88"/>
+        <polygon points="128,88 144,82 134,98" fill="#fda4af" opacity=".8"/>
+      </g>
     </svg>`;
   }
   // eye (密文窺探者 / 逆向分析者)
@@ -21848,10 +22079,8 @@ function startVoidCombatFx() {
     }
     voidFxRaf = requestAnimationFrame(drawFrame);
     if (document.hidden) return;
-    const vfxBusy = activeFullscreenVfxCount > 0;
-    if (lowPower && vfxBusy) return;
-    const targetInterval = vfxBusy ? 66 : frameInterval;
-    if (now - lastDraw < targetInterval) return;
+    if (activeFullscreenVfxCount > 0) return;
+    if (now - lastDraw < frameInterval) return;
     lastDraw = now;
     ctx.clearRect(0, 0, w, h);
 
@@ -21906,7 +22135,7 @@ function startVoidCombatFx() {
   let lastSlot = -1;
   const spawnWindow = () => {
     if (getActiveSceneTheme() !== 'void' || currentScreenId !== 'scr-combat') return;
-    if (winHost.children.length < 2) {
+    if (activeFullscreenVfxCount === 0 && winHost.children.length < 2) {
       let slotIdx = Math.floor(Math.random() * SAFE_SLOTS.length);
       if (slotIdx === lastSlot) slotIdx = (slotIdx + 1) % SAFE_SLOTS.length;
       lastSlot = slotIdx;
@@ -31214,11 +31443,13 @@ function rollEnemyIntent(e) {
     if (cycle === 0) {
       e.intent = {
         ...mkAtk(poke, 2),
-        statusList: isDread ? ['st_corrupt', 'st_corrupt'] : ['st_corrupt'],
-        statusDest: isDread ? 'drawTop' : 'discard',
+        statusList: isDread
+          ? [{ id: 'st_corrupt', dest: 'draw' }, { id: 'st_corrupt', dest: 'discard' }]
+          : ['st_corrupt'],
+        statusDest: 'discard',
         skillName: '右手・灼刺',
         tip: isDread
-          ? '【右手・灼刺】發動 2 連擊，並將 2 張「竄改封包」塞入抽牌堆頂端！'
+          ? '【右手・灼刺】發動 2 連擊，並將「竄改封包」各 1 張塞入抽牌堆與棄牌堆！'
           : '【右手・灼刺】發動 2 連擊，並將 1 張「竄改封包」塞入棄牌堆。'
       };
     } else if (cycle === 1) {
@@ -31859,7 +32090,7 @@ async function startCombatFromSnapshot(roomData) {
     maxEnergy: G.hero.energy,
     block: startBlock,
     vuln: 0, weak: 0, frail: 0, poison: 0,
-    enemyTurnVuln: null, forcedSort: 0,
+    enemyTurnVuln: null, forcedSort: 0, archiveSeal: 0, archiveSealTurn: 0,
     drawPile: initDrawPile.filter(card => !card.innate).concat(innateCards),
     hand: [], discardPile: [], exhaustPile: [],
     playedThisTurn: 0, atkCounter: 0, nextAtkBonus: 0,
@@ -32783,7 +33014,10 @@ function beginWangAttackAnimation(intent, target) {
     fx.style.setProperty('--wang-fist-dx', fistDx + 'px');
     fx.style.setProperty('--wang-fist-dy', fistDy + 'px');
     fx.style.setProperty('--wang-cracks-s', cracksS + 'px');
-    const tags = ['0xFF', 'NULL', 'ERR!', '0101', 'VOID', 'SYS', '0x45', 'DROP', 'HALT', 'BREACH'];
+    const leanFx = reduced || fastModeEnabled || document.documentElement.classList.contains('android-low-power');
+    const tags = leanFx
+      ? ['0xFF', 'NULL', 'ERR!', 'VOID', 'SYS', 'BREACH']
+      : ['0xFF', 'NULL', 'ERR!', '0101', 'VOID', 'SYS', '0x45', 'DROP', 'HALT', 'BREACH'];
     const shards = tags.map((txt, i) => {
       const a = (i / tags.length) * Math.PI * 2 + 0.25;
       const dist = Math.min(safeR * 0.88, 86 + (i % 3) * 34);
@@ -33073,7 +33307,10 @@ async function playWangHypeAnimation(bossEl, heroEl, token = actionToken) {
     const col = idx % 3 === 0 ? '#00f0ff' : (idx % 3 === 1 ? '#ff2a6d' : '#fde047');
     return `<line x1="${(140 + Math.cos(a) * r1).toFixed(1)}" y1="${(140 + Math.sin(a) * r1).toFixed(1)}" x2="${(140 + Math.cos(a) * r2).toFixed(1)}" y2="${(140 + Math.sin(a) * r2).toFixed(1)}" stroke="${col}" stroke-width="5" stroke-linecap="round"/>`;
   }).join('');
-  const syms = ['♪', '★', '⚡', '+STR', '♫', '✦', 'HYPE', '★', '♪', '⚡', '✦', '2X', '♫', '★', '⚡', '♪'];
+  const leanFx = reduced || fastModeEnabled || document.documentElement.classList.contains('android-low-power');
+  const syms = leanFx
+    ? ['♪', '★', '⚡', '+STR', '♫', '✦', 'HYPE', '★', '2X', '⚡']
+    : ['♪', '★', '⚡', '+STR', '♫', '✦', 'HYPE', '★', '♪', '⚡', '✦', '2X', '♫', '★', '⚡', '♪'];
   const confetti = syms.map((s, i) => {
     const a = (i / syms.length) * Math.PI * 2 + 0.14;
     const dist = Math.min(bSafeR * 0.9, 92 + (i % 3) * 34);
@@ -33157,7 +33394,10 @@ async function playWangAllEndAnimation(bossEl, heroEl, token = actionToken) {
   const maxRx = Math.max(58, Math.min(210, Math.min(bx - 36, vw - bx - 36)));
   const maxRy = Math.max(48, Math.min(165, Math.min(by - 28, vh - by - 28)));
 
-  const shardTags = ['0xFF', 'END', 'NULL', '+99', 'VOID', '0101', 'ERR!', 'SYS', 'HALT', '0x666', 'EOF', 'DROP', 'FATAL', 'CORE'];
+  const leanFx = reduced || fastModeEnabled || document.documentElement.classList.contains('android-low-power');
+  const shardTags = leanFx
+    ? ['0xFF', 'END', 'NULL', '+99', 'VOID', 'ERR!', '0x666', 'FATAL']
+    : ['0xFF', 'END', 'NULL', '+99', 'VOID', '0101', 'ERR!', 'SYS', 'HALT', '0x666', 'EOF', 'DROP', 'FATAL', 'CORE'];
   const shards = shardTags.map((txt, i) => {
     // 雙側漩渦夾角：避開正上方意圖文字與正下方名稱牌，集中自左右弧線坍縮吸入
     const side = i % 2 === 0 ? 0 : 1;
@@ -33194,7 +33434,7 @@ async function playWangAllEndAnimation(bossEl, heroEl, token = actionToken) {
   fx.style.setProperty('--hy', hy + 'px');
   fx.innerHTML = `
     <div class="wang-allend-veil"></div>
-    <canvas class="wang-allend-noise"></canvas>
+    ${leanFx ? '' : '<canvas class="wang-allend-noise"></canvas>'}
     ${tears}
     <div class="wang-allend-flash"></div>
     <div class="wang-allend-anchor">
@@ -33224,12 +33464,11 @@ async function playWangAllEndAnimation(bossEl, heroEl, token = actionToken) {
 
   let rafId = 0;
   let stopped = false;
-  const noiseCanvas = fx.querySelector('.wang-allend-noise');
-  const noiseCtx = (!reduced && noiseCanvas) ? noiseCanvas.getContext('2d') : null;
+  const noiseCanvas = !leanFx ? fx.querySelector('.wang-allend-noise') : null;
+  const noiseCtx = noiseCanvas ? noiseCanvas.getContext('2d') : null;
   if (noiseCtx) {
     const startT = performance.now();
-    const lowP = document.documentElement.classList.contains('android-low-power');
-    const noiseInt = lowP ? 42 : 30;
+    const noiseInt = 36;
     let lastNoiseTs = 0;
     const tickNoise = (now) => {
       if (stopped || token !== actionToken || !fx.isConnected) return;
@@ -33318,7 +33557,11 @@ async function playWangChallengerPlusAnimation(bossEl, heroEl, token = actionTok
     { txt: '💔 脆弱 +99', ox: clampStampX(0), oy: clampStampY(stampSpreadY * 0.88), sc: '#fde047', delay: Math.round(3220 * scale), rot: '-10deg', rot2: '0deg' }
   ].map(s => `<span class="wang-chp-stamp" style="--ox:${s.ox}px;--oy:${s.oy}px;--sc:${s.sc};--delay:${s.delay}ms;--rot:${s.rot};--rot2:${s.rot2};">${s.txt}</span>`).join('');
 
-  const shardTags = ['虛式・茈', '200%', 'VULN:99', 'WEAK:99', 'FRAIL:99', 'DAZE×4', 'LIMITLESS', '0x666', 'VOID', 'OVERRIDE'];
+  const lowP = document.documentElement.classList.contains('android-low-power');
+  const leanFx = reduced || fastModeEnabled || lowP;
+  const shardTags = leanFx
+    ? ['虛式・茈', '200%', 'VULN:99', 'WEAK:99', 'FRAIL:99', 'VOID']
+    : ['虛式・茈', '200%', 'VULN:99', 'WEAK:99', 'FRAIL:99', 'DAZE×4', 'LIMITLESS', '0x666', 'VOID', 'OVERRIDE'];
   const shards = shardTags.map((txt, i) => {
     const a = (i / shardTags.length) * Math.PI * 2 + 0.24;
     const dist = Math.min(hSafeR * 0.94, 78 + (i % 3) * 32);
@@ -33359,7 +33602,7 @@ async function playWangChallengerPlusAnimation(bossEl, heroEl, token = actionTok
   fx.style.setProperty('--shot-dy', shotDy + 'px');
   fx.innerHTML = `
     <div class="wang-chp-veil"></div>
-    <canvas class="wang-chp-noise"></canvas>
+    ${leanFx ? '' : '<canvas class="wang-chp-noise"></canvas>'}
     <div class="wang-chp-banner">虛式「茈」200% // 你才是挑戰者+</div>
     <div class="wang-chp-chants">${chants}</div>
     ${tears}
@@ -33421,12 +33664,11 @@ async function playWangChallengerPlusAnimation(bossEl, heroEl, token = actionTok
 
   let rafId = 0;
   let stopped = false;
-  const noiseCanvas = fx.querySelector('.wang-chp-noise');
-  const noiseCtx = (!reduced && noiseCanvas) ? noiseCanvas.getContext('2d') : null;
+  const noiseCanvas = !leanFx ? fx.querySelector('.wang-chp-noise') : null;
+  const noiseCtx = noiseCanvas ? noiseCanvas.getContext('2d') : null;
   if (noiseCtx) {
     const startT = performance.now();
-    const lowP = document.documentElement.classList.contains('android-low-power');
-    const noiseInt = lowP ? 46 : 34;
+    const noiseInt = 40;
     let lastNoiseTs = 0;
     const tickNoise = (now) => {
       if (stopped || token !== actionToken || !fx.isConnected) return;
@@ -33448,7 +33690,7 @@ async function playWangChallengerPlusAnimation(bossEl, heroEl, token = actionTok
     while (token === actionToken) {
       const left = waitEnd - performance.now();
       if (left <= 0) break;
-      await sleep(Math.min(60, left));
+      await sleep(Math.min(100, left));
     }
     return token === actionToken;
   } finally {
@@ -33517,12 +33759,14 @@ async function playWangDissolveAnimation(boss, bossEl, token = actionToken) {
     const delay = Math.round((wave === 0 ? (90 + slot * 75) : (480 + slot * 95)) * scale);
     return `<i class="wang-dis-slice" style="--sy:${sy}px;--sw:${sw}px;--sh:${sh}px;--dx0:${dir * -10}px;--dx1:${Math.round(dir * Math.min(maxTearX * 0.6, 44 + slot * 8))}px;--dx2:${Math.round(dir * Math.min(maxTearX, 78 + slot * 10))}px;--delay:${delay}ms;"></i>`;
   }).join('');
+  const leanFx = reduced || fastModeEnabled || document.documentElement.classList.contains('android-low-power');
   const glyphPool = ['0xFF', '0x00', 'ERR', 'NULL', '∅', 'EOF', 'VOID'];
-  const motes = Array.from({ length: 28 }, (_, i) => {
+  const moteCount = leanFx ? 14 : 28;
+  const motes = Array.from({ length: moteCount }, (_, i) => {
     const isGlyph = i % 4 === 0;
     const col = i % 3 === 0 ? '#00f0ff' : (i % 3 === 1 ? '#ff2a6d' : '#ffffff');
     const mx = Math.round((((i * 37) % 100) / 100 - 0.5) * pw * 0.9);
-    const my = Math.round((0.42 - (i / 27) * 0.88) * ph * 0.84);
+    const my = Math.round((0.42 - (i / Math.max(1, moteCount - 1)) * 0.88) * ph * 0.84);
     const mdx = Math.round((((i * 53) % 100) / 100 - 0.5) * Math.min(150, vw * 0.24));
     const mdy = -Math.round(72 + ((i * 29) % 96));
     const delay = Math.round((120 + (i % 10) * 68) * scale);
@@ -33550,7 +33794,7 @@ async function playWangDissolveAnimation(boss, bossEl, token = actionToken) {
   fx.style.setProperty('--by', by + 'px');
   fx.innerHTML = `
     <div class="wang-dis-veil"></div>
-    <canvas class="wang-dis-noise"></canvas>
+    ${leanFx ? '' : '<canvas class="wang-dis-noise"></canvas>'}
     <div class="wang-dis-anchor">
       ${strips}
       ${slices}
@@ -33573,12 +33817,11 @@ async function playWangDissolveAnimation(boss, bossEl, token = actionToken) {
 
   let rafId = 0;
   let stopped = false;
-  const noiseCanvas = fx.querySelector('.wang-dis-noise');
-  const noiseCtx = (!reduced && noiseCanvas) ? noiseCanvas.getContext('2d') : null;
+  const noiseCanvas = !leanFx ? fx.querySelector('.wang-dis-noise') : null;
+  const noiseCtx = noiseCanvas ? noiseCanvas.getContext('2d') : null;
   if (noiseCtx) {
     const startT = performance.now();
-    const lowP = document.documentElement.classList.contains('android-low-power');
-    const noiseInt = lowP ? 42 : 30;
+    const noiseInt = 36;
     let lastNoiseTs = 0;
     const tickNoise = (now) => {
       if (stopped || token !== actionToken || !fx.isConnected) return;
@@ -34088,9 +34331,8 @@ function startWangBossAuraLoop(canvas) {
     }
     requestAnimationFrame(loop);
     if (document.hidden) { lastTs = now; return; }
-    const vfxBusy = activeFullscreenVfxCount > 0;
-    if (lowPower && vfxBusy) { lastTs = now; return; }
-    const minInterval = vfxBusy ? 50 : (lowPower ? 33 : 0);
+    if (activeFullscreenVfxCount > 0) { lastTs = now; return; }
+    const minInterval = lowPower ? 33 : 0;
     if (minInterval > 0 && (now - lastDraw) < minInterval) return;
     lastDraw = now;
     const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) * 0.001));
@@ -34975,8 +35217,8 @@ const ENEMY_ANIM_PROFILES = {
   ar_keeper:        { name: '沉默館員',     idle: 'eaIdleScribe',      bodyAtk: 'ea-act-spin',   bodySkill: 'ea-act-cast',  atkStyle: 'cursive_calligraphy',  debuffStyle: 'silence_bookmark',      buffStyle: 'gold_stitch',      defendStyle: 'silence_bookmark', skillStyle: 'silence_bookmark',      c1: '#67e8f9', c2: '#e2e8f0', c3: '#155e75', motif: 'bookmark' },
 
   // Act 2 & Event Elites (3)
-  lee_left:         { name: '終焉「Lee之左手」', idle: 'eaIdleLeeLeft',  bodyAtk: 'ea-act-thrust', bodySkill: 'ea-act-guard', atkStyle: 'crystal_bash',         debuffStyle: 'crystal_bash',          buffStyle: 'fortress_dome',    defendStyle: 'fortress_dome',    skillStyle: 'fortress_dome',         c1: '#a78bfa', c2: '#d8b4fe', c3: '#4c1d95', motif: 'shield' },
-  lee_right:        { name: '終焉「Lee之右手」', idle: 'eaIdleLeeRight', bodyAtk: 'ea-act-thrust', bodySkill: 'ea-act-roar',  atkStyle: 'crimson_skewer',       debuffStyle: 'armor_break_bite',      buffStyle: 'war_cry_surge',    defendStyle: 'crimson_skewer',   skillStyle: 'war_cry_surge',         c1: '#fb7185', c2: '#ffe4e6', c3: '#f43f5e', motif: 'spear' },
+  lee_left:         { name: '終焉「Lee之左手」', idle: 'eaIdleLeeLeft',  bodyAtk: 'ea-act-thrust', bodySkill: 'ea-act-guard', atkStyle: 'lee_left_quake',       debuffStyle: 'lee_left_quake',        buffStyle: 'lee_left_fortify', defendStyle: 'lee_left_fortify', skillStyle: 'lee_left_fortify',      c1: '#a78bfa', c2: '#e9d5ff', c3: '#4c1d95', motif: 'shield' },
+  lee_right:        { name: '終焉「Lee之右手」', idle: 'eaIdleLeeRight', bodyAtk: 'ea-act-thrust', bodySkill: 'ea-act-roar',  atkStyle: 'lee_right_scorch',     debuffStyle: 'lee_right_scorch',      buffStyle: 'lee_right_array',  defendStyle: 'lee_right_scorch', skillStyle: 'lee_right_array',       c1: '#fb7185', c2: '#ffe4e6', c3: '#881337', motif: 'spear' },
   black_poodle:     { name: '黑貴賓',       idle: 'eaIdlePoodle',      bodyAtk: 'ea-act-pounce', bodySkill: 'ea-act-roar',  atkStyle: 'poodle_pounce',        debuffStyle: 'armor_break_bite',      buffStyle: 'war_cry_surge',    defendStyle: 'war_cry_surge',    skillStyle: 'war_cry_surge',         c1: '#a855f7', c2: '#f4c479', c3: '#3b0764', motif: 'fang' }
 };
 
@@ -35174,6 +35416,16 @@ function _buildLinearFlightHtml(kind, vec, profile, delayMs, durMs, offY = 0) {
       return `<svg class="efx-travel" style="${st}" width="62" height="30" viewBox="0 0 62 30"><polygon points="2,15 34,5 60,15 34,25" fill="${c3}" fill-opacity="0.72" stroke="${c2}" stroke-width="2.5"/><circle cx="40" cy="15" r="5" fill="#fff"/><path d="M12 10 L26 15 L12 20" fill="none" stroke="${c1}" stroke-width="2"/></svg>`;
     case 'bookmark_arrow':
       return `<svg class="efx-travel" style="${st}" width="62" height="24" viewBox="0 0 62 24"><polygon points="4,4 52,4 60,12 52,20 4,20 12,12" fill="${c1}" stroke="#fff" stroke-width="2"/><text x="31" y="16" text-anchor="middle" fill="#0f172a" font-weight="900" font-size="11">肅</text></svg>`;
+    case 'lee_quake_wave':
+      return `<svg class="efx-travel" style="${st}" width="78" height="114" viewBox="0 0 78 114"><defs><linearGradient id="efxLQ_${++aesVfxUid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="${c3}" stop-opacity="0"/><stop offset="62%" stop-color="${c1}"/><stop offset="100%" stop-color="#f5f3ff"/></linearGradient></defs><path d="M12 10 Q66 57 12 104 Q44 57 12 10 Z" fill="url(#efxLQ_${aesVfxUid})" stroke="${c2}" stroke-width="2.5"/><path d="M30 22 Q68 57 30 92" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><polygon points="56,57 74,47 74,67" fill="#f5f3ff"/></svg>`;
+    case 'lee_crush_wall':
+      return `<svg class="efx-travel" style="${st}" width="104" height="128" viewBox="0 0 104 128"><defs><linearGradient id="efxLCW_${++aesVfxUid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="${c3}" stop-opacity="0"/><stop offset="50%" stop-color="${c1}" stop-opacity="0.82"/><stop offset="100%" stop-color="#f5f3ff"/></linearGradient></defs><polygon points="6,24 64,8 98,64 64,120 6,104 28,64" fill="url(#efxLCW_${aesVfxUid})" stroke="${c2}" stroke-width="3.5"/><polygon points="44,32 82,64 44,96 58,64" fill="#fff" opacity="0.86"/></svg>`;
+    case 'lee_scorch_bolt':
+      return `<svg class="efx-travel" style="${st}" width="128" height="36" viewBox="0 0 128 36"><defs><linearGradient id="efxLSB_${++aesVfxUid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="${c3}" stop-opacity="0"/><stop offset="48%" stop-color="${c1}"/><stop offset="86%" stop-color="#fff"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><polygon points="0,14 92,8 128,18 92,28 0,22" fill="url(#efxLSB_${aesVfxUid})"/><polygon points="126,18 84,4 98,18 84,32" fill="${c2}" stroke="#fff" stroke-width="1.6"/><path d="M22 10 L42 6 M36 27 L58 31" stroke="#fda4af" stroke-width="2" stroke-linecap="round"/></svg>`;
+    case 'lee_flurry_lance':
+      return `<svg class="efx-travel" style="${st}" width="144" height="24" viewBox="0 0 144 24"><defs><linearGradient id="efxLFL_${++aesVfxUid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#881337" stop-opacity="0"/><stop offset="40%" stop-color="#f43f5e"/><stop offset="82%" stop-color="#fff"/><stop offset="100%" stop-color="#ffe4e6"/></linearGradient></defs><polygon points="0,10 108,6 144,12 108,18 0,14" fill="url(#efxLFL_${aesVfxUid})"/><line x1="28" y1="3" x2="112" y2="3" stroke="#fda4af" stroke-width="1.5" opacity="0.72"/><line x1="36" y1="21" x2="118" y2="21" stroke="#fda4af" stroke-width="1.5" opacity="0.72"/></svg>`;
+    case 'lee_link_orb':
+      return `<svg class="efx-travel" style="${st}" width="38" height="22" viewBox="0 0 38 22"><polygon points="2,11 19,2 36,11 19,20" fill="${c1}" stroke="#fff" stroke-width="2"/><circle cx="19" cy="11" r="4" fill="#fff"/></svg>`;
     default:
       return '';
   }
@@ -35253,13 +35505,23 @@ function _buildRumorFlyersHtml(vec, profile, delayMs, scale) {
   return out;
 }
 
+function _buildLeeCrystalShardsHtml(x, y, delayMs, scale, c1 = '#a78bfa', c2 = '#e9d5ff') {
+  const vecs = [[-66, -42, -155], [64, -36, 165], [-54, 42, -130], [58, 38, 145], [0, -68, 200], [8, 62, -175]];
+  return vecs.map(([vx, vy, rot], i) => {
+    const d = Math.round((delayMs + i * 18) * scale);
+    const dur = Math.round((440 + (i % 2) * 65) * scale);
+    return `<svg class="efx-shield-shard" style="--ox:${x}px;--oy:${y}px;--px:${vx}px;--py:${vy}px;--rot:${rot}deg;--fx-delay:${d}ms;--fx-d:${dur}ms;" viewBox="0 0 22 24"><polygon points="11,1 20,9 14,23 3,15" fill="${i % 2 ? c1 : c2}" stroke="#fff" stroke-width="1.5" opacity="0.95"/></svg>`;
+  }).join('');
+}
+
 const RANGED_ATK_TRAVEL_MS = {
   crc_wheel: 250, turret_volley: 210, arrow_bolt: 185, coin_dagger: 220,
   sonic_ring: 250, feather_dive: 235, paper_slice: 245, broken_quill_darts: 205,
   lantern_moth: 250, constellation_spike: 225, dawn_arc: 240, dusk_rewind: 240,
   spear_skewer: 215, crimson_skewer: 205, carriage_ram: 245, dual_phantom_blade: 215,
   wax_slam: 235, slime_chomp: 225, flask_toss: 250, ink_pour: 240,
-  chain_slam: 215, rumor_flyer: 250, midnight_bell: 250, blueprint_deconstruct: 215
+  chain_slam: 215, rumor_flyer: 250, midnight_bell: 250, blueprint_deconstruct: 215,
+  lee_left_quake: 215, lee_left_crush: 230, lee_right_scorch: 195, lee_right_flurry: 170
 };
 
 function _buildWorldAttackConnector(style, vec, profile, intent, delayMs, durMs, scale, hitIdx, hitCount, impactMs) {
@@ -35312,6 +35574,32 @@ function _buildWorldAttackConnector(style, vec, profile, intent, delayMs, durMs,
   } else if (style === 'spear_skewer' || style === 'crimson_skewer') {
     const offY = (hitIdx - (hitCount - 1) * 0.5) * 12;
     out += _buildLinearFlightHtml('lance_streak', vec, profile, shotStart, shotDur, offY);
+  } else if (style === 'lee_left_quake') {
+    out += _buildLinearFlightHtml('lee_quake_wave', vec, profile, shotStart, shotDur, 0);
+    out += _buildScatterParticlesHtml(vec.tx, vec.ty + 14, c1, c2, delayMs + 24, scale, 6, 'dust');
+    out += _buildGlyphFragmentsHtml(vec.tx, vec.ty - 14, c1, '#f5f3ff', delayMs + 35, scale, intent?.frail ? ['虛弱', '脆弱', '▽', '0x1F'] : ['虛弱', '▽', '震盪', '0x1F']);
+  } else if (style === 'lee_left_crush') {
+    out += _buildLinearFlightHtml('lee_crush_wall', vec, profile, shotStart, shotDur, 0);
+    out += _buildLeeCrystalShardsHtml(vec.tx, vec.ty, delayMs + 26, scale, c1, c2);
+    out += _buildScatterParticlesHtml(vec.tx, vec.ty + 20, c1, '#fff', delayMs + 22, scale, 7, 'spark');
+    if (hitIdx === 0 && vec.hasRealSource) {
+      out += `<svg class="efx-lee-self-gleam" style="--ox:${vec.sx}px;--oy:${vec.sy}px;--fx-delay:${Math.round((delayMs + 95) * scale)}ms;--fx-d:${Math.round(440 * scale)}ms;" viewBox="0 0 156 156"><polygon points="78,10 138,44 138,112 78,146 18,112 18,44" fill="${c3}" fill-opacity="0.32" stroke="${c1}" stroke-width="5"/><polygon points="78,28 118,50 118,106 78,128 38,106 38,50" fill="none" stroke="${c2}" stroke-width="2.5" stroke-dasharray="10 6"/></svg>`;
+    }
+  } else if (style === 'lee_right_scorch') {
+    const offY = (hitIdx - (hitCount - 1) * 0.5) * 18;
+    out += _buildLinearFlightHtml('lee_scorch_bolt', vec, profile, shotStart, shotDur, offY);
+    out += _buildScatterParticlesHtml(vec.tx, vec.ty + offY * 0.4, c1, '#fde047', delayMs + 18, scale, 6, 'spark');
+    if (hitIdx === hitCount - 1) {
+      out += _buildNoiseBlocksHtml(vec.tx, vec.ty, '#f43f5e', '#ffe4e6', delayMs + 35, scale, 5);
+      out += _buildGlyphFragmentsHtml(vec.tx, vec.ty - 12, '#fb7185', '#fff1f2', delayMs + 42, scale, ['竄改', '0xFF', 'ERR', 'CORRUPT']);
+    }
+  } else if (style === 'lee_right_flurry') {
+    const offY = (hitIdx - (hitCount - 1) * 0.5) * 20;
+    out += _buildLinearFlightHtml('lee_flurry_lance', vec, profile, shotStart, shotDur, offY);
+    out += _buildScatterParticlesHtml(vec.tx, vec.ty + offY * 0.35, c1, '#fff', delayMs + 14, scale, 5, 'spark');
+    if (hitIdx === hitCount - 1) {
+      out += _buildLeeCrystalShardsHtml(vec.tx, vec.ty, delayMs + 22, scale, '#f43f5e', '#ffe4e6');
+    }
   } else if (style === 'dual_phantom_blade') {
     out += _buildLinearFlightHtml('phantom_blade', vec, profile, shotStart, shotDur, -22);
     out += _buildLinearFlightHtml('phantom_blade', vec, profile, shotStart + Math.round(32 * scale), shotDur, 22);
@@ -35411,6 +35699,24 @@ function _buildEnemyAtkHitSvg(style, profile, delayMs, durMs, hitIdx, hitCount, 
     case 'crimson_skewer':
     case 'spear_skewer':
       return `<svg class="efx-svg efx-lance" style="${st}" viewBox="0 0 196 58"><defs><linearGradient id="efxG_${uid}" x1="1" y1="0" x2="0" y2="0"><stop offset="0%" stop-color="${c3}" stop-opacity="0"/><stop offset="45%" stop-color="${c1}"/><stop offset="85%" stop-color="#fff"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><polygon points="194,25 50,23 2,29 50,35 194,33" fill="url(#efxG_${uid})"/><polygon points="6,29 60,12 42,29 60,46" fill="${c2}" stroke="${c3}" stroke-width="2"/><path d="M24 10 L10 29 L24 48 M42 6 L24 29 L42 52" fill="none" stroke="${c1}" stroke-width="3" stroke-linecap="round"/></svg>`;
+    case 'lee_left_quake':
+      return `<svg class="efx-svg efx-lee-quake" style="${st}" viewBox="0 0 184 184"><polygon points="92,16 156,52 156,132 92,168 28,132 28,52" fill="${c3}" fill-opacity="0.46" stroke="${c1}" stroke-width="5.5"/><polygon points="92,36 136,62 136,122 92,148 48,122 48,62" fill="none" stroke="${c2}" stroke-width="3" stroke-dasharray="14 8"/><circle cx="92" cy="92" r="24" fill="none" stroke="#fff" stroke-width="3.5"/><polyline points="68,84 92,108 116,84" fill="none" stroke="#f5f3ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="74,66 92,84 110,66" fill="none" stroke="${c2}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><i class="efx-ring" style="--c1:${c1};--c2:${c2};--sz:178px;--bw:5px;--fx-delay:${delayMs + 20}ms;--fx-d:${Math.round(durMs * 1.15)}ms;"></i><i class="efx-ring" style="--c1:${c2};--c2:#fff;--sz:134px;--bw:3px;--fx-delay:${delayMs + 65}ms;--fx-d:${durMs}ms;"></i>`;
+    case 'lee_left_crush':
+      return `<svg class="efx-svg efx-lee-crush" style="${st}" viewBox="0 0 196 196"><defs><linearGradient id="efxG_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f5f3ff"/><stop offset="45%" stop-color="${c1}"/><stop offset="100%" stop-color="${c3}"/></linearGradient></defs><polygon points="98,8 168,48 158,136 98,186 38,136 28,48" fill="url(#efxG_${uid})" fill-opacity="0.78" stroke="#fff" stroke-width="4.5"/><polygon points="98,32 142,58 134,122 98,154 62,122 54,58" fill="#110c25" fill-opacity="0.58" stroke="${c2}" stroke-width="3.5"/><path d="M98 20 L88 86 L108 104 L92 174 M54 68 L142 118 M142 68 L54 118" fill="none" stroke="#fff" stroke-width="3.8" stroke-linecap="round"/></svg><i class="efx-ring" style="--c1:${c1};--c2:#fff;--sz:212px;--bw:6px;--fx-delay:${delayMs + 24}ms;--fx-d:${Math.round(durMs * 1.18)}ms;"></i><i class="efx-ring" style="--c1:${c2};--c2:${c1};--sz:152px;--bw:4px;--fx-delay:${delayMs + 70}ms;--fx-d:${durMs}ms;"></i>`;
+    case 'lee_right_scorch': {
+      const sAng = hitIdx % 2 === 0 ? -22 : 20;
+      const scorchSt = `--c1:${c1};--c2:${c2};--c3:${c3};--ang:${sAng}deg;--fx-delay:${delayMs}ms;--fx-d:${durMs}ms;margin-left:${ox}px;margin-top:${oy}px;`;
+      return `<svg class="efx-svg efx-lee-scorch" style="${scorchSt}" viewBox="0 0 210 108"><defs><linearGradient id="efxG_${uid}" x1="1" y1="0" x2="0" y2="0"><stop offset="0%" stop-color="${c3}" stop-opacity="0"/><stop offset="40%" stop-color="#f43f5e"/><stop offset="82%" stop-color="#fff"/><stop offset="100%" stop-color="#fef08a"/></linearGradient></defs><path d="M206 46 Q116 20 8 54 Q114 84 206 60 Z" fill="url(#efxG_${uid})"/><polygon points="6,54 74,26 52,54 74,82" fill="#ffe4e6" stroke="#f43f5e" stroke-width="2.5"/><path d="M26 26 L12 54 L26 82 M54 18 L34 54 L54 90" fill="none" stroke="#fb7185" stroke-width="3.5" stroke-linecap="round"/></svg><i class="efx-ring" style="--c1:#f43f5e;--c2:#fef08a;--sz:136px;--bw:3.5px;--fx-delay:${delayMs + 22}ms;--fx-d:${durMs}ms;"></i>`;
+    }
+    case 'lee_right_flurry': {
+      const fAngles = [-26, 2, 26];
+      const fAng = fAngles[hitIdx % fAngles.length];
+      const flurrySt = `--c1:${c1};--c2:${c2};--c3:${c3};--ang:${fAng}deg;--fx-delay:${delayMs}ms;--fx-d:${durMs}ms;margin-left:${ox}px;margin-top:${oy}px;`;
+      const finalBurst = hitIdx === hitCount - 1
+        ? `<svg class="efx-svg efx-lee-starburst" style="--c1:#f43f5e;--c2:#fff1f2;--fx-delay:${delayMs + 24}ms;--fx-d:${Math.round(durMs * 1.25)}ms;" viewBox="0 0 204 204"><path d="M18 18 L186 186 M186 18 L18 186" stroke="#f43f5e" stroke-width="11" stroke-linecap="round" opacity="0.88"/><path d="M24 24 L180 180 M180 24 L24 180" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><polygon points="102,16 116,86 188,102 116,118 102,188 88,118 16,102 88,86" fill="#ffe4e6" opacity="0.88"/></svg><i class="efx-ring" style="--c1:#f43f5e;--c2:#fff;--sz:218px;--bw:5.5px;--fx-delay:${delayMs + 26}ms;--fx-d:${Math.round(durMs * 1.3)}ms;"></i>`
+        : '';
+      return `<svg class="efx-svg efx-lee-flurry" style="${flurrySt}" viewBox="0 0 230 82"><defs><linearGradient id="efxG_${uid}" x1="1" y1="0" x2="0" y2="0"><stop offset="0%" stop-color="#881337" stop-opacity="0"/><stop offset="42%" stop-color="#f43f5e"/><stop offset="86%" stop-color="#fff"/><stop offset="100%" stop-color="#ffe4e6"/></linearGradient></defs><polygon points="228,35 52,29 2,41 52,53 228,47" fill="url(#efxG_${uid})"/><polygon points="6,41 72,16 50,41 72,66" fill="#ffe4e6" stroke="#f43f5e" stroke-width="2"/><line x1="60" y1="14" x2="210" y2="14" stroke="#fda4af" stroke-width="2.2" opacity="0.72"/><line x1="60" y1="68" x2="210" y2="68" stroke="#fda4af" stroke-width="2.2" opacity="0.72"/></svg>${finalBurst}`;
+    }
     case 'arrow_bolt':
       return `<svg class="efx-svg efx-arrow" style="${st}" viewBox="0 0 178 34"><line x1="14" y1="17" x2="162" y2="17" stroke="${c1}" stroke-width="4" stroke-linecap="round"/><polygon points="2,17 30,8 22,17 30,26" fill="#fff" stroke="${c2}" stroke-width="1.5"/><polygon points="148,17 172,6 164,17 172,28" fill="${c2}"/></svg>`;
     case 'mask_ripple':
@@ -35488,9 +35794,20 @@ function beginEnemyActionAnimation(enemy, intent, targetEl, sourceEl = null) {
   const x = vec.tx;
   const y = vec.ty;
 
-  const isRangedAtk = !!RANGED_ATK_TRAVEL_MS[profile.atkStyle];
   const rawHits = Math.max(1, Math.min(6, Number(intent.hits) || 1));
-  const hitGap = rawHits >= 4 ? 135 : (rawHits === 3 ? 170 : 215);
+  let resolvedStyle = profile.atkStyle;
+  let resolvedBody = profile.bodyAtk || 'lunge-left';
+  if (enemy.behavior === 'lee_left') {
+    const isCrush = !!(intent.nuke || String(intent.skillName || '').includes('重壓'));
+    resolvedStyle = isCrush ? 'lee_left_crush' : 'lee_left_quake';
+    resolvedBody = isCrush ? 'ea-act-slam' : 'ea-act-thrust';
+  } else if (enemy.behavior === 'lee_right') {
+    const isFlurry = !!(intent.nuke || rawHits >= 3 || String(intent.skillName || '').includes('連穿'));
+    resolvedStyle = isFlurry ? 'lee_right_flurry' : 'lee_right_scorch';
+    resolvedBody = 'ea-act-thrust';
+  }
+  const isRangedAtk = !!RANGED_ATK_TRAVEL_MS[resolvedStyle];
+  const hitGap = resolvedStyle === 'lee_right_flurry' ? 140 : (rawHits >= 4 ? 135 : (rawHits === 3 ? 170 : 215));
   const baseFirst = intent.poodleRoar ? 255 : (isRangedAtk ? 250 : 175);
   let impacts = [];
   for (let i = 0; i < rawHits; i++) {
@@ -35503,7 +35820,7 @@ function beginEnemyActionAnimation(enemy, intent, targetEl, sourceEl = null) {
   if (intent.poodleRoar) {
     anchorMarkup += `<svg class="efx-svg efx-roar" style="--c1:${profile.c1};--c2:${profile.c2};--fx-delay:0ms;--fx-d:${Math.round(380 * scale)}ms;" viewBox="0 0 196 196"><circle cx="98" cy="98" r="36" fill="none" stroke="${profile.c2}" stroke-width="5"/><circle cx="98" cy="98" r="62" fill="none" stroke="${profile.c1}" stroke-width="4" stroke-dasharray="16 10"/><circle cx="98" cy="98" r="84" fill="none" stroke="${profile.c2}" stroke-width="2" opacity="0.72"/></svg>`;
   }
-  if (intent.nuke) {
+  if (intent.nuke && resolvedStyle !== 'lee_left_crush' && resolvedStyle !== 'lee_right_flurry') {
     const nukeDelay = Math.max(0, Math.round((impacts[0] - 40) * scale));
     anchorMarkup += `<i class="efx-ring" style="--c1:${profile.c1};--c2:${profile.c2};--sz:188px;--bw:5px;--fx-delay:${nukeDelay}ms;--fx-d:${Math.round(440 * scale)}ms;"></i>`;
   }
@@ -35513,8 +35830,8 @@ function beginEnemyActionAnimation(enemy, intent, targetEl, sourceEl = null) {
     const hitLead = isRangedAtk ? 58 : 95;
     const delayMs = Math.max(0, Math.round((impacts[i] - hitLead) * scale));
     const durMs = Math.round((rawHits >= 3 ? 290 : 350) * scale);
-    anchorMarkup += _buildEnemyAtkHitSvg(profile.atkStyle, profile, delayMs, durMs, i, rawHits, uid);
-    worldMarkup += _buildWorldAttackConnector(profile.atkStyle, vec, profile, intent, delayMs, durMs, scale, i, rawHits, impacts[i]);
+    anchorMarkup += _buildEnemyAtkHitSvg(resolvedStyle, profile, delayMs, durMs, i, rawHits, uid);
+    worldMarkup += _buildWorldAttackConnector(resolvedStyle, vec, profile, intent, delayMs, durMs, scale, i, rawHits, impacts[i]);
   }
 
   impacts = impacts.map(t => Math.round(t * scale));
@@ -35526,7 +35843,7 @@ function beginEnemyActionAnimation(enemy, intent, targetEl, sourceEl = null) {
   fx.style.setProperty('--fx-scale', String(scale));
   fx.innerHTML = `<div class="enemy-fx-world">${worldMarkup}</div><div class="enemy-fx-anchor" style="--fx-x:${x}px;--fx-y:${y}px;">${anchorMarkup}</div>`;
 
-  const hasLinger = ['slime_chomp', 'flask_toss', 'ink_pour', 'feather_dive', 'wax_slam', 'carriage_ram', 'heavy_slam', 'eye_beam', 'armor_break_bite', 'rumor_flyer', 'blueprint_deconstruct', 'cursive_calligraphy', 'brass_knuckle_punch'].includes(profile.atkStyle);
+  const hasLinger = ['slime_chomp', 'flask_toss', 'ink_pour', 'feather_dive', 'wax_slam', 'carriage_ram', 'heavy_slam', 'eye_beam', 'armor_break_bite', 'rumor_flyer', 'blueprint_deconstruct', 'cursive_calligraphy', 'brass_knuckle_punch', 'lee_left_quake', 'lee_left_crush', 'lee_right_scorch', 'lee_right_flurry'].includes(resolvedStyle);
   const lingerMs = hasLinger ? Math.round(320 * scale) : 0;
   const started = performance.now();
   document.body.appendChild(fx);
@@ -35535,7 +35852,7 @@ function beginEnemyActionAnimation(enemy, intent, targetEl, sourceEl = null) {
   return {
     impacts,
     scale,
-    bodyAnim: profile.bodyAtk || 'lunge-left',
+    bodyAnim: resolvedBody,
     waitForImpact: index => waitUntil(impacts[Math.min(Math.max(0, index), impacts.length - 1)]),
     finish: async (aborted = false) => {
       if (cleaned) return;
@@ -35609,6 +35926,10 @@ function _buildEnemySkillSvg(style, profile, durMs, delayMs = 0) {
       return `<svg class="efx-svg efx-skill-veil" style="${st}" viewBox="0 0 152 152"><circle cx="76" cy="76" r="46" fill="${c1}" fill-opacity="0.22" stroke="${c2}" stroke-width="2.5" stroke-dasharray="6 8"/><g fill="${c2}" stroke="${c3}" stroke-width="2"><rect x="26" y="34" width="28" height="16" rx="2" transform="rotate(-12 40 42)"/><rect x="102" y="96" width="30" height="16" rx="2" transform="rotate(14 117 104)"/><rect x="96" y="28" width="26" height="16" rx="2" transform="rotate(18 109 36)"/></g></svg>`;
     case 'fortress_dome':
       return `<svg class="efx-svg efx-skill-dome" style="${st}" viewBox="0 0 156 156"><polygon points="78,8 140,44 140,112 78,148 16,112 16,44" fill="${c3}" fill-opacity="0.34" stroke="${c1}" stroke-width="5"/><circle cx="78" cy="78" r="56" fill="none" stroke="${c2}" stroke-width="2.5" stroke-dasharray="14 8"/><circle cx="78" cy="18" r="5" fill="${c2}"/><circle cx="130" cy="106" r="5" fill="${c2}"/><circle cx="26" cy="106" r="5" fill="${c2}"/></svg>`;
+    case 'lee_left_fortify':
+      return `<svg class="efx-svg efx-skill-dome" style="${st}" viewBox="0 0 176 176"><polygon points="88,8 158,48 158,128 88,168 18,128 18,48" fill="${c3}" fill-opacity="0.44" stroke="${c1}" stroke-width="5.5"/><polygon points="88,26 140,56 140,120 88,150 36,120 36,56" fill="none" stroke="${c2}" stroke-width="3" stroke-dasharray="12 6"/><circle cx="88" cy="88" r="66" fill="none" stroke="#fff" stroke-width="2.2" stroke-dasharray="18 10" opacity="0.82"/><path d="M56 88 H120 M88 56 V120" stroke="#f5f3ff" stroke-width="3.2" stroke-linecap="round"/><circle cx="88" cy="20" r="5" fill="#fff"/><circle cx="148" cy="120" r="5" fill="#fff"/><circle cx="28" cy="120" r="5" fill="#fff"/></svg><i class="efx-ring" style="--c1:${c1};--c2:${c2};--sz:184px;--bw:4.5px;--fx-delay:${delayMs}ms;--fx-d:${durMs}ms;"></i>`;
+    case 'lee_right_array':
+      return `<svg class="efx-svg efx-skill-rise" style="${st}" viewBox="0 0 168 176"><defs><linearGradient id="efxLRA_${++aesVfxUid}" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="${c3}" stop-opacity="0"/><stop offset="55%" stop-color="${c1}" stop-opacity="0.78"/><stop offset="100%" stop-color="#fff"/></linearGradient></defs><polygon points="74,166 94,166 88,20 80,20" fill="url(#efxLRA_${aesVfxUid})"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="24,136 84,84 144,136" stroke="${c3}" stroke-width="8"/><polyline points="24,102 84,50 144,102" stroke="${c1}" stroke-width="6.5"/><polyline points="36,68 84,22 132,68" stroke="#fff" stroke-width="4.5"/></g><polygon points="84,8 92,28 84,40 76,28" fill="#fef08a"/></svg><i class="efx-ring" style="--c1:#f43f5e;--c2:#fef08a;--sz:182px;--bw:4.5px;--fx-delay:${delayMs}ms;--fx-d:${durMs}ms;"></i>`;
     case 'shield_hex':
       return `<svg class="efx-svg efx-skill-dome" style="${st}" viewBox="0 0 156 156"><polygon points="78,12 134,44 134,112 78,144 22,112 22,44" fill="${c1}" fill-opacity="0.24" stroke="${c1}" stroke-width="4.5"/><polygon points="78,32 116,52 116,104 78,124 40,104 40,52" fill="none" stroke="${c2}" stroke-width="2.5"/></svg>`;
     case 'war_cry_surge':
@@ -35669,6 +35990,10 @@ function _buildEnemySkillSvg(style, profile, durMs, delayMs = 0) {
     case 'lantern_moth':
     case 'crystal_bash':
     case 'crimson_skewer':
+    case 'lee_left_quake':
+    case 'lee_left_crush':
+    case 'lee_right_scorch':
+    case 'lee_right_flurry':
       return _buildEnemyAtkHitSvg(style, profile, delayMs, durMs, 0, 1, ++aesVfxUid);
     case 'seal_stamp':
     default:
@@ -35685,7 +36010,7 @@ async function playEnemySkillEffect(enemy, intent, anchorEl, token = actionToken
 
   const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const scale = reduced ? 0.42 : (fastModeEnabled ? 0.62 : 1);
-  const baseMs = (intent && intent.allyBlock) ? 500 : (intent && intent.cat === 'debuff' ? 680 : 420);
+  const baseMs = (intent && (intent.allyBlock || intent.allAllyBlock || intent.allAllyStr)) ? 580 : (intent && intent.cat === 'debuff' ? 680 : 420);
   const durMs = Math.round(baseMs * scale);
 
   let style = profile.skillStyle;
@@ -35725,8 +36050,8 @@ async function playEnemySkillEffect(enemy, intent, anchorEl, token = actionToken
     else if (enemy.behavior === 'ar_owl' && sn.includes('攤開')) { style = 'owl_glare_gust'; bodyCls = 'ea-act-swoop'; }
     else if (enemy.behavior === 'ar_eye' && sn.includes('封頁')) { style = 'forget_parchment'; bodyCls = 'ea-act-cast'; }
     else if (enemy.behavior === 'ar_keeper' && sn.includes('封頁')) { style = 'silence_bookmark'; bodyCls = 'ea-act-cast'; }
-    else if (enemy.behavior === 'lee_left' && (intent.cat === 'defend' || intent.allyBlock)) { style = 'fortress_dome'; bodyCls = 'ea-act-guard'; }
-    else if (enemy.behavior === 'lee_right' && intent.cat === 'buff') { style = 'war_cry_surge'; bodyCls = 'ea-act-roar'; }
+    else if (enemy.behavior === 'lee_left' && (intent.cat === 'defend' || intent.allyBlock || intent.allAllyBlock)) { style = 'lee_left_fortify'; bodyCls = 'ea-act-guard'; }
+    else if (enemy.behavior === 'lee_right' && (intent.cat === 'buff' || intent.allAllyStr)) { style = 'lee_right_array'; bodyCls = 'ea-act-roar'; }
     else if (intent.stealGold) { style = 'coin_snatch'; bodyCls = 'ea-act-dash'; }
     else if (intent.allAllyStr && !['royal_trumpet', 'lantern_cascade'].includes(style)) { style = 'power_chevron'; bodyCls = 'ea-act-roar'; }
   }
@@ -35893,6 +36218,26 @@ async function playEnemySkillEffect(enemy, intent, anchorEl, token = actionToken
   } else if (style === 'alchemical_mist') {
     lingerMs = Math.round(240 * scale);
     worldMarkup += _buildScatterParticlesHtml(x, y, profile.c1, profile.c2, 60, scale, 3, 'mist');
+  } else if (style === 'lee_left_fortify' || style === 'lee_right_array') {
+    lingerMs = Math.round(240 * scale);
+    const partner = (typeof getFlankPartner === 'function' && G?.combat) ? getFlankPartner(enemy, G.combat) : null;
+    const partnerEl = partner ? document.getElementById('enemy-' + partner.uid) : null;
+    if (partnerEl && partnerEl !== anchorEl && typeof partnerEl.getBoundingClientRect === 'function') {
+      const pVec = _computeFxVector(anchorEl, partnerEl, enemy);
+      const linkC1 = style === 'lee_left_fortify' ? '#a78bfa' : '#f43f5e';
+      const linkC2 = style === 'lee_left_fortify' ? '#e9d5ff' : '#a78bfa';
+      const linkSt = `--sx:${pVec.sx}px;--sy:${pVec.sy}px;--len:${pVec.dist}px;--ang:${pVec.ang}deg;--c1:${linkC1};--c2:${linkC2};`;
+      worldMarkup += `<i class="efx-lee-link" style="${linkSt}--bw:${style === 'lee_right_array' ? 11 : 9}px;--fx-delay:0ms;--fx-d:${Math.round(520 * scale)}ms;"></i>`;
+      for (let k = 0; k < 3; k++) {
+        worldMarkup += _buildLinearFlightHtml('lee_link_orb', pVec, { c1: linkC1, c2: linkC2, c3: profile.c3 }, Math.round(k * 58 * scale), Math.round(260 * scale), (k - 1) * 14);
+      }
+      const pDelay = Math.round(135 * scale);
+      worldMarkup += `<div class="efx-lee-partner-fx" style="--px:${pVec.tx}px;--py:${pVec.ty}px;">${_buildEnemySkillSvg(style, profile, durMs, pDelay)}</div>`;
+      if (style === 'lee_right_array') {
+        worldMarkup += _buildScatterParticlesHtml(pVec.tx, pVec.ty, '#f43f5e', '#fef08a', pDelay + 20, scale, 6, 'spark');
+      }
+    }
+    worldMarkup += _buildScatterParticlesHtml(x, y, profile.c1, profile.c2, 40, scale, 6, 'spark');
   }
 
   const fx = document.createElement('div');
@@ -38013,12 +38358,19 @@ async function playWangFinalBossIntro(boss, token) {
   const sp = ov.querySelector('.wang-intro-dlg .sp');
   const callout = ov.querySelector('.wang-intro-callout');
 
+  let introVfxEntered = false;
   const cleanup = () => {
     ov.remove();
     noiseCanvas.remove();
+    if (introVfxEntered) {
+      introVfxEntered = false;
+      leaveFullscreenVfx();
+    }
   };
 
   try {
+    enterFullscreenVfx();
+    introVfxEntered = true;
     // 階段 1：從畫面中間撕裂整個世界（約 3 秒）
     await sleep(60);
     if (token !== actionToken) { cleanup(); return false; }
@@ -39725,6 +40077,12 @@ function showHeroHoverInfo(heroEl, allowDuringDrag = false) {
   if (C.playerRitual > 0) cards.push({ title: '儀式', icon: tipIco('player_ritual'), body: `回合結束時獲得 <span class="hl-b">+${C.playerRitual}</span> 力量。` });
   if (C.poison > 0) cards.push({ title: '侵蝕', icon: tipIco('poison'), body: `回合開始時受到 <span class="hl-b">${C.poison}</span> 點穿透傷害，隨後減少 1 層。` });
   if (C.forcedSort > 0) cards.push({ title: '強制整理', icon: tipIco('forced_sort'), body: '本回合只能打出 1 張牌。' });
+  if (C.archiveSeal > 0 || C.archiveSealTurn > 0) {
+    const sealDesc = C.archiveSeal > 0
+      ? `下回合少抽 <span class="hl-r">${C.archiveSeal}</span> 張牌。`
+      : `本回合已少抽 <span class="hl-r">${C.archiveSealTurn}</span> 張牌（回合結束後解除）。`;
+    cards.push({ title: '封頁', icon: tipIco('archive_seal'), body: sealDesc });
+  }
   if (C.riftEyeActive) cards.push({ title: '裂眼・審視', icon: tipIco('rift_eye'), body: '本回合無法額外抽牌。' });
   else if (C.drawLocked) cards.push({ title: '戰鬥專注', icon: tipIco('draw_locked'), body: '本回合不可再抽牌。' });
   if ((C.riftMouthLeft || 0) > 0) cards.push({ title: '裂口・吞噬', icon: tipIco('rift_mouth'), body: `本回合打出的前 <span class="hl-r">${C.riftMouthLeft}</span> 張攻擊／技能牌改為消耗。` });
@@ -39999,6 +40357,7 @@ function getStatusIconSVG(key) {
     ending_dominion: `<path d="M3.2 17.2 L5.5 6.8 L9.5 11.2 L12 4.2 L14.5 11.2 L18.5 6.8 L20.8 17.2 Z" fill="#180529" stroke="#38e8ff" stroke-width="1.5" stroke-linejoin="round"/><path d="M4.2 19.6 H19.8" stroke="#ff2a6d" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="13.2" r="2.1" fill="#ff2a6d" stroke="#fde047" stroke-width="1"/>`,
     ending_dominion_code: `<polygon points="12,2.2 20.6,6.8 20.6,17.2 12,21.8 3.4,17.2 3.4,6.8" fill="#1b072e" stroke="#e879f9" stroke-width="1.6"/><path d="M9.6 10.2 A2.4 2.4 0 1 1 13.8 11.8 C13 12.6 12 13 12 14.3" fill="none" stroke="#38e8ff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.3" fill="#ff2a6d"/>`,
     forced_sort: `<rect x="4.5" y="3" width="15" height="18" rx="2.2" fill="#4c1d95" stroke="#f0abfc" stroke-width="1.6"/><path d="M12 7.5 V16.5 M9.8 9.6 L12 7.5" fill="none" stroke="#fde047" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 18.5 L19.5 5.5" stroke="#fb7185" stroke-width="1.6" stroke-dasharray="2.4 2" opacity="0.85"/>`,
+    archive_seal: `<path d="M4.6 2.1 H14.7 L19 6.4 V21.3 H4.6 Z" fill="#ebd6ac" stroke="#12151e" stroke-width="1.6" stroke-linejoin="round"/><path d="M14.7 2.1 V6.4 H19" fill="#c9ab72" stroke="#12151e" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 6.9 H12.6 M7.3 9.6 H10.8" stroke="#7c6343" stroke-width="1.3" stroke-linecap="round"/><path d="M4.6 17.1 L19 8.6 V12.2 L4.6 20.4 Z" fill="#a855f7" stroke="#12151e" stroke-width="1.2" stroke-linejoin="round"/><circle cx="11.8" cy="13.5" r="5.1" fill="#e11d48" stroke="#12151e" stroke-width="1.5"/><circle cx="11.8" cy="13.5" r="3.5" fill="none" stroke="#fde68a" stroke-width="0.9" opacity="0.78"/><path d="M9.3 13.5 H14.3" stroke="#fffbeb" stroke-width="2.1" stroke-linecap="round"/>`,
     power_blk: `<circle cx="9.2" cy="13.5" r="5.6" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.6"/><circle cx="9.2" cy="13.5" r="2.2" fill="#dbeafe"/><path d="M11.5 11.2 L20.2 3.2 M16.5 4.2 L20.2 7.8 M13 13 L16.2 16.2" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>`,
     power_retain: `<path d="M12 2.5 L19.5 5.5 V12.5 C19.5 16.8 16 20.2 12 21.8 C8 20.2 4.5 16.8 4.5 12.5 V5.5 Z" fill="#a16207" stroke="#fde047" stroke-width="1.5"/><rect x="8.8" y="11" width="6.4" height="5.2" rx="1" fill="#fef08a"/><path d="M10 11 V9.2 A2 2 0 0 1 14 9.2 V11" fill="none" stroke="#fef08a" stroke-width="1.5"/>`,
     power_aes: `<polygon points="12,2.5 21.5,12 12,21.5 2.5,12" fill="#0284c7" stroke="#bae6fd" stroke-width="1.6"/><polygon points="12,6.8 17.2,12 12,17.2 6.8,12" fill="#7dd3fc"/>`,
@@ -42269,14 +42628,16 @@ async function resolveEnemyActions(C, token, _mpEnemyActions = [], _mpPoisonTick
         : (beginBossAttackAnimation(e, it, hEl) || beginEnemyActionAnimation(e, it, hEl, eEl));
       const hits = MP.localDowned ? [] : getEnemyAttackHits(e, C);
       const guestReflectHits = [];
-      const reflect = dmg => {
+      const reflect = (dmg, hitIdx = 0) => {
         if (!waitForHost) return hitEnemy(e, dmg, true);
         // 保留個人傷害加成，安全碼、無實體與鎖界則由房主逐擊結算。
         dmg = Math.floor(dmg * weakEnemyDamageMultiplier(e, C) * imprintEnemyDamageMultiplier(e));
         guestReflectHits.push({ dmg, ignoreBlock: true });
-        spawnSlashVFX(eEl, '#38bdf8');
+        if (!rapidBarrage || hitIdx % 3 === 0 || hitIdx === hits.length - 1) {
+          spawnSlashVFX(eEl, '#38bdf8');
+          triggerUnitClassAnim(eEl, 'shake');
+        }
         popUnitText(eEl, `反傷 ${dmg}`, '#f87171');
-        triggerUnitClassAnim(eEl, 'shake');
       };
       const flushGuestReflect = () => {
         if (!guestReflectHits.length || token !== actionToken || G?.combat !== C || C._mpCombatEnded) return;
@@ -42348,7 +42709,7 @@ async function resolveEnemyActions(C, token, _mpEnemyActions = [], _mpPoisonTick
             if (G.hp > 0 && C.platedArmor > 0) {
               C.platedArmor = Math.max(0, C.platedArmor - 1);
               popUnitText(hEl, `🛡️ 覆甲 → ${C.platedArmor}`, '#7dd3fc');
-              needFullRender = true;
+              if (!rapidBarrage || hitIndex % 4 === 0) needFullRender = true;
             }
             if (G.hp > 0 && C.aesStatic > 0) {
               needFullRender = true;
@@ -42364,23 +42725,25 @@ async function resolveEnemyActions(C, token, _mpEnemyActions = [], _mpPoisonTick
               pulseAura(hEl, 'aura-pulse-blue');
             }
             if (blockedAll && G.relics.includes('rel_zero') && raw > 0) {
-              reflect(6);
-              needFullRender = true;
+              reflect(6, hitIndex);
+              if (!rapidBarrage || hitIndex % 4 === 0) needFullRender = true;
             }
           }
           if (G.relics.includes('rel_thorn_fw') && raw > 0 && (waitForHost || e.hp > 0)) {
-            reflect(3);
-            needFullRender = true;
+            reflect(3, hitIndex);
+            if (!rapidBarrage || hitIndex % 4 === 0) needFullRender = true;
           }
           if (C.playerThorns > 0 && raw > 0 && (waitForHost || e.hp > 0)) {
-            reflect(C.playerThorns);
-            needFullRender = true;
+            reflect(C.playerThorns, hitIndex);
+            if (!rapidBarrage || hitIndex % 4 === 0) needFullRender = true;
           }
           if (C.powerTdesCounter > 0 && raw > 0 && (waitForHost || e.hp > 0)) {
             const cntDmg = (blockedAll ? 11 : 6) * C.powerTdesCounter;
-            reflect(cntDmg);
-            popUnitText(hEl, `🛡️ 反擊 ${cntDmg}!`, '#38bdf8');
-            needFullRender = true;
+            reflect(cntDmg, hitIndex);
+            if (!rapidBarrage || hitIndex % 3 === 0 || hitIndex === hits.length - 1) {
+              popUnitText(hEl, `🛡️ 反擊 ${cntDmg}!`, '#38bdf8');
+            }
+            if (!rapidBarrage || hitIndex % 4 === 0) needFullRender = true;
           }
           if (needFullRender || G.hp <= 0 || allEnemiesDefeated(C.enemies)) renderCombat();
           else updateHeroVitalsFast(C);
@@ -43031,6 +43394,7 @@ async function endPlayerTurn(opts = {}) {
 
   // 本輪敵方攻擊只使用回合開始時已有的易傷，新施加的易傷留到下輪。
   C.forcedSort = 0;
+  C.archiveSealTurn = 0;
   C.enemyTurnVuln = C.vuln;
   await showTurnBanner('敵方回合', `第 ${C.turnNum} 回合`, token);
   if (token !== actionToken || G?.combat !== C || C._mpCombatEnded) return;
@@ -43091,6 +43455,7 @@ async function beginPlayerTurn(C, token, {
     C.block = 0;
     C.nextAtkBonus = 0;
     C.aesRetainHand = false;
+    C.archiveSealTurn = 0;
   }
   if (G.isMultiplayer) C._mpInquisitorLocked = false;
   C.playedThisTurn = 0;
@@ -43319,7 +43684,12 @@ async function beginPlayerTurn(C, token, {
   }
   extraDraw += triggerLeeShadesIfDebuffed(C);
 
-  if (C.archiveSeal) { extraDraw--; C.archiveSeal = 0; }
+  if (C.archiveSeal) {
+    const sealPenalty = C.archiveSeal;
+    extraDraw -= sealPenalty;
+    C.archiveSeal = 0;
+    C.archiveSealTurn = sealPenalty;
+  }
   await drawCardsAnimated(BASE_TURN_DRAW + extraDraw, token, HAND_LIMIT, BASE_TURN_DRAW);
   if (token !== actionToken || G?.combat !== C || C._mpCombatEnded) return;
   if ((C.rsaPowers?.moonShard || 0) > 0) {
@@ -43610,7 +43980,7 @@ function renderCombat() {
     C.rsaPowers?.ink || 0, C.rsaPowers?.bell || 0, C.rsaPowers?.red || 0, C.rsaPowers?.horizon || 0,
     C.rsaPowers?.castle || 0, C.rsaPowers?.aurora || 0, C.rsaPowers?.moonShard || 0, C.rsaPowers?.moonCipher || 0,
     C.rsaNextCipherBonus || 0, C.rsaAuroraDiscount || 0, C.rsaOathEndCipher || 0,
-    C.forcedSort, C.drawLocked, C.riftMouthLeft || 0, C.riftEyeActive ? 1 : 0, C.riftHandPenalty ? 1 : 0, C.powerExhaustDraw, C.powerExhaustBlock, C.barricade, C.powerBlockDamage,
+    C.forcedSort, C.archiveSeal || 0, C.archiveSealTurn || 0, C.drawLocked, C.riftMouthLeft || 0, C.riftEyeActive ? 1 : 0, C.riftHandPenalty ? 1 : 0, C.powerExhaustDraw, C.powerExhaustBlock, C.barricade, C.powerBlockDamage,
     C.cheaterMode ? 1 : 0
   ].join('|');
   if (hb.dataset.sig !== hbSig) {
@@ -43670,6 +44040,13 @@ function renderCombat() {
       hbFrag.appendChild(createStatusBadge('mb-mech', 'power_creative_ai', `+${aiCnt}`, '創造性AI', '🤖', `每回合開始時，隨機將 ${aiDescParts.join('、')} 加入手牌。`));
     }
     if (C.forcedSort > 0) hbFrag.appendChild(createStatusBadge('mb-weak', 'forced_sort', '1', '強制整理', '☣️', '本回合只能打出 1 張牌。'));
+    const archiveSealVal = C.archiveSeal || C.archiveSealTurn || 0;
+    if (archiveSealVal > 0) {
+      const sealDesc = C.archiveSeal > 0
+        ? `下回合少抽 <span class="hl-r">${C.archiveSeal}</span> 張牌。`
+        : `本回合已少抽 <span class="hl-r">${C.archiveSealTurn}</span> 張牌（回合結束後解除）。`;
+      hbFrag.appendChild(createStatusBadge('mb-archive-seal', 'archive_seal', `-${archiveSealVal}`, '封頁', '🔖', sealDesc));
+    }
     if (C.riftEyeActive) hbFrag.appendChild(createStatusBadge('mb-rift-eye', 'rift_eye', '', '裂眼・審視', '', '本回合無法額外抽牌。'));
     else if (C.drawLocked) hbFrag.appendChild(createStatusBadge('mb-mech', 'draw_locked', '', '戰鬥專注', '⊘', '本回合不可再抽牌。'));
     if ((C.riftMouthLeft || 0) > 0) hbFrag.appendChild(createStatusBadge('mb-rift-mouth', 'rift_mouth', String(C.riftMouthLeft), '裂口・吞噬', '', `本回合打出的前 <span class="hl-r">${C.riftMouthLeft}</span> 張攻擊／技能牌改為消耗。`));
@@ -44380,10 +44757,9 @@ function winCombat() {
   if (C.kind === 'boss' || C.kind === 'final_boss' || C.kind === 'rift_boss' || C.kind === 'primordial_boss') G.bossesDefeated = (G.bossesDefeated || 0) + 1;
   const emergencyHeal = G.relics.includes('rel_meat_bone') && G.hp <= G.maxHp * 0.5 ? 10 : 0;
   const victoryHeal = (G.relics.includes('rel_dh') ? 5 : 0) + (G.relics.includes('rel_ede') ? 5 : 0) + (C.aesRepair || 0);
-  const riftBossHeal = C.kind === 'rift_boss' ? Math.round(G.maxHp * 0.3) : 0;
-  G.hp = Math.min(G.maxHp, G.hp + emergencyHeal + victoryHeal + riftBossHeal);
+  G.hp = Math.min(G.maxHp, G.hp + emergencyHeal + victoryHeal);
   updateTopBar();
-  if (riftBossHeal > 0) showFsToast(`🌀 次元裂縫已封閉！回復 ${riftBossHeal} 點生命`);
+  if (C.kind === 'rift_boss') showFsToast('🌀 次元裂縫已封閉！');
 
   if (C.kind === 'primordial_boss') { showPrimordialWangEnding(); return; }
   if (C.kind === 'final_boss') {
@@ -44545,26 +44921,11 @@ function openRiftGatekeeperLoot() {
   const goldAmt = applyAscGoldGain(rawGoldAmt);
   items.push({ id: 'gold', type: 'gold', amount: goldAmt, label: `${goldAmt} 金幣`, icon: '🪙' });
 
-  // 藥水戰利品動態掉落（比照菁英戰）
-  if (typeof G.potionChance !== 'number') G.potionChance = 40;
-  if (Math.random() * 100 < G.potionChance) {
-    const pot = rollPotionByRarity({ common: 45, uncommon: 38, rare: 17 });
-    if (pot) {
-      markPotionsSeen([pot.id]);
-      items.push({ id: 'potion_' + pot.id, type: 'potion', potionId: pot.id, label: pot.name, desc: pot.desc });
-      G.potionChance = Math.max(0, G.potionChance - 10);
-    }
-  } else {
-    G.potionChance = Math.min(100, G.potionChance + 10);
-  }
-
-  // 終幕裂縫額外獎勵：3 罐隨機藥水
-  for (let i = 0; i < 3; i++) {
-    const pot = rollPotionByRarity({ common: 45, uncommon: 38, rare: 17 });
-    if (pot) {
-      markPotionsSeen([pot.id]);
-      items.push({ id: `end_pot_${i}_${pot.id}`, type: 'potion', potionId: pot.id, label: pot.name, desc: pot.desc });
-    }
+  // 終幕裂縫藥水獎勵：固定 1 罐隨機藥水
+  const pot = rollPotionByRarity({ common: 45, uncommon: 38, rare: 17 });
+  if (pot) {
+    markPotionsSeen([pot.id]);
+    items.push({ id: `end_pot_0_${pot.id}`, type: 'potion', potionId: pot.id, label: pot.name, desc: pot.desc });
   }
 
   // 3 個遺物獎勵（避免重複，並僅抽本職業可用遺物）
@@ -53271,6 +53632,62 @@ const ICON_BUILDERS = {
     <path d="M16 6.4 L24.2 10.2 V17.8 C24.2 21.8 20.6 24.4 16 25.8 C11.4 24.4 7.8 21.8 7.8 17.8 V10.2 Z" fill="url(#${id('a')})" stroke="${BRONZE}" stroke-width="1.5" stroke-linejoin="round"/>
     <path d="M16 10.4 L20.2 16 L16 21.6 L11.8 16 Z" fill="${PARCH}" stroke="${INK}" stroke-width="1.2"/>`,
 
+  'status.archive_seal': (id) => `
+    <defs>
+      <linearGradient id="${id('a')}" x1="0" y1="0" x2="0.8" y2="1">
+        <stop offset="0%" stop-color="#fff8e6"/>
+        <stop offset="56%" stop-color="#e8d4aa"/>
+        <stop offset="100%" stop-color="#bfa06a"/>
+      </linearGradient>
+      <linearGradient id="${id('b')}" x1="0" y1="0" x2="1" y2="0.4">
+        <stop offset="0%" stop-color="#e9d5ff"/>
+        <stop offset="48%" stop-color="${PLUM}"/>
+        <stop offset="100%" stop-color="${PLUM_DEEP}"/>
+      </linearGradient>
+      <radialGradient id="${id('c')}" cx="38%" cy="32%" r="66%">
+        <stop offset="0%" stop-color="#ff8596"/>
+        <stop offset="52%" stop-color="${CRIMSON}"/>
+        <stop offset="100%" stop-color="${CRIMSON_DEEP}"/>
+      </radialGradient>
+    </defs>
+    <path d="M6.2 2.8 H19.6 L25.4 8.6 V28.4 H6.2 Z" fill="url(#${id('a')})" stroke="${INK}" stroke-width="2.1" stroke-linejoin="round"/>
+    <path d="M19.6 2.8 V8.6 H25.4" fill="#d4b882" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M9.8 9.2 H16.8 M9.8 12.8 H14.4" stroke="#7c6343" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M6.2 22.8 L25.4 11.4 V16.2 L6.2 27.2 Z" fill="url(#${id('b')})" stroke="${INK}" stroke-width="1.7" stroke-linejoin="round"/>
+    <circle cx="15.8" cy="18" r="6.8" fill="url(#${id('c')})" stroke="${INK}" stroke-width="2"/>
+    <circle cx="15.8" cy="18" r="4.7" fill="none" stroke="#fde68a" stroke-width="1.1" opacity="0.78"/>
+    <path d="M12.5 18 H19.1" stroke="#fffbeb" stroke-width="2.7" stroke-linecap="round"/>`,
+
+  'status.rift_mouth': () => `
+    <g transform="scale(1.333333)">
+      <path d="M12 1.5 L13.6 5.4 L21.2 12 L13.6 18.6 L12 22.5 L10.4 18.6 L2.8 12 L10.4 5.4 Z" fill="#090511" stroke="#ff2a6d" stroke-width="1.5" transform="translate(0.6,0)"/>
+      <path d="M12 1.5 L13.6 5.4 L21.2 12 L13.6 18.6 L12 22.5 L10.4 18.6 L2.8 12 L10.4 5.4 Z" fill="none" stroke="#67e8f9" stroke-width="1.3" transform="translate(-0.6,0)"/>
+      <path d="M5.2 11.4 L8.4 8.2 L12 7 L15.6 8.2 L18.8 11.4 L16 10.6 L14.5 12.6 L12.8 9.6 L12 12.8 L11.2 9.6 L9.5 12.6 L8 10.6 Z" fill="#090511" stroke="#ffffff" stroke-width="0.9"/>
+      <path d="M5.2 12.6 L8.4 15.8 L12 17 L15.6 15.8 L18.8 12.6 L16 13.4 L14.5 11.4 L12.8 14.4 L12 11.2 L11.2 14.4 L9.5 11.4 L8 13.4 Z" fill="#090511" stroke="#ffffff" stroke-width="0.9"/>
+    </g>`,
+
+  'status.rift_eye': () => `
+    <g transform="scale(1.333333)">
+      <path d="M12 1.5 L13.2 6.8 L22.2 12 L13.2 17.2 L12 22.5 L10.8 17.2 L1.8 12 L10.8 6.8 Z" fill="#090511" stroke="#ff2a6d" stroke-width="1.5" transform="translate(0.7,0)"/>
+      <path d="M12 1.5 L13.2 6.8 L22.2 12 L13.2 17.2 L12 22.5 L10.8 17.2 L1.8 12 L10.8 6.8 Z" fill="none" stroke="#67e8f9" stroke-width="1.3" transform="translate(-0.7,0)"/>
+      <polygon points="12,6.4 16.2,12 12,17.6 7.8,12" fill="#67e8f9" stroke="#ffffff" stroke-width="1"/>
+      <polygon points="12,7.2 13.6,10.2 11,12 13.3,13.8 12,16.8 10.6,13.8 12.9,12 10.7,10.2" fill="#090511"/>
+    </g>`,
+
+  'status.rift_hand': () => `
+    <g transform="scale(1.333333)">
+      <g transform="translate(0.6,0)" fill="none" stroke="#ff2a6d" stroke-width="1.4" stroke-linejoin="round">
+        <path d="M9.6 18.8 L10.4 22.2 L12 20.8 L13.6 22.2 L14.4 18.8 L15.8 14.2 L14 11.6 L10 11.6 L8.2 14.2 Z"/>
+        <path d="M8.6 15.8 L4.2 12.8 L3.2 10.2 M9.2 12 L6.4 6.2 L4.8 4.4 M11.6 11.6 L11.4 3.4 L10.2 2 M13.8 12 L16.2 4.8 L15.8 3.2 M15.4 13.8 L19.4 9.2 L19.8 7"/>
+      </g>
+      <path d="M9.6 18.8 L10.4 22.2 L12 20.8 L13.6 22.2 L14.4 18.8 L15.8 14.2 L14 11.6 L10 11.6 L8.2 14.2 Z" fill="#090511" stroke="#67e8f9" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M8.6 15.8 C6.4 15.2 4.4 13.6 3.6 10.6 C3.2 9.4 2.8 8.8 2.4 8.4 C4.2 8.8 5.4 10 6.2 11.8 L8.6 13.6 Z" fill="#090511" stroke="#ffffff" stroke-width="1.1"/>
+      <path d="M9.2 12.2 C7.8 9.2 6.8 6.8 5.4 4.2 C7.2 4.6 8.4 6 9.2 8 L10.6 11.6 Z" fill="#090511" stroke="#ffffff" stroke-width="1.1"/>
+      <path d="M11.2 11.6 C10.8 8.2 10.8 5.2 10.2 2.2 C12 2.8 12.8 4.4 13 6.8 L13 11.6 Z" fill="#090511" stroke="#ffffff" stroke-width="1.1"/>
+      <path d="M13.6 12 C14.6 9 15.4 6.6 15.8 3.6 C17.2 4.4 17.6 6 17 8.4 L15.2 12.4 Z" fill="#090511" stroke="#ffffff" stroke-width="1.1"/>
+      <path d="M15.4 13.8 C17 11.6 18.6 9.8 19.6 7 C20.6 8 20.6 9.6 19.8 11.4 L16.2 15.4 Z" fill="#090511" stroke="#ffffff" stroke-width="1.1"/>
+    </g>`,
+
   'status.generic': (id) => `
     <defs>
       <linearGradient id="${id('a')}" x1="0" y1="0" x2="1" y2="1">
@@ -54172,6 +54589,7 @@ const LEGACY_STATUS_MAP = Object.freeze({
   invincible: 'status.buffer',
   dup_card: 'ui.enchant',
   forced_sort: 'status.weak',
+  archive_seal: 'status.archive_seal',
   draw_locked: 'status.weak',
   cheater_mode: 'status.vuln',
   back_exposed: 'status.vuln',
@@ -54184,9 +54602,9 @@ const LEGACY_STATUS_MAP = Object.freeze({
   puppet_split: 'status.intangible',
   imprint: 'status.vuln',
   stolen: 'topbar.gold',
-  rift_mouth: 'status.vuln',
-  rift_eye: 'status.weak',
-  rift_hand: 'status.frail',
+  rift_mouth: 'status.rift_mouth',
+  rift_eye: 'status.rift_eye',
+  rift_hand: 'status.rift_hand',
   // Intent mappings
   attack: 'intent.attack',
   defend: 'intent.defend',
@@ -54831,7 +55249,7 @@ function statuses(unit) {
     const value = badge.querySelector('.sb-num')?.textContent ?? '';
     const label = badge.getAttribute('aria-label') || id;
     const tone = id === 'cipher' ? 'cipher' : id === 'intangible' ? 'ghost'
-      : /mb-(weak|vuln|frail|poison)/.test(badge.className) ? 'debuff'
+      : /mb-(weak|vuln|frail|poison|archive-seal|rift-)/.test(badge.className) ? 'debuff'
       : badge.classList.contains('mb-mech') ? 'mech' : 'buff';
     return Object.freeze({ id, label: value && label.endsWith(' ' + value) ? label.slice(0, -1 - value.length) : label, value, tone });
   }));
@@ -54895,9 +55313,9 @@ class RenderBridge {
     this.layout = layout;
   }
 
-  syncFromLegacy(screen = legacyScreen()) {
+  syncFromLegacy(screen = legacyScreen(), { stageActive = true } = {}) {
     const run = legacyRun();
-    const combat = screen === 'scr-combat' ? run?.combat : null;
+    const combat = screen === 'scr-combat' && stageActive ? run?.combat : null;
     const layout = this.layout.current;
     const nodes = new Map();
     if (combat) {
@@ -63899,7 +64317,8 @@ function bootstrap() {
   /** @param {import('./bridge/contracts.js').LayoutState} [measured] */
   function syncStage(measured) {
     const screen = legacyScreen();
-    const active = mounted && screen === 'scr-combat' && !!legacyRun()?.combat;
+    const theme = typeof getActiveSceneTheme === 'function' ? getActiveSceneTheme() : 'corridor';
+    const active = mounted && screen === 'scr-combat' && !!legacyRun()?.combat && theme !== 'void';
     host.hidden = !active;
     document.body.classList.toggle('cs-opt-stage-active', active);
     if (!mounted) return;
@@ -63907,7 +64326,7 @@ function bootstrap() {
       // LayoutBridge already publishes the measured state. A combat commit
       // consumes it and resizes the backing store once.
       if (active && !measured) layout.measure();
-      bridge.syncFromLegacy(screen);
+      bridge.syncFromLegacy(screen, { stageActive: active });
     } catch (error) { fallback(error); }
   }
 

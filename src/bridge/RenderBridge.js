@@ -78,7 +78,7 @@ function statuses(unit) {
     const value = badge.querySelector('.sb-num')?.textContent ?? '';
     const label = badge.getAttribute('aria-label') || id;
     const tone = id === 'cipher' ? 'cipher' : id === 'intangible' ? 'ghost'
-      : /mb-(weak|vuln|frail|poison)/.test(badge.className) ? 'debuff'
+      : /mb-(weak|vuln|frail|poison|archive-seal|rift-)/.test(badge.className) ? 'debuff'
       : badge.classList.contains('mb-mech') ? 'mech' : 'buff';
     return Object.freeze({ id, label: value && label.endsWith(' ' + value) ? label.slice(0, -1 - value.length) : label, value, tone });
   }));
@@ -142,9 +142,9 @@ export class RenderBridge {
     this.layout = layout;
   }
 
-  syncFromLegacy(screen = legacyScreen()) {
+  syncFromLegacy(screen = legacyScreen(), { stageActive = true } = {}) {
     const run = legacyRun();
-    const combat = screen === 'scr-combat' ? run?.combat : null;
+    const combat = screen === 'scr-combat' && stageActive ? run?.combat : null;
     const layout = this.layout.current;
     const nodes = new Map();
     if (combat) {
